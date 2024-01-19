@@ -12,11 +12,11 @@ import {ContributorJournalEntry} from '@app/shared/models/contributor-journal-en
 export class ContributorJournalEntryEditorDialog implements OnInit, OnDestroy {
 
     editorForm: FormGroup;
-    isEdit: boolean;
+    isEdit: boolean = false;
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
-    @Input() contributorJournal: ContributorJournal;
-    @Input() contributorJournalEntry: ContributorJournalEntry;
+    @Input() contributorJournal!: ContributorJournal;
+    @Input() contributorJournalEntry!: ContributorJournalEntry;
     @Output() add: EventEmitter<ContributorJournalEntry> = new EventEmitter<ContributorJournalEntry>();
     @Output() update: EventEmitter<ContributorJournalEntry> = new EventEmitter<ContributorJournalEntry>();
     @Output() delete: EventEmitter<ContributorJournalEntry> = new EventEmitter<ContributorJournalEntry>();

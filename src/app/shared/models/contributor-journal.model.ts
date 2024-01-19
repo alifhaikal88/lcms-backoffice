@@ -66,15 +66,9 @@ export const initStateContributorJournalRecordResult: ContributorJournalRecordSu
 };
 
 export const initContributorJournal: ContributorJournal = {
-    id: 0,
-    description: null,
-    title: null,
-    remarks: null,
-    referenceNo: null,
-    sourceNo: null,
-    startDate: null,
-    endDate: null,
-    requester: null,
+    description: "", endDate: undefined, referenceNo: "", remarks: "", requester: undefined, sourceNo: "",
+
+
     orderPriority: ContributorJournalPriority.LOW,
     orderType: ContributorJournalType.PREVENTIVE
 };

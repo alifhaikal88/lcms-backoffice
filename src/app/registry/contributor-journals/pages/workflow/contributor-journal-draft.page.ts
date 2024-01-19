@@ -15,7 +15,7 @@ import {
 } from '@app/registry/contributor-journals/store/contributor-journal.selector';
 import {untilDestroyed} from '@ngneat/until-destroy';
 import {toDate} from '@app/utils';
-import {environment} from '@env/environment';
+import {environment} from "@app/environments/environment";
 
 @Component({
     selector: 'fm-contributor-journal-draft-page',

@@ -33,7 +33,7 @@ export function formatDate(date, pattern: string = 'yyyy-MM-dd') {
     return angularFormatDate(date, pattern, 'en-US');
 }
 
-export function extractUseProperty(obj, propertyName) {
+export function extractUseProperty(obj:any, propertyName:any) {
     if (obj && obj.hasOwnProperty(propertyName)) {
         return obj[propertyName];
     } else {
@@ -59,7 +59,7 @@ export function validateFormFields(formGroup: FormGroup) {
     }
 }
 
-export function toDate(val: any): Date {
+export function toDate(val: any): Date | null {
     return (val) ? new Date(val) : null;
 }
 
