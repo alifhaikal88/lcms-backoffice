@@ -1,0 +1,29 @@
+<div class="flex h-screen">
+    <div class="w-full lg:w-4 h-full text-center px-6 py-6 flex flex-column justify-content-between">
+        <img [src]="'assets/layout/images/ltat_logo.png'" class=" mt-4" alt="diamond-layout" />
+
+        <div class="flex flex-column align-items-center gap-4" [formGroup]="loginForm">
+            <div class="mb-3">
+                <h2>Login to your account</h2>
+                <p>Forgot password? <a class="text-primary hover:underline cursor-pointer font-medium">Click here</a> to reset.</p>
+            </div>
+            <input pInputText id="username" placeholder="Username" formControlName="username" class="w-20rem"/>
+            <p-password  id="password" placeholder="Password" inputStyleClass="w-20rem" formControlName="password"></p-password>
+            <button pButton label="CONTINUE" type="button" class="w-20rem" (click)="login()"></button>
+        </div>
+
+        <p class="text-color-secondary font-semibold">A problem? <a class="text-primary hover:underline cursor-pointer font-medium">Click here</a> and let us help you.</p>
+    </div>
+    <div class="w-8 hidden lg:flex flex-column justify-content-between align-items-center px-6 py-6 bg-cover bg-norepeat" style="background-image: url('assets/demo/images/auth/bg-login.png')">
+        <div class="mt-auto mb-auto">
+            <span class="inline text-white text-7xl font-semibold" style="background-color: #ffcc00;">Access to your <br/>LCMS Account</span>
+            <!-- span class="inline text-white text-3xl mt-4" style="background-color: #ffcc00;">At LTAT, we strive towards becoming a world-class pension fund <br/>to realize the retirement aspirations of our members.
+                                                         </span -->
+        </div>
+        <div class="flex align-items-center gap-5">
+            <span class="text-white font-semibold">Our Members, Our Pride</span>
+            <!-- i class="pi pi-github text-3xl p-1 surface-overlay border-circle cursor-pointer"></i -->
+            <!-- i class="pi pi-twitter text-3xl p-1 surface-overlay border-circle cursor-pointer"></i -->
+        </div>
+    </div>
+</div>

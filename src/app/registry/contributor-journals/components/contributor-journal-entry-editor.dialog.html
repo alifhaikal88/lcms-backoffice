@@ -1,0 +1,53 @@
+<p-dialog #dlg
+          (onHide)="hide()"
+          (onShow)="show()"
+          [(visible)]="showDialog"
+          [blockScroll]="true"
+          [focusOnShow]="false"
+          [header]="isEdit? 'Edit Part' : 'Add Part'"
+          [modal]="true"
+          [style]="{width: '720px',height: '520px'}"
+          styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <form [formGroup]="editorForm">
+            <div class="formgrid grid">
+                <div class="field col-9">
+                    <label for="part">Part</label>
+                    <fm-part-autocomplete
+                        formControlName="part"
+                        [placeHolder]="'Please select'">
+                    </fm-part-autocomplete>
+                </div>
+                <div class="field col-3">
+                    <label for="quantity">Quantity</label>
+                    <p-inputNumber autofocus required
+                           formControlName="quantity"
+                           id="quantity"
+                            min="0"
+                            [minFractionDigits]="2"
+                            [maxFractionDigits]="2">
+                    </p-inputNumber>
+                </div>
+                <div class="field col-12">
+                    <label for="store">Store</label>
+                    <fm-part-store-autocomplete
+                        formControlName="store"
+                        [placeHolder]="'Please select'">
+                    </fm-part-store-autocomplete>
+                </div>
+            </div>
+        </form>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button (click)="hide()" class="p-button-text" icon="pi pi-times"
+                label="Cancel"
+                pButton
+                pRipple></button>
+        <button (click)="isEdit? updateEntry(): addEntry()" [label]="isEdit? 'Update':'Add'"
+                class="p-button-text"
+                icon="pi pi-check"
+                pButton
+                pRipple></button>
+    </ng-template>
+</p-dialog>

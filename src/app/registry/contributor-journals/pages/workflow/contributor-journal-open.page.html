@@ -1,0 +1,203 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card">
+            <div class="flex align-items-center justify-content-between">
+                <h5>Work Order : {{ ContributorJournalTask?.title }} </h5>
+                <div>
+                    <p-chip label="{{ContributorJournalTask?.flowState | flowStatePipe}}" styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-button
+                        icon="pi pi-print"
+                        styleClass="p-button-rounded p-button-text p-button-md"
+                        (click)="onShowMenu($event,printContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-ellipsis-v"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="onShowMenu($event,actionContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-times"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="back()">
+                    </p-button>
+                    <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
+                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+                </div>
+            </div>
+            <p-divider></p-divider>
+            <div class="formgrid grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Description</label>
+                    <p>{{ ContributorJournalTask?.document?.description }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Asset</label>
+                    <p>{{ ContributorJournalTask?.document?.asset?.serialNo }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Requester</label>
+                    <p>{{ ContributorJournalTask?.document?.requester?.name}}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Assignee</label>
+                    <p>{{ ContributorJournalTask?.document?.assignee?.name}}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Type</label>
+                    <p>{{ ContributorJournalTask?.document?.orderType}}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Priority</label>
+                    <p>{{ ContributorJournalTask?.document?.orderPriority}}</p>
+                </div>
+            </div>
+            <div class="p-card-footer flex justify-content-end flex-wrap">
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <p-tabView>
+            <p-tabPanel header="Progress">
+                <ng-template ngFor let-thread let-i="index" [ngForOf]="ContributorJournalThreads$|async">
+                    <div class="col-12">
+                       <p>{{thread?.poster?.name}} on {{thread?.postedDate | date: 'yyyy-MM-dd hh:mm:ss'}}</p>
+                       <span>{{thread?.comments}}</span>
+                   </div>
+                </ng-template>
+            </p-tabPanel>
+            <p-tabPanel header="Materials">
+                <p-table
+                    #dt
+                    [showCurrentPageReport]="true"
+                    [value]="(ContributorJournalMaterials$|async)"
+                    dataKey="id">
+                    <ng-template pTemplate="caption">
+                        <div class="flex align-items-center justify-content-between">
+                            <h5 class="m-0">Parts</h5>
+                            <button (click)="addMaterial()"
+                            icon="pi pi-plus"
+                            label="Add"
+                            pButton pRipple></button>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-4 text-left">Part</th>
+                            <th class="col-4 text-left">Store</th>
+                            <th class="col-2 text-right">Quantity</th>
+                            <th class="col-2 text-center">Action</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body">
+                        <tr>
+                            <td class="text-left">
+                                {{  rowData?.part?.partNo }} {{ rowData?.part?.description }}
+                            </td>
+                            <td class="text-left">
+                                {{  rowData?.store?.storeNo }} {{ rowData?.store?.description }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.quantity }}
+                            </td>
+                            <td class="text-center">
+                                <p-button pRipple
+                                          class="ml-1"
+                                          [pTooltip]="'Edit'"
+                                          [icon]="'pi pi-pencil'"
+                                          (click)="editItem(rowData)">
+                                </p-button>
+                                <p-button pRipple
+                                          class="ml-1"
+                                          [pTooltip]="'View'"
+                                          [icon]="'pi pi-trash'"
+                                          (click)="onDeleteItem(rowData)">
+                                </p-button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </p-tabPanel>
+            <p-tabPanel header="Photos">
+                <p-galleria #galleria [containerStyle]="{'max-width': '520px'}" [numVisible]="5"
+                            [(activeIndex)]="_activeIndex"
+                            [circular]="true" [showItemNavigators]="true" [showThumbnails]="false">
+                    <ng-template pTemplate="item" let-item>
+                        <img [src]="item" style="width: 100%; height:200px"/>
+                    </ng-template>
+                </p-galleria>
+            </p-tabPanel>
+            <p-tabPanel header="Attachments">
+            </p-tabPanel>
+        </p-tabView>
+    </div>
+</div>
+
+
+
+
+<!-- div>
+    <div left>
+        <button (click)="goBack()" [disabled]="(isPageDirty$ | async)" icon="fa fa-arrow-left"
+                label="Kembali" pButton type="button"></button>
+        <button (click)="updateContributorJournal()" [disabled]="!mainForm.valid" icon="fa fa-edit"
+                label="Kemaskini" pButton type="button"></button>
+        <button (click)="completeTask()" [disabled]="!mainForm.valid || mainForm.dirty || (isPageDirty$ | async)"
+                class="ui-button-success" icon="fa fa-save"
+                label="Daftar"
+                pButton type="button"></button>
+    </div>
+    <div right>
+        <button (click)="showAboutDialog()" class="ui-button-info" icon="fa fa-flag"
+                label="Perihal" pButton type="button"></button>
+        <button (click)="showRemoveDialog()" class="ui-button-danger" icon="fa fa-trash"
+                label="Hapus" pButton type="button"></button>
+    </div>
+</div -->
+
+<fm-about-dialog
+    (onClose)="hideAboutDialog()"
+    [displayAboutDialog]="displayAboutDialog"
+    [flowData]="ContributorJournal?.flowData">
+</fm-about-dialog>
+
+<fm-contributor-journal-editor-dialog
+    (hideDialog)="hideEditorDialog()"
+    [showDialog]="displayEditorDialog"
+    [ContributorJournal]="ContributorJournal"
+    (update)="onUpdate($event)">
+</fm-contributor-journal-editor-dialog>
+
+<fm-contributor-journal-thread-poster-dialog
+    (hideDialog)="hideThreadPosterDialog()"
+    [showDialog]="displayThreadPosterDialog"
+    [ContributorJournal]="ContributorJournal"
+    (post)="onPost($event)">
+</fm-contributor-journal-thread-poster-dialog>
+
+<fm-contributor-journal-assigner-dialog
+    (hideDialog)="hideAssignerDialog()"
+    [showDialog]="displayAssignerDialog"
+    [contributorJournal]="ContributorJournal"
+    (assign)="onAssign($event)">
+</fm-contributor-journal-assigner-dialog>
+
+<fm-contributor-journal-material-editor-dialog
+    (add)="onAddMaterial($event)"
+    (delete)="onDeleteMaterial($event)"
+    (hideDialog)="hideMaterialEditor()"
+    (update)="onUpdateMaterial($event)"
+    [ContributorJournal]="ContributorJournal"
+    [ContributorJournalMaterial]="selectedMaterial"
+    [showDialog]="displayMaterialEditorDialog">
+</fm-contributor-journal-material-editor-dialog>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

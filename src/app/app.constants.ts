@@ -1,0 +1,9 @@
+export const TOKEN_AUTH_USERNAME = 'ltat-lcms-backoffice-client';
+export const TOKEN_AUTH_PASSWORD = 'ep898uPazVh7Pcv7';
+
+export const AUTH_STAFF = 'lcms-platform-auth-staff';
+export const TOKEN_NAME = 'lcms-platform-token';
+export const LIMIT = 10;
+export const LIMIT_50 = 50;
+export const TODAY = new Date();
+

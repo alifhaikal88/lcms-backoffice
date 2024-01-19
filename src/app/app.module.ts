@@ -1,0 +1,45 @@
+import {NgModule} from '@angular/core';
+import {HashLocationStrategy, LocationStrategy} from '@angular/common';
+import {AppComponent} from './app.component';
+import {AppLayoutModule} from './layout/app.layout.module';
+import {HTTP_INTERCEPTORS, HttpClientModule} from "@angular/common/http";
+import {LoaderInterceptor} from "src/app/shared/interceptors/loader.interceptor";
+import {JwtHttpInterceptor} from "src/app/shared/interceptors/jwt-http.interceptor";
+import {SharedModule} from "@app/shared/shared.module";
+import {CoreModule} from "@app/core/core.module";
+import {AppRoutes} from "@app/app.routes";
+import {LoginPage} from "@app/auth/login.page";
+import {CommonModule} from "@app/common/common.module";
+import {BrowserModule} from "@angular/platform-browser";
+import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
+import {RouterModule} from "@angular/router";
+import {RegistryModule} from "@app/registry/registry.module";
+
+@NgModule({
+    declarations: [
+        AppComponent,
+        LoginPage,
+    ],
+    imports: [
+        BrowserModule,
+        BrowserAnimationsModule,
+        RouterModule,
+        HttpClientModule,
+        AppRoutes,
+        AppLayoutModule,
+
+        // app modules
+        CoreModule,
+        SharedModule,
+        CommonModule,
+        RegistryModule,
+    ],
+    providers: [
+        {provide: LocationStrategy, useClass: HashLocationStrategy},
+        {provide: HTTP_INTERCEPTORS, useClass: JwtHttpInterceptor, multi: true},
+        {provide: HTTP_INTERCEPTORS, useClass: LoaderInterceptor, multi: true},
+    ],
+    bootstrap: [AppComponent]
+})
+export class AppModule {
+}

@@ -1,0 +1,111 @@
+<div>
+    <form (keyup.enter)="search()"
+          (keyup.escape)="resetSearchForm()"
+          [formGroup]="searchForm">
+        <div>
+                <label for="filter">Carian</label>
+                <input #filterRef
+                       formControlName="filter"
+                       id="filter"
+                       name="filter"
+                       pInputText
+                       placeholder="No rujukan, No Baucer, Keterangan"
+                       type="text">
+                <label for="filter">Status</label>
+                <fm-flow-state-select
+                    #flowstate
+                    formControlName="flowState">
+                </fm-flow-state-select>
+                <label for="fromDate">Dari</label>
+                <p-calendar [showIcon]="true"
+                            dateFormat="ddmmyy"
+                            formControlName="fromDate"
+                            id="fromDate"></p-calendar>
+                <label for="toDate">Hingga</label>
+                <p-calendar [showIcon]="true"
+                            dateFormat="ddmmyy"
+                            formControlName="toDate"
+                            id="toDate"></p-calendar>
+        </div>
+    </form>
+    <div>
+        <button (click)="search()"
+                icon="fa fa-search"
+                label="Cari"
+                pButton
+                type="button">
+        </button>
+        <button (click)="resetSearchForm()"
+                icon="fa fa-undo"
+                label="Reset"
+                pButton
+                type="button">
+        </button>
+    </div>
+</div>
+
+<div>
+    <p-table #tbl
+             (onLazyLoad)="loadData($event)"
+             (onRowSelect)="view($event)"
+             [dataKey]="'id'"
+             [columns]="selectedColumns"
+             [autoLayout]="true"
+             [lazy]="true"
+             [lazyLoadOnInit]="false"
+             [paginator]="true"
+             [rows]="30"
+             [rowTrackBy]="trackByFn"
+             [stateKey]="PAGE_NAME"
+             [stateStorage]="'session'"
+             [selectionMode]="'single'"
+             [totalRecords]="totalRecords"
+             [value]="(ContributorJournalRecordResult$ | async)?.data">
+        <ng-template pTemplate="caption">
+            <div style="text-align:left">
+                <p-multiSelect [options]="cols" [(ngModel)]="selectedColumns" optionLabel="header"
+                               [filter]="false"
+                               (onChange)="updateSelectedColumns($event)"
+                               selectedItemsLabel="{0} lajur dipilih" [style]="{minWidth: '200px'}"
+                               defaultLabel="Pilih lajur"></p-multiSelect>
+            </div>
+        </ng-template>
+        <ng-template let-columns pTemplate="header">
+            <tr>
+                <th *ngFor="let col of columns" [ngClass]="col.style.class">{{col.header}}</th>
+            </tr>
+        </ng-template>
+        <ng-template let-rowData pTemplate="body" let-columns="columns">
+            <tr [pSelectableRow]="rowData" >
+                <td *ngFor="let col of columns" [ngSwitch]="col.format">
+                    <div *ngSwitchCase="'date'">
+                        {{ rowData[col.field] | date: 'dd/MM/yyyy' }}
+                    </div>
+                    <div *ngSwitchCase="'decimal'" style="text-align: right">
+                        {{ rowData[col.field] | number: '1.2'}}
+                    </div>
+                    <div *ngSwitchCase="'flowStatePipe'">
+                        {{ rowData[col.field] | flowStatePipe }}
+                    </div>
+                    <div *ngSwitchDefault>
+                        {{rowData | nestedField:col }}
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template let-columns pTemplate="emptymessage">
+            <tr>
+                <td [attr.colspan]="columns.length">
+                    Tiada rekod
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template let-columns pTemplate="summary">
+                        <span class="right">
+                        Showing {{totalRecords < 1 ? 0 : tbl.first + 1}} to
+                            {{totalRecords > 0 ? ((tbl.rows + tbl.first) <= totalRecords ? (tbl.rows + tbl.first) :
+                            totalRecords) : 0}} of {{totalRecords ? totalRecords : 0}} records
+                        </span>
+        </ng-template>
+    </p-table>
+</div>

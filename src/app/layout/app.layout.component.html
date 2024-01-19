@@ -1,0 +1,14 @@
+<div class="layout-wrapper" [ngClass]="containerClass" [class]="sidebarClass">
+    <div class="layout-content-wrapper">
+        <lcms-topbar></lcms-topbar>
+        <div class="layout-content">
+            <lcms-breadcrumb></lcms-breadcrumb>
+            <router-outlet></router-outlet>
+        </div>
+        <lcms-footer></lcms-footer>
+    </div>
+    <lcms-config></lcms-config>
+    <lcms-search></lcms-search>
+    <lcms-rightmenu></lcms-rightmenu>
+    <div class="layout-mask"></div>
+</div>

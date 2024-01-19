@@ -1,0 +1,29 @@
+<div>
+    <div left>
+        <button (click)="goBack()" icon="fa fa-arrow-left" label="Kembali"
+                pButton type="button"></button>
+        <button
+            (click)="printContributorJournal()"
+            [label]="'Cetak Baucer'"
+            icon="fa fa-print"
+            pButton
+            type="button"></button>
+    </div>
+    <div right>
+        <button (click)="showAboutDialog()" class="ui-button-info" icon="fa fa-flag"
+                label="Perihal" pButton type="button"></button>
+    </div>
+</div>
+<div>
+    <div>
+            <label>Keterangan</label>
+            <span>{{ContributorJournal?.description}}</span>
+    </div>
+</div>
+
+
+<fm-about-dialog
+    (onClose)="hideAboutDialog()"
+    [displayAboutDialog]="displayAboutDialog"
+    [flowData]="ContributorJournal?.flowData">
+</fm-about-dialog>

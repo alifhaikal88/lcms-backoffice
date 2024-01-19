@@ -1,0 +1,99 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card">
+            <form [formGroup]="searchForm">
+                <div class="p-fluid">
+                    <h5>Filter</h5>
+                    <div class="field">
+                        <div class="formgrid grid">
+                            <div class="field col">
+                                <label for="filter">Keyword</label>
+                                <input autofocus formControlName="keyword" id="filter" pInputText type="text"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div class="p-card-footer flex justify-content-end flex-wrap">
+                <button pRipple pButton
+                        label="Reset"
+                        type="button"
+                        class="mr-1"
+                        (click)="reset()">
+                </button>
+                <button pRipple pButton
+                        label="Search"
+                        type="button"
+                        class="ml-2"
+                        (click)="search()">
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card">
+            <p-table
+                #dt
+                dataKey="id"
+                [value]="(contributors$|async)?.data || []"
+                [totalRecords]="(contributors$|async)?.totalSize || 0"
+                [paginator]="true"
+                [rows]="10"
+                [lazy]="true"
+                (onLazyLoad)="loadContributors($event)"
+                [globalFilterFields]="['contributorNo']"
+                [rowHover]="true"
+                [showCurrentPageReport]="true"
+                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                <ng-template pTemplate="caption">
+                    <div class="flex align-items-center justify-content-between">
+                        <h5 class="m-0">Contributors</h5>
+                        <!-- button (click)="draft()" icon="pi pi-plus" label="New" pButton pRipple></button -->
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-1 text-left">Contributor No</th>
+                        <th class="col-3 text-left">Name</th>
+                        <th class="col-1 text-center">Status</th>
+                        <th class="col-2 text-center">Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData>
+                    <tr>
+                        <td class="text-left">
+                            {{ rowData?.contributorNo }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.name }}
+                        </td>
+                        <td class="text-center">
+                            <p-button pRipple
+                                      class="ml-1"
+                                      [pTooltip]="'View'"
+                                      [icon]="'pi pi-eye'"
+                                      (click)="view(rowData)">
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        {{ (contributors$|async)?.totalSize }}
+                         contributor.
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
+
