@@ -18,7 +18,7 @@ const routes: Routes = [
         children: [
             {path: 'common', loadChildren: () => import('./common/common.module').then(m => m.CommonModule)},
             {path: 'registry', loadChildren: () => import('./registry/registry.module').then(m => m.RegistryModule)},
-            // {path: 'receivable', loadChildren: () => import('./receivable/receivable.module').then(m => m.RegistryModule)},
+            // {path: 'receivable', loadChildren: () => import('./receivable/receivable.module').then(m => m.WithdrawalModule)},
             // {path: 'withdrawal', loadChildren: () => import('./withdrawal/withdrawal.module').then(m => m.WithdrawalModule)},
             {
                 path: 'profile',

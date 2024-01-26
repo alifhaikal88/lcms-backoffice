@@ -14,6 +14,8 @@ import {BrowserModule} from "@angular/platform-browser";
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 import {RouterModule} from "@angular/router";
 import {RegistryModule} from "@app/registry/registry.module";
+import {WithdrawalModule} from "@app/withdrawal/withdrawal.module";
+import {ReceivableModule} from "@app/receivable/receivable.module";
 
 @NgModule({
     declarations: [
@@ -21,18 +23,21 @@ import {RegistryModule} from "@app/registry/registry.module";
         LoginPage,
     ],
     imports: [
+        // angular modules
         BrowserModule,
         BrowserAnimationsModule,
         RouterModule,
         HttpClientModule,
-        AppRoutes,
-        AppLayoutModule,
 
         // app modules
+        AppRoutes,
+        AppLayoutModule,
         CoreModule,
         SharedModule,
         CommonModule,
         RegistryModule,
+        WithdrawalModule,
+        ReceivableModule,
     ],
     providers: [
         {provide: LocationStrategy, useClass: HashLocationStrategy},
