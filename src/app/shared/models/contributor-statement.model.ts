@@ -11,13 +11,13 @@ export interface ContributorStatementResult {
     page: number;
 }
 
-export const initContributorStatementState: ContributorStatement = {
+export const initContributorStatement: ContributorStatement = {
     totalAmount: 0,
     contributionCode: null,
 };
 
-export const initContributorStatementsState: ContributorStatement[] = [];
+export const initContributorStatements: ContributorStatement[] = [];
 
-export const initContributorStatementResultState: ContributorStatementResult = {
+export const initContributorStatementResult: ContributorStatementResult = {
     data: [], totalSize: 0, page: 0
 };

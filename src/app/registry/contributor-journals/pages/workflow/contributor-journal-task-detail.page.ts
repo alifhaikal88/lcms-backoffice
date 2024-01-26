@@ -9,26 +9,28 @@ import {ContributorJournalTaskSummary} from '@app/shared/models/contributor-jour
 import {findContributorJournalTaskByTaskIdAction} from '@app/registry/contributor-journals/store/contributor-journal.action';
 
 @Component({
-    selector: 'fm-contributor-journal-task-detail-page',
+    selector: 'lcms-contributor-journal-task-detail-page',
     template: `
-        <fm-contributor-journal-workflow-page
-            [ContributorJournalTask]="ContributorJournalTask$ | async">
-        </fm-contributor-journal-workflow-page>
+        <lcms-contributor-journal-workflow-page
+            [contributorJournalTask]="contributorJournalTask$ | async">
+        </lcms-contributor-journal-workflow-page>
     `
 })
 
 export class ContributorJournalTaskDetailPage implements OnInit {
-    ContributorJournalTask$: Observable<ContributorJournalTaskSummary>;
+    contributorJournalTask$: Observable<ContributorJournalTaskSummary>;
 
     constructor(public route: ActivatedRoute,
                 public store: Store<AppState>) {
-        this.ContributorJournalTask$ = this.store.pipe(select(selectContributorJournalTask), skip(1));
+        this.contributorJournalTask$ = this.store.pipe(select(selectContributorJournalTask), skip(1));
     }
 
     ngOnInit(): void {
-        this.route.params.subscribe((params: { taskId: string }) => {
-            console.log(`taskId ${params.taskId}`);
-            this.store.dispatch(findContributorJournalTaskByTaskIdAction({taskId: params.taskId}));
+        this.route.params.subscribe((params) => {
+            const taskId = params['taskId'];
+            console.log(`taskId ${taskId}`);
+
+            this.store.dispatch(findContributorJournalTaskByTaskIdAction({taskId: taskId}));
         });
     }
 }

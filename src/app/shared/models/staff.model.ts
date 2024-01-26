@@ -19,15 +19,15 @@ export interface StaffResult {
 }
 
 
-export const initStaffsState: Staff[] = [];
+export const initStaffs: Staff[] = [];
 
-export const initStaffResultState: StaffResult = {
+export const initStaffResult: StaffResult = {
     data: [],
     totalSize: 0,
     page: 0
 };
 
-export const initStaffState: Staff = {
+export const initStaff: Staff = {
     email: "",
     name: "",
     realName: "",

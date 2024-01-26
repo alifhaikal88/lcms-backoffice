@@ -1,3 +1,6 @@
+
+
+
 <div>
     <div left>
         <button (click)="goBack()" icon="fa fa-arrow-left" label="Kembali"
@@ -10,17 +13,17 @@
 
     <form [formGroup]="mainForm">
         <div>
-                <label class="required">Keterangan</label>
-                <span class="md-inputfield">
-                    <textarea #descRef
-                              [autoResize]="true"
-                              [cols]="70"
-                              [rows]="2"
-                              formControlName="description"
-                              pInputTextarea>
-                        </textarea>
-                    </span>
+            <label class="required">Keterangan</label>
+            <span class="md-inputfield">
+                <textarea #descRef
+                          [autoResize]="true"
+                          [cols]="70"
+                          [rows]="2"
+                          formControlName="description"
+                          pInputTextarea>
+                    </textarea>
+                </span>
         </div>
     </form>
 
-<p-confirmDialog header="Pengesahan" icon="pi pi-exclamation-triangle" width="425"></p-confirmDialog>
+<p-confirmDialog header="Verification" icon="pi pi-exclamation-triangle" width="425"></p-confirmDialog>

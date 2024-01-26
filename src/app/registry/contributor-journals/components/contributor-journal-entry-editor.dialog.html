@@ -4,37 +4,32 @@
           [(visible)]="showDialog"
           [blockScroll]="true"
           [focusOnShow]="false"
-          [header]="isEdit? 'Edit Part' : 'Add Part'"
+          [header]="isEdit? 'Edit Entry' : 'Add Entry'"
           [modal]="true"
           [style]="{width: '720px',height: '520px'}"
           styleClass="p-fluid">
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">
             <div class="formgrid grid">
-                <div class="field col-9">
-                    <label for="part">Part</label>
-                    <fm-part-autocomplete
-                        formControlName="part"
-                        [placeHolder]="'Please select'">
-                    </fm-part-autocomplete>
-                </div>
-                <div class="field col-3">
-                    <label for="quantity">Quantity</label>
-                    <p-inputNumber autofocus required
-                           formControlName="quantity"
-                           id="quantity"
-                            min="0"
-                            [minFractionDigits]="2"
-                            [maxFractionDigits]="2">
+                <div class="field col-12">
+                    <label for="debit">Debit</label>
+                    <p-inputNumber autofocus
+                        formControlName="debit"
+                        id="debit"
+                        [minFractionDigits]="2"
+                        [maxFractionDigits]="2">
                     </p-inputNumber>
                 </div>
                 <div class="field col-12">
-                    <label for="store">Store</label>
-                    <fm-part-store-autocomplete
-                        formControlName="store"
-                        [placeHolder]="'Please select'">
-                    </fm-part-store-autocomplete>
+                    <label for="credit">Credit</label>
+                    <p-inputNumber autofocus
+                        formControlName="credit"
+                        id="credit"
+                        [minFractionDigits]="2"
+                        [maxFractionDigits]="2">
+                    </p-inputNumber>
                 </div>
+                <div class="field col-12"></div>
             </div>
         </form>
     </ng-template>

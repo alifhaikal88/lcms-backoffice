@@ -16,14 +16,14 @@ import {findRecordContributorJournalsAction} from "@app/registry/contributor-jou
 
 @UntilDestroy()
 @Component({
-    selector: 'fm-contributor-journal-record-list-page',
+    selector: 'lcms-contributor-journal-record-list-page',
     templateUrl: './contributor-journal-record-list.page.html',
 })
 export class ContributorJournalRecordListPage implements OnInit, OnDestroy {
 
-    @ViewChild('filterRef') filterElm: ElementRef;
+    @ViewChild('filterRef') filterElm!: ElementRef;
     title = 'Search';
-    ContributorJournalRecordResult$: Observable<ContributorJournalRecordSummaryResult>;
+    contributorJournalRecordResult$!: Observable<ContributorJournalRecordSummaryResult>;
     searchForm: FormGroup;
     totalRecords = 0;
     hasSearch: boolean = false;
@@ -43,12 +43,17 @@ export class ContributorJournalRecordListPage implements OnInit, OnDestroy {
                 public fb: FormBuilder,
                 public store: Store<ContributorJournalState>,
                 public router: Router) {
+        this.searchForm = this.fb.group({
+            filter: [''],
+            flowState: [null],
+            fromDate: [new Date(new Date().getFullYear(), 0)],
+            toDate: [new Date()],
+        });
     }
 
     ngOnInit() {
-        this.createForm();
-        this.ContributorJournalRecordResult$ = this.store.pipe(select(selectContributorJournalRecordResult));
-        this.ContributorJournalRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
+        this.contributorJournalRecordResult$ = this.store.pipe(select(selectContributorJournalRecordResult));
+        this.contributorJournalRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
 
         this.hasSearch = false;
         this._selectedCol.push(...this.cols.filter(f => f.field == 'referenceNo'));
@@ -64,34 +69,25 @@ export class ContributorJournalRecordListPage implements OnInit, OnDestroy {
         this._selectedCol = this.cols.filter(col => val.includes(col));
     }
 
-    updateSelectedColumns($event) {
+    updateSelectedColumns($event:any) {
     }
 
     ngAfterViewInit() {
         this.focusOnInput();
     }
 
-    private createForm() {
-        this.searchForm = this.fb.group({
-            filter: [''],
-            flowState: [null],
-            fromDate: [new Date(new Date().getFullYear(), 0)],
-            toDate: [new Date()],
-
-        });
-    }
-
-    view(evt) {
+    view(evt:any) {
         this.router.navigate(['/registry/contributor-journal-records/history', evt.data.referenceNo]);
     }
 
     search() {
         this.store.dispatch(findRecordContributorJournalsAction({
-            filter: this.searchForm.get('filter').value,
+            filter: this.searchForm.controls['filter'].value,
+            flowState: this.searchForm.controls['flowState'].value,
+            fromDate: this.searchForm.controls['fromDate'].value,
+            toDate: this.searchForm.controls['toDate'].value,
+
             page: 1,
-            flowState: this.searchForm.get('flowState').value,
-            fromDate: this.searchForm.value.fromDate,
-            toDate: this.searchForm.value.toDate
         }));
         // this.hasSearch = true;
     }
@@ -114,12 +110,11 @@ export class ContributorJournalRecordListPage implements OnInit, OnDestroy {
     //     }, 0);
     // }
 
-
     focusOnInput() {
         this.filterElm.nativeElement.focus();
     }
 
-    trackByFn(index, item: ContributorJournalRecordSummary) {
+    trackByFn(index:any, item: ContributorJournalRecordSummary) {
         return item.id;
     };
 

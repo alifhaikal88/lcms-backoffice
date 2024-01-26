@@ -1,0 +1,267 @@
+<p-dialog header="About"
+          [closeOnEscape]="true"
+          [(visible)]="display"
+          [responsive]="true"
+          [focusOnShow]="false"
+          [modal]="true"
+          (onShow)="onShow()"
+          (onHide)="onHide()"
+          [style]="{width: '600px'}"
+          [contentStyle]="{'overflow':'visible'}">
+    <ng-container>
+        <p-tabView>
+            <p-tabPanel header="Penyedia" leftIcon="fa fa-user" *ngIf="flowData.drafter && showDrafter">
+                <div class="ui-g ui-fluid">
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Nama</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.drafter}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Jawatan</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.drafterPosition}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Tarikh</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.draftedDate | date:'dd/MM/yy hh:mm a'}}
+                        </div>
+                    </div>
+                </div>
+            </p-tabPanel>
+            <p-tabPanel header="Pemohon" leftIcon="fa fa-user" *ngIf="flowData.preparer">
+                <div class="ui-g ui-fluid">
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Nama</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.preparer}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Jawatan</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.preparerPosition}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Tarikh</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.preparedDate | date:'dd/MM/yy hh:mm a'}}
+                        </div>
+                    </div>
+                </div>
+            </p-tabPanel>
+            <p-tabPanel header="Penyemak" leftIcon="fa fa-user" *ngIf="flowData.requester">
+                <div class="ui-g ui-fluid">
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Nama</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.requester}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Jawatan</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.requesterPosition}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Tarikh</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.requestedDate | date:'dd/MM/yy hh:mm a'}}
+                        </div>
+                    </div>
+                </div>
+            </p-tabPanel>
+            <p-tabPanel header="Penghantar" leftIcon="fa fa-user" *ngIf="flowData.registerer">
+                <div class="ui-g ui-fluid">
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Nama</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.registerer}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Jawatan</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.registererPosition}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Tarikh</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.registeredDate | date:'dd/MM/yy hh:mm a'}}
+                        </div>
+                    </div>
+                </div>
+            </p-tabPanel>
+            <p-tabPanel header="Pemeriksa" leftIcon="fa fa-user" *ngIf="flowData.checker">
+                <div class="ui-g ui-fluid">
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Nama</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.checker}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Jawatan</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.checkerPosition}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Tarikh</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.checkedDate | date:'dd/MM/yy hh:mm a'}}
+                        </div>
+                    </div>
+                </div>
+            </p-tabPanel>
+            <p-tabPanel header="Pengesah" leftIcon="fa fa-user" *ngIf="flowData.verifier">
+                <div class="ui-g ui-fluid">
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Nama</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.verifier}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Jawatan</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.verifierPosition}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Tarikh</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.verifiedDate | date:'dd/MM/yy hh:mm a'}}
+                        </div>
+                    </div>
+                </div>
+            </p-tabPanel>
+            <p-tabPanel header="Pelulus" leftIcon="fa fa-user" *ngIf="flowData.approver">
+                <div class="ui-g ui-fluid">
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Nama</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.approver}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Jawatan</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.approverPosition}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Tarikh</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.approvedDate | date:'dd/MM/yy hh:mm a'}}
+                        </div>
+                    </div>
+                </div>
+            </p-tabPanel>
+            <p-tabPanel header="Pengesah" leftIcon="fa fa-user" *ngIf="flowData.approver">
+                <div class="ui-g ui-fluid">
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Nama</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.approver}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Jawatan</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.approverPosition}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Tarikh</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.approvedDate | date:'dd/MM/yy hh:mm a'}}
+                        </div>
+                    </div>
+                </div>
+            </p-tabPanel>
+            <p-tabPanel header="Dibatal Oleh" leftIcon="fa fa-user" *ngIf="flowData.canceller">
+                <div class="ui-g ui-fluid">
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Nama</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.canceller}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Jawatan</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.cancellerPosition}}
+                        </div>
+                    </div>
+                    <div class="ui-g-12">
+                        <div class="ui-g-4">
+                            <label>Tarikh</label>
+                        </div>
+                        <div class="ui-g-8">
+                            {{flowData.cancelledDate | date:'dd/MM/yy hh:mm a'}}
+                        </div>
+                    </div>
+                </div>
+            </p-tabPanel>
+        </p-tabView>
+    </ng-container>
+</p-dialog>

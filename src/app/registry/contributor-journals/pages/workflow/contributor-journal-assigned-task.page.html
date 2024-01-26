@@ -12,8 +12,8 @@
                  [lazy]="true"
                  [paginator]="true"
                  [rows]="30"
-                 [totalRecords]="(ContributorJournalAssignedTaskResult$ | async)?.totalSize"
-                 [value]="(ContributorJournalAssignedTaskResult$ | async)?.data">
+                 [totalRecords]="(contributorJournalAssignedTaskResult$ | async)?.totalSize || 0"
+                 [value]="(contributorJournalAssignedTaskResult$ | async)?.data || []">
             <ng-template let-columns pTemplate="header">
                 <tr>
                     <th class="col-1 text-left">WO</th>
@@ -67,13 +67,14 @@
             <ng-template pTemplate="summary">
                 <div class="p-d-flex p-ai-center p-jc-between">
                     In total there are
-                    {{ (ContributorJournalAssignedTaskResult$|async).totalSize }} assigned tasks
+                    {{ (contributorJournalAssignedTaskResult$|async)?.totalSize || 0}} assigned tasks
                 </div>
             </ng-template>
         </p-table>
         </div>
     </div>
 </div>
+
 
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
 <p-toast></p-toast>

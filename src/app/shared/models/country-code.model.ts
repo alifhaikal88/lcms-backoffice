@@ -11,14 +11,14 @@ export interface CountryCodeResult {
     page: number;
 }
 
-export const initCountryCodeState: CountryCode = {
+export const initCountryCode: CountryCode = {
     id: null,
     code: "",
     description: "",
 };
 
-export const initCountryCodesState: CountryCode[] = [];
+export const initCountryCodes: CountryCode[] = [];
 
-export const initCountryCodeResultState: CountryCodeResult = {
+export const initCountryCodeResult: CountryCodeResult = {
     data: [], totalSize: 0, page: 0
 };

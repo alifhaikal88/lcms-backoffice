@@ -11,14 +11,14 @@ export interface UnitCodeResult {
     page: number;
 }
 
-export const initUnitCodeState: UnitCode = {
+export const initUnitCode: UnitCode = {
     id: null,
     code: "",
     description: "",
 };
 
-export const initUnitCodesState: UnitCode[] = [];
+export const initUnitCodes: UnitCode[] = [];
 
-export const initUnitCodeResultState: UnitCodeResult = {
+export const initUnitCodeResult: UnitCodeResult = {
     data: [], totalSize: 0, page: 0
 };

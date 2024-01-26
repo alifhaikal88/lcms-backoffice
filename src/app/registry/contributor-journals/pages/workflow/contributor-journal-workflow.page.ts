@@ -18,67 +18,50 @@ import {
     resetContributorJournalAction,
     loadContributorJournalAction
 } from '@app/registry/contributor-journals/store/contributor-journal.action';
-import {ContributorJournalOpenPage} from '@app/registry/contributor-journals/pages/workflow/contributor-journal-open.page';
-import {ContributorJournalExecutePage} from '@app/registry/contributor-journals/pages/workflow/contributor-journal-execute.page';
 
 @Component({
-    selector: 'fm-contributor-journal-workflow-page',
+    selector: 'lcms-contributor-journal-workflow-page',
     templateUrl: './contributor-journal-workflow.page.html'
 })
 export class ContributorJournalWorkflowPage implements OnDestroy, OnChanges {
 
-    @ViewChild('taskPanel', {read: ViewContainerRef})
-    taskPanel: ViewContainerRef;
-    componentRef: ComponentRef<any>;
-    @Input() ContributorJournalTask: ContributorJournalTaskSummary;
+    @ViewChild('taskPanel', {read: ViewContainerRef}) taskPanel!: ViewContainerRef;
+    @Input() contributorJournalTask!: ContributorJournalTaskSummary | null;
+    componentRef!: ComponentRef<any>;
 
     constructor(private viewContainerRef: ViewContainerRef,
                 public store: Store<ContributorJournalState>) {
     }
 
     ngOnChanges(changes: { [propName: string]: SimpleChange }) {
-        const change = changes.ContributorJournalTask as SimpleChange;
+        const change = changes['contributorJournalTask'] as SimpleChange;
         if (change && change.firstChange) {
-            console.log(this.ContributorJournalTask);
-            if (this.ContributorJournalTask && this.ContributorJournalTask.flowState !== null) {
+            console.log(this.contributorJournalTask);
+            if (this.contributorJournalTask && this.contributorJournalTask?.flowState !== null) {
                 if (this.componentRef) {
                     this.componentRef.destroy();
                 }
-
                 // if (flowState === FlowState.QUERIED) {
                 //     flowState = this.ContributorJournalTask.document.queryFlowState;
                 // }
 
-                if (this.ContributorJournalTask.flowState === FlowState.DRAFTED) {
+                if (this.contributorJournalTask?.flowState === FlowState.DRAFTED) {
                     this.componentRef = this.viewContainerRef.createComponent(ContributorJournalDraftPage);
-                } else if (this.ContributorJournalTask.flowState === FlowState.OPENED) {
-                    this.componentRef = this.viewContainerRef.createComponent(ContributorJournalOpenPage);
-                } else if (this.ContributorJournalTask.flowState === FlowState.EXECUTED) {
-                    this.componentRef = this.viewContainerRef.createComponent(ContributorJournalExecutePage);
-                    // } else if (flowState === FlowState.REGISTERED) {
-                    //     componentFactory = this.cfr.resolveComponentFactory(ContributorJournalRegisterPage);
-                    // } else if (flowState === FlowState.CHECKED) {
-                    //     componentFactory = this.cfr.resolveComponentFactory(ContributorJournalCheckPage);
-                    // } else if (flowState === FlowState.VERIFIED) {
-                    //     componentFactory = this.cfr.resolveComponentFactory(ContributorJournalVerifyPage);
                 }
                 // this.componentRef.changeDetectorRef.detectChanges();
                 // this.componentRef.instance.ContributorJournalTask = this.ContributorJournalTask;
                 // this.store.dispatch(loadContributorJournalAction(this.ContributorJournalTask.document));
             }
         } else {
-            if (this.ContributorJournalTask.flowState === FlowState.NEW) {
+            if (this.contributorJournalTask?.flowState === FlowState.NEW) {
                 this.componentRef = this.viewContainerRef.createComponent(ContributorJournalNewPage);
-            } else if (this.ContributorJournalTask.flowState === FlowState.DRAFTED) {
+            } else if (this.contributorJournalTask?.flowState === FlowState.DRAFTED) {
                 this.componentRef = this.viewContainerRef.createComponent(ContributorJournalDraftPage);
-            } else if (this.ContributorJournalTask.flowState === FlowState.OPENED) {
-                this.componentRef = this.viewContainerRef.createComponent(ContributorJournalOpenPage);
-            } else if (this.ContributorJournalTask.flowState === FlowState.EXECUTED) {
-                this.componentRef = this.viewContainerRef.createComponent(ContributorJournalExecutePage);
-
             }
-            this.componentRef.instance.ContributorJournalTask = this.ContributorJournalTask;
-            this.store.dispatch(loadContributorJournalAction(this.ContributorJournalTask.document));
+            this.componentRef.instance.contributorJournalTask = this.contributorJournalTask;
+            if(this.contributorJournalTask?.document){
+                this.store.dispatch(loadContributorJournalAction(this.contributorJournalTask.document));
+            }
         }
 
     }

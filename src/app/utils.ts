@@ -1,8 +1,7 @@
 import {FormControl, FormGroup} from '@angular/forms';
 import {formatDate as angularFormatDate} from '@angular/common';
-import {URL} from "url";
 
-export function createObjectURL(fileName, data) {
+export function createObjectURL(fileName: string, data: Blob) {
     const url = URL.createObjectURL(data);
     const a = document.createElement('a');
     document.body.appendChild(a);
@@ -28,12 +27,14 @@ export function copyText(val: string) {
     document.body.removeChild(selBox);
 }
 
-export function formatDate(date, pattern: string = 'yyyy-MM-dd') {
-    if (date === undefined) { return null; }
+export function formatDate(date: string | number | Date | undefined, pattern: string = 'yyyy-MM-dd') {
+    if (date === undefined) {
+        return null;
+    }
     return angularFormatDate(date, pattern, 'en-US');
 }
 
-export function extractUseProperty(obj:any, propertyName:any) {
+export function extractUseProperty(obj: any, propertyName: any) {
     if (obj && obj.hasOwnProperty(propertyName)) {
         return obj[propertyName];
     } else {

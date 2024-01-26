@@ -9,25 +9,22 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {ContributorJournal} from "@app/shared/models/contributor-journal.model";
 import {AppState} from "@app/core/core.state";
-import {ReportConstants} from "@app/report/report.constants";
 import {selectContributorJournal} from "@app/registry/contributor-journals/store/contributor-journal.selector";
-import {MaintenanceService} from "@app/services/registry.service";
+import {RegistryService} from "@app/services/registry.service";
 import {findContributorJournalByReferenceNoAction} from "@app/registry/contributor-journals/store/contributor-journal.action";
 
 @UntilDestroy()
 @Component({
-    selector: 'fm-ContributorJournal-recipient-record-page',
+    selector: 'lcms-contributor-journal-record-detail',
     templateUrl: './contributor-journal-record-detail.page.html',
 })
 export class ContributorJournalRecordDetailPage implements OnInit, OnDestroy {
 
-    ContributorJournal: ContributorJournal;
-    ContributorJournal$: Observable<ContributorJournal>;
+    contributorJournal: ContributorJournal | null;
+    contributorJournal$!: Observable<ContributorJournal>;
     totalAmount = 0;
-    displayAboutDialog: boolean;
-    displayEditorDialog: boolean;
-    totalRecords: number;
-    index: number;
+    index= 0;
+    displayAboutDialog: boolean = false;
 
     cols = [
         {field: 'account.accountNo', header: 'Akaun', style: {width: '10em'}},
@@ -40,21 +37,24 @@ export class ContributorJournalRecordDetailPage implements OnInit, OnDestroy {
                 public route: ActivatedRoute,
                 public store: Store<AppState>,
                 public router: Router,
-                public maintenanceService: MaintenanceService,
+                public maintenanceService: RegistryService,
                 public cdr: ChangeDetectorRef,
                 public location: Location) {
+        this.contributorJournal = null;
+
     }
 
     ngOnInit() {
-        this.ContributorJournal$ = this.store.pipe(select(selectContributorJournal));
+        this.contributorJournal$ = this.store.pipe(select(selectContributorJournal));
 
-        this.route.params.pipe(untilDestroyed(this)).subscribe((params: { referenceNo: string }) => {
-            this.store.dispatch(findContributorJournalByReferenceNoAction({referenceNo: params.referenceNo}));
+        this.route.params.pipe(untilDestroyed(this)).subscribe((params) => {
+            const referenceNo = params['referenceNo'];
+            this.store.dispatch(findContributorJournalByReferenceNoAction({referenceNo: referenceNo}));
         });
 
-        this.ContributorJournal$.pipe(untilDestroyed(this)).subscribe(ContributorJournal => {
+        this.contributorJournal$.pipe(untilDestroyed(this)).subscribe(ContributorJournal => {
             if (ContributorJournal && ContributorJournal.referenceNo) {
-                this.ContributorJournal = ContributorJournal;
+                this.contributorJournal = ContributorJournal;
             }
         });
 
@@ -69,10 +69,9 @@ export class ContributorJournalRecordDetailPage implements OnInit, OnDestroy {
         // }));
     }
 
-
     get isQuery(): boolean {
-        if (this.ContributorJournal)
-            return this.ContributorJournal.flowState == FlowState.QUERIED;
+        if (this.contributorJournal)
+            return this.contributorJournal.flowState == FlowState.QUERIED;
         else
             return false;
     }

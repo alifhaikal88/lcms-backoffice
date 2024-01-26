@@ -38,3 +38,43 @@ export interface FlowData extends MetaObject {
     cancelledDate?: Date;
     cancellerPosition?: string;
 }
+
+
+export const initFlowData: FlowData = {
+    approvedDate: undefined,
+    approver: "",
+    approverPosition: "",
+    cancelledDate: undefined,
+    canceller: "",
+    cancellerPosition: "",
+    checkedDate: undefined,
+    checker: "",
+    checkerPosition: "",
+    draftedDate: undefined,
+    drafter: "",
+    drafterPosition: "",
+    lowerQueriedDate: undefined,
+    lowerQuerier: "",
+    lowerQuerierPosition: "",
+    preparedDate: undefined,
+    preparer: "",
+    preparerPosition: "",
+    queriedDate: undefined,
+    querier: "",
+    querierPosition: "",
+    registeredDate: undefined,
+    registerer: "",
+    registererPosition: "",
+    removedDate: undefined,
+    remover: "",
+    removerPosition: "",
+    requestedDate: undefined,
+    requester: "",
+    requesterPosition: "",
+    upperQueriedDate: undefined,
+    upperQuerier: "",
+    upperQuerierPosition: "",
+    verifiedDate: undefined,
+    verifier: "",
+    verifierPosition: ""
+};

@@ -13,7 +13,7 @@ export interface ContributionCodeResult {
     page: number;
 }
 
-export const initContributionCodeState: ContributionCode = {
+export const initContributionCode: ContributionCode = {
     id: undefined,
     code: "",
     description: "",
@@ -24,7 +24,7 @@ export const initContributionCodeState: ContributionCode = {
     modifiedDate: undefined,
 };
 
-export const initContributionCodesState: ContributionCode[] = [];
+export const initContributionCodes: ContributionCode[] = [];
 
 export const initContributionCodeResultState: ContributionCodeResult = {
     data: [], totalSize: 0, page: 0

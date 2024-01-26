@@ -12,8 +12,8 @@ import {
 import {LIMIT} from '@app/app.constants';
 import {ContributorJournalTaskSummaryResult} from '@app/shared/models/contributor-journal.model';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {MaintenanceModuleState} from '@app/registry/registry.state';
-import {MaintenanceService} from '@app/services/registry.service';
+import {RegistryModuleState} from '@app/registry/registry.state';
+import {RegistryService} from '@app/services/registry.service';
 import {
     countAssignedContributorJournalAction, countPooledContributorJournalAction,
     findAssignedContributorJournalsAction, findPooledContributorJournalsAction
@@ -21,47 +21,47 @@ import {
 
 @UntilDestroy()
 @Component({
-    selector: 'fm-contributor-journal-assigned-task-page',
+    selector: 'lcms-contributor-journal-assigned-task-page',
     templateUrl: './contributor-journal-assigned-task.page.html',
 })
 export class ContributorJournalAssignedTaskPage implements OnInit, OnDestroy {
 
-    title = 'Work Order Request';
-    ContributorJournalAssignedTaskResult$: Observable<ContributorJournalTaskSummaryResult>;
-    ContributorJournalAssignedCountTask$: Observable<number>;
+    title = 'Contributor Journal Request';
+    contributorJournalAssignedTaskResult$!: Observable<ContributorJournalTaskSummaryResult>;
+    contributorJournalAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
 
     constructor(public fb: FormBuilder,
-                public store: Store<MaintenanceModuleState>,
+                public store: Store<RegistryModuleState>,
                 public route: ActivatedRoute,
                 public router: Router,
                 public confirmationService: ConfirmationService,
-                public maintenanceService: MaintenanceService) {
-    }
-
-    ngOnInit() {
+                public registryService: RegistryService) {
         this.searchForm = this.fb.group({
             filter: [''],
             department: [null],
         });
-        this.ContributorJournalAssignedTaskResult$ = this.store.pipe(select(selectContributorJournalAssignedTaskResult));
-        this.ContributorJournalAssignedCountTask$ = this.store.pipe(select(selectContributorJournalAssignedCountTask));
+    }
+
+    ngOnInit() {
+        this.contributorJournalAssignedTaskResult$ = this.store.pipe(select(selectContributorJournalAssignedTaskResult));
+        this.contributorJournalAssignedCountTask$ = this.store.pipe(select(selectContributorJournalAssignedCountTask));
         this.store.dispatch(findAssignedContributorJournalsAction({filter: '', page: 1}));
-        this.store.dispatch(countAssignedContributorJournalAction());
+        // this.store.dispatch(countAssignedContributorJournalAction());
     }
 
     createTask() {
-        this.router.navigate(['maintenance/contributor-journals/task/new']);
+        this.router.navigate(['registry/contributor-journals/task/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['maintenance/contributor-journals/task', taskId]);
+        this.router.navigate(['registry/contributor-journals/task', taskId]);
     }
 
     completeTask(taskId: string) {
-        this.maintenanceService.completeContributorJournalTask(taskId)
+        this.registryService.completeContributorJournalTask(taskId)
             .pipe(take(1))
             .subscribe(() => {
                 this.store.dispatch(countAssignedContributorJournalAction());
@@ -82,7 +82,6 @@ export class ContributorJournalAssignedTaskPage implements OnInit, OnDestroy {
         const page = (offset / limit) + 1;
         this.store.dispatch(findAssignedContributorJournalsAction({filter: '', page}));
     }
-
     ngOnDestroy() {
     }
 }

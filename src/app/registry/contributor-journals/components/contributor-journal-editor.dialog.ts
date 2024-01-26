@@ -1,36 +1,35 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
-import {StockReceivement} from '@app/shared/models/stock-receivement.model';
 import {ContributorJournal} from "@app/shared/models/contributor-journal.model";
 
 @Component({
-    selector: 'fm-contributor-journal-editor-dialog',
+    selector: 'lcms-contributor-journal-editor-dialog',
     templateUrl: './contributor-journal-editor.dialog.html'
 })
 
 export class ContributorJournalEditorDialog implements OnInit, OnDestroy {
 
     editorForm: FormGroup;
-    @ViewChild('dlg', {static: true}) dialog: Dialog;
-    @Input() showDialog: boolean;
-    @Input() ContributorJournal: ContributorJournal;
+    @ViewChild("dlg", {static: true}) dialog!: Dialog;
+    @Input() showDialog: boolean = false;
+    @Input() contributorJournal!: ContributorJournal | null;
+
     @Output() update: EventEmitter<ContributorJournal> = new EventEmitter<ContributorJournal>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
+        this.editorForm = this.fb.group({
+            description: [null, Validators.required],
+        });
     }
 
     ngOnInit() {
-        this.editorForm = this.fb.group({
-            description: [null, Validators.required],
-            asset: [null, Validators.required],
-        });
     }
 
     doUpdate() {
         const value: ContributorJournal = {
-            ...this.ContributorJournal,
+            ...this.contributorJournal,
             ...this.editorForm.value
         };
         this.update.emit(value);
@@ -38,7 +37,11 @@ export class ContributorJournalEditorDialog implements OnInit, OnDestroy {
     }
 
     show() {
-        this.editorForm.patchValue(this.ContributorJournal);
+        if (this.contributorJournal) {
+            this.editorForm.patchValue(this.contributorJournal);
+        } else {
+            this.editorForm.reset();
+        }
     }
 
     hide() {

@@ -10,63 +10,47 @@ import {
     findPooledContributorJournalsSuccessAction,
     findRecordContributorJournalsSuccessAction,
     findContributorJournalByReferenceNoSuccessAction,
-    findContributorJournalDocumentsSuccessAction,
-    findContributorJournalMaterialsSuccessAction,
-    findContributorJournalPhotosSuccessAction, findContributorJournalPlansSuccessAction,
     findContributorJournalTaskByTaskIdSuccessAction,
-    findContributorJournalThreadsSuccessAction,
     loadContributorJournalAction,
     newContributorJournalTaskAction
 } from '@app/registry/contributor-journals/store/contributor-journal.action';
-import {initState, ContributorJournalState} from '@app/registry/contributor-journals/store/contributor-journal.state';
+import {
+    initState,
+    ContributorJournalState
+} from '@app/registry/contributor-journals/store/contributor-journal.state';
 
 
 const reducer = createReducer(
     initState,
     on(findPagedContributorJournalsSuccessAction, (state, result) => {
-        return {...state, ContributorJournalResult: result};
+        return {...state, contributorJournalResult: result};
     }),
     on(findAssignedContributorJournalsSuccessAction, (state, result) => {
-        return {...state, ContributorJournalTaskResult: result};
+        return {...state, contributorJournalTaskResult: result};
     }),
     on(findPooledContributorJournalsSuccessAction, (state, result) => {
-        return {...state, ContributorJournalTaskResult: result};
+        return {...state, contributorJournalTaskResult: result};
     }),
     on(countAssignedContributorJournalSuccessAction, (state, {count}) => {
-        return {...state, ContributorJournalAssignedTaskCount: count};
+        return {...state, contributorJournalAssignedTaskCount: count};
     }),
     on(countPooledContributorJournalSuccessAction, (state, {count}) => {
-        return {...state, ContributorJournalPooledTaskCount: count};
+        return {...state, contributorJournalPooledTaskCount: count};
     }),
     on(findContributorJournalTaskByTaskIdSuccessAction, (state, result) => {
-        return {...state, ContributorJournalTask: result};
+        return {...state, contributorJournalTask: result};
     }),
     on(loadContributorJournalAction, (state, result) => {
-        return {...state, ContributorJournal: result};
+        return {...state, contributorJournal: result};
     }),
     on(newContributorJournalTaskAction, (state, result) => {
-        return {...state, ContributorJournalTask: initContributorJournalTaskSummary};
+        return {...state, contributorJournalTask: initContributorJournalTaskSummary};
     }),
     on(findRecordContributorJournalsSuccessAction, (state, result) => {
-        return {...state, ContributorJournalRecordResult: result};
+        return {...state, contributorJournalRecordResult: result};
     }),
     on(findContributorJournalByReferenceNoSuccessAction, (state, result) => {
-        return {...state, ContributorJournal: result};
-    }),
-    on(findContributorJournalThreadsSuccessAction, (state, {threads}) => {
-        return {...state, ContributorJournalThreads: threads};
-    }),
-    on(findContributorJournalMaterialsSuccessAction, (state, {materials}) => {
-        return {...state, ContributorJournalMaterials: materials};
-    }),
-    on(findContributorJournalPlansSuccessAction, (state, {plans}) => {
-        return {...state, ContributorJournalPlans: plans};
-    }),
-    on(findContributorJournalPhotosSuccessAction, (state, {photos}) => {
-        return {...state, ContributorJournalPhotos: photos};
-    }),
-    on(findContributorJournalDocumentsSuccessAction, (state, {documents}) => {
-        return {...state, ContributorJournalDocuments: documents};
+        return {...state, contributorJournal: result};
     }),
 );
 

@@ -13,12 +13,12 @@ import {
 import {startContributorJournalTaskAction} from "@app/registry/contributor-journals/store/contributor-journal.action";
 
 @Component({
-    selector: 'fm-contributor-journal-new-page',
+    selector: 'lcms-contributor-journal-new-page',
     templateUrl: './contributor-journal-new.page.html',
 })
 export class ContributorJournalNewPage implements OnInit, AfterViewInit {
-    @Input() ContributorJournalTask: ContributorJournalTaskSummary;
-    @ViewChild('descRef') descElm: InputTextarea;
+    @Input() ContributorJournalTask!: ContributorJournalTaskSummary;
+    @ViewChild('descRef') descElm!: InputTextarea;
     mainForm: FormGroup;
 
     constructor(public messageService: MessageService,
@@ -27,13 +27,6 @@ export class ContributorJournalNewPage implements OnInit, AfterViewInit {
                 public location: Location,
                 public store: Store<AppState>,
                 public cdr: ChangeDetectorRef) {
-    }
-
-    ngOnInit() {
-        this.createForm();
-    }
-
-    private createForm() {
         this.mainForm = this.fb.group({
             id: [null],
             referenceNo: [null],
@@ -41,6 +34,9 @@ export class ContributorJournalNewPage implements OnInit, AfterViewInit {
             totalAmount: [0],
             deposit: [null],
         });
+    }
+
+    ngOnInit() {
     }
 
     ngAfterViewInit() {

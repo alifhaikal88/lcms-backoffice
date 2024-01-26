@@ -5,7 +5,7 @@ import {ContributorJournal} from '@app/shared/models/contributor-journal.model';
 import {ContributorJournalEntry} from '@app/shared/models/contributor-journal-entry.model';
 
 @Component({
-    selector: 'fm-contributor-journal-entry-editor-dialog',
+    selector: 'lcms-contributor-journal-entry-editor-dialog',
     templateUrl: './contributor-journal-entry-editor.dialog.html'
 })
 
@@ -13,10 +13,11 @@ export class ContributorJournalEntryEditorDialog implements OnInit, OnDestroy {
 
     editorForm: FormGroup;
     isEdit: boolean = false;
+
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() contributorJournal!: ContributorJournal;
-    @Input() contributorJournalEntry!: ContributorJournalEntry;
+    @Input() contributorJournalEntry!: ContributorJournalEntry | null;
     @Output() add: EventEmitter<ContributorJournalEntry> = new EventEmitter<ContributorJournalEntry>();
     @Output() update: EventEmitter<ContributorJournalEntry> = new EventEmitter<ContributorJournalEntry>();
     @Output() delete: EventEmitter<ContributorJournalEntry> = new EventEmitter<ContributorJournalEntry>();
@@ -53,7 +54,11 @@ export class ContributorJournalEntryEditorDialog implements OnInit, OnDestroy {
     show() {
         this.isEdit = this.contributorJournalEntry != null;
         if (this.isEdit) {
-            this.editorForm.patchValue(this.contributorJournalEntry);
+            if (this.contributorJournalEntry) {
+                this.editorForm.patchValue(this.contributorJournalEntry);
+            } else {
+                this.editorForm.reset();
+            }
         }
     }
 

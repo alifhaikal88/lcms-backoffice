@@ -17,6 +17,9 @@ const routes: Routes = [
         canActivate: [AuthGuard],
         children: [
             {path: 'common', loadChildren: () => import('./common/common.module').then(m => m.CommonModule)},
+            {path: 'registry', loadChildren: () => import('./registry/registry.module').then(m => m.RegistryModule)},
+            // {path: 'receivable', loadChildren: () => import('./receivable/receivable.module').then(m => m.RegistryModule)},
+            // {path: 'withdrawal', loadChildren: () => import('./withdrawal/withdrawal.module').then(m => m.WithdrawalModule)},
             {
                 path: 'profile',
                 data: {breadcrumb: 'User Management'},

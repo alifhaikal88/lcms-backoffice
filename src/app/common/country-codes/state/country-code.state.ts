@@ -1,9 +1,9 @@
 import {
     CountryCode,
     CountryCodeResult,
-    initCountryCodeResultState,
-    initCountryCodesState,
-    initCountryCodeState
+    initCountryCodeResult,
+    initCountryCodes,
+    initCountryCode
 } from '@app/shared/models/country-code.model';
 
 export interface CountryCodeState {
@@ -14,7 +14,7 @@ export interface CountryCodeState {
 
 
 export const initState: CountryCodeState = {
-    countryCode: initCountryCodeState,
-    countryCodes: initCountryCodesState,
-    countryCodeResult: initCountryCodeResultState,
+    countryCode: initCountryCode,
+    countryCodes: initCountryCodes,
+    countryCodeResult: initCountryCodeResult,
 };

@@ -13,7 +13,7 @@ export interface CalendarEventResult {
     page: number;
 }
 
-export const initCalendarEventState: CalendarEvent = {
+export const initCalendarEvent: CalendarEvent = {
     id: null,
     title: "",
     start: "",
@@ -22,8 +22,8 @@ export const initCalendarEventState: CalendarEvent = {
     classNames: ['striped'],
 };
 
-export const initCalendarEventsState: CalendarEvent[] = [];
+export const initCalendarEvents: CalendarEvent[] = [];
 
-export const initCalendarEventResultState: CalendarEventResult = {
+export const initCalendarEventResult: CalendarEventResult = {
     data: [], totalSize: 0, page: 0
 };

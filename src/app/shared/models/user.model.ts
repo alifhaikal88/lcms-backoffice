@@ -16,9 +16,9 @@ export interface UserResult {
     page: number;
 }
 
-export const initUsersState: User[] = [];
+export const initUsers: User[] = [];
 
-export const initUserState: User = {
+export const initUser: User = {
     id: null,
     name: "",
     realName: "",

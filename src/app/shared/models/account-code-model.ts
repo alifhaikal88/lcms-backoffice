@@ -11,14 +11,14 @@ export interface AccountCodeResult {
     page: number;
 }
 
-export const initAccountCodeState: AccountCode = {
+export const initAccountCode: AccountCode = {
     id: null,
     code: "",
     description: "",
 };
 
-export const initAccountCodesState: AccountCode[] = [];
+export const initAccountCodes: AccountCode[] = [];
 
-export const initAccountCodeResultState: AccountCodeResult = {
+export const initAccountCodeResult: AccountCodeResult = {
     data: [], totalSize: 0, page: 0
 };

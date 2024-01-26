@@ -8,20 +8,20 @@ import {selectContributorJournalTask} from '@app/registry/contributor-journals/s
 import {newContributorJournalTaskAction} from '@app/registry/contributor-journals/store/contributor-journal.action';
 
 @Component({
-    selector: 'fm-contributor-journal-task-new-page',
+    selector: 'lcms-contributor-journal-task-new-page',
     template: `
-        <fm-contributor-journal-workflow-page
-            [ContributorJournalTask]="ContributorJournalTask$ | async">
-        </fm-contributor-journal-workflow-page>
+        <lcms-contributor-journal-workflow-page
+            [contributorJournalTask]="contributorJournalTask$ | async">
+        </lcms-contributor-journal-workflow-page>
     `
 })
 
 export class ContributorJournalTaskNewPage implements OnInit {
-    ContributorJournalTask$: Observable<ContributorJournalTaskSummary>;
+    contributorJournalTask$: Observable<ContributorJournalTaskSummary>;
 
     constructor(public route: ActivatedRoute,
                 public store: Store<AppState>) {
-        this.ContributorJournalTask$ = this.store.pipe(select(selectContributorJournalTask));
+        this.contributorJournalTask$ = this.store.pipe(select(selectContributorJournalTask));
     }
 
     ngOnInit(): void {

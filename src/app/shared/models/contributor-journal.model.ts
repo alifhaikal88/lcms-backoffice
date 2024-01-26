@@ -1,11 +1,9 @@
 import {Staff} from '@app/shared/models/staff.model';
 import {FlowState} from '@app/shared/models/flow-state.enum';
-import {Record} from '@app/shared/models/record.model';
 import {Task} from '@app/shared/models/task.model';
 import {FlowObject} from '@app/shared/models/flow-object.model';
-import {ContributorJournalType} from '@app/shared/models/work-order-type.enum';
-import {ContributorJournalPriority} from '@app/shared/models/work-order-priority.enum';
-import {Venue} from "@app/shared/models/venue.model";
+import {Record} from '@app/shared/models/record.model';
+import {initFlowData} from "@app/shared/models/flow-data.model";
 
 export interface ContributorJournal extends FlowObject {
     id?: number;
@@ -13,8 +11,8 @@ export interface ContributorJournal extends FlowObject {
     sourceNo: string;
     description: string;
     remarks: string;
-    endDate: Date;
-    requester: Staff;
+    endDate: Date | null;
+    requester: Staff | null;
 }
 
 export interface ContributorJournalResult {
@@ -66,23 +64,29 @@ export const initStateContributorJournalRecordResult: ContributorJournalRecordSu
 };
 
 export const initContributorJournal: ContributorJournal = {
-    description: "", endDate: undefined, referenceNo: "", remarks: "", requester: undefined, sourceNo: "",
+    description: "",
+    endDate: null,
+    referenceNo: "",
+    remarks: "",
+    requester: null,
+    sourceNo: "",
+    flowData: initFlowData,
+    flowState: FlowState.DRAFTED
 
-
-    orderPriority: ContributorJournalPriority.LOW,
-    orderType: ContributorJournalType.PREVENTIVE
 };
 
 export const initContributorJournals: ContributorJournal[] = [];
 
 export const initContributorJournalTaskSummary: ContributorJournalTaskSummary = {
     id: null,
-    taskId: null,
-    taskName: null,
-    assignee: null,
-    referenceNo: null,
-    sourceNo: null,
-    description: null,
-    title: null,
+    taskId: "",
+    taskName: "",
+    assignee: "",
+    referenceNo: "",
+    sourceNo: "",
+    description: "",
+    title: "",
     document: initContributorJournal,
+    flowData: initFlowData,
+    flowState: FlowState.DRAFTED
 };

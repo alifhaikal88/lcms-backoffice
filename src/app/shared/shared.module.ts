@@ -94,6 +94,10 @@ import {KeyFilterModule} from 'primeng/keyfilter';
 import {RouterModule} from "@angular/router";
 import {AppConfigModule} from "@app/layout/config/app.config.module";
 import {StyleClassModule} from "primeng/styleclass";
+import {AboutDialog} from "@app/shared/components/about.dialog";
+import {FlowStatePipe} from "@app/shared/pipes/flow-state.pipe";
+import {FlowStateBadgePipe} from "@app/shared/pipes/flow-state-badge.pipe";
+import {UuidTruncatePipe} from "@app/shared/pipes/uuid-truncate-pipe";
 
 // FullCalendarModule.registerPlugins([
 //     dayGridPlugin,
@@ -201,9 +205,14 @@ const ANGULAR_MODULES: any[] = [
 ];
 
 const CUSTOM_PIPES: Pipe[] = [
-];
+    FlowStatePipe,
+    FlowStateBadgePipe,
+    UuidTruncatePipe,
+    ];
 
-const SHARED_COMPONENTS: any[] = [];
+const SHARED_COMPONENTS: any[] = [
+    AboutDialog,
+];
 
 @NgModule({
     imports: [

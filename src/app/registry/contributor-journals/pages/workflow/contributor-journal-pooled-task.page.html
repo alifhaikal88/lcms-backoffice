@@ -1,5 +1,6 @@
 <p-tabView>
-    <p-tabPanel [header]="'Awaiting Approval (' + (ContributorJournalPooledCountTask$ | async) + ')'" leftIcon="pi pi-calendar">
+    <p-tabPanel [header]="'Awaiting Approval (' + (contributorJournalPooledCountTask$ | async) + ')'" leftIcon="pi pi-calendar">
+
         <div>
             <div [formGroup]="searchForm">
                 <div>
@@ -23,8 +24,8 @@
                  [paginator]="true"
                  [rows]="30"
                  [selectionMode]="'single'"
-                 [totalRecords]="(ContributorJournalPooledTaskResult$ | async)?.totalSize"
-                 [value]="(ContributorJournalPooledTaskResult$ | async)?.data">
+                 [totalRecords]="(contributorJournalPooledTaskResult$ | async)?.totalSize || 0"
+                 [value]="(contributorJournalPooledTaskResult$ | async)?.data || []">
             <ng-template let-columns pTemplate="header">
                 <tr>
                     <th *ngFor="let col of columns" [ngClass]="col.style.class">{{col.header}}</th>
@@ -45,8 +46,10 @@
                         {{rowData?.flowState | flowStatePipe}}
                     </td>
                     <td class="center">
-                        <button (click)="completeTask(rowData?.taskId)" [label]="rowData?.flowState | flowButtonPipe"
-                                pButton></button>
+                        <button
+                            (click)="completeTask(rowData?.taskId)"
+                            [label]="rowData?.flowState"
+                            pButton></button>
                     </td>
                 </tr>
             </ng-template>
@@ -58,10 +61,10 @@
                 </tr>
             </ng-template>
             <ng-template pTemplate="summary">
-                <ng-container *ngIf="(ContributorJournalPooledCountTask$ | async) as totalRecords">
-                    <span class="right">
-                    </span>
-                </ng-container>
+                <div class="p-d-flex p-ai-center p-jc-between">
+                    In total there are
+                    {{ (contributorJournalPooledTaskResult$|async)?.totalSize || 0}} assigned tasks
+                </div>
             </ng-template>
         </p-table>
             </div>

@@ -1,7 +1,7 @@
 import {
-    initStateCodeResultState,
-    initStateCodesState,
-    initStateCodeState,
+    initStateCodeResult,
+    initStateCodes,
+    initStateCode,
     StateCode,
     StateCodeResult
 } from '@app/shared/models/state-code.model';
@@ -14,7 +14,7 @@ export interface StateCodeState {
 
 
 export const initState: StateCodeState = {
-    stateCode: initStateCodeState,
-    stateCodes: initStateCodesState,
-    stateCodeResult: initStateCodeResultState,
+    stateCode: initStateCode,
+    stateCodes: initStateCodes,
+    stateCodeResult: initStateCodeResult,
 };

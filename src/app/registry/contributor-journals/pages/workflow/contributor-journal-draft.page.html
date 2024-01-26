@@ -2,9 +2,9 @@
     <div class="col-12">
         <div class="card">
             <div class="flex align-items-center justify-content-between">
-                <h5>Work Order : {{ ContributorJournalTask?.title}} </h5>
+                <h5>Contributor Journal : {{ contributorJournalTask.title}} </h5>
                 <div>
-                    <p-chip label="{{ContributorJournalTask?.flowState}}" styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-chip label="{{contributorJournalTask.flowState}}" styleClass="status-chip-approved mr-2"></p-chip>
                     <p-button
                         icon="pi pi-print"
                         styleClass="p-button-rounded p-button-text p-button-md"
@@ -28,27 +28,11 @@
             <div class="formgrid grid">
                 <div class="field col-4">
                     <label class="text-gray-500">Description</label>
-                    <p>{{ ContributorJournalTask?.document?.description }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Asset</label>
-                    <p>{{ ContributorJournalTask?.document?.asset?.serialNo }}</p>
+                    <p>{{ contributorJournalTask.document.description }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Requester</label>
-                    <p>{{ ContributorJournalTask?.document?.requester?.name}}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Assignee</label>
-                    <p>{{ ContributorJournalTask?.document?.assignee?.name}}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Type</label>
-                    <p>{{ ContributorJournalTask?.document?.orderType}}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Priority</label>
-                    <p>{{ ContributorJournalTask?.document?.orderPriority}}</p>
+                    <p>{{ contributorJournalTask.document.requester?.name}}</p>
                 </div>
             </div>
             <div class="p-card-footer flex justify-content-end flex-wrap">
@@ -58,24 +42,16 @@
 
     <div class="col-12">
         <p-tabView>
-            <p-tabPanel header="Progress">
-                <ng-template ngFor let-thread let-i="index" [ngForOf]="ContributorJournalThreads$|async">
-                    <div class="col-12">
-                       <p>{{thread?.poster?.name}} on {{thread?.postedDate | date: 'yyyy-MM-dd hh:mm:ss'}}</p>
-                       <span>{{thread?.comments}}</span>
-                   </div>
-                </ng-template>
-            </p-tabPanel>
-            <p-tabPanel header="Materials">
+            <p-tabPanel header="Entries">
                 <p-table
                     #dt
                     [showCurrentPageReport]="true"
-                    [value]="(ContributorJournalMaterials$|async)"
+                    [value]="(contributorJournalEntries$|async) || []"
                     dataKey="id">
                     <ng-template pTemplate="caption">
                         <div class="flex align-items-center justify-content-between">
                             <h5 class="m-0">Parts</h5>
-                            <button (click)="addMaterial()"
+                            <button (click)="addEntry()"
                             icon="pi pi-plus"
                             label="Add"
                             pButton pRipple></button>
@@ -100,123 +76,13 @@
                             <td class="text-right">
                                 {{ rowData?.quantity }}
                             </td>
+
                             <td class="text-center">
                                 <p-button pRipple
                                           class="ml-1"
                                           [pTooltip]="'Edit'"
                                           [icon]="'pi pi-pencil'"
-                                          (click)="editItem(rowData)">
-                                </p-button>
-                                <p-button pRipple
-                                          class="ml-1"
-                                          [pTooltip]="'View'"
-                                          [icon]="'pi pi-trash'"
-                                          (click)="onDeleteItem(rowData)">
-                                </p-button>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="summary">
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
-            </p-tabPanel>
-            <p-tabPanel header="Plans">
-                <p-table
-                    [value]="(ContributorJournalPlans$|async)"
-                    dataKey="id">
-                    <ng-template pTemplate="caption">
-                        <div class="flex align-items-center justify-content-between">
-                            <h5 class="m-0">Plans</h5>
-                        </div>
-                    </ng-template>
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th class="col-8 text-left">Tasks</th>
-                            <th class="col-2 text-left">Completed</th>
-                            <th class="col-2 text-center">Action</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template let-rowData pTemplate="body">
-                        <tr>
-                            <td class="text-left">
-                                {{  rowData?.tasks }}
-                            </td>
-                            <td class="text-left">
-                                {{  rowData?.completed }}
-                            </td>
-                            <td class="text-center">
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="summary">
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
-            </p-tabPanel>
-            <p-tabPanel header="Photos">
-                <p-galleria #galleria [containerStyle]="{'max-width': '520px'}" [numVisible]="5"
-                            [(activeIndex)]="_activeIndex"
-                            [circular]="true" [showItemNavigators]="true" [showThumbnails]="false">
-                    <ng-template pTemplate="item" let-item>
-                        <img [src]="item" style="width: 100%; height:200px"/>
-                    </ng-template>
-                </p-galleria>
-            </p-tabPanel>
-            <p-tabPanel header="Attachments">
-                <p-table
-                    #dt
-                    [showCurrentPageReport]="true"
-                    [value]="(ContributorJournalDocuments$|async)"
-                    dataKey="id">
-                    <ng-template pTemplate="caption">
-                        <div class="flex align-items-center justify-content-between">
-                            <h5 class="m-0">Documents</h5>
-                            <button (click)="addMaterial()"
-                            icon="pi pi-plus"
-                            label="Add"
-                            pButton pRipple></button>
-                        </div>
-                    </ng-template>
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th class="col-4 text-left">Name</th>
-                            <th class="col-4 text-left">MimeType</th>
-                            <th class="col-2 text-right">Size</th>
-                            <th class="col-2 text-center">Action</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template let-rowData pTemplate="body">
-                        <tr>
-                            <td class="text-left">
-                                {{  rowData?.name }}
-                            </td>
-                            <td class="text-left">
-                                {{  rowData?.mimeType }}
-                            </td>
-                            <td class="text-right">
-                                {{ rowData?.size }}
-                            </td>
-                            <td class="text-center">
-                                <p-button pRipple
-                                          class="ml-1"
-                                          [pTooltip]="'View'"
-                                          [icon]="'pi pi-trash'"
-                                          (click)="onDeleteItem(rowData)">
-                                </p-button>
-                                <p-button pRipple
-                                          class="ml-1"
-                                          [pTooltip]="'Remove'"
-                                          [icon]="'pi pi-trash'"
-                                          (click)="onDeleteItem(rowData)">
+                                          (click)="editEntry(rowData)">
                                 </p-button>
                             </td>
                         </tr>
@@ -235,43 +101,30 @@
 </div>
 
 
-<fm-about-dialog
-    (onClose)="hideAboutDialog()"
-    [displayAboutDialog]="displayAboutDialog"
-    [flowData]="ContributorJournal?.flowData">
-</fm-about-dialog>
+<ng-container *ngIf="contributorJournal">
+    <lcms-about-dialog
+        (onClose)="hideAboutDialog()"
+        [display]="displayAboutDialog"
+        [flowData]="contributorJournal.flowData">
+    </lcms-about-dialog>
+</ng-container>
 
-
-<fm-contributor-journal-editor-dialog
+<lcms-contributor-journal-editor-dialog
     (hideDialog)="hideEditorDialog()"
     [showDialog]="displayEditorDialog"
-    [ContributorJournal]="ContributorJournal"
+    [contributorJournal]="contributorJournal"
     (update)="onUpdate($event)">
-</fm-contributor-journal-editor-dialog>
+</lcms-contributor-journal-editor-dialog>
 
-<fm-contributor-journal-thread-poster-dialog
-    (hideDialog)="hideThreadPosterDialog()"
-    [showDialog]="displayThreadPosterDialog"
-    [ContributorJournal]="ContributorJournal"
-    (post)="onPost($event)">
-</fm-contributor-journal-thread-poster-dialog>
-
-<fm-contributor-journal-opener-dialog
-    (hideDialog)="hideOpenerDialog()"
-    [showDialog]="displayOpenerDialog"
-    [ContributorJournal]="ContributorJournal"
-    (opening)="onOpen($event)">
-</fm-contributor-journal-opener-dialog>
-
-<fm-contributor-journal-material-editor-dialog
-    (add)="onAddMaterial($event)"
-    (delete)="onDeleteMaterial($event)"
-    (hideDialog)="hideMaterialEditor()"
-    (update)="onUpdateMaterial($event)"
-    [ContributorJournal]="ContributorJournalTask.document"
-    [ContributorJournalMaterial]="selectedMaterial"
-    [showDialog]="displayMaterialEditorDialog">
-</fm-contributor-journal-material-editor-dialog>
+<lcms-contributor-journal-entry-editor-dialog
+    (add)="onAddEntry($event)"
+    (delete)="onDeleteEntry($event)"
+    (hideDialog)="hideEntryEditor()"
+    (update)="onUpdateEntry($event)"
+    [contributorJournal]="contributorJournalTask.document"
+    [contributorJournalEntry]="selectedEntry"
+    [showDialog]="displayEntryEditorDialog">
+</lcms-contributor-journal-entry-editor-dialog>
 
 <p-toast></p-toast>
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

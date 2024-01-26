@@ -1,4 +1,4 @@
-import {initUserDetailState, UserDetail} from '@app/shared/models/user-detail.model';
+import {initUserDetail, UserDetail} from '@app/shared/models/user-detail.model';
 import {StaffStatus} from "@app/shared/models/staff-status.enum";
 import {StateCode} from "@app/shared/models/state-code.model";
 
@@ -19,7 +19,7 @@ export interface StaffDetail {
     staffStatus: StaffStatus;
 }
 
-export const initStaffDetailState: StaffDetail = {
+export const initStaffDetail: StaffDetail = {
     name: "",
     realName: "",
     email: "",

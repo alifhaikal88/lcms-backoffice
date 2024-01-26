@@ -9,7 +9,7 @@ export interface FlowObject extends MetaObject {
     removeComment?: string;
     queryComment?: string;
     cancelComment?: string;
-    flowState?: FlowState;
+    flowState: FlowState;
+    flowData: FlowData;
     queryFlowState?: FlowState;
-    flowData?: FlowData;
 }

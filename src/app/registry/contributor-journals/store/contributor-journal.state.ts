@@ -1,5 +1,3 @@
-import {ActionReducerMap, createFeatureSelector} from '@ngrx/store';
-import {AppState} from '@app/core/core.state';
 import {
     initContributorJournal,
     initStateContributorJournalRecordResult, initStateContributorJournalResult,
@@ -10,42 +8,26 @@ import {
     ContributorJournalTaskSummary,
     ContributorJournalTaskSummaryResult
 } from '@app/shared/models/contributor-journal.model';
-import {
-    initContributorJournalThreads,
-    initContributorJournalThread,
-    ContributorJournalThread
-} from '@app/shared/models/contributor-journal-thread.model';
-import {initContributorJournalMaterials, ContributorJournalMaterial} from '@app/shared/models/contributor-journal-material.model';
-import {initContributorJournalPhotos, ContributorJournalPhoto} from '@app/shared/models/contributor-journal-photo.model';
-import {initContributorJournalDocuments, ContributorJournalDocument} from '@app/shared/models/contributor-journal-document.model';
-import {initContributorJournalPlans, ContributorJournalPlan} from '@app/shared/models/contributor-journal-plan.model';
+import {initContributorJournalEntries, ContributorJournalEntry} from '@app/shared/models/contributor-journal-entry.model';
 
 export interface ContributorJournalState {
-    ContributorJournalTaskResult: ContributorJournalTaskSummaryResult;
-    ContributorJournalTask: ContributorJournalTaskSummary;
-    ContributorJournalRecordResult: ContributorJournalRecordSummaryResult;
-    ContributorJournalResult: ContributorJournalResult;
-    ContributorJournal: ContributorJournal;
-    ContributorJournalAssignedTaskCount: number;
-    ContributorJournalPooledTaskCount: number;
-    ContributorJournalThreads: ContributorJournalThread[];
-    ContributorJournalMaterials: ContributorJournalMaterial[];
-    ContributorJournalPlans: ContributorJournalPlan[];
-    ContributorJournalPhotos: ContributorJournalPhoto[];
-    ContributorJournalDocuments: ContributorJournalDocument[];
+    contributorJournalTaskResult: ContributorJournalTaskSummaryResult;
+    contributorJournalTask: ContributorJournalTaskSummary;
+    contributorJournalRecordResult: ContributorJournalRecordSummaryResult;
+    contributorJournalResult: ContributorJournalResult;
+    contributorJournal: ContributorJournal;
+    contributorJournalAssignedTaskCount: number;
+    contributorJournalPooledTaskCount: number;
+    contributorJournalEntries: ContributorJournalEntry[];
 }
 
 export const initState: ContributorJournalState = {
-    ContributorJournalTaskResult: initStateContributorJournalTaskResult,
-    ContributorJournalTask: initContributorJournalTaskSummary,
-    ContributorJournalRecordResult: initStateContributorJournalRecordResult,
-    ContributorJournalResult: initStateContributorJournalResult,
-    ContributorJournal: initContributorJournal,
-    ContributorJournalAssignedTaskCount: 0,
-    ContributorJournalPooledTaskCount: 0,
-    ContributorJournalThreads: initContributorJournalThreads,
-    ContributorJournalMaterials: initContributorJournalMaterials,
-    ContributorJournalPlans: initContributorJournalPlans,
-    ContributorJournalPhotos: initContributorJournalPhotos,
-    ContributorJournalDocuments: initContributorJournalDocuments,
+    contributorJournalTaskResult: initStateContributorJournalTaskResult,
+    contributorJournalTask: initContributorJournalTaskSummary,
+    contributorJournalRecordResult: initStateContributorJournalRecordResult,
+    contributorJournalResult: initStateContributorJournalResult,
+    contributorJournal: initContributorJournal,
+    contributorJournalAssignedTaskCount: 0,
+    contributorJournalPooledTaskCount: 0,
+    contributorJournalEntries: initContributorJournalEntries,
 };

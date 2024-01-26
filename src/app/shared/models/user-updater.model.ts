@@ -16,7 +16,7 @@ export interface UserUpdater {
 }
 
 
-export const initUserUpdaterState: UserUpdater = {
+export const initUserUpdater: UserUpdater = {
     realName: "",
     email: "",
     identityNo: "",
@@ -26,7 +26,7 @@ export const initUserUpdaterState: UserUpdater = {
     address2: "",
     address3: "",
     postcode: "",
-    stateCode: "",
+    stateCode: null,
     status: "",
 };
 

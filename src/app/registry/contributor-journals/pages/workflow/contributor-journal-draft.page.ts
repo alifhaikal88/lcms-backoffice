@@ -1,42 +1,32 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {ContributorJournalPage} from '@app/registry/contributor-journals/pages/workflow/contributor-journal.page';
 import {
-    completeContributorJournalTaskAction, findContributorJournalDocumentsAction,
-    findContributorJournalMaterialsAction, findContributorJournalPhotosAction, findContributorJournalPlansAction,
-    findContributorJournalThreadsAction,
-    removeContributorJournalTaskAction} from '@app/registry/contributor-journals/store/contributor-journal.action';
+    completeContributorJournalTaskAction, findContributorJournalEntriesAction,
+    removeContributorJournalTaskAction
+} from '@app/registry/contributor-journals/store/contributor-journal.action';
 import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {
-    selectContributorJournal, selectContributorJournalDocuments,
-    selectContributorJournalMaterials, selectContributorJournalPhotos, selectContributorJournalPlans,
-    selectContributorJournalThreads
+    selectContributorJournal,
+    selectContributorJournalEntries,
 } from '@app/registry/contributor-journals/store/contributor-journal.selector';
 import {untilDestroyed} from '@ngneat/until-destroy';
-import {toDate} from '@app/utils';
-import {environment} from "@app/environments/environment";
 
 @Component({
-    selector: 'fm-contributor-journal-draft-page',
+    selector: 'lcms-contributor-journal-draft-page',
     templateUrl: './contributor-journal-draft.page.html',
 })
 export class ContributorJournalDraftPage extends ContributorJournalPage implements OnInit, AfterViewInit {
 
-    ngOnInit() {
-        console.log('ngOnInit');
-        // this.isPageDirty$ = this.store.pipe(select(selectIsPageDirty));
-        this.ContributorJournal$ = this.store.pipe(select(selectContributorJournal));
-        this.ContributorJournalThreads$ = this.store.pipe(select(selectContributorJournalThreads));
-        this.ContributorJournalMaterials$ = this.store.pipe(select(selectContributorJournalMaterials));
-        this.ContributorJournalPhotos$ = this.store.pipe(select(selectContributorJournalPhotos));
-        this.ContributorJournalPlans$ = this.store.pipe(select(selectContributorJournalPlans));
-        this.ContributorJournalDocuments$ = this.store.pipe(select(selectContributorJournalDocuments));
+    override ngOnInit() {
+        this.contributorJournal$ = this.store.pipe(select(selectContributorJournal));
+        this.contributorJournalEntries$ = this.store.pipe(select(selectContributorJournalEntries));
 
-        this.ContributorJournal$.pipe(untilDestroyed(this)).subscribe(ContributorJournal => {
-            console.log(this.ContributorJournal);
-            this.ContributorJournal = ContributorJournal;
-            if (this.ContributorJournal && this.ContributorJournal.referenceNo) {
+        this.contributorJournal$.pipe(untilDestroyed(this)).subscribe(journal => {
+            console.log(this.contributorJournal);
+            this.contributorJournal = journal;
+            if (this.contributorJournal && this.contributorJournal.referenceNo) {
                 // this.ContributorJournal.startDate = toDate(this.ContributorJournal.startDate);
                 // this.ContributorJournal.endDate = toDate(this.ContributorJournal.endDate);
                 // this.mainForm.patchValue({
@@ -45,11 +35,7 @@ export class ContributorJournalDraftPage extends ContributorJournalPage implemen
                 // this.mainForm.markAsPristine();
                 // this.mainForm.markAsUntouched();
 
-                this.store.dispatch(findContributorJournalThreadsAction(this.ContributorJournal));
-                this.store.dispatch(findContributorJournalMaterialsAction(this.ContributorJournal));
-                this.store.dispatch(findContributorJournalPlansAction(this.ContributorJournal));
-                this.store.dispatch(findContributorJournalPhotosAction(this.ContributorJournal));
-                this.store.dispatch(findContributorJournalDocumentsAction(this.ContributorJournal));
+                this.store.dispatch(findContributorJournalEntriesAction(this.contributorJournal));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
 
@@ -57,15 +43,7 @@ export class ContributorJournalDraftPage extends ContributorJournalPage implemen
         });
     }
 
-    ngAfterViewInit() {
-        this.ContributorJournalPhotos$.pipe(untilDestroyed(this)).subscribe(photos => {
-            for (const photo of photos) {
-                this.concatPhotos(`${environment.endpoint}/servlet/contributor-journal-photo?id=${photo?.id}`);
-            }
-            this.galleria.value = [...this.photos];
-            this.galleria.cd.detectChanges();
-        });
-
+    override ngAfterViewInit() {
     }
 
     initializePrintMenu() {
@@ -81,11 +59,6 @@ export class ContributorJournalDraftPage extends ContributorJournalPage implemen
     initializeActionMenu() {
         this.actionMenuItems = [
             {
-                id: 'openTask',
-                label: 'Open Task',
-                command: (e) => this.showOpenerDialog()
-            },
-            {
                 id: 'removeTask',
                 label: 'Remove Task',
                 command: (e) => this.removeTask({removeComment: 'Removed'})
@@ -95,11 +68,6 @@ export class ContributorJournalDraftPage extends ContributorJournalPage implemen
                 label: 'Edit',
                 command: (e) => this.showEditorDialog()
             },
-            {
-                id: 'postComment',
-                label: 'Post Comment',
-                command: (e) => this.showThreadPosterDialog()
-            }
         ];
     }
 
@@ -110,8 +78,8 @@ export class ContributorJournalDraftPage extends ContributorJournalPage implemen
     onShowMenu(event: MouseEvent, contextMenu: ContextMenu): void {
         event.stopPropagation();
         event.preventDefault();
-        if (contextMenu.model.length !== 0) {
-            contextMenu.show(event);
+        if (contextMenu?.model?.length !== 0) {
+            contextMenu?.show(event);
         }
     }
 
@@ -124,7 +92,7 @@ export class ContributorJournalDraftPage extends ContributorJournalPage implemen
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(completeContributorJournalTaskAction({taskId: this.ContributorJournalTask.taskId}));
+                this.store.dispatch(completeContributorJournalTaskAction({taskId: this.contributorJournalTask.taskId}));
             }
         });
     }
@@ -135,7 +103,7 @@ export class ContributorJournalDraftPage extends ContributorJournalPage implemen
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(removeContributorJournalTaskAction({taskId: this.ContributorJournalTask.taskId, body: val}));
+                this.store.dispatch(removeContributorJournalTaskAction({taskId: this.contributorJournalTask.taskId, body: val}));
             }
         });
     }

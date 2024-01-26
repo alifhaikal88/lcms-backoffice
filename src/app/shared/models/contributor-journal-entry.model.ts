@@ -13,15 +13,15 @@ export interface ContributorJournalEntryResult {
     page: number;
 }
 
-export const initContributorJournalEntryState: ContributorJournalEntry = {
+export const initContributorJournalEntry: ContributorJournalEntry = {
     id: 0,
     debit: 0,
     credit: 0,
     contributionCode: null,
 };
 
-export const initContributorJournalEntrysState: ContributorJournalEntry[] = [];
+export const initContributorJournalEntries: ContributorJournalEntry[] = [];
 
-export const initContributorJournalEntryResultState: ContributorJournalEntryResult = {
+export const initContributorJournalEntryResult: ContributorJournalEntryResult = {
     data: [], totalSize: 0, page: 0
 };

@@ -12,23 +12,23 @@ import {
 import {LIMIT} from '@app/app.constants';
 import {ContributorJournalTaskSummaryResult} from '@app/shared/models/contributor-journal.model';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {MaintenanceModuleState} from '@app/registry/registry.state';
-import {MaintenanceService} from '@app/services/registry.service';
 import {
     countPooledContributorJournalAction,
     findPooledContributorJournalsAction
 } from '@app/registry/contributor-journals/store/contributor-journal.action';
+import {RegistryModuleState} from "@app/registry/registry.state";
+import {RegistryService} from "@app/services/registry.service";
 
 @UntilDestroy()
 @Component({
-    selector: 'fm-contributor-journal-pooled-task-page',
+    selector: 'lcms-contributor-journal-pooled-task-page',
     templateUrl: './contributor-journal-pooled-task.page.html',
 })
 export class ContributorJournalPooledTaskPage implements OnInit, OnDestroy {
 
-    title = 'Work Order Request';
-    ContributorJournalPooledTaskResult$: Observable<ContributorJournalTaskSummaryResult>;
-    ContributorJournalPooledCountTask$: Observable<number>;
+    title = 'Contributor Journal';
+    contributorJournalPooledTaskResult$!: Observable<ContributorJournalTaskSummaryResult>;
+    contributorJournalPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     cols = [
         {field: 'referenceNo', header: 'No ContributorJournal Request', style: {class: 'col-1'}},
@@ -46,25 +46,24 @@ export class ContributorJournalPooledTaskPage implements OnInit, OnDestroy {
         {field: 'dueDate', header: 'Tkh Akhir', style: {class: 'col-0-25'}},
         {field: 'action', header: '', style: {class: 'col-0-25'}},
     ];
-    activeTabIndex = 0;
     searchForm: FormGroup;
     keyword = '';
 
     constructor(public fb: FormBuilder,
-                public store: Store<MaintenanceModuleState>,
+                public store: Store<RegistryModuleState>,
                 public route: ActivatedRoute,
                 public router: Router,
                 public confirmationService: ConfirmationService,
-                public maintenanceService: MaintenanceService) {
-    }
-
-    ngOnInit() {
+                public registryService: RegistryService) {
         this.searchForm = this.fb.group({
             filter: [''],
             department: [null],
         });
-        this.ContributorJournalPooledTaskResult$ = this.store.pipe(select(selectContributorJournalPooledTaskResult));
-        this.ContributorJournalPooledCountTask$ = this.store.pipe(select(selectContributorJournalPooledCountTask));
+    }
+
+    ngOnInit() {
+        this.contributorJournalPooledTaskResult$ = this.store.pipe(select(selectContributorJournalPooledTaskResult));
+        this.contributorJournalPooledCountTask$ = this.store.pipe(select(selectContributorJournalPooledCountTask));
         this.store.dispatch(findPooledContributorJournalsAction({filter: '', page: 1}));
         this.store.dispatch(countPooledContributorJournalAction());
     }
@@ -78,7 +77,7 @@ export class ContributorJournalPooledTaskPage implements OnInit, OnDestroy {
     }
 
     completeTask(taskId: string) {
-        this.maintenanceService.completeContributorJournalTask(taskId)
+        this.registryService.completeContributorJournalTask(taskId)
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
@@ -98,7 +97,7 @@ export class ContributorJournalPooledTaskPage implements OnInit, OnDestroy {
     }
 
     filterPoolData(page: number = 1) {
-        this.keyword = this.searchForm.get('filter').value;
+        this.keyword = this.searchForm.controls['filter'].value;
         this.store.dispatch(findPooledContributorJournalsAction({filter: this.keyword, page}));
     }
 

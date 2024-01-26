@@ -17,7 +17,7 @@ export interface UserDetail {
 }
 
 
-export const initUserDetailState: UserDetail = {
+export const initUserDetail: UserDetail = {
     name: "",
     realName: "",
     email: "",

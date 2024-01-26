@@ -17,7 +17,7 @@ export interface UserRegisterer {
 }
 
 
-export const initUserRegistererState: UserRegisterer = {
+export const initUserRegisterer: UserRegisterer = {
     name: "",
     realName: "",
     email: "",
