@@ -1,0 +1,45 @@
+<div class="grid">
+    <div class="col-3">
+        <div class="card">
+            <h5>User</h5>
+            <p>
+                <i class="pi pi-user mr-2"></i>
+                <span>{{user?.name}}</span>
+            </p>
+        </div>
+    </div>
+    <div class="col-9">
+        <div class="card">
+            <div class="p-fluid">
+                <form [formGroup]="mainForm">
+                    <div class="field">
+                        <label for="realName">Real Name</label>
+                        <input autofocus formControlName="realName" id="realName" pInputText [readOnly]="true"
+                               type="text"/>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input autofocus formControlName="email" id="email" pInputText [readOnly]="true" type="text"/>
+                    </div>
+                    <div class="field">
+                        <label for="identityNo">Identity No</label>
+                        <input autofocus formControlName="identityNo" id="identityNo" pInputText [readOnly]="true"
+                               type="text"/>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="flex justify-content-end flex-wrap">
+            <button pRipple pButton
+                    label="Cancel"
+                    type="button"
+                    class="p-button-text"
+                    (click)="cancel()">
+            </button>
+        </div>
+    </div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
+

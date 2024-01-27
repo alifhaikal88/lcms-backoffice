@@ -1,0 +1,59 @@
+<p-dialog #dlg
+          (onHide)="hide()"
+          (onShow)="show()"
+          [(visible)]="showDialog"
+          [blockScroll]="true"
+          [focusOnShow]="false"
+          [header]="isEdit? 'Edit Staff' : 'Add Staff'"
+          [modal]="true"
+          [style]="{width: '820px'}"
+          header="Product Details"
+          styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <form [formGroup]="editorForm">
+            <div class="formgrid grid">
+                <div class="field col-6">
+                    <label for="name">Username</label>
+                    <input formControlName="name" id="name" pInputText
+                           [required]="!isEdit" [readOnly]="isEdit" type="text"/>
+                    <small *ngIf="isSubmitted && !this.editorForm.controls['name'].value" class="p-error">
+                        Username is .</small>
+                </div>
+                <div class="field col-6">
+                    <label for="realName">Real Name</label>
+                    <input formControlName="realName" id="realName" pInputText  type="text"/>
+                    <small *ngIf="isSubmitted && !this.editorForm.controls['realName'].value" class="p-error">
+                        Real name is .</small>
+                </div>
+                <div class="field col-6">
+                    <label for="email">Email</label>
+                    <input formControlName="email" id="email" pInputText  type="email"/>
+                    <small *ngIf="isSubmitted && !this.editorForm.controls['email'].value" class="p-error">
+                        Email is .</small>
+                </div>
+                <div class="field col-6">
+                    <label for="identityNo">Identity No</label>
+                    <input formControlName="identityNo" id="identityNo" pInputText  type="text"/>
+                    <small *ngIf="isSubmitted && !this.editorForm.controls['identityNo'].value" class="p-error">
+                        Identity number is .</small>
+                </div>
+            </div>
+        </form>
+    </ng-template>
+    <ng-template pTemplate="footer">
+        <button (click)="hide()"
+                class="p-button-text"
+                icon="pi pi-times"
+                label="Cancel"
+                pButton
+                pRipple>
+        </button>
+        <button (click)="isEdit? updateStaff() : addStaff()"
+                [label]="isEdit? 'Update' : 'Save'"
+                [disabled]="editorForm?.invalid"
+                icon="pi pi-check"
+                pButton
+                pRipple>
+        </button>
+    </ng-template>
+</p-dialog>

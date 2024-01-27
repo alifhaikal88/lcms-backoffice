@@ -27,6 +27,6 @@ export const initUser: User = {
     role: 0,
 };
 
-export const initUserResultState: UserResult = {
+export const initUserResult: UserResult = {
     data: [], totalSize: 0, page: 0
 };

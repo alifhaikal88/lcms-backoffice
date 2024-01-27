@@ -1,0 +1,112 @@
+<div class="p-grid">
+    <div class="p-col-12">
+        <div class="card">
+            <div class="p-fluid">
+                <form [formGroup]="searchForm">
+                    <h5>Filter</h5>
+                    <div class="formgrid grid">
+                        <div class="field col">
+                            <label for="filter">Keyword</label>
+                            <input autofocus formControlName="filter" id="filter" pInputText type="text"/>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="p-card-footer flex justify-content-end flex-wrap">
+                <button (click)="reset()" class="mr-1"
+                        label="Reset"
+                        pButton
+                        pRipple
+                        type="button">
+                </button>
+                <button (click)="search()" label="Search"
+                        pButton
+                        pRipple
+                        type="button">
+                </button>
+            </div>
+        </div>
+        <div class="card">
+            <p-table
+                #dt
+                (onLazyLoad)="loadStaffs($event)"
+                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'"
+                [globalFilterFields]="['name', 'email']"
+                [lazy]="true"
+                [paginator]="true"
+                [rowHover]="true"
+                [rows]="10"
+                [showCurrentPageReport]="true"
+                [totalRecords]="(staffs$|async).totalSize"
+                [value]="(staffs$|async).data"
+                dataKey="id">
+                <ng-template pTemplate="caption">
+                    <div class="flex align-items-center justify-content-between">
+                        <h5 class="m-0">Staff</h5>
+                        <button (click)="add()" icon="pi pi-plus" label="New" pButton pRipple></button>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-3 text-left">Name</th>
+                        <th class="col-1 text-left">Staff No</th>
+                        <th class="col-2 text-left">Email</th>
+                        <th class="col-3 text-left">Created On</th>
+                        <th class="col-1 text-left">Status</th>
+                        <th class="col-2 text-center">Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body">
+                    <tr>
+                        <td class="text-left">
+                            {{ rowData?.name }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.identityNo }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.email }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.createdDate| date : 'dd/MM/yy'}}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.staffStatus }}
+                        </td>
+                        <td class="text-center">
+                            <p-button (click)="view(rowData)"
+                                      [icon]="'pi pi-eye'"
+                                      [pTooltip]="'View'"
+                                      class="ml-1"
+                                      pRipple>
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        In total there are
+                        {{(staffs$| async).totalSize}}
+                        staffs.
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<lcms-staff-editor-dialog
+    (onClose)="hide()"
+    (onAdd)="onSave($event)"
+    (onUpdate)="onUpdate($event)"
+    [showDialog]="display"
+    [staff]="selected">
+</lcms-staff-editor-dialog>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

@@ -1,0 +1,24 @@
+<div class="login-body">
+    <div class="login-image"></div>
+    <div class="card login-panel p-fluid">
+        <div class="login-panel-content">
+            <div class="grid">
+                <div class="col-3" style="text-align:left;">
+                    <img alt="avalon-ng" src="assets/layout/images/login/icon-login.svg"/>
+                </div>
+                <div class="col-9" style="text-align:left;">
+                    <h2 class="welcome-text">Unauthorized Access</h2>
+                    <span class="guest-sign-in">Your credential is not allowed to access website</span>
+                </div>
+                <div class="col-12 button-pane align-content-center">
+                    <button (click)="gotoLogin()" label="Back"
+                            pButton
+                            type="button"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<p-toast></p-toast>
+

@@ -1,4 +1,3 @@
-import {initUserDetail, UserDetail} from '@app/shared/models/user-detail.model';
 import {StaffStatus} from "@app/shared/models/staff-status.enum";
 import {StateCode} from "@app/shared/models/state-code.model";
 
