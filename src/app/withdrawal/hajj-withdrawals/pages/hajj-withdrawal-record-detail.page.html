@@ -1,0 +1,24 @@
+<div>
+    <div left>
+        <button (click)="goBack()" icon="fa fa-arrow-left" label="Kembali"
+                pButton type="button"></button>
+    </div>
+    <div right>
+        <button (click)="showAboutDialog()" class="ui-button-info" icon="fa fa-flag"
+                label="About" pButton type="button"></button>
+    </div>
+</div>
+<div>
+    <div>
+        <label>Keterangan</label>
+        <span>{{hajjWithdrawal?.description}}</span>
+    </div>
+</div>
+
+<ng-container *ngIf="hajjWithdrawal">
+    <lcms-about-dialog
+        (onClose)="hideAboutDialog()"
+        [display]="displayAboutDialog"
+        [flowData]="hajjWithdrawal.flowData">
+    </lcms-about-dialog>
+</ng-container>

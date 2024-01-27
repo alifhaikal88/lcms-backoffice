@@ -6,10 +6,6 @@ import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
 
 export interface ContributorJournal extends FlowObject {
-    id?: number;
-    referenceNo: string;
-    sourceNo: string;
-    description: string;
     remarks: string;
     endDate: Date | null;
     requester: Staff | null;
@@ -51,15 +47,15 @@ export interface ContributorJournalTaskSummaryResult {
     data: ContributorJournalTaskSummary[];
 }
 
-export const initStateContributorJournalResult: ContributorJournalResult = {
+export const initContributorJournalResult: ContributorJournalResult = {
     data: [], totalSize: 0
 };
 
-export const initStateContributorJournalTaskResult: ContributorJournalTaskSummaryResult = {
+export const initContributorJournalTaskResult: ContributorJournalTaskSummaryResult = {
     data: [], totalSize: 0
 };
 
-export const initStateContributorJournalRecordResult: ContributorJournalRecordSummaryResult = {
+export const initContributorJournalRecordResult: ContributorJournalRecordSummaryResult = {
     data: [], totalSize: 0
 };
 

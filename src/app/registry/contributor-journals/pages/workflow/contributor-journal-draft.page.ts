@@ -11,8 +11,9 @@ import {
     selectContributorJournal,
     selectContributorJournalEntries,
 } from '@app/registry/contributor-journals/store/contributor-journal.selector';
-import {untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
     selector: 'lcms-contributor-journal-draft-page',
     templateUrl: './contributor-journal-draft.page.html',

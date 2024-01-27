@@ -20,11 +20,13 @@ import {ContributorJournalTaskDetailPage} from "@app/registry/contributor-journa
 import {ContributorJournalRecordDetailPage} from "@app/registry/contributor-journals/pages/contributor-journal-record-detail.page";
 import {ContributorJournalNewPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-new.page";
 import {ContributorJournalWorkflowPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-workflow.page";
+import {RegistryRoutingModule} from "@app/registry/registry.route";
 
 @NgModule({
     imports: [
         SharedModule,
         CommonModule,
+        RegistryRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
             ContributorEffects,

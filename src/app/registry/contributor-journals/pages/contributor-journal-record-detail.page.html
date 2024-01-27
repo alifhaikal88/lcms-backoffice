@@ -11,14 +11,12 @@
 <div>
     <div>
         <label>Keterangan</label>
-        <span>{{contributorJournal?.description}}</span>
+        <span>{{contributorJournal.description}}</span>
     </div>
 </div>
 
-<ng-container *ngIf="contributorJournal">
-    <lcms-about-dialog
-        (onClose)="hideAboutDialog()"
-        [display]="displayAboutDialog"
-        [flowData]="contributorJournal.flowData">
-    </lcms-about-dialog>
-</ng-container>
+<lcms-about-dialog
+    (onClose)="hideAboutDialog()"
+    [display]="displayAboutDialog"
+    [flowData]="contributorJournal.flowData">
+</lcms-about-dialog>

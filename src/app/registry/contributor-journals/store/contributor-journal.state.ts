@@ -1,7 +1,7 @@
 import {
     initContributorJournal,
-    initStateContributorJournalRecordResult, initStateContributorJournalResult,
-    initStateContributorJournalTaskResult, initContributorJournalTaskSummary,
+    initContributorJournalRecordResult, initContributorJournalResult,
+    initContributorJournalTaskResult, initContributorJournalTaskSummary,
     ContributorJournal,
     ContributorJournalRecordSummaryResult,
     ContributorJournalResult,
@@ -22,10 +22,10 @@ export interface ContributorJournalState {
 }
 
 export const initState: ContributorJournalState = {
-    contributorJournalTaskResult: initStateContributorJournalTaskResult,
+    contributorJournalTaskResult: initContributorJournalTaskResult,
     contributorJournalTask: initContributorJournalTaskSummary,
-    contributorJournalRecordResult: initStateContributorJournalRecordResult,
-    contributorJournalResult: initStateContributorJournalResult,
+    contributorJournalRecordResult: initContributorJournalRecordResult,
+    contributorJournalResult: initContributorJournalResult,
     contributorJournal: initContributorJournal,
     contributorJournalAssignedTaskCount: 0,
     contributorJournalPooledTaskCount: 0,

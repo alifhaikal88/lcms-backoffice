@@ -27,7 +27,7 @@ export class ContributorJournalRecordListPage implements OnInit, OnDestroy {
     searchForm: FormGroup;
     totalRecords = 0;
     hasSearch: boolean = false;
-    PAGE_NAME: string = 'ContributorJournalRecordListPage';
+    PAGE_NAME: string = 'HajjWithdrawalRecordListPage';
     SELECTED_COLUMN = this.PAGE_NAME + '.SelectedColumn';
 
     _selectedCol: any[] = [];

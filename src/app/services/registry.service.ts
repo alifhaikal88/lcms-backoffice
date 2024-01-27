@@ -48,7 +48,7 @@ export class RegistryService {
     }
 
     // =================================================================================================================
-    // WORK ORDER 
+    // CONTRIBUTOR JOURNAL
     // =================================================================================================================
 
     findContributorJournalByReferenceNo(referenceNo: string): Observable<ContributorJournal> {
@@ -145,7 +145,7 @@ export class RegistryService {
     }
 
 
-    // threads, entry, plans, attachments
+    //  entry
     findContributorJournalEntries(journal: ContributorJournal): Observable<ContributorJournalEntry[]> {
         const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-entrys`;
         return this.http.get<ContributorJournalEntry[]>(url);

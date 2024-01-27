@@ -1,0 +1,47 @@
+    <div>
+        <form (keyup.enter)="search()"
+              (keyup.escape)="resetSearchForm()"
+              [formGroup]="searchForm">
+            <div>
+                    <label for="filter">Carian</label>
+                    <input #filterRef
+                           formControlName="filter"
+                           id="filter"
+                           name="filter"
+                           pInputText
+                           placeholder="No rujukan, No Baucer, Keterangan"
+                           type="text">
+                    <label for="filter">Status</label>
+                    <lcms-flow-state-select
+                        #flowstate
+                        formControlName="flowState">
+                    </lcms-flow-state-select>
+                    <label for="fromDate">Dari</label>
+                    <p-calendar [showIcon]="true"
+                                dateFormat="ddmmyy"
+                                formControlName="fromDate"
+                                id="fromDate"></p-calendar>
+                    <label for="toDate">Hingga</label>
+                    <p-calendar [showIcon]="true"
+                                dateFormat="ddmmyy"
+                                formControlName="toDate"
+                                id="toDate"></p-calendar>
+            </div>
+        </form>
+        <div>
+            <button (click)="search()"
+                    icon="fa fa-search"
+                    label="Cari"
+                    pButton
+                    type="button">
+            </button>
+            <button (click)="resetSearchForm()"
+                    icon="fa fa-undo"
+                    label="Reset"
+                    pButton
+                    type="button">
+            </button>
+        </div>
+    </div>
+<div>
+</div>

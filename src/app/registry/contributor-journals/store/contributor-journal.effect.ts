@@ -1,5 +1,5 @@
 import {catchError, concatMap, map, mergeMap, switchMap, tap, withLatestFrom} from 'rxjs/operators';
-import {Actions, createEffect, Effect, ofType} from '@ngrx/effects';
+import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {Action, select, Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {AppState} from '@app/core/core.state';
@@ -18,7 +18,6 @@ import {
     claimContributorJournalTaskAction,
     claimContributorJournalTaskSuccessAction,
     completeContributorJournalTaskAction,
-    completeContributorJournalTaskSuccessAction,
     countAssignedContributorJournalAction,
     countAssignedContributorJournalSuccessAction,
     countPooledContributorJournalAction,
@@ -37,29 +36,13 @@ import {
     findContributorJournalByReferenceNoAction,
     findContributorJournalByReferenceNoErrorAction,
     findContributorJournalByReferenceNoSuccessAction,
-    findContributorJournalDocumentsAction,
-    findContributorJournalDocumentsErrorAction,
-    findContributorJournalDocumentsSuccessAction,
     findContributorJournalEntriesAction,
     findContributorJournalEntriesErrorAction,
     findContributorJournalEntriesSuccessAction,
-    findContributorJournalPhotosAction,
-    findContributorJournalPhotosErrorAction,
-    findContributorJournalPhotosSuccessAction, findContributorJournalPlansAction,
-    findContributorJournalPlansErrorAction, findContributorJournalPlansSuccessAction,
     findContributorJournalRecordByRecordIdAction,
     findContributorJournalRecordByRecordIdSuccessAction,
     findContributorJournalTaskByTaskIdAction,
     findContributorJournalTaskByTaskIdSuccessAction,
-    findContributorJournalThreadsAction,
-    findContributorJournalThreadsErrorAction,
-    findContributorJournalThreadsSuccessAction,
-    openContributorJournalAction,
-    openContributorJournalSuccessAction,
-    postContributorJournalThreadAction,
-    postContributorJournalThreadSuccessAction,
-    reassignContributorJournalAction,
-    reassignContributorJournalSuccessAction,
     releaseContributorJournalTaskAction,
     releaseContributorJournalTaskSuccessAction,
     removeContributorJournalTaskAction,
@@ -67,21 +50,10 @@ import {
     startContributorJournalTaskAction,
     startContributorJournalTaskSuccessAction,
     updateContributorJournalAction,
-    updateContributorJournalDocumentAction,
-    updateContributorJournalDocumentErrorAction,
-    updateContributorJournalDocumentSuccessAction,
     updateContributorJournalEntryAction,
     updateContributorJournalEntryErrorAction,
     updateContributorJournalEntrySuccessAction,
-    updateContributorJournalPhotoAction,
-    updateContributorJournalPhotoErrorAction,
-    updateContributorJournalPhotoSuccessAction,
-    updateContributorJournalPlanAction, updateContributorJournalPlanErrorAction,
-    updateContributorJournalPlanSuccessAction,
     updateContributorJournalSuccessAction,
-    updateContributorJournalThreadAction,
-    updateContributorJournalThreadErrorAction,
-    updateContributorJournalThreadSuccessAction
 } from '@app/registry/contributor-journals/store/contributor-journal.action';
 import {TypedAction} from '@ngrx/store/src/models';
 
@@ -393,62 +365,7 @@ export class ContributorJournalEffects {
     ));
 
 
-    // thread, material, attachments
-
-    findContributorJournalThreads$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findContributorJournalThreadsAction),
-            switchMap(ContributorJournal => this.registryService.findContributorJournalThreads(ContributorJournal)
-                .pipe(
-                    map((result) => findContributorJournalThreadsSuccessAction({threads: result})),
-                    catchError(error => of(findContributorJournalThreadsErrorAction(error))))),
-        ));
-
-
-    addContributorJournalThread$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(addContributorJournalThreadAction),
-            switchMap(action => this.registryService.addContributorJournalThread(action.contributorJournal, action.thread)
-                .pipe(
-                    map(success => addContributorJournalThreadSuccessAction(success)),
-                    catchError(error => of(addContributorJournalThreadErrorAction(error)))
-                )
-            ),
-            withLatestFrom(this.store.pipe(select(selectContributorJournal))),
-            concatMap(([action, journal]: [TypedAction<any>, ContributorJournal]) => [
-                findContributorJournalByReferenceNoAction({referenceNo: journal.referenceNo})
-            ])
-        ));
-
-    updateContributorJournalThread$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(updateContributorJournalThreadAction),
-            switchMap(action => this.registryService.updateContributorJournalThread(action.contributorJournal, action.thread)
-                .pipe(
-                    map(success => updateContributorJournalThreadSuccessAction(success)),
-                    catchError(error => of(updateContributorJournalThreadErrorAction(error)))
-                )
-            ),
-            withLatestFrom(this.store.pipe(select(selectContributorJournal))),
-            concatMap(([action, journal]: [TypedAction<any>, ContributorJournal]) => [
-                findContributorJournalByReferenceNoAction({referenceNo: journal.referenceNo})
-            ])
-        ));
-
-    deleteContributorJournalThread$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(deleteContributorJournalThreadAction),
-            switchMap(action => this.registryService.deleteContributorJournalThread(action.contributorJournal, action.thread)
-                .pipe(
-                    map(success => deleteContributorJournalThreadSuccessAction(success)),
-                    catchError(error => of(deleteContributorJournalThreadErrorAction(error)))
-                )
-            ),
-            withLatestFrom(this.store.pipe(select(selectContributorJournal))),
-            concatMap(([action, journal]: [TypedAction<any>, ContributorJournal]) => [
-                findContributorJournalByReferenceNoAction({referenceNo: journal.referenceNo})
-            ])
-        ));
+    // entries
 
     findContributorJournalEntries$ = createEffect(() =>
         this.action$.pipe(

@@ -66,87 +66,82 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'Berhenti',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/contributors']
                     },
                     {
                         label: 'Perumahan',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
-                    },
-                    {
-                        label: 'Semasa Perkhidmatan',
-                        icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/housing-withdrawals']
                     },
                     {
                         label: 'Pendidikan',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/education-withdrawals']
                     },
                     {
                         label: 'Haji',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/hajj-withdrawals']
                     },
                     {
                         label: 'One-Off',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/oneoff-withdrawals']
                     },
                     {
                         label: 'Tamat Perkhidmatan - Contributor',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/contributors']
                     },
                     {
                         label: 'Tamat Perkhidmatan - Waris',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/contributors']
                     },
                     {
                         label: 'SAVe',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/contributors']
                     },
                     {
                         label: 'Baki SAVe',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/contributors']
                     },
                     {
                         label: 'Flexi',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/contributors']
                     },
                     {
                         label: 'Baki Flexi',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/contributors']
                     },
                     {
                         label: 'DND',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/contributors']
                     },
                     {
                         label: '50 Tahun',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/contributors']
                     },
                     {
                         label: 'Sukarela',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/contributors']
                     },
                     {
                         label: 'Pembatalan',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/contributors']
                     },
                     {
                         label: 'Withdrawal Refund',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/withdrawal/contributors']
                     },
                 ]
             },
