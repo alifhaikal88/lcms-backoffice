@@ -10,7 +10,7 @@ import {
     selectContributor,
 } from '@app/registry/contributors/state/contributor.selector';
 import {
-    updateContributorAction, findContributorByIdAction
+    updateContributorAction, findContributorByIdAction, findContributorByUuidAction
 } from '@app/registry/contributors/state/contributor.action';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {filter} from 'rxjs/operators';
@@ -58,8 +58,8 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
         this.route.params.pipe(
             untilDestroyed(this))
             .subscribe((params) => {
-                const id = +params['id'];
-                this.store.dispatch(findContributorByIdAction({id: id}));
+                const uuid = params['uuid'];
+                this.store.dispatch(findContributorByUuidAction({uuid: uuid}));
             });
 
         this.contributor$.pipe(

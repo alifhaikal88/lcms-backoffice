@@ -13,15 +13,14 @@ export interface ConfigurationResult {
 }
 
 export const initConfigurationState: Configuration = {
-    id: null,
-    key: "",
-    value_in_decimal: "",
-    value_in_string: "",
     createdDate: undefined,
+    id: undefined,
+    key: "",
     label: "",
     metaState: undefined,
-    modifiedDate: undefined
-
+    modifiedDate: undefined,
+    value_in_decimal: 0,
+    value_in_string: ""
 };
 
 export const initConfigurations: Configuration[] = [];

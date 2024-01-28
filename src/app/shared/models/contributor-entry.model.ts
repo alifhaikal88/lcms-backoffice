@@ -12,14 +12,14 @@ export interface ContributorEntryResult {
     page: number;
 }
 
-export const initContributorEntryState: ContributorEntry = {
+export const initContributorEntry: ContributorEntry = {
     id: 0,
     amount: 0,
     contributionCode: null,
 };
 
-export const initContributorEntrysState: ContributorEntry[] = [];
+export const initContributorEntries: ContributorEntry[] = [];
 
-export const initContributorEntryResultState: ContributorEntryResult = {
+export const initContributorEntryResult: ContributorEntryResult = {
     data: [], totalSize: 0, page: 0
 };

@@ -1,4 +1,4 @@
 export enum ContributionType {
-    PAYROLL = 'PAYROLL',       // 0
+    COMPULSORY = 'COMPULSORY',       // 0
     VOLUNTARY = 'VOLUNTARY',          // 1
 }

@@ -98,6 +98,12 @@ import {AboutDialog} from "@app/shared/components/about.dialog";
 import {FlowStatePipe} from "@app/shared/pipes/flow-state.pipe";
 import {FlowStateBadgePipe} from "@app/shared/pipes/flow-state-badge.pipe";
 import {UuidTruncatePipe} from "@app/shared/pipes/uuid-truncate-pipe";
+import {GenderPipe} from "@app/shared/pipes/gender.pipe";
+import {ReligionPipe} from "@app/shared/pipes/religion.pipe";
+import {ContributorStatusPipe} from "@app/shared/pipes/contributor-status.pipe";
+import {NationalityPipe} from "@app/shared/pipes/nationality.pipe";
+import {ContributorBranchPipe} from "@app/shared/pipes/contributor-branch.pipe";
+import {ContributorParticipationPipe} from "@app/shared/pipes/contributor-participation.pipe";
 
 // FullCalendarModule.registerPlugins([
 //     dayGridPlugin,
@@ -208,6 +214,12 @@ const CUSTOM_PIPES: Pipe[] = [
     FlowStatePipe,
     FlowStateBadgePipe,
     UuidTruncatePipe,
+    GenderPipe,
+    ReligionPipe,
+    NationalityPipe,
+    ContributorStatusPipe,
+    ContributorBranchPipe,
+    ContributorParticipationPipe,
     ];
 
 const SHARED_COMPONENTS: any[] = [

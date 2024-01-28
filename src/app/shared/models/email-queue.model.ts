@@ -20,20 +20,24 @@ export interface EmailQueueResult {
 }
 
 export const initEmailQueueState: EmailQueue = {
-    id: null,
-    to: "",
     bcc: "",
-    cc: "",
-    subject: "",
     body: "",
+    cc: "",
+    createdDate: undefined,
     errorCount: "",
     errorMessage: "",
-    queuedDate: "",
-    queueStatus: EmailQueueStatus.QUEUED,
+    id: undefined,
+    label: "",
+    metaState: undefined,
+    modifiedDate: undefined,
+    queuedDate: undefined,
+    subject: "",
+    to: "",
+    queueStatus: EmailQueueStatus.QUEUED
 };
 
-export const initEmailQueuesState: EmailQueue[] = [];
+export const initEmailQueues: EmailQueue[] = [];
 
-export const initEmailQueueResultState: EmailQueueResult = {
+export const initEmailQueueResult: EmailQueueResult = {
     data: [], totalSize: 0, page: 0
 };

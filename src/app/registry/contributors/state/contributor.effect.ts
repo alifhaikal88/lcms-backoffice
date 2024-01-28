@@ -6,6 +6,7 @@ import {of} from 'rxjs';
 import {RegistryService} from '@app/services/registry.service';
 import {toastSuccessAction} from '@app/shared/state/toast.action';
 import {
+    findContributorByUuidAction, findContributorByUuidErrorAction, findContributorByUuidSuccessAction,
     findPagedContributorsAction,
     findPagedContributorsErrorAction,
     findPagedContributorsSuccessAction,
@@ -51,6 +52,15 @@ export class ContributorEffects {
                 .pipe(
                     map((result) => findContributorByIdSuccessAction(result)),
                     catchError(error => of(findContributorByIdErrorAction(error))))),
+        ));
+
+    findContributorByUuid$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributorByUuidAction),
+            switchMap(action => this.registryService.findContributorByUuid(action.uuid)
+                .pipe(
+                    map((result) => findContributorByUuidSuccessAction(result)),
+                    catchError(error => of(findContributorByUuidErrorAction(error))))),
         ));
 
     updateContributor$ = createEffect(() =>

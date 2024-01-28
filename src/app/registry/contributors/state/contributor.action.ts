@@ -9,6 +9,9 @@ export const FIND_PAGED_CONTRIBUTORS_ERROR = '[Contributor] Find Paged Contribut
 export const FIND_CONTRIBUTOR_BY_ID = '[Contributor] Find Contributor By Id ';
 export const FIND_CONTRIBUTOR_BY_ID_SUCCESS = '[Contributor] Find Contributor By Id Success';
 export const FIND_CONTRIBUTOR_BY_ID_ERROR = '[Contributor] Find Contributor By Id Error';
+export const FIND_CONTRIBUTOR_BY_UUID = '[Contributor] Find Contributor By Uuid ';
+export const FIND_CONTRIBUTOR_BY_UUID_SUCCESS = '[Contributor] Find Contributor By Uuid Success';
+export const FIND_CONTRIBUTOR_BY_UUID_ERROR = '[Contributor] Find Contributor By Uuid Error';
 export const UPDATE_CONTRIBUTOR = '[Contributor] Update Contributor';
 export const UPDATE_CONTRIBUTOR_SUCCESS = '[Contributor] Update Contributor Success';
 export const UPDATE_CONTRIBUTOR_ERROR = '[Contributor] Update Contributor Error';
@@ -41,6 +44,18 @@ export const findContributorByIdSuccessAction = createAction(
 
 export const findContributorByIdErrorAction = createAction(
     FIND_CONTRIBUTOR_BY_ID_ERROR,
+    props<ApplicationError>());
+
+export const findContributorByUuidAction = createAction(
+    FIND_CONTRIBUTOR_BY_UUID,
+    props<{ uuid: string }>());
+
+export const findContributorByUuidSuccessAction = createAction(
+    FIND_CONTRIBUTOR_BY_UUID_SUCCESS,
+    props<Contributor>());
+
+export const findContributorByUuidErrorAction = createAction(
+    FIND_CONTRIBUTOR_BY_UUID_ERROR,
     props<ApplicationError>());
 
 export const updateContributorAction = createAction(

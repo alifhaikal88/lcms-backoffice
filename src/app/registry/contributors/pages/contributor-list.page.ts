@@ -25,10 +25,10 @@ export class ContributorListPage implements OnInit {
     searchForm: FormGroup;
     breadcrumbs = [
         {label: 'Home'},
-        {label: 'contributor', routerLink: ['/contributor']},
+        {label: 'Registry', routerLink: ['/registry']},
         {
             label: 'Contributor',
-            routerLink: ['/contributor/contributors']
+            routerLink: ['/registry/contributor/contributors']
         }
     ];
 
@@ -76,6 +76,6 @@ export class ContributorListPage implements OnInit {
     }
 
     view(contributor: Contributor) {
-        this.router.navigate(['/registry/contributors', contributor.id]);
+        this.router.navigate(['/registry/contributors', contributor.uuid]);
     }
 }

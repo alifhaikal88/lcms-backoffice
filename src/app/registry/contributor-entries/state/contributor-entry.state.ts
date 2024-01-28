@@ -1,5 +1,5 @@
 import {
-    initContributorEntryResultState,
+    initContributorEntryResult,
     ContributorEntryResult
 } from '@app/shared/models/contributor-entry.model';
 import {
@@ -14,6 +14,6 @@ export interface ContributorEntryState {
 
 
 export const initState: ContributorEntryState = {
-    contributorEntryResult: initContributorEntryResultState,
+    contributorEntryResult: initContributorEntryResult,
     contributorStatements: initContributorStatements
 };

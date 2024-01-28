@@ -18,7 +18,7 @@ export const initContributionCode: ContributionCode = {
     code: "",
     description: "",
     label: "",
-    contributionType: ContributionType.PAYROLL,
+    contributionType: ContributionType.COMPULSORY,
     metaState: undefined,
     createdDate: undefined,
     modifiedDate: undefined,

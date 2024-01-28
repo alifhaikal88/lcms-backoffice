@@ -13,9 +13,9 @@ export interface DocumentAttachment extends MetaObject {
     remark?: string;
 }
 
-export const initDocumentAttachmentsState: DocumentAttachment[] = [];
+export const initDocumentAttachments: DocumentAttachment[] = [];
 
-export const initDocumentAttachmentState: DocumentAttachment = {
+export const initDocumentAttachment: DocumentAttachment = {
     id: null,
     file: "",
     fileName: "",

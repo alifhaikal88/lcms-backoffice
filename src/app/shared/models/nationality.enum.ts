@@ -1,0 +1,5 @@
+export enum Nationality {
+    RESIDENT = 'RESIDENT',
+    PERMANENT_RESIDENT = 'PERMANENT_RESIDENT',
+    NON_RESIDENT = 'NON_RESIDENT',
+}

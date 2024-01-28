@@ -37,6 +37,11 @@ export class RegistryService {
         return this.http.get<Contributor>(url);
     }
 
+    findContributorByUuid(uuid: string): Observable<Contributor> {
+        const url = `${this.ENDPOINT_API}/contributors/${uuid}`;
+        return this.http.get<Contributor>(url);
+    }
+
     saveContributor(contributor: Contributor): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributors`;
         return this.http.post<ApplicationSuccess>(url, contributor);

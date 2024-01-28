@@ -54,19 +54,34 @@
                 </ng-template>
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="col-1 text-left">Contributor No</th>
-                        <th class="col-3 text-left">Name</th>
+                        <th class="col-1 text-left">Army No</th>
+                        <th class="col-1 text-center">Branch</th>
                         <th class="col-1 text-center">Status</th>
+                        <th class="col-5 text-left">Name</th>
+                        <th class="col-1 text-center">Hired</th>
+                        <th class="col-1 text-center">Terminated</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowData>
                     <tr>
                         <td class="text-left">
-                            {{ rowData?.contributorNo }}
+                            {{ rowData?.armyNo }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.contributorBranch | contributorBranchPipe}}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.contributorStatus | contributorStatusPipe}}
                         </td>
                         <td class="text-left">
                             {{ rowData?.name }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.hiredDate | date:'yyyy-MM-dd' }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.terminatedDate | date:'yyyy-MM-dd' }}
                         </td>
                         <td class="text-center">
                             <p-button pRipple
