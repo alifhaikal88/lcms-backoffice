@@ -42,15 +42,21 @@ import {
     startHajjWithdrawalTaskSuccessAction,
     updateHajjWithdrawalAction,
     updateHajjWithdrawalSuccessAction,
+    findHajjWithdrawalDocumentsAction,
+    findHajjWithdrawalDocumentsSuccessAction,
+    uploadHajjWithdrawalDocumentAction,
+    uploadHajjWithdrawalDocumentSuccessAction,
+    uploadHajjWithdrawalDocumentErrorAction, completeHajjWithdrawalTaskSuccessAction,
 } from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
 import {TypedAction} from '@ngrx/store/src/models';
+import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 
 @Injectable()
 export class HajjWithdrawalEffects {
     constructor(private action$: Actions,
                 private router: Router,
                 private store: Store<AppState>,
-                    private withdrawalService: withdrawalService) {
+                private withdrawalService: WithdrawalService) {
     }
 
     findHajjWithdrawalByReferenceNo$ = createEffect(() =>
@@ -188,9 +194,9 @@ export class HajjWithdrawalEffects {
             ofType(startHajjWithdrawalTaskAction),
             switchMap(action => this.withdrawalService.startHajjWithdrawalTask(action)
                 .pipe(
-                    map(taskId => {
-                        this.router.navigate(['maintenance/hajj-withdrawals/assigned', taskId]);
-                        return startHajjWithdrawalTaskSuccessAction({message: ''});
+                    map((success: ApplicationSuccess) => {
+                        this.router.navigate(['maintenance/hajj-withdrawals/assigned', success.result]);
+                        return startHajjWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
                         payload: {
@@ -209,9 +215,9 @@ export class HajjWithdrawalEffects {
             ofType(completeHajjWithdrawalTaskAction),
             switchMap(action => this.withdrawalService.completeHajjWithdrawalTask(action.taskId)
                 .pipe(
-                    map(_ => {
+                    map((success: ApplicationSuccess) => {
                         this.router.navigate(['maintenance/hajj-withdrawals/assigned']);
-                        return completeHajjWithdrawalTaskSuccessAction({message: 'success'});
+                        return completeHajjWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
                         payload: {
@@ -232,9 +238,9 @@ export class HajjWithdrawalEffects {
             switchMap(action =>
                 this.withdrawalService.claimHajjWithdrawalTask(action.taskIds)
                     .pipe(
-                        map(_ => {
+                        map((success: ApplicationSuccess) => {
                             this.router.navigate(['maintenance/hajj-withdrawal-tasks/assigned']);
-                            return claimHajjWithdrawalTaskSuccessAction({message: ''});
+                            return claimHajjWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
                             payload: {
@@ -254,9 +260,9 @@ export class HajjWithdrawalEffects {
             switchMap(action =>
                 this.withdrawalService.releaseHajjWithdrawalTask(action.taskId)
                     .pipe(
-                        map(_ => {
+                        map((success: ApplicationSuccess) => {
                             this.router.navigate(['maintenance/hajj-withdrawal-tasks/assigned']);
-                            return releaseHajjWithdrawalTaskSuccessAction({message: ''});
+                            return releaseHajjWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
                             payload: {
@@ -276,9 +282,9 @@ export class HajjWithdrawalEffects {
             ofType(removeHajjWithdrawalTaskAction),
             switchMap(action => this.withdrawalService.removeHajjWithdrawalTask(action.taskId, action.body)
                 .pipe(
-                    map(message => {
+                    map((success: ApplicationSuccess) => {
                         this.router.navigate(['maintenance/hajj-withdrawal-tasks/assigned']);
-                        return removeHajjWithdrawalTaskSuccessAction({message: 'success'});
+                        return removeHajjWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
                         payload: {
@@ -297,8 +303,8 @@ export class HajjWithdrawalEffects {
             ofType(updateHajjWithdrawalAction),
             switchMap(action => this.withdrawalService.updateHajjWithdrawal(action)
                 .pipe(
-                    concatMap((wokOrderRequest: HajjWithdrawal) => [
-                        updateHajjWithdrawalSuccessAction(wokOrderRequest)]),
+                    concatMap((withdrawal: HajjWithdrawal) => [
+                        updateHajjWithdrawalSuccessAction(withdrawal)]),
                     withLatestFrom(this.store.pipe(select(selectHajjWithdrawal))),
                     map((latest) => latest[1]),
                     map((request) => findHajjWithdrawalByReferenceNoAction({referenceNo: request.referenceNo})),
@@ -353,5 +359,42 @@ export class HajjWithdrawalEffects {
     ));
 
 
-    // attachments
+    findHajjWithdrawalDocuments$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findHajjWithdrawalDocumentsAction),
+            switchMap(withdrawal =>
+                this.withdrawalService.findHajjWithdrawalDocuments(withdrawal)
+                    .pipe(
+                        map(result => findHajjWithdrawalDocumentsSuccessAction({documents: result})),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        ));
+
+
+    // documents
+    uploadHajjWithdrawalDocument$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(uploadHajjWithdrawalDocumentAction),
+            switchMap(action => this.withdrawalService.uploadHajjWithdrawalDocument(action.withdrawal, action.file)
+                .pipe(
+                    concatMap(success => [
+                        uploadHajjWithdrawalDocumentSuccessAction(success),
+                    ]),
+                    withLatestFrom(this.store.pipe(select(selectHajjWithdrawal))),
+                    concatMap(([action, withdrawal]: [TypedAction<any>, HajjWithdrawal]) => [
+                        findHajjWithdrawalByReferenceNoAction({referenceNo: withdrawal.referenceNo})
+                    ]),
+                    catchError(error => of(uploadHajjWithdrawalDocumentErrorAction(error)))
+                )
+            ),
+        ));
+
 }

@@ -1,7 +1,7 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {HajjWithdrawalPage} from '@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal.page';
 import {
-    completeHajjWithdrawalTaskAction, findHajjWithdrawalEntriesAction,
+    completeHajjWithdrawalTaskAction,
     removeHajjWithdrawalTaskAction
 } from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
 import {TaskRemover} from '@app/shared/models/task-remover.model';
@@ -9,7 +9,6 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {
     selectHajjWithdrawal,
-    selectHajjWithdrawalEntries,
 } from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector';
 import {untilDestroyed} from '@ngneat/until-destroy';
 
@@ -18,10 +17,9 @@ import {untilDestroyed} from '@ngneat/until-destroy';
     templateUrl: './hajj-withdrawal-draft.page.html',
 })
 export class HajjWithdrawalDraftPage extends HajjWithdrawalPage implements OnInit, AfterViewInit {
-
     override ngOnInit() {
         this.hajjWithdrawal$ = this.store.pipe(select(selectHajjWithdrawal));
-        this.hajjWithdrawalEntries$ = this.store.pipe(select(selectHajjWithdrawalEntries));
+        //this.hajjWithdrawalEntries$ = this.store.pipe(select(selectHajjWithdrawalEntries));
 
         this.hajjWithdrawal$.pipe(untilDestroyed(this)).subscribe(withdrawal => {
             console.log(this.hajjWithdrawal);
@@ -35,7 +33,7 @@ export class HajjWithdrawalDraftPage extends HajjWithdrawalPage implements OnIni
                 // this.mainForm.markAsPristine();
                 // this.mainForm.markAsUntouched();
 
-                this.store.dispatch(findHajjWithdrawalEntriesAction(this.hajjWithdrawal));
+                //this.store.dispatch(findHajjWithdrawalEntriesAction(this.hajjWithdrawal));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
 

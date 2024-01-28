@@ -56,13 +56,14 @@ import {
     updateContributorJournalSuccessAction,
 } from '@app/registry/contributor-journals/store/contributor-journal.action';
 import {TypedAction} from '@ngrx/store/src/models';
+import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 
 @Injectable()
 export class ContributorJournalEffects {
     constructor(private action$: Actions,
                 private router: Router,
                 private store: Store<AppState>,
-                    private registryService: RegistryService) {
+                private registryService: RegistryService) {
     }
 
     findContributorJournalByReferenceNo$ = createEffect(() =>
@@ -200,9 +201,9 @@ export class ContributorJournalEffects {
             ofType(startContributorJournalTaskAction),
             switchMap(action => this.registryService.startContributorJournalTask(action)
                 .pipe(
-                    map(taskId => {
-                        this.router.navigate(['maintenance/contributor-journals/assigned', taskId]);
-                        return startContributorJournalTaskSuccessAction({message: ''});
+                    map((success: ApplicationSuccess) => {
+                        this.router.navigate(['maintenance/contributor-journals/assigned', success.result]);
+                        return startContributorJournalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
                         payload: {
@@ -221,9 +222,9 @@ export class ContributorJournalEffects {
             ofType(completeContributorJournalTaskAction),
             switchMap(action => this.registryService.completeContributorJournalTask(action.taskId)
                 .pipe(
-                    map(_ => {
+                    map((success: ApplicationSuccess) => {
                         this.router.navigate(['maintenance/contributor-journals/assigned']);
-                        return completeContributorJournalTaskSuccessAction({message: 'success'});
+                        return completeContributorJournalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
                         payload: {
@@ -244,9 +245,9 @@ export class ContributorJournalEffects {
             switchMap(action =>
                 this.registryService.claimContributorJournalTask(action.taskIds)
                     .pipe(
-                        map(_ => {
+                        map((success: ApplicationSuccess) => {
                             this.router.navigate(['maintenance/contributor-journal-tasks/assigned']);
-                            return claimContributorJournalTaskSuccessAction({message: ''});
+                            return claimContributorJournalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
                             payload: {

@@ -96,14 +96,14 @@ export class RegistryService {
         return this.http.get<ContributorJournalResult>(url);
     }
 
-    startContributorJournalTask(journal: ContributorJournal): Observable<string> {
+    startContributorJournalTask(journal: ContributorJournal): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributor-journals/start-task`;
-        return this.http.post<string>(url, journal);
+        return this.http.post<ApplicationSuccess>(url, journal);
     }
 
-    completeContributorJournalTask(taskId: string) {
+    completeContributorJournalTask(taskId: string):Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributor-journals/complete-task/${taskId}`;
-        return this.http.post(url, null);
+        return this.http.post<ApplicationSuccess>(url, null);
     }
 
     releaseContributorJournalTask(taskId: string) {

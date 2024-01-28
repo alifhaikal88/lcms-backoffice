@@ -16,8 +16,8 @@ import {
     countPooledHajjWithdrawalAction,
     findPooledHajjWithdrawalsAction
 } from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
-import {RegistryModuleState} from "@app/withdrawal/registry.state";
-import {RegistryService} from "@app/services/registry.service";
+import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
+import {WithdrawalService} from "@app/services/withdrawal.service";
 
 @UntilDestroy()
 @Component({
@@ -50,11 +50,11 @@ export class HajjWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     keyword = '';
 
     constructor(public fb: FormBuilder,
-                public store: Store<RegistryModuleState>,
+                public store: Store<WithdrawalModuleState>,
                 public route: ActivatedRoute,
                 public router: Router,
                 public confirmationService: ConfirmationService,
-                public registryService: RegistryService) {
+                public withdrawalService: WithdrawalService) {
         this.searchForm = this.fb.group({
             filter: [''],
             department: [null],
@@ -77,7 +77,7 @@ export class HajjWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     }
 
     completeTask(taskId: string) {
-        this.registryService.completeHajjWithdrawalTask(taskId)
+        this.withdrawalService.completeHajjWithdrawalTask(taskId)
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();

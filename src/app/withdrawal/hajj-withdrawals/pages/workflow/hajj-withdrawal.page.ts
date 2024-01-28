@@ -21,7 +21,7 @@ import {
     HajjWithdrawalTaskSummary,
     initHajjWithdrawal
 } from '@app/shared/models/hajj-withdrawal.model';
-import {RegistryService} from '@app/services/registry.service';
+import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
@@ -37,7 +37,7 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     @Input() hajjWithdrawalTask!: HajjWithdrawalTaskSummary;
     mainForm: FormGroup;
     totalAmount = 0;
-    hajjWithdrawal$!: Observable<HajjWithdrawal>;
+    hajjWithdrawal$: Observable<HajjWithdrawal>;
     hajjWithdrawal: HajjWithdrawal | null;
     displayEditorDialog = false;
     displayEntryEditorDialog = false;
@@ -48,7 +48,7 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     printMenuItems: MenuItem[] = [];
 
     constructor(public confirmationService: ConfirmationService,
-                public registryService: RegistryService,
+                public withdrawalService: WithdrawalService,
                 public fb: FormBuilder,
                 public store: Store<AppState>,
                 public cdr: ChangeDetectorRef,
@@ -78,7 +78,7 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
 
     // handleUploadOtherFile(event: any) {
     //     let file = event.files[0];
-    //     this.registryService.uploadOtherFile(this.HajjWithdrawalTask.referenceNo, file)
+    //     this.withdrawalService.uploadOtherFile(this.HajjWithdrawalTask.referenceNo, file)
     //         .toPromise()
     //         .then(value => {
     //             this.mainForm.patchValue({otherFile: value.filename});
@@ -92,7 +92,7 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     // }
 
     // downloadFile(filename: string) {
-    //     this.registryService.downloadAttachementFile(this.HajjWithdrawalTask.referenceNo, filename);
+    //     this.withdrawalService.downloadAttachementFile(this.HajjWithdrawalTask.referenceNo, filename);
     // }
 
 

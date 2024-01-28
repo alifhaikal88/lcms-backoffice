@@ -12,6 +12,7 @@ import {formatDate} from "@app/utils";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
 import {TaskQuerier} from "@app/shared/models/task-querier.model";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
+import {HajjWithdrawalDocument} from "@app/shared/models/hajj-withdrawal-document.model";
 
 @Injectable()
 export class WithdrawalService {
@@ -21,9 +22,8 @@ export class WithdrawalService {
     constructor(public http: HttpClient) {
     }
 
-
     // =================================================================================================================
-    // CONTRIBUTOR JOURNAL 
+    // HAJJ WITHDRAWAL
     // =================================================================================================================
 
     findHajjWithdrawalByReferenceNo(referenceNo: string): Observable<HajjWithdrawal> {
@@ -67,18 +67,23 @@ export class WithdrawalService {
     }
 
     findPagedHajjWithdrawals(filter: string, page: number): Observable<HajjWithdrawalResult> {
-        const url = `${this.ENDPOINT_API}/hajj-withdrawals/hajjWithdrawals?filter=${filter}&page=${page}`;
+        const url = `${this.ENDPOINT_API}/hajj-withdrawals?filter=${filter}&page=${page}`;
         return this.http.get<HajjWithdrawalResult>(url);
     }
 
-    startHajjWithdrawalTask(journal: HajjWithdrawal): Observable<string> {
-        const url = `${this.ENDPOINT_API}/hajj-withdrawals/start-task`;
-        return this.http.post<string>(url, journal);
+    findHajjWithdrawalDocuments(withdrawal: HajjWithdrawal): Observable<HajjWithdrawalDocument[]> {
+        const url = `${this.ENDPOINT_API}/hajj-withdrawals/${withdrawal.id}/hajj-withdrawal-documents`;
+        return this.http.get<HajjWithdrawalDocument[]>(url);
     }
 
-    completeHajjWithdrawalTask(taskId: string) {
+    startHajjWithdrawalTask(withdrawal: HajjWithdrawal): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/hajj-withdrawals/start-task`;
+        return this.http.post<ApplicationSuccess>(url, withdrawal);
+    }
+
+    completeHajjWithdrawalTask(taskId: string): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/hajj-withdrawals/complete-task/${taskId}`;
-        return this.http.post(url, null);
+        return this.http.post<ApplicationSuccess>(url, null);
     }
 
     releaseHajjWithdrawalTask(taskId: string) {
@@ -97,9 +102,9 @@ export class WithdrawalService {
         return this.http.post(url, remover);
     }
 
-    updateHajjWithdrawal(journal: HajjWithdrawal): Observable<HajjWithdrawal> {
-        const url = `${this.ENDPOINT_API}/hajj-withdrawals/${journal.referenceNo}`;
-        return this.http.put<HajjWithdrawal>(url, journal);
+    updateHajjWithdrawal(withdrawal: HajjWithdrawal): Observable<HajjWithdrawal> {
+        const url = `${this.ENDPOINT_API}/hajj-withdrawals/${withdrawal.referenceNo}`;
+        return this.http.put<HajjWithdrawal>(url, withdrawal);
     }
 
     queryHajjWithdrawalTask(taskId: string, task: TaskQuerier) {
@@ -120,5 +125,11 @@ export class WithdrawalService {
     }
 
     //  documents
+    uploadHajjWithdrawalDocument(withdrawal: HajjWithdrawal, file: any): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/hajj-withdrawals/${withdrawal.referenceNo}/hajj-withdrawal-documents/upload`;
+        const formData = new FormData();
+        formData.append('file', file);
+        return this.http.post<ApplicationSuccess>(url, formData);
+    }
 
 }

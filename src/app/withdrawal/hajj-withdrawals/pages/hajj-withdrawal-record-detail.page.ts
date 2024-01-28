@@ -10,7 +10,7 @@ import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {HajjWithdrawal} from "@app/shared/models/hajj-withdrawal.model";
 import {AppState} from "@app/core/core.state";
 import {selectHajjWithdrawal} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
-import {RegistryService} from "@app/services/registry.service";
+import {WithdrawalService} from "@app/services/withdrawal.service";
 import {findHajjWithdrawalByReferenceNoAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 
 @UntilDestroy()
@@ -37,7 +37,7 @@ export class HajjWithdrawalRecordDetailPage implements OnInit, OnDestroy {
                 public route: ActivatedRoute,
                 public store: Store<AppState>,
                 public router: Router,
-                public maintenanceService: RegistryService,
+                public maintenanceService: WithdrawalService,
                 public cdr: ChangeDetectorRef,
                 public location: Location) {
         this.hajjWithdrawal = null;

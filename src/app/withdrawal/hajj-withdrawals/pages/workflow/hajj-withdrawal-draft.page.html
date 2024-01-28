@@ -62,15 +62,5 @@
     (update)="onUpdate($event)">
 </lcms-hajj-withdrawal-editor-dialog>
 
-<lcms-hajj-withdrawal-entry-editor-dialog
-    (add)="onAddEntry($event)"
-    (delete)="onDeleteEntry($event)"
-    (hideDialog)="hideEntryEditor()"
-    (update)="onUpdateEntry($event)"
-    [hajjWithdrawal]="hajjWithdrawalTask.document"
-    [hajjWithdrawalEntry]="selectedEntry"
-    [showDialog]="displayEntryEditorDialog">
-</lcms-hajj-withdrawal-entry-editor-dialog>
-
 <p-toast></p-toast>
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
