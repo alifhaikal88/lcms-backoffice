@@ -16,7 +16,7 @@ import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 
 @Component({
-    selector: 'tls-country-list-page',
+    selector: 'lcms-country-list-page',
     templateUrl: './country-code-list.page.html'
 })
 export class CountryCodeListPage implements OnInit {

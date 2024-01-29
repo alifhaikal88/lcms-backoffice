@@ -7,10 +7,11 @@ export const selectAuthState = createFeatureSelector<AuthenticationState>(
     'authentication'
 );
 
+export interface AppState  {
+    authentication: AuthenticationState;
+}
+
 export const reducers = {
     authentication: authenticationReducer
 };
 
-export interface AppState  {
-    authentication: AuthenticationState;
-}

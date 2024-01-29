@@ -1,8 +1,8 @@
 <div class="grid">
-    <div class="col-12">
+    <!-- div class="col-12">
         <div class="card">
         </div>
-    </div>
+    </div -->
 
     <div class="col-12">
         <div class="card">
@@ -16,12 +16,11 @@
                  [value]="(hajjWithdrawalAssignedTaskResult$ | async)?.data || []">
             <ng-template let-columns pTemplate="header">
                 <tr>
-                    <th class="col-1 text-left">WO</th>
-                    <th class="col-1 text-left">WO Request</th>
-                    <th class="col-5 text-left">Title</th>
-                    <th class="col-2 text-left">Asset</th>
-                    <th class="col-1 text-center">Type</th>
-                    <th class="col-1 text-center">Priority</th>
+                    <th class="col-1 text-left">Ref</th>
+                    <th class="col-1 text-left">Army No</th>
+                    <th class="col-2 text-left">Contributor</th>
+                    <th class="col-1 text-right">Requested Amount</th>
+                    <th class="col-1 text-right">Approved Amount</th>
                     <th class="col-1 text-center">Status</th>
                     <th class="col-2 text-center">Action</th>
                 </tr>
@@ -29,22 +28,19 @@
             <ng-template let-rowData pTemplate="body">
                 <tr>
                     <td class="text-left">
-                        {{rowData?.referenceNo | uuidTruncate}}
+                        {{rowData?.referenceNo}}
                     </td>
                     <td class="text-left">
-                        {{rowData?.sourceNo}}
+                        {{rowData?.contributor?.armyNo}}
                     </td>
                     <td class="text-left">
-                        {{rowData?.title}}
+                        {{rowData?.contributor?.name}}
                     </td>
                     <td class="text-left">
-                        {{rowData?.asset?.serialNo}} - {{rowData?.asset?.name}}
+                    RM0 // todo
                     </td>
-                    <td class="text-center">
-                        {{rowData?.orderType}}
-                    </td>
-                    <td class="text-center">
-                        {{rowData?.orderPriority}}
+                    <td class="text-left">
+                    RM0 // todo
                     </td>
                     <td class="text-center">
                         {{rowData?.flowState | flowStatePipe}}

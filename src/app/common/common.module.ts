@@ -16,6 +16,11 @@ import {CountryCodeEditorDialog} from '@app/common/country-codes/components/coun
 import {StateCodeEditorDialog} from '@app/common/state-codes/components/state-code-editor.dialog';
 import {CommonRoutingModule} from "@app/common/common.route";
 import {BreadcrumbService} from "@app/services/breadcrumb.service";
+import {DepartmentEffect} from "@app/common/departments/state/department.effect";
+import {DepartmentEditorDialog} from "@app/common/departments/components/department-editor.dialog";
+import {DepartmentLookup} from "@app/common/departments/components/department.lookup";
+import {DepartmentListPage} from "@app/common/departments/pages/department-list.page";
+import {DepartmentAutocomplete} from "@app/common/departments/components/department.autocomplete";
 
 @NgModule({
     imports: [
@@ -25,6 +30,7 @@ import {BreadcrumbService} from "@app/services/breadcrumb.service";
         EffectsModule.forFeature([
             CountryCodeEffect,
             StateCodeEffect,
+            DepartmentEffect,
         ])
     ],
     declarations: [
@@ -36,6 +42,10 @@ import {BreadcrumbService} from "@app/services/breadcrumb.service";
         StateCodeListPage,
         StateCodeLookup,
         StateCodeEditorDialog,
+        DepartmentAutocomplete,
+        DepartmentListPage,
+        DepartmentLookup,
+        DepartmentEditorDialog,
     ],
     exports: [
         CountryCodeAutocomplete,
@@ -44,6 +54,9 @@ import {BreadcrumbService} from "@app/services/breadcrumb.service";
         StateCodeAutocomplete,
         StateCodeListPage,
         StateCodeLookup,
+        DepartmentAutocomplete,
+        DepartmentListPage,
+        DepartmentLookup,
     ],
     providers: [
         CommonService,

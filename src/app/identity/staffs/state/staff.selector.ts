@@ -1,7 +1,7 @@
 import {createSelector} from '@ngrx/store';
-import {selectIdentityState} from '@app/identity/identity.state';
+import {selectIdentityModuleState} from '@app/identity/identity.state';
 
-export const selectStaffState = createSelector(selectIdentityState, state => state.staffState);
+export const selectStaffState = createSelector(selectIdentityModuleState, state => state.staffState);
 export const selectStaffResult = createSelector(selectStaffState, state => state.staffResult);
 export const selectStaff = createSelector(selectStaffState, state => state.staff);
 

@@ -10,7 +10,6 @@ export interface ContributorState {
     contributor: Contributor;
 }
 
-
 export const initState: ContributorState = {
     contributorResult: initContributorResult,
     contributor: initContributor,

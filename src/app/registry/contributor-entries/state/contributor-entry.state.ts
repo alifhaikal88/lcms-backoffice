@@ -12,7 +12,6 @@ export interface ContributorEntryState {
     contributorStatements: ContributorStatement[];
 }
 
-
 export const initState: ContributorEntryState = {
     contributorEntryResult: initContributorEntryResult,
     contributorStatements: initContributorStatements

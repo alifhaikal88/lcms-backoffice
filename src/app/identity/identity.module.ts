@@ -16,6 +16,18 @@ import {StaffEditorDialog} from '@app/identity/staffs/components/staff-editor.di
 import {StaffEffects} from '@app/identity/staffs/state/staff.effect';
 import {StaffPasswordResetterDialog} from "@app/identity/staffs/components/staff-password-resetter.dialog";
 import {IdentityRoutingModule} from "@app/identity/identity.route";
+import {UserApplicationEffects} from "@app/identity/user-applications/store/user-application.effect";
+import {UserApplicationEditorDialog} from "@app/identity/user-applications/components/user-application-editor.dialog";
+import {UserApplicationRecordDetailPage} from "@app/identity/user-applications/pages/user-application-record-detail.page";
+import {UserApplicationRecordListPage} from "@app/identity/user-applications/pages/user-application-record-list.page";
+import {UserApplicationAssignedTaskPage} from "@app/identity/user-applications/pages/workflow/user-application-assigned-task.page";
+import {UserApplicationTaskDetailPage} from "@app/identity/user-applications/pages/workflow/user-application-task-detail.page";
+import {UserApplicationDraftPage} from "@app/identity/user-applications/pages/workflow/user-application-draft.page";
+import {UserApplicationWorkflowPage} from "@app/identity/user-applications/pages/workflow/user-application-workflow.page";
+import {UserApplicationPage} from "@app/identity/user-applications/pages/workflow/user-application.page";
+import {UserApplicationTaskNewPage} from "@app/identity/user-applications/pages/workflow/user-application-task-new.page";
+import {UserApplicationNewPage} from "@app/identity/user-applications/pages/workflow/user-application-new.page";
+import {UserApplicationPooledTaskPage} from "@app/identity/user-applications/pages/workflow/user-application-pooled-task.page";
 
 @NgModule({
     imports: [
@@ -25,6 +37,7 @@ import {IdentityRoutingModule} from "@app/identity/identity.route";
         EffectsModule.forFeature([
             UserEffects,
             StaffEffects,
+            UserApplicationEffects,
         ]),
         CommonModule,
     ],
@@ -36,7 +49,18 @@ import {IdentityRoutingModule} from "@app/identity/identity.route";
         StaffDetailPage,
         StaffAutocomplete,
         StaffEditorDialog,
-        StaffPasswordResetterDialog
+        StaffPasswordResetterDialog,
+        UserApplicationPage,
+        UserApplicationNewPage,
+        UserApplicationTaskNewPage,
+        UserApplicationAssignedTaskPage,
+        UserApplicationPooledTaskPage,
+        UserApplicationDraftPage,
+        UserApplicationTaskDetailPage,
+        UserApplicationWorkflowPage,
+        UserApplicationRecordListPage,
+        UserApplicationRecordDetailPage,
+        UserApplicationEditorDialog,
     ],
     exports: [
         StaffAutocomplete,

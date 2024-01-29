@@ -4,7 +4,7 @@ import {Dialog} from 'primeng/dialog';
 import {CountryCode} from "@app/shared/models/country-code.model";
 
 @Component({
-    selector: 'tls-country-code-editor-dialog',
+    selector: 'lcms-country-code-editor-dialog',
     templateUrl: './country-code-editor.dialog.html'
 })
 

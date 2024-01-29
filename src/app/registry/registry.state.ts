@@ -13,17 +13,17 @@ export const selectRegistryModuleState = createFeatureSelector<RegistryModuleSta
     FEATURE_NAME
 );
 
-export const reducers: ActionReducerMap<RegistryModuleState> = {
-    contributorState: contributorReducer,
-    contributorEntryState: contributorEntryReducer,
-    contributorJournalState: contributorJournalReducer,
-};
-
 export interface RegistryModuleState {
     contributorState: ContributorState;
     contributorEntryState: ContributorEntryState;
     contributorJournalState: ContributorJournalState;
 }
+
+export const reducers: ActionReducerMap<RegistryModuleState> = {
+    contributorState: contributorReducer,
+    contributorEntryState: contributorEntryReducer,
+    contributorJournalState: contributorJournalReducer,
+};
 
 export interface State extends AppState {
     registry: RegistryModuleState;

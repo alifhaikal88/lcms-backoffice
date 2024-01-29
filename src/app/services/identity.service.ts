@@ -11,6 +11,21 @@ import {UserRegisterer} from "../shared/models/user-registerer.model";
 import {StaffDetail} from "../shared/models/staff-detail.model";
 import {PasswordResetter} from "../shared/models/password-resetter.model";
 import {environment} from "@app/environments/environment";
+import {
+    HajjWithdrawal, HajjWithdrawalRecordSummary,
+    HajjWithdrawalRecordSummaryResult, HajjWithdrawalResult, HajjWithdrawalTaskSummary,
+    HajjWithdrawalTaskSummaryResult
+} from "@app/shared/models/hajj-withdrawal.model";
+import {FlowState} from "@app/shared/models/flow-state.enum";
+import {formatDate} from "@app/utils";
+import {HajjWithdrawalDocument} from "@app/shared/models/hajj-withdrawal-document.model";
+import {TaskRemover} from "@app/shared/models/task-remover.model";
+import {TaskQuerier} from "@app/shared/models/task-querier.model";
+import {
+    UserApplication,
+    UserApplicationRecordSummary, UserApplicationRecordSummaryResult,
+    UserApplicationResult, UserApplicationTaskSummary, UserApplicationTaskSummaryResult
+} from "@app/shared/models/user-application.model";
 
 @Injectable()
 export class IdentityService {
@@ -136,4 +151,101 @@ export class IdentityService {
         return this.http.post<ApplicationSuccess>(url, staff);
     }
 
+
+    // =================================================================================================================
+    // USER APPLICATION
+    // =================================================================================================================
+
+    findUserApplicationByReferenceNo(referenceNo: string): Observable<UserApplication> {
+        const url = `${this.ENDPOINT_API}/user-applications/${referenceNo}`;
+        return this.http.get<UserApplication>(url);
+    }
+
+    findAssignedUserApplications(filter: string, page: number): Observable<UserApplicationTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/user-applications/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<UserApplicationTaskSummaryResult>(url);
+    }
+
+    findPooledUserApplications(filter: string, page: number): Observable<UserApplicationTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/user-applications/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<UserApplicationTaskSummaryResult>(url);
+    }
+
+    findRecordUserApplications(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<UserApplicationRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/user-applications/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<UserApplicationRecordSummaryResult>(url);
+    }
+
+    findUserApplicationTaskByTaskId(taskId: string): Observable<UserApplicationTaskSummary> {
+        const url = `${this.ENDPOINT_API}/user-applications/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<UserApplicationTaskSummary>(url);
+    }
+
+    findUserApplicationRecordByRecordId(recordId: string): Observable<UserApplicationRecordSummary> {
+        return this.http.get<UserApplicationRecordSummary>(
+            this.ENDPOINT_API + '/user-applications/view-record/' + recordId
+        );
+    }
+
+    findPagedUserApplications(filter: string, page: number): Observable<UserApplicationResult> {
+        const url = `${this.ENDPOINT_API}/user-applications?filter=${filter}&page=${page}`;
+        return this.http.get<UserApplicationResult>(url);
+    }
+
+    startUserApplicationTask(withdrawal: UserApplication): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/user-applications/start-task`;
+        return this.http.post<ApplicationSuccess>(url, withdrawal);
+    }
+
+    completeUserApplicationTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/user-applications/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseUserApplicationTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/user-applications/release-task/${taskId}`;
+        return this.http.post(url, null);
+    }
+
+    claimUserApplicationTask(taskIds: string[]) {
+        const url = `${this.ENDPOINT_API}/user-applications/claim-task`;
+        return this.http.post(url, JSON.stringify(taskIds));
+    }
+
+    removeUserApplicationTask(taskId: string, remover: TaskRemover) {
+        const url = `${this.ENDPOINT_API}/user-applications/remove-task/${taskId}`;
+        // return this.http.post(url, null);
+        return this.http.post(url, remover);
+    }
+
+    updateUserApplication(withdrawal: UserApplication): Observable<UserApplication> {
+        const url = `${this.ENDPOINT_API}/user-applications/${withdrawal.referenceNo}`;
+        return this.http.put<UserApplication>(url, withdrawal);
+    }
+
+    queryUserApplicationTask(taskId: string, task: TaskQuerier) {
+        const url = `${this.ENDPOINT_API}/user-applications/query/${taskId}`;
+        return this.http.post(url, {
+            queryComment: task.queryComment
+        });
+    }
+
+    countAssignedUserApplicationTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/user-applications/count-assigned-task`;
+        return this.http.get<number>(url);
+    }
+
+    countPooledUserApplicationTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/user-applications/count-pooled-task`;
+        return this.http.get<number>(url);
+    }
 }

@@ -12,7 +12,6 @@ export interface CountryCodeState {
     countryCode: CountryCode;
 }
 
-
 export const initState: CountryCodeState = {
     countryCode: initCountryCode,
     countryCodes: initCountryCodes,

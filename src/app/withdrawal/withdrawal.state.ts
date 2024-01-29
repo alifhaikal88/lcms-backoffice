@@ -9,13 +9,13 @@ export const selectWithdrawalModuleState = createFeatureSelector<WithdrawalModul
     FEATURE_NAME
 );
 
-export const reducers: ActionReducerMap<WithdrawalModuleState> = {
-    hajjWithdrawalState: hajjWithdrawalReducer,
-};
-
 export interface WithdrawalModuleState {
     hajjWithdrawalState: HajjWithdrawalState;
 }
+
+export const reducers: ActionReducerMap<WithdrawalModuleState> = {
+    hajjWithdrawalState: hajjWithdrawalReducer,
+};
 
 export interface State extends AppState {
     withdrawal: WithdrawalModuleState;

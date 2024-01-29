@@ -97,13 +97,13 @@
     </div>
 </div>
 
-<tls-country-code-editor-dialog
+<lcms-country-code-editor-dialog
     (onAdd)="onSave($event)"
     (onClose)="hide()"
     (onUpdate)="onUpdate($event)"
     [countryCode]="selected"
     [showDialog]="display">
-</tls-country-code-editor-dialog>
+</lcms-country-code-editor-dialog>
 
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
 <p-toast></p-toast>

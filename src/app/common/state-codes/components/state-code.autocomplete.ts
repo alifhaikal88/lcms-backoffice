@@ -15,7 +15,7 @@ export const CONTROL_VALUE_ACCESSOR: any = {
 
 @UntilDestroy()
 @Component({
-    selector: 'tls-state-code-autocomplete',
+    selector: 'lcms-state-code-autocomplete',
     templateUrl: './state-code.autocomplete.html',
     providers: [CONTROL_VALUE_ACCESSOR]
 })

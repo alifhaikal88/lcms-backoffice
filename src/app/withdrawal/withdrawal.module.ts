@@ -18,11 +18,13 @@ import {HajjWithdrawalRecordDetailPage} from "@app/withdrawal/hajj-withdrawals/p
 import {HajjWithdrawalAssignedTaskPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-assigned-task.page";
 import {HajjWithdrawalTaskDetailPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-task-detail.page";
 import {HajjWithdrawalEditorDialog} from "@app/withdrawal/hajj-withdrawals/components/hajj-withdrawal-editor.dialog";
+import {WithdrawalRoutingModule} from "@app/withdrawal/withdrawal.route";
 
 @NgModule({
     imports: [
         SharedModule,
         CommonModule,
+        WithdrawalRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
             HajjWithdrawalEffects,

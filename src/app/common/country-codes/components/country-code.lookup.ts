@@ -26,7 +26,7 @@ export const CONTROL_VALUE_ACCESSOR: any = {
 };
 
 @Component({
-    selector: 'tls-country-code-lookup',
+    selector: 'lcms-country-code-lookup',
     templateUrl: './country-code.lookup.html',
     providers: [CONTROL_VALUE_ACCESSOR]
 })

@@ -3,8 +3,9 @@ import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {ApplicationSuccess} from '../shared/models/application-success.model';
 import {StateCode, StateCodeResult} from '../shared/models/state-code.model';
-import {CountryCode, CountryCodeResult} from '../shared/models/country-code.model';
 import {environment} from "@app/environments/environment";
+import {Department, DepartmentResult} from "@app/shared/models/department.model";
+import {CountryCode, CountryCodeResult} from "@app/shared/models/country-code.model";
 
 @Injectable()
 export class CommonService {
@@ -15,36 +16,75 @@ export class CommonService {
     }
 
     // ============================================================================================
+    // DEPARTMENT
+    // ============================================================================================
+
+    findPagedDepartments(filter: string, page: number): Observable<DepartmentResult> {
+        const url = `${this.ENDPOINT_API}/departments?filter=${filter}&page=${page}`;
+        return this.http.get<DepartmentResult>(url);
+    }
+
+    findDepartmentById(id: number): Observable<Department> {
+        const url = `${this.ENDPOINT_API}/departments/${id}`;
+        return this.http.get<Department>(url);
+    }
+
+    findDepartmentByCode(code: string): Observable<Department> {
+        const url = `${this.ENDPOINT_API}/departments/${code}`;
+        return this.http.get<Department>(url);
+    }
+
+    findDepartments(filter: string): Observable<Department[]> {
+        const url = `${this.ENDPOINT_API}/departments?filter=${filter}`;
+        return this.http.get<Department[]>(url);
+    }
+
+    saveDepartment(department: Department): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/departments`;
+        return this.http.post<ApplicationSuccess>(url, department);
+    }
+
+    updateDepartment(department: Department): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/departments/${department.id}`;
+        return this.http.put<ApplicationSuccess>(url, department);
+    }
+
+    removeDepartment(department: Department): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/departments/${department.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // ============================================================================================
     // COUNTRY CODE
     // ============================================================================================
 
     findPagedCountryCodes(filter: string, page: number): Observable<CountryCodeResult> {
-        const url = `${this.ENDPOINT_API}/country-codes?filter=${filter}&page=${page}`;
+        const url = `${this.ENDPOINT_API}/departments?filter=${filter}&page=${page}`;
         return this.http.get<CountryCodeResult>(url);
     }
 
     findCountryCodeById(id: number): Observable<CountryCode> {
-        const url = `${this.ENDPOINT_API}/country-codes/${id}`;
+        const url = `${this.ENDPOINT_API}/departments/${id}`;
         return this.http.get<CountryCode>(url);
     }
 
     findCountryCodes(filter: string): Observable<CountryCode[]> {
-        const url = `${this.ENDPOINT_API}/country-codes?filter=${filter}`;
+        const url = `${this.ENDPOINT_API}/departments?filter=${filter}`;
         return this.http.get<CountryCode[]>(url);
     }
 
     saveCountryCode(countryCode: CountryCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/country-codes`;
+        const url = `${this.ENDPOINT_API}/departments`;
         return this.http.post<ApplicationSuccess>(url, countryCode);
     }
 
     updateCountryCode(countryCode: CountryCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/country-codes/${countryCode.id}`;
+        const url = `${this.ENDPOINT_API}/departments/${countryCode.id}`;
         return this.http.put<ApplicationSuccess>(url, countryCode);
     }
 
     removeCountryCode(countryCode: CountryCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/country-codes/${countryCode.id}`;
+        const url = `${this.ENDPOINT_API}/departments/${countryCode.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 

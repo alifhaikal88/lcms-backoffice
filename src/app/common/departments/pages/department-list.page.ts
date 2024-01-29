@@ -1,0 +1,113 @@
+import {Component, OnInit} from '@angular/core';
+import {select, Store} from '@ngrx/store';
+import {Observable} from 'rxjs';
+import {BreadcrumbService} from '@app/services/breadcrumb.service';
+import {ConfirmationService} from 'primeng/api';
+import {Router} from '@angular/router';
+import {
+    findPagedDepartmentsAction,
+    removeDepartmentAction,
+    saveDepartmentAction,
+    updateDepartmentAction
+} from '@app/common/departments/state/department.action';
+import {selectDepartmentResult} from '@app/common/departments/state/department.selector';
+import {Department, DepartmentResult} from '@app/shared/models/department.model';
+import {LIMIT} from "@app/app.constants";
+import {FormBuilder, FormGroup} from "@angular/forms";
+
+@Component({
+    selector: 'lcms-department-list-page',
+    templateUrl: './department-list.page.html'
+})
+export class DepartmentListPage implements OnInit {
+    departments$: Observable<DepartmentResult>;
+    selected!: Department;
+    display: boolean = false;
+    searchForm: FormGroup;
+
+    constructor(
+        private store: Store<any>,
+        private fb: FormBuilder,
+        private confirmationService: ConfirmationService,
+        private router: Router) {
+        this.departments$ = this.store.pipe(select(selectDepartmentResult));
+
+        this.searchForm = this.fb.group({
+            filter: [''],
+        });
+    }
+
+    ngOnInit(): void {
+    }
+
+    search() {
+        this.store.dispatch(findPagedDepartmentsAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+    }
+
+    reset() {
+        this.store.dispatch(findPagedDepartmentsAction({filter: '', page: 1}));
+        this.searchForm.controls['filter'].setValue('');
+    }
+
+    loadDepartments($event: any) {
+        const limit = LIMIT;
+        const offset = +$event.first;
+        const computedPage = (offset / limit) + 1;
+        this.store.dispatch(findPagedDepartmentsAction({
+            filter: '',
+            page: computedPage,
+        }));
+    }
+
+    show(): void {
+        this.display = true;
+    }
+
+    hide(): void {
+        this.display = false;
+    }
+
+    add() {
+        //this.selected = null;
+        this.show();
+    }
+
+    update(department: Department) {
+        this.selected = department;
+        this.show();
+    }
+
+    onSave(department: Department): void {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Save State Code',
+            accept: () => {
+                this.store.dispatch(saveDepartmentAction(department));
+            }
+        });
+    }
+
+    onUpdate(department: Department): void {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Update State Code',
+            accept: () => {
+                this.store.dispatch(updateDepartmentAction(department));
+            }
+        });
+    }
+
+    onDelete(department: Department): void {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Delete State Code',
+            accept: () => {
+                this.store.dispatch(removeDepartmentAction(department));
+            }
+        });
+    }
+
+    view(department: Department) {
+        this.router.navigate(['/data-management/departments', department.code]);
+    }
+}

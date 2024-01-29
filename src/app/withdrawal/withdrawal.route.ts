@@ -8,6 +8,10 @@ import {HajjWithdrawalAssignedTaskPage} from "@app/withdrawal/hajj-withdrawals/p
 @NgModule({
     imports: [RouterModule.forChild([
         {
+            path: 'hajj-withdrawals',
+            component: HajjWithdrawalAssignedTaskPage,
+        },
+        {
             path: 'hajj-withdrawals/assigned',
             component: HajjWithdrawalAssignedTaskPage,
         },

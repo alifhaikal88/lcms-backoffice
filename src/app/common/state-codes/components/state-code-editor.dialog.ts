@@ -4,7 +4,7 @@ import {Dialog} from 'primeng/dialog';
 import {StateCode} from "@app/shared/models/state-code.model";
 
 @Component({
-    selector: 'tls-state-code-editor-dialog',
+    selector: 'lcms-state-code-editor-dialog',
     templateUrl: './state-code-editor.dialog.html'
 })
 

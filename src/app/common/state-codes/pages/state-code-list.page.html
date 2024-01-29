@@ -97,13 +97,13 @@
     </div>
 </div>
 
-<tls-state-code-editor-dialog
+<lcms-state-code-editor-dialog
     (onAdd)="onSave($event)"
     (onClose)="hide()"
     (onUpdate)="onUpdate($event)"
     [stateCode]="selected"
     [showDialog]="display">
-</tls-state-code-editor-dialog>
+</lcms-state-code-editor-dialog>
 
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
 <p-toast></p-toast>

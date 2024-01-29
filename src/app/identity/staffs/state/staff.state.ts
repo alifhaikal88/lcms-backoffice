@@ -13,7 +13,6 @@ export interface StaffState {
     staffDetail: StaffDetail;
 }
 
-
 export const initState: StaffState = {
     staff: initStaff,
     staffs: [],
