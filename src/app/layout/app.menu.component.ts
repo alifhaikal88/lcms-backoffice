@@ -249,6 +249,11 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/common/departments']
                     },
                     {
+                        label: 'Bank Codes',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/common/bank-codes']
+                    },
+                    {
                         label: 'State Codes',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/common/state-codes']

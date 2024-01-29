@@ -29,7 +29,7 @@ import {StateCode} from '@app/shared/models/state-code.model';
 import {Router} from "@angular/router";
 
 @Injectable()
-export class StateCodeEffect {
+export class StateCodeEffects {
 
     constructor(private action$: Actions,
                 private store: Store<any>,

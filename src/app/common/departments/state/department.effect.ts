@@ -29,7 +29,7 @@ import {Department} from '@app/shared/models/department.model';
 import {Router} from "@angular/router";
 
 @Injectable()
-export class DepartmentEffect {
+export class DepartmentEffects {
 
     constructor(private action$: Actions,
                 private store: Store<any>,

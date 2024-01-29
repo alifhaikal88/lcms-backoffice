@@ -16,6 +16,9 @@ export class ContributorStatusPipe implements PipeTransform {
             case ContributorStatus[ContributorStatus.ACTIVE] : {
                 return 'Active';
             }
+            case ContributorStatus[ContributorStatus.DORMANT] : {
+                return 'Dormant';
+            }
             default: {
 
                 return value;

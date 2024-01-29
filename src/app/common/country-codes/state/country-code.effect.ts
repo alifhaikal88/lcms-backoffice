@@ -29,7 +29,7 @@ import {CountryCode} from '@app/shared/models/country-code.model';
 import {Router} from "@angular/router";
 
 @Injectable()
-export class CountryCodeEffect {
+export class CountryCodeEffects {
 
     constructor(private action$: Actions,
                 private store: Store<any>,

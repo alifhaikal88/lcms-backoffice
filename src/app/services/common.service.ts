@@ -6,6 +6,7 @@ import {StateCode, StateCodeResult} from '../shared/models/state-code.model';
 import {environment} from "@app/environments/environment";
 import {Department, DepartmentResult} from "@app/shared/models/department.model";
 import {CountryCode, CountryCodeResult} from "@app/shared/models/country-code.model";
+import {BankCode, BankCodeResult} from "@app/shared/models/bank-code.model";
 
 @Injectable()
 export class CommonService {
@@ -119,6 +120,45 @@ export class CommonService {
 
     removeStateCode(stateCode: StateCode): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/state-codes/${stateCode.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // ============================================================================================
+    // STATE CODE
+    // ============================================================================================
+
+    findPagedBankCodes(filter: string, page: number): Observable<BankCodeResult> {
+        const url = `${this.ENDPOINT_API}/bank-codes?filter=${filter}&page=${page}`;
+        return this.http.get<BankCodeResult>(url);
+    }
+
+    findBankCodeById(id: number): Observable<BankCode> {
+        const url = `${this.ENDPOINT_API}/bank-codes/${id}`;
+        return this.http.get<BankCode>(url);
+    }
+
+    findBankCodeByCode(code: string): Observable<BankCode> {
+        const url = `${this.ENDPOINT_API}/bank-codes/${code}`;
+        return this.http.get<BankCode>(url);
+    }
+
+    findBankCodes(filter: string): Observable<BankCode[]> {
+        const url = `${this.ENDPOINT_API}/bank-codes?filter=${filter}`;
+        return this.http.get<BankCode[]>(url);
+    }
+
+    saveBankCode(bankCode: BankCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/bank-codes`;
+        return this.http.post<ApplicationSuccess>(url, bankCode);
+    }
+
+    updateBankCode(bankCode: BankCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/bank-codes/${bankCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, bankCode);
+    }
+
+    removeBankCode(bankCode: BankCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/bank-codes/${bankCode.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 }

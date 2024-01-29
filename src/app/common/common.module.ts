@@ -3,8 +3,8 @@ import {CommonService} from '@app/services/common.service';
 import {SharedModule} from '@app/shared/shared.module';
 import {StoreModule} from '@ngrx/store';
 import {EffectsModule} from '@ngrx/effects';
-import {CountryCodeEffect} from '@app/common/country-codes/state/country-code.effect';
-import {StateCodeEffect} from '@app/common/state-codes/state/state-code.effect';
+import {CountryCodeEffects} from '@app/common/country-codes/state/country-code.effect';
+import {StateCodeEffects} from '@app/common/state-codes/state/state-code.effect';
 import {CountryCodeAutocomplete} from '@app/common/country-codes/components/country-code.autocomplete';
 import {CountryCodeListPage} from '@app/common/country-codes/pages/country-code-list.page';
 import {CountryCodeLookup} from '@app/common/country-codes/components/country-code.lookup';
@@ -16,11 +16,16 @@ import {CountryCodeEditorDialog} from '@app/common/country-codes/components/coun
 import {StateCodeEditorDialog} from '@app/common/state-codes/components/state-code-editor.dialog';
 import {CommonRoutingModule} from "@app/common/common.route";
 import {BreadcrumbService} from "@app/services/breadcrumb.service";
-import {DepartmentEffect} from "@app/common/departments/state/department.effect";
+import {DepartmentEffects} from "@app/common/departments/state/department.effect";
 import {DepartmentEditorDialog} from "@app/common/departments/components/department-editor.dialog";
 import {DepartmentLookup} from "@app/common/departments/components/department.lookup";
 import {DepartmentListPage} from "@app/common/departments/pages/department-list.page";
 import {DepartmentAutocomplete} from "@app/common/departments/components/department.autocomplete";
+import {BankCodeEffects} from "@app/common/bank-codes/state/bank-code.effect";
+import {BankCodeListPage} from "@app/common/bank-codes/pages/bank-code-list.page";
+import {BankCodeEditorDialog} from "@app/common/bank-codes/components/bank-code-editor.dialog";
+import {BankCodeAutocomplete} from "@app/common/bank-codes/components/bank-code.autocomplete";
+import {BankCodeLookup} from "@app/common/bank-codes/components/bank-code.lookup";
 
 @NgModule({
     imports: [
@@ -28,9 +33,10 @@ import {DepartmentAutocomplete} from "@app/common/departments/components/departm
         CommonRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
-            CountryCodeEffect,
-            StateCodeEffect,
-            DepartmentEffect,
+            CountryCodeEffects,
+            StateCodeEffects,
+            BankCodeEffects,
+            DepartmentEffects,
         ])
     ],
     declarations: [
@@ -42,6 +48,10 @@ import {DepartmentAutocomplete} from "@app/common/departments/components/departm
         StateCodeListPage,
         StateCodeLookup,
         StateCodeEditorDialog,
+        BankCodeAutocomplete,
+        BankCodeListPage,
+        BankCodeLookup,
+        BankCodeEditorDialog,
         DepartmentAutocomplete,
         DepartmentListPage,
         DepartmentLookup,

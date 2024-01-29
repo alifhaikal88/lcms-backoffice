@@ -44,8 +44,8 @@ export class DepartmentLookup implements ControlValueAccessor, OnInit, OnChanges
     filterCtl: FormControl = new FormControl('');
     department!: Department;
     cols: any[] = [
-        {field: 'code', header: 'Kod', style: {width: '40%'}},
-        {field: 'description', header: 'Keterangan', style: {width: '40%'}},
+        {field: 'code', header: 'Code', style: {width: '40%'}},
+        {field: 'description', header: 'Description', style: {width: '40%'}},
         {field: 'action', header: '', style: {width: '4em', 'text-align': 'center'}}
     ];
 
