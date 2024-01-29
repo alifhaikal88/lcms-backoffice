@@ -23,37 +23,37 @@ export class AppMenuComponent implements OnInit {
                 items: [
                     {
                         label: 'Contributors',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                     {
                         label: 'Penerimaan Caruman (UGAT)',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                     {
                         label: 'Penerimaan Caruman (External)',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                     {
                         label: 'Penerimaan Caruman (Voluntary)',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                     {
                         label: 'Penerimaan Caruman (TCA)',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                     {
                         label: 'Reconciliation & Adjustment',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                     {
                         label: 'Kemaskini Caruman',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                 ]
@@ -184,17 +184,17 @@ export class AppMenuComponent implements OnInit {
                 items: [
                     {
                         label: 'Bulanan',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                     {
                         label: 'Tahun (A)',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                     {
                         label: 'Tahun (B)',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                 ]
@@ -206,12 +206,12 @@ export class AppMenuComponent implements OnInit {
                 items: [
                     {
                         label: 'Pencarum Layak Dividen',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                     {
                         label: 'Anggaran',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                     {
@@ -228,12 +228,12 @@ export class AppMenuComponent implements OnInit {
                 items: [
                     {
                         label: 'Calendar',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                     {
                         label: 'Dormant',
-                        icon: 'pi pi-fw pi-folder',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                 ]
@@ -244,13 +244,18 @@ export class AppMenuComponent implements OnInit {
                 icon: 'pi pi-fw pi-wrench',
                 items: [
                     {
+                        label: 'Department',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/common/departments']
+                    },
+                    {
                         label: 'State Codes',
-                        icon: 'pi pi-fw pi-eye',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/common/state-codes']
                     },
                     {
                         label: 'Country Codes',
-                        icon: 'pi pi-fw pi-eye',
+                        icon: 'pi pi-fw pi-list',
                         routerLink: ['/common/country-codes']
                     },
                 ]
@@ -261,14 +266,19 @@ export class AppMenuComponent implements OnInit {
                 icon: 'pi pi-fw pi-user',
                 items: [
                     {
-                        label: 'List',
+                        label: 'Users',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['profile/list']
+                        routerLink: ['identity/users']
                     },
                     {
-                        label: 'Create',
-                        icon: 'pi pi-fw pi-plus',
-                        routerLink: ['profile/create']
+                        label: 'Staffs',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['identity/staffs']
+                    },
+                    {
+                        label: 'User Applications',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['identity/user-applications']
                     }
                 ]
             },

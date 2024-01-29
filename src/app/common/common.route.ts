@@ -6,8 +6,8 @@ import {DepartmentListPage} from "@app/common/departments/pages/department-list.
 
 @NgModule({
     imports: [RouterModule.forChild([
-        {path: 'country-codes', data: { breadcrumb: 'Country Codes List' }, component: CountryCodeListPage},
-        {path: 'state-codes', data: { breadcrumb: 'State Codes List' }, component: StateCodeListPage},
+        {path: 'country-codes', data: { breadcrumb: 'Country Code List' }, component: CountryCodeListPage},
+        {path: 'state-codes', data: { breadcrumb: 'State Code List' }, component: StateCodeListPage},
         {path: 'departments', data: { breadcrumb: 'Department List' }, component: DepartmentListPage},
     ])],
     exports: [RouterModule]
