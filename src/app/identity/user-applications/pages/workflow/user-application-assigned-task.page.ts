@@ -16,8 +16,7 @@ import {IdentityModuleState} from '@app/identity/identity.state';
 import {IdentityService} from '@app/services/identity.service';
 import {
     countAssignedUserApplicationAction, countPooledUserApplicationAction,
-    findAssignedUserApplicationsAction, findPooledUserApplicationsAction
-} from '@app/identity/user-applications/store/user-application.action';
+    findAssignedUserApplicationsAction} from '@app/identity/user-applications/store/user-application.action';
 
 @UntilDestroy()
 @Component({
@@ -25,8 +24,6 @@ import {
     templateUrl: './user-application-assigned-task.page.html',
 })
 export class UserApplicationAssignedTaskPage implements OnInit, OnDestroy {
-
-    title = 'Contributor Withdrawal Request';
     userApplicationAssignedTaskResult$!: Observable<UserApplicationTaskSummaryResult>;
     userApplicationAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
@@ -53,11 +50,11 @@ export class UserApplicationAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     createTask() {
-        this.router.navigate(['withdrawal/user-applications/task/new']);
+        this.router.navigate(['identity/user-applications/task/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['withdrawal/user-applications/task', taskId]);
+        this.router.navigate(['identity/user-applications/task', taskId]);
     }
 
     completeTask(taskId: string) {

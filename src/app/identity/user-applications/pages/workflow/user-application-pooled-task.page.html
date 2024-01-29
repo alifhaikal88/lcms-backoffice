@@ -4,7 +4,7 @@
         <div>
             <div [formGroup]="searchForm">
                 <div>
-                        <label for="filter">Carian</label>
+                        <label for="filter">Search</label>
                         <input formControlName="filter"
                                (keyup.enter)="filterPoolData()"
                                id="filter"
@@ -17,7 +17,6 @@
                 <p-table #tbl2
                  (onLazyLoad)="loadPooledTasks($event)"
                  (onRowSelect)="viewTask($event.data.taskId)"
-                 [columns]="cols2"
                  [lazyLoadOnInit]="false"
                  [autoLayout]="true"
                  [lazy]="true"
@@ -28,21 +27,29 @@
                  [value]="(userApplicationPooledTaskResult$ | async)?.data || []">
             <ng-template let-columns pTemplate="header">
                 <tr>
-                    <th *ngFor="let col of columns" [ngClass]="col.style.class">{{col.header}}</th>
+                    <th class="col-1 text-left">Ref</th>
+                    <th class="col-2 text-left">Name</th>
+                    <th class="col-2 text-left">Email</th>
+                    <th class="col-4 text-left">Department</th>
+                    <th class="col-1 text-center">Status</th>
+                    <th class="col-2 text-center">Action</th>
                 </tr>
             </ng-template>
             <ng-template let-rowData pTemplate="body">
                 <tr [pSelectableRow]="rowData">
-                    <td class="center">
-                        {{rowData?.referenceNo}}
+                    <td class="text-left">
+                        {{rowData?.referenceNo | uuidTruncate}}
                     </td>
-                    <td class="center">
-                        {{rowData?.requestedDate | date:'dd/MM/yyyy' }}
+                    <td class="text-left">
+                        {{rowData?.name}}
                     </td>
-                    <td class="center">
-                        {{rowData?.title}}
+                    <td class="text-left">
+                        {{rowData?.email}}
                     </td>
-                    <td class="center">
+                    <td class="text-left">
+                        {{rowData?.department?.code}}
+                    </td>
+                    <td class="text-center">
                         {{rowData?.flowState | flowStatePipe}}
                     </td>
                     <td class="center">
@@ -56,14 +63,14 @@
             <ng-template let-columns pTemplate="emptymessage">
                 <tr>
                     <td [attr.colspan]="columns.length">
-                        Tiada rekod
+                        No data
                     </td>
                 </tr>
             </ng-template>
             <ng-template pTemplate="summary">
                 <div class="p-d-flex p-ai-center p-jc-between">
                     In total there are
-                    {{ (userApplicationPooledTaskResult$|async)?.totalSize || 0}} assigned tasks
+                    {{ (userApplicationPooledTaskResult$|async)?.totalSize || 0}} pooled tasks
                 </div>
             </ng-template>
         </p-table>

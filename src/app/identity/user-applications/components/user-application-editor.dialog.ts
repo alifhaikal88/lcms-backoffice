@@ -20,7 +20,6 @@ export class UserApplicationEditorDialog implements OnInit, OnDestroy {
 
     constructor(public fb: FormBuilder) {
         this.editorForm = this.fb.group({
-            description: [null, Validators.required],
             name: [null, Validators.required],
             email: [null, Validators.required],
             department: [null, Validators.required],

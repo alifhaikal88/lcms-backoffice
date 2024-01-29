@@ -11,28 +11,49 @@ import {UserApplicationPooledTaskPage} from "@app/identity/user-applications/pag
 
 @NgModule({
     imports: [RouterModule.forChild([
-        {path: 'administration/users', component: UserListPage},
-        {path: 'administration/user/:username', component: UserDetailPage},
-        {path: 'administration/staffs', component: StaffListPage},
-        {path: 'administration/staffs/:username', component: StaffDetailPage},
+        {
+            path: 'administration/users',
+            data: {breadcrumb: 'User List'},
+            component: UserListPage
+        },
+        {
+            path: 'administration/user/:username',
+            data: {breadcrumb: 'User Detail'},
+            component: UserDetailPage
+        },
+        {
+            path: 'administration/staffs',
+            data: {breadcrumb: 'Staff List'},
+            component: StaffListPage
+        },
+        {
+            path: 'administration/staffs/:username',
+            data: {breadcrumb: 'Staff Detail'},
+            component: StaffDetailPage
+        },
         {
             path: 'user-applications',
+            data: {breadcrumb: 'User Application Assigned List'},
             component: UserApplicationAssignedTaskPage,
         },
         {
             path: 'user-applications/assigned',
+            data: {breadcrumb: 'User Application Assigned List'},
             component: UserApplicationAssignedTaskPage,
         },
         {
             path: 'user-applications/pooled',
+            data: {breadcrumb: 'User Application Pooled List'},
             component: UserApplicationPooledTaskPage,
         },
         {
             path: 'user-applications/task/new',
+            data: {breadcrumb: 'User Application  New Task'},
             component: UserApplicationTaskNewPage,
         },
         {
             path: 'user-applications/task/:taskId',
+            data: {breadcrumb: 'User Application Task Detail'},
             component: UserApplicationTaskDetailPage,
         },
 

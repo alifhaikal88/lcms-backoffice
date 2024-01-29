@@ -14,7 +14,7 @@ export class AppMenuComponent implements OnInit {
             {
                 label: 'Dashboards',
                 icon: 'pi pi-home',
-                routerLink: ['/']
+                routerLink: ['/dashboard']
             },
             { separator: true },
             {

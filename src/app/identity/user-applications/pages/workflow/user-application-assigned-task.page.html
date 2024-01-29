@@ -17,10 +17,9 @@
             <ng-template let-columns pTemplate="header">
                 <tr>
                     <th class="col-1 text-left">Ref</th>
-                    <th class="col-1 text-left">Army No</th>
-                    <th class="col-2 text-left">Contributor</th>
-                    <th class="col-1 text-right">Requested Amount</th>
-                    <th class="col-1 text-right">Approved Amount</th>
+                    <th class="col-2 text-left">Name</th>
+                    <th class="col-2 text-left">Email</th>
+                    <th class="col-4 text-left">Department</th>
                     <th class="col-1 text-center">Status</th>
                     <th class="col-2 text-center">Action</th>
                 </tr>
@@ -28,19 +27,16 @@
             <ng-template let-rowData pTemplate="body">
                 <tr>
                     <td class="text-left">
-                        {{rowData?.referenceNo}}
+                        {{rowData?.referenceNo | uuidTruncate}}
                     </td>
                     <td class="text-left">
-                        {{rowData?.contributor?.armyNo}}
+                        {{rowData?.name}}
                     </td>
                     <td class="text-left">
-                        {{rowData?.contributor?.name}}
+                        {{rowData?.email}}
                     </td>
                     <td class="text-left">
-                    RM0 // todo
-                    </td>
-                    <td class="text-left">
-                    RM0 // todo
+                        {{rowData?.department?.code}}
                     </td>
                     <td class="text-center">
                         {{rowData?.flowState | flowStatePipe}}

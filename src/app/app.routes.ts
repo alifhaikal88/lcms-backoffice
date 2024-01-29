@@ -16,6 +16,7 @@ const routes: Routes = [
         path: '', component: AppLayoutComponent,
         canActivate: [AuthGuard],
         children: [
+            {path: 'dashboard', data: { breadcrumb: 'Home' }, loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule)},
             {path: 'common', data: { breadcrumb: 'Common' }, loadChildren: () => import('./common/common.module').then(m => m.CommonModule)},
             {path: 'identity', data: { breadcrumb: 'Identity' }, loadChildren: () => import('./identity/identity.module').then(m => m.IdentityModule)},
             {path: 'registry', data: { breadcrumb: 'Registry' }, loadChildren: () => import('./registry/registry.module').then(m => m.RegistryModule)},

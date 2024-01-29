@@ -147,7 +147,7 @@ export class UserApplicationPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
     back() {
-        this.router.navigate(['withdrawal/user-applications/assigned']);
+        this.router.navigate(['identity/user-applications/assigned']);
     }
 
     ngAfterViewInit() {
