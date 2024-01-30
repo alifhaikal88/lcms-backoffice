@@ -118,7 +118,7 @@ export class RegistryService {
 
     claimContributorJournalTask(taskIds: string[]) {
         const url = `${this.ENDPOINT_API}/contributor-journals/claim-task`;
-        return this.http.post(url, JSON.stringify(taskIds));
+        return this.http.post(url, taskIds);
     }
 
     removeContributorJournalTask(taskId: string, remover: TaskRemover) {

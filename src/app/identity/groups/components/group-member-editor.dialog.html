@@ -1,0 +1,31 @@
+<p-dialog (onHide)="onHide()"
+          (onShow)="onShow()"
+          [(visible)]="showDialog"
+          [contentStyle]="{'overflow':'visible'}"
+          [focusOnShow]="false"
+          [modal]="true"
+          [responsive]="true"
+          [style]="{width: '600px'}"
+          header="Butiran Pengguna"
+          showEffect="fade">
+    <ng-container [formGroup]="editorForm">
+        <cng-container-12 [flex]="true" [fluid]="true">
+            <cng-form-field-wrapper>
+                <label>Nama</label>
+                <cng-user-lookup
+                    formControlName="user">
+                </cng-user-lookup>
+            </cng-form-field-wrapper>
+        </cng-container-12>
+    </ng-container>
+    <p-footer>
+        <div class="ui-dialog-buttonpane ui-helper-clearfix">
+            <button (click)="isEdit? update() : save()"
+                    [disabled]="!editorForm.valid"
+                    [label]="isEdit? 'Kemaskini':'Simpan'"
+                    icon="fa fa-check"
+                    pButton
+                    type="button"></button>
+        </div>
+    </p-footer>
+</p-dialog>

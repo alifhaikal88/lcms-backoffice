@@ -1,7 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
-import {BreadcrumbService} from '@app/services/breadcrumb.service';
 import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
 import {

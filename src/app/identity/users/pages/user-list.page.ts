@@ -1,7 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
-import {BreadcrumbService} from '@app/services/breadcrumb.service';
 import {Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {User, UserResult} from '@app/shared/models/user.model';
@@ -23,21 +22,11 @@ export class UserListPage implements OnInit {
     users$!: Observable<UserResult>;
     selected: User | null;
     display: boolean = false;
-    breadcrumbs = [
-        {label: 'Home'},
-        {label: 'Administration', routerLink: ['/administration']},
-        {
-            label: 'Users',
-            routerLink: ['/administration/users']
-        }
-    ];
 
     constructor(
         private store: Store<any>,
         private router: Router,
-        private confirmationService: ConfirmationService,
-        private breadcrumbService: BreadcrumbService) {
-        this.breadcrumbService.setItems(this.breadcrumbs);
+        private confirmationService: ConfirmationService) {
         this.users$ = this.store.pipe(select(selectUserResult));
     }
 
@@ -58,13 +47,12 @@ export class UserListPage implements OnInit {
     }
 
     update(user: User) {
-        console.log('selected: {}', user);
         this.selected = user;
         this.show();
     }
 
     view(user: User) {
-        this.router.navigate(['/administration/user', user.name]);
+        this.router.navigate(['/administration/users', user.name]);
     }
 
     loadUsers($event: any) {

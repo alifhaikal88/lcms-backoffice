@@ -3,7 +3,6 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {LIMIT} from '@app/app.constants';
 import {Router} from '@angular/router';
-import {BreadcrumbService} from '@app/services/breadcrumb.service';
 import {
     findPagedContributorsAction
 } from '@app/registry/contributors/state/contributor.action';
@@ -23,22 +22,12 @@ import {
 export class ContributorListPage implements OnInit {
     contributors$: Observable<ContributorResult>;
     searchForm: FormGroup;
-    breadcrumbs = [
-        {label: 'Home'},
-        {label: 'Registry', routerLink: ['/registry']},
-        {
-            label: 'Contributor',
-            routerLink: ['/registry/contributor/contributors']
-        }
-    ];
 
     constructor(
         private store: Store<any>,
         public router: Router,
         private fb: FormBuilder,
-        private confirmationService: ConfirmationService,
-        private breadcrumbService: BreadcrumbService) {
-        this.breadcrumbService.setItems(this.breadcrumbs);
+        private confirmationService: ConfirmationService) {
         this.contributors$ = this.store.pipe(select(selectContributorResult));
 
         this.searchForm = this.fb.group({

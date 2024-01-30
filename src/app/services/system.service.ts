@@ -4,10 +4,11 @@ import {HttpClient} from '@angular/common/http';
 import {Configuration, ConfigurationResult} from '../shared/models/configuration.model';
 import {ApplicationSuccess} from '../shared/models/application-success.model';
 import {EmailQueueResult} from '../shared/models/email-queue.model';
-import {DeviceAuthenticationLogResult} from "../shared/models/device-authentication-log.model";
-import {Rack, RackResult} from "../shared/models/rack.model";
-import {Device, DeviceResult} from "../shared/models/device.model";
 import {environment} from "@app/environments/environment";
+import {SequenceGenerator, SequenceGeneratorResult} from "@app/shared/models/sequence-generator.model";
+import {GrantedModule} from "@app/shared/models/granted-module.model";
+import {Principal} from "@app/shared/models/principal.model";
+import {Module, ModuleResult} from "@app/shared/models/module.model";
 
 @Injectable()
 export class SystemService {
@@ -18,67 +19,38 @@ export class SystemService {
     constructor(public http: HttpClient) {
     }
 
-    // ============================================================================================
-    // DEVICE
-    // ============================================================================================
+    // ===================================================================================================================
+    // SEQUENCE GENERATOR
+    // ===================================================================================================================
 
-    findPagedDevices(filter: string, page: number): Observable<DeviceResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/devices?filter=${filter}&page=${page}`);
-        return this.http.get<DeviceResult>(url);
+    findPagedSequenceGenerators(filter: string, page: number): Observable<SequenceGeneratorResult> {
+        const url = `${this.ENDPOINT_API}/sequence-generators?filter=${filter}&page=${page}`;
+        return this.http.get<SequenceGeneratorResult>(url);
     }
 
-    searchPagedDevices(deviceNo: string, deviceId: string, page: number): Observable<DeviceResult> {
-        let url = `${this.ENDPOINT_API}/devices/search?`;
-        url += `deviceNo=${deviceNo}`;
-        url += `&deviceId=${deviceId}`;
-        url += `&page=${page}`;
-        return this.http.post<DeviceResult>(url, null);
+    findSequenceGenerators(): Observable<SequenceGenerator[]> {
+        const url = `${this.ENDPOINT_API}/sequence-generators`;
+        return this.http.get<SequenceGenerator[]>(url);
     }
 
-    findDeviceById(id: number): Observable<Device> {
-        const url = `${this.ENDPOINT_API}/devices/${id}`;
-        return this.http.get<Device>(url);
+    findSequenceGeneratorByCode(code: string): Observable<SequenceGenerator> {
+        const url = `${this.ENDPOINT_API}/sequence-generators/${code}`;
+        return this.http.get<SequenceGenerator>(url);
     }
 
-    saveDevice(device: Device): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/devices`;
-        return this.http.post<ApplicationSuccess>(url, device);
+    saveSequenceGenerator(sequence: SequenceGenerator):Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/sequence-generators`;
+        return this.http.post<ApplicationSuccess>(url, sequence);
     }
 
-    updateDevice(device: Device): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/devices/${device.id}`;
-        return this.http.put<ApplicationSuccess>(url, device);
+    updateSequenceGenerator(sequence: SequenceGenerator):Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/sequence-generators/${sequence.code}`;
+        return this.http.put<ApplicationSuccess>(url, sequence);
     }
 
-    removeDevice(device: Device): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/devices/${device.id}`;
+    removeSequenceGenerator(sequence: SequenceGenerator): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/sequence-generators/${sequence.code}`;
         return this.http.delete<ApplicationSuccess>(url);
-    }
-
-    // business
-
-    registerDevice(device: Device): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/devices/register`;
-        return this.http.post<ApplicationSuccess>(url, device);
-    }
-
-
-    // ============================================================================================
-    // DEVICE AUTHENTICATION LOG
-    // ============================================================================================
-
-    findPagedDeviceAuthenticationLogs(filter: string, page: number): Observable<DeviceAuthenticationLogResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/device-authentication-logs?filter=${filter}&page=${page}`);
-        return this.http.get<DeviceAuthenticationLogResult>(url);
-    }
-
-    searchPagedDeviceAuthenticationLogs(deviceNo: string, deviceId: string, username: string, page: number): Observable<DeviceAuthenticationLogResult> {
-        let url = `${this.ENDPOINT_API}/device-authentication-logs/search?`;
-        url += `deviceNo=${deviceNo}`;
-        url += `&deviceId=${deviceId}`;
-        url += `&username=${username}`;
-        url += `&page=${page}`;
-        return this.http.post<DeviceAuthenticationLogResult>(url, null);
     }
 
     // ============================================================================================
@@ -110,6 +82,38 @@ export class SystemService {
         return this.http.delete<ApplicationSuccess>(url);
     }
 
+    // ===================================================================================================================
+    // MODULE
+    // ===================================================================================================================
+
+    // loadAuthorizedModule(): Observable<NavigationNode[]> {
+    //     return this.http.get<NavigationNode[]>(this.ENDPOINT_API + '/navigation-access-module/');
+    // }
+
+    findPagedModules(filter: string, page: number): Observable<ModuleResult> {
+        const url = `${this.ENDPOINT_API}/modules?filter=${filter}&page=${page}`;
+        return this.http.get<ModuleResult>(url);
+    }
+
+    findModules(filter: string): Observable<Module[]> {
+        const url = `${this.ENDPOINT_API}/modules`;
+        return this.http.get<Module[]>(url);
+    }
+
+    findModuleByCode(code: string): Observable<Module> {
+        const url = `${this.ENDPOINT_API}/modules/${code}`;
+        return this.http.get<Module>(url);
+    }
+
+    findGrantedModules(principal: Principal): Observable<GrantedModule[]> {
+        const url = `${this.ENDPOINT_API}/modules/granted-modules/${principal.id}`;
+        return this.http.get<GrantedModule[]>(url);
+    }
+
+    updateGrantedModules(principal: Principal, grantedModules: GrantedModule[]): Observable<GrantedModule[]> {
+        const url = `${this.ENDPOINT_API}/modules/granted-modules/${principal.id}`;
+        return this.http.put<GrantedModule[]>(url, JSON.stringify(grantedModules));
+    }
 
     // ============================================================================================
     // EMAIL QUEUE
@@ -119,5 +123,4 @@ export class SystemService {
         const url = encodeURI(`${this.ENDPOINT_API}/email-queues?filter=${filter}&page=${page}`);
         return this.http.get<EmailQueueResult>(url);
     }
-
 }

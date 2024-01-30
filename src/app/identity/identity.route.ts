@@ -8,26 +8,38 @@ import {UserApplicationAssignedTaskPage} from "@app/identity/user-applications/p
 import {UserApplicationTaskDetailPage} from "@app/identity/user-applications/pages/workflow/user-application-task-detail.page";
 import {UserApplicationTaskNewPage} from "@app/identity/user-applications/pages/workflow/user-application-task-new.page";
 import {UserApplicationPooledTaskPage} from "@app/identity/user-applications/pages/workflow/user-application-pooled-task.page";
+import {GroupListPage} from "@app/identity/groups/pages/group-list.page";
+import {GroupDetailPage} from "@app/identity/groups/pages/group-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
         {
-            path: 'administration/users',
+            path: 'users',
             data: {breadcrumb: 'User List'},
             component: UserListPage
         },
         {
-            path: 'administration/user/:username',
+            path: 'users/:username',
             data: {breadcrumb: 'User Detail'},
             component: UserDetailPage
         },
         {
-            path: 'administration/staffs',
+            path: 'groups',
+            data: {breadcrumb: 'Group List'},
+            component: GroupListPage
+        },
+        {
+            path: 'groups/:name',
+            data: {breadcrumb: 'Group Detail'},
+            component: GroupDetailPage
+        },
+        {
+            path: 'staffs',
             data: {breadcrumb: 'Staff List'},
             component: StaffListPage
         },
         {
-            path: 'administration/staffs/:username',
+            path: 'staffs/:username',
             data: {breadcrumb: 'Staff Detail'},
             component: StaffDetailPage
         },

@@ -244,6 +244,21 @@ export class AppMenuComponent implements OnInit {
                 icon: 'pi pi-fw pi-wrench',
                 items: [
                     {
+                        label: 'Modules',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/system/modules']
+                    },
+                    {
+                        label: 'Configurations',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/system/configurations']
+                    },
+                    {
+                        label: 'Sequence Generators',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/system/sequence-generators']
+                    },
+                    {
                         label: 'Department',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/common/departments']
@@ -267,13 +282,18 @@ export class AppMenuComponent implements OnInit {
             },
             { separator: true },
             {
-                label: 'User Management',
+                label: 'User & Groups Management',
                 icon: 'pi pi-fw pi-user',
                 items: [
                     {
                         label: 'Users',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['identity/users']
+                    },
+                    {
+                        label: 'Groups',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['identity/groups']
                     },
                     {
                         label: 'Staffs',

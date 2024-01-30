@@ -1,7 +1,6 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
-import {BreadcrumbService} from '@app/services/breadcrumb.service';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
@@ -20,23 +19,13 @@ export class UserDetailPage implements OnInit, OnDestroy {
     user$: Observable<UserRegisterer>;
     user: UserRegisterer;
     mainForm: FormGroup;
-    breadcrumbs = [
-        {label: 'Home'},
-        {label: 'Administration', routerLink: ['/administration']},
-        {
-            label: 'Users',
-            routerLink: ['/administration/users']
-        }
-    ];
 
     constructor(
         private fb: FormBuilder,
         private store: Store<any>,
         public route: ActivatedRoute,
         public router: Router,
-        private breadcrumbService: BreadcrumbService,
         private confirmationService: ConfirmationService) {
-        this.breadcrumbService.setItems(this.breadcrumbs);
         this.user$ = this.store.pipe(select(selectUserForm));
     }
 

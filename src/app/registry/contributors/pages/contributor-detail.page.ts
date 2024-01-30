@@ -4,7 +4,6 @@ import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ConfirmationService, MenuItem} from 'primeng/api';
-import {BreadcrumbService} from '@app/services/breadcrumb.service';
 import {Contributor} from '@app/shared/models/contributor.model';
 import {
     selectContributor,
@@ -27,23 +26,13 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
     editorForm: FormGroup;
     actionMenuItems!: MenuItem[];
     printMenuItems!: MenuItem[];
-    breadcrumbs = [
-        {label: 'Home'},
-        {label: 'Registry', routerLink: ['/registry']},
-        {
-            label: 'Contributors',
-            routerLink: ['/contributor/contributors'],
-        },
-    ];
 
     constructor(
         private store: Store<any>,
         public route: ActivatedRoute,
         public router: Router,
         private fb: FormBuilder,
-        private confirmationService: ConfirmationService,
-        private breadcrumbService: BreadcrumbService) {
-        this.breadcrumbService.setItems(this.breadcrumbs);
+        private confirmationService: ConfirmationService) {
         this.contributor$ = this.store.pipe(select(selectContributor));
 
         this.editorForm = this.fb.group({

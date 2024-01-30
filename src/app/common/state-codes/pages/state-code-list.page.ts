@@ -1,7 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
-import {BreadcrumbService} from '@app/services/breadcrumb.service';
 import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
 import {
@@ -24,22 +23,12 @@ export class StateCodeListPage implements OnInit {
     selected!: StateCode;
     display: boolean = false;
     searchForm: FormGroup;
-    breadcrumbs = [
-        {label: 'Home'},
-        {label: 'Data Management', routerLink: ['/data-management']},
-        {
-            label: 'State Codes',
-            routerLink: ['/data-management/state-codes']
-        }
-    ];
 
     constructor(
         private store: Store<any>,
         private fb: FormBuilder,
-        private breadcrumbService: BreadcrumbService,
         private confirmationService: ConfirmationService,
         private router: Router) {
-        this.breadcrumbService.setItems(this.breadcrumbs);
         this.stateCodes$ = this.store.pipe(select(selectStateCodeResult));
 
         this.searchForm = this.fb.group({

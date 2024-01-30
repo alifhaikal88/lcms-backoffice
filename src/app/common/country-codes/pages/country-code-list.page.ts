@@ -1,7 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
-import {BreadcrumbService} from '@app/services/breadcrumb.service';
 import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
 import {CountryCode, CountryCodeResult} from '@app/shared/models/country-code.model';
@@ -24,22 +23,12 @@ export class CountryCodeListPage implements OnInit {
     selected: CountryCode | null = null;
     display: boolean = false;
     searchForm: FormGroup;
-    breadcrumbs = [
-        {label: 'Home'},
-        {label: 'Data Management', routerLink: ['/data-management']},
-        {
-            label: 'Country Codes',
-            routerLink: ['/data-management/country-codes']
-        }
-    ];
 
     constructor(
         private store: Store<any>,
         private fb: FormBuilder,
-        private breadcrumbService: BreadcrumbService,
         private confirmationService: ConfirmationService,
         private router: Router) {
-        this.breadcrumbService.setItems(this.breadcrumbs);
         this.countryCodes$ = this.store.pipe(select(selectCountryCodeResult));
 
         this.searchForm = this.fb.group({

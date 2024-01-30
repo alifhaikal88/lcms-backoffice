@@ -28,6 +28,10 @@ import {UserApplicationPage} from "@app/identity/user-applications/pages/workflo
 import {UserApplicationTaskNewPage} from "@app/identity/user-applications/pages/workflow/user-application-task-new.page";
 import {UserApplicationNewPage} from "@app/identity/user-applications/pages/workflow/user-application-new.page";
 import {UserApplicationPooledTaskPage} from "@app/identity/user-applications/pages/workflow/user-application-pooled-task.page";
+import {GroupEffects} from "@app/identity/groups/state/group.effect";
+import {GroupEditorDialog} from "@app/identity/groups/components/group-editor.dialog";
+import {GroupListPage} from "@app/identity/groups/pages/group-list.page";
+import {GroupDetailPage} from "@app/identity/groups/pages/group-detail.page";
 
 @NgModule({
     imports: [
@@ -36,6 +40,7 @@ import {UserApplicationPooledTaskPage} from "@app/identity/user-applications/pag
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
             UserEffects,
+            GroupEffects,
             StaffEffects,
             UserApplicationEffects,
         ]),
@@ -45,6 +50,9 @@ import {UserApplicationPooledTaskPage} from "@app/identity/user-applications/pag
         UserEditorDialog,
         UserListPage,
         UserDetailPage,
+        GroupEditorDialog,
+        GroupListPage,
+        GroupDetailPage,
         StaffListPage,
         StaffDetailPage,
         StaffAutocomplete,

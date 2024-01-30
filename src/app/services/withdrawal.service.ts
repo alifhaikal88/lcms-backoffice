@@ -93,12 +93,11 @@ export class WithdrawalService {
 
     claimHajjWithdrawalTask(taskIds: string[]) {
         const url = `${this.ENDPOINT_API}/hajj-withdrawals/claim-task`;
-        return this.http.post(url, JSON.stringify(taskIds));
+        return this.http.post(url, taskIds);
     }
 
     removeHajjWithdrawalTask(taskId: string, remover: TaskRemover) {
         const url = `${this.ENDPOINT_API}/hajj-withdrawals/remove-task/${taskId}`;
-        // return this.http.post(url, null);
         return this.http.post(url, remover);
     }
 

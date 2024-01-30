@@ -1,14 +1,12 @@
-import {MetaObject} from '@app/shared/models/meta-object.model';
-import {StateCode} from '@app/shared/models/state-code.model';
+import {Principal} from "@app/shared/models/principal.model";
+import {PrincipalType} from "@app/shared/models/principal-type.enum";
 
-export interface User extends MetaObject {
-    name: string;
+export interface User extends Principal {
     realName: string;
     email: string;
     phone: string;
     role: number;
 }
-
 
 export interface UserResult {
     data: User[];
@@ -25,6 +23,14 @@ export const initUser: User = {
     email: "",
     phone: "",
     role: 0,
+    createdDate: undefined,
+    enabled: false,
+    label: "",
+    locked: false,
+    metaState: undefined,
+    modifiedDate: undefined,
+    principalType: PrincipalType.USER
+
 };
 
 export const initUserResult: UserResult = {

@@ -1,0 +1,52 @@
+
+            <label>Nama Kumpulan</label>
+            <span>{{group?.name}}</span>
+
+<div>
+    <p-table #tbl
+             [stateStorage]="'session'"
+             [selectionMode]="'single'"
+             [value]="(groupMembers$ | async) || []">
+        <ng-template let-columns pTemplate="header">
+            <tr>
+            </tr>
+        </ng-template>
+        <ng-template let-index="rowIndex" let-rowData pTemplate="body">
+            <tr>
+                <td class="center">
+                    {{index + 1}}
+                </td>
+                <td class="center">
+                    {{rowData?.principal?.name}}
+                </td>
+                <td>
+                    {{rowData?.realName}}
+                </td>
+                <td class="center">
+                    {{rowData?.positionCode }} - {{rowData?.positionName}}
+                </td>
+                <td>
+                    <button pButton
+                            (click)="removeGroupMember(rowData)"
+                            label="Hapus"
+                            icon="fa fa-trash"
+                            class="ui-button-danger"></button>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template let-columns pTemplate="emptymessage">
+            <tr>
+                <td [attr.colspan]="columns.length">
+                    Tiada rekod
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<!-- cng-group-member-editor-dialog
+    (onClose)="hideDialog()"
+    [showDialog]="displayDialog"
+    [group]="group"
+    [groupMember]="groupMember">
+</cng-group-member-editor-dialog -->

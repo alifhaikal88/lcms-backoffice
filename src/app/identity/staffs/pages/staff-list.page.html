@@ -48,10 +48,9 @@
                 </ng-template>
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="col-3 text-left">Name</th>
-                        <th class="col-1 text-left">Staff No</th>
+                        <th class="col-2 text-left">Staff No</th>
+                        <th class="col-5 text-left">Name</th>
                         <th class="col-2 text-left">Email</th>
-                        <th class="col-3 text-left">Created On</th>
                         <th class="col-1 text-left">Status</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
@@ -66,9 +65,6 @@
                         </td>
                         <td class="text-left">
                             {{ rowData?.email }}
-                        </td>
-                        <td class="text-left">
-                            {{ rowData?.createdDate| date : 'dd/MM/yy'}}
                         </td>
                         <td class="text-left">
                             {{ rowData?.staffStatus }}

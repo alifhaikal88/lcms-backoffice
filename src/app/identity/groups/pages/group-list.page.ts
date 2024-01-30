@@ -1,0 +1,97 @@
+import {Component, OnInit} from '@angular/core';
+import {select, Store} from '@ngrx/store';
+import {Observable} from 'rxjs';
+import {Router} from '@angular/router';
+import {ConfirmationService} from 'primeng/api';
+import {Group, GroupResult} from '@app/shared/models/group.model';
+import {selectGroupResult} from '@app/identity/groups/state/group.selector';
+import {
+    findPagedGroupsAction,
+    removeGroupAction,
+    updateGroupAction
+} from '@app/identity/groups/state/group.action';
+import {LIMIT} from '@app/app.constants';
+import {GroupRegisterer} from "@app/shared/models/group-registerer.model";
+
+@Component({
+    selector: 'lcms-group-list-page',
+    templateUrl: './group-list.page.html'
+})
+export class GroupListPage implements OnInit {
+    groups$!: Observable<GroupResult>;
+    selected: Group | null;
+    display: boolean = false;
+
+    constructor(
+        private store: Store<any>,
+        private router: Router,
+        private confirmationService: ConfirmationService) {
+        this.groups$ = this.store.pipe(select(selectGroupResult));
+    }
+
+    ngOnInit(): void {
+    }
+
+    show() {
+        this.display = true;
+    }
+
+    hide() {
+        this.display = false;
+    }
+
+    add() {
+        this.selected = null;
+        this.show();
+    }
+
+    update(group: Group) {
+        console.log('selected: {}', group);
+        this.selected = group;
+        this.show();
+    }
+
+    view(group: Group) {
+        this.router.navigate(['/identity/groups', group.name]);
+    }
+
+    loadGroups($event: any) {
+        const limit = LIMIT;
+        const offset = +$event.first;
+        const computedPage = (offset / limit) + 1;
+        this.store.dispatch(findPagedGroupsAction({filter: '', page: computedPage}));
+    }
+
+    onSave(group: GroupRegisterer) {
+        // this.confirmationService.confirm({
+        //     message: 'Are you sure that you want to perform this action?',
+        //     header: 'Save Group',
+        //     accept: () => {
+        //         this.store.dispatch(registerGroupAction(group));
+        //         this.hide();
+        //     }
+        // });
+    }
+
+    onUpdate(group: Group) {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Update Group',
+            accept: () => {
+                this.store.dispatch(updateGroupAction(group));
+                this.hide();
+            }
+        });
+    }
+
+    onDelete(group: Group) {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Delete Group',
+            accept: () => {
+                this.store.dispatch(removeGroupAction(group));
+                this.hide();
+            }
+        });
+    }
+}

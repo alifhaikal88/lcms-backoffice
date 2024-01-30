@@ -7,6 +7,8 @@ import {staffReducer} from '@app/identity/staffs/state/staff.reducer';
 import {StaffState} from '@app/identity/staffs/state/staff.state';
 import {userApplicationReducer} from "@app/identity/user-applications/store/user-application.reducer";
 import {UserApplicationState} from "@app/identity/user-applications/store/user-application.state";
+import {GroupState} from "@app/identity/groups/state/group.state";
+import {groupReducer} from "@app/identity/groups/state/group.reducer";
 
 export const FEATURE_NAME = 'identity';
 export const selectIdentityModuleState = createFeatureSelector<IdentityModuleState>(
@@ -15,12 +17,14 @@ export const selectIdentityModuleState = createFeatureSelector<IdentityModuleSta
 
 export interface IdentityModuleState {
     userState: UserState;
+    groupState: GroupState;
     staffState: StaffState;
     userApplicationState: UserApplicationState;
 }
 
 export const reducers: ActionReducerMap<IdentityModuleState> = {
     userState: userReducer,
+    groupState: groupReducer,
     staffState: staffReducer,
     userApplicationState: userApplicationReducer,
 };

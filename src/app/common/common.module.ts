@@ -15,7 +15,6 @@ import {FEATURE_NAME, reducers} from '@app/common/common.state';
 import {CountryCodeEditorDialog} from '@app/common/country-codes/components/country-code-editor.dialog';
 import {StateCodeEditorDialog} from '@app/common/state-codes/components/state-code-editor.dialog';
 import {CommonRoutingModule} from "@app/common/common.route";
-import {BreadcrumbService} from "@app/services/breadcrumb.service";
 import {DepartmentEffects} from "@app/common/departments/state/department.effect";
 import {DepartmentEditorDialog} from "@app/common/departments/components/department-editor.dialog";
 import {DepartmentLookup} from "@app/common/departments/components/department.lookup";
@@ -70,7 +69,6 @@ import {BankCodeLookup} from "@app/common/bank-codes/components/bank-code.lookup
     ],
     providers: [
         CommonService,
-        BreadcrumbService
     ]
 })
 

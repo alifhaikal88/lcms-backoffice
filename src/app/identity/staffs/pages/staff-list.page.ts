@@ -1,7 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
-import {BreadcrumbService} from '@app/services/breadcrumb.service';
 import {Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Staff, StaffResult} from '@app/shared/models/staff.model';
@@ -25,22 +24,12 @@ export class StaffListPage implements OnInit {
     selected: Staff | null;
     display: boolean = false;
     searchForm: FormGroup;
-    breadcrumbs = [
-        {label: 'Home'},
-        {label: 'Administration', routerLink: ['/administration']},
-        {
-            label: 'Staffs',
-            routerLink: ['/administration/staffs']
-        }
-    ];
 
     constructor(
         private store: Store<any>,
         private router: Router,
         private confirmationService: ConfirmationService,
-        private fb: FormBuilder,
-        private breadcrumbService: BreadcrumbService) {
-        this.breadcrumbService.setItems(this.breadcrumbs);
+        private fb: FormBuilder) {
         this.staffs$ = this.store.pipe(select(selectStaffResult));
     }
 

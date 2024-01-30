@@ -5,5 +5,4 @@ export const selectUserState = createSelector(selectIdentityModuleState, state =
 export const selectUserResult = createSelector(selectUserState, state => state.userResult);
 export const selectUser = createSelector(selectUserState, state => state.user);
 export const selectUsers = createSelector(selectUserState, state => state.users);
-
 export const selectUserForm = createSelector(selectUserState, state => state.userForm);

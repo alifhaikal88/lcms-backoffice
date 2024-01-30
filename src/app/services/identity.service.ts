@@ -26,6 +26,8 @@ import {
     UserApplicationRecordSummary, UserApplicationRecordSummaryResult,
     UserApplicationResult, UserApplicationTaskSummary, UserApplicationTaskSummaryResult
 } from "@app/shared/models/user-application.model";
+import {Group, GroupResult} from "@app/shared/models/group.model";
+import {GroupMember} from "@app/shared/models/group-member.model";
 
 @Injectable()
 export class IdentityService {
@@ -89,6 +91,66 @@ export class IdentityService {
         return this.http.post<ApplicationSuccess>(url, user);
     }
 
+    // ===================================================================================================================
+    // GROUP
+    // ===================================================================================================================
+
+    findPagedGroups(filter: string, page: number): Observable<GroupResult> {
+        const url = `${this.ENDPOINT_API}/groups?filter=${filter}&page=${page}`;
+        return this.http.get<GroupResult>(url);
+    }
+
+    findGroups(): Observable<Group[]> {
+        const url = `${this.ENDPOINT_API}/groups`;
+        return this.http.get<Group[]>(url);
+    }
+
+    findGroupByName(name: string): Observable<Group> {
+        const url = `${this.ENDPOINT_API}/groups/${name}`;
+        return this.http.get<Group>(url);
+    }
+
+    findGroupById(id: number): Observable<Group> {
+        const url = `${this.ENDPOINT_API}/groups/${id}`;
+        return this.http.get<Group>(url);
+    }
+
+    findGroupMembers(group: Group): Observable<GroupMember[]> {
+        const url = `${this.ENDPOINT_API}/groups/${group.id}/group-members`;
+        return this.http.get<GroupMember[]>(url);
+    }
+
+    saveGroup(group: Group): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/groups`;
+        return this.http.post<ApplicationSuccess>(url, group);
+    }
+
+    updateGroup(group: Group): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/groups/${group.name}`;
+        return this.http.put<ApplicationSuccess>(url, group);
+    }
+
+    removeGroup(group: Group): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/groups/${group.name}`;
+        return this.http.delete<ApplicationSuccess>(url)
+    }
+
+    addGroupMember(group: Group, groupMember: GroupMember): Observable<ApplicationSuccess> {
+        let principal = groupMember.principal;
+        const url = `${this.ENDPOINT_API}/groups/${group.id}/group-members`;
+        return this.http.post<ApplicationSuccess>(url, principal);
+    }
+
+    updateGroupMember(group: Group, groupMember: GroupMember): Observable<ApplicationSuccess> {
+        let principal = groupMember.principal;
+        const url = `${this.ENDPOINT_API}/groups/${group.id}/group-members`;
+        return this.http.put<ApplicationSuccess>(url, principal);
+    }
+
+    deleteGroupMember(group: Group, groupMember: GroupMember): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/groups/${group.id}/group-members/${groupMember.principal.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
 
     // ============================================================================================
     // STAFF
@@ -218,7 +280,7 @@ export class IdentityService {
 
     claimUserApplicationTask(taskIds: string[]) {
         const url = `${this.ENDPOINT_API}/user-applications/claim-task`;
-        return this.http.post(url, JSON.stringify(taskIds));
+        return this.http.post(url, taskIds);
     }
 
     removeUserApplicationTask(taskId: string, remover: TaskRemover) {

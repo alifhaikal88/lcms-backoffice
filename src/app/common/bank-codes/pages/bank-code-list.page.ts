@@ -1,7 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
-import {BreadcrumbService} from '@app/services/breadcrumb.service';
 import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
 import {BankCode, BankCodeResult} from '@app/shared/models/bank-code.model';
@@ -24,22 +23,12 @@ export class BankCodeListPage implements OnInit {
     selected: BankCode | null = null;
     display: boolean = false;
     searchForm: FormGroup;
-    breadcrumbs = [
-        {label: 'Home'},
-        {label: 'Data Management', routerLink: ['/data-management']},
-        {
-            label: 'Bank Codes',
-            routerLink: ['/data-management/bank-codes']
-        }
-    ];
 
     constructor(
         private store: Store<any>,
         private fb: FormBuilder,
-        private breadcrumbService: BreadcrumbService,
         private confirmationService: ConfirmationService,
         private router: Router) {
-        this.breadcrumbService.setItems(this.breadcrumbs);
         this.bankCodes$ = this.store.pipe(select(selectBankCodeResult));
 
         this.searchForm = this.fb.group({
