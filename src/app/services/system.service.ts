@@ -28,7 +28,7 @@ export class SystemService {
         return this.http.get<SequenceGeneratorResult>(url);
     }
 
-    findSequenceGenerators(): Observable<SequenceGenerator[]> {
+    findSequenceGenerators(filter: string): Observable<SequenceGenerator[]> {
         const url = `${this.ENDPOINT_API}/sequence-generators`;
         return this.http.get<SequenceGenerator[]>(url);
     }
@@ -60,6 +60,11 @@ export class SystemService {
     findPagedConfigurations(filter: string, page: number): Observable<ConfigurationResult> {
         const url = encodeURI(`${this.ENDPOINT_API}/configurations?filter=${filter}&page=${page}`);
         return this.http.get<ConfigurationResult>(url);
+    }
+
+    findConfigurations(filter: string): Observable<Configuration[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/configurations?filter=${filter}`);
+        return this.http.get<Configuration[]>(url);
     }
 
     findConfigurationByKey(key: string): Observable<Configuration> {

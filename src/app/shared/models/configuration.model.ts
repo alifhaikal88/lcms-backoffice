@@ -2,6 +2,7 @@ import {MetaObject} from 'src/app/shared/models/meta-object.model';
 
 export interface Configuration extends MetaObject {
     key: string;
+    value: string;
     value_in_decimal: number;
     value_in_string: string;
 }
@@ -12,11 +13,12 @@ export interface ConfigurationResult {
     page: number;
 }
 
-export const initConfigurationState: Configuration = {
+export const initConfiguration: Configuration = {
     createdDate: undefined,
     id: undefined,
     key: "",
     label: "",
+    value: "",
     metaState: undefined,
     modifiedDate: undefined,
     value_in_decimal: 0,

@@ -1,0 +1,112 @@
+import {Component, OnInit} from '@angular/core';
+import {select, Store} from '@ngrx/store';
+import {Observable} from 'rxjs';
+import {ConfirmationService} from 'primeng/api';
+import {Router} from '@angular/router';
+import {
+    findPagedConfigurationsAction,
+    removeConfigurationAction,
+    saveConfigurationAction,
+    updateConfigurationAction
+} from '@app/system/configurations/state/configuration.action';
+import {selectConfigurationResult} from '@app/system/configurations/state/configuration.selector';
+import {Configuration, ConfigurationResult} from '@app/shared/models/configuration.model';
+import {LIMIT} from "@app/app.constants";
+import {FormBuilder, FormGroup} from "@angular/forms";
+
+@Component({
+    selector: 'lcms-configuration-list-page',
+    templateUrl: './configuration-list.page.html'
+})
+export class ConfigurationListPage implements OnInit {
+    configurations$: Observable<ConfigurationResult>;
+    selected!: Configuration;
+    display: boolean = false;
+    searchForm: FormGroup;
+
+    constructor(
+        private store: Store<any>,
+        private fb: FormBuilder,
+        private confirmationService: ConfirmationService,
+        private router: Router) {
+        this.configurations$ = this.store.pipe(select(selectConfigurationResult));
+
+        this.searchForm = this.fb.group({
+            filter: [''],
+        });
+    }
+
+    ngOnInit(): void {
+    }
+
+    search() {
+        this.store.dispatch(findPagedConfigurationsAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+    }
+
+    reset() {
+        this.store.dispatch(findPagedConfigurationsAction({filter: '', page: 1}));
+        this.searchForm.controls['filter'].setValue('');
+    }
+
+    loadConfigurations($event: any) {
+        const limit = LIMIT;
+        const offset = +$event.first;
+        const computedPage = (offset / limit) + 1;
+        this.store.dispatch(findPagedConfigurationsAction({
+            filter: '',
+            page: computedPage,
+        }));
+    }
+
+    show(): void {
+        this.display = true;
+    }
+
+    hide(): void {
+        this.display = false;
+    }
+
+    add() {
+        //this.selected = null;
+        this.show();
+    }
+
+    update(configuration: Configuration) {
+        this.selected = configuration;
+        this.show();
+    }
+
+    onSave(configuration: Configuration): void {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Save Configuration',
+            accept: () => {
+                this.store.dispatch(saveConfigurationAction(configuration));
+            }
+        });
+    }
+
+    onUpdate(configuration: Configuration): void {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Update Configuration',
+            accept: () => {
+                this.store.dispatch(updateConfigurationAction(configuration));
+            }
+        });
+    }
+
+    onDelete(configuration: Configuration): void {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Delete Configuration',
+            accept: () => {
+                this.store.dispatch(removeConfigurationAction(configuration));
+            }
+        });
+    }
+
+    view(configuration: Configuration) {
+        this.router.navigate(['/system/configurations', configuration.key]);
+    }
+}

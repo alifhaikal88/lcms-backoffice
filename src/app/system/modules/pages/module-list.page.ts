@@ -107,6 +107,6 @@ export class ModuleListPage implements OnInit {
     }
 
     view(module: Module) {
-        this.router.navigate(['/data-management/modules', module.code]);
+        this.router.navigate(['/system/modules', module.code]);
     }
 }

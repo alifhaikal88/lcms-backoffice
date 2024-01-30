@@ -1,0 +1,95 @@
+<span class="md-inputfield">
+    <div class="ui-inputgroup">
+        <input #fld
+               (click)="showDialog()"
+               (keyup.enter)="showDialog()"
+               [formControl]="control"
+               [readOnly]="true"
+               [style.cursor]="'pointer'"
+               pInputText
+               placeholder="Cari"
+               type="text">
+        <span (click)="showDialog()"
+              [style.cursor]="'pointer'"
+              class="ui-inputgroup-addon"><i class="pi pi-search"></i>
+        </span>
+    </div>
+</span>
+
+<p-dialog #dlg
+          (onHide)="hideDialog()"
+          (onShow)="onShowDialog()"
+          [(visible)]="visible"
+          [contentStyle]="{'max-height':'600px'}"
+          [header]="'Sequence Generator Search'"
+          [positionTop]="10">
+    <div class="ui-g-12 cng-form">
+        <div class="ui-g-1">
+            <label for="searchTerm">Search</label>
+        </div>
+        <div class="ui-g-5">
+            <input #filterRef
+                   (keyup.enter)="search()"
+                   (keyup.escape)="reset()"
+                   [formControl]="filterCtl"
+                   id="searchTerm"
+                   name="searchTerm"
+                   pInputText
+                   type="text">
+        </div>
+    </div>
+    <div class="ui-g-12 ui-g ui-button-toolbar-mr">
+        <div class="ui-button-toolbar-mr mr1">
+            <p-button (click)="search()"
+                      icon="pi pi-search"
+                      label="Search"
+                      type="button">
+            </p-button>
+        </div>
+        <div class="ui-button-toolbar-mr">
+            <p-button (click)="reset()"
+                      icon="pi pi-refresh"
+                      label="Reset"
+                      type="button"></p-button>
+        </div>
+    </div>
+    <div class="ui-g-12">
+        <p-table #tbl
+                 (onLazyLoad)="loadData($event)"
+                 [columns]="cols"
+                 [lazy]="true"
+                 [paginator]="true"
+                 [rows]="10"
+                 [selectionMode]="'single'"
+                 [totalRecords]="(sequenceGenerators$ | async)?.length || 0"
+                 [value]="(sequenceGenerators$ | async) || []">
+            <ng-template let-columns pTemplate="header">
+                <tr>
+                    <th *ngFor="let col of columns" [ngStyle]="col.style">{{col.header}}</th>
+                </tr>
+            </ng-template>
+            <ng-template let-rowData pTemplate="body">
+                <tr [pSelectableRow]="rowData">
+                    <td>
+                        {{rowData?.code}}
+                    </td>
+                    <td>
+                        {{rowData?.description}}
+                    </td>
+                    <td>
+                        <button (click)="doSelect(rowData)" class="ui-button-secondary"
+                                icon="pi pi-check"
+                                pButton></button>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template let-columns pTemplate="emptymessage">
+                <tr>
+                    <td [attr.colspan]="columns.length">
+                        No Record
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</p-dialog>

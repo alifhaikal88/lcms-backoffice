@@ -9,7 +9,7 @@ import {BankCodeState} from "@app/common/bank-codes/state/bank-code.state";
 import {bankCodeReducer} from "@app/common/bank-codes/state/bank-code.reducer";
 
 export const FEATURE_NAME = 'common';
-export const selectCommonState = createFeatureSelector<CommonState>(
+export const selectCommonModuleState = createFeatureSelector<CommonState>(
     FEATURE_NAME
 );
 
