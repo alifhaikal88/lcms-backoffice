@@ -14,6 +14,8 @@ export const initGrantedModuleResult: GrantedModuleResult = {
     data: [], totalSize: 0
 };
 
+export const initGrantedModules: GrantedModule[] = [];
+
 export const initGrantedModule: GrantedModule = {
     module: null,
     granted: false,

@@ -6,7 +6,7 @@ import {GroupMember} from "@app/shared/models/group-member.model";
 import {addGroupMemberAction, updateGroupMemberAction} from "@app/identity/groups/state/group.action";
 
 @Component({
-    selector: 'cng-group-member-editor-dialog',
+    selector: 'lcms-group-member-editor-dialog',
     templateUrl: './group-member-editor.dialog.html'
 })
 export class GroupMemberEditorDialog implements OnInit {

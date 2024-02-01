@@ -22,5 +22,5 @@ export const initModule: Module = {
     code: "",
     canonicalCode: "",
     description: "",
-    parent: undefined
+    parent: null
 };

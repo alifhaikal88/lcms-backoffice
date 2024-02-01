@@ -115,9 +115,9 @@ export class SystemService {
         return this.http.get<GrantedModule[]>(url);
     }
 
-    updateGrantedModules(principal: Principal, grantedModules: GrantedModule[]): Observable<GrantedModule[]> {
+    updateGrantedModules(principal: Principal, grantedModules: GrantedModule[]): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/modules/granted-modules/${principal.id}`;
-        return this.http.put<GrantedModule[]>(url, JSON.stringify(grantedModules));
+        return this.http.put<ApplicationSuccess>(url, JSON.stringify(grantedModules));
     }
 
     // ============================================================================================

@@ -26,8 +26,8 @@ export const CONTROL_VALUE_ACCESSOR: any = {
 };
 
 @Component({
-    selector: 'lcms-bank-code-lookup',
-    templateUrl: './bank-code.lookup.html',
+    selector: 'lcms-group-lookup',
+    templateUrl: './group-lookup.component.html',
     providers: [CONTROL_VALUE_ACCESSOR]
 })
 
@@ -97,11 +97,11 @@ export class GroupLookup implements ControlValueAccessor, OnInit, OnChanges, OnD
 
     showDialog = () => {
         this.visible = true;
-    }
+    };
 
     hideDialog = () => {
         this.visible = false;
-    }
+    };
 
     onShowDialog() {
         setTimeout(() => {

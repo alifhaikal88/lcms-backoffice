@@ -17,6 +17,7 @@ import {RegistryModule} from "@app/registry/registry.module";
 import {WithdrawalModule} from "@app/withdrawal/withdrawal.module";
 import {ReceivableModule} from "@app/receivable/receivable.module";
 import {IdentityModule} from "@app/identity/identity.module";
+import {SystemModule} from "@app/system/system.module";
 
 @NgModule({
     declarations: [
@@ -37,6 +38,7 @@ import {IdentityModule} from "@app/identity/identity.module";
         SharedModule,
         CommonModule,
         IdentityModule,
+        SystemModule,
         RegistryModule,
         WithdrawalModule,
         ReceivableModule,

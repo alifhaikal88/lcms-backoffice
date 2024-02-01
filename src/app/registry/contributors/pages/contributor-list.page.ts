@@ -17,7 +17,7 @@ import {
 @UntilDestroy()
 @Component({
     selector: 'lcms-contributor-list-page',
-    templateUrl: './contributor-list.page.html'
+    templateUrl: './contributor-list.page.html',
 })
 export class ContributorListPage implements OnInit {
     contributors$: Observable<ContributorResult>;

@@ -32,6 +32,7 @@ import {GroupEffects} from "@app/identity/groups/state/group.effect";
 import {GroupEditorDialog} from "@app/identity/groups/components/group-editor.dialog";
 import {GroupListPage} from "@app/identity/groups/pages/group-list.page";
 import {GroupDetailPage} from "@app/identity/groups/pages/group-detail.page";
+import {GroupLookup} from "@app/identity/groups/components/group-lookup.component";
 
 @NgModule({
     imports: [
@@ -53,6 +54,7 @@ import {GroupDetailPage} from "@app/identity/groups/pages/group-detail.page";
         GroupEditorDialog,
         GroupListPage,
         GroupDetailPage,
+        GroupLookup,
         StaffListPage,
         StaffDetailPage,
         StaffAutocomplete,
@@ -72,6 +74,7 @@ import {GroupDetailPage} from "@app/identity/groups/pages/group-detail.page";
     ],
     exports: [
         StaffAutocomplete,
+        GroupLookup,
     ],
     providers: [
         IdentityService

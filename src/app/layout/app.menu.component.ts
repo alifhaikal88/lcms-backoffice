@@ -301,6 +301,11 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['identity/staffs']
                     },
                     {
+                        label: 'Permission',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['system/granted-modules']
+                    },
+                    {
                         label: 'User Applications',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['identity/user-applications']

@@ -9,20 +9,18 @@
           header="Butiran Pengguna"
           showEffect="fade">
     <ng-container [formGroup]="editorForm">
-        <cng-container-12 [flex]="true" [fluid]="true">
-            <cng-form-field-wrapper>
-                <label>Nama</label>
-                <cng-user-lookup
-                    formControlName="user">
-                </cng-user-lookup>
-            </cng-form-field-wrapper>
-        </cng-container-12>
+    <div>  <!-- todo -->
+        <label>Nama</label>
+        <lcms-user-lookup
+            formControlName="user">
+        </lcms-user-lookup>
+    </div>
     </ng-container>
     <p-footer>
         <div class="ui-dialog-buttonpane ui-helper-clearfix">
             <button (click)="isEdit? update() : save()"
                     [disabled]="!editorForm.valid"
-                    [label]="isEdit? 'Kemaskini':'Simpan'"
+                    [label]="isEdit? 'Update':'Save'"
                     icon="fa fa-check"
                     pButton
                     type="button"></button>

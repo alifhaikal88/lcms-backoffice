@@ -1,0 +1,57 @@
+
+<div class="card">
+        <button (click)="goBack()"
+                icon="fa fa-arrow-left"
+                label="Kembali"
+                pButton
+                style="margin:5px"
+                type="button">
+        </button>
+
+        <button (click)="update()"
+                [disabled]="!(selectedGroup)"
+                icon="ui-icon-save"
+                label="Update"
+                pButton
+                style="margin:5px"
+                type="button">
+        </button>
+</div>
+
+<div class="card">
+            <label>Search</label>
+            <span>
+            <lcms-group-lookup
+                (select)="selectGroup($event)">
+            </lcms-group-lookup>
+            </span>
+            <label></label>
+            <span>{{ selectedGroup?.description}}</span>
+</div>
+
+<div class="card">
+    <p-treeTable #tt [value]="treeNode">
+        <ng-template pTemplate="header">
+            <tr>
+                <th width="80%">Module</th>
+                <th>Grant</th>
+            </tr>
+        </ng-template>
+        <ng-template let-rowData="rowData" let-rowNode pTemplate="body">
+            <tr>
+                <td>
+                    <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                    {{rowData.module.title}}
+                </td>
+                <td class="center">
+                    <p-toggleButton [(ngModel)]="rowData.granted" [styleClass]="'customStyle'" offIcon="pi pi-times"
+                                    onIcon="pi pi-check"></p-toggleButton>
+                </td>
+            </tr>
+        </ng-template>
+    </p-treeTable>
+</div>
+
+
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
+<p-toast></p-toast>
