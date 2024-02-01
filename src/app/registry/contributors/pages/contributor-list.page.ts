@@ -9,7 +9,7 @@ import {
 import {Contributor, ContributorResult} from '@app/shared/models/contributor.model';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {UntilDestroy} from '@ngneat/until-destroy';
-import {ConfirmationService} from 'primeng/api';
+import {ConfirmationService, MenuItem} from 'primeng/api';
 import {
     selectContributorResult
 } from '@app/registry/contributors/state/contributor.selector';
@@ -21,6 +21,7 @@ import {
 })
 export class ContributorListPage implements OnInit {
     contributors$: Observable<ContributorResult>;
+    menuItems: MenuItem[] = [];
     searchForm: FormGroup;
 
     constructor(
@@ -37,6 +38,14 @@ export class ContributorListPage implements OnInit {
     }
 
     ngOnInit(): void {
+        this.menuItems = [
+            {label: 'Remove', icon: 'pi pi-fw pi-ban', command: () => this.doSomething()},
+            {label: 'Delete', icon: 'pi pi-fw pi-trash', command: () => this.doSomething()},
+        ];
+    }
+
+    doSomething(): void {
+
     }
 
     loadContributors($event: any) {
@@ -66,5 +75,9 @@ export class ContributorListPage implements OnInit {
 
     view(contributor: Contributor) {
         this.router.navigate(['/registry/contributors', contributor.uuid]);
+    }
+
+    onGlobalFilter(event: Event) {
+        var filter = (event.target as HTMLInputElement).value;
     }
 }

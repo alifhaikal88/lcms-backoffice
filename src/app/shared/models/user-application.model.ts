@@ -76,6 +76,8 @@ export const initUserApplication: UserApplication = {
 export const initUserApplications: UserApplication[] = [];
 
 export const initUserApplicationTaskSummary: UserApplicationTaskSummary = {
+    candidate: "",
+    createdDate: undefined,
     id: null,
     taskId: "",
     taskName: "",

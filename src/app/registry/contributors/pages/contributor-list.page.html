@@ -1,38 +1,18 @@
 <div class="grid">
     <div class="col-12">
-        <div class="p-card">
-            <form [formGroup]="searchForm">
-                <div class="p-fluid">
-                    <h5>Filter</h5>
-                    <div class="field">
-                        <div class="formgrid grid">
-                            <div class="field col">
-                                <label for="filter">Keyword</label>
-                                <input autofocus formControlName="keyword" id="filter" pInputText type="text"/>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </form>
-            <div class="p-card-footer flex justify-content-end flex-wrap">
-                <button pRipple pButton
-                        label="Reset"
-                        type="button"
-                        class="mr-1"
-                        (click)="reset()">
-                </button>
-                <button pRipple pButton
-                        label="Search"
-                        type="button"
-                        class="ml-2"
-                        (click)="search()">
-                </button>
-            </div>
-        </div>
-    </div>
+        <div class="card px-6 py-6">
+            <p-toolbar styleClass="mb-4">
+                <ng-template pTemplate="left">
+                </ng-template>
 
-    <div class="col-12">
-        <div class="card">
+                <ng-template pTemplate="right">
+                    <div class="my-2">
+                        <button pButton pRipple label="New" icon="pi pi-plus" class="p-button-success mr-2"></button>
+                        <button pButton pRipple label="Delete" icon="pi pi-trash" class="p-button-danger"></button>
+                    </div>
+                </ng-template>
+            </p-toolbar>
+
             <p-table
                 #dt
                 dataKey="id"
@@ -47,13 +27,17 @@
                 [showCurrentPageReport]="true"
                 [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
                 <ng-template pTemplate="caption">
-                    <div class="flex align-items-center justify-content-between">
+                    <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
                         <h5 class="m-0">Contributors</h5>
-                        <!-- button (click)="draft()" icon="pi pi-plus" label="New" pButton pRipple></button -->
+                        <span class="block mt-2 md:mt-0 p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                        </span>
                     </div>
                 </ng-template>
                 <ng-template pTemplate="header">
                     <tr>
+                        <th style="width: 4rem" class="pl-3"><p-tableHeaderCheckbox></p-tableHeaderCheckbox></th>
                         <th class="col-1 text-left">Army No</th>
                         <th class="col-1 text-center">Branch</th>
                         <th class="col-1 text-center">Status</th>
@@ -65,6 +49,9 @@
                 </ng-template>
                 <ng-template pTemplate="body" let-rowData>
                     <tr>
+                        <td style="width: 4rem" class="pl-3">
+                            <p-tableCheckbox></p-tableCheckbox>
+                        </td>
                         <td class="text-left">
                             {{ rowData?.armyNo }}
                         </td>
@@ -93,12 +80,6 @@
                         </td>
                     </tr>
                 </ng-template>
-                <ng-template pTemplate="summary">
-                    <div class="p-d-flex p-ai-center p-jc-between">
-                        {{ (contributors$|async)?.totalSize }}
-                         contributor.
-                    </div>
-                </ng-template>
                 <ng-template pTemplate="emptymessage">
                     <div class="p-d-flex p-ai-center p-jc-between">
                         No data.
@@ -107,6 +88,7 @@
             </p-table>
         </div>
     </div>
+
 </div>
 
 <p-toast></p-toast>

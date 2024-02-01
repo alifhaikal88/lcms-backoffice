@@ -6,26 +6,52 @@ import {ContributorJournalPooledTaskPage} from "@app/registry/contributor-journa
 import {ContributorJournalTaskNewPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task-new.page";
 import {ContributorJournalTaskDetailPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task-detail.page";
 import {ContributorDetailPage} from "@app/registry/contributors/pages/contributor-detail.page";
+import {ContributorJournalIndexPage} from "@app/registry/contributor-journals/pages/contributor-journal-index.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
-        {path: 'contributors', data: { breadcrumb: 'List' }, component: ContributorListPage},
-        {path: 'contributors/:uuid', data: { breadcrumb: 'Detail' }, component: ContributorDetailPage},
         {
-            path: 'contributor-journals/assigned',
-            component: ContributorJournalAssignedTaskPage,
+            path: 'contributors',
+            data: {breadcrumb: 'Contributor List'},
+            component: ContributorListPage
         },
         {
-            path: 'contributor-journals/pooled',
-            component: ContributorJournalPooledTaskPage,
+            path: 'contributors/:uuid',
+            data: {breadcrumb: 'Contributor Detail'},
+            component: ContributorDetailPage
         },
         {
-            path: 'contributor-journals/task/new',
-            component: ContributorJournalTaskNewPage,
-        },
-        {
-            path: 'contributor-journals/task/:taskId',
-            component: ContributorJournalTaskDetailPage,
+            path: 'contributor-journals',
+            data: {breadcrumb: 'Contributor Journals'},
+            component: ContributorJournalIndexPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'Assigned Task'},
+                    component: ContributorJournalAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Pooled Task'},
+                    component: ContributorJournalPooledTaskPage,
+                },
+                {
+                    path: 'task/new',
+                    data: {breadcrumb: 'New Task'},
+                    component: ContributorJournalTaskNewPage,
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: ContributorJournalTaskDetailPage,
+                },
+            ]
+
         },
     ])],
     exports: [RouterModule]

@@ -48,7 +48,7 @@ export class UserApplicationNewPage implements OnInit, AfterViewInit {
     completeTask() {
         if (this.validateDocument()) {
             this.confirmationService.confirm({
-                message: 'Anda pasti semua maklumat yang dimasukkan adalah tepat?',
+                message: 'Are you sure?',
                 acceptLabel: 'Ya',
                 rejectLabel: 'Tidak',
                 accept: () => {

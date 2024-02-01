@@ -49,7 +49,7 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'Reconciliation & Adjustment',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/registry/contributor-journals/']
                     },
                     {
                         label: 'Kemaskini Caruman',

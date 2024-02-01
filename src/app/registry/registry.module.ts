@@ -21,6 +21,9 @@ import {ContributorJournalRecordDetailPage} from "@app/registry/contributor-jour
 import {ContributorJournalNewPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-new.page";
 import {ContributorJournalWorkflowPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-workflow.page";
 import {RegistryRoutingModule} from "@app/registry/registry.route";
+import {ContributorJournalSidebar} from "@app/registry/contributor-journals/components/contributor-journal.sidebar";
+import {ContributorJournalIndexPage} from "@app/registry/contributor-journals/pages/contributor-journal-index.page";
+import {ContributorJournalEffects} from "@app/registry/contributor-journals/store/contributor-journal.effect";
 
 @NgModule({
     imports: [
@@ -30,11 +33,14 @@ import {RegistryRoutingModule} from "@app/registry/registry.route";
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
             ContributorEffects,
+            ContributorJournalEffects,
         ]),
     ],
     declarations: [
         ContributorListPage,
         ContributorDetailPage,
+        ContributorJournalIndexPage,
+        ContributorJournalSidebar,
         ContributorJournalPage,
         ContributorJournalNewPage,
         ContributorJournalTaskNewPage,

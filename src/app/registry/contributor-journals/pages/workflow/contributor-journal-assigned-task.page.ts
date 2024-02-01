@@ -82,6 +82,11 @@ export class ContributorJournalAssignedTaskPage implements OnInit, OnDestroy {
         const page = (offset / limit) + 1;
         this.store.dispatch(findAssignedContributorJournalsAction({filter: '', page}));
     }
+
+    onGlobalFilter(event: Event) {
+        var filter = (event.target as HTMLInputElement).value;
+    }
+
     ngOnDestroy() {
     }
 }

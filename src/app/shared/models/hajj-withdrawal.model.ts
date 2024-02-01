@@ -74,6 +74,8 @@ export const initHajjWithdrawal: HajjWithdrawal = {
 export const initHajjWithdrawals: HajjWithdrawal[] = [];
 
 export const initHajjWithdrawalTaskSummary: HajjWithdrawalTaskSummary = {
+    candidate: "",
+    createdDate: undefined,
     id: null,
     taskId: "",
     taskName: "",

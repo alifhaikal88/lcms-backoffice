@@ -1,80 +1,66 @@
-<div class="grid">
-    <div class="col-12">
-        <div class="card">
+<p-table #tbl
+         (onLazyLoad)="loadAssignedTasks($event)"
+         [lazyLoadOnInit]="false"
+         [lazy]="true"
+         [paginator]="true"
+         [rows]="30"
+         [totalRecords]="(contributorJournalAssignedTaskResult$ | async)?.totalSize || 0"
+         [value]="(contributorJournalAssignedTaskResult$ | async)?.data || []">
+    <ng-template pTemplate="caption">
+        <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+            <h5 class="m-0">Assigned Contributor Journals</h5>
+            <span class="block mt-2 md:mt-0 p-input-icon-left">
+                <i class="pi pi-search"></i>
+                <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+            </span>
         </div>
-    </div>
-
-    <div class="col-12">
-        <div class="card">
-        <p-table #tbl
-                 (onLazyLoad)="loadAssignedTasks($event)"
-                 [lazyLoadOnInit]="false"
-                 [lazy]="true"
-                 [paginator]="true"
-                 [rows]="30"
-                 [totalRecords]="(contributorJournalAssignedTaskResult$ | async)?.totalSize || 0"
-                 [value]="(contributorJournalAssignedTaskResult$ | async)?.data || []">
-            <ng-template let-columns pTemplate="header">
-                <tr>
-                    <th class="col-1 text-left">WO</th>
-                    <th class="col-1 text-left">WO Request</th>
-                    <th class="col-5 text-left">Title</th>
-                    <th class="col-2 text-left">Asset</th>
-                    <th class="col-1 text-center">Type</th>
-                    <th class="col-1 text-center">Priority</th>
-                    <th class="col-1 text-center">Status</th>
-                    <th class="col-2 text-center">Action</th>
-                </tr>
-            </ng-template>
-            <ng-template let-rowData pTemplate="body">
-                <tr>
-                    <td class="text-left">
-                        {{rowData?.referenceNo | uuidTruncate}}
-                    </td>
-                    <td class="text-left">
-                        {{rowData?.sourceNo}}
-                    </td>
-                    <td class="text-left">
-                        {{rowData?.title}}
-                    </td>
-                    <td class="text-left">
-                        {{rowData?.asset?.serialNo}} - {{rowData?.asset?.name}}
-                    </td>
-                    <td class="text-center">
-                        {{rowData?.orderType}}
-                    </td>
-                    <td class="text-center">
-                        {{rowData?.orderPriority}}
-                    </td>
-                    <td class="text-center">
-                        {{rowData?.flowState | flowStatePipe}}
-                    </td>
-                    <td class="text-center">
-                        <p-button pRipple
-                                  class="ml-1"
-                                  [pTooltip]="'View'"
-                                  [icon]="'pi pi-eye'"
-                                  (click)="viewTask(rowData?.taskId)">
-                        </p-button>
-                    </td>
-                </tr>
-            </ng-template>
-            <ng-template pTemplate="emptymessage">
-                <div class="p-d-flex p-ai-center p-jc-between">
-                    No data.
-                </div>
-            </ng-template>
-            <ng-template pTemplate="summary">
-                <div class="p-d-flex p-ai-center p-jc-between">
-                    In total there are
-                    {{ (contributorJournalAssignedTaskResult$|async)?.totalSize || 0}} assigned tasks
-                </div>
-            </ng-template>
-        </p-table>
+    </ng-template>
+    <ng-template let-columns pTemplate="header">
+        <tr>
+            <th class="col-1 text-center">#</th>
+            <th class="col-6 text-left">Description</th>
+            <th class="col-2 text-left">Contributor</th>
+            <th class="col-1 text-center">Status</th>
+            <th class="col-2 text-center">Action</th>
+         </tr>
+    </ng-template>
+    <ng-template let-rowData pTemplate="body">
+        <tr>
+            <td class="text-left">
+                {{rowData?.referenceNo | uuidTruncate}}
+            </td>
+            <td class="text-left">
+                {{rowData?.description}}
+            </td>
+            <td class="text-left">
+                {{rowData?.armyNo}}
+            </td>
+            <td class="text-center">
+                <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">
+                    {{rowData?.flowState | flowStatePipe}}
+                </span>
+            </td>
+            <td class="text-center">
+                <p-button pRipple
+                          class="ml-1"
+                          [pTooltip]="'View'"
+                          [icon]="'pi pi-eye'"
+                          (click)="viewTask(rowData?.taskId)">
+                </p-button>
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+        <div class="p-d-flex p-ai-center p-jc-between">
+            No data.
         </div>
-    </div>
-</div>
+    </ng-template>
+    <ng-template pTemplate="summary">
+        <div class="p-d-flex p-ai-center p-jc-between">
+            In total there are
+            {{ (contributorJournalAssignedTaskResult$|async)?.totalSize || 0}} assigned tasks
+        </div>
+    </ng-template>
+</p-table>
 
 
-<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
-<p-toast></p-toast>

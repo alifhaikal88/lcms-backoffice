@@ -4,8 +4,8 @@ import {DashboardPage} from "@app/dashboard/pages/dashboard.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
-        {path: '', data: { breadcrumb: 'Dashboard' }, component: DashboardPage},
-        {path: 'dashboard', data: { breadcrumb: 'Dashboard' }, component: DashboardPage},
+        {path: '', data: { breadcrumb: 'LCMS Dashboard' }, component: DashboardPage},
+        {path: 'dashboard', data: { breadcrumb: 'LCMS Dashboard' }, component: DashboardPage},
     ])],
     exports: [RouterModule]
 })

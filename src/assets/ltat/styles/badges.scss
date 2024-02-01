@@ -1,0 +1,141 @@
+// flow state
+.flow-state-badge {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.status-drafted {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+    &.status-requested {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+    &.status-registered {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+    &.status-verified {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+    &.status-checked {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+    &.status-approved {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+    &.status-cancelled {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+    &.status-rejected {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+    &.status-removed {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+    &.status-completed {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+    &.status-queried {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+}
+
+.flow-state-badge-text {
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.status-drafted {
+        color: var(--green-500);
+    }
+    &.status-requested {
+        color: var(--green-500);
+    }
+    &.status-registered {
+        color: var(--green-500);
+    }
+    &.status-verified {
+        color: var(--green-500);
+    }
+    &.status-checked {
+        color: var(--green-500);
+    }
+    &.status-approved {
+        color: var(--green-500);
+    }
+    &.status-cancelled {
+        color: var(--green-500);
+    }
+    &.status-rejected {
+        color: var(--green-500);
+    }
+    &.status-removed {
+        color: var(--green-500);
+    }
+    &.status-completed {
+        color: var(--green-500);
+    }
+    &.status-queried {
+        color: var(--green-500);
+    }
+}
+
+
+// contributor
+.contributor-badge {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.status-active {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+
+    &.status-inactive {
+        background: var(--pink-200);
+        color: var(--pink-800);
+    }
+
+    &.status-dormant {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+}
+
+.contributor-badge-text {
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.status-active {
+        color: var(--green-500);
+    }
+
+    &.status-inactive {
+        color: var(--pink-500);
+    }
+
+    &.status-dormant {
+        color: var(--yellow-500);
+    }
+}
+
+
+

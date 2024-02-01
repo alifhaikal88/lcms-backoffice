@@ -1,7 +1,105 @@
-<div class="grid">
-    <div class="col-12">
-    <p>Welcome to LCMS</p>
-    </div>
-    <div class="col-12">
+<div class="layout-dashboard">
+    <div class="grid">
+        <div class="col-12 md:col-6 xl:col-3" *ngFor="let metric of metrics">
+            <div class="card shadow-1 flex flex-column" [style.borderColor]="metric.color_light" [style]="{'border-color': metric.color_light, 'border-left': '4px solid'}">
+                <div class="flex align-items-center">
+                    <div class="flex justify-content-center align-items-center p-2 border-round" [style.backgroundColor]="metric.color_light">
+                        <i [class]="metric.icon" [style.color]="metric.color_dark"></i>
+                    </div>
+                    <span class="text-xl ml-2 font-semibold" [style.color]="metric.color_light">{{metric.title}}</span>
+                </div>
+
+                <div class="grid mt-3">
+                    <div class="col-6 flex flex-column p-3 text-center" *ngFor="let content of metric.textContent; let i = index" [class]="i === 0 ? 'border-right-1 surface-border' : '' ">
+                        <span class="text-color text-2xl font-semibold">{{content.amount}}</span>
+                        <span class="text-color font-semibold">{{content.text}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 xl:col-6">
+            <div class="card">
+                <div class="flex justify-content-between">
+                    <h4>Recent Withdrawal Tasks</h4>
+                    <button pButton pRipple type="button" label="See All Withdrawals" class="p-button-text"></button>
+                </div>
+                <p>Your withdrawal tasks</p>
+
+                <p-table [value]="tasks" [paginator]="true" [rows]="5" responsiveLayout="scroll">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>ID</th>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-task>
+                        <tr>
+                            <td>{{task.id}}</td>
+                            <td>{{task.armyNo}}</td>
+                            <td>{{task.name}}</td>
+                            <td>
+                                <span [class]="'product-badge status-lowstock'">{{task.taskType}}</span>
+                            </td>
+                            <td style="text-align: center">
+                                <button pButton type="button" icon="pi pi-search"></button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+        <div class="col-12 xl:col-6">
+            <div class="card">
+                <div class="flex justify-content-between">
+                    <h4>Recent Cancellation Tasks</h4>
+                    <button pButton pRipple type="button" label="See All Cancellations" class="p-button-text"></button>
+                </div>
+                <p>Your cancellation tasks</p>
+
+                <p-table [value]="tasks" [paginator]="true" [rows]="5" responsiveLayout="scroll">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-1 text-left">ID</th>
+                            <th class="col-1 text-left">#</th>
+                            <th class="col-8 text-left">Name</th>
+                            <th class="col-1 text-center">Type</th>
+                            <th class="col-1 text-center"></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-task>
+                        <tr>
+                            <td>{{task.id}}</td>
+                            <td>{{task.armyNo}}</td>
+                            <td>{{task.name}}</td>
+                            <td>
+                                <span [class]="'product-badge status-lowstock'">{{task.taskType}}</span>
+                            </td>
+                            <td style="text-align: center">
+                                <button pButton type="button" icon="pi pi-search"></button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+
+        <div class="col-12 xl:col-6">
+            <div class="card">
+                <h4>Contribution vs Withdrawal</h4>
+                <p-chart type="bar" [data]="retentionBarData" [options]="retentionBarOptions" height="470px"></p-chart>
+            </div>
+        </div>
+
+        <div class="col-12 xl:col-6">
+            <div class="card">
+                <h4>Compulsory vs Voluntary</h4>
+                <p-chart type="bar" [data]="participationBarData" [options]="participationBarData" height="470px"></p-chart>
+            </div>
+        </div>
+
     </div>
 </div>

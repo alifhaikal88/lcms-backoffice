@@ -106,25 +106,24 @@ export class RegistryService {
         return this.http.post<ApplicationSuccess>(url, journal);
     }
 
-    completeContributorJournalTask(taskId: string):Observable<ApplicationSuccess> {
+    completeContributorJournalTask(taskId: string): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributor-journals/complete-task/${taskId}`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
 
-    releaseContributorJournalTask(taskId: string) {
+    releaseContributorJournalTask(taskId: string): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributor-journals/release-task/${taskId}`;
-        return this.http.post(url, null);
+        return this.http.post<ApplicationSuccess>(url, null);
     }
 
-    claimContributorJournalTask(taskIds: string[]) {
+    claimContributorJournalTask(taskIds: string[]): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributor-journals/claim-task`;
-        return this.http.post(url, taskIds);
+        return this.http.post<ApplicationSuccess>(url, taskIds);
     }
 
-    removeContributorJournalTask(taskId: string, remover: TaskRemover) {
+    removeContributorJournalTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributor-journals/remove-task/${taskId}`;
-        // return this.http.post(url, null);
-        return this.http.post(url, remover);
+        return this.http.post<ApplicationSuccess>(url, remover);
     }
 
     updateContributorJournal(journal: ContributorJournal): Observable<ContributorJournal> {
@@ -132,11 +131,9 @@ export class RegistryService {
         return this.http.put<ContributorJournal>(url, journal);
     }
 
-    queryContributorJournalTask(taskId: string, task: TaskQuerier) {
+    queryContributorJournalTask(taskId: string, task: TaskQuerier): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributor-journals/query/${taskId}`;
-        return this.http.post(url, {
-            queryComment: task.queryComment
-        });
+        return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
     }
 
     countAssignedContributorJournalTask(): Observable<number> {
@@ -148,7 +145,6 @@ export class RegistryService {
         const url = `${this.ENDPOINT_API}/contributor-journals/count-pooled-task`;
         return this.http.get<number>(url);
     }
-
 
     //  entry
     findContributorJournalEntries(journal: ContributorJournal): Observable<ContributorJournalEntry[]> {

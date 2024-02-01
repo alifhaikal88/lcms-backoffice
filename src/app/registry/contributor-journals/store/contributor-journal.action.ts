@@ -237,6 +237,10 @@ export const completeContributorJournalTaskAction = createAction(
     COMPLETE_CONTRIBUTOR_JOURNAL_TASK,
     props<{ taskId: string }>());
 
+export const completeContributorJournalTaskSuccessAction = createAction(
+    COMPLETE_CONTRIBUTOR_JOURNAL_TASK_SUCCESS,
+    props<ApplicationSuccess>());
+
 export const cancelContributorJournalTaskAction = createAction(
     CANCEL_CONTRIBUTOR_JOURNAL_TASK,
     props<ContributorJournalTaskSummary>());

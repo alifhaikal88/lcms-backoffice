@@ -73,7 +73,7 @@ export class GroupDetailPage implements OnInit {
 
     removeGroupMember(rowData: GroupMember) {
         this.confirmationService.confirm({
-            message: 'Anda pasti semua maklumat yang dimasukkan adalah tepat?',
+            message: 'Are you sure?',
             acceptLabel: 'Ya',
             rejectLabel: 'Tidak',
             accept: () => {

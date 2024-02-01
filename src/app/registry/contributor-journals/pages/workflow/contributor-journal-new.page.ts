@@ -17,8 +17,7 @@ import {startContributorJournalTaskAction} from "@app/registry/contributor-journ
     templateUrl: './contributor-journal-new.page.html',
 })
 export class ContributorJournalNewPage implements OnInit, AfterViewInit {
-    @Input() ContributorJournalTask!: ContributorJournalTaskSummary;
-    @ViewChild('descRef') descElm!: InputTextarea;
+    @Input() contributorJournalTask!: ContributorJournalTaskSummary;
     mainForm: FormGroup;
 
     constructor(public messageService: MessageService,
@@ -40,15 +39,12 @@ export class ContributorJournalNewPage implements OnInit, AfterViewInit {
     }
 
     ngAfterViewInit() {
-        setTimeout(() => {
-            (<any>this.descElm).nativeElement.focus();
-        }, 0);
     }
 
     completeTask() {
         if (this.validateDocument()) {
             this.confirmationService.confirm({
-                message: 'Anda pasti semua maklumat yang dimasukkan adalah tepat?',
+                message: 'Are you sure?',
                 acceptLabel: 'Ya',
                 rejectLabel: 'Tidak',
                 accept: () => {

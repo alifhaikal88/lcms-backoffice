@@ -18,6 +18,7 @@ import {
     claimContributorJournalTaskAction,
     claimContributorJournalTaskSuccessAction,
     completeContributorJournalTaskAction,
+    completeContributorJournalTaskSuccessAction,
     countAssignedContributorJournalAction,
     countAssignedContributorJournalSuccessAction,
     countPooledContributorJournalAction,
@@ -267,9 +268,9 @@ export class ContributorJournalEffects {
             switchMap(action =>
                 this.registryService.releaseContributorJournalTask(action.taskId)
                     .pipe(
-                        map(_ => {
+                        map(success => {
                             this.router.navigate(['maintenance/contributor-journal-tasks/assigned']);
-                            return releaseContributorJournalTaskSuccessAction({message: ''});
+                            return releaseContributorJournalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
                             payload: {
@@ -289,9 +290,9 @@ export class ContributorJournalEffects {
             ofType(removeContributorJournalTaskAction),
             switchMap(action => this.registryService.removeContributorJournalTask(action.taskId, action.body)
                 .pipe(
-                    map(message => {
+                    map(success => {
                         this.router.navigate(['maintenance/contributor-journal-tasks/assigned']);
-                        return removeContributorJournalTaskSuccessAction({message: 'success'});
+                        return removeContributorJournalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
                         payload: {
@@ -371,9 +372,9 @@ export class ContributorJournalEffects {
     findContributorJournalEntries$ = createEffect(() =>
         this.action$.pipe(
             ofType(findContributorJournalEntriesAction),
-            switchMap(ContributorJournal => this.registryService.findContributorJournalEntries(ContributorJournal)
+            switchMap(journal => this.registryService.findContributorJournalEntries(journal)
                 .pipe(
-                    map((result) => findContributorJournalEntriesSuccessAction({materials: result})),
+                    map((result) => findContributorJournalEntriesSuccessAction({entries: result})),
                     catchError(error => of(findContributorJournalEntriesErrorAction(error))))),
         ));
 
@@ -381,7 +382,7 @@ export class ContributorJournalEffects {
     addContributorJournalEntry$ = createEffect(() =>
         this.action$.pipe(
             ofType(addContributorJournalEntryAction),
-            switchMap(action => this.registryService.addContributorJournalEntry(action.contributorJournal, action.material)
+            switchMap(action => this.registryService.addContributorJournalEntry(action.contributorJournal, action.entry)
                 .pipe(
                     map(success => addContributorJournalEntrySuccessAction(success)),
                     catchError(error => of(addContributorJournalEntryErrorAction(error)))
@@ -396,7 +397,7 @@ export class ContributorJournalEffects {
     updateContributorJournalEntry$ = createEffect(() =>
         this.action$.pipe(
             ofType(updateContributorJournalEntryAction),
-            switchMap(action => this.registryService.updateContributorJournalEntry(action.contributorJournal, action.material)
+            switchMap(action => this.registryService.updateContributorJournalEntry(action.contributorJournal, action.entry)
                 .pipe(
                     map(success => updateContributorJournalEntrySuccessAction(success)),
                     catchError(error => of(updateContributorJournalEntryErrorAction(error)))
@@ -411,7 +412,7 @@ export class ContributorJournalEffects {
     deleteContributorJournalEntry$ = createEffect(() =>
         this.action$.pipe(
             ofType(deleteContributorJournalEntryAction),
-            switchMap(action => this.registryService.deleteContributorJournalEntry(action.contributorJournal, action.material)
+            switchMap(action => this.registryService.deleteContributorJournalEntry(action.contributorJournal, action.entry)
                 .pipe(
                     map(success => deleteContributorJournalEntrySuccessAction(success)),
                     catchError(error => of(deleteContributorJournalEntryErrorAction(error)))

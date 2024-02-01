@@ -40,7 +40,7 @@ export class ContributorJournalPooledTaskPage implements OnInit, OnDestroy {
         {field: 'referenceNo', header: 'No ContributorJournal', style: {class: 'col-0-25'}},
         {field: 'createdDate', header: 'Tkh Permohonan', style: {class: 'col-0-25'}},
         {field: 'departmentCode', header: 'Jabatan', style: {class: 'col-0-25'}},
-        {field: 'description', header: 'Keterangan', style: {class: 'col-1'}},
+        {field: 'description', header: 'Description', style: {class: 'col-1'}},
         {field: 'flowState', header: 'Status', style: {class: 'col-0-25'}},
         {field: 'payableAmount', header: 'Jumlah (RM)', style: {class: 'col-0-25'}},
         {field: 'dueDate', header: 'Tkh Akhir', style: {class: 'col-0-25'}},
@@ -99,6 +99,10 @@ export class ContributorJournalPooledTaskPage implements OnInit, OnDestroy {
     filterPoolData(page: number = 1) {
         this.keyword = this.searchForm.controls['filter'].value;
         this.store.dispatch(findPooledContributorJournalsAction({filter: this.keyword, page}));
+    }
+
+    onGlobalFilter(event: Event) {
+        var filter = (event.target as HTMLInputElement).value;
     }
 
     ngOnDestroy() {

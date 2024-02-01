@@ -39,7 +39,9 @@ export interface ContributorJournalRecordSummaryResult {
 
 export interface ContributorJournalTaskSummary extends Task {
     document: ContributorJournal;
-    title: string;
+    description: string;
+    armyNo:string;
+    name:string;
 }
 
 export interface ContributorJournalTaskSummaryResult {
@@ -74,6 +76,15 @@ export const initContributorJournal: ContributorJournal = {
 export const initContributorJournals: ContributorJournal[] = [];
 
 export const initContributorJournalTaskSummary: ContributorJournalTaskSummary = {
+    cancelComment: "",
+    candidate: "",
+    createdDate: undefined,
+    label: "",
+    metaState: undefined,
+    modifiedDate: undefined,
+    queryComment: "",
+    queryFlowState: undefined,
+    removeComment: "",
     id: null,
     taskId: "",
     taskName: "",
@@ -81,8 +92,10 @@ export const initContributorJournalTaskSummary: ContributorJournalTaskSummary = 
     referenceNo: "",
     sourceNo: "",
     description: "",
-    title: "",
     document: initContributorJournal,
     flowData: initFlowData,
-    flowState: FlowState.DRAFTED
+    flowState: FlowState.DRAFTED,
+    // extended
+    armyNo:"",
+    name:""
 };
