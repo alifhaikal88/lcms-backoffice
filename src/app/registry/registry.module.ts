@@ -10,10 +10,9 @@ import {ContributorDetailPage} from '@app/registry/contributors/pages/contributo
 import {RegistryService} from "@app/services/registry.service";
 import {ContributorJournalPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal.page";
 import {ContributorJournalEntryEditorDialog} from "@app/registry/contributor-journals/components/contributor-journal-entry-editor.dialog";
-import {ContributorJournalRecordListPage} from "@app/registry/contributor-journals/pages/contributor-journal-record-list.page";
 import {ContributorJournalDraftPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-draft.page";
-import {ContributorJournalPooledTaskPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-pooled-task.page";
-import {ContributorJournalAssignedTaskPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-assigned-task.page";
+import {ContributorJournalPooledTaskPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-pooled-task.page";
+import {ContributorJournalAssignedTaskPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-assigned-task.page";
 import {ContributorJournalTaskNewPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task-new.page";
 import {ContributorJournalEditorDialog} from "@app/registry/contributor-journals/components/contributor-journal-editor.dialog";
 import {ContributorJournalTaskDetailPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task-detail.page";
@@ -22,8 +21,9 @@ import {ContributorJournalNewPage} from "@app/registry/contributor-journals/page
 import {ContributorJournalWorkflowPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-workflow.page";
 import {RegistryRoutingModule} from "@app/registry/registry.route";
 import {ContributorJournalSidebar} from "@app/registry/contributor-journals/components/contributor-journal.sidebar";
-import {ContributorJournalIndexPage} from "@app/registry/contributor-journals/pages/contributor-journal-index.page";
 import {ContributorJournalEffects} from "@app/registry/contributor-journals/store/contributor-journal.effect";
+import {ContributorJournalArchivedRecordPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-archived-record.page";
+import {ContributorJournalInboxPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-inbox.page";
 
 @NgModule({
     imports: [
@@ -39,17 +39,17 @@ import {ContributorJournalEffects} from "@app/registry/contributor-journals/stor
     declarations: [
         ContributorListPage,
         ContributorDetailPage,
-        ContributorJournalIndexPage,
+        ContributorJournalInboxPage,
         ContributorJournalSidebar,
         ContributorJournalPage,
         ContributorJournalNewPage,
-        ContributorJournalTaskNewPage,
         ContributorJournalAssignedTaskPage,
         ContributorJournalPooledTaskPage,
+        ContributorJournalArchivedRecordPage,
+        ContributorJournalTaskNewPage,
         ContributorJournalDraftPage,
         ContributorJournalTaskDetailPage,
         ContributorJournalWorkflowPage,
-        ContributorJournalRecordListPage,
         ContributorJournalRecordDetailPage,
         ContributorJournalEditorDialog,
         ContributorJournalEntryEditorDialog,

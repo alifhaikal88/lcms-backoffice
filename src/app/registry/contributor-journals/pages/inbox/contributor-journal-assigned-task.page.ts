@@ -8,7 +8,7 @@ import {take} from 'rxjs/operators';
 import {
     selectContributorJournalAssignedCountTask,
     selectContributorJournalAssignedTaskResult,
-} from '@app/registry/contributor-journals/store/contributor-journal.selector';
+} from '../../store/contributor-journal.selector';
 import {LIMIT} from '@app/app.constants';
 import {ContributorJournalTaskSummaryResult} from '@app/shared/models/contributor-journal.model';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
@@ -17,7 +17,7 @@ import {RegistryService} from '@app/services/registry.service';
 import {
     countAssignedContributorJournalAction, countPooledContributorJournalAction,
     findAssignedContributorJournalsAction, findPooledContributorJournalsAction
-} from '@app/registry/contributor-journals/store/contributor-journal.action';
+} from '../../store/contributor-journal.action';
 
 @UntilDestroy()
 @Component({

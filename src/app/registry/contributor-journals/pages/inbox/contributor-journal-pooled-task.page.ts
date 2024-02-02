@@ -8,16 +8,16 @@ import {take} from 'rxjs/operators';
 import {
     selectContributorJournalPooledCountTask,
     selectContributorJournalPooledTaskResult
-} from '@app/registry/contributor-journals/store/contributor-journal.selector';
-import {LIMIT} from '@app/app.constants';
-import {ContributorJournalTaskSummaryResult} from '@app/shared/models/contributor-journal.model';
+} from '../../store/contributor-journal.selector';
+import {LIMIT} from '../../../../app.constants';
+import {ContributorJournalTaskSummaryResult} from '../../../../shared/models/contributor-journal.model';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {
     countPooledContributorJournalAction,
     findPooledContributorJournalsAction
-} from '@app/registry/contributor-journals/store/contributor-journal.action';
-import {RegistryModuleState} from "@app/registry/registry.state";
-import {RegistryService} from "@app/services/registry.service";
+} from '../../store/contributor-journal.action';
+import {RegistryModuleState} from "../../../registry.state";
+import {RegistryService} from "../../../../services/registry.service";
 
 @UntilDestroy()
 @Component({

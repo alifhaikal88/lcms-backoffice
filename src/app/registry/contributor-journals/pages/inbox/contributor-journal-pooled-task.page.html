@@ -31,7 +31,7 @@
     <ng-template let-rowData pTemplate="body">
         <tr [pSelectableRow]="rowData">
             <td class="text-left">
-                {{rowData?.referenceNo}}
+                {{rowData?.referenceNo | uuidTruncate}}
             </td>
             <td class="text-left">
                 {{rowData?.description}}

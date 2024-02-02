@@ -1,7 +1,7 @@
 import {Component, ElementRef, Input, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
-import {ConfirmationService} from 'primeng/api';
+import {ConfirmationService, SelectItem} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {Router} from '@angular/router';
 import {
@@ -10,34 +10,26 @@ import {
 } from "@app/shared/models/contributor-journal.model";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
-import {selectContributorJournalRecordResult} from "@app/registry/contributor-journals/store/contributor-journal.selector";
-import {ContributorJournalState} from "@app/registry/contributor-journals/store/contributor-journal.state";
-import {findRecordContributorJournalsAction} from "@app/registry/contributor-journals/store/contributor-journal.action";
+import {selectContributorJournalRecordResult} from "../../store/contributor-journal.selector";
+import {ContributorJournalState} from "../../store/contributor-journal.state";
+import {findRecordContributorJournalsAction} from "../../store/contributor-journal.action";
 
 @UntilDestroy()
 @Component({
-    selector: 'lcms-contributor-journal-record-list-page',
-    templateUrl: './contributor-journal-record-list.page.html',
+    selector: 'lcms-contributor-journal-archived-record-page',
+    templateUrl: './contributor-journal-archived-record.page.html',
 })
-export class ContributorJournalRecordListPage implements OnInit, OnDestroy {
+export class ContributorJournalArchivedRecordPage implements OnInit, OnDestroy {
 
-    @ViewChild('filterRef') filterElm!: ElementRef;
-    title = 'Search';
     contributorJournalRecordResult$!: Observable<ContributorJournalRecordSummaryResult>;
     searchForm: FormGroup;
     totalRecords = 0;
-    hasSearch: boolean = false;
-    PAGE_NAME: string = 'UserApplicationRecordListPage';
-    SELECTED_COLUMN = this.PAGE_NAME + '.SelectedColumn';
 
-    _selectedCol: any[] = [];
-    cols = [
-        {field: 'referenceNo', header: 'Reference No', style: {class: 'col-1'}},
-        {field: 'sourceNo', header: '', style: {class: 'col-1'}, format: 'col-1'},
-        {field: 'requestedDate', header: 'Requested Date', style: {class: 'col-1'}, format: 'date'},
-        {field: 'remarks', header: 'Remarks', style: {class: 'col-4'}},
-        {field: 'flowState', header: 'Status', style: {class: 'col-2'}, format: 'flowStatePipe'},
-    ];
+    searchFilter: string = '';
+    dateRange: Date[] = []; // Holds start and end date
+    statusOptions: SelectItem[]; // Dropdown options for status
+    selectedStatus: any; // Selected status
+
 
     constructor(public confirmationService: ConfirmationService,
                 public fb: FormBuilder,
@@ -54,30 +46,13 @@ export class ContributorJournalRecordListPage implements OnInit, OnDestroy {
     ngOnInit() {
         this.contributorJournalRecordResult$ = this.store.pipe(select(selectContributorJournalRecordResult));
         this.contributorJournalRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
-
-        this.hasSearch = false;
-        this._selectedCol.push(...this.cols.filter(f => f.field == 'referenceNo'));
-        this._selectedCol.push(...this.cols.filter(f => f.field == 'createdDate'));
-        this._selectedCol.push(...this.cols.filter(f => f.field == 'flowState'));
     }
-
-    @Input() get selectedColumns(): any[] {
-        return this._selectedCol;
-    }
-
-    set selectedColumns(val: any[]) {
-        this._selectedCol = this.cols.filter(col => val.includes(col));
-    }
-
-    updateSelectedColumns($event:any) {
-    }
-
     ngAfterViewInit() {
         this.focusOnInput();
     }
 
-    view(evt:any) {
-        this.router.navigate(['/registry/contributor-journal-records/history', evt.data.referenceNo]);
+    viewRecord(evt:any) {
+        this.router.navigate(['/registry/contributor-journals/records', evt.data.referenceNo]);
     }
 
     search() {
@@ -86,10 +61,8 @@ export class ContributorJournalRecordListPage implements OnInit, OnDestroy {
             flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
-
             page: 1,
         }));
-        // this.hasSearch = true;
     }
 
     resetSearchForm() {
@@ -111,26 +84,25 @@ export class ContributorJournalRecordListPage implements OnInit, OnDestroy {
     // }
 
     focusOnInput() {
-        this.filterElm.nativeElement.focus();
     }
 
-    trackByFn(index:any, item: ContributorJournalRecordSummary) {
-        return item.id;
-    };
-
-    loadData($event: any) {
+    loadArchivedRecords($event: any) {
         // if (this.hasSearch) {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
         this.store.dispatch(findRecordContributorJournalsAction({
-            filter: this.searchForm.value.filter,
+            filter: this.searchForm.controls['filter'].value,
+            flowState: this.searchForm.controls['flowState'].value,
+            fromDate: this.searchForm.controls['fromDate'].value,
+            toDate: this.searchForm.controls['toDate'].value,
             page: page,
-            flowState: this.searchForm.value.flowState,
-            fromDate: this.searchForm.value.fromDate,
-            toDate: this.searchForm.value.toDate
         }));
         // }
+    }
+
+    onGlobalFilter(event: Event) {
+        var filter = (event.target as HTMLInputElement).value;
     }
 
     ngOnDestroy() {
