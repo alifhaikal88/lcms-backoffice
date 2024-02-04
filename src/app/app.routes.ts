@@ -16,13 +16,41 @@ const routes: Routes = [
         path: '', component: AppLayoutComponent,
         canActivate: [AuthGuard],
         children: [
-            {path: 'dashboard', data: { breadcrumb: 'Home' }, loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule)},
-            {path: 'common', data: { breadcrumb: 'Common' }, loadChildren: () => import('./common/common.module').then(m => m.CommonModule)},
-            {path: 'system', data: { breadcrumb: 'Maintenance' }, loadChildren: () => import('./system/system.module').then(m => m.SystemModule)},
-            {path: 'identity', data: { breadcrumb: 'Identity' }, loadChildren: () => import('./identity/identity.module').then(m => m.IdentityModule)},
-            {path: 'registry', data: { breadcrumb: 'Registry' }, loadChildren: () => import('./registry/registry.module').then(m => m.RegistryModule)},
-            // {path: 'receivable', loadChildren: () => import('./receivable/receivable.module').then(m => m.WithdrawalModule)},
-            {path: 'withdrawal', data: { breadcrumb: 'Withdrawal' }, loadChildren: () => import('./withdrawal/withdrawal.module').then(m => m.WithdrawalModule)},
+            {
+                path: 'dashboard',
+                data: {breadcrumb: 'Home'},
+                loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule)
+            },
+            {
+                path: 'common',
+                data: {breadcrumb: 'Common'},
+                loadChildren: () => import('./common/common.module').then(m => m.CommonModule)
+            },
+            {
+                path: 'system',
+                data: {breadcrumb: 'Maintenance'},
+                loadChildren: () => import('./system/system.module').then(m => m.SystemModule)
+            },
+            {
+                path: 'identity',
+                data: {breadcrumb: 'Identity'},
+                loadChildren: () => import('./identity/identity.module').then(m => m.IdentityModule)
+            },
+            {
+                path: 'registry',
+                data: {breadcrumb: 'Registry'},
+                loadChildren: () => import('./registry/registry.module').then(m => m.RegistryModule)
+            },
+            {
+                path: 'receivable',
+                data: {breadcrumb: 'Receivable'},
+                loadChildren: () => import('./receivable/receivable.module').then(m => m.ReceivableModule)
+            },
+            {
+                path: 'withdrawal',
+                data: {breadcrumb: 'Withdrawal'},
+                loadChildren: () => import('./withdrawal/withdrawal.module').then(m => m.WithdrawalModule)
+            },
             {
                 path: 'profile',
                 data: {breadcrumb: 'User Management'},

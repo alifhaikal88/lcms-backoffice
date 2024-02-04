@@ -137,5 +137,118 @@
     }
 }
 
+// contributor-branch
+.contributor-branch-badge {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.branch-army {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+
+    &.branch-navy {
+        background: var(--pink-200);
+        color: var(--pink-800);
+    }
+
+    &.branch-air_force {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+}
+
+.contributor-branch-badge-text {
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.branch-army {
+        color: var(--green-500);
+    }
+
+    &.branch-navy {
+        color: var(--pink-500);
+    }
+
+    &.branch-air_force {
+        color: var(--yellow-500);
+    }
+}
 
 
+
+// contribution
+.contribution-badge {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.status-received {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.status-accepted {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.status-rejected {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    &.status-quarantined {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    &.status-cancelled {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    &.status-adjusted {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    &.status-checked {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    &.status-verified {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    &.status-suspended {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    &.status-refunded {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+}
+
+.contribution-badge-text {
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.status-active {
+        color: var(--green-500);
+    }
+
+    &.status-inactive {
+        color: var(--pink-500);
+    }
+
+    &.status-dormant {
+        color: var(--yellow-500);
+    }
+}

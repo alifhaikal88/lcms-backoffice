@@ -27,6 +27,11 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/registry/contributors']
                     },
                     {
+                        label: 'Contributions',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/receivable/contributions']
+                    },
+                    {
                         label: 'Penerimaan Caruman (UGAT)',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
@@ -235,6 +240,11 @@ export class AppMenuComponent implements OnInit {
                         label: 'Dormant',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
+                    },
+                    {
+                        label: 'Channel',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/receivable/contribution-channels']
                     },
                 ]
             },

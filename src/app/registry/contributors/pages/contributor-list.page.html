@@ -37,29 +37,24 @@
                 </ng-template>
                 <ng-template pTemplate="header">
                     <tr>
-                        <th style="width: 4rem" class="pl-3"><p-tableHeaderCheckbox></p-tableHeaderCheckbox></th>
                         <th class="col-1 text-left">Army No</th>
                         <th class="col-1 text-center">Branch</th>
-                        <th class="col-1 text-center">Status</th>
                         <th class="col-5 text-left">Name</th>
                         <th class="col-1 text-center">Hired</th>
                         <th class="col-1 text-center">Terminated</th>
+                        <th class="col-1 text-center">Status</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowData>
                     <tr>
-                        <td style="width: 4rem" class="pl-3">
-                            <p-tableCheckbox></p-tableCheckbox>
-                        </td>
                         <td class="text-left">
                             {{ rowData?.armyNo }}
                         </td>
                         <td class="text-center">
+                            <span [class]="'contributor-branch-badge branch-' + rowData?.contributorBranch.toLowerCase()">
                             {{ rowData?.contributorBranch | contributorBranchPipe}}
-                        </td>
-                        <td class="text-center">
-                            {{ rowData?.contributorStatus | contributorStatusPipe}}
+                            </span>
                         </td>
                         <td class="text-left">
                             {{ rowData?.name }}
@@ -69,6 +64,11 @@
                         </td>
                         <td class="text-center">
                             {{ rowData?.terminatedDate | date:'yyyy-MM-dd' }}
+                        </td>
+                        <td class="text-center">
+                            <span [class]="'contributor-badge status-' + rowData?.contributorStatus.toLowerCase()">
+                                {{ rowData?.contributorStatus | contributorStatusPipe}}
+                            </span>
                         </td>
                         <td class="text-center">
                             <p-button pRipple
