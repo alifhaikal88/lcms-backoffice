@@ -7,6 +7,8 @@ import {departmentReducer} from "@app/common/departments/state/department.reduce
 import {DepartmentState} from "@app/common/departments/state/department.state";
 import {BankCodeState} from "@app/common/bank-codes/state/bank-code.state";
 import {bankCodeReducer} from "@app/common/bank-codes/state/bank-code.reducer";
+import {UniversityCodeState} from "@app/common/university-codes/state/university-code.state";
+import {universityCodeReducer} from "@app/common/university-codes/state/university-code.reducer";
 
 export const FEATURE_NAME = 'common';
 export const selectCommonModuleState = createFeatureSelector<CommonState>(
@@ -18,6 +20,7 @@ export interface CommonState {
     countryCodeState: CountryCodeState;
     stateCodeState: StateCodeState;
     bankCodeState: BankCodeState;
+    universityCodeState: UniversityCodeState;
     departmentState: DepartmentState;
 }
 
@@ -25,5 +28,6 @@ export const reducers: ActionReducerMap<CommonState> = {
     countryCodeState: countryCodeReducer,
     stateCodeState: stateCodeReducer,
     bankCodeState: bankCodeReducer,
+    universityCodeState: universityCodeReducer,
     departmentState: departmentReducer,
 };

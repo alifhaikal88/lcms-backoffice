@@ -25,6 +25,11 @@ import {BankCodeListPage} from "@app/common/bank-codes/pages/bank-code-list.page
 import {BankCodeEditorDialog} from "@app/common/bank-codes/components/bank-code-editor.dialog";
 import {BankCodeAutocomplete} from "@app/common/bank-codes/components/bank-code.autocomplete";
 import {BankCodeLookup} from "@app/common/bank-codes/components/bank-code.lookup";
+import {UniversityCodeListPage} from "@app/common/university-codes/pages/university-code-list.page";
+import {UniversityCodeEditorDialog} from "@app/common/university-codes/components/university-code-editor.dialog";
+import {UniversityCodeLookup} from "@app/common/university-codes/components/university-code.lookup";
+import {UniversityCodeEffects} from "@app/common/university-codes/state/university-code.effect";
+import {UniversityCodeAutocomplete} from "@app/common/university-codes/components/university-code.autocomplete";
 
 @NgModule({
     imports: [
@@ -35,6 +40,7 @@ import {BankCodeLookup} from "@app/common/bank-codes/components/bank-code.lookup
             CountryCodeEffects,
             StateCodeEffects,
             BankCodeEffects,
+            UniversityCodeEffects,
             DepartmentEffects,
         ])
     ],
@@ -51,6 +57,10 @@ import {BankCodeLookup} from "@app/common/bank-codes/components/bank-code.lookup
         BankCodeListPage,
         BankCodeLookup,
         BankCodeEditorDialog,
+        UniversityCodeAutocomplete,
+        UniversityCodeListPage,
+        UniversityCodeLookup,
+        UniversityCodeEditorDialog,
         DepartmentAutocomplete,
         DepartmentListPage,
         DepartmentLookup,

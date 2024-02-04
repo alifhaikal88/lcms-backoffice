@@ -7,6 +7,7 @@ import {environment} from "@app/environments/environment";
 import {Department, DepartmentResult} from "@app/shared/models/department.model";
 import {CountryCode, CountryCodeResult} from "@app/shared/models/country-code.model";
 import {BankCode, BankCodeResult} from "@app/shared/models/bank-code.model";
+import {UniversityCode, UniversityCodeResult} from "@app/shared/models/university-code.model";
 
 @Injectable()
 export class CommonService {
@@ -124,7 +125,7 @@ export class CommonService {
     }
 
     // ============================================================================================
-    // STATE CODE
+    // BANK CODE
     // ============================================================================================
 
     findPagedBankCodes(filter: string, page: number): Observable<BankCodeResult> {
@@ -159,6 +160,45 @@ export class CommonService {
 
     removeBankCode(bankCode: BankCode): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/bank-codes/${bankCode.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // ============================================================================================
+    // UNIVERSITY CODE
+    // ============================================================================================
+
+    findPagedUniversityCodes(filter: string, page: number): Observable<UniversityCodeResult> {
+        const url = `${this.ENDPOINT_API}/university-codes?filter=${filter}&page=${page}`;
+        return this.http.get<UniversityCodeResult>(url);
+    }
+
+    findUniversityCodeById(id: number): Observable<UniversityCode> {
+        const url = `${this.ENDPOINT_API}/university-codes/${id}`;
+        return this.http.get<UniversityCode>(url);
+    }
+
+    findUniversityCodeByCode(code: string): Observable<UniversityCode> {
+        const url = `${this.ENDPOINT_API}/university-codes/${code}`;
+        return this.http.get<UniversityCode>(url);
+    }
+
+    findUniversityCodes(filter: string): Observable<UniversityCode[]> {
+        const url = `${this.ENDPOINT_API}/university-codes?filter=${filter}`;
+        return this.http.get<UniversityCode[]>(url);
+    }
+
+    saveUniversityCode(universityCode: UniversityCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/university-codes`;
+        return this.http.post<ApplicationSuccess>(url, universityCode);
+    }
+
+    updateUniversityCode(universityCode: UniversityCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/university-codes/${universityCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, universityCode);
+    }
+
+    removeUniversityCode(universityCode: UniversityCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/university-codes/${universityCode.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 }
