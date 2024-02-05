@@ -23,8 +23,8 @@ export class ContributorJournalSidebar implements OnDestroy {
             archived: 22,
         };
         this.items = [
-            { label: 'Inbox', icon: 'pi pi-bookmark', badge: this.badgeValues.assigned, routerLink: '/registry/contributor-journals/inbox/assigned' },
-            { label: 'Pool', icon: 'pi pi-star', badge: this.badgeValues.pooled, routerLink: '/registry/contributor-journals/inbox/pooled' },
+            { label: 'Inbox', icon: 'pi pi-star', badge: this.badgeValues.assigned, routerLink: '/registry/contributor-journals/inbox/assigned' },
+            { label: 'Pool', icon: 'pi pi-bookmark', badge: this.badgeValues.pooled, routerLink: '/registry/contributor-journals/inbox/pooled' },
             { label: 'Archived', icon: 'pi pi-book', badge: this.badgeValues.archived, routerLink: '/registry/contributor-journals/inbox/archived' },
         ];
         //this.mailSubscription = this.mailService.mails$.subscribe(data => this.getBadgeValues(data));

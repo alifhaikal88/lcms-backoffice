@@ -24,6 +24,11 @@ import {ContributorJournalSidebar} from "@app/registry/contributor-journals/comp
 import {ContributorJournalEffects} from "@app/registry/contributor-journals/store/contributor-journal.effect";
 import {ContributorJournalArchivedRecordPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-archived-record.page";
 import {ContributorJournalInboxPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-inbox.page";
+import {ContributionCodeEffects} from "@app/registry/contribution-codes/state/contribution-code.effect";
+import {ContributionCodeAutocomplete} from "@app/registry/contribution-codes/components/contribution-code.autocomplete";
+import {ContributionCodeListPage} from "@app/registry/contribution-codes/pages/contribution-code-list.page";
+import {ContributionCodeLookup} from "@app/registry/contribution-codes/components/contribution-code.lookup";
+import {ContributionCodeEditorDialog} from "@app/registry/contribution-codes/components/contribution-code-editor.dialog";
 
 @NgModule({
     imports: [
@@ -32,11 +37,16 @@ import {ContributorJournalInboxPage} from "@app/registry/contributor-journals/pa
         RegistryRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
+            ContributionCodeEffects,
             ContributorEffects,
             ContributorJournalEffects,
         ]),
     ],
     declarations: [
+        ContributionCodeAutocomplete,
+        ContributionCodeListPage,
+        ContributionCodeLookup,
+        ContributionCodeEditorDialog,
         ContributorListPage,
         ContributorDetailPage,
         ContributorJournalInboxPage,

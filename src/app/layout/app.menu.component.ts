@@ -246,6 +246,16 @@ export class AppMenuComponent implements OnInit {
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/receivable/contribution-channels']
                     },
+                    {
+                        label: 'Account Codes',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/common/account-codes']
+                    },
+                    {
+                        label: 'Contribution Codes',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/registry/contribution-codes']
+                    },
                 ]
             },
             { separator: true },

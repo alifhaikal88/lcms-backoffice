@@ -1,0 +1,109 @@
+<div class="p-grid">
+    <div class="col-12">
+        <div class="card">
+            <div class="p-fluid">
+                <form [formGroup]="searchForm">
+                    <h5>Filter</h5>
+                    <div class="formgrid grid">
+                        <div class="field col">
+                            <label for="filter">Keyword</label>
+                            <input pInputText autofocus formControlName="filter" id="filter" type="text"/>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="p-card-footer flex justify-content-end flex-wrap">
+                <button pRipple pButton
+                        label="Reset"
+                        type="button"
+                        class="mr-1"
+                        (click)="reset()">
+                </button>
+                <button pRipple pButton
+                        label="Search"
+                        type="button"
+                        (click)="search()">
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card">
+            <p-table #dt
+                     dataKey="id"
+                     [value]="(accountCodes$|async)?.data || []"
+                     [totalRecords]="(accountCodes$|async)?.totalSize || 0"
+                     [paginator]="true"
+                     [rows]="10"
+                     [lazy]="true"
+                     (onLazyLoad)="loadAccountCodes($event)"
+                     [globalFilterFields]="['code', 'description']"
+                     [rowHover]="true"
+                     [showCurrentPageReport]="true"
+                     [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                <ng-template pTemplate="caption">
+                    <div class="flex align-items-center justify-content-between">
+                        <h5 class="m-0">Account Codes</h5>
+                        <button (click)="add()" icon="pi pi-plus" label="New" pButton pRipple></button>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-2 text-left">Code</th>
+                        <th class="col-8 text-left">Name</th>
+                        <th class="col-2 text-center">Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body">
+                    <tr>
+                        <td class="text-left">
+                            <span class="p-column-title">Code</span>
+                            {{ rowData?.code }}
+                        </td>
+                        <td class="text-left">
+                            <span class="p-column-title">Description</span>
+                            {{ rowData?.description }}
+                        </td>
+                        <td class="text-center">
+                            <p-button (click)="update(rowData)"
+                                      [icon]="'pi pi-pencil'"
+                                      [pTooltip]="'Edit'"
+                                      class="ml-1"
+                                      pRipple>
+                            </p-button>
+                            <p-button (click)="onDelete(rowData)"
+                                      [icon]="'pi pi-trash'"
+                                      [pTooltip]="'Delete'"
+                                      class="ml-1"
+                                      pRipple>
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        In total there are
+                        {{ (accountCodes$|async)?.totalSize }}
+                        account codes.
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<lcms-account-code-editor-dialog
+    (onAdd)="onSave($event)"
+    (onClose)="hide()"
+    (onUpdate)="onUpdate($event)"
+    [accountCode]="selected"
+    [showDialog]="display">
+</lcms-account-code-editor-dialog>
+
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
+<p-toast></p-toast>

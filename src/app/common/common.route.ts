@@ -5,6 +5,7 @@ import {StateCodeListPage} from "@app/common/state-codes/pages/state-code-list.p
 import {DepartmentListPage} from "@app/common/departments/pages/department-list.page";
 import {BankCodeListPage} from "@app/common/bank-codes/pages/bank-code-list.page";
 import {UniversityCodeListPage} from "@app/common/university-codes/pages/university-code-list.page";
+import {AccountCodeListPage} from "@app/common/account-codes/pages/account-code-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -22,6 +23,11 @@ import {UniversityCodeListPage} from "@app/common/university-codes/pages/univers
             path: 'bank-codes',
             data: {breadcrumb: 'Bank Code List'},
             component: BankCodeListPage
+        },
+        {
+            path: 'account-codes',
+            data: {breadcrumb: 'Account Code List'},
+            component: AccountCodeListPage
         },
         {
             path: 'university-codes',

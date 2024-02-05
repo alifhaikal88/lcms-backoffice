@@ -27,8 +27,9 @@
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="col-1 text-left">Channel</th>
+                        <th class="col-1 text-center">Month/Year</th>
                         <th class="col-1 text-left">Army No</th>
-                        <th class="col-5 text-left">Name</th>
+                        <th class="col-4 text-left">Name</th>
                         <th class="col-1 text-right">Employee</th>
                         <th class="col-1 text-right">Employer</th>
                         <th class="col-1 text-center">Status</th>
@@ -39,6 +40,9 @@
                     <tr>
                         <td class="text-left">
                             {{ rowData?.channel?.code }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.month }}/{{ rowData?.year }}
                         </td>
                         <td class="text-left">
                             {{ rowData?.contributor?.armyNo }}

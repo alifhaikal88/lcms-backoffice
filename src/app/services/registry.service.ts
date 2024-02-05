@@ -14,6 +14,8 @@ import {TaskRemover} from "@app/shared/models/task-remover.model";
 import {TaskQuerier} from "@app/shared/models/task-querier.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
 import {formatDate} from "@app/utils";
+import {BankCode, BankCodeResult} from "@app/shared/models/bank-code.model";
+import {ContributionCode, ContributionCodeResult} from "@app/shared/models/contribution-code.model";
 
 @Injectable()
 export class RegistryService {
@@ -21,6 +23,46 @@ export class RegistryService {
     private ENDPOINT_API = `${environment.endpoint}/api/registry`;
 
     constructor(public http: HttpClient) {
+    }
+
+
+    // ============================================================================================
+    // CONTRIBUTION CODE
+    // ============================================================================================
+
+    findPagedContributionCodes(filter: string, page: number): Observable<ContributionCodeResult> {
+        const url = `${this.ENDPOINT_API}/contribution-codes?filter=${filter}&page=${page}`;
+        return this.http.get<ContributionCodeResult>(url);
+    }
+
+    findContributionCodeById(id: number): Observable<ContributionCode> {
+        const url = `${this.ENDPOINT_API}/contribution-codes/${id}`;
+        return this.http.get<ContributionCode>(url);
+    }
+
+    findContributionCodeByCode(code: string): Observable<ContributionCode> {
+        const url = `${this.ENDPOINT_API}/contribution-codes/${code}`;
+        return this.http.get<ContributionCode>(url);
+    }
+
+    findContributionCodes(filter: string): Observable<ContributionCode[]> {
+        const url = `${this.ENDPOINT_API}/contribution-codes?filter=${filter}`;
+        return this.http.get<ContributionCode[]>(url);
+    }
+
+    saveContributionCode(contributionCode: ContributionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-codes`;
+        return this.http.post<ApplicationSuccess>(url, contributionCode);
+    }
+
+    updateContributionCode(contributionCode: ContributionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-codes/${contributionCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, contributionCode);
+    }
+
+    removeContributionCode(contributionCode: ContributionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-codes/${contributionCode.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
     }
 
     // ============================================================================================

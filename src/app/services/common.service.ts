@@ -8,6 +8,7 @@ import {Department, DepartmentResult} from "@app/shared/models/department.model"
 import {CountryCode, CountryCodeResult} from "@app/shared/models/country-code.model";
 import {BankCode, BankCodeResult} from "@app/shared/models/bank-code.model";
 import {UniversityCode, UniversityCodeResult} from "@app/shared/models/university-code.model";
+import {AccountCode, AccountCodeResult} from "@app/shared/models/account-code.model";
 
 @Injectable()
 export class CommonService {
@@ -160,6 +161,45 @@ export class CommonService {
 
     removeBankCode(bankCode: BankCode): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/bank-codes/${bankCode.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // ============================================================================================
+    // ACCOUNT CODE
+    // ============================================================================================
+
+    findPagedAccountCodes(filter: string, page: number): Observable<AccountCodeResult> {
+        const url = `${this.ENDPOINT_API}/account-codes?filter=${filter}&page=${page}`;
+        return this.http.get<AccountCodeResult>(url);
+    }
+
+    findAccountCodeById(id: number): Observable<AccountCode> {
+        const url = `${this.ENDPOINT_API}/account-codes/${id}`;
+        return this.http.get<AccountCode>(url);
+    }
+
+    findAccountCodeByCode(code: string): Observable<AccountCode> {
+        const url = `${this.ENDPOINT_API}/account-codes/${code}`;
+        return this.http.get<AccountCode>(url);
+    }
+
+    findAccountCodes(filter: string): Observable<AccountCode[]> {
+        const url = `${this.ENDPOINT_API}/account-codes?filter=${filter}`;
+        return this.http.get<AccountCode[]>(url);
+    }
+
+    saveAccountCode(accountCode: AccountCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/account-codes`;
+        return this.http.post<ApplicationSuccess>(url, accountCode);
+    }
+
+    updateAccountCode(accountCode: AccountCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/account-codes/${accountCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, accountCode);
+    }
+
+    removeAccountCode(accountCode: AccountCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/account-codes/${accountCode.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 

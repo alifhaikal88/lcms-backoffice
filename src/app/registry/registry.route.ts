@@ -9,9 +9,16 @@ import {ContributorDetailPage} from "@app/registry/contributors/pages/contributo
 import {ContributorJournalInboxPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-inbox.page";
 import {ContributorJournalWorkflowPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-workflow.page";
 import {ContributorJournalArchivedRecordPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-archived-record.page";
+import {BankCodeListPage} from "@app/common/bank-codes/pages/bank-code-list.page";
+import {ContributionCodeListPage} from "@app/registry/contribution-codes/pages/contribution-code-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
+        {
+            path: 'contribution-codes',
+            data: {breadcrumb: 'Contribution Code List'},
+            component: ContributionCodeListPage
+        },
         {
             path: 'contributors',
             data: {breadcrumb: 'Contributor List'},

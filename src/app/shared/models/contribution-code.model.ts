@@ -1,10 +1,12 @@
 import {MetaObject} from '@app/shared/models/meta-object.model';
 import {ContributionType} from "@app/shared/models/contribution-type.enum";
+import {AccountCode} from "@app/shared/models/account-code.model";
 
 export interface ContributionCode extends MetaObject {
     code: string;
     description: string;
     contributionType: ContributionType;
+    accountCode: AccountCode | null;
 }
 
 export interface ContributionCodeResult {
@@ -19,6 +21,7 @@ export const initContributionCode: ContributionCode = {
     description: "",
     label: "",
     contributionType: ContributionType.COMPULSORY,
+    accountCode: null,
     metaState: undefined,
     createdDate: undefined,
     modifiedDate: undefined,
@@ -26,6 +29,6 @@ export const initContributionCode: ContributionCode = {
 
 export const initContributionCodes: ContributionCode[] = [];
 
-export const initContributionCodeResultState: ContributionCodeResult = {
+export const initContributionCodeResult: ContributionCodeResult = {
     data: [], totalSize: 0, page: 0
 };

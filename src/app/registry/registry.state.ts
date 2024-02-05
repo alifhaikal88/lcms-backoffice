@@ -7,6 +7,8 @@ import {contributorEntryReducer} from "@app/registry/contributor-entries/state/c
 import {ContributorEntryState} from "@app/registry/contributor-entries/state/contributor-entry.state";
 import {ContributorJournalState} from "@app/registry/contributor-journals/store/contributor-journal.state";
 import {contributorJournalReducer} from "@app/registry/contributor-journals/store/contributor-journal.reducer";
+import {ContributionCodeState} from "@app/registry/contribution-codes/state/contribution-code.state";
+import {contributionCodeReducer} from "@app/registry/contribution-codes/state/contribution-code.reducer";
 
 export const FEATURE_NAME = 'registry';
 export const selectRegistryModuleState = createFeatureSelector<RegistryModuleState>(
@@ -14,12 +16,14 @@ export const selectRegistryModuleState = createFeatureSelector<RegistryModuleSta
 );
 
 export interface RegistryModuleState {
+    contributionCodeState: ContributionCodeState;
     contributorState: ContributorState;
     contributorEntryState: ContributorEntryState;
     contributorJournalState: ContributorJournalState;
 }
 
 export const reducers: ActionReducerMap<RegistryModuleState> = {
+    contributionCodeState: contributionCodeReducer,
     contributorState: contributorReducer,
     contributorEntryState: contributorEntryReducer,
     contributorJournalState: contributorJournalReducer,
