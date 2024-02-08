@@ -1,0 +1,67 @@
+import {Component, forwardRef, Input, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {NG_VALUE_ACCESSOR} from '@angular/forms';
+import {select, Store} from '@ngrx/store';
+import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {selectSectionCodes} from '@app/registry/section-codes/state/section-code.selector';
+import {findSectionCodesAction} from '@app/registry/section-codes/state/section-code.action';
+import {SectionCode} from '@app/shared/models/section-code.model';
+
+export const CONTROL_VALUE_ACCESSOR: any = {
+    provide: NG_VALUE_ACCESSOR,
+    useExisting: forwardRef(() => SectionCodeAutocomplete),
+    multi: true
+};
+
+@UntilDestroy()
+@Component({
+    selector: 'lcms-section-code-autocomplete',
+    templateUrl: './section-code.autocomplete.html',
+    providers: [CONTROL_VALUE_ACCESSOR]
+})
+export class SectionCodeAutocomplete implements OnInit, OnDestroy {
+
+    @Input() hideFloatLabel = false;
+    @Input() placeHolder: string = "";
+    @ViewChild(AutoComplete, {static: false}) autoComplete!: AutoComplete;
+    options: SectionCode[] = [];
+    option: SectionCode | null = null;
+
+    constructor(
+        public store: Store<any>) {
+    }
+
+    ngOnInit() {
+        this.store.pipe(
+            untilDestroyed(this),
+            select(selectSectionCodes))
+            .subscribe((SectionCodes: SectionCode[]) => {
+                this.options = SectionCodes;
+            });
+    }
+
+    search(evt: AutoCompleteCompleteEvent) {
+        this.store.dispatch(findSectionCodesAction({filter: evt.query}));
+    }
+
+    registerOnChange(fn: any): void {
+        this.onChange = fn;
+    }
+
+    registerOnTouched(fn: any): void {
+    }
+
+    setDisabledState(isDisabled: boolean): void {
+    }
+
+    writeValue(obj: any): void {
+        this.option = obj;
+        this.onChange(obj);
+    }
+
+    onChange(val: any) {
+    }
+
+    ngOnDestroy() {
+    }
+}

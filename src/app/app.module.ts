@@ -15,7 +15,7 @@ import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 import {RouterModule} from "@angular/router";
 import {RegistryModule} from "@app/registry/registry.module";
 import {WithdrawalModule} from "@app/withdrawal/withdrawal.module";
-import {ReceivableModule} from "@app/receivable/receivable.module";
+import {DepositModule} from "@app/deposit/deposit.module";
 import {IdentityModule} from "@app/identity/identity.module";
 import {SystemModule} from "@app/system/system.module";
 
@@ -41,7 +41,7 @@ import {SystemModule} from "@app/system/system.module";
         SystemModule,
         RegistryModule,
         WithdrawalModule,
-        ReceivableModule,
+        DepositModule,
     ],
     providers: [
         {provide: LocationStrategy, useClass: HashLocationStrategy},

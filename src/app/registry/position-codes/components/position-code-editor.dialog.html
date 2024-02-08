@@ -1,0 +1,43 @@
+<p-dialog #dlg
+          (onHide)="hide()"
+          (onShow)="show()"
+          [(visible)]="showDialog"
+          [blockScroll]="true"
+          [focusOnShow]="false"
+          [header]="isEdit? 'Edit Position Code' : 'Add Position Code'"
+          [modal]="true"
+          [style]="{width: '720px'}"
+          styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <form [formGroup]="editorForm">
+            <div class="field">
+                <label for="name">Code</label>
+                <input autofocus formControlName="code" id="code" pInputText required type="text"/>
+                <small *ngIf="editorForm.controls['code'].touched && editorForm.controls['code'].invalid"
+                       class="p-error">Code is required.</small>
+            </div>
+            <div class="field">
+                <label for="name">Name</label>
+                <input autofocus formControlName="description" id="name" pInputText required type="text"/>
+                <small *ngIf="editorForm.controls['description'].touched && editorForm.controls['description'].invalid"
+                       class="p-error">Name is required.</small>
+            </div>
+        </form>
+    </ng-template>
+    <ng-template pTemplate="footer">
+        <button (click)="hide()"
+                class="p-button-text"
+                icon="pi pi-times"
+                label="Cancel"
+                pButton
+                pRipple>
+        </button>
+        <button (click)="isEdit? updatePositionCode(): addPositionCode()"
+                [label]="isEdit? 'Update':'Save'"
+                [disabled]="editorForm.invalid"
+                icon="pi pi-check"
+                pButton
+                pRipple>
+        </button>
+    </ng-template>
+</p-dialog>

@@ -16,6 +16,14 @@ import {FlowState} from "@app/shared/models/flow-state.enum";
 import {formatDate} from "@app/utils";
 import {BankCode, BankCodeResult} from "@app/shared/models/bank-code.model";
 import {ContributionCode, ContributionCodeResult} from "@app/shared/models/contribution-code.model";
+import {
+    ContributorRevision, ContributorRevisionRecordSummary,
+    ContributorRevisionRecordSummaryResult, ContributorRevisionResult, ContributorRevisionTaskSummary,
+    ContributorRevisionTaskSummaryResult
+} from "@app/shared/models/contributor-revision.model";
+import {UnitCode, UnitCodeResult} from "@app/shared/models/unit-code.model";
+import {SectionCode, SectionCodeResult} from "@app/shared/models/section-code.model";
+import {PositionCode, PositionCodeResult} from "@app/shared/models/position-code.model";
 
 @Injectable()
 export class RegistryService {
@@ -23,6 +31,125 @@ export class RegistryService {
     private ENDPOINT_API = `${environment.endpoint}/api/registry`;
 
     constructor(public http: HttpClient) {
+    }
+
+    // ============================================================================================
+    // SECTION CODE
+    // ============================================================================================
+
+    findPagedSectionCodes(filter: string, page: number): Observable<SectionCodeResult> {
+        const url = `${this.ENDPOINT_API}/section-codes?filter=${filter}&page=${page}`;
+        return this.http.get<SectionCodeResult>(url);
+    }
+
+    findSectionCodeById(id: number): Observable<SectionCode> {
+        const url = `${this.ENDPOINT_API}/section-codes/${id}`;
+        return this.http.get<SectionCode>(url);
+    }
+
+    findSectionCodeByCode(code: string): Observable<SectionCode> {
+        const url = `${this.ENDPOINT_API}/section-codes/${code}`;
+        return this.http.get<SectionCode>(url);
+    }
+
+    findSectionCodes(filter: string): Observable<SectionCode[]> {
+        const url = `${this.ENDPOINT_API}/section-codes?filter=${filter}`;
+        return this.http.get<SectionCode[]>(url);
+    }
+
+    saveSectionCode(sectionCode: SectionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/section-codes`;
+        return this.http.post<ApplicationSuccess>(url, sectionCode);
+    }
+
+    updateSectionCode(sectionCode: SectionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/section-codes/${sectionCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, sectionCode);
+    }
+
+    removeSectionCode(sectionCode: SectionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/section-codes/${sectionCode.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+
+    // ============================================================================================
+    // UNIT CODE
+    // ============================================================================================
+
+    findPagedUnitCodes(filter: string, page: number): Observable<UnitCodeResult> {
+        const url = `${this.ENDPOINT_API}/unit-codes?filter=${filter}&page=${page}`;
+        return this.http.get<UnitCodeResult>(url);
+    }
+
+    findUnitCodeById(id: number): Observable<UnitCode> {
+        const url = `${this.ENDPOINT_API}/unit-codes/${id}`;
+        return this.http.get<UnitCode>(url);
+    }
+
+    findUnitCodeByCode(code: string): Observable<UnitCode> {
+        const url = `${this.ENDPOINT_API}/unit-codes/${code}`;
+        return this.http.get<UnitCode>(url);
+    }
+
+    findUnitCodes(filter: string): Observable<UnitCode[]> {
+        const url = `${this.ENDPOINT_API}/unit-codes?filter=${filter}`;
+        return this.http.get<UnitCode[]>(url);
+    }
+
+    saveUnitCode(unitCode: UnitCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/unit-codes`;
+        return this.http.post<ApplicationSuccess>(url, unitCode);
+    }
+
+    updateUnitCode(unitCode: UnitCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/unit-codes/${unitCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, unitCode);
+    }
+
+    removeUnitCode(unitCode: UnitCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/unit-codes/${unitCode.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+
+    // ============================================================================================
+    // POSITION CODE
+    // ============================================================================================
+
+    findPagedPositionCodes(filter: string, page: number): Observable<PositionCodeResult> {
+        const url = `${this.ENDPOINT_API}/position-codes?filter=${filter}&page=${page}`;
+        return this.http.get<PositionCodeResult>(url);
+    }
+
+    findPositionCodeById(id: number): Observable<PositionCode> {
+        const url = `${this.ENDPOINT_API}/position-codes/${id}`;
+        return this.http.get<PositionCode>(url);
+    }
+
+    findPositionCodeByCode(code: string): Observable<PositionCode> {
+        const url = `${this.ENDPOINT_API}/position-codes/${code}`;
+        return this.http.get<PositionCode>(url);
+    }
+
+    findPositionCodes(filter: string): Observable<PositionCode[]> {
+        const url = `${this.ENDPOINT_API}/position-codes?filter=${filter}`;
+        return this.http.get<PositionCode[]>(url);
+    }
+
+    savePositionCode(positionCode: PositionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/position-codes`;
+        return this.http.post<ApplicationSuccess>(url, positionCode);
+    }
+
+    updatePositionCode(positionCode: PositionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/position-codes/${positionCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, positionCode);
+    }
+
+    removePositionCode(positionCode: PositionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/position-codes/${positionCode.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
     }
 
 
@@ -207,6 +334,102 @@ export class RegistryService {
     deleteContributorJournalEntry(journal: ContributorJournal, entry: ContributorJournalEntry): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-entrys/${entry.id}`;
         return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // business
+
+    // =================================================================================================================
+    // CONTRIBUTOR REVISION
+    // =================================================================================================================
+
+    findContributorRevisionByReferenceNo(referenceNo: string): Observable<ContributorRevision> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/${referenceNo}`;
+        return this.http.get<ContributorRevision>(url);
+    }
+
+    findAssignedContributorRevisions(filter: string, page: number): Observable<ContributorRevisionTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ContributorRevisionTaskSummaryResult>(url);
+    }
+
+    findPooledContributorRevisions(filter: string, page: number): Observable<ContributorRevisionTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ContributorRevisionTaskSummaryResult>(url);
+    }
+
+    findRecordContributorRevisions(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<ContributorRevisionRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/contributor-revisions/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<ContributorRevisionRecordSummaryResult>(url);
+    }
+
+    findContributorRevisionTaskByTaskId(taskId: string): Observable<ContributorRevisionTaskSummary> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<ContributorRevisionTaskSummary>(url);
+    }
+
+    findContributorRevisionRecordByRecordId(recordId: string): Observable<ContributorRevisionRecordSummary> {
+        return this.http.get<ContributorRevisionRecordSummary>(
+            this.ENDPOINT_API + '/contributor-revisions/view-record/' + recordId
+        );
+    }
+
+    findPagedContributorRevisions(filter: string, page: number): Observable<ContributorRevisionResult> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/contributorRevisions?filter=${filter}&page=${page}`;
+        return this.http.get<ContributorRevisionResult>(url);
+    }
+
+    startContributorRevisionTask(revision: ContributorRevision): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/start-task`;
+        return this.http.post<ApplicationSuccess>(url, revision);
+    }
+
+    completeContributorRevisionTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseContributorRevisionTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/release-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    claimContributorRevisionTask(taskIds: string[]): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/claim-task`;
+        return this.http.post<ApplicationSuccess>(url, taskIds);
+    }
+
+    removeContributorRevisionTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/remove-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, remover);
+    }
+
+    updateContributorRevision(revision: ContributorRevision): Observable<ContributorRevision> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/${revision.referenceNo}`;
+        return this.http.put<ContributorRevision>(url, revision);
+    }
+
+    queryContributorRevisionTask(taskId: string, task: TaskQuerier): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/query/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
+    }
+
+    countAssignedContributorRevisionTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/count-assigned-task`;
+        return this.http.get<number>(url);
+    }
+
+    countPooledContributorRevisionTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/count-pooled-task`;
+        return this.http.get<number>(url);
     }
 
     // business

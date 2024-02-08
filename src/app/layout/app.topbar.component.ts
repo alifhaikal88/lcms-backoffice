@@ -29,6 +29,10 @@ export class AppTopbarComponent {
         this.layoutService.showRightMenu();
     }
 
+    onConfigButtonClick() {
+        this.layoutService.showConfigSidebar();
+    }
+
     get logo() {
         const logo =
             this.layoutService.config().menuTheme === 'white' ||

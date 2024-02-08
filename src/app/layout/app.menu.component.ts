@@ -27,9 +27,21 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/registry/contributors']
                     },
                     {
+                        label: 'Kemaskini Caruman',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/registry/contributor-revisions']
+                    },
+                ]
+            },
+            { separator: true },
+            {
+                label: 'Registry',
+                icon: 'pi pi-fw pi-percentage',
+                items: [
+                    {
                         label: 'Contributions',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/receivable/contributions']
+                        routerLink: ['/deposit/contributions']
                     },
                     {
                         label: 'Penerimaan Caruman (UGAT)',
@@ -56,16 +68,10 @@ export class AppMenuComponent implements OnInit {
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributor-journals/inbox/assigned']
                     },
-                    {
-                        label: 'Kemaskini Caruman',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contributors']
-                    },
                 ]
             },
-            { separator: true },
             {
-                label: 'Pengeluaran',
+                label: 'Withdrawals',
                 icon: 'pi pi-fw pi-file',
                 items: [
                     {
@@ -237,14 +243,14 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/registry/contributors']
                     },
                     {
-                        label: 'Dormant',
+                        label: 'Dormant Accounts',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                     {
-                        label: 'Channel',
+                        label: 'Contribution Channel',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/receivable/contribution-channels']
+                        routerLink: ['/deposit/contribution-channels']
                     },
                     {
                         label: 'Account Codes',

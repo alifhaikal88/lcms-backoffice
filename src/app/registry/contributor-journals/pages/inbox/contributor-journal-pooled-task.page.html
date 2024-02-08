@@ -22,8 +22,9 @@
     <ng-template let-columns pTemplate="header">
         <tr>
             <th class="col-1 text-center">#</th>
+            <th class="col-1 text-center">Period</th>
+            <th class="col-1 text-center">Category</th>
             <th class="col-6 text-left">Description</th>
-            <th class="col-2 text-left">Contributor</th>
             <th class="col-1 text-center">Status</th>
             <th class="col-2 text-center">Action</th>
         </tr>
@@ -34,10 +35,13 @@
                 {{rowData?.referenceNo | uuidTruncate}}
             </td>
             <td class="text-left">
-                {{rowData?.description}}
+                {{rowData?.month | number:'2.0-0'}}/{{rowData?.year}}
             </td>
             <td class="text-left">
-                {{rowData?.armyNo}}
+                {{rowData?.journalCategory | contributorJournalCategoryPipe}}
+            </td>
+            <td class="text-left">
+                {{rowData?.description}}
             </td>
             <td class="text-center">
                 <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">
@@ -55,7 +59,7 @@
     <ng-template let-columns pTemplate="emptymessage">
         <tr>
             <td [attr.colspan]="columns.length">
-                No record
+                No Data
             </td>
         </tr>
     </ng-template>

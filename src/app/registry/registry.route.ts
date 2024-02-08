@@ -9,11 +9,32 @@ import {ContributorDetailPage} from "@app/registry/contributors/pages/contributo
 import {ContributorJournalInboxPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-inbox.page";
 import {ContributorJournalWorkflowPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-workflow.page";
 import {ContributorJournalArchivedRecordPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-archived-record.page";
-import {BankCodeListPage} from "@app/common/bank-codes/pages/bank-code-list.page";
 import {ContributionCodeListPage} from "@app/registry/contribution-codes/pages/contribution-code-list.page";
+import {ContributorRevisionAssignedTaskPage} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-assigned-task.page";
+import {ContributorRevisionArchivedRecordPage} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-archived-record.page";
+import {ContributorRevisionInboxPage} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-inbox.page";
+import {ContributorRevisionPooledTaskPage} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-pooled-task.page";
+import {PositionCodeListPage} from "@app/registry/position-codes/pages/position-code-list.page";
+import {UnitCodeListPage} from "@app/registry/unit-codes/pages/unit-code-list.page";
+import {SectionCodeListPage} from "@app/registry/section-codes/pages/section-code-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
+        {
+            path: 'section-codes',
+            data: {breadcrumb: 'Section Code List'},
+            component: SectionCodeListPage
+        },
+        {
+            path: 'unit-codes',
+            data: {breadcrumb: 'Unit Code List'},
+            component: UnitCodeListPage
+        },
+        {
+            path: 'position-codes',
+            data: {breadcrumb: 'Position Code List'},
+            component: PositionCodeListPage
+        },
         {
             path: 'contribution-codes',
             data: {breadcrumb: 'Contribution Code List'},
@@ -56,7 +77,7 @@ import {ContributionCodeListPage} from "@app/registry/contribution-codes/pages/c
                 },
             ]
 
-        },
+        }, 
         {
             path: 'contributor-journals/task',
             data: {breadcrumb: 'Contributor Journals'},
@@ -71,6 +92,34 @@ import {ContributionCodeListPage} from "@app/registry/contribution-codes/pages/c
                     path: ':taskId',
                     data: {breadcrumb: 'Task Detail'},
                     component: ContributorJournalTaskDetailPage,
+                },
+            ]
+
+        },
+        {
+            path: 'contributor-revisions/inbox',
+            data: {breadcrumb: 'Contributor Revisions'},
+            component: ContributorRevisionInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'Assigned Tasks'},
+                    component: ContributorRevisionAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Pooled Tasks'},
+                    component: ContributorRevisionPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: ContributorRevisionArchivedRecordPage,
                 },
             ]
 

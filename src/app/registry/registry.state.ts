@@ -9,6 +9,14 @@ import {ContributorJournalState} from "@app/registry/contributor-journals/store/
 import {contributorJournalReducer} from "@app/registry/contributor-journals/store/contributor-journal.reducer";
 import {ContributionCodeState} from "@app/registry/contribution-codes/state/contribution-code.state";
 import {contributionCodeReducer} from "@app/registry/contribution-codes/state/contribution-code.reducer";
+import {ContributorRevisionState} from "@app/registry/contributor-revisions/store/contributor-revision.state";
+import {contributorRevisionReducer} from "@app/registry/contributor-revisions/store/contributor-revision.reducer";
+import {UnitCodeState} from "@app/registry/unit-codes/state/unit-code.state";
+import {PositionCodeState} from "@app/registry/position-codes/state/position-code.state";
+import {sectionCodeReducer} from "@app/registry/section-codes/state/section-code.reducer";
+import {positionCodeReducer} from "@app/registry/position-codes/state/position-code.reducer";
+import {unitCodeReducer} from "@app/registry/unit-codes/state/unit-code.reducer";
+import {SectionCodeState} from "@app/registry/section-codes/state/section-code.state";
 
 export const FEATURE_NAME = 'registry';
 export const selectRegistryModuleState = createFeatureSelector<RegistryModuleState>(
@@ -16,17 +24,25 @@ export const selectRegistryModuleState = createFeatureSelector<RegistryModuleSta
 );
 
 export interface RegistryModuleState {
+    sectionCodeState: SectionCodeState;
+    unitCodeState: UnitCodeState;
+    positionCodeState: PositionCodeState;
     contributionCodeState: ContributionCodeState;
     contributorState: ContributorState;
     contributorEntryState: ContributorEntryState;
     contributorJournalState: ContributorJournalState;
+    contributorRevisionState: ContributorRevisionState;
 }
 
 export const reducers: ActionReducerMap<RegistryModuleState> = {
+    sectionCodeState: sectionCodeReducer,
+    unitCodeState: unitCodeReducer,
+    positionCodeState: positionCodeReducer,
     contributionCodeState: contributionCodeReducer,
     contributorState: contributorReducer,
     contributorEntryState: contributorEntryReducer,
     contributorJournalState: contributorJournalReducer,
+    contributorRevisionState: contributorRevisionReducer,
 };
 
 export interface State extends AppState {

@@ -29,6 +29,34 @@ import {ContributionCodeAutocomplete} from "@app/registry/contribution-codes/com
 import {ContributionCodeListPage} from "@app/registry/contribution-codes/pages/contribution-code-list.page";
 import {ContributionCodeLookup} from "@app/registry/contribution-codes/components/contribution-code.lookup";
 import {ContributionCodeEditorDialog} from "@app/registry/contribution-codes/components/contribution-code-editor.dialog";
+import {ContributorJournalCategorySelect} from "@app/registry/contributor-journals/components/contributor-journal-category.select";
+import {ContributorRevisionEffects} from "@app/registry/contributor-revisions/store/contributor-revision.effect";
+import {ContributorRevisionTaskNewPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-task-new.page";
+import {ContributorRevisionAssignedTaskPage} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-assigned-task.page";
+import {ContributorRevisionRecordDetailPage} from "@app/registry/contributor-revisions/pages/contributor-revision-record-detail.page";
+import {ContributorRevisionArchivedRecordPage} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-archived-record.page";
+import {ContributorRevisionSidebar} from "@app/registry/contributor-revisions/components/contributor-revision.sidebar";
+import {ContributorRevisionCategorySelect} from "@app/registry/contributor-revisions/components/contributor-revision-category.select";
+import {ContributorRevisionDraftPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-draft.page";
+import {ContributorRevisionTaskDetailPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-task-detail.page";
+import {ContributorRevisionNewPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-new.page";
+import {ContributorRevisionWorkflowPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-workflow.page";
+import {ContributorRevisionPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision.page";
+import {ContributorRevisionEditorDialog} from "@app/registry/contributor-revisions/components/contributor-revision-editor.dialog";
+import {ContributorRevisionInboxPage} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-inbox.page";
+import {ContributorRevisionPooledTaskPage} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-pooled-task.page";
+import {SectionCodeEffects} from "@app/registry/section-codes/state/section-code.effect";
+import {UnitCodeEffects} from "@app/registry/unit-codes/state/unit-code.effect";
+import {PositionCodeEffects} from "@app/registry/position-codes/state/position-code.effect";
+import {SectionCodeAutocomplete} from "@app/registry/section-codes/components/section-code.autocomplete";
+import {SectionCodeEditorDialog} from "@app/registry/section-codes/components/section-code-editor.dialog";
+import {SectionCodeListPage} from "@app/registry/section-codes/pages/section-code-list.page";
+import {UnitCodeAutocomplete} from "@app/registry/unit-codes/components/unit-code.autocomplete";
+import {PositionCodeListPage} from "@app/registry/position-codes/pages/position-code-list.page";
+import {UnitCodeListPage} from "@app/registry/unit-codes/pages/unit-code-list.page";
+import {PositionCodeAutocomplete} from "@app/registry/position-codes/components/position-code.autocomplete";
+import {UnitCodeEditorDialog} from "@app/registry/unit-codes/components/unit-code-editor.dialog";
+import {PositionCodeEditorDialog} from "@app/registry/position-codes/components/position-code-editor.dialog";
 
 @NgModule({
     imports: [
@@ -37,18 +65,32 @@ import {ContributionCodeEditorDialog} from "@app/registry/contribution-codes/com
         RegistryRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
+            SectionCodeEffects,
+            UnitCodeEffects,
+            PositionCodeEffects,
             ContributionCodeEffects,
             ContributorEffects,
             ContributorJournalEffects,
+            ContributorRevisionEffects,
         ]),
     ],
     declarations: [
+        SectionCodeAutocomplete,
+        SectionCodeListPage,
+        SectionCodeEditorDialog,
+        UnitCodeAutocomplete,
+        UnitCodeListPage,
+        UnitCodeEditorDialog,
+        PositionCodeAutocomplete,
+        PositionCodeListPage,
+        PositionCodeEditorDialog,
         ContributionCodeAutocomplete,
         ContributionCodeListPage,
         ContributionCodeLookup,
         ContributionCodeEditorDialog,
         ContributorListPage,
         ContributorDetailPage,
+        ContributorJournalCategorySelect,
         ContributorJournalInboxPage,
         ContributorJournalSidebar,
         ContributorJournalPage,
@@ -63,6 +105,20 @@ import {ContributionCodeEditorDialog} from "@app/registry/contribution-codes/com
         ContributorJournalRecordDetailPage,
         ContributorJournalEditorDialog,
         ContributorJournalEntryEditorDialog,
+        ContributorRevisionCategorySelect,
+        ContributorRevisionInboxPage,
+        ContributorRevisionSidebar,
+        ContributorRevisionPage,
+        ContributorRevisionNewPage,
+        ContributorRevisionAssignedTaskPage,
+        ContributorRevisionPooledTaskPage,
+        ContributorRevisionArchivedRecordPage,
+        ContributorRevisionTaskNewPage,
+        ContributorRevisionDraftPage,
+        ContributorRevisionTaskDetailPage,
+        ContributorRevisionWorkflowPage,
+        ContributorRevisionRecordDetailPage,
+        ContributorRevisionEditorDialog,
     ],
     exports: [],
     providers: [

@@ -1,14 +1,14 @@
-import {Staff} from '@app/shared/models/staff.model';
 import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Task} from '@app/shared/models/task.model';
 import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
+import {ContributorJournalCategory} from "@app/shared/models/contributor-journal-category.enum";
 
 export interface ContributorJournal extends FlowObject {
-    remarks: string;
-    endDate: Date | null;
-    requester: Staff | null;
+    month:number;
+    year:number;
+    journalCategory:ContributorJournalCategory;
 }
 
 export interface ContributorJournalResult {
@@ -40,8 +40,8 @@ export interface ContributorJournalRecordSummaryResult {
 export interface ContributorJournalTaskSummary extends Task {
     document: ContributorJournal;
     description: string;
-    armyNo:string;
-    name:string;
+    month:number;
+    year:number;
 }
 
 export interface ContributorJournalTaskSummaryResult {
@@ -62,15 +62,23 @@ export const initContributorJournalRecordResult: ContributorJournalRecordSummary
 };
 
 export const initContributorJournal: ContributorJournal = {
+    cancelComment: "",
+    createdDate: undefined,
     description: "",
-    endDate: null,
+    flowData: undefined,
+    flowState: undefined,
+    id: undefined,
+    journalCategory: ContributorJournalCategory.CONTRIBUTION,
+    label: "",
+    metaState: undefined,
+    modifiedDate: undefined,
+    month: 0,
+    queryComment: "",
+    queryFlowState: undefined,
     referenceNo: "",
-    remarks: "",
-    requester: null,
+    removeComment: "",
     sourceNo: "",
-    flowData: initFlowData,
-    flowState: FlowState.DRAFTED
-
+    year: 0
 };
 
 export const initContributorJournals: ContributorJournal[] = [];
@@ -96,6 +104,6 @@ export const initContributorJournalTaskSummary: ContributorJournalTaskSummary = 
     flowData: initFlowData,
     flowState: FlowState.DRAFTED,
     // extended
-    armyNo:"",
-    name:""
+    month:0,
+    year:0
 };
