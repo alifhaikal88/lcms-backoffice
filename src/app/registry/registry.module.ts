@@ -57,6 +57,20 @@ import {UnitCodeListPage} from "@app/registry/unit-codes/pages/unit-code-list.pa
 import {PositionCodeAutocomplete} from "@app/registry/position-codes/components/position-code.autocomplete";
 import {UnitCodeEditorDialog} from "@app/registry/unit-codes/components/unit-code-editor.dialog";
 import {PositionCodeEditorDialog} from "@app/registry/position-codes/components/position-code-editor.dialog";
+import {ContributionRevisionSidebar} from "@app/registry/contribution-revisions/components/contribution-revision.sidebar";
+import {ContributionRevisionAssignedTaskPage} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-assigned-task.page";
+import {ContributionRevisionTaskDetailPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-task-detail.page";
+import {ContributionRevisionInboxPage} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-inbox.page";
+import {ContributionRevisionArchivedRecordPage} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-archived-record.page";
+import {ContributionRevisionNewPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-new.page";
+import {ContributionRevisionDraftPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-draft.page";
+import {ContributionRevisionEditorDialog} from "@app/registry/contribution-revisions/components/contribution-revision-editor.dialog";
+import {ContributionRevisionPooledTaskPage} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-pooled-task.page";
+import {ContributionRevisionRecordDetailPage} from "@app/registry/contribution-revisions/pages/contribution-revision-record-detail.page";
+import {ContributionRevisionWorkflowPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-workflow.page";
+import {ContributionRevisionTaskNewPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-task-new.page";
+import {ContributionRevisionCategorySelect} from "@app/registry/contribution-revisions/components/contribution-revision-category.select";
+import {ContributionRevisionPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision.page";
 
 @NgModule({
     imports: [
@@ -119,6 +133,20 @@ import {PositionCodeEditorDialog} from "@app/registry/position-codes/components/
         ContributorRevisionWorkflowPage,
         ContributorRevisionRecordDetailPage,
         ContributorRevisionEditorDialog,
+        ContributionRevisionCategorySelect,
+        ContributionRevisionInboxPage,
+        ContributionRevisionSidebar,
+        ContributionRevisionPage,
+        ContributionRevisionNewPage,
+        ContributionRevisionAssignedTaskPage,
+        ContributionRevisionPooledTaskPage,
+        ContributionRevisionArchivedRecordPage,
+        ContributionRevisionTaskNewPage,
+        ContributionRevisionDraftPage,
+        ContributionRevisionTaskDetailPage,
+        ContributionRevisionWorkflowPage,
+        ContributionRevisionRecordDetailPage,
+        ContributionRevisionEditorDialog,
     ],
     exports: [],
     providers: [

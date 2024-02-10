@@ -26,6 +26,7 @@ export class ContributorJournalSidebar implements OnDestroy {
             { label: 'Inbox', icon: 'pi pi-star', badge: this.badgeValues.assigned, routerLink: '/registry/contributor-journals/inbox/assigned' },
             { label: 'Pool', icon: 'pi pi-bookmark', badge: this.badgeValues.pooled, routerLink: '/registry/contributor-journals/inbox/pooled' },
             { label: 'Archived', icon: 'pi pi-book', badge: this.badgeValues.archived, routerLink: '/registry/contributor-journals/inbox/archived' },
+            { label: 'Reports', icon: 'pi pi-print' , routerLink: '/registry/contributor-journals/inbox/report' },
         ];
         //this.mailSubscription = this.mailService.mails$.subscribe(data => this.getBadgeValues(data));
         this.routeSubscription = this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((params: any) => {

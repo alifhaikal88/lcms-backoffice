@@ -104,6 +104,8 @@ import {ContributorParticipationPipe} from "@app/shared/pipes/contributor-partic
 import {ContributionStatusPipe} from "@app/shared/pipes/contribution-status.pipe";
 import {ContributorJournalCategoryPipe} from "@app/shared/pipes/contributor-journal-category.pipe";
 import {ContributorRevisionCategoryPipe} from "@app/shared/pipes/contributor-revision-category.pipe";
+import {ContributionRevisionCategoryPipe} from "@app/shared/pipes/contribution-revision-category.pipe";
+import {ContributorAccountStatusPipe} from "@app/shared/pipes/contributor-account-status.pipe";
 
 // FullCalendarModule.registerPlugins([
 //     dayGridPlugin,
@@ -220,9 +222,11 @@ const CUSTOM_PIPES: Pipe[] = [
     ContributorStatusPipe,
     ContributorBranchPipe,
     ContributorParticipationPipe,
+    ContributorAccountStatusPipe,
     ContributionStatusPipe,
     ContributorJournalCategoryPipe,
     ContributorRevisionCategoryPipe,
+    ContributionRevisionCategoryPipe,
 ];
 
 const SHARED_COMPONENTS: any[] = [

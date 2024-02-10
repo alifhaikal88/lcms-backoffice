@@ -24,6 +24,16 @@ import {
 import {UnitCode, UnitCodeResult} from "@app/shared/models/unit-code.model";
 import {SectionCode, SectionCodeResult} from "@app/shared/models/section-code.model";
 import {PositionCode, PositionCodeResult} from "@app/shared/models/position-code.model";
+import {ContributorBeneficiary} from "@app/shared/models/contributor-beneficiary.model";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {
+    ContributionRevision,
+    ContributionRevisionRecordSummary,
+    ContributionRevisionRecordSummaryResult,
+    ContributionRevisionResult,
+    ContributionRevisionTaskSummary,
+    ContributionRevisionTaskSummaryResult
+} from "@app/shared/models/contribution-revision.model";
 
 @Injectable()
 export class RegistryService {
@@ -217,9 +227,46 @@ export class RegistryService {
     }
 
     updateContributor(contributor: Contributor): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributors/${contributor.id}`;
+        const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}`;
         return this.http.put<ApplicationSuccess>(url, contributor);
     }
+
+    // beneficiaries
+
+    findContributorBeneficiaries(contributor: Contributor): Observable<ContributorBeneficiary[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-beneficiaries`);
+        return this.http.get<ContributorBeneficiary[]>(url);
+    }
+
+    saveContributorBeneficiary(contributor: Contributor, beneficiary: ContributorBeneficiary): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-beneficiaries`;
+        return this.http.post<ApplicationSuccess>(url, beneficiary);
+    }
+
+    updateContributorBeneficiary(contributor: Contributor,beneficiary: ContributorBeneficiary): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-beneficiaries`;
+        return this.http.put<ApplicationSuccess>(url, beneficiary);
+    }
+
+    // =================================================================================================================
+    // CONTRIBUTOR ACCOUNT
+    // =================================================================================================================
+
+    findContributorAccounts(contributor: Contributor): Observable<ContributorAccount[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-accounts`);
+        return this.http.get<ContributorAccount[]>(url);
+    }
+
+    saveContributorAccount(contributor: Contributor, account: ContributorAccount): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-accounts`;
+        return this.http.post<ApplicationSuccess>(url, account);
+    }
+
+    updateContributorAccount(contributor: Contributor,account: ContributorAccount): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-accounts`;
+        return this.http.put<ApplicationSuccess>(url, account);
+    }
+
 
     // =================================================================================================================
     // CONTRIBUTOR JOURNAL
@@ -429,6 +476,102 @@ export class RegistryService {
 
     countPooledContributorRevisionTask(): Observable<number> {
         const url = `${this.ENDPOINT_API}/contributor-revisions/count-pooled-task`;
+        return this.http.get<number>(url);
+    }
+
+    // business
+
+    // =================================================================================================================
+    // CONTRIBUTION REVISION
+    // =================================================================================================================
+
+    findContributionRevisionByReferenceNo(referenceNo: string): Observable<ContributionRevision> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/${referenceNo}`;
+        return this.http.get<ContributionRevision>(url);
+    }
+
+    findAssignedContributionRevisions(filter: string, page: number): Observable<ContributionRevisionTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ContributionRevisionTaskSummaryResult>(url);
+    }
+
+    findPooledContributionRevisions(filter: string, page: number): Observable<ContributionRevisionTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ContributionRevisionTaskSummaryResult>(url);
+    }
+
+    findRecordContributionRevisions(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<ContributionRevisionRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/contribution-revisions/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<ContributionRevisionRecordSummaryResult>(url);
+    }
+
+    findContributionRevisionTaskByTaskId(taskId: string): Observable<ContributionRevisionTaskSummary> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<ContributionRevisionTaskSummary>(url);
+    }
+
+    findContributionRevisionRecordByRecordId(recordId: string): Observable<ContributionRevisionRecordSummary> {
+        return this.http.get<ContributionRevisionRecordSummary>(
+            this.ENDPOINT_API + '/contribution-revisions/view-record/' + recordId
+        );
+    }
+
+    findPagedContributionRevisions(filter: string, page: number): Observable<ContributionRevisionResult> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/contributionRevisions?filter=${filter}&page=${page}`;
+        return this.http.get<ContributionRevisionResult>(url);
+    }
+
+    startContributionRevisionTask(revision: ContributionRevision): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/start-task`;
+        return this.http.post<ApplicationSuccess>(url, revision);
+    }
+
+    completeContributionRevisionTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseContributionRevisionTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/release-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    claimContributionRevisionTask(taskIds: string[]): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/claim-task`;
+        return this.http.post<ApplicationSuccess>(url, taskIds);
+    }
+
+    removeContributionRevisionTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/remove-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, remover);
+    }
+
+    updateContributionRevision(revision: ContributionRevision): Observable<ContributionRevision> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/${revision.referenceNo}`;
+        return this.http.put<ContributionRevision>(url, revision);
+    }
+
+    queryContributionRevisionTask(taskId: string, task: TaskQuerier): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/query/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
+    }
+
+    countAssignedContributionRevisionTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/count-assigned-task`;
+        return this.http.get<number>(url);
+    }
+
+    countPooledContributionRevisionTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/count-pooled-task`;
         return this.http.get<number>(url);
     }
 

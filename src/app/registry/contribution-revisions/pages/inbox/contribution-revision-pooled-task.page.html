@@ -1,0 +1,72 @@
+        <p-table #tbl2
+         (onLazyLoad)="loadPooledTasks($event)"
+         (onRowSelect)="viewTask($event.data.taskId)"
+         [columns]="cols2"
+         [lazyLoadOnInit]="false"
+         [autoLayout]="true"
+         [lazy]="true"
+         [paginator]="true"
+         [rows]="30"
+         [selectionMode]="'single'"
+         [totalRecords]="(contributionRevisionPooledTaskResult$ | async)?.totalSize || 0"
+         [value]="(contributionRevisionPooledTaskResult$ | async)?.data || []">
+    <ng-template pTemplate="caption">
+        <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+            <h5 class="m-0">Pooled Contribution Revisions</h5>
+            <span class="block mt-2 md:mt-0 p-input-icon-left">
+                <i class="pi pi-search"></i>
+                <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+            </span>
+        </div>
+    </ng-template>
+    <ng-template let-columns pTemplate="header">
+        <tr>
+            <th class="col-1 text-center">#</th>
+            <th class="col-1 text-center">Period</th>
+            <th class="col-1 text-center">Category</th>
+            <th class="col-6 text-left">Description</th>
+            <th class="col-1 text-center">Status</th>
+            <th class="col-2 text-center">Action</th>
+        </tr>
+    </ng-template>
+    <ng-template let-rowData pTemplate="body">
+        <tr [pSelectableRow]="rowData">
+            <td class="text-left">
+                {{rowData?.referenceNo | uuidTruncate}}
+            </td>
+            <td class="text-left">
+                {{rowData?.month | number:'2.0-0'}}/{{rowData?.year}}
+            </td>
+            <td class="text-left">
+                {{rowData?.revisionCategory | contributionRevisionCategoryPipe}}
+            </td>
+            <td class="text-left">
+                {{rowData?.description}}
+            </td>
+            <td class="text-center">
+                <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">
+                    {{rowData?.flowState | flowStatePipe}}
+                </span>
+            </td>
+            <td class="center">
+                <button
+                    (click)="completeTask(rowData?.taskId)"
+                    [label]="rowData?.flowState"
+                    pButton></button>
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template let-columns pTemplate="emptymessage">
+        <tr>
+            <td [attr.colspan]="columns.length">
+                No Data
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="summary">
+        <div class="p-d-flex p-ai-center p-jc-between">
+            In total there are
+            {{ (contributionRevisionPooledTaskResult$|async)?.totalSize || 0}} pooled tasks
+        </div>
+    </ng-template>
+</p-table>

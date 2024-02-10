@@ -17,6 +17,8 @@ import {sectionCodeReducer} from "@app/registry/section-codes/state/section-code
 import {positionCodeReducer} from "@app/registry/position-codes/state/position-code.reducer";
 import {unitCodeReducer} from "@app/registry/unit-codes/state/unit-code.reducer";
 import {SectionCodeState} from "@app/registry/section-codes/state/section-code.state";
+import {ContributionRevisionState} from "@app/registry/contribution-revisions/store/contribution-revision.state";
+import {contributionRevisionReducer} from "@app/registry/contribution-revisions/store/contribution-revision.reducer";
 
 export const FEATURE_NAME = 'registry';
 export const selectRegistryModuleState = createFeatureSelector<RegistryModuleState>(
@@ -32,6 +34,7 @@ export interface RegistryModuleState {
     contributorEntryState: ContributorEntryState;
     contributorJournalState: ContributorJournalState;
     contributorRevisionState: ContributorRevisionState;
+    contributionRevisionState: ContributionRevisionState;
 }
 
 export const reducers: ActionReducerMap<RegistryModuleState> = {
@@ -43,6 +46,7 @@ export const reducers: ActionReducerMap<RegistryModuleState> = {
     contributorEntryState: contributorEntryReducer,
     contributorJournalState: contributorJournalReducer,
     contributorRevisionState: contributorRevisionReducer,
+    contributionRevisionState: contributionRevisionReducer,
 };
 
 export interface State extends AppState {

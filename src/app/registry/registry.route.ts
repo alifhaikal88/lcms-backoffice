@@ -17,6 +17,10 @@ import {ContributorRevisionPooledTaskPage} from "@app/registry/contributor-revis
 import {PositionCodeListPage} from "@app/registry/position-codes/pages/position-code-list.page";
 import {UnitCodeListPage} from "@app/registry/unit-codes/pages/unit-code-list.page";
 import {SectionCodeListPage} from "@app/registry/section-codes/pages/section-code-list.page";
+import {ContributionRevisionAssignedTaskPage} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-assigned-task.page";
+import {ContributionRevisionInboxPage} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-inbox.page";
+import {ContributionRevisionArchivedRecordPage} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-archived-record.page";
+import {ContributionRevisionPooledTaskPage} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-pooled-task.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -77,7 +81,7 @@ import {SectionCodeListPage} from "@app/registry/section-codes/pages/section-cod
                 },
             ]
 
-        }, 
+        },
         {
             path: 'contributor-journals/task',
             data: {breadcrumb: 'Contributor Journals'},
@@ -124,7 +128,33 @@ import {SectionCodeListPage} from "@app/registry/section-codes/pages/section-cod
             ]
 
         },
-    ])],
+        {
+            path: 'contribution-revisions/inbox',
+            data: {breadcrumb: 'Contribution Revisions'},
+            component: ContributionRevisionInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'Assigned Tasks'},
+                    component: ContributionRevisionAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Pooled Tasks'},
+                    component: ContributionRevisionPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: ContributionRevisionArchivedRecordPage,
+                },
+            ]
+        }])],
     exports: [RouterModule]
 })
 export class RegistryRoutingModule {
