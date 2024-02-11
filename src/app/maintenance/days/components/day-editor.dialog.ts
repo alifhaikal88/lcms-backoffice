@@ -10,7 +10,6 @@ import {Day} from "@app/shared/models/day.model";
 
 export class DayEditorDialog implements OnInit, OnDestroy {
     editorForm: FormGroup;
-    isEdit: boolean = false;
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() day!: Day;
@@ -20,7 +19,8 @@ export class DayEditorDialog implements OnInit, OnDestroy {
     constructor(public fb: FormBuilder) {
         this.editorForm = this.fb.group({
             dayType: [null, Validators.required],
-            description: [null, Validators.required]
+            description: [null, Validators.required],
+            remarks: [null]
         });
     }
 
@@ -36,18 +36,8 @@ export class DayEditorDialog implements OnInit, OnDestroy {
         this.hide();
     }
 
-    addDay() {
-        const tag: Day = {
-            ...this.editorForm.value
-        };
-        this.hide();
-    }
-
     show() {
-        this.isEdit = this.day != null;
-        if (this.isEdit) {
-            this.editorForm.patchValue(this.day);
-        }
+        this.editorForm.patchValue(this.day);
     }
 
     hide() {

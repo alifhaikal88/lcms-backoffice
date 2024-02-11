@@ -32,18 +32,8 @@ export class MaintenanceService {
         return this.http.get<Day>(url);
     }
 
-    saveDay(day: Day): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/days`;
-        return this.http.post<ApplicationSuccess>(url, day);
-    }
-
     updateDay(day: Day): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/days/${day.id}`;
+        const url = `${this.ENDPOINT_API}/days/${day.code}`;
         return this.http.put<ApplicationSuccess>(url, day);
-    }
-
-    removeDay(day: Day): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/days/${day.id}`;
-        return this.http.delete<ApplicationSuccess>(url);
     }
 }

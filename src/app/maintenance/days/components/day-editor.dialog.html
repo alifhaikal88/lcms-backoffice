@@ -4,23 +4,35 @@
           [(visible)]="showDialog"
           [blockScroll]="true"
           [focusOnShow]="false"
-          [header]="isEdit? 'Edit Day' : 'Add Day'"
+          [header]="'Edit Day'"
           [modal]="true"
-          [style]="{width: '720px'}"
+          [style]="{width: '720px',height: '720px'}"
           styleClass="p-fluid">
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">
             <div class="field">
-                <label for="name">Code</label>
-                <input autofocus formControlName="code" id="code" pInputText required type="text"/>
-                <small *ngIf="editorForm.controls['code'].touched && editorForm.controls['code'].invalid"
-                       class="p-error">Code is required.</small>
+                <label for="code">Code</label>
+                <div>{{day.code}}</div>
             </div>
             <div class="field">
-                <label for="name">Description</label>
-                <input autofocus formControlName="description" id="description" pInputText required type="text"/>
-                <small *ngIf="editorForm.controls['description'].touched && editorForm.controls['description'].invalid"
-                       class="p-error">Description is required.</small>
+                <label for="description">Description</label>
+                <input autofocus pInputText required
+                       formControlName="description"
+                       id="description"
+                       type="text"/>
+            </div>
+            <div class="field">
+                <label for="remarks">Remarks</label>
+                <input autofocus pInputText required
+                       formControlName="remarks"
+                       id="remarks"
+                       type="text"/>
+            </div>
+            <div class="field">
+                <label for="remarks">Remarks</label>
+                <lcms-day-type-select
+                    formControlName="dayType">
+                </lcms-day-type-select>
             </div>
         </form>
     </ng-template>
@@ -32,8 +44,8 @@
                 pButton
                 pRipple>
         </button>
-        <button (click)="isEdit? updateDay(): addDay()"
-                [label]="isEdit? 'Update':'Save'"
+        <button (click)="updateDay()"
+                [label]="'Update'"
                 [disabled]="editorForm.invalid"
                 icon="pi pi-check"
                 pButton

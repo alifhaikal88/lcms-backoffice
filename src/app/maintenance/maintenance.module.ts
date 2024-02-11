@@ -10,6 +10,7 @@ import {DayEffects} from "@app/maintenance/days/state/day.effect";
 import {DayCalendarPage} from "@app/maintenance/days/pages/day-calendar.page";
 import {DayEditorDialog} from "@app/maintenance/days/components/day-editor.dialog";
 import {DayTypeSelect} from "@app/maintenance/days/components/day-type.select";
+import {DayTypePipe} from "@app/shared/pipes/day-type.pipe";
 
 @NgModule({
     imports: [
@@ -28,6 +29,7 @@ import {DayTypeSelect} from "@app/maintenance/days/components/day-type.select";
     ],
     exports: [],
     providers: [
+        DayTypePipe,
         MaintenanceService
     ]
 })

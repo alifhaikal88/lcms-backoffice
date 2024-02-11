@@ -6,10 +6,11 @@ import {Router} from '@angular/router';
 import {Day} from '@app/shared/models/day.model';
 import {FormBuilder, FormGroup} from "@angular/forms";
 import {
+    findDayByCodeAction,
     findDaysAction,
     updateDayAction
 } from "@app/maintenance/days/state/day.action";
-import {selectDays} from "@app/maintenance/days/state/day.selector";
+import {selectDay, selectDays} from "@app/maintenance/days/state/day.selector";
 import dayGridPlugin from '@fullcalendar/daygrid';
 import {DayType} from "@app/shared/models/day-type.enum";
 
@@ -19,6 +20,7 @@ import {DayType} from "@app/shared/models/day-type.enum";
 })
 export class DayCalendarPage implements OnInit {
     days$: Observable<Day[]>;
+    day$: Observable<Day>;
     calendarOptions: any;
     selected!: Day;
     display: boolean = false;
@@ -30,6 +32,7 @@ export class DayCalendarPage implements OnInit {
         private confirmationService: ConfirmationService,
         private router: Router) {
         this.days$ = this.store.pipe(select(selectDays));
+        this.day$ = this.store.pipe(select(selectDay));
     }
 
     ngOnInit(): void {
@@ -54,6 +57,7 @@ export class DayCalendarPage implements OnInit {
 
         this.days$.subscribe(days => {
             var events = days.map((day: Day) => ({
+                id: day.code,
                 title: `${day.description} ${day.remarks == null ? '' : day.remarks}`,
                 start: day.calendarDate.toString(),
                 end: day.calendarDate.toString(),
@@ -67,37 +71,12 @@ export class DayCalendarPage implements OnInit {
 
     }
 
-    search() {
-        this.store.dispatch(findDaysAction({
-            month: 1,
-            year: 2024,
-        }));
-    }
-
-    reset() {
-        this.store.dispatch(findDaysAction({
-            month: 1,
-            year: 2024,
-        }));
-    }
-
-    loadDays() {
-        this.store.dispatch(findDaysAction({
-            month: 1,
-            year: 2024,
-        }));
-    }
-
     show(): void {
         this.display = true;
     }
 
     hide(): void {
         this.display = false;
-    }
-
-    add() {
-        this.show();
     }
 
     update(day: Day) {
@@ -108,7 +87,7 @@ export class DayCalendarPage implements OnInit {
     onUpdate(day: Day): void {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
-            header: 'Update State Code',
+            header: 'Update Day',
             accept: () => {
                 this.store.dispatch(updateDayAction(day));
             }
@@ -116,9 +95,14 @@ export class DayCalendarPage implements OnInit {
     }
 
     handleEventClick(args) {
-        // const orderNo = args.event.id;
-        // this.selectedOrderNo = orderNo;
-        // this.showViewer();
+        const dayCode = args.event.id;
+        console.log(dayCode);
+        this.store.dispatch(findDayByCodeAction({
+            code: dayCode,
+        }));
+        this.day$.subscribe(day => {
+            this.update(day);
+        });
     }
 
     getSpecificDate(args) {
@@ -128,11 +112,11 @@ export class DayCalendarPage implements OnInit {
     getColorForDayType(dayType: DayType): string {
         switch (dayType) {
             case DayType.WEEKDAY:
-                return '#1E90FF'; // Example color for weekdays
+                return '#1E90FF';
             case DayType.WEEKEND:
-                return '#FFD700'; // Example color for weekends
+                return '#FFD700';
             case DayType.PUBLIC_HOLIDAY:
-                return '#FF6347'; // Example color for public holidays
+                return '#FF6347';
             default:
                 return '#FFFFFF'; // Default color
         }
