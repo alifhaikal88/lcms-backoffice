@@ -3,6 +3,8 @@ import {ActionReducerMap, createFeatureSelector} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {DayState} from "@app/maintenance/days/state/day.state";
 import {dayReducer} from "@app/maintenance/days/state/day.reducer";
+import {EventState} from "@app/maintenance/events/state/event.state";
+import {eventReducer} from "@app/maintenance/events/state/event.reducer";
 
 export const FEATURE_NAME = 'maintenance';
 export const selectMaintenanceModuleState = createFeatureSelector<MaintenanceModuleState>(
@@ -11,14 +13,12 @@ export const selectMaintenanceModuleState = createFeatureSelector<MaintenanceMod
 
 export interface MaintenanceModuleState {
     dayState: DayState
-    // eventState: EventState
-    // eventCallbackState: EventCallbackState
+    eventState: EventState
 }
 
 export const reducers: ActionReducerMap<MaintenanceModuleState> = {
     dayState: dayReducer,
-    // eventState: EventState
-    // eventCallbackState: EventCallbackState
+    eventState: eventReducer,
 };
 
 

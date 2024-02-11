@@ -3,7 +3,8 @@ import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {environment} from "@app/environments/environment";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
-import {Day, DayResult} from "@app/shared/models/day.model";
+import {Day} from "@app/shared/models/day.model";
+import {Event, EventResult} from "@app/shared/models/event.model";
 
 @Injectable()
 export class MaintenanceService {
@@ -11,6 +12,30 @@ export class MaintenanceService {
     private ENDPOINT_API = `${environment.endpoint}/api/maintenance`;
 
     constructor(public http: HttpClient) {
+    }
+
+    // ============================================================================================
+    // EVENT
+    // ============================================================================================
+
+    findPagedEvents(filter: string, page: number): Observable<EventResult> {
+        const url = `${this.ENDPOINT_API}/events?filter=${filter}&page=${page}`;
+        return this.http.get<EventResult>(url);
+    }
+
+    findEventById(id: number): Observable<Event> {
+        const url = `${this.ENDPOINT_API}/events/${id}`;
+        return this.http.get<Event>(url);
+    }
+
+    findEventByCode(code: string): Observable<Event> {
+        const url = `${this.ENDPOINT_API}/events/${code}`;
+        return this.http.get<Event>(url);
+    }
+
+    updateEvent(event: Event): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/events/${event.code}`;
+        return this.http.put<ApplicationSuccess>(url, event);
     }
 
     // ============================================================================================

@@ -64,11 +64,8 @@ export class DayCalendarPage implements OnInit {
                 backgroundColor: this.getColorForDayType(day.dayType),
 
             }));
-            console.log(events);
             this.calendarOptions = {...this.calendarOptions, ...{events}};
         });
-
-
     }
 
     show(): void {

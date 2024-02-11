@@ -107,6 +107,7 @@ import {ContributorRevisionCategoryPipe} from "@app/shared/pipes/contributor-rev
 import {ContributionRevisionCategoryPipe} from "@app/shared/pipes/contribution-revision-category.pipe";
 import {ContributorAccountStatusPipe} from "@app/shared/pipes/contributor-account-status.pipe";
 import {DayTypePipe} from "@app/shared/pipes/day-type.pipe";
+import {EventTypePipe} from "@app/shared/pipes/event-type.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -223,6 +224,7 @@ const CUSTOM_PIPES: Pipe[] = [
     ContributorRevisionCategoryPipe,
     ContributionRevisionCategoryPipe,
     DayTypePipe,
+    EventTypePipe
 ];
 
 const SHARED_COMPONENTS: any[] = [

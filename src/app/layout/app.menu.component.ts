@@ -275,6 +275,11 @@ export class AppMenuComponent implements OnInit {
                 icon: 'pi pi-fw pi-wrench',
                 items: [
                     {
+                        label: 'Events',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/maintenance/events']
+                    },
+                    {
                         label: 'Modules',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/system/modules']
