@@ -1,0 +1,19 @@
+<div class="grid">
+    <div class="col-12 xl:col-12">
+        <div class="card">
+            <full-calendar [options]="calendarOptions"
+                           (dateClick)="handleEventClick($event)"
+            ></full-calendar>
+        </div>
+    </div>
+
+</div>
+<lcms-day-editor-dialog
+    (onClose)="hide()"
+    (onUpdate)="onUpdate($event)"
+    [day]="selected"
+    [showDialog]="display">
+</lcms-day-editor-dialog>
+
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
+<p-toast></p-toast>

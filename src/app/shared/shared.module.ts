@@ -106,12 +106,7 @@ import {ContributorJournalCategoryPipe} from "@app/shared/pipes/contributor-jour
 import {ContributorRevisionCategoryPipe} from "@app/shared/pipes/contributor-revision-category.pipe";
 import {ContributionRevisionCategoryPipe} from "@app/shared/pipes/contribution-revision-category.pipe";
 import {ContributorAccountStatusPipe} from "@app/shared/pipes/contributor-account-status.pipe";
-
-// FullCalendarModule.registerPlugins([
-//     dayGridPlugin,
-//     timeGridPlugin,
-//     interactionPlugin
-// ]);
+import {DayTypePipe} from "@app/shared/pipes/day-type.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -227,6 +222,7 @@ const CUSTOM_PIPES: Pipe[] = [
     ContributorJournalCategoryPipe,
     ContributorRevisionCategoryPipe,
     ContributionRevisionCategoryPipe,
+    DayTypePipe,
 ];
 
 const SHARED_COMPONENTS: any[] = [

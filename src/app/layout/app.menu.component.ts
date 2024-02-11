@@ -27,9 +27,14 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/registry/contributors']
                     },
                     {
-                        label: 'Kemaskini Caruman',
+                        label: 'Kemaskini Status Pencarum',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributor-revisions']
+                    },
+                    {
+                        label: 'Kemaskini Caruman',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/registry/contribution-revisions']
                     },
                 ]
             },
@@ -240,7 +245,7 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'Calendar',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/maintenance/days']
                     },
                     {
                         label: 'Dormant Accounts',

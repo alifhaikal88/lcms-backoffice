@@ -52,6 +52,11 @@ const routes: Routes = [
                 loadChildren: () => import('./withdrawal/withdrawal.module').then(m => m.WithdrawalModule)
             },
             {
+                path: 'maintenance',
+                data: {breadcrumb: 'Maintenance'},
+                loadChildren: () => import('./maintenance/maintenance.module').then(m => m.MaintenanceModule)
+            },
+            {
                 path: 'profile',
                 data: {breadcrumb: 'User Management'},
                 loadChildren: () => import('./demo/components/profile/profile.module').then(m => m.ProfileModule)
