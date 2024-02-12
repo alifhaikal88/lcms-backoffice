@@ -2,7 +2,7 @@
     <div class="col-12">
         <div class="card">
             <div class="flex align-items-center justify-content-between">
-                <h5>Contributor Journal : {{ contributorJournalTask?.description}} </h5>
+                <h5> {{ contributorJournalTask?.referenceNo}}: {{ contributorJournalTask?.description}} </h5>
                 <div>
                     <p-chip label="{{contributorJournalTask.flowState}}" styleClass="status-chip-approved mr-2"></p-chip>
                     <p-button
@@ -27,6 +27,18 @@
             <p-divider></p-divider>
             <div class="formgrid grid">
                 <div class="field col-4">
+                    <label class="text-gray-500">Month</label>
+                    <p>{{ contributorJournalTask.document.month }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Year</label>
+                    <p>{{ contributorJournalTask.document.year }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Category</label>
+                    <p>{{ contributorJournalTask.document.journalCategory | contributorJournalCategoryPipe }}</p>
+                </div>
+                <div class="field col-4">
                     <label class="text-gray-500">Description</label>
                     <p>{{ contributorJournalTask.document.description }}</p>
                 </div>
@@ -46,7 +58,7 @@
                     dataKey="id">
                     <ng-template pTemplate="caption">
                         <div class="flex align-items-center justify-content-between">
-                            <h5 class="m-0">Parts</h5>
+                            <h5>Entries</h5>
                             <button (click)="addEntry()"
                             icon="pi pi-plus"
                             label="Add"
@@ -55,24 +67,27 @@
                     </ng-template>
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="col-4 text-left">Part</th>
-                            <th class="col-4 text-left">Store</th>
-                            <th class="col-2 text-right">Quantity</th>
+                            <th class="col-3 text-left">Contributor</th>
+                            <th class="col-3 text-left">Code</th>
+                            <th class="col-2 text-right">Employee</th>
+                            <th class="col-2 text-right">Employer</th>
                             <th class="col-2 text-center">Action</th>
                         </tr>
                     </ng-template>
                     <ng-template let-rowData pTemplate="body">
                         <tr>
                             <td class="text-left">
-                                {{  rowData?.part?.partNo }} {{ rowData?.part?.description }}
+                                {{  rowData?.contributor?.armyNo }} {{ rowData?.contributor?.name }}
                             </td>
                             <td class="text-left">
-                                {{  rowData?.store?.storeNo }} {{ rowData?.store?.description }}
+                                {{  rowData?.contributionCode?.code }} {{ rowData?.contributionCode?.description }}
                             </td>
                             <td class="text-right">
-                                {{ rowData?.quantity }}
+                                {{  rowData?.employeeAmount}}
                             </td>
-
+                            <td class="text-right">
+                                {{  rowData?.employerAmount}}
+                            </td>
                             <td class="text-center">
                                 <p-button pRipple
                                           class="ml-1"
@@ -92,6 +107,7 @@
                     </ng-template>
                 </p-table>
             </p-tabPanel>
+            <p-tabPanel header="SPBL Journal"></p-tabPanel>
         </p-tabView>
     </div>
 </div>
@@ -113,10 +129,10 @@
 </lcms-contributor-journal-editor-dialog>
 
 <lcms-contributor-journal-entry-editor-dialog
-    (add)="onAddEntry($event)"
-    (delete)="onDeleteEntry($event)"
+    (onAdd)="onAddEntry($event)"
+    (onDelete)="onDeleteEntry($event)"
     (hideDialog)="hideEntryEditor()"
-    (update)="onUpdateEntry($event)"
+    (onUpdate)="onUpdateEntry($event)"
     [contributorJournal]="contributorJournalTask.document"
     [contributorJournalEntry]="selectedEntry"
     [showDialog]="displayEntryEditorDialog">

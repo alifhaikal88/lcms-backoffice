@@ -18,16 +18,17 @@ export class ContributorJournalEntryEditorDialog implements OnInit, OnDestroy {
     @Input() showDialog: boolean = false;
     @Input() contributorJournal!: ContributorJournal;
     @Input() contributorJournalEntry!: ContributorJournalEntry | null;
-    @Output() add: EventEmitter<ContributorJournalEntry> = new EventEmitter<ContributorJournalEntry>();
-    @Output() update: EventEmitter<ContributorJournalEntry> = new EventEmitter<ContributorJournalEntry>();
-    @Output() delete: EventEmitter<ContributorJournalEntry> = new EventEmitter<ContributorJournalEntry>();
+    @Output() onAdd: EventEmitter<ContributorJournalEntry> = new EventEmitter<ContributorJournalEntry>();
+    @Output() onUpdate: EventEmitter<ContributorJournalEntry> = new EventEmitter<ContributorJournalEntry>();
+    @Output() onDelete: EventEmitter<ContributorJournalEntry> = new EventEmitter<ContributorJournalEntry>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
         this.editorForm = this.fb.group({
-            debit: [null, Validators.required],
-            credit: [null, Validators.required],
-            contributionCode: [0.00, Validators.required],
+            contributor: [null, Validators.required],
+            contributionCode: [null, Validators.required],
+            employeeAmount: [null, Validators.required],
+            employerAmount: [null, Validators.required],
         });
     }
 
@@ -39,7 +40,7 @@ export class ContributorJournalEntryEditorDialog implements OnInit, OnDestroy {
             ...this.contributorJournalEntry,
             ...this.editorForm.value
         };
-        this.update.emit(value);
+        this.onUpdate.emit(value);
         this.hide();
     }
 
@@ -47,7 +48,7 @@ export class ContributorJournalEntryEditorDialog implements OnInit, OnDestroy {
         const tag: ContributorJournalEntry = {
             ...this.editorForm.value
         };
-        this.add.emit(tag);
+        this.onAdd.emit(tag);
         this.hide();
     }
 
@@ -74,8 +75,8 @@ export class ContributorJournalEntryEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.add.unsubscribe();
-        this.update.unsubscribe();
-        this.delete.unsubscribe();
+        this.onAdd.unsubscribe();
+        this.onUpdate.unsubscribe();
+        this.onDelete.unsubscribe();
     }
 }

@@ -184,7 +184,7 @@ export class RegistryService {
     }
 
     findContributionCodes(filter: string): Observable<ContributionCode[]> {
-        const url = `${this.ENDPOINT_API}/contribution-codes?filter=${filter}`;
+        const url = `${this.ENDPOINT_API}/contribution-codes?filter=${filter}&page=1`;
         return this.http.get<ContributionCode[]>(url);
     }
 
@@ -210,6 +210,11 @@ export class RegistryService {
     findPagedContributors(filter: string, page: number): Observable<ContributorResult> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributors?filter=${filter}&page=${page}`);
         return this.http.get<ContributorResult>(url);
+    }
+
+    lookupContributors(filter: string): Observable<Contributor[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributors/lookup?filter=${filter}`);
+        return this.http.get<Contributor[]>(url);
     }
 
     findContributorById(id: number): Observable<Contributor> {

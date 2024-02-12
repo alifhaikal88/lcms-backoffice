@@ -35,8 +35,8 @@ export class ContributionCodeAutocomplete implements OnInit, OnDestroy {
         this.store.pipe(
             untilDestroyed(this),
             select(selectContributionCodes))
-            .subscribe((ContributionCodes: ContributionCode[]) => {
-                this.options = ContributionCodes;
+            .subscribe((codes: ContributionCode[]) => {
+                this.options = codes;
             });
     }
 

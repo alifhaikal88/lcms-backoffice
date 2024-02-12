@@ -203,7 +203,8 @@ export class ContributorJournalEffects {
             switchMap(action => this.registryService.startContributorJournalTask(action)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['maintenance/contributor-journals/assigned', success.result]);
+                        this.router.navigate(['registry/contributor-journals/inbox/assigned']);
+                        // this.router.navigate(['registry/contributor-journals/inbox/assigned', success.result]);
                         return startContributorJournalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -224,7 +225,7 @@ export class ContributorJournalEffects {
             switchMap(action => this.registryService.completeContributorJournalTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['maintenance/contributor-journals/assigned']);
+                        this.router.navigate(['registry/contributor-journals/inbox/assigned']);
                         return completeContributorJournalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

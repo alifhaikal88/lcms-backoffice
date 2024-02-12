@@ -39,6 +39,7 @@ export interface ContributorJournalRecordSummaryResult {
 
 export interface ContributorJournalTaskSummary extends Task {
     document: ContributorJournal;
+    referenceNo: string;
     description: string;
     month:number;
     year:number;

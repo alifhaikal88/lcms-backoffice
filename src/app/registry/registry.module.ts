@@ -13,12 +13,11 @@ import {ContributorJournalEntryEditorDialog} from "@app/registry/contributor-jou
 import {ContributorJournalDraftPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-draft.page";
 import {ContributorJournalPooledTaskPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-pooled-task.page";
 import {ContributorJournalAssignedTaskPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-assigned-task.page";
-import {ContributorJournalTaskNewPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task-new.page";
+import {ContributorJournalStarterPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-starter.page";
 import {ContributorJournalEditorDialog} from "@app/registry/contributor-journals/components/contributor-journal-editor.dialog";
 import {ContributorJournalTaskDetailPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task-detail.page";
 import {ContributorJournalRecordDetailPage} from "@app/registry/contributor-journals/pages/contributor-journal-record-detail.page";
-import {ContributorJournalNewPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-new.page";
-import {ContributorJournalWorkflowPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-workflow.page";
+import {ContributorJournalTaskPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task.page";
 import {RegistryRoutingModule} from "@app/registry/registry.route";
 import {ContributorJournalSidebar} from "@app/registry/contributor-journals/components/contributor-journal.sidebar";
 import {ContributorJournalEffects} from "@app/registry/contributor-journals/store/contributor-journal.effect";
@@ -74,6 +73,9 @@ import {ContributionRevisionPage} from "@app/registry/contribution-revisions/pag
 import {
     ContributorJournalDrafterDialog
 } from "@app/registry/contributor-journals/components/contributor-journal-drafter.dialog";
+import {ContributorJournalWorkflowPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-workflow.page";
+import {ContributorJournalCategoryPipe} from "@app/shared/pipes/contributor-journal-category.pipe";
+import {ContributorLookup} from "@app/registry/contributors/components/contributor.lookup";
 
 @NgModule({
     imports: [
@@ -101,28 +103,33 @@ import {
         PositionCodeAutocomplete,
         PositionCodeListPage,
         PositionCodeEditorDialog,
+        //contributor code
         ContributionCodeAutocomplete,
         ContributionCodeListPage,
         ContributionCodeLookup,
         ContributionCodeEditorDialog,
+        //contributor
+        ContributorLookup,
         ContributorListPage,
         ContributorDetailPage,
+        //contributor journal
         ContributorJournalCategorySelect,
-        ContributorJournalInboxPage,
         ContributorJournalSidebar,
+        ContributorJournalInboxPage,
+        ContributorJournalWorkflowPage,
         ContributorJournalDrafterDialog,
         ContributorJournalPage,
-        ContributorJournalNewPage,
         ContributorJournalAssignedTaskPage,
         ContributorJournalPooledTaskPage,
         ContributorJournalArchivedRecordPage,
-        ContributorJournalTaskNewPage,
+        ContributorJournalStarterPage,
         ContributorJournalDraftPage,
         ContributorJournalTaskDetailPage,
-        ContributorJournalWorkflowPage,
+        ContributorJournalTaskPage,
         ContributorJournalRecordDetailPage,
         ContributorJournalEditorDialog,
         ContributorJournalEntryEditorDialog,
+        //contributor revision
         ContributorRevisionCategorySelect,
         ContributorRevisionInboxPage,
         ContributorRevisionSidebar,
@@ -137,6 +144,7 @@ import {
         ContributorRevisionWorkflowPage,
         ContributorRevisionRecordDetailPage,
         ContributorRevisionEditorDialog,
+        //contribution revision
         ContributionRevisionCategorySelect,
         ContributionRevisionInboxPage,
         ContributionRevisionSidebar,
@@ -154,6 +162,7 @@ import {
     ],
     exports: [],
     providers: [
+        ContributorJournalCategoryPipe,
         RegistryService
     ]
 })

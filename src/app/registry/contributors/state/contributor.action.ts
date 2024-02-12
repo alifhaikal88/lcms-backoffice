@@ -6,6 +6,9 @@ import {Contributor, ContributorResult} from "@app/shared/models/contributor.mod
 export const FIND_PAGED_CONTRIBUTORS = '[Contributor] Find Paged Contributors';
 export const FIND_PAGED_CONTRIBUTORS_SUCCESS = '[Contributor] Find Paged Contributors Success';
 export const FIND_PAGED_CONTRIBUTORS_ERROR = '[Contributor] Find Paged Contributors Error';
+export const LOOKUP_CONTRIBUTORS = '[Contributor] Lookup Paged Contributors';
+export const LOOKUP_CONTRIBUTORS_SUCCESS = '[Contributor] Lookup Paged Contributors Success';
+export const LOOKUP_CONTRIBUTORS_ERROR = '[Contributor] Lookup Paged Contributors Error';
 export const FIND_CONTRIBUTOR_BY_ID = '[Contributor] Find Contributor By Id ';
 export const FIND_CONTRIBUTOR_BY_ID_SUCCESS = '[Contributor] Find Contributor By Id Success';
 export const FIND_CONTRIBUTOR_BY_ID_ERROR = '[Contributor] Find Contributor By Id Error';
@@ -32,6 +35,17 @@ export const findPagedContributorsSuccessAction = createAction(
 
 export const findPagedContributorsErrorAction = createAction(
     FIND_PAGED_CONTRIBUTORS_ERROR,
+    props<ApplicationError>());
+export const lookupContributorsAction = createAction(
+    LOOKUP_CONTRIBUTORS,
+    props<{ filter: string }>());
+
+export const lookupContributorsSuccessAction = createAction(
+    LOOKUP_CONTRIBUTORS_SUCCESS,
+    props<{ choices: Contributor[] }>());
+
+export const lookupContributorsErrorAction = createAction(
+    LOOKUP_CONTRIBUTORS_ERROR,
     props<ApplicationError>());
 
 export const findContributorByIdAction = createAction(

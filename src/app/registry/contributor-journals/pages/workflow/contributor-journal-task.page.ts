@@ -9,7 +9,6 @@ import {
     ViewContainerRef
 } from '@angular/core';
 import {FlowState} from '@app/shared/models/flow-state.enum';
-import {ContributorJournalNewPage} from '@app/registry/contributor-journals/pages/workflow/contributor-journal-new.page';
 import {ContributorJournalDraftPage} from '@app/registry/contributor-journals/pages/workflow/contributor-journal-draft.page';
 import {Store} from '@ngrx/store';
 import {ContributorJournalTaskSummary} from '@app/shared/models/contributor-journal.model';
@@ -21,9 +20,9 @@ import {
 
 @Component({
     selector: 'lcms-contributor-journal-workflow-page',
-    templateUrl: './contributor-journal-workflow.page.html'
+    templateUrl: './contributor-journal-task.page.html'
 })
-export class ContributorJournalWorkflowPage implements OnDestroy, OnChanges {
+export class ContributorJournalTaskPage implements OnDestroy, OnChanges {
 
     @ViewChild('taskPanel', {read: ViewContainerRef}) taskPanel!: ViewContainerRef;
     @Input() contributorJournalTask!: ContributorJournalTaskSummary | null;
@@ -53,9 +52,7 @@ export class ContributorJournalWorkflowPage implements OnDestroy, OnChanges {
                 // this.store.dispatch(loadContributorJournalAction(this.ContributorJournalTask.document));
             }
         } else {
-            if (this.contributorJournalTask?.flowState === FlowState.NEW) {
-                this.componentRef = this.viewContainerRef.createComponent(ContributorJournalNewPage);
-            } else if (this.contributorJournalTask?.flowState === FlowState.DRAFTED) {
+             if (this.contributorJournalTask?.flowState === FlowState.DRAFTED) {
                 this.componentRef = this.viewContainerRef.createComponent(ContributorJournalDraftPage);
             }
             this.componentRef.instance.contributorJournalTask = this.contributorJournalTask;
@@ -63,7 +60,6 @@ export class ContributorJournalWorkflowPage implements OnDestroy, OnChanges {
                 this.store.dispatch(loadContributorJournalAction(this.contributorJournalTask.document));
             }
         }
-
     }
 
     ngOnDestroy() {

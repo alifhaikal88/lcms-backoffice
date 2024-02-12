@@ -12,19 +12,33 @@
         <form [formGroup]="editorForm">
             <div class="formgrid grid">
                 <div class="field col-12">
-                    <label for="debit">Debit</label>
+                    <label for="contributor">Contributor</label>
+                    <lcms-contributor-lookup
+                        id="contributor"
+                       formControlName="contributor">
+                    </lcms-contributor-lookup>
+                </div>
+                <div class="field col-12">
+                    <label for="contributionCode">Contribution Code</label>
+                    <lcms-contribution-code-autocomplete
+                        id="contributionCode"
+                       formControlName="contributionCode">
+                    </lcms-contribution-code-autocomplete>
+                </div>
+                <div class="field col-12">
+                    <label for="employeeAmount">EmployeeAmount</label>
                     <p-inputNumber autofocus
-                        formControlName="debit"
-                        id="debit"
+                        formControlName="employeeAmount"
+                        id="employeeAmount"
                         [minFractionDigits]="2"
                         [maxFractionDigits]="2">
                     </p-inputNumber>
                 </div>
                 <div class="field col-12">
-                    <label for="credit">Credit</label>
+                    <label for="employerAmount">EmployerAmount</label>
                     <p-inputNumber autofocus
-                        formControlName="credit"
-                        id="credit"
+                        formControlName="employerAmount"
+                        id="employerAmount"
                         [minFractionDigits]="2"
                         [maxFractionDigits]="2">
                     </p-inputNumber>
