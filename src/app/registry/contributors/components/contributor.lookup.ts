@@ -42,6 +42,7 @@ export class ContributorLookup implements ControlValueAccessor, OnInit, OnChange
     control: FormControl = new FormControl();
     filterCtl: FormControl = new FormControl();
     contributor: Contributor | null = null;
+    private onChange: (value: Contributor) => void;
 
     constructor(private store: Store<any>) {
         this.contributors$ = this.store.pipe(select(selectContributorChoices));
@@ -65,7 +66,6 @@ export class ContributorLookup implements ControlValueAccessor, OnInit, OnChange
 
         if (this.contributor !== contributor) {
             this.contributor = contributor;
-            // this.onChange(contributor);
             if (contributor) {
                 this.control.setValue(contributor.armyNo + ' - ' + contributor.name);
             }
@@ -73,9 +73,8 @@ export class ContributorLookup implements ControlValueAccessor, OnInit, OnChange
     }
 
     registerOnChange(fn: any): void {
-        // this.onChange = (val: Contributor) => {};
+        this.onChange = fn;
     }
-
     registerOnTouched(fn: any): void {
     }
 
@@ -85,6 +84,9 @@ export class ContributorLookup implements ControlValueAccessor, OnInit, OnChange
     doSelect(contributor: Contributor) {
         this.onSelect.emit(contributor);
         this.writeValue(contributor);
+        if(this.onChange) {
+            this.onChange(contributor);
+        }
         this.hideDialog();
     }
 

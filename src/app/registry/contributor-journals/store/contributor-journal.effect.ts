@@ -55,6 +55,18 @@ import {
     updateContributorJournalEntryErrorAction,
     updateContributorJournalEntrySuccessAction,
     updateContributorJournalSuccessAction,
+    findContributorJournalTransactionsAction,
+    findContributorJournalTransactionsSuccessAction,
+    findContributorJournalTransactionsErrorAction,
+    addContributorJournalTransactionAction,
+    addContributorJournalTransactionSuccessAction,
+    addContributorJournalTransactionErrorAction,
+    updateContributorJournalTransactionAction,
+    updateContributorJournalTransactionErrorAction,
+    updateContributorJournalTransactionSuccessAction,
+    deleteContributorJournalTransactionAction,
+    deleteContributorJournalTransactionSuccessAction,
+    deleteContributorJournalTransactionErrorAction,
 } from '@app/registry/contributor-journals/store/contributor-journal.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
@@ -383,7 +395,7 @@ export class ContributorJournalEffects {
     addContributorJournalEntry$ = createEffect(() =>
         this.action$.pipe(
             ofType(addContributorJournalEntryAction),
-            switchMap(action => this.registryService.addContributorJournalEntry(action.contributorJournal, action.entry)
+            switchMap(action => this.registryService.addContributorJournalEntry(action.journal, action.entry)
                 .pipe(
                     map(success => addContributorJournalEntrySuccessAction(success)),
                     catchError(error => of(addContributorJournalEntryErrorAction(error)))
@@ -398,7 +410,7 @@ export class ContributorJournalEffects {
     updateContributorJournalEntry$ = createEffect(() =>
         this.action$.pipe(
             ofType(updateContributorJournalEntryAction),
-            switchMap(action => this.registryService.updateContributorJournalEntry(action.contributorJournal, action.entry)
+            switchMap(action => this.registryService.updateContributorJournalEntry(action.journal, action.entry)
                 .pipe(
                     map(success => updateContributorJournalEntrySuccessAction(success)),
                     catchError(error => of(updateContributorJournalEntryErrorAction(error)))
@@ -413,10 +425,66 @@ export class ContributorJournalEffects {
     deleteContributorJournalEntry$ = createEffect(() =>
         this.action$.pipe(
             ofType(deleteContributorJournalEntryAction),
-            switchMap(action => this.registryService.deleteContributorJournalEntry(action.contributorJournal, action.entry)
+            switchMap(action => this.registryService.deleteContributorJournalEntry(action.journal, action.entry)
                 .pipe(
                     map(success => deleteContributorJournalEntrySuccessAction(success)),
                     catchError(error => of(deleteContributorJournalEntryErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributorJournal))),
+            concatMap(([action, journal]: [TypedAction<any>, ContributorJournal]) => [
+                findContributorJournalByReferenceNoAction({referenceNo: journal.referenceNo})
+            ])
+        ));
+    // transactions
+
+    findContributorJournalTransactions$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributorJournalTransactionsAction),
+            switchMap(journal => this.registryService.findContributorJournalTransactions(journal)
+                .pipe(
+                    map((result) => findContributorJournalTransactionsSuccessAction({transactions: result})),
+                    catchError(error => of(findContributorJournalTransactionsErrorAction(error))))),
+        ));
+
+
+    addContributorJournalTransaction$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(addContributorJournalTransactionAction),
+            switchMap(action => this.registryService.addContributorJournalTransaction(action.journal, action.transaction)
+                .pipe(
+                    map(success => addContributorJournalTransactionSuccessAction(success)),
+                    catchError(error => of(addContributorJournalTransactionErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributorJournal))),
+            concatMap(([action, journal]: [TypedAction<any>, ContributorJournal]) => [
+                findContributorJournalByReferenceNoAction({referenceNo: journal.referenceNo})
+            ])
+        ));
+
+    updateContributorJournalTransaction$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(updateContributorJournalTransactionAction),
+            switchMap(action => this.registryService.updateContributorJournalTransaction(action.journal, action.transaction)
+                .pipe(
+                    map(success => updateContributorJournalTransactionSuccessAction(success)),
+                    catchError(error => of(updateContributorJournalTransactionErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributorJournal))),
+            concatMap(([action, journal]: [TypedAction<any>, ContributorJournal]) => [
+                findContributorJournalByReferenceNoAction({referenceNo: journal.referenceNo})
+            ])
+        ));
+
+    deleteContributorJournalTransaction$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(deleteContributorJournalTransactionAction),
+            switchMap(action => this.registryService.deleteContributorJournalTransaction(action.journal, action.transaction)
+                .pipe(
+                    map(success => deleteContributorJournalTransactionSuccessAction(success)),
+                    catchError(error => of(deleteContributorJournalTransactionErrorAction(error)))
                 )
             ),
             withLatestFrom(this.store.pipe(select(selectContributorJournal))),

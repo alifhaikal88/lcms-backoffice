@@ -5,7 +5,7 @@ import {
     ElementRef,
     Input,
     OnDestroy,
-    OnInit,
+    OnInit, SimpleChange,
     ViewChild
 } from '@angular/core';
 import {Observable} from 'rxjs';
@@ -26,11 +26,20 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
     addContributorJournalEntryAction,
-    deleteContributorJournalEntryAction,
+    deleteContributorJournalEntryAction, findContributorJournalEntriesAction,
     updateContributorJournalAction,
     updateContributorJournalEntryAction
 } from '@app/registry/contributor-journals/store/contributor-journal.action';
 import {ContributorJournalEntry} from '@app/shared/models/contributor-journal-entry.model';
+import {selectContributorChoices} from "@app/registry/contributors/state/contributor.selector";
+import {
+    selectContributorJournalEntries,
+    selectContributorJournalTransactions
+} from "@app/registry/contributor-journals/store/contributor-journal.selector";
+import {findGroupByIdAction} from "@app/identity/groups/state/group.action";
+import {selectGroup} from "@app/identity/groups/state/group.selector";
+import {filter} from "rxjs/operators";
+import {ContributorJournalTransaction} from "@app/shared/models/contributor-journal-transaction.model";
 
 @UntilDestroy()
 @Component({
@@ -43,8 +52,8 @@ export class ContributorJournalPage implements OnInit, OnDestroy, AfterViewInit 
     totalAmount = 0;
     contributorJournal$!: Observable<ContributorJournal>;
     contributorJournal: ContributorJournal | null;
-
     contributorJournalEntries$!: Observable<ContributorJournalEntry[]>;
+    contributorJournalTransactions$!: Observable<ContributorJournalTransaction[]>;
     displayEditorDialog = false;
     displayEntryEditorDialog = false;
     displayAboutDialog = false;
@@ -70,6 +79,8 @@ export class ContributorJournalPage implements OnInit, OnDestroy, AfterViewInit 
             requestedDate: [null],
         });
         this.contributorJournal = null;
+        this.contributorJournalEntries$ = this.store.pipe(select(selectContributorJournalEntries));
+        this.contributorJournalTransactions$ = this.store.pipe(select(selectContributorJournalTransactions));
     }
 
     ngOnInit() {
@@ -170,11 +181,11 @@ export class ContributorJournalPage implements OnInit, OnDestroy, AfterViewInit 
     }
 
     onAddEntry(entry: ContributorJournalEntry): void {
-        //this.store.dispatch(addContributorJournalEntryAction({ContributorJournal: this.ContributorJournal, entry}));
+        this.store.dispatch(addContributorJournalEntryAction({journal: this.contributorJournal, entry: entry}));
     }
 
     onUpdateEntry(entry: ContributorJournalEntry): void {
-        //this.store.dispatch(updateContributorJournalEntryAction({ContributorJournal: this.ContributorJournal, entry}));
+        this.store.dispatch(updateContributorJournalEntryAction({journal: this.contributorJournal, entry: entry}));
     }
 
     onDeleteEntry(entry: ContributorJournalEntry): void {
@@ -183,7 +194,7 @@ export class ContributorJournalPage implements OnInit, OnDestroy, AfterViewInit 
             header: 'Delete entry',
             accept: () => {
                 this.store.dispatch(deleteContributorJournalEntryAction({
-                    contributorJournal: this.contributorJournal || initContributorJournal,
+                    journal: this.contributorJournal,
                     entry
                 }));
                 this.hideEntryEditor();
@@ -196,7 +207,7 @@ export class ContributorJournalPage implements OnInit, OnDestroy, AfterViewInit 
     }
 
     back() {
-        this.router.navigate(['registry/contributor-journals/assigned']);
+        this.router.navigate(['registry/contributor-journals/inbox/assigned']);
     }
 
     ngAfterViewInit() {

@@ -1,8 +1,8 @@
 import {ContributionCode} from "@app/shared/models/contribution-code.model";
 import {Contributor} from "@app/shared/models/contributor.model";
+import {MetaObject} from "@app/shared/models/meta-object.model";
 
-export interface ContributorJournalEntry {
-    id: number;
+export interface ContributorJournalEntry extends MetaObject{
     employeeAmount: number;
     employerAmount: number;
     contributionCode: ContributionCode | null;

@@ -5,3 +5,4 @@ export const selectContributionCodeState = createSelector(selectRegistryModuleSt
 export const selectContributionCodeResult = createSelector(selectContributionCodeState, state => state.contributionCodeResult);
 export const selectContributionCodes = createSelector(selectContributionCodeState, state => state.contributionCodes);
 export const selectContributionCode = createSelector(selectContributionCodeState, state => state.contributionCode);
+export const selectContributionCodeChoices = createSelector(selectContributionCodeState, state => state.contributionCodeChoices);

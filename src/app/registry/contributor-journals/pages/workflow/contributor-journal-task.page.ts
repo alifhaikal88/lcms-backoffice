@@ -52,13 +52,15 @@ export class ContributorJournalTaskPage implements OnDestroy, OnChanges {
                 // this.store.dispatch(loadContributorJournalAction(this.ContributorJournalTask.document));
             }
         } else {
+            console.log(this.contributorJournalTask?.flowState)
              if (this.contributorJournalTask?.flowState === FlowState.DRAFTED) {
+                 console.log(this.contributorJournalTask);
                 this.componentRef = this.viewContainerRef.createComponent(ContributorJournalDraftPage);
             }
             this.componentRef.instance.contributorJournalTask = this.contributorJournalTask;
-            if(this.contributorJournalTask?.document){
+            // if(!this.contributorJournalTask?.document){
                 this.store.dispatch(loadContributorJournalAction(this.contributorJournalTask.document));
-            }
+            // }
         }
     }
 

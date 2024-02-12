@@ -35,6 +35,7 @@ import {
     ContributionRevisionTaskSummaryResult
 } from "@app/shared/models/contribution-revision.model";
 import {ContributorJournalDrafter} from "@app/shared/models/contributor-journal-drafter.model";
+import {ContributorJournalTransaction} from "@app/shared/models/contributor-journal-transaction.model";
 
 @Injectable()
 export class RegistryService {
@@ -183,8 +184,8 @@ export class RegistryService {
         return this.http.get<ContributionCode>(url);
     }
 
-    findContributionCodes(filter: string): Observable<ContributionCode[]> {
-        const url = `${this.ENDPOINT_API}/contribution-codes?filter=${filter}&page=1`;
+    lookupContributionCodes(filter: string): Observable<ContributionCode[]> {
+        const url = `${this.ENDPOINT_API}/contribution-codes/lookup?filter=${filter}`;
         return this.http.get<ContributionCode[]>(url);
     }
 
@@ -370,22 +371,43 @@ export class RegistryService {
 
     //  entry
     findContributorJournalEntries(journal: ContributorJournal): Observable<ContributorJournalEntry[]> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-entrys`;
+        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-entries`;
         return this.http.get<ContributorJournalEntry[]>(url);
     }
 
     addContributorJournalEntry(journal: ContributorJournal, entry: ContributorJournalEntry): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-entrys`;
+        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-entries`;
         return this.http.post<ApplicationSuccess>(url, entry);
     }
 
     updateContributorJournalEntry(journal: ContributorJournal, entry: ContributorJournalEntry): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-entrys/${entry.id}`;
+        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-entries/${entry.id}`;
         return this.http.put<ApplicationSuccess>(url, entry);
     }
 
     deleteContributorJournalEntry(journal: ContributorJournal, entry: ContributorJournalEntry): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-entrys/${entry.id}`;
+        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-entries/${entry.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    //  transaction
+    findContributorJournalTransactions(journal: ContributorJournal): Observable<ContributorJournalTransaction[]> {
+        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-transactions`;
+        return this.http.get<ContributorJournalTransaction[]>(url);
+    }
+
+    addContributorJournalTransaction(journal: ContributorJournal, transaction: ContributorJournalTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-transactions`;
+        return this.http.post<ApplicationSuccess>(url, transaction);
+    }
+
+    updateContributorJournalTransaction(journal: ContributorJournal, transaction: ContributorJournalTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-transactions/${transaction.id}`;
+        return this.http.put<ApplicationSuccess>(url, transaction);
+    }
+
+    deleteContributorJournalTransaction(journal: ContributorJournal, transaction: ContributorJournalTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-transactions/${transaction.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 
