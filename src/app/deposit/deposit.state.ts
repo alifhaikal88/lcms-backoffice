@@ -5,6 +5,12 @@ import {contributionReducer} from "@app/deposit/contributions/state/contribution
 import {ContributionState} from "@app/deposit/contributions/state/contribution.state";
 import {ContributionChannelState} from "@app/deposit/contribution-channels/state/contribution-channel.state";
 import {contributionChannelReducer} from "@app/deposit/contribution-channels/state/contribution-channel.reducer";
+import {
+    ContributionChannelProcessorState
+} from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.state";
+import {
+    contributionChannelProcessorReducer
+} from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.reducer";
 
 export const FEATURE_NAME = 'deposit';
 export const selectDepositModuleState = createFeatureSelector<DepositModuleState>(
@@ -12,12 +18,14 @@ export const selectDepositModuleState = createFeatureSelector<DepositModuleState
 );
 
 export interface DepositModuleState {
-    contributionState: ContributionState
-    contributionChannelState: ContributionChannelState
+    contributionState: ContributionState;
+    contributionChannelState: ContributionChannelState;
+    contributionChannelProcessorState: ContributionChannelProcessorState;
 }
 
 export const reducers: ActionReducerMap<DepositModuleState> = {
     contributionState: contributionReducer,
+    contributionChannelProcessorState:contributionChannelProcessorReducer,
     contributionChannelState: contributionChannelReducer,
 };
 
