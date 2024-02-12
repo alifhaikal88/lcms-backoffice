@@ -13,6 +13,8 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {ContributorJournalEntry} from '@app/shared/models/contributor-journal-entry.model';
+import {ContributionJournalDrafter} from "@app/shared/models/contribution-journal-drafter.model";
+import {ContributorJournalDrafter} from "@app/shared/models/contributor-journal-drafter.model";
 
 export const FIND_ASSIGNED_CONTRIBUTOR_JOURNALS = '[ContributorJournal] Find Assigned ContributorJournals';
 export const FIND_ASSIGNED_CONTRIBUTOR_JOURNALS_SUCCESS = '[ContributorJournal] Find Assigned ContributorJournals Success';
@@ -255,7 +257,7 @@ export const cancelContributorJournalTaskErrorAction = createAction(
 
 export const startContributorJournalTaskAction = createAction(
     START_CONTRIBUTOR_JOURNAL_TASK,
-    props<ContributorJournal>());
+    props<ContributorJournalDrafter>());
 
 export const startContributorJournalTaskSuccessAction = createAction(
     START_CONTRIBUTOR_JOURNAL_TASK_SUCCESS,

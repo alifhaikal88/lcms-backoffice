@@ -71,6 +71,9 @@ import {ContributionRevisionWorkflowPage} from "@app/registry/contribution-revis
 import {ContributionRevisionTaskNewPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-task-new.page";
 import {ContributionRevisionCategorySelect} from "@app/registry/contribution-revisions/components/contribution-revision-category.select";
 import {ContributionRevisionPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision.page";
+import {
+    ContributorJournalDrafterDialog
+} from "@app/registry/contributor-journals/components/contributor-journal-drafter.dialog";
 
 @NgModule({
     imports: [
@@ -107,6 +110,7 @@ import {ContributionRevisionPage} from "@app/registry/contribution-revisions/pag
         ContributorJournalCategorySelect,
         ContributorJournalInboxPage,
         ContributorJournalSidebar,
+        ContributorJournalDrafterDialog,
         ContributorJournalPage,
         ContributorJournalNewPage,
         ContributorJournalAssignedTaskPage,

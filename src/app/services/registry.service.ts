@@ -34,6 +34,7 @@ import {
     ContributionRevisionTaskSummary,
     ContributionRevisionTaskSummaryResult
 } from "@app/shared/models/contribution-revision.model";
+import {ContributorJournalDrafter} from "@app/shared/models/contributor-journal-drafter.model";
 
 @Injectable()
 export class RegistryService {
@@ -317,9 +318,9 @@ export class RegistryService {
         return this.http.get<ContributorJournalResult>(url);
     }
 
-    startContributorJournalTask(journal: ContributorJournal): Observable<ApplicationSuccess> {
+    startContributorJournalTask(drafter: ContributorJournalDrafter): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributor-journals/start-task`;
-        return this.http.post<ApplicationSuccess>(url, journal);
+        return this.http.post<ApplicationSuccess>(url, drafter);
     }
 
     completeContributorJournalTask(taskId: string): Observable<ApplicationSuccess> {
