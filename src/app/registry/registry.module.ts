@@ -130,7 +130,8 @@ import {ContributorRevisionTypeSelect} from "@app/registry/contributor-revisions
         ContributorJournalEditorDialog,
         ContributorJournalEntryEditorDialog,
         //contributor revision
-        ContributorRevisionCategorySelect,
+        ContributorRevisionTypeSelec
+        ,
         ContributorRevisionTypeSelect,
         ContributorRevisionInboxPage,
         ContributorRevisionSidebar,

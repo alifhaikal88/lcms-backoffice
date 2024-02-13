@@ -2,8 +2,7 @@ import {Action, createReducer, on} from '@ngrx/store';
 import {
     findPagedContributorsSuccessAction,
     findContributorByIdSuccessAction,
-    findContributorByUuidSuccessAction,
-    findContributorBeneficiariesSuccessAction
+    findContributorBeneficiariesSuccessAction,
     findPagedContributorsSuccessAction,
     findContributorByIdSuccessAction,
     findContributorByUuidSuccessAction,
