@@ -2,6 +2,7 @@ import {createAction, props} from '@ngrx/store';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {Contributor, ContributorResult} from "@app/shared/models/contributor.model";
+import {ContributorBeneficiary} from "@app/shared/models/contributor-beneficiary.model";
 
 export const FIND_PAGED_CONTRIBUTORS = '[Contributor] Find Paged Contributors';
 export const FIND_PAGED_CONTRIBUTORS_SUCCESS = '[Contributor] Find Paged Contributors Success';
@@ -15,6 +16,23 @@ export const FIND_CONTRIBUTOR_BY_UUID_ERROR = '[Contributor] Find Contributor By
 export const UPDATE_CONTRIBUTOR = '[Contributor] Update Contributor';
 export const UPDATE_CONTRIBUTOR_SUCCESS = '[Contributor] Update Contributor Success';
 export const UPDATE_CONTRIBUTOR_ERROR = '[Contributor] Update Contributor Error';
+
+// beneficiaries
+export const FIND_CONTRIBUTOR_BENEFICIARIES = '[Contributor] Find Contributor Beneficiary';
+export const FIND_CONTRIBUTOR_BENEFICIARIES_SUCCESS = '[Contributor] Find Contributor Beneficiary  Success';
+export const FIND_CONTRIBUTOR_BENEFICIARIES_ERROR = '[Contributor] Find Contributor Beneficiary  Error';
+export const ADD_CONTRIBUTOR_BENEFICIARY = '[Contributor] Add Contributor Beneficiary';
+export const ADD_CONTRIBUTOR_BENEFICIARY_SUCCESS = '[Contributor] Add Contributor Beneficiary  Success';
+export const ADD_CONTRIBUTOR_BENEFICIARY_ERROR = '[Contributor] Add Contributor Beneficiary  Error';
+export const UPDATE_CONTRIBUTOR_BENEFICIARY = '[Contributor] Update Contributor Beneficiary';
+export const UPDATE_CONTRIBUTOR_BENEFICIARY_SUCCESS = '[Contributor] Update Contributor Beneficiary  Success';
+export const UPDATE_CONTRIBUTOR_BENEFICIARY_ERROR = '[Contributor] Update Contributor Beneficiary  Error';
+export const DELETE_CONTRIBUTOR_BENEFICIARY = '[Contributor] Delete Contributor Beneficiary';
+export const DELETE_CONTRIBUTOR_BENEFICIARY_SUCCESS = '[Contributor] Delete Contributor Beneficiary  Success';
+export const DELETE_CONTRIBUTOR_BENEFICIARY_ERROR = '[Contributor] Delete Contributor Beneficiary  Error';
+
+
+
 // business
 
 
@@ -71,7 +89,57 @@ export const updateContributorErrorAction = createAction(
     props<ApplicationError>());
 
 
-// related
+// beneficiaries
+//  callback
+
+export const findContributorBeneficiariesAction = createAction(
+    FIND_CONTRIBUTOR_BENEFICIARIES,
+    props<Contributor>());
+
+export const findContributorBeneficiariesSuccessAction = createAction(
+    FIND_CONTRIBUTOR_BENEFICIARIES_SUCCESS,
+    props<{ beneficiaries: ContributorBeneficiary[] }>());
+
+export const findContributorBeneficiariesErrorAction = createAction(
+    FIND_CONTRIBUTOR_BENEFICIARIES_ERROR,
+    props<ApplicationError>());
+
+export const addContributorBeneficiaryAction = createAction(
+    ADD_CONTRIBUTOR_BENEFICIARY,
+    props<{ contributor: Contributor, beneficiary: ContributorBeneficiary }>());
+
+export const addContributorBeneficiarySuccessAction = createAction(
+    ADD_CONTRIBUTOR_BENEFICIARY_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const addContributorBeneficiaryErrorAction = createAction(
+    ADD_CONTRIBUTOR_BENEFICIARY_ERROR,
+    props<ApplicationError>());
+
+export const updateContributorBeneficiaryAction = createAction(
+    UPDATE_CONTRIBUTOR_BENEFICIARY,
+    props<{ contributor: Contributor, beneficiary: ContributorBeneficiary }>());
+
+export const updateContributorBeneficiarySuccessAction = createAction(
+    UPDATE_CONTRIBUTOR_BENEFICIARY_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const updateContributorBeneficiaryErrorAction = createAction(
+    UPDATE_CONTRIBUTOR_BENEFICIARY_ERROR,
+    props<ApplicationError>());
+
+export const deleteContributorBeneficiaryAction = createAction(
+    DELETE_CONTRIBUTOR_BENEFICIARY,
+    props<{ contributor: Contributor, beneficiary: ContributorBeneficiary }>());
+
+export const deleteContributorBeneficiarySuccessAction = createAction(
+    DELETE_CONTRIBUTOR_BENEFICIARY_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const deleteContributorBeneficiaryErrorAction = createAction(
+    DELETE_CONTRIBUTOR_BENEFICIARY_ERROR,
+    props<ApplicationError>());
+
 
 
 // navigate

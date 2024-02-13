@@ -5,6 +5,7 @@ import {environment} from "@app/environments/environment";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {Day} from "@app/shared/models/day.model";
 import {Event, EventResult} from "@app/shared/models/event.model";
+import {EventCallback} from "@app/shared/models/event-callback.model";
 
 @Injectable()
 export class MaintenanceService {
@@ -37,6 +38,29 @@ export class MaintenanceService {
         const url = `${this.ENDPOINT_API}/events/${event.code}`;
         return this.http.put<ApplicationSuccess>(url, event);
     }
+
+    // callbacks
+
+    findEventCallbacks(event: Event): Observable<EventCallback[]> {
+        const url = `${this.ENDPOINT_API}/events/${event.code}/event-callbacks`;
+        return this.http.get<EventCallback[]>(url);
+    }
+
+    addEventCallback(event: Event, entry: EventCallback): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/events/${event.code}/event-callbacks`;
+        return this.http.post<ApplicationSuccess>(url, entry);
+    }
+
+    updateEventCallback(event: Event, entry: EventCallback): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/events/${event.code}/event-callbacks/${entry.id}`;
+        return this.http.put<ApplicationSuccess>(url, entry);
+    }
+
+    deleteEventCallback(event: Event, entry: EventCallback): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/events/${event.code}/event-callbacks/${entry.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
 
     // ============================================================================================
     // DAY

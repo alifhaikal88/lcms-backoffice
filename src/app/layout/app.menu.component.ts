@@ -27,14 +27,14 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/registry/contributors']
                     },
                     {
-                        label: 'Kemaskini Status Pencarum',
+                        label: 'Kemaskini Pencarum',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contributor-revisions']
+                        routerLink: ['/registry/contributor-revisions/inbox']
                     },
                     {
                         label: 'Kemaskini Caruman',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contribution-revisions']
+                        routerLink: ['/registry/contribution-revisions/inbox']
                     },
                 ]
             },

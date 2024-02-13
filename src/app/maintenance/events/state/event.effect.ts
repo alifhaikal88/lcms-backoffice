@@ -1,9 +1,8 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {catchError, map, mergeMap, switchMap, tap} from 'rxjs/operators';
-import {Store} from '@ngrx/store';
+import {catchError, concatMap, map, mergeMap, switchMap, tap, withLatestFrom} from 'rxjs/operators';
+import {select, Store} from '@ngrx/store';
 import {of} from 'rxjs';
-import {toastErrorAction, toastSuccessAction} from '@app/shared/state/toast.action';
 import {MaintenanceService} from '@app/services/maintenance.service';
 import {
     findPagedEventsAction,
@@ -12,21 +11,21 @@ import {
     findEventByCodeAction,
     findEventByCodeErrorAction,
     findEventByCodeSuccessAction,
-    findEventsAction,
-    findEventsErrorAction,
-    findEventsSuccessAction,
-    removeEventAction,
-    removeEventErrorAction,
-    removeEventSuccessAction,
-    saveEventAction,
-    saveEventErrorAction,
-    saveEventSuccessAction,
-    updateEventAction,
-    updateEventErrorAction,
-    updateEventSuccessAction
+    updateEventCallbackAction,
+    deleteEventCallbackAction,
+    addEventCallbackSuccessAction,
+    addEventCallbackErrorAction,
+    deleteEventCallbackSuccessAction,
+    findEventCallbacksErrorAction,
+    addEventCallbackAction,
+    findEventCallbacksSuccessAction,
+    deleteEventCallbackErrorAction,
+    updateEventCallbackSuccessAction, updateEventCallbackErrorAction, findEventCallbacksAction,
 } from './event.action';
 import {Event} from '@app/shared/models/event.model';
 import {Router} from "@angular/router";
+import {TypedAction} from "@ngrx/store/src/models";
+import {selectEvent} from "@app/maintenance/events/state/event.selector";
 
 @Injectable()
 export class EventEffects {
@@ -56,4 +55,63 @@ export class EventEffects {
                     map((result) => findEventByCodeSuccessAction(result)),
                     catchError(error => of(findEventByCodeErrorAction(error))))),
         ));
+
+
+    // callbacks
+
+    findEventCallbacks$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findEventCallbacksAction),
+            switchMap(event => this.maintenanceService.findEventCallbacks(event)
+                .pipe(
+                    map((result) => findEventCallbacksSuccessAction({callbacks: result})),
+                    catchError(error => of(findEventCallbacksErrorAction(error))))),
+        ));
+
+
+    addEventCallback$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(addEventCallbackAction),
+            switchMap(action => this.maintenanceService.addEventCallback(action.event, action.callback)
+                .pipe(
+                    map(success => addEventCallbackSuccessAction(success)),
+                    catchError(error => of(addEventCallbackErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectEvent))),
+            concatMap(([action, event]: [TypedAction<any>, Event]) => [
+                findEventByCodeAction({code: event.code})
+            ])
+        ));
+
+    updateEventCallback$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(updateEventCallbackAction),
+            switchMap(action => this.maintenanceService.updateEventCallback(action.event, action.callback)
+                .pipe(
+                    map(success => updateEventCallbackSuccessAction(success)),
+                    catchError(error => of(updateEventCallbackErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectEvent))),
+            concatMap(([action, event]: [TypedAction<any>, Event]) => [
+                findEventByCodeAction({code: event.code})
+            ])
+        ));
+
+    deleteEventCallback$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(deleteEventCallbackAction),
+            switchMap(action => this.maintenanceService.deleteEventCallback(action.event, action.callback)
+                .pipe(
+                    map(success => deleteEventCallbackSuccessAction(success)),
+                    catchError(error => of(deleteEventCallbackErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectEvent))),
+            concatMap(([action, event]: [TypedAction<any>, Event]) => [
+                findEventByCodeAction({code: event.code})
+            ])
+        ));
+
 }

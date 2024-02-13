@@ -14,6 +14,7 @@ import {DayTypePipe} from "@app/shared/pipes/day-type.pipe";
 import {EventEffects} from "@app/maintenance/events/state/event.effect";
 import {EventEditorDialog} from "@app/maintenance/events/components/event-editor.dialog";
 import {EventListPage} from "@app/maintenance/events/pages/event-list.page";
+import {EventDetailPage} from "@app/maintenance/events/pages/event-detail.page";
 
 @NgModule({
     imports: [
@@ -32,6 +33,7 @@ import {EventListPage} from "@app/maintenance/events/pages/event-list.page";
         DayTypeSelect,
         EventEditorDialog,
         EventListPage,
+        EventDetailPage,
     ],
     exports: [],
     providers: [

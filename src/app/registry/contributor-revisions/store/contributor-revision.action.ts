@@ -12,6 +12,23 @@ import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
+import {ContributorJournal} from "@app/shared/models/contributor-journal.model";
+import {ContributorJournalEntry} from "@app/shared/models/contributor-journal-entry.model";
+import {
+    ADD_CONTRIBUTOR_JOURNAL_ENTRY,
+    ADD_CONTRIBUTOR_JOURNAL_ENTRY_ERROR,
+    ADD_CONTRIBUTOR_JOURNAL_ENTRY_SUCCESS,
+    DELETE_CONTRIBUTOR_JOURNAL_ENTRY,
+    DELETE_CONTRIBUTOR_JOURNAL_ENTRY_ERROR,
+    DELETE_CONTRIBUTOR_JOURNAL_ENTRY_SUCCESS,
+    FIND_CONTRIBUTOR_JOURNAL_ENTRIES,
+    FIND_CONTRIBUTOR_JOURNAL_ENTRIES_ERROR,
+    FIND_CONTRIBUTOR_JOURNAL_ENTRIES_SUCCESS,
+    UPDATE_CONTRIBUTOR_JOURNAL_ENTRY,
+    UPDATE_CONTRIBUTOR_JOURNAL_ENTRY_ERROR,
+    UPDATE_CONTRIBUTOR_JOURNAL_ENTRY_SUCCESS
+} from "@app/registry/contributor-journals/store/contributor-journal.action";
+import {ContributorRevisionItem} from "@app/shared/models/contributor-revision-item.model";
 
 export const FIND_ASSIGNED_CONTRIBUTOR_REVISIONS = '[ContributorRevision] Find Assigned ContributorRevisions';
 export const FIND_ASSIGNED_CONTRIBUTOR_REVISIONS_SUCCESS = '[ContributorRevision] Find Assigned ContributorRevisions Success';
@@ -77,7 +94,21 @@ export const RELOAD_CONTRIBUTOR_REVISION_PAGE = '[ContributorRevision] Reload Co
 export const LOAD_CONTRIBUTOR_REVISION = '[ContributorRevision] Load ContributorRevision';
 export const RESET_CONTRIBUTOR_REVISION = '[ContributorRevision] Reset ContributorRevision';
 
+// item
 // entry
+export const FIND_CONTRIBUTOR_REVISION_ITEMS = '[ContributorJournal] Find ContributorRevision Item';
+export const FIND_CONTRIBUTOR_REVISION_ITEMS_SUCCESS = '[ContributorJournal] Find ContributorRevision Item  Success';
+export const FIND_CONTRIBUTOR_REVISION_ITEMS_ERROR = '[ContributorJournal] Find ContributorRevision Item  Error';
+export const ADD_CONTRIBUTOR_REVISION_ITEM = '[ContributorJournal] Add ContributorRevision Item';
+export const ADD_CONTRIBUTOR_REVISION_ITEM_SUCCESS = '[ContributorJournal] Add ContributorRevision Item  Success';
+export const ADD_CONTRIBUTOR_REVISION_ITEM_ERROR = '[ContributorJournal] Add ContributorRevision Item  Error';
+export const UPDATE_CONTRIBUTOR_REVISION_ITEM = '[ContributorJournal] Update ContributorRevision Item';
+export const UPDATE_CONTRIBUTOR_REVISION_ITEM_SUCCESS = '[ContributorJournal] Update ContributorRevision Item  Success';
+export const UPDATE_CONTRIBUTOR_REVISION_ITEM_ERROR = '[ContributorJournal] Update ContributorRevision Item  Error';
+export const DELETE_CONTRIBUTOR_REVISION_ITEM = '[ContributorJournal] Delete ContributorRevision Item';
+export const DELETE_CONTRIBUTOR_REVISION_ITEM_SUCCESS = '[ContributorJournal] Delete ContributorRevision Item  Success';
+export const DELETE_CONTRIBUTOR_REVISION_ITEM_ERROR = '[ContributorJournal] Delete ContributorRevision Item  Error';
+
 
 export const findContributorRevisionByReferenceNoAction = createAction(
     FIND_CONTRIBUTOR_REVISION_BY_REFERENCE_NO,
@@ -301,4 +332,52 @@ export const loadContributorRevisionAction = createAction(
 export const resetContributorRevisionAction = createAction(
     RESET_CONTRIBUTOR_REVISION);
 
-//  entry
+//  item
+
+export const findContributorRevisionItemsAction = createAction(
+    FIND_CONTRIBUTOR_REVISION_ITEMS,
+    props<ContributorRevision>());
+
+export const findContributorRevisionItemsSuccessAction = createAction(
+    FIND_CONTRIBUTOR_REVISION_ITEMS_SUCCESS,
+    props<{ items: ContributorRevisionItem[] }>());
+
+export const findContributorRevisionItemsErrorAction = createAction(
+    FIND_CONTRIBUTOR_REVISION_ITEMS_ERROR,
+    props<ApplicationError>());
+
+export const addContributorRevisionItemAction = createAction(
+    ADD_CONTRIBUTOR_REVISION_ITEM,
+    props<{ revision: ContributorRevision, item: ContributorRevisionItem }>());
+
+export const addContributorRevisionItemSuccessAction = createAction(
+    ADD_CONTRIBUTOR_REVISION_ITEM_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const addContributorRevisionItemErrorAction = createAction(
+    ADD_CONTRIBUTOR_REVISION_ITEM_ERROR,
+    props<ApplicationError>());
+
+export const updateContributorRevisionItemAction = createAction(
+    UPDATE_CONTRIBUTOR_REVISION_ITEM,
+    props<{ revision: ContributorRevision, item: ContributorRevisionItem }>());
+
+export const updateContributorRevisionItemSuccessAction = createAction(
+    UPDATE_CONTRIBUTOR_REVISION_ITEM_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const updateContributorRevisionItemErrorAction = createAction(
+    UPDATE_CONTRIBUTOR_REVISION_ITEM_ERROR,
+    props<ApplicationError>());
+
+export const deleteContributorRevisionItemAction = createAction(
+    DELETE_CONTRIBUTOR_REVISION_ITEM,
+    props<{ revision: ContributorRevision, item: ContributorRevisionItem }>());
+
+export const deleteContributorRevisionItemSuccessAction = createAction(
+    DELETE_CONTRIBUTOR_REVISION_ITEM_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const deleteContributorRevisionItemErrorAction = createAction(
+    DELETE_CONTRIBUTOR_REVISION_ITEM_ERROR,
+    props<ApplicationError>());

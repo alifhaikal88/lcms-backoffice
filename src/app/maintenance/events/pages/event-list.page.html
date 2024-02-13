@@ -35,15 +35,9 @@
                             {{ rowData?.name }}
                         </td>
                         <td class="text-center">
-                            <p-button (click)="update(rowData)"
-                                      [icon]="'pi pi-pencil'"
-                                      [pTooltip]="'Edit'"
-                                      class="ml-1"
-                                      pRipple>
-                            </p-button>
-                            <p-button (click)="onDelete(rowData)"
-                                      [icon]="'pi pi-trash'"
-                                      [pTooltip]="'Delete'"
+                            <p-button (click)="view(rowData)"
+                                      [icon]="'pi pi-eye'"
+                                      [pTooltip]="'View'"
                                       class="ml-1"
                                       pRipple>
                             </p-button>
@@ -66,14 +60,6 @@
         </div>
     </div>
 </div>
-
-<lcms-event-editor-dialog
-    (onAdd)="onSave($event)"
-    (onClose)="hide()"
-    (onUpdate)="onUpdate($event)"
-    [event]="selected"
-    [showDialog]="display">
-</lcms-event-editor-dialog>
 
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
 <p-toast></p-toast>

@@ -1,19 +1,29 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {catchError, concatMap, map, switchMap, tap, withLatestFrom} from 'rxjs/operators';
+import {catchError, concatMap, map, switchMap, tap, window, withLatestFrom} from 'rxjs/operators';
 import {select, Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {RegistryService} from '@app/services/registry.service';
 import {toastSuccessAction} from '@app/shared/state/toast.action';
 import {
-    findContributorByUuidAction, findContributorByUuidErrorAction, findContributorByUuidSuccessAction,
+    addContributorBeneficiarySuccessAction,
+    addContributorBeneficiaryAction,
+    addContributorBeneficiaryErrorAction,
+    deleteContributorBeneficiaryAction, deleteContributorBeneficiaryErrorAction,
+    findContributorBeneficiariesAction,
+    findContributorBeneficiariesErrorAction, findContributorBeneficiariesSuccessAction,
+    findContributorByUuidAction,
+    findContributorByUuidErrorAction,
+    findContributorByUuidSuccessAction,
     findPagedContributorsAction,
     findPagedContributorsErrorAction,
     findPagedContributorsSuccessAction,
     navigateToContributorAction,
     updateContributorAction,
+    updateContributorBeneficiaryAction,
+    updateContributorBeneficiaryErrorAction,
     updateContributorErrorAction,
-    updateContributorSuccessAction
+    updateContributorSuccessAction, updateContributorBeneficiarySuccessAction, deleteContributorBeneficiarySuccessAction
 } from '@app/registry/contributors/state/contributor.action';
 import {selectContributor} from '@app/registry/contributors/state/contributor.selector';
 import {TypedAction} from '@ngrx/store/src/models';
@@ -86,13 +96,76 @@ export class ContributorEffects {
         ));
 
 
+    // beneficiaries
+
+    // callbacks
+
+    findContributorBeneficiaries$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributorBeneficiariesAction),
+            switchMap(contributor => this.registryService.findContributorBeneficiaries(contributor)
+                .pipe(
+                    map((result) => findContributorBeneficiariesSuccessAction({beneficiaries: result})),
+                    catchError(error => of(findContributorBeneficiariesErrorAction(error))))),
+        ));
+
+
+    addContributorBeneficiary$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(addContributorBeneficiaryAction),
+            switchMap(action => this.registryService.addContributorBeneficiary(action.contributor, action.beneficiary)
+                .pipe(
+                    map(success => addContributorBeneficiarySuccessAction(success)),
+                    catchError(error => of(addContributorBeneficiaryErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributor))),
+            concatMap(([action, contributor]: [TypedAction<any>, Contributor]) => [
+                findContributorByUuidAction({uuid: contributor.uuid})
+            ])
+        ));
+
+    updateContributorBeneficiary$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(updateContributorBeneficiaryAction),
+            switchMap(action => this.registryService.updateContributorBeneficiary(action.contributor, action.beneficiary)
+                .pipe(
+                    map(success => updateContributorBeneficiarySuccessAction(success)),
+                    catchError(error => of(updateContributorBeneficiaryErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributor))),
+            concatMap(([action, contributor]: [TypedAction<any>, Contributor]) => [
+                findContributorByUuidAction({uuid: contributor.uuid})
+            ])
+        ));
+
+    deleteContributorBeneficiary$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(deleteContributorBeneficiaryAction),
+            switchMap(action => this.registryService.deleteContributorBeneficiary(action.contributor, action.beneficiary)
+                .pipe(
+                    map(success => deleteContributorBeneficiarySuccessAction(success)),
+                    catchError(error => of(deleteContributorBeneficiaryErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributor))),
+            concatMap(([action, contributor]: [TypedAction<any>, Contributor]) => [
+                findContributorByUuidAction({uuid: contributor.uuid})
+            ])
+        ));
+
+
+
+    // nagivation
+    
     navigateToContributor$ = createEffect(() =>
             this.action$.pipe(
                 ofType(navigateToContributorAction),
                 tap((action) => setTimeout(() => {
-                    this.router.navigate(['/contributor/contributors', action.id])
+                    this.router.navigate(['/registry/contributors', action.id])
                         .then(() => {
-                            window.location.reload();
+                            //window.location.reload();
                         });
                 }, 500))),
         {dispatch: false}

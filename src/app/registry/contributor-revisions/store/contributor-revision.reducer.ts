@@ -12,7 +12,7 @@ import {
     findContributorRevisionByReferenceNoSuccessAction,
     findContributorRevisionTaskByTaskIdSuccessAction,
     loadContributorRevisionAction,
-    newContributorRevisionTaskAction
+    newContributorRevisionTaskAction, findContributorRevisionItemsSuccessAction
 } from '@app/registry/contributor-revisions/store/contributor-revision.action';
 import {
     initState,
@@ -51,6 +51,9 @@ const reducer = createReducer(
     }),
     on(findContributorRevisionByReferenceNoSuccessAction, (state, result) => {
         return {...state, contributorRevision: result};
+    }),
+    on(findContributorRevisionItemsSuccessAction, (state, {items}) => {
+        return {...state, contributorRevisionItems: items};
     }),
 );
 

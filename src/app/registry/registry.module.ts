@@ -36,7 +36,6 @@ import {ContributorRevisionAssignedTaskPage} from "@app/registry/contributor-rev
 import {ContributorRevisionRecordDetailPage} from "@app/registry/contributor-revisions/pages/contributor-revision-record-detail.page";
 import {ContributorRevisionArchivedRecordPage} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-archived-record.page";
 import {ContributorRevisionSidebar} from "@app/registry/contributor-revisions/components/contributor-revision.sidebar";
-import {ContributorRevisionCategorySelect} from "@app/registry/contributor-revisions/components/contributor-revision-category.select";
 import {ContributorRevisionDraftPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-draft.page";
 import {ContributorRevisionTaskDetailPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-task-detail.page";
 import {ContributorRevisionNewPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-new.page";
@@ -71,6 +70,7 @@ import {ContributionRevisionWorkflowPage} from "@app/registry/contribution-revis
 import {ContributionRevisionTaskNewPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-task-new.page";
 import {ContributionRevisionCategorySelect} from "@app/registry/contribution-revisions/components/contribution-revision-category.select";
 import {ContributionRevisionPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision.page";
+import {ContributorRevisionTypeSelect} from "@app/registry/contributor-revisions/components/contributor-revision-type.select";
 
 @NgModule({
     imports: [
@@ -119,7 +119,7 @@ import {ContributionRevisionPage} from "@app/registry/contribution-revisions/pag
         ContributorJournalRecordDetailPage,
         ContributorJournalEditorDialog,
         ContributorJournalEntryEditorDialog,
-        ContributorRevisionCategorySelect,
+        ContributorRevisionTypeSelect,
         ContributorRevisionInboxPage,
         ContributorRevisionSidebar,
         ContributorRevisionPage,

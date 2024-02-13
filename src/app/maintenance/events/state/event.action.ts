@@ -2,6 +2,7 @@ import {createAction, props} from '@ngrx/store';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {Event, EventResult} from '@app/shared/models/event.model';
+import {EventCallback} from "@app/shared/models/event-callback.model";
 
 export const FIND_PAGED_EVENTS = '[Event] Find Paged Events';
 export const FIND_PAGED_EVENTS_SUCCESS = '[Event] Find Paged Events Success';
@@ -21,6 +22,20 @@ export const UPDATE_EVENT_ERROR = '[Event] Update Event Error';
 export const REMOVE_EVENT = '[Event] Remove Event';
 export const REMOVE_EVENT_SUCCESS = '[Event] Remove Event Success';
 export const REMOVE_EVENT_ERROR = '[Event] Remove Event Error';
+
+// callback
+export const FIND_EVENT_CALLBACKS = '[Event] Find Event Callback';
+export const FIND_EVENT_CALLBACKS_SUCCESS = '[Event] Find Event Callback  Success';
+export const FIND_EVENT_CALLBACKS_ERROR = '[Event] Find Event Callback  Error';
+export const ADD_EVENT_CALLBACK = '[Event] Add Event Callback';
+export const ADD_EVENT_CALLBACK_SUCCESS = '[Event] Add Event Callback  Success';
+export const ADD_EVENT_CALLBACK_ERROR = '[Event] Add Event Callback  Error';
+export const UPDATE_EVENT_CALLBACK = '[Event] Update Event Callback';
+export const UPDATE_EVENT_CALLBACK_SUCCESS = '[Event] Update Event Callback  Success';
+export const UPDATE_EVENT_CALLBACK_ERROR = '[Event] Update Event Callback  Error';
+export const DELETE_EVENT_CALLBACK = '[Event] Delete Event Callback';
+export const DELETE_EVENT_CALLBACK_SUCCESS = '[Event] Delete Event Callback  Success';
+export const DELETE_EVENT_CALLBACK_ERROR = '[Event] Delete Event Callback  Error';
 
 
 export const findPagedEventsAction = createAction(
@@ -96,3 +111,53 @@ export const removeEventErrorAction = createAction(
     REMOVE_EVENT_ERROR,
     props<ApplicationError>());
 
+
+//  callback
+
+export const findEventCallbacksAction = createAction(
+    FIND_EVENT_CALLBACKS,
+    props<Event>());
+
+export const findEventCallbacksSuccessAction = createAction(
+    FIND_EVENT_CALLBACKS_SUCCESS,
+    props<{ callbacks: EventCallback[] }>());
+
+export const findEventCallbacksErrorAction = createAction(
+    FIND_EVENT_CALLBACKS_ERROR,
+    props<ApplicationError>());
+
+export const addEventCallbackAction = createAction(
+    ADD_EVENT_CALLBACK,
+    props<{ event: Event, callback: EventCallback }>());
+
+export const addEventCallbackSuccessAction = createAction(
+    ADD_EVENT_CALLBACK_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const addEventCallbackErrorAction = createAction(
+    ADD_EVENT_CALLBACK_ERROR,
+    props<ApplicationError>());
+
+export const updateEventCallbackAction = createAction(
+    UPDATE_EVENT_CALLBACK,
+    props<{ event: Event, callback: EventCallback }>());
+
+export const updateEventCallbackSuccessAction = createAction(
+    UPDATE_EVENT_CALLBACK_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const updateEventCallbackErrorAction = createAction(
+    UPDATE_EVENT_CALLBACK_ERROR,
+    props<ApplicationError>());
+
+export const deleteEventCallbackAction = createAction(
+    DELETE_EVENT_CALLBACK,
+    props<{ event: Event, callback: EventCallback }>());
+
+export const deleteEventCallbackSuccessAction = createAction(
+    DELETE_EVENT_CALLBACK_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const deleteEventCallbackErrorAction = createAction(
+    DELETE_EVENT_CALLBACK_ERROR,
+    props<ApplicationError>());

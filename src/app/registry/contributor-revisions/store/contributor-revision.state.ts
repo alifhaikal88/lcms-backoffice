@@ -8,6 +8,10 @@ import {
     ContributorRevisionTaskSummary,
     ContributorRevisionTaskSummaryResult
 } from '@app/shared/models/contributor-revision.model';
+import {
+    ContributorRevisionItem,
+    initContributorRevisionItems
+} from "@app/shared/models/contributor-revision-item.model";
 
 export interface ContributorRevisionState {
     contributorRevisionTaskResult: ContributorRevisionTaskSummaryResult;
@@ -17,6 +21,7 @@ export interface ContributorRevisionState {
     contributorRevision: ContributorRevision;
     contributorRevisionAssignedTaskCount: number;
     contributorRevisionPooledTaskCount: number;
+    contributorRevisionItems: ContributorRevisionItem[];
 }
 
 export const initState: ContributorRevisionState = {
@@ -27,4 +32,5 @@ export const initState: ContributorRevisionState = {
     contributorRevision: initContributorRevision,
     contributorRevisionAssignedTaskCount: 0,
     contributorRevisionPooledTaskCount: 0,
+    contributorRevisionItems: initContributorRevisionItems,
 };

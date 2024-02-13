@@ -17,7 +17,7 @@ export interface ContributorBeneficiaryResult {
     page: number;
 }
 
-export const initContributorBeneficiarys: ContributorBeneficiary[] = [];
+export const initContributorBeneficiaries: ContributorBeneficiary[] = [];
 
 export const initContributorBeneficiary: ContributorBeneficiary = {
     address1: "",

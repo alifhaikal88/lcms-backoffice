@@ -11,7 +11,12 @@ import {
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/state/toast.action';
+import {ApplicationSuccess} from "@app/shared/models/application-success.model";
+import {TypedAction} from "@ngrx/store/src/models";
 import {
+    addContributorRevisionItemAction,
+    addContributorRevisionItemErrorAction,
+    addContributorRevisionItemSuccessAction,
     claimContributorRevisionTaskAction,
     claimContributorRevisionTaskSuccessAction,
     completeContributorRevisionTaskAction,
@@ -20,21 +25,27 @@ import {
     countAssignedContributorRevisionSuccessAction,
     countPooledContributorRevisionAction,
     countPooledContributorRevisionSuccessAction,
+    deleteContributorRevisionItemAction,
+    deleteContributorRevisionItemErrorAction,
+    deleteContributorRevisionItemSuccessAction,
     findAssignedContributorRevisionsAction,
     findAssignedContributorRevisionsSuccessAction,
+    findContributorRevisionByReferenceNoAction,
+    findContributorRevisionByReferenceNoErrorAction,
+    findContributorRevisionByReferenceNoSuccessAction,
+    findContributorRevisionItemsAction,
+    findContributorRevisionItemsErrorAction,
+    findContributorRevisionItemsSuccessAction,
+    findContributorRevisionRecordByRecordIdAction,
+    findContributorRevisionRecordByRecordIdSuccessAction,
+    findContributorRevisionTaskByTaskIdAction,
+    findContributorRevisionTaskByTaskIdSuccessAction,
     findPagedContributorRevisionsAction,
     findPagedContributorRevisionsSuccessAction,
     findPooledContributorRevisionsAction,
     findPooledContributorRevisionsSuccessAction,
     findRecordContributorRevisionsAction,
     findRecordContributorRevisionsSuccessAction,
-    findContributorRevisionByReferenceNoAction,
-    findContributorRevisionByReferenceNoErrorAction,
-    findContributorRevisionByReferenceNoSuccessAction,
-    findContributorRevisionRecordByRecordIdAction,
-    findContributorRevisionRecordByRecordIdSuccessAction,
-    findContributorRevisionTaskByTaskIdAction,
-    findContributorRevisionTaskByTaskIdSuccessAction,
     releaseContributorRevisionTaskAction,
     releaseContributorRevisionTaskSuccessAction,
     removeContributorRevisionTaskAction,
@@ -42,9 +53,11 @@ import {
     startContributorRevisionTaskAction,
     startContributorRevisionTaskSuccessAction,
     updateContributorRevisionAction,
-    updateContributorRevisionSuccessAction,
-} from '@app/registry/contributor-revisions/store/contributor-revision.action';
-import {ApplicationSuccess} from "@app/shared/models/application-success.model";
+    updateContributorRevisionItemAction,
+    updateContributorRevisionItemErrorAction,
+    updateContributorRevisionItemSuccessAction,
+    updateContributorRevisionSuccessAction
+} from "@app/registry/contributor-revisions/store/contributor-revision.action";
 
 @Injectable()
 export class ContributorRevisionEffects {
@@ -190,7 +203,7 @@ export class ContributorRevisionEffects {
             switchMap(action => this.registryService.startContributorRevisionTask(action)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['maintenance/contributor-revisions/assigned', success.result]);
+                        this.router.navigate(['registry/contributor-revisions/assigned', success.result]);
                         return startContributorRevisionTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -211,7 +224,7 @@ export class ContributorRevisionEffects {
             switchMap(action => this.registryService.completeContributorRevisionTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['maintenance/contributor-revisions/assigned']);
+                        this.router.navigate(['registry/contributor-revisions/assigned']);
                         return completeContributorRevisionTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -234,7 +247,7 @@ export class ContributorRevisionEffects {
                 this.registryService.claimContributorRevisionTask(action.taskIds)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['maintenance/contributor-revision-tasks/assigned']);
+                            this.router.navigate(['registry/contributor-revision-tasks/assigned']);
                             return claimContributorRevisionTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -256,7 +269,7 @@ export class ContributorRevisionEffects {
                 this.registryService.releaseContributorRevisionTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['maintenance/contributor-revision-tasks/assigned']);
+                            this.router.navigate(['registry/contributor-revision-tasks/assigned']);
                             return releaseContributorRevisionTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -278,7 +291,7 @@ export class ContributorRevisionEffects {
             switchMap(action => this.registryService.removeContributorRevisionTask(action.taskId, action.body)
                 .pipe(
                     map(success => {
-                        this.router.navigate(['maintenance/contributor-revision-tasks/assigned']);
+                        this.router.navigate(['registry/contributor-revision-tasks/assigned']);
                         return removeContributorRevisionTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -296,10 +309,10 @@ export class ContributorRevisionEffects {
     updateContributorRevision$ = createEffect(() =>
         this.action$.pipe(
             ofType(updateContributorRevisionAction),
-            switchMap(action => this.registryService.updateContributorRevision(action)
+            switchMap(revision => this.registryService.updateContributorRevision(revision)
                 .pipe(
-                    concatMap((wokOrderRequest: ContributorRevision) => [
-                        updateContributorRevisionSuccessAction(wokOrderRequest)]),
+                    concatMap((revision: ContributorRevision) => [
+                        updateContributorRevisionSuccessAction(revision)]),
                     withLatestFrom(this.store.pipe(select(selectContributorRevision))),
                     map((latest) => latest[1]),
                     map((request) => findContributorRevisionByReferenceNoAction({referenceNo: request.referenceNo})),
@@ -352,4 +365,61 @@ export class ContributorRevisionEffects {
                 )
         )
     ));
+
+    // items
+
+    findContributorRevisionItems$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributorRevisionItemsAction),
+            switchMap(revision => this.registryService.findContributorRevisionItems(revision)
+                .pipe(
+                    map((result) => findContributorRevisionItemsSuccessAction({items: result})),
+                    catchError(error => of(findContributorRevisionItemsErrorAction(error))))),
+        ));
+
+
+    addContributorRevisionItem$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(addContributorRevisionItemAction),
+            switchMap(action => this.registryService.addContributorRevisionItem(action.revision, action.item)
+                .pipe(
+                    map(success => addContributorRevisionItemSuccessAction(success)),
+                    catchError(error => of(addContributorRevisionItemErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributorRevision))),
+            concatMap(([action, revision]: [TypedAction<any>, ContributorRevision]) => [
+                findContributorRevisionByReferenceNoAction({referenceNo: revision.referenceNo})
+            ])
+        ));
+
+    updateContributorRevisionItem$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(updateContributorRevisionItemAction),
+            switchMap(action => this.registryService.updateContributorRevisionItem(action.revision, action.item)
+                .pipe(
+                    map(success => updateContributorRevisionItemSuccessAction(success)),
+                    catchError(error => of(updateContributorRevisionItemErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributorRevision))),
+            concatMap(([action, revision]: [TypedAction<any>, ContributorRevision]) => [
+                findContributorRevisionByReferenceNoAction({referenceNo: revision.referenceNo})
+            ])
+        ));
+
+    deleteContributorRevisionItem$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(deleteContributorRevisionItemAction),
+            switchMap(action => this.registryService.deleteContributorRevisionItem(action.revision, action.item)
+                .pipe(
+                    map(success => deleteContributorRevisionItemSuccessAction(success)),
+                    catchError(error => of(deleteContributorRevisionItemErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributorRevision))),
+            concatMap(([action, revision]: [TypedAction<any>, ContributorRevision]) => [
+                findContributorRevisionByReferenceNoAction({referenceNo: revision.referenceNo})
+            ])
+        ));
 }

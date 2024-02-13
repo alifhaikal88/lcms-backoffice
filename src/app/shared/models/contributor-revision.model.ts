@@ -3,14 +3,10 @@ import {Task} from '@app/shared/models/task.model';
 import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
-import {ContributorRevisionCategory} from "@app/shared/models/contributor-revision-category.enum";
-import {Contributor} from "@app/shared/models/contributor.model";
 
 export interface ContributorRevision extends FlowObject {
     month: number;
     year: number;
-    contributor: Contributor | null;
-    revisionCategory: ContributorRevisionCategory;
 }
 
 export interface ContributorRevisionResult {
@@ -65,13 +61,11 @@ export const initContributorRevisionRecordResult: ContributorRevisionRecordSumma
 
 export const initContributorRevision: ContributorRevision = {
     cancelComment: "",
-    contributor: undefined,
     createdDate: undefined,
     description: "",
     flowData: undefined,
     flowState: undefined,
     id: undefined,
-    revisionCategory: ContributorRevisionCategory.VOLUNTARY,
     label: "",
     metaState: undefined,
     modifiedDate: undefined,

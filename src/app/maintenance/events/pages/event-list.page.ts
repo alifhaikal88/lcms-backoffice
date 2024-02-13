@@ -5,9 +5,6 @@ import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
 import {
     findPagedEventsAction,
-    removeEventAction,
-    saveEventAction,
-    updateEventAction
 } from '@app/maintenance/events/state/event.action';
 import {selectEventResult} from '@app/maintenance/events/state/event.selector';
 import {Event, EventResult} from '@app/shared/models/event.model';
@@ -71,42 +68,7 @@ export class EventListPage implements OnInit {
         this.show();
     }
 
-    update(event: Event) {
-        this.selected = event;
-        this.show();
-    }
-
-    onSave(event: Event): void {
-        this.confirmationService.confirm({
-            message: 'Are you sure that you want to perform this action?',
-            header: 'Save State Code',
-            accept: () => {
-                this.store.dispatch(saveEventAction(event));
-            }
-        });
-    }
-
-    onUpdate(event: Event): void {
-        this.confirmationService.confirm({
-            message: 'Are you sure that you want to perform this action?',
-            header: 'Update State Code',
-            accept: () => {
-                this.store.dispatch(updateEventAction(event));
-            }
-        });
-    }
-
-    onDelete(event: Event): void {
-        this.confirmationService.confirm({
-            message: 'Are you sure that you want to perform this action?',
-            header: 'Delete State Code',
-            accept: () => {
-                this.store.dispatch(removeEventAction(event));
-            }
-        });
-    }
-
     view(event: Event) {
-        this.router.navigate(['/data-management/events', event.code]);
+        this.router.navigate(['/maintenance/events', event.code]);
     }
 }

@@ -103,8 +103,8 @@ import {ContributorBranchPipe} from "@app/shared/pipes/contributor-branch.pipe";
 import {ContributorParticipationPipe} from "@app/shared/pipes/contributor-participation.pipe";
 import {ContributionStatusPipe} from "@app/shared/pipes/contribution-status.pipe";
 import {ContributorJournalCategoryPipe} from "@app/shared/pipes/contributor-journal-category.pipe";
-import {ContributorRevisionCategoryPipe} from "@app/shared/pipes/contributor-revision-category.pipe";
 import {ContributionRevisionCategoryPipe} from "@app/shared/pipes/contribution-revision-category.pipe";
+import {ContributorRevisionTypePipe} from "@app/shared/pipes/contributor-revision-type.pipe";
 import {ContributorAccountStatusPipe} from "@app/shared/pipes/contributor-account-status.pipe";
 import {DayTypePipe} from "@app/shared/pipes/day-type.pipe";
 import {EventTypePipe} from "@app/shared/pipes/event-type.pipe";
@@ -221,8 +221,8 @@ const CUSTOM_PIPES: Pipe[] = [
     ContributorAccountStatusPipe,
     ContributionStatusPipe,
     ContributorJournalCategoryPipe,
-    ContributorRevisionCategoryPipe,
     ContributionRevisionCategoryPipe,
+    ContributorRevisionTypePipe,
     DayTypePipe,
     EventTypePipe
 ];

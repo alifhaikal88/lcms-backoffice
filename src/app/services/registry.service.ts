@@ -34,6 +34,7 @@ import {
     ContributionRevisionTaskSummary,
     ContributionRevisionTaskSummaryResult
 } from "@app/shared/models/contribution-revision.model";
+import {ContributorRevisionItem} from "@app/shared/models/contributor-revision-item.model";
 
 @Injectable()
 export class RegistryService {
@@ -238,7 +239,7 @@ export class RegistryService {
         return this.http.get<ContributorBeneficiary[]>(url);
     }
 
-    saveContributorBeneficiary(contributor: Contributor, beneficiary: ContributorBeneficiary): Observable<ApplicationSuccess> {
+    addContributorBeneficiary(contributor: Contributor, beneficiary: ContributorBeneficiary): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-beneficiaries`;
         return this.http.post<ApplicationSuccess>(url, beneficiary);
     }
@@ -246,6 +247,11 @@ export class RegistryService {
     updateContributorBeneficiary(contributor: Contributor,beneficiary: ContributorBeneficiary): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-beneficiaries`;
         return this.http.put<ApplicationSuccess>(url, beneficiary);
+    }
+
+    deleteContributorBeneficiary(contributor: Contributor,beneficiary: ContributorBeneficiary): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-beneficiaries`;
+        return this.http.delete<ApplicationSuccess>(url);
     }
 
     // =================================================================================================================
@@ -477,6 +483,27 @@ export class RegistryService {
     countPooledContributorRevisionTask(): Observable<number> {
         const url = `${this.ENDPOINT_API}/contributor-revisions/count-pooled-task`;
         return this.http.get<number>(url);
+    }
+
+    //  item
+    findContributorRevisionItems(revision: ContributorRevision): Observable<ContributorRevisionItem[]> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/${revision.referenceNo}/contributor-revision-items`;
+        return this.http.get<ContributorRevisionItem[]>(url);
+    }
+
+    addContributorRevisionItem(revision: ContributorRevision, item: ContributorRevisionItem): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/${revision.referenceNo}/contributor-revision-items`;
+        return this.http.post<ApplicationSuccess>(url, item);
+    }
+
+    updateContributorRevisionItem(revision: ContributorRevision, item: ContributorRevisionItem): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/${revision.referenceNo}/contributor-revision-items/${item.id}`;
+        return this.http.put<ApplicationSuccess>(url, item);
+    }
+
+    deleteContributorRevisionItem(revision: ContributorRevision, item: ContributorRevisionItem): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/${revision.referenceNo}/contributor-revision-items/${item.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
     }
 
     // business

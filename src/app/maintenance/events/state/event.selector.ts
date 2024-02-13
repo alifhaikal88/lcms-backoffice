@@ -5,3 +5,4 @@ export const selectEventState = createSelector(selectMaintenanceModuleState, sta
 export const selectEventResult = createSelector(selectEventState, state => state.eventResult);
 export const selectEvents = createSelector(selectEventState, state => state.events);
 export const selectEvent = createSelector(selectEventState, state => state.event);
+export const selectEventCallbacks = createSelector(selectEventState, state => state.eventCallbacks);
