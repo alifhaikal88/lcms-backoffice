@@ -12,3 +12,4 @@ export const selectContributorJournalPooledCountTask = createSelector(selectCont
 export const selectContributorJournalTask = createSelector(selectContributorJournalState, state => state.contributorJournalTask);
 export const selectContributorJournalRecordResult = createSelector(selectContributorJournalState, state => state.contributorJournalRecordResult);
 export const selectContributorJournalEntries = createSelector(selectContributorJournalState, state => state.contributorJournalEntries);
+export const selectContributorJournalTransactions = createSelector(selectContributorJournalState, state => state.contributorJournalTransactions);

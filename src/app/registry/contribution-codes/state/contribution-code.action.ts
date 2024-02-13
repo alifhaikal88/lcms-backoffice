@@ -6,9 +6,9 @@ import {ContributionCode, ContributionCodeResult} from '@app/shared/models/contr
 export const FIND_PAGED_CONTRIBUTION_CODES = '[ContributionCode] Find Paged Contribution Codes';
 export const FIND_PAGED_CONTRIBUTION_CODES_SUCCESS = '[ContributionCode] Find Paged Contribution Codes Success';
 export const FIND_PAGED_CONTRIBUTION_CODES_ERROR = '[ContributionCode] Find Paged Contribution Codes Error';
-export const FIND_CONTRIBUTION_CODES = '[ContributionCode] Find Contribution Codes';
-export const FIND_CONTRIBUTION_CODES_SUCCESS = '[ContributionCode] Find Contribution Codes Success';
-export const FIND_CONTRIBUTION_CODES_ERROR = '[ContributionCode] Find Contribution Codes Error';
+export const LOOKUP_CONTRIBUTION_CODES = '[ContributionCode] Lookup Contribution Codes';
+export const LOOKUP_CONTRIBUTION_CODES_SUCCESS = '[ContributionCode] Lookup Contribution Codes Success';
+export const LOOKUP_CONTRIBUTION_CODES_ERROR = '[ContributionCode] Lookup Contribution Codes Error';
 export const FIND_CONTRIBUTION_CODE_BY_CODE = '[ContributionCode] Find Contribution Code By Code';
 export const FIND_CONTRIBUTION_CODE_BY_CODE_SUCCESS = '[ContributionCode] Find Contribution Code By Code Success';
 export const FIND_CONTRIBUTION_CODE_BY_CODE_ERROR = '[ContributionCode] Find Contribution Code By Code Error';
@@ -36,16 +36,16 @@ export const findPagedContributionCodesErrorAction = createAction(
     props<ApplicationError>());
 
 
-export const findContributionCodesAction = createAction(
-    FIND_CONTRIBUTION_CODES,
+export const lookupContributionCodesAction = createAction(
+    LOOKUP_CONTRIBUTION_CODES,
     props<{ filter: string }>());
 
-export const findContributionCodesSuccessAction = createAction(
-    FIND_CONTRIBUTION_CODES_SUCCESS,
-    props<{ contributionCodes: ContributionCode[] }>());
+export const lookupContributionCodesSuccessAction = createAction(
+    LOOKUP_CONTRIBUTION_CODES_SUCCESS,
+    props<{ choices: ContributionCode[] }>());
 
-export const findContributionCodesErrorAction = createAction(
-    FIND_CONTRIBUTION_CODES_ERROR,
+export const lookupContributionCodesErrorAction = createAction(
+    LOOKUP_CONTRIBUTION_CODES_ERROR,
     props<ApplicationError>());
 
 export const findContributionCodeByCodeAction = createAction(

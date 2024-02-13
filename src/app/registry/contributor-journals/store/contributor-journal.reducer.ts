@@ -12,7 +12,9 @@ import {
     findContributorJournalByReferenceNoSuccessAction,
     findContributorJournalTaskByTaskIdSuccessAction,
     loadContributorJournalAction,
-    newContributorJournalTaskAction
+    newContributorJournalTaskAction,
+    findContributorJournalEntriesSuccessAction,
+    findContributorJournalTransactionsSuccessAction
 } from '@app/registry/contributor-journals/store/contributor-journal.action';
 import {
     initState,
@@ -51,6 +53,12 @@ const reducer = createReducer(
     }),
     on(findContributorJournalByReferenceNoSuccessAction, (state, result) => {
         return {...state, contributorJournal: result};
+    }),
+    on(findContributorJournalEntriesSuccessAction, (state, {entries}) => {
+        return {...state, contributorJournalEntries:entries };
+    }),
+    on(findContributorJournalTransactionsSuccessAction, (state, {transactions}) => {
+        return {...state, contributorJournalTransactions:transactions };
     }),
 );
 

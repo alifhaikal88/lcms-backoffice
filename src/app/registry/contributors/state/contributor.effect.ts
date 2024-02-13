@@ -6,6 +6,9 @@ import {of} from 'rxjs';
 import {RegistryService} from '@app/services/registry.service';
 import {toastSuccessAction} from '@app/shared/state/toast.action';
 import {
+    findContributorByUuidAction,
+    findContributorByUuidErrorAction,
+    findContributorByUuidSuccessAction,
     addContributorBeneficiarySuccessAction,
     addContributorBeneficiaryAction,
     addContributorBeneficiaryErrorAction,
@@ -18,6 +21,9 @@ import {
     findPagedContributorsAction,
     findPagedContributorsErrorAction,
     findPagedContributorsSuccessAction,
+    lookupContributorsAction,
+    lookupContributorsErrorAction,
+    lookupContributorsSuccessAction,
     navigateToContributorAction,
     updateContributorAction,
     updateContributorBeneficiaryAction,
@@ -51,6 +57,17 @@ export class ContributorEffects {
                 .pipe(
                     map((result) => findPagedContributorsSuccessAction(result)),
                     catchError(error => of(findPagedContributorsErrorAction(error)))
+                )
+            ),
+        ));
+
+    lookupPagedContributors$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(lookupContributorsAction),
+            switchMap(action => this.registryService.lookupContributors(action.filter)
+                .pipe(
+                    map((choices) => lookupContributorsSuccessAction({choices: choices})),
+                    catchError(error => of(lookupContributorsErrorAction(error)))
                 )
             ),
         ));
@@ -158,7 +175,7 @@ export class ContributorEffects {
 
 
     // nagivation
-    
+
     navigateToContributor$ = createEffect(() =>
             this.action$.pipe(
                 ofType(navigateToContributorAction),

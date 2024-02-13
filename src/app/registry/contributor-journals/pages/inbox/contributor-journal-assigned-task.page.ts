@@ -53,11 +53,11 @@ export class ContributorJournalAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     createTask() {
-        this.router.navigate(['registry/contributor-journals/task/new']);
+        this.router.navigate(['registry/contributor-journals/workflow/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['registry/contributor-journals/task', taskId]);
+        this.router.navigate(['registry/contributor-journals/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {

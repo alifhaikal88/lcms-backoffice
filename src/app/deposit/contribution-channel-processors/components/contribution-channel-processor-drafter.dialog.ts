@@ -1,21 +1,19 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {Dialog} from 'primeng/dialog';
-import {ExemptionClaim} from '@app/shared/models/exemption-claim.model';
-import {ExemptionClaimDrafter} from '@app/shared/models/exemption-claim-drafter.model';
+import {Dialog} from "primeng/dialog";
+import {ContributionChannelProcessorDrafter} from "@app/shared/models/contribution-channel-processor-drafter.model";
 
 @Component({
-    selector: 'lcms-exemption-claim-drafter-dialog',
-    templateUrl: './exemption-claim-drafter.dialog.html'
+    selector: 'lcms-contribution-journal-drafter-dialog',
+    templateUrl: './contribution-channel-processor-drafter.dialog.html'
 })
 
-export class ContributorDrafterDialog implements OnInit, OnDestroy {
+export class ContributionChannelProcessorDrafterDialog implements OnInit, OnDestroy {
 
     editorForm: FormGroup;
     @ViewChild('dlg', {static: true}) dialog: Dialog;
     @Input() showDialog: boolean;
-    @Input() exemptionClaim: ExemptionClaim;
-    @Output() draft: EventEmitter<ExemptionClaimDrafter> = new EventEmitter<ExemptionClaimDrafter>();
+    @Output() onDraft: EventEmitter<ContributionChannelProcessorDrafter> = new EventEmitter<ContributionChannelProcessorDrafter>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
@@ -23,22 +21,23 @@ export class ContributorDrafterDialog implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.editorForm = this.fb.group({
+            month: [null, Validators.required],
+            year: [null, Validators.required],
             description: [null, Validators.required],
+            channelCategory: [null, Validators.required],
         });
     }
 
     doDraft() {
-        const value: ExemptionClaimDrafter = {
-            ...this.exemptionClaim,
+        const value: ContributionChannelProcessorDrafter = {
             ...this.editorForm.value
         };
-        this.draft.emit(value);
+        this.onDraft.emit(value);
         this.hide();
     }
 
 
     show() {
-        this.editorForm.patchValue(this.exemptionClaim);
     }
 
     hide() {
@@ -48,6 +47,6 @@ export class ContributorDrafterDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.draft.unsubscribe();
+        this.onDraft.unsubscribe();
     }
 }

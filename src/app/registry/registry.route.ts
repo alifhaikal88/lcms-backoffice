@@ -3,11 +3,11 @@ import {RouterModule} from '@angular/router';
 import {ContributorListPage} from "@app/registry/contributors/pages/contributor-list.page";
 import {ContributorJournalAssignedTaskPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-assigned-task.page";
 import {ContributorJournalPooledTaskPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-pooled-task.page";
-import {ContributorJournalTaskNewPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task-new.page";
+import {ContributorJournalStarterPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-starter.page";
 import {ContributorJournalTaskDetailPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task-detail.page";
 import {ContributorDetailPage} from "@app/registry/contributors/pages/contributor-detail.page";
 import {ContributorJournalInboxPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-inbox.page";
-import {ContributorJournalWorkflowPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-workflow.page";
+import {ContributorJournalTaskPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task.page";
 import {ContributorJournalArchivedRecordPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-archived-record.page";
 import {ContributionCodeListPage} from "@app/registry/contribution-codes/pages/contribution-code-list.page";
 import {ContributorRevisionAssignedTaskPage} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-assigned-task.page";
@@ -21,6 +21,7 @@ import {ContributionRevisionAssignedTaskPage} from "@app/registry/contribution-r
 import {ContributionRevisionInboxPage} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-inbox.page";
 import {ContributionRevisionArchivedRecordPage} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-archived-record.page";
 import {ContributionRevisionPooledTaskPage} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-pooled-task.page";
+import {ContributorJournalWorkflowPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-workflow.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -83,17 +84,17 @@ import {ContributionRevisionPooledTaskPage} from "@app/registry/contribution-rev
 
         },
         {
-            path: 'contributor-journals/task',
+            path: 'contributor-journals/workflow',
             data: {breadcrumb: 'Contributor Journals'},
             component: ContributorJournalWorkflowPage,
             children: [
                 {
                     path: 'new',
-                    data: {breadcrumb: 'New Task'},
-                    component: ContributorJournalTaskNewPage,
+                    data: {breadcrumb: 'Start Task'},
+                    component: ContributorJournalStarterPage,
                 },
                 {
-                    path: ':taskId',
+                    path: 'task/:taskId',
                     data: {breadcrumb: 'Task Detail'},
                     component: ContributorJournalTaskDetailPage,
                 },

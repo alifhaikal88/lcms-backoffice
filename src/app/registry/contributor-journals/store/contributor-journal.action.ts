@@ -13,6 +13,9 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {ContributorJournalEntry} from '@app/shared/models/contributor-journal-entry.model';
+import {ContributionJournalDrafter} from "@app/shared/models/contribution-journal-drafter.model";
+import {ContributorJournalDrafter} from "@app/shared/models/contributor-journal-drafter.model";
+import {ContributorJournalTransaction} from "@app/shared/models/contributor-journal-transaction.model";
 
 export const FIND_ASSIGNED_CONTRIBUTOR_JOURNALS = '[ContributorJournal] Find Assigned ContributorJournals';
 export const FIND_ASSIGNED_CONTRIBUTOR_JOURNALS_SUCCESS = '[ContributorJournal] Find Assigned ContributorJournals Success';
@@ -91,6 +94,19 @@ export const UPDATE_CONTRIBUTOR_JOURNAL_ENTRY_ERROR = '[ContributorJournal] Upda
 export const DELETE_CONTRIBUTOR_JOURNAL_ENTRY = '[ContributorJournal] Delete ContributorJournal Entry';
 export const DELETE_CONTRIBUTOR_JOURNAL_ENTRY_SUCCESS = '[ContributorJournal] Delete ContributorJournal Entry  Success';
 export const DELETE_CONTRIBUTOR_JOURNAL_ENTRY_ERROR = '[ContributorJournal] Delete ContributorJournal Entry  Error';
+// entry
+export const FIND_CONTRIBUTOR_JOURNAL_TRANSACTIONS = '[ContributorJournal] Find ContributorJournal Transaction';
+export const FIND_CONTRIBUTOR_JOURNAL_TRANSACTIONS_SUCCESS = '[ContributorJournal] Find ContributorJournal Transaction  Success';
+export const FIND_CONTRIBUTOR_JOURNAL_TRANSACTIONS_ERROR = '[ContributorJournal] Find ContributorJournal Transaction  Error';
+export const ADD_CONTRIBUTOR_JOURNAL_TRANSACTION = '[ContributorJournal] Add ContributorJournal Transaction';
+export const ADD_CONTRIBUTOR_JOURNAL_TRANSACTION_SUCCESS = '[ContributorJournal] Add ContributorJournal Transaction  Success';
+export const ADD_CONTRIBUTOR_JOURNAL_TRANSACTION_ERROR = '[ContributorJournal] Add ContributorJournal Transaction  Error';
+export const UPDATE_CONTRIBUTOR_JOURNAL_TRANSACTION = '[ContributorJournal] Update ContributorJournal Transaction';
+export const UPDATE_CONTRIBUTOR_JOURNAL_TRANSACTION_SUCCESS = '[ContributorJournal] Update ContributorJournal Transaction  Success';
+export const UPDATE_CONTRIBUTOR_JOURNAL_TRANSACTION_ERROR = '[ContributorJournal] Update ContributorJournal Transaction  Error';
+export const DELETE_CONTRIBUTOR_JOURNAL_TRANSACTION = '[ContributorJournal] Delete ContributorJournal Transaction';
+export const DELETE_CONTRIBUTOR_JOURNAL_TRANSACTION_SUCCESS = '[ContributorJournal] Delete ContributorJournal Transaction  Success';
+export const DELETE_CONTRIBUTOR_JOURNAL_TRANSACTION_ERROR = '[ContributorJournal] Delete ContributorJournal Transaction  Error';
 
 export const findContributorJournalByReferenceNoAction = createAction(
     FIND_CONTRIBUTOR_JOURNAL_BY_REFERENCE_NO,
@@ -255,7 +271,7 @@ export const cancelContributorJournalTaskErrorAction = createAction(
 
 export const startContributorJournalTaskAction = createAction(
     START_CONTRIBUTOR_JOURNAL_TASK,
-    props<ContributorJournal>());
+    props<ContributorJournalDrafter>());
 
 export const startContributorJournalTaskSuccessAction = createAction(
     START_CONTRIBUTOR_JOURNAL_TASK_SUCCESS,
@@ -331,7 +347,7 @@ export const findContributorJournalEntriesErrorAction = createAction(
 
 export const addContributorJournalEntryAction = createAction(
     ADD_CONTRIBUTOR_JOURNAL_ENTRY,
-    props<{ contributorJournal: ContributorJournal, entry: ContributorJournalEntry }>());
+    props<{ journal: ContributorJournal, entry: ContributorJournalEntry }>());
 
 export const addContributorJournalEntrySuccessAction = createAction(
     ADD_CONTRIBUTOR_JOURNAL_ENTRY_SUCCESS,
@@ -343,7 +359,7 @@ export const addContributorJournalEntryErrorAction = createAction(
 
 export const updateContributorJournalEntryAction = createAction(
     UPDATE_CONTRIBUTOR_JOURNAL_ENTRY,
-    props<{ contributorJournal: ContributorJournal, entry: ContributorJournalEntry }>());
+    props<{ journal: ContributorJournal, entry: ContributorJournalEntry }>());
 
 export const updateContributorJournalEntrySuccessAction = createAction(
     UPDATE_CONTRIBUTOR_JOURNAL_ENTRY_SUCCESS,
@@ -355,7 +371,7 @@ export const updateContributorJournalEntryErrorAction = createAction(
 
 export const deleteContributorJournalEntryAction = createAction(
     DELETE_CONTRIBUTOR_JOURNAL_ENTRY,
-    props<{ contributorJournal: ContributorJournal, entry: ContributorJournalEntry }>());
+    props<{ journal: ContributorJournal, entry: ContributorJournalEntry }>());
 
 export const deleteContributorJournalEntrySuccessAction = createAction(
     DELETE_CONTRIBUTOR_JOURNAL_ENTRY_SUCCESS,
@@ -363,5 +379,55 @@ export const deleteContributorJournalEntrySuccessAction = createAction(
 
 export const deleteContributorJournalEntryErrorAction = createAction(
     DELETE_CONTRIBUTOR_JOURNAL_ENTRY_ERROR,
+    props<ApplicationError>());
+
+//  transaction
+
+export const findContributorJournalTransactionsAction = createAction(
+    FIND_CONTRIBUTOR_JOURNAL_TRANSACTIONS,
+    props<ContributorJournal>());
+
+export const findContributorJournalTransactionsSuccessAction = createAction(
+    FIND_CONTRIBUTOR_JOURNAL_TRANSACTIONS_SUCCESS,
+    props<{ transactions: ContributorJournalTransaction[] }>());
+
+export const findContributorJournalTransactionsErrorAction = createAction(
+    FIND_CONTRIBUTOR_JOURNAL_TRANSACTIONS_ERROR,
+    props<ApplicationError>());
+
+export const addContributorJournalTransactionAction = createAction(
+    ADD_CONTRIBUTOR_JOURNAL_TRANSACTION,
+    props<{ journal: ContributorJournal, transaction: ContributorJournalTransaction }>());
+
+export const addContributorJournalTransactionSuccessAction = createAction(
+    ADD_CONTRIBUTOR_JOURNAL_TRANSACTION_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const addContributorJournalTransactionErrorAction = createAction(
+    ADD_CONTRIBUTOR_JOURNAL_TRANSACTION_ERROR,
+    props<ApplicationError>());
+
+export const updateContributorJournalTransactionAction = createAction(
+    UPDATE_CONTRIBUTOR_JOURNAL_TRANSACTION,
+    props<{ journal: ContributorJournal, transaction: ContributorJournalTransaction }>());
+
+export const updateContributorJournalTransactionSuccessAction = createAction(
+    UPDATE_CONTRIBUTOR_JOURNAL_TRANSACTION_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const updateContributorJournalTransactionErrorAction = createAction(
+    UPDATE_CONTRIBUTOR_JOURNAL_TRANSACTION_ERROR,
+    props<ApplicationError>());
+
+export const deleteContributorJournalTransactionAction = createAction(
+    DELETE_CONTRIBUTOR_JOURNAL_TRANSACTION,
+    props<{ journal: ContributorJournal, transaction: ContributorJournalTransaction }>());
+
+export const deleteContributorJournalTransactionSuccessAction = createAction(
+    DELETE_CONTRIBUTOR_JOURNAL_TRANSACTION_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const deleteContributorJournalTransactionErrorAction = createAction(
+    DELETE_CONTRIBUTOR_JOURNAL_TRANSACTION_ERROR,
     props<ApplicationError>());
 

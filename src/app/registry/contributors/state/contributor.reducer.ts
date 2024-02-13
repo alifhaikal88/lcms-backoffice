@@ -4,6 +4,10 @@ import {
     findContributorByIdSuccessAction,
     findContributorByUuidSuccessAction,
     findContributorBeneficiariesSuccessAction
+    findPagedContributorsSuccessAction,
+    findContributorByIdSuccessAction,
+    findContributorByUuidSuccessAction,
+    lookupContributorsSuccessAction
 } from "@app/registry/contributors/state/contributor.action";
 import {initState, ContributorState} from "@app/registry/contributors/state/contributor.state";
 
@@ -21,6 +25,9 @@ const reducer = createReducer(
     }),
     on(findContributorBeneficiariesSuccessAction, (state, {beneficiaries}) => {
         return {...state, contributorBeneficiaries: beneficiaries};
+    }),
+    on(lookupContributorsSuccessAction, (state, {choices}) => {
+        return {...state, contributorChoices: choices};
     }),
 );
 

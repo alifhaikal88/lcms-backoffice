@@ -12,6 +12,12 @@ import {DepositRoutingModule} from "@app/deposit/deposit.route";
 import {ContributionChannelListPage} from "@app/deposit/contribution-channels/pages/contribution-channel-list.page";
 import {ContributionChannelEditorDialog} from "@app/deposit/contribution-channels/components/contribution-channel-editor.dialog";
 import {ContributionChannelEffects} from "@app/deposit/contribution-channels/state/contribution-channel.effect";
+import {
+    ContributionChannelCategorySelect
+} from "@app/deposit/contribution-channels/components/contribution-channel-category.select";
+import {
+    ContributionChannelProcessorDrafterDialog
+} from "@app/deposit/contribution-channel-processors/components/contribution-channel-processor-drafter.dialog";
 
 @NgModule({
     imports: [
@@ -27,8 +33,10 @@ import {ContributionChannelEffects} from "@app/deposit/contribution-channels/sta
     declarations: [
         ContributionListPage,
         ContributionEditorDialog,
+        ContributionChannelCategorySelect,
         ContributionChannelListPage,
         ContributionChannelEditorDialog,
+        ContributionChannelProcessorDrafterDialog,
     ],
     exports: [],
     providers: [

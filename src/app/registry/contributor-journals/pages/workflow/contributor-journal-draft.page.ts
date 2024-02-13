@@ -1,7 +1,7 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {ContributorJournalPage} from '@app/registry/contributor-journals/pages/workflow/contributor-journal.page';
 import {
-    completeContributorJournalTaskAction, findContributorJournalEntriesAction,
+    completeContributorJournalTaskAction, findContributorJournalEntriesAction, findContributorJournalTransactionsAction,
     removeContributorJournalTaskAction
 } from '@app/registry/contributor-journals/store/contributor-journal.action';
 import {TaskRemover} from '@app/shared/models/task-remover.model';
@@ -9,7 +9,7 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {
     selectContributorJournal,
-    selectContributorJournalEntries,
+    selectContributorJournalEntries, selectContributorJournalTransactions,
 } from '@app/registry/contributor-journals/store/contributor-journal.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 
@@ -23,23 +23,16 @@ export class ContributorJournalDraftPage extends ContributorJournalPage implemen
     override ngOnInit() {
         this.contributorJournal$ = this.store.pipe(select(selectContributorJournal));
         this.contributorJournalEntries$ = this.store.pipe(select(selectContributorJournalEntries));
+        this.contributorJournalTransactions$ = this.store.pipe(select(selectContributorJournalTransactions));
 
         this.contributorJournal$.pipe(untilDestroyed(this)).subscribe(journal => {
             console.log(this.contributorJournal);
             this.contributorJournal = journal;
             if (this.contributorJournal && this.contributorJournal.referenceNo) {
-                // this.ContributorJournal.startDate = toDate(this.ContributorJournal.startDate);
-                // this.ContributorJournal.endDate = toDate(this.ContributorJournal.endDate);
-                // this.mainForm.patchValue({
-                //     ...this.ContributorJournal
-                // });
-                // this.mainForm.markAsPristine();
-                // this.mainForm.markAsUntouched();
-
                 this.store.dispatch(findContributorJournalEntriesAction(this.contributorJournal));
+                this.store.dispatch(findContributorJournalTransactionsAction(this.contributorJournal));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
-
             }
         });
     }

@@ -9,12 +9,12 @@ import {
     findContributionCodeByCodeAction,
     findContributionCodeByCodeErrorAction,
     findContributionCodeByCodeSuccessAction,
-    findContributionCodesAction,
-    findContributionCodesErrorAction,
-    findContributionCodesSuccessAction,
     findPagedContributionCodesAction,
     findPagedContributionCodesErrorAction,
     findPagedContributionCodesSuccessAction,
+    lookupContributionCodesAction,
+    lookupContributionCodesErrorAction,
+    lookupContributionCodesSuccessAction,
     removeContributionCodeAction,
     removeContributionCodeErrorAction,
     removeContributionCodeSuccessAction,
@@ -57,13 +57,13 @@ export class ContributionCodeEffects {
                     catchError(error => of(findContributionCodeByCodeErrorAction(error))))),
         ));
 
-    findContributionCodes$ = createEffect(() =>
+    lookupContributionCodes$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findContributionCodesAction),
-            switchMap(action => this.registryService.findContributionCodes(action.filter)
+            ofType(lookupContributionCodesAction),
+            switchMap(action => this.registryService.lookupContributionCodes(action.filter)
                 .pipe(
-                    map((contributionCodes) => findContributionCodesSuccessAction({contributionCodes})),
-                    catchError(error => of(findContributionCodesErrorAction(error))))),
+                    map((choices) => lookupContributionCodesSuccessAction({choices:choices})),
+                    catchError(error => of(lookupContributionCodesErrorAction(error))))),
         ));
 
     saveContributionCode$ = createEffect(() =>

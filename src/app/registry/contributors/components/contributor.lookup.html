@@ -1,0 +1,87 @@
+<span class="field">
+    <div class="ui-inputgroup">
+        <input #fld
+               (click)="showDialog()"
+               (keyup.enter)="showDialog()"
+               [formControl]="control"
+               [readOnly]="true"
+               [style.cursor]="'pointer'"
+               pInputText
+               placeholder="Search"
+               type="text">
+        <span (click)="showDialog()"
+              [style.cursor]="'pointer'"
+              class="ui-inputgroup-addon"><i class="pi pi-search"></i>
+        </span>
+    </div>
+</span>
+
+<p-dialog #dlg
+          (onHide)="hideDialog()"
+          (onShow)="onShowDialog()"
+          [(visible)]="visible"
+          [contentStyle]="{'width': '720px', 'height': '600px'}"
+          [header]="'Contributor Lookup'"
+          [positionTop]="10">
+    <div class="ui-g-12 lcms-form">
+        <div class="ui-g-1">
+            <label for="searchTerm">Search</label>
+        </div>
+        <div class="ui-g-5">
+            <input #filterRef
+                   (keyup.enter)="search()"
+                   (keyup.escape)="reset()"
+                   [formControl]="filterCtl"
+                   id="searchTerm"
+                   name="searchTerm"
+                   pInputText
+                   type="text">
+        </div>
+    </div>
+    <div class="ui-g-12 ui-g ui-button-toolbar-mr">
+        <div class="ui-button-toolbar-mr mr1">
+            <p-button (click)="search()"
+                      icon="pi pi-search"
+                      label="Search"
+                      type="button">
+            </p-button>
+        </div>
+        <div class="ui-button-toolbar-mr">
+            <p-button (click)="reset()"
+                      icon="pi pi-refresh"
+                      label="Reset"
+                      type="button"></p-button>
+        </div>
+    </div>
+    <div class="ui-g-12">
+        <p-table #tbl
+                 [lazy]="true"
+                 [selectionMode]="'single'"
+                 [totalRecords]="(contributors$ | async)?.length || 0"
+                 [value]="(contributors$ | async) || []">
+            <ng-template let-columns pTemplate="header">
+                <tr>
+                    <!-- todo -->
+                </tr>
+            </ng-template>
+            <ng-template let-rowData pTemplate="body">
+                <tr [pSelectableRow]="rowData">
+                    <td>
+                        {{rowData?.armyNo}}
+                    </td>
+                    <td>
+                        {{rowData?.name}}
+                    </td>
+                    <td>
+                        <button (click)="doSelect(rowData)" class="ui-button-secondary"
+                                icon="pi pi-check"
+                                pButton></button>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template let-columns pTemplate="emptymessage">
+                <!-- todo -->
+            </ng-template>
+        </p-table>
+    </div>
+</p-dialog>

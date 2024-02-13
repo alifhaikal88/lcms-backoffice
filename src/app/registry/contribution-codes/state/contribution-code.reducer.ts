@@ -1,8 +1,7 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
     findContributionCodeByCodeSuccessAction,
-    findContributionCodesSuccessAction,
-    findPagedContributionCodesSuccessAction
+    findPagedContributionCodesSuccessAction, lookupContributionCodesSuccessAction
 } from '@app/registry/contribution-codes/state/contribution-code.action';
 import {ContributionCodeState, initState} from '@app/registry/contribution-codes/state/contribution-code.state';
 
@@ -15,8 +14,8 @@ const reducer = createReducer(
     on(findContributionCodeByCodeSuccessAction, (state, contributionCode) => {
         return {...state, contributionCode};
     }),
-    on(findContributionCodesSuccessAction, (state, {contributionCodes}) => {
-        return {...state, contributionCodes};
+    on(lookupContributionCodesSuccessAction, (state, {choices}) => {
+        return {...state, contributionCodeChoices: choices};
     }),
 );
 

@@ -1,0 +1,56 @@
+<p-dialog #dlg
+          (onHide)="hide()"
+          (onShow)="show()"
+          [(visible)]="showDialog"
+          [blockScroll]="true"
+          [focusOnShow]="false"
+          [header]="'Draft Contributor Journal'"
+          [modal]="true"
+          [style]="{width: '720px',height: '320px'}"
+          styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <form [formGroup]="editorForm">
+            <div class="field">
+                <label for="month">Month</label>
+                <input autofocus
+                       formControlName="month"
+                       id="month" pInputText
+                       type="text"/>
+            </div>
+            <div class="field">
+                <label for="year">Year</label>
+                <input autofocus
+                       formControlName="year"
+                       id="year" pInputText
+                       type="text"/>
+            </div>
+            <div class="field">
+                <label for="description">Description</label>
+                <input autofocus
+                       formControlName="description"
+                       id="description" pInputText
+                       type="text"/>
+            </div>
+            <div class="field">
+                <label for="journalCategory">Category</label>
+                <lcms-contribution-channel-category-select
+                    id="journalCategory"
+                    formControlName="journalCategory">
+                </lcms-contribution-channel-category-select>
+            </div>
+        </form>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button (click)="hide()" class="p-button-text" icon="pi pi-times"
+                label="Cancel"
+                pButton
+                pRipple></button>
+        <button (click)="doDraft()"
+                class="p-button-text"
+                icon="pi pi-check"
+                label="Draft"
+                pButton
+                pRipple></button>
+    </ng-template>
+</p-dialog>

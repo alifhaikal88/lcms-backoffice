@@ -3,9 +3,11 @@ import {NG_VALUE_ACCESSOR} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {selectContributionCodes} from '@app/registry/contribution-codes/state/contribution-code.selector';
-import {findContributionCodesAction} from '@app/registry/contribution-codes/state/contribution-code.action';
+import {
+    selectContributionCodeChoices
+} from '@app/registry/contribution-codes/state/contribution-code.selector';
 import {ContributionCode} from '@app/shared/models/contribution-code.model';
+import {lookupContributionCodesAction} from "@app/registry/contribution-codes/state/contribution-code.action";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
@@ -34,14 +36,14 @@ export class ContributionCodeAutocomplete implements OnInit, OnDestroy {
     ngOnInit() {
         this.store.pipe(
             untilDestroyed(this),
-            select(selectContributionCodes))
-            .subscribe((ContributionCodes: ContributionCode[]) => {
-                this.options = ContributionCodes;
+            select(selectContributionCodeChoices))
+            .subscribe((codes: ContributionCode[]) => {
+                this.options = codes;
             });
     }
 
     search(evt: AutoCompleteCompleteEvent) {
-        this.store.dispatch(findContributionCodesAction({filter: evt.query}));
+        this.store.dispatch(lookupContributionCodesAction({filter: evt.query}));
     }
 
     registerOnChange(fn: any): void {
