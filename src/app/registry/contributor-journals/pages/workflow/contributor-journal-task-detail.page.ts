@@ -11,9 +11,9 @@ import {findContributorJournalTaskByTaskIdAction} from '@app/registry/contributo
 @Component({
     selector: 'lcms-contributor-journal-task-detail-page',
     template: `
-        <lcms-contributor-journal-workflow-page
+        <lcms-contributor-journal-task-page
             [contributorJournalTask]="contributorJournalTask$ | async">
-        </lcms-contributor-journal-workflow-page>
+        </lcms-contributor-journal-task-page>
     `
 })
 

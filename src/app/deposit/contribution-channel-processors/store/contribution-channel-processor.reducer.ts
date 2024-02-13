@@ -7,14 +7,30 @@ import {
 import {
     findPagedContributionChannelsSuccessAction
 } from "@app/deposit/contribution-channels/state/contribution-channel.action";
+import {
+    findContributionChannelProcessorByBatchNoAction,
+    findContributionChannelProcessorByBatchNoSuccessAction,
+    findPagedContributionChannelProcessorsSuccessAction,
+    findRecentContributionChannelProcessorsAction,
+    findRecentContributionChannelProcessorsSuccessAction,
+    findTodayContributionChannelProcessorsSuccessAction
+} from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
 
 
 const reducer = createReducer(
     initState,
-    on(findPagedContributionChannelsSuccessAction, (state, result) => {
-        return {...state, contributionChannelResult: result};
+    on(findTodayContributionChannelProcessorsSuccessAction, (state, {processors}) => {
+        return {...state, todayContributionChannelProcessors: processors};
     }),
-
+    on(findRecentContributionChannelProcessorsSuccessAction, (state, {processors}) => {
+        return {...state, recentContributionChannelProcessors: processors};
+    }),
+    on(findContributionChannelProcessorByBatchNoSuccessAction, (state, processor) => {
+        return {...state, contributionChannelProcessor: processor};
+    }),
+    on(findPagedContributionChannelProcessorsSuccessAction, (state, result) => {
+        return {...state, contributionChannelProcessorResult:result};
+    }),
 );
 
 export function contributionChannelProcessorReducer(state: ContributionChannelProcessorState | undefined, action: Action) {
@@ -56,56 +72,3 @@ export function contributionChannelProcessorReducer(state: ContributionChannelPr
 //         }
 //     }
 // }
-
-export function recentCollectionUploadLogsReducer(state = [],
-                                                  action): ChannelCollectionUpload[] {
-    switch (action.type) {
-        case FIND_RECENT_CHANNEL_COLLECTION_UPLOADS_SUCCESS:
-            return [...action.payload];
-        default: {
-            return state;
-        }
-    }
-}
-export function todayCollectionUploadLogsReducer(state = [],
-                                                 action): ChannelCollectionUpload[] {
-    switch (action.type) {
-        case FIND_TODAY_CHANNEL_COLLECTION_UPLOADS_SUCCESS:
-            return [...action.payload];
-        default: {
-            return state;
-        }
-    }
-}
-
-export function collectionUploadResultReducer(state = initStateChannelCollectionUploadResult,
-                                              action): ChannelCollectionUploadResult {
-    switch (action.type) {
-        case FIND_CHANNEL_COLLECTION_UPLOADS_SUCCESS:
-            return action.payload;
-        default: {
-            return state;
-        }
-    }
-}
-
-export function collectionUploadReducer(state = initStateChannelCollectionUpload,
-                                        action): ChannelCollectionUpload {
-    switch (action.type) {
-        case FIND_CHANNEL_COLLECTION_UPLOAD_BY_BATCH_NO_SUCCESS:
-            return action.payload;
-        default: {
-            return state;
-        }
-    }
-}
-
-export function collectionsByCollectionUploadReducer(state = [], action): Collection[] {
-    switch (action.type) {
-        case FIND_COLLECTIONS_BY_CHANNEL_COLLECTION_UPLOAD_SUCCESS:
-            return action.payload;
-        default: {
-            return state;
-        }
-    }
-}

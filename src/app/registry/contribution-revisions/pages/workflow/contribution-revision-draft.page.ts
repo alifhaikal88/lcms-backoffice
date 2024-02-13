@@ -11,6 +11,11 @@ import {
     selectContributionRevision,
 } from '@app/registry/contribution-revisions/store/contribution-revision.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {findContributorJournalEntriesAction} from "@app/registry/contributor-journals/store/contributor-journal.action";
+import {
+    findContributorRevisionItemsAction
+} from "@app/registry/contributor-revisions/store/contributor-revision.action";
+import {selectContributorJournalEntries} from "@app/registry/contributor-journals/store/contributor-journal.selector";
 
 @UntilDestroy()
 @Component({
@@ -26,14 +31,7 @@ export class ContributionRevisionDraftPage extends ContributionRevisionPage impl
             console.log(this.contributionRevision);
             this.contributionRevision = revision;
             if (this.contributionRevision && this.contributionRevision.referenceNo) {
-                // this.ContributionRevision.startDate = toDate(this.ContributionRevision.startDate);
-                // this.ContributionRevision.endDate = toDate(this.ContributionRevision.endDate);
-                // this.mainForm.patchValue({
-                //     ...this.ContributionRevision
-                // });
-                // this.mainForm.markAsPristine();
-                // this.mainForm.markAsUntouched();
-
+                this.store.dispatch(findContributorRevisionItemsAction(this.contributionRevision));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
 

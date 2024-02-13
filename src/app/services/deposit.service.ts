@@ -59,11 +59,10 @@ export class DepositService {
         return this.http.get<ContributionChannelProcessor[]>(url);
     }
 
-    findContributionChannelProcessors(filter: string, channel: ContributionChannel, page: number): Observable<ContributionChannelProcessorResult> {
-        let url = `${this.ENDPOINT_API}/contribution-channel-processors?filter=${filter}&channelCode=${channel.code}&page=${page}`;
+    findPagedContributionChannelProcessors(filter: string, page: number): Observable<ContributionChannelProcessorResult> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors?filter=${filter}&page=${page}`;
         return this.http.get<ContributionChannelProcessorResult>(url);
     }
-
     findContributionChannelProcessorByBatchNo(batchNo: string): Observable<ContributionChannelProcessor> {
         let url = `${this.ENDPOINT_API}/contribution-channel-processors/${batchNo}`;
         return this.http.get<ContributionChannelProcessor>(url);

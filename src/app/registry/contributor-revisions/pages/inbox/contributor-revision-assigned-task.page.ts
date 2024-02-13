@@ -53,11 +53,11 @@ export class ContributorRevisionAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     createTask() {
-        this.router.navigate(['registry/contributor-revisions/task/new']);
+        this.router.navigate(['registry/contributor-revisions/workflow/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['registry/contributor-revisions/task', taskId]);
+        this.router.navigate(['registry/contributor-revisions/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {

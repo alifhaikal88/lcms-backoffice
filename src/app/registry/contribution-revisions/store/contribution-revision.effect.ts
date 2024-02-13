@@ -190,7 +190,7 @@ export class ContributionRevisionEffects {
             switchMap(action => this.registryService.startContributionRevisionTask(action)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['maintenance/contribution-revisions/assigned', success.result]);
+                        this.router.navigate(['registry/contribution-revisions/workflow/task', success.result]);
                         return startContributionRevisionTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -211,7 +211,7 @@ export class ContributionRevisionEffects {
             switchMap(action => this.registryService.completeContributionRevisionTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['maintenance/contribution-revisions/assigned']);
+                        this.router.navigate(['registry/contribution-revisions/assigned']);
                         return completeContributionRevisionTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -234,7 +234,7 @@ export class ContributionRevisionEffects {
                 this.registryService.claimContributionRevisionTask(action.taskIds)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['maintenance/contribution-revision-tasks/assigned']);
+                            this.router.navigate(['registry/contribution-revision-tasks/assigned']);
                             return claimContributionRevisionTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -256,7 +256,7 @@ export class ContributionRevisionEffects {
                 this.registryService.releaseContributionRevisionTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['maintenance/contribution-revision-tasks/assigned']);
+                            this.router.navigate(['registry/contribution-revision-tasks/assigned']);
                             return releaseContributionRevisionTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -278,7 +278,7 @@ export class ContributionRevisionEffects {
             switchMap(action => this.registryService.removeContributionRevisionTask(action.taskId, action.body)
                 .pipe(
                     map(success => {
-                        this.router.navigate(['maintenance/contribution-revision-tasks/assigned']);
+                        this.router.navigate(['registry/contribution-revision-tasks/assigned']);
                         return removeContributionRevisionTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

@@ -1,23 +1,23 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {select, Store} from '@ngrx/store';
-import {Observable} from 'rxjs';
 import {AppState} from '@app/core/core.state';
-import {ContributorJournalTaskSummary} from '@app/shared/models/contributor-journal.model';
-import {selectContributorJournalTask} from '@app/registry/contributor-journals/store/contributor-journal.selector';
 import {
-    newContributorJournalTaskAction,
     startContributorJournalTaskAction
 } from '@app/registry/contributor-journals/store/contributor-journal.action';
-import {ContributorJournalDrafter} from "@app/shared/models/contributor-journal-drafter.model";
+import {ContributorJournalTaskStarter} from "@app/shared/models/contributor-journal-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {ContributorRevisionTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
+import {
+    startContributorRevisionTaskAction
+} from "@app/registry/contributor-revisions/store/contributor-revision.action";
 
 @Component({
-    selector: 'lcms-contributor-journal-starter-page',
-    templateUrl: './contributor-journal-starter.page.html'
+    selector: 'lcms-contributor-revision-task-starter-page',
+    templateUrl: './contributor-revision-task-starter.page.html'
 })
 
-export class ContributorJournalStarterPage implements OnInit {
+export class ContributorRevisionTaskStarterPage implements OnInit {
 
     editorForm: FormGroup;
 
@@ -37,9 +37,9 @@ export class ContributorJournalStarterPage implements OnInit {
     }
 
     doDraft() {
-        const value: ContributorJournalDrafter = {
+        const value: ContributorRevisionTaskStarter = {
             ...this.editorForm.value
         };
-        this.store.dispatch(startContributorJournalTaskAction(value));
+        this.store.dispatch(startContributorRevisionTaskAction(value));
     }
 }

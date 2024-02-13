@@ -196,14 +196,13 @@ export class ContributorRevisionEffects {
             )
         ));
 
-
     startContributorRevisionTask$ = createEffect(() =>
         this.action$.pipe(
             ofType(startContributorRevisionTaskAction),
             switchMap(action => this.registryService.startContributorRevisionTask(action)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['registry/contributor-revisions/assigned', success.result]);
+                        this.router.navigate(['registry/contributor-revisions/workflow/task', success.result]);
                         return startContributorRevisionTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

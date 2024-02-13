@@ -14,7 +14,7 @@ import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {ContributorJournalEntry} from '@app/shared/models/contributor-journal-entry.model';
 import {ContributionJournalDrafter} from "@app/shared/models/contribution-journal-drafter.model";
-import {ContributorJournalDrafter} from "@app/shared/models/contributor-journal-drafter.model";
+import {ContributorJournalTaskStarter} from "@app/shared/models/contributor-journal-task-starter.model";
 import {ContributorJournalTransaction} from "@app/shared/models/contributor-journal-transaction.model";
 
 export const FIND_ASSIGNED_CONTRIBUTOR_JOURNALS = '[ContributorJournal] Find Assigned ContributorJournals';
@@ -82,9 +82,9 @@ export const LOAD_CONTRIBUTOR_JOURNAL = '[ContributorJournal] Load ContributorJo
 export const RESET_CONTRIBUTOR_JOURNAL = '[ContributorJournal] Reset ContributorJournal';
 
 // entry
-export const FIND_CONTRIBUTOR_JOURNAL_ENTRYS = '[ContributorJournal] Find ContributorJournal Entry';
-export const FIND_CONTRIBUTOR_JOURNAL_ENTRYS_SUCCESS = '[ContributorJournal] Find ContributorJournal Entry  Success';
-export const FIND_CONTRIBUTOR_JOURNAL_ENTRYS_ERROR = '[ContributorJournal] Find ContributorJournal Entry  Error';
+export const FIND_CONTRIBUTOR_JOURNAL_ENTRIES = '[ContributorJournal] Find ContributorJournal Entry';
+export const FIND_CONTRIBUTOR_JOURNAL_ENTRIES_SUCCESS = '[ContributorJournal] Find ContributorJournal Entry  Success';
+export const FIND_CONTRIBUTOR_JOURNAL_ENTRIES_ERROR = '[ContributorJournal] Find ContributorJournal Entry  Error';
 export const ADD_CONTRIBUTOR_JOURNAL_ENTRY = '[ContributorJournal] Add ContributorJournal Entry';
 export const ADD_CONTRIBUTOR_JOURNAL_ENTRY_SUCCESS = '[ContributorJournal] Add ContributorJournal Entry  Success';
 export const ADD_CONTRIBUTOR_JOURNAL_ENTRY_ERROR = '[ContributorJournal] Add ContributorJournal Entry  Error';
@@ -271,7 +271,7 @@ export const cancelContributorJournalTaskErrorAction = createAction(
 
 export const startContributorJournalTaskAction = createAction(
     START_CONTRIBUTOR_JOURNAL_TASK,
-    props<ContributorJournalDrafter>());
+    props<ContributorJournalTaskStarter>());
 
 export const startContributorJournalTaskSuccessAction = createAction(
     START_CONTRIBUTOR_JOURNAL_TASK_SUCCESS,
@@ -334,15 +334,15 @@ export const resetContributorJournalAction = createAction(
 
 
 export const findContributorJournalEntriesAction = createAction(
-    FIND_CONTRIBUTOR_JOURNAL_ENTRYS,
+    FIND_CONTRIBUTOR_JOURNAL_ENTRIES,
     props<ContributorJournal>());
 
 export const findContributorJournalEntriesSuccessAction = createAction(
-    FIND_CONTRIBUTOR_JOURNAL_ENTRYS_SUCCESS,
+    FIND_CONTRIBUTOR_JOURNAL_ENTRIES_SUCCESS,
     props<{ entries: ContributorJournalEntry[] }>());
 
 export const findContributorJournalEntriesErrorAction = createAction(
-    FIND_CONTRIBUTOR_JOURNAL_ENTRYS_ERROR,
+    FIND_CONTRIBUTOR_JOURNAL_ENTRIES_ERROR,
     props<ApplicationError>());
 
 export const addContributorJournalEntryAction = createAction(

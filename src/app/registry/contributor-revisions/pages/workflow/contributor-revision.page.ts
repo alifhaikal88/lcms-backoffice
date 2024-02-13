@@ -27,6 +27,12 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
     updateContributorRevisionAction,
 } from '@app/registry/contributor-revisions/store/contributor-revision.action';
+import {selectContributorRevisionItems} from "@app/registry/contributor-revisions/store/contributor-revision.selector";
+import {
+    addContributorRevisionItemAction, deleteContributorRevisionItemAction,
+    updateContributorRevisionItemAction
+} from "@app/registry/contributor-revisions/store/contributor-revision.action";
+import {ContributorRevisionItem} from "@app/shared/models/contributor-revision-item.model";
 
 @UntilDestroy()
 @Component({
@@ -39,12 +45,13 @@ export class ContributorRevisionPage implements OnInit, OnDestroy, AfterViewInit
     totalAmount = 0;
     contributorRevision$!: Observable<ContributorRevision>;
     contributorRevision: ContributorRevision | null;
-
+    contributorRevisionItems$!: Observable<ContributorRevisionItem[]>;
     displayEditorDialog = false;
-    displayEntryEditorDialog = false;
+    displayItemEditorDialog = false;
     displayAboutDialog = false;
     displayRemoveDialog = false;
     displayQueryDialog = false;
+    selectedItem: ContributorRevisionItem | null = null;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
 
@@ -55,15 +62,8 @@ export class ContributorRevisionPage implements OnInit, OnDestroy, AfterViewInit
                 public cdr: ChangeDetectorRef,
                 public location: Location,
                 public router: Router) {
-        this.mainForm = this.fb.group({
-            id: [null],
-            referenceNo: [null],
-            sourceNo: [null],
-            description: [null],
-            remarks: [null],
-            requestedDate: [null],
-        });
         this.contributorRevision = null;
+        this.contributorRevisionItems$ = this.store.pipe(select(selectContributorRevisionItems));
     }
 
     ngOnInit() {
@@ -144,12 +144,53 @@ export class ContributorRevisionPage implements OnInit, OnDestroy, AfterViewInit
         this.displayQueryDialog = false;
     }
 
+
+    addItem() {
+        this.selectedItem = null;
+        this.showItemEditor();
+    }
+
+    editItem(item: ContributorRevisionItem) {
+        this.selectedItem = item;
+        this.showItemEditor();
+    }
+
+    showItemEditor(): void {
+        this.displayItemEditorDialog = true;
+    }
+
+    hideItemEditor(): void {
+        this.displayItemEditorDialog = false;
+    }
+
+    onAddItem(item: ContributorRevisionItem): void {
+        this.store.dispatch(addContributorRevisionItemAction({revision: this.contributorRevision, item: item}));
+    }
+
+    onUpdateItem(item: ContributorRevisionItem): void {
+        this.store.dispatch(updateContributorRevisionItemAction({revision: this.contributorRevision, item: item}));
+    }
+
+    onDeleteItem(item: ContributorRevisionItem): void {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Delete item',
+            accept: () => {
+                this.store.dispatch(deleteContributorRevisionItemAction({
+                    revision: this.contributorRevision,
+                    item
+                }));
+                this.hideItemEditor();
+            }
+        });
+    }
+
     goBack() {
         this.location.back();
     }
 
     back() {
-        this.router.navigate(['registry/contributor-revisions/assigned']);
+        this.router.navigate(['registry/contributor-revisions/inbox/assigned']);
     }
 
     ngAfterViewInit() {

@@ -12,6 +12,7 @@ import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
+import {ContributionRevisionTaskStarter} from "@app/shared/models/contribution-revision-task-starter.model";
 
 export const FIND_ASSIGNED_CONTRIBUTION_REVISIONS = '[ContributionRevision] Find Assigned ContributionRevisions';
 export const FIND_ASSIGNED_CONTRIBUTION_REVISIONS_SUCCESS = '[ContributionRevision] Find Assigned ContributionRevisions Success';
@@ -242,7 +243,7 @@ export const cancelContributionRevisionTaskErrorAction = createAction(
 
 export const startContributionRevisionTaskAction = createAction(
     START_CONTRIBUTION_REVISION_TASK,
-    props<ContributionRevision>());
+    props<ContributionRevisionTaskStarter>());
 
 export const startContributionRevisionTaskSuccessAction = createAction(
     START_CONTRIBUTION_REVISION_TASK_SUCCESS,

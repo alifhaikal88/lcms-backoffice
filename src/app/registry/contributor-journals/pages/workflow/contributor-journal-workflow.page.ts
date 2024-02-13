@@ -7,7 +7,7 @@ import {ConfirmationService} from "primeng/api";
 import {RegistryService} from "@app/services/registry.service";
 import {ContributionJournalDrafter} from "@app/shared/models/contribution-journal-drafter.model";
 import {startContributorJournalTaskAction} from "@app/registry/contributor-journals/store/contributor-journal.action";
-import {ContributorJournalDrafter} from "@app/shared/models/contributor-journal-drafter.model";
+import {ContributorJournalTaskStarter} from "@app/shared/models/contributor-journal-task-starter.model";
 
 @Component({
     templateUrl: './contributor-journal-workflow.page.html',

@@ -70,14 +70,6 @@ export class ContributorJournalPage implements OnInit, OnDestroy, AfterViewInit 
                 public cdr: ChangeDetectorRef,
                 public location: Location,
                 public router: Router) {
-        this.mainForm = this.fb.group({
-            id: [null],
-            referenceNo: [null],
-            sourceNo: [null],
-            description: [null],
-            remarks: [null],
-            requestedDate: [null],
-        });
         this.contributorJournal = null;
         this.contributorJournalEntries$ = this.store.pipe(select(selectContributorJournalEntries));
         this.contributorJournalTransactions$ = this.store.pipe(select(selectContributorJournalTransactions));
@@ -160,7 +152,6 @@ export class ContributorJournalPage implements OnInit, OnDestroy, AfterViewInit 
     hideQueryDialog() {
         this.displayQueryDialog = false;
     }
-
 
     addEntry() {
         this.selectedEntry = null;

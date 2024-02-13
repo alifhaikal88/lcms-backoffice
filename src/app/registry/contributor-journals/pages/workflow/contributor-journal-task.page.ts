@@ -19,7 +19,7 @@ import {
 } from '@app/registry/contributor-journals/store/contributor-journal.action';
 
 @Component({
-    selector: 'lcms-contributor-journal-workflow-page',
+    selector: 'lcms-contributor-journal-task-page',
     templateUrl: './contributor-journal-task.page.html'
 })
 export class ContributorJournalTaskPage implements OnDestroy, OnChanges {

@@ -11,9 +11,9 @@ import {findContributionRevisionTaskByTaskIdAction} from '@app/registry/contribu
 @Component({
     selector: 'lcms-contribution-revision-task-detail-page',
     template: `
-        <lcms-contribution-revision-workflow-page
+        <lcms-contribution-revision-task-page
             [contributionRevisionTask]="contributionRevisionTask$ | async">
-        </lcms-contribution-revision-workflow-page>
+        </lcms-contribution-revision-task-page>
     `
 })
 

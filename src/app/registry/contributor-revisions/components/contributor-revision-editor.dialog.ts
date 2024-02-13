@@ -15,7 +15,7 @@ export class ContributorRevisionEditorDialog implements OnInit, OnDestroy {
     @Input() showDialog: boolean = false;
     @Input() contributorRevision!: ContributorRevision | null;
 
-    @Output() update: EventEmitter<ContributorRevision> = new EventEmitter<ContributorRevision>();
+    @Output() onUpdate: EventEmitter<ContributorRevision> = new EventEmitter<ContributorRevision>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
@@ -32,7 +32,7 @@ export class ContributorRevisionEditorDialog implements OnInit, OnDestroy {
             ...this.contributorRevision,
             ...this.editorForm.value
         };
-        this.update.emit(value);
+        this.onUpdate.emit(value);
         this.hide();
     }
 
@@ -51,6 +51,6 @@ export class ContributorRevisionEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.update.unsubscribe();
+        this.onUpdate.unsubscribe();
     }
 }

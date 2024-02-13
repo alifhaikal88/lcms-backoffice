@@ -13,7 +13,7 @@ import {ContributorJournalEntryEditorDialog} from "@app/registry/contributor-jou
 import {ContributorJournalDraftPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-draft.page";
 import {ContributorJournalPooledTaskPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-pooled-task.page";
 import {ContributorJournalAssignedTaskPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-assigned-task.page";
-import {ContributorJournalStarterPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-starter.page";
+import {ContributorJournalTaskStarterPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task-starter.page";
 import {ContributorJournalEditorDialog} from "@app/registry/contributor-journals/components/contributor-journal-editor.dialog";
 import {ContributorJournalTaskDetailPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task-detail.page";
 import {ContributorJournalRecordDetailPage} from "@app/registry/contributor-journals/pages/contributor-journal-record-detail.page";
@@ -30,15 +30,12 @@ import {ContributionCodeLookup} from "@app/registry/contribution-codes/component
 import {ContributionCodeEditorDialog} from "@app/registry/contribution-codes/components/contribution-code-editor.dialog";
 import {ContributorJournalCategorySelect} from "@app/registry/contributor-journals/components/contributor-journal-category.select";
 import {ContributorRevisionEffects} from "@app/registry/contributor-revisions/store/contributor-revision.effect";
-import {ContributorRevisionTaskNewPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-task-new.page";
 import {ContributorRevisionAssignedTaskPage} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-assigned-task.page";
 import {ContributorRevisionRecordDetailPage} from "@app/registry/contributor-revisions/pages/contributor-revision-record-detail.page";
 import {ContributorRevisionArchivedRecordPage} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-archived-record.page";
 import {ContributorRevisionSidebar} from "@app/registry/contributor-revisions/components/contributor-revision.sidebar";
 import {ContributorRevisionDraftPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-draft.page";
 import {ContributorRevisionTaskDetailPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-task-detail.page";
-import {ContributorRevisionNewPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-new.page";
-import {ContributorRevisionWorkflowPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-workflow.page";
 import {ContributorRevisionPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision.page";
 import {ContributorRevisionEditorDialog} from "@app/registry/contributor-revisions/components/contributor-revision-editor.dialog";
 import {ContributorRevisionInboxPage} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-inbox.page";
@@ -60,22 +57,40 @@ import {ContributionRevisionAssignedTaskPage} from "@app/registry/contribution-r
 import {ContributionRevisionTaskDetailPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-task-detail.page";
 import {ContributionRevisionInboxPage} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-inbox.page";
 import {ContributionRevisionArchivedRecordPage} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-archived-record.page";
-import {ContributionRevisionNewPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-new.page";
 import {ContributionRevisionDraftPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-draft.page";
 import {ContributionRevisionEditorDialog} from "@app/registry/contribution-revisions/components/contribution-revision-editor.dialog";
 import {ContributionRevisionPooledTaskPage} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-pooled-task.page";
 import {ContributionRevisionRecordDetailPage} from "@app/registry/contribution-revisions/pages/contribution-revision-record-detail.page";
-import {ContributionRevisionWorkflowPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-workflow.page";
-import {ContributionRevisionTaskNewPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-task-new.page";
+import {
+    ContributionRevisionTaskPage,
+} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-task.page";
 import {ContributionRevisionCategorySelect} from "@app/registry/contribution-revisions/components/contribution-revision-category.select";
 import {ContributionRevisionPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision.page";
-import {
-    ContributorJournalDrafterDialog
-} from "@app/registry/contributor-journals/components/contributor-journal-drafter.dialog";
-import {ContributorJournalWorkflowPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-workflow.page";
+import {ContributorJournalWorkflowPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-workflow.page";
 import {ContributorJournalCategoryPipe} from "@app/shared/pipes/contributor-journal-category.pipe";
 import {ContributorLookup} from "@app/registry/contributors/components/contributor.lookup";
 import {ContributorRevisionTypeSelect} from "@app/registry/contributor-revisions/components/contributor-revision-type.select";
+import {
+    ContributorRevisionTaskStarterPage
+} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-task-starter.page";
+import {
+    ContributorRevisionWorkflowPage
+} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-workflow.page";
+import {
+    ContributorRevisionTaskPage
+} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-task.page";
+import {
+    ContributionRevisionWorkflowPage
+} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-workflow.page";
+import {
+    ContributionRevisionTaskStarterPage
+} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-task-starter.page";
+import {
+    ContributorRevisionItemEditorDialog
+} from "@app/registry/contributor-revisions/components/contributor-revision-item-editor.dialog";
+import {ContributorRevisionTypePipe} from "@app/shared/pipes/contributor-revision-type.pipe";
+import {ContributionRevisionCategoryPipe} from "@app/shared/pipes/contribution-revision-category.pipe";
+import {ContributionRevisionEffects} from "@app/registry/contribution-revisions/store/contribution-revision.effect";
 
 @NgModule({
     imports: [
@@ -91,6 +106,7 @@ import {ContributorRevisionTypeSelect} from "@app/registry/contributor-revisions
             ContributorEffects,
             ContributorJournalEffects,
             ContributorRevisionEffects,
+            ContributionRevisionEffects,
         ]),
     ],
     declarations: [
@@ -114,33 +130,32 @@ import {ContributorRevisionTypeSelect} from "@app/registry/contributor-revisions
         ContributorDetailPage,
         //contributor journal
         ContributorJournalCategorySelect,
+        ContributorJournalEditorDialog,
+        ContributorJournalEntryEditorDialog,
         ContributorJournalSidebar,
         ContributorJournalInboxPage,
         ContributorJournalWorkflowPage,
-        ContributorJournalDrafterDialog,
-        ContributorJournalPage,
         ContributorJournalAssignedTaskPage,
         ContributorJournalPooledTaskPage,
         ContributorJournalArchivedRecordPage,
-        ContributorJournalStarterPage,
-        ContributorJournalDraftPage,
-        ContributorJournalTaskDetailPage,
+        ContributorJournalTaskStarterPage,
+        ContributorJournalPage,
         ContributorJournalTaskPage,
+        ContributorJournalTaskDetailPage,
+        ContributorJournalDraftPage,
         ContributorJournalRecordDetailPage,
-        ContributorJournalEditorDialog,
-        ContributorJournalEntryEditorDialog,
         //contributor revision
-        ContributorRevisionTypeSelec
-        ,
+        ContributorRevisionItemEditorDialog,
         ContributorRevisionTypeSelect,
         ContributorRevisionInboxPage,
+        ContributorRevisionWorkflowPage,
         ContributorRevisionSidebar,
-        ContributorRevisionPage,
-        ContributorRevisionNewPage,
         ContributorRevisionAssignedTaskPage,
         ContributorRevisionPooledTaskPage,
         ContributorRevisionArchivedRecordPage,
-        ContributorRevisionTaskNewPage,
+        ContributorRevisionPage,
+        ContributorRevisionTaskPage,
+        ContributorRevisionTaskStarterPage,
         ContributorRevisionDraftPage,
         ContributorRevisionTaskDetailPage,
         ContributorRevisionWorkflowPage,
@@ -148,23 +163,25 @@ import {ContributorRevisionTypeSelect} from "@app/registry/contributor-revisions
         ContributorRevisionEditorDialog,
         //contribution revision
         ContributionRevisionCategorySelect,
+        ContributionRevisionEditorDialog,
         ContributionRevisionInboxPage,
+        ContributionRevisionWorkflowPage,
         ContributionRevisionSidebar,
-        ContributionRevisionPage,
-        ContributionRevisionNewPage,
         ContributionRevisionAssignedTaskPage,
         ContributionRevisionPooledTaskPage,
         ContributionRevisionArchivedRecordPage,
-        ContributionRevisionTaskNewPage,
+        ContributionRevisionPage,
+        ContributionRevisionTaskPage,
+        ContributionRevisionTaskStarterPage,
         ContributionRevisionDraftPage,
         ContributionRevisionTaskDetailPage,
-        ContributionRevisionWorkflowPage,
         ContributionRevisionRecordDetailPage,
-        ContributionRevisionEditorDialog,
     ],
     exports: [],
     providers: [
         ContributorJournalCategoryPipe,
+        ContributorRevisionTypePipe,
+        ContributionRevisionCategoryPipe,
         RegistryService
     ]
 })

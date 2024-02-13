@@ -1,0 +1,43 @@
+<p-dialog #dlg
+          (onHide)="hide()"
+          (onShow)="show()"
+          [(visible)]="showDialog"
+          [blockScroll]="true"
+          [focusOnShow]="false"
+          [header]="isEdit? 'Edit Item' : 'Add Item'"
+          [modal]="true"
+          [style]="{width: '720px',height: '520px'}"
+          styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <form [formGroup]="editorForm">
+            <div class="formgrid grid">
+                <div class="field col-12">
+                    <label for="contributor">Contributor</label>
+                    <lcms-contributor-lookup
+                        id="contributor"
+                        formControlName="contributor">
+                    </lcms-contributor-lookup>
+                </div>
+                <div class="field col-12">
+                    <label for="revisionType">Type</label>
+                    <lcms-contributor-revision-type-select
+                        id="revisionType"
+                        formControlName="revisionType">
+                    </lcms-contributor-revision-type-select>
+                </div>
+            </div>
+        </form>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button (click)="hide()" class="p-button-text" icon="pi pi-times"
+                label="Cancel"
+                pButton
+                pRipple></button>
+        <button (click)="isEdit? updateItem(): addItem()" [label]="isEdit? 'Update':'Add'"
+                class="p-button-text"
+                icon="pi pi-check"
+                pButton
+                pRipple></button>
+    </ng-template>
+</p-dialog>

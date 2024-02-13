@@ -2,9 +2,10 @@
     <div class="col-12">
         <div class="card">
             <div class="flex align-items-center justify-content-between">
-                <h5>Contributor Revision : {{ contributorRevisionTask?.description}} </h5>
+                <h5>Contributor Revision : {{ contributorRevisionTask?.description }} </h5>
                 <div>
-                    <p-chip label="{{contributorRevisionTask.flowState}}" styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-chip label="{{contributorRevisionTask.flowState}}"
+                            styleClass="status-chip-approved mr-2"></p-chip>
                     <p-button
                         icon="pi pi-print"
                         styleClass="p-button-rounded p-button-text p-button-md"
@@ -38,6 +39,49 @@
 
     <div class="col-12">
         <p-tabView>
+            <p-tabPanel header="Contributors">
+                <p-table
+                    #dt
+                    [value]="(contributorRevisionItems$|async) || []"
+                    dataKey="id">
+                    <ng-template pTemplate="caption">
+                        <div class="flex align-items-center justify-content-between">
+                            <h5>Revision</h5>
+                            <button (click)="addItem()"
+                                    icon="pi pi-plus"
+                                    label="Add"
+                                    pButton pRipple></button>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-8 text-left">Contributor</th>
+                            <th class="col-2 text-right">Revision Type</th>
+                            <th class="col-2 text-right"></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body">
+                        <tr>
+                            <td class="text-left">
+                                {{ rowData?.contributor?.armyNo }} {{ rowData?.contributor?.name }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.revisionType | contributorRevisionTypePipe }}
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+                <p-tabPanel header="SPBL Journal">
+                </p-tabPanel>
+            </p-tabPanel>
+
         </p-tabView>
     </div>
 </div>
@@ -55,8 +99,17 @@
     (hideDialog)="hideEditorDialog()"
     [showDialog]="displayEditorDialog"
     [contributorRevision]="contributorRevision"
-    (update)="onUpdate($event)">
+    (onUpdate)="onUpdate($event)">
 </lcms-contributor-revision-editor-dialog>
+
+<lcms-contributor-revision-item-editor-dialog
+    (onAdd)="onAddItem($event)"
+    (onUpdate)="onUpdateItem($event)"
+    (onDelete)="onDeleteItem($event)"
+    (hideDialog)="hideItemEditor()"
+    [contributorRevision]="contributorRevisionTask.document"
+    [contributorRevisionItem]="selectedItem"
+    [showDialog]="displayItemEditorDialog">
 
 <p-toast></p-toast>
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

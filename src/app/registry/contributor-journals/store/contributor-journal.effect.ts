@@ -14,7 +14,6 @@ import {toastErrorAction} from '@app/shared/state/toast.action';
 import {
     addContributorJournalEntryAction,
     addContributorJournalEntryErrorAction,
-    addContributorJournalEntrySuccessAction,
     claimContributorJournalTaskAction,
     claimContributorJournalTaskSuccessAction,
     completeContributorJournalTaskAction,
@@ -53,7 +52,6 @@ import {
     updateContributorJournalAction,
     updateContributorJournalEntryAction,
     updateContributorJournalEntryErrorAction,
-    updateContributorJournalEntrySuccessAction,
     updateContributorJournalSuccessAction,
     findContributorJournalTransactionsAction,
     findContributorJournalTransactionsSuccessAction,
@@ -67,6 +65,8 @@ import {
     deleteContributorJournalTransactionAction,
     deleteContributorJournalTransactionSuccessAction,
     deleteContributorJournalTransactionErrorAction,
+    updateContributorJournalEntrySuccessAction,
+    addContributorJournalEntrySuccessAction,
 } from '@app/registry/contributor-journals/store/contributor-journal.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
@@ -212,10 +212,10 @@ export class ContributorJournalEffects {
     startContributorJournalTask$ = createEffect(() =>
         this.action$.pipe(
             ofType(startContributorJournalTaskAction),
-            switchMap(action => this.registryService.startContributorJournalTask(action)
+            switchMap(starter => this.registryService.startContributorJournalTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['registry/contributor-journals/inbox/assigned']);
+                        this.router.navigate(['registry/contributor-journals/workfNlow/task', success.result]);
                         // this.router.navigate(['registry/contributor-journals/inbox/assigned', success.result]);
                         return startContributorJournalTaskSuccessAction(success);
                     }),
@@ -260,7 +260,7 @@ export class ContributorJournalEffects {
                 this.registryService.claimContributorJournalTask(action.taskIds)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['maintenance/contributor-journal-tasks/assigned']);
+                            this.router.navigate(['registry/contributor-journal-tasks/assigned']);
                             return claimContributorJournalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -282,7 +282,7 @@ export class ContributorJournalEffects {
                 this.registryService.releaseContributorJournalTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['maintenance/contributor-journal-tasks/assigned']);
+                            this.router.navigate(['registry/contributor-journal-tasks/assigned']);
                             return releaseContributorJournalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -304,7 +304,7 @@ export class ContributorJournalEffects {
             switchMap(action => this.registryService.removeContributorJournalTask(action.taskId, action.body)
                 .pipe(
                     map(success => {
-                        this.router.navigate(['maintenance/contributor-journal-tasks/assigned']);
+                        this.router.navigate(['registry/contributor-journal-tasks/assigned']);
                         return removeContributorJournalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

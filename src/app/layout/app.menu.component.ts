@@ -40,7 +40,7 @@ export class AppMenuComponent implements OnInit {
             },
             { separator: true },
             {
-                label: 'Registry',
+                label: 'Deposit',
                 icon: 'pi pi-fw pi-percentage',
                 items: [
                     {
@@ -49,27 +49,22 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/deposit/contributions']
                     },
                     {
-                        label: 'Penerimaan Caruman (UGAT)',
+                        label: 'Penerimaan Caruman',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                     {
-                        label: 'Penerimaan Caruman (External)',
+                        label: 'Pengesahan Caruman',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                     {
-                        label: 'Penerimaan Caruman (Voluntary)',
+                        label: 'Penolakan Caruman',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributors']
                     },
                     {
-                        label: 'Penerimaan Caruman (TCA)',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contributors']
-                    },
-                    {
-                        label: 'Reconciliation & Adjustment',
+                        label: 'Pelarasan CarumanN',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributor-journals/inbox/assigned']
                     },

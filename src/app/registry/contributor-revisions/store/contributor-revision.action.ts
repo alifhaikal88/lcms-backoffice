@@ -29,6 +29,7 @@ import {
     UPDATE_CONTRIBUTOR_JOURNAL_ENTRY_SUCCESS
 } from "@app/registry/contributor-journals/store/contributor-journal.action";
 import {ContributorRevisionItem} from "@app/shared/models/contributor-revision-item.model";
+import {ContributorRevisionTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
 
 export const FIND_ASSIGNED_CONTRIBUTOR_REVISIONS = '[ContributorRevision] Find Assigned ContributorRevisions';
 export const FIND_ASSIGNED_CONTRIBUTOR_REVISIONS_SUCCESS = '[ContributorRevision] Find Assigned ContributorRevisions Success';
@@ -273,7 +274,7 @@ export const cancelContributorRevisionTaskErrorAction = createAction(
 
 export const startContributorRevisionTaskAction = createAction(
     START_CONTRIBUTOR_REVISION_TASK,
-    props<ContributorRevision>());
+    props<ContributorRevisionTaskStarter>());
 
 export const startContributorRevisionTaskSuccessAction = createAction(
     START_CONTRIBUTOR_REVISION_TASK_SUCCESS,

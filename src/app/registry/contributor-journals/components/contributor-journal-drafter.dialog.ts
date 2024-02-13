@@ -2,7 +2,7 @@ import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} fr
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
 import {ContributionJournalDrafter} from "@app/shared/models/contribution-journal-drafter.model";
-import {ContributorJournalDrafter} from "@app/shared/models/contributor-journal-drafter.model";
+import {ContributorJournalTaskStarter} from "@app/shared/models/contributor-journal-task-starter.model";
 
 @Component({
     selector: 'lcms-contribution-journal-drafter-dialog',
@@ -14,7 +14,7 @@ export class ContributorJournalDrafterDialog implements OnInit, OnDestroy {
     editorForm: FormGroup;
     @ViewChild('dlg', {static: true}) dialog: Dialog;
     @Input() showDialog: boolean;
-    @Output() onDraft: EventEmitter<ContributorJournalDrafter> = new EventEmitter<ContributorJournalDrafter>();
+    @Output() onDraft: EventEmitter<ContributorJournalTaskStarter> = new EventEmitter<ContributorJournalTaskStarter>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
@@ -30,7 +30,7 @@ export class ContributorJournalDrafterDialog implements OnInit, OnDestroy {
     }
 
     doDraft() {
-        const value: ContributorJournalDrafter = {
+        const value: ContributorJournalTaskStarter = {
             ...this.editorForm.value
         };
         this.onDraft.emit(value);
