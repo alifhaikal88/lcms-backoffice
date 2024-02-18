@@ -7,7 +7,6 @@ import {ContributorJournalTaskStarterPage} from "@app/registry/contributor-journ
 import {ContributorJournalTaskDetailPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task-detail.page";
 import {ContributorDetailPage} from "@app/registry/contributors/pages/contributor-detail.page";
 import {ContributorJournalInboxPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-inbox.page";
-import {ContributorJournalTaskPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task.page";
 import {ContributorJournalArchivedRecordPage} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-archived-record.page";
 import {ContributionCodeListPage} from "@app/registry/contribution-codes/pages/contribution-code-list.page";
 import {ContributorRevisionAssignedTaskPage} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-assigned-task.page";

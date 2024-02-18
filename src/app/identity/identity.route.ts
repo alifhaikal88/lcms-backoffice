@@ -4,12 +4,18 @@ import {StaffDetailPage} from "@app/identity/staffs/pages/staff-detail.page";
 import {StaffListPage} from "@app/identity/staffs/pages/staff-list.page";
 import {UserDetailPage} from "@app/identity/users/pages/user-detail.page";
 import {UserListPage} from "@app/identity/users/pages/user-list.page";
-import {UserApplicationAssignedTaskPage} from "@app/identity/user-applications/pages/workflow/user-application-assigned-task.page";
-import {UserApplicationTaskDetailPage} from "@app/identity/user-applications/pages/workflow/user-application-task-detail.page";
-import {UserApplicationTaskNewPage} from "@app/identity/user-applications/pages/workflow/user-application-task-new.page";
-import {UserApplicationPooledTaskPage} from "@app/identity/user-applications/pages/workflow/user-application-pooled-task.page";
 import {GroupListPage} from "@app/identity/groups/pages/group-list.page";
 import {GroupDetailPage} from "@app/identity/groups/pages/group-detail.page";
+import {UserApplicationInboxPage} from "@app/identity/user-applications/pages/inbox/user-application-inbox.page";
+import {
+    UserApplicationAssignedTaskPage
+} from "@app/identity/user-applications/pages/inbox/user-application-assigned-task.page";
+import {
+    UserApplicationPooledTaskPage
+} from "@app/identity/user-applications/pages/inbox/user-application-pooled-task.page";
+import {
+    UserApplicationArchivedRecordPage
+} from "@app/identity/user-applications/pages/inbox/user-application-archived-record.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -44,31 +50,33 @@ import {GroupDetailPage} from "@app/identity/groups/pages/group-detail.page";
             component: StaffDetailPage
         },
         {
-            path: 'user-applications',
-            data: {breadcrumb: 'User Application Assigned List'},
-            component: UserApplicationAssignedTaskPage,
-        },
-        {
-            path: 'user-applications/assigned',
-            data: {breadcrumb: 'User Application Assigned List'},
-            component: UserApplicationAssignedTaskPage,
-        },
-        {
-            path: 'user-applications/pooled',
-            data: {breadcrumb: 'User Application Pooled List'},
-            component: UserApplicationPooledTaskPage,
-        },
-        {
-            path: 'user-applications/task/new',
-            data: {breadcrumb: 'User Application  New Task'},
-            component: UserApplicationTaskNewPage,
-        },
-        {
-            path: 'user-applications/task/:taskId',
-            data: {breadcrumb: 'User Application Task Detail'},
-            component: UserApplicationTaskDetailPage,
-        },
+            path: 'user-applications/inbox',
+            data: {breadcrumb: 'User Applications'},
+            component: UserApplicationInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'Assigned Tasks'},
+                    component: UserApplicationAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Pooled Tasks'},
+                    component: UserApplicationPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: UserApplicationArchivedRecordPage,
+                },
+            ]
 
+        }
     ])],
     exports: [RouterModule]
 })

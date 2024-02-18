@@ -17,26 +17,27 @@ import {StaffEffects} from '@app/identity/staffs/state/staff.effect';
 import {StaffPasswordResetterDialog} from "@app/identity/staffs/components/staff-password-resetter.dialog";
 import {IdentityRoutingModule} from "@app/identity/identity.route";
 import {UserApplicationEffects} from "@app/identity/user-applications/store/user-application.effect";
-import {UserApplicationEditorDialog} from "@app/identity/user-applications/components/user-application-editor.dialog";
-import {UserApplicationRecordDetailPage} from "@app/identity/user-applications/pages/user-application-record-detail.page";
-import {UserApplicationRecordListPage} from "@app/identity/user-applications/pages/user-application-record-list.page";
-import {UserApplicationAssignedTaskPage} from "@app/identity/user-applications/pages/workflow/user-application-assigned-task.page";
-import {UserApplicationTaskDetailPage} from "@app/identity/user-applications/pages/workflow/user-application-task-detail.page";
-import {UserApplicationDraftPage} from "@app/identity/user-applications/pages/workflow/user-application-draft.page";
-import {UserApplicationWorkflowPage} from "@app/identity/user-applications/pages/workflow/user-application-workflow.page";
-import {UserApplicationPage} from "@app/identity/user-applications/pages/workflow/user-application.page";
-import {UserApplicationTaskNewPage} from "@app/identity/user-applications/pages/workflow/user-application-task-new.page";
-import {UserApplicationNewPage} from "@app/identity/user-applications/pages/workflow/user-application-new.page";
-import {UserApplicationPooledTaskPage} from "@app/identity/user-applications/pages/workflow/user-application-pooled-task.page";
 import {GroupEffects} from "@app/identity/groups/state/group.effect";
 import {GroupEditorDialog} from "@app/identity/groups/components/group-editor.dialog";
 import {GroupListPage} from "@app/identity/groups/pages/group-list.page";
 import {GroupDetailPage} from "@app/identity/groups/pages/group-detail.page";
 import {GroupLookup} from "@app/identity/groups/components/group-lookup.component";
-
+import {UserApplicationEditorDialog} from "@app/identity/user-applications/components/user-application-editor.dialog";
+import {UserApplicationSidebar} from "@app/identity/user-applications/components/user-application.sidebar";
+import {
+    UserApplicationArchivedRecordPage
+} from "@app/identity/user-applications/pages/inbox/user-application-archived-record.page";
+import {
+    UserApplicationPooledTaskPage
+} from "@app/identity/user-applications/pages/inbox/user-application-pooled-task.page";
+import {
+    UserApplicationAssignedTaskPage
+} from "@app/identity/user-applications/pages/inbox/user-application-assigned-task.page";
+import {UserApplicationInboxPage} from "@app/identity/user-applications/pages/inbox/user-application-inbox.page";
 @NgModule({
     imports: [
         SharedModule,
+        CommonModule,
         IdentityRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
@@ -45,32 +46,30 @@ import {GroupLookup} from "@app/identity/groups/components/group-lookup.componen
             StaffEffects,
             UserApplicationEffects,
         ]),
-        CommonModule,
     ],
     declarations: [
+        // user
         UserEditorDialog,
         UserListPage,
         UserDetailPage,
+        // group
         GroupEditorDialog,
         GroupListPage,
         GroupDetailPage,
         GroupLookup,
+        // staff
         StaffListPage,
         StaffDetailPage,
         StaffAutocomplete,
         StaffEditorDialog,
         StaffPasswordResetterDialog,
-        UserApplicationPage,
-        UserApplicationNewPage,
-        UserApplicationTaskNewPage,
+        // user application
+        UserApplicationEditorDialog,
+        UserApplicationSidebar,
+        UserApplicationInboxPage,
         UserApplicationAssignedTaskPage,
         UserApplicationPooledTaskPage,
-        UserApplicationDraftPage,
-        UserApplicationTaskDetailPage,
-        UserApplicationWorkflowPage,
-        UserApplicationRecordListPage,
-        UserApplicationRecordDetailPage,
-        UserApplicationEditorDialog,
+        UserApplicationArchivedRecordPage,
     ],
     exports: [
         StaffAutocomplete,

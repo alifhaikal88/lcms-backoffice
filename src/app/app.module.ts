@@ -30,7 +30,6 @@ import {SystemModule} from "@app/system/system.module";
         BrowserAnimationsModule,
         RouterModule,
         HttpClientModule,
-
         // app modules
         AppRoutes,
         AppLayoutModule,

@@ -51,17 +51,17 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'Penerimaan Caruman',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/deposit/contribution-channel-processors']
                     },
                     {
                         label: 'Pengesahan Caruman',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/deposit/contribution-verifications/inbox/assigned']
                     },
                     {
                         label: 'Penolakan Caruman',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/deposit/contribution-rejections/inbox/assigned']
                     },
                     {
                         label: 'Pelarasan CarumanN',
@@ -344,7 +344,7 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'User Applications',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['identity/user-applications']
+                        routerLink: ['identity/user-applications/inbox/assigned']
                     }
                 ]
             },

@@ -11,9 +11,9 @@ import {findUserApplicationTaskByTaskIdAction} from '@app/identity/user-applicat
 @Component({
     selector: 'lcms-user-application-task-detail-page',
     template: `
-        <lcms-user-application-workflow-page
+        <lcms-user-application-task-page
             [userApplicationTask]="userApplicationTask$ | async">
-        </lcms-user-application-workflow-page>
+        </lcms-user-application-task-page>
     `
 })
 
