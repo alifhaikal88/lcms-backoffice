@@ -6,6 +6,9 @@ import {ContributionChannel, ContributionChannelResult} from "@app/shared/models
 export const FIND_PAGED_CONTRIBUTION_CHANNELS = '[ContributionChannel] Find Paged ContributionChannels';
 export const FIND_PAGED_CONTRIBUTION_CHANNELS_SUCCESS = '[ContributionChannel] Find Paged ContributionChannels Success';
 export const FIND_PAGED_CONTRIBUTION_CHANNELS_ERROR = '[ContributionChannel] Find Paged ContributionChannels Error';
+export const LOOKUP_CONTRIBUTION_CHANNELS = '[ContributionChannel] Lookup ContributionChannels';
+export const LOOKUP_CONTRIBUTION_CHANNELS_SUCCESS = '[ContributionChannel] Lookup ContributionChannels Success';
+export const LOOKUP_CONTRIBUTION_CHANNELS_ERROR = '[ContributionChannel] Lookup ContributionChannels Error';
 export const FIND_CONTRIBUTION_CHANNEL_BY_ID = '[ContributionChannel] Find ContributionChannel By Id ';
 export const FIND_CONTRIBUTION_CHANNEL_BY_ID_SUCCESS = '[ContributionChannel] Find ContributionChannel By Id Success';
 export const FIND_CONTRIBUTION_CHANNEL_BY_ID_ERROR = '[ContributionChannel] Find ContributionChannel By Id Error';
@@ -29,6 +32,17 @@ export const findPagedContributionChannelsSuccessAction = createAction(
 
 export const findPagedContributionChannelsErrorAction = createAction(
     FIND_PAGED_CONTRIBUTION_CHANNELS_ERROR,
+    props<ApplicationError>());
+export const lookupContributionChannelsAction = createAction(
+    LOOKUP_CONTRIBUTION_CHANNELS,
+    props<{ filter: string }>());
+
+export const lookupContributionChannelsSuccessAction = createAction(
+    LOOKUP_CONTRIBUTION_CHANNELS_SUCCESS,
+    props<{ choices: ContributionChannel[] }>());
+
+export const lookupContributionChannelsErrorAction = createAction(
+    LOOKUP_CONTRIBUTION_CHANNELS_ERROR,
     props<ApplicationError>());
 
 export const findContributionChannelByIdAction = createAction(

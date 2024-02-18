@@ -9,6 +9,8 @@ import {
     findPagedContributionChannelsAction,
     findPagedContributionChannelsErrorAction,
     findPagedContributionChannelsSuccessAction,
+    lookupContributionChannelsAction, lookupContributionChannelsErrorAction,
+    lookupContributionChannelsSuccessAction,
     navigateToContributionChannelAction,
     updateContributionChannelAction,
     updateContributionChannelErrorAction,
@@ -40,6 +42,17 @@ export class ContributionChannelEffects {
                 .pipe(
                     map((result) => findPagedContributionChannelsSuccessAction(result)),
                     catchError(error => of(findPagedContributionChannelsErrorAction(error)))
+                )
+            ),
+        ));
+
+    lookupContributionChannels$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(lookupContributionChannelsAction),
+            switchMap(action => this.depositService.lookupContributionChannels(action.filter)
+                .pipe(
+                    map((choices) => lookupContributionChannelsSuccessAction({choices:choices})),
+                    catchError(error => of(lookupContributionChannelsErrorAction(error)))
                 )
             ),
         ));

@@ -5,13 +5,8 @@ import {
     initState
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.state";
 import {
-    findPagedContributionChannelsSuccessAction
-} from "@app/deposit/contribution-channels/state/contribution-channel.action";
-import {
-    findContributionChannelProcessorByBatchNoAction,
-    findContributionChannelProcessorByBatchNoSuccessAction,
+    findContributionChannelProcessorByUuidSuccessAction,
     findPagedContributionChannelProcessorsSuccessAction,
-    findRecentContributionChannelProcessorsAction,
     findRecentContributionChannelProcessorsSuccessAction,
     findTodayContributionChannelProcessorsSuccessAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
@@ -25,8 +20,11 @@ const reducer = createReducer(
     on(findRecentContributionChannelProcessorsSuccessAction, (state, {processors}) => {
         return {...state, recentContributionChannelProcessors: processors};
     }),
-    on(findContributionChannelProcessorByBatchNoSuccessAction, (state, processor) => {
+    on(findContributionChannelProcessorByUuidSuccessAction, (state, processor) => {
         return {...state, contributionChannelProcessor: processor};
+    }),
+    on(findPagedContributionChannelProcessorsSuccessAction, (state, result) => {
+        return {...state, contributionChannelProcessorResult:result};
     }),
     on(findPagedContributionChannelProcessorsSuccessAction, (state, result) => {
         return {...state, contributionChannelProcessorResult:result};

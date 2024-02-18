@@ -10,6 +10,10 @@ import {
     initContributionChannelProcessorStatus
 } from "@app/shared/models/contribution-channel-processor-status.model";
 import {ContributionChannelProcessorResponse} from "@app/shared/models/contribution-channel-processor-response.model";
+import {
+    ContributionChannelProcessorLog,
+    initContributionChannelProcessorLogs
+} from "@app/shared/models/contribution-channel-processor-log.model";
 
 export interface ContributionChannelProcessorState {
     contributionChannelProcessorResponse: ContributionChannelProcessorStatus & ContributionChannelProcessorResponse;
@@ -17,6 +21,7 @@ export interface ContributionChannelProcessorState {
     todayContributionChannelProcessors: ContributionChannelProcessor[];
     contributionChannelProcessorResult: ContributionChannelProcessorResult;
     contributionChannelProcessor: ContributionChannelProcessor;
+    contributionChannelProcessorLogs: ContributionChannelProcessorLog[];
     // contributionChannelProcessorContributions: Contribution[];
 }
 
@@ -26,5 +31,6 @@ export const initState: ContributionChannelProcessorState = {
     todayContributionChannelProcessors: initContributionChannelProcessors,
     contributionChannelProcessorResult: initContributionChannelProcessorResult,
     contributionChannelProcessor: initContributionChannelProcessor,
+    contributionChannelProcessorLogs: initContributionChannelProcessorLogs,
     // contributionChannelProcessorContributions: contributionsByContributionUploadReducer,
 }

@@ -1,14 +1,14 @@
-import {ContributionChannelCategory} from "@app/shared/models/contribution-channel-category.enum";
+import {ContributionChannel} from "@app/shared/models/contribution-channel.model";
 
 export interface ContributionChannelProcessorDrafter {
     month: number;
     year: number;
     description: string;
-    channelCategory: ContributionChannelCategory;
+    channel: ContributionChannel;
 }
 
 
 export const initContributionJournalDrafter: ContributionChannelProcessorDrafter = {
-    description: "", month: 0, year: 0, channelCategory: undefined
+    description: "", month: 0, year: 0, channel: undefined
 };
 

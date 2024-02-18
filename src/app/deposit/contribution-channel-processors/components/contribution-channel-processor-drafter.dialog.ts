@@ -4,7 +4,7 @@ import {Dialog} from "primeng/dialog";
 import {ContributionChannelProcessorDrafter} from "@app/shared/models/contribution-channel-processor-drafter.model";
 
 @Component({
-    selector: 'lcms-contribution-journal-drafter-dialog',
+    selector: 'lcms-contribution-channel-processor-drafter-dialog',
     templateUrl: './contribution-channel-processor-drafter.dialog.html'
 })
 
@@ -24,7 +24,7 @@ export class ContributionChannelProcessorDrafterDialog implements OnInit, OnDest
             month: [null, Validators.required],
             year: [null, Validators.required],
             description: [null, Validators.required],
-            channelCategory: [null, Validators.required],
+            channel: [null, Validators.required],
         });
     }
 

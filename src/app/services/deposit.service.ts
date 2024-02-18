@@ -9,6 +9,8 @@ import {
     ContributionChannelProcessor,
     ContributionChannelProcessorResult
 } from "@app/shared/models/contribution-channel-processor.model";
+import {ContributionChannelProcessorDrafter} from "@app/shared/models/contribution-channel-processor-drafter.model";
+import {ContributionChannelProcessorLog} from "@app/shared/models/contribution-channel-processor-log.model";
 
 @Injectable()
 export class DepositService {
@@ -25,6 +27,11 @@ export class DepositService {
     findPagedContributionChannels(filter: string, page: number): Observable<ContributionChannelResult> {
         const url = encodeURI(`${this.ENDPOINT_API}/contribution-channels?filter=${filter}&page=${page}`);
         return this.http.get<ContributionChannelResult>(url);
+    }
+
+    lookupContributionChannels(filter: string): Observable<ContributionChannel[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contribution-channels/lookup?filter=${filter}`);
+        return this.http.get<ContributionChannel[]>(url);
     }
 
     findContributionChannelById(id: number): Observable<ContributionChannel> {
@@ -63,23 +70,48 @@ export class DepositService {
         let url = `${this.ENDPOINT_API}/contribution-channel-processors?filter=${filter}&page=${page}`;
         return this.http.get<ContributionChannelProcessorResult>(url);
     }
-    findContributionChannelProcessorByBatchNo(batchNo: string): Observable<ContributionChannelProcessor> {
-        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${batchNo}`;
+
+    findContributionChannelProcessorByUuid(uuid: string): Observable<ContributionChannelProcessor> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${uuid}`;
         return this.http.get<ContributionChannelProcessor>(url);
     }
 
     findContributionsByContributionChannelProcessor(processor: ContributionChannelProcessor): Observable<Contribution[]> {
-        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.batchNo}/contributions`;
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/contributions`;
         return this.http.get<Contribution[]>(url);
     }
 
+    findContributionsByContributionChannelProcessorLogs(processor: ContributionChannelProcessor): Observable<ContributionChannelProcessorLog[]> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/contribution-channel-processor-logs`;
+        return this.http.get<ContributionChannelProcessorLog[]>(url);
+    }
+
+    // business
+
+    draftContributionChannelProcessor(drafter: ContributionChannelProcessorDrafter): Observable<ApplicationSuccess> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/draft`;
+        return this.http.post<ApplicationSuccess>(url, drafter);
+    }
+    resolveContributionChannelProcessor(processor:ContributionChannelProcessor): Observable<ApplicationSuccess> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/resolve`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+    validateContributionChannelProcessor(processor:ContributionChannelProcessor): Observable<ApplicationSuccess> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/validate`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+    generateContributionChannelProcessor(processor:ContributionChannelProcessor): Observable<ApplicationSuccess> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/generate`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
     scrubContributionChannelProcessor(processor: ContributionChannelProcessor): Observable<ApplicationSuccess> {
-        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.batchNo}/scrub`;
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/scrub`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
 
     flushContributionChannelProcessor(processor: ContributionChannelProcessor): Observable<ApplicationSuccess> {
-        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.batchNo}/flush`;
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/flush`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
 

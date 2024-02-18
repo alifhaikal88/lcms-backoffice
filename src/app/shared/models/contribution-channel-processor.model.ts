@@ -3,7 +3,10 @@ import {Staff} from "@app/shared/models/staff.model";
 import {ContributionChannel} from "@app/shared/models/contribution-channel.model";
 
 export interface ContributionChannelProcessor extends MetaObject {
+    uuid: string;
     batchNo: string;
+    month:number,
+    year:number,
     filename: string;
     totalRejectedRecord: number;
     totalRejectedAmount: number;
@@ -26,6 +29,8 @@ export const initContributionChannelProcessorResult: ContributionChannelProcesso
 export const initContributionChannelProcessors: ContributionChannelProcessor[] = [];
 
 export const initContributionChannelProcessor: ContributionChannelProcessor = {
+    month: 0, year: 0,
+    uuid: "",
     batchNo: null,
     filename: null,
     totalAmount: 0.00,

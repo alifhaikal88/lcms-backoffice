@@ -1,0 +1,112 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card">
+            <div class="flex align-items-center justify-content-between">
+                <h5>ProcessorChannel</h5>
+                <div>
+<!--                    <p-chip label="{{processor?.processorStatus}}" styleClass="status-chip-approved mr-2"></p-chip>-->
+                    <p-button
+                        icon="pi pi-print"
+                        styleClass="p-button-rounded p-button-text p-button-md"
+                        (click)="onShowMenu($event,printContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-ellipsis-v"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="onShowMenu($event,actionContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-times"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="back()">
+                    </p-button>
+                    <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
+                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+                </div>
+            </div>
+            <p-divider></p-divider>
+            <div class="formgrid grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Batch No</label>
+                    <p>{{processor?.batchNo}}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Period</label>
+                    <p>{{processor?.year}}/{{processor?.month | number:'2.0-0'}}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Channel</label>
+                    <p>{{processor?.channel?.code}}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Total Record</label>
+                    <p>{{processor?.totalRecord | number:'1.0-2'}}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Total Amount</label>
+                    <p>{{processor?.totalAmount | number:'1.2-2'}}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Total Rejected</label>
+                    <p>{{processor?.totalRejectedRecord | number:'1.0-2'}}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Total Rejected</label>
+                    <p>{{processor?.totalRejectedAmount | number:'1.2-2'}}</p>
+                </div>
+            </div>
+            <div class="p-card-footer flex justify-content-end flex-wrap">
+            </div>
+        </div>
+
+        <div class="p-card">
+            <div class="col-12">
+                <p-tabView>
+                    <p-tabPanel header="Summaries"></p-tabPanel>
+                    <p-tabPanel header="Rejects"></p-tabPanel>
+                    <p-tabPanel header="Logs">
+                        <p-table
+                            #dt
+                            [value]="(logs$|async) || []"
+                            dataKey="id">
+                            <ng-template pTemplate="caption">
+                                <div class="flex align-items-center justify-content-between">
+                                    <h5>Issues</h5>
+                                </div>
+                            </ng-template>
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th class="col-2 text-left">Contribution</th>
+                                    <th class="col-10 text-left">Description</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template let-rowData pTemplate="body">
+                                <tr>
+                                    <td class="text-left">
+                                    </td>
+                                    <td class="text-left">
+                                    </td>
+                                    <td class="text-right">
+                                    </td>
+                                    <td class="text-center">
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="summary">
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                                <div class="p-d-flex p-ai-center p-jc-between">
+                                    No data.
+                                </div>
+                            </ng-template>
+                        </p-table>
+                    </p-tabPanel>
+                </p-tabView>
+
+            </div>
+    </div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
+

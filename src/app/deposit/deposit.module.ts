@@ -18,6 +18,18 @@ import {
 import {
     ContributionChannelProcessorDrafterDialog
 } from "@app/deposit/contribution-channel-processors/components/contribution-channel-processor-drafter.dialog";
+import {
+    ContributionChannelProcessorListPage
+} from "@app/deposit/contribution-channel-processors/pages/contribution-channel-processor-list.page";
+import {
+    ContributionChannelProcessorDetailPage
+} from "@app/deposit/contribution-channel-processors/pages/contribution-channel-processor-detail.page";
+import {
+    ContributionChannelProcessorEffects
+} from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.effect";
+import {
+    ContributionChannelAutocomplete
+} from "@app/deposit/contribution-channels/components/contribution-channel.autocomplete";
 
 @NgModule({
     imports: [
@@ -28,15 +40,19 @@ import {
         EffectsModule.forFeature([
             ContributionEffects,
             ContributionChannelEffects,
+            ContributionChannelProcessorEffects,
         ]),
     ],
     declarations: [
         ContributionListPage,
         ContributionEditorDialog,
         ContributionChannelCategorySelect,
+        ContributionChannelAutocomplete,
         ContributionChannelListPage,
         ContributionChannelEditorDialog,
         ContributionChannelProcessorDrafterDialog,
+        ContributionChannelProcessorListPage,
+        ContributionChannelProcessorDetailPage,
     ],
     exports: [],
     providers: [

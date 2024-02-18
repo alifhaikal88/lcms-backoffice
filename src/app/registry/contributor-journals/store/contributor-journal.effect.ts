@@ -1,6 +1,6 @@
-import {catchError, concatMap, map, mergeMap, switchMap, tap, withLatestFrom} from 'rxjs/operators';
+import {catchError, concatMap, map, switchMap, withLatestFrom} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {Action, select, Store} from '@ngrx/store';
+import {select, Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {AppState} from '@app/core/core.state';
 import {RegistryService} from '@app/services/registry.service';
@@ -215,7 +215,7 @@ export class ContributorJournalEffects {
             switchMap(starter => this.registryService.startContributorJournalTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['registry/contributor-journals/workfNlow/task', success.result]);
+                        this.router.navigate(['registry/contributor-journals/workflow/task', success.result]);
                         // this.router.navigate(['registry/contributor-journals/inbox/assigned', success.result]);
                         return startContributorJournalTaskSuccessAction(success);
                     }),
@@ -324,11 +324,12 @@ export class ContributorJournalEffects {
             ofType(updateContributorJournalAction),
             switchMap(action => this.registryService.updateContributorJournal(action)
                 .pipe(
-                    concatMap((wokOrderRequest: ContributorJournal) => [
-                        updateContributorJournalSuccessAction(wokOrderRequest)]),
+                    concatMap((journal: ContributorJournal) => [
+                        updateContributorJournalSuccessAction(journal)]),
                     withLatestFrom(this.store.pipe(select(selectContributorJournal))),
-                    map((latest) => latest[1]),
-                    map((request) => findContributorJournalByReferenceNoAction({referenceNo: request.referenceNo})),
+                    concatMap(([action, journal]: [TypedAction<any>, ContributorJournal]) => [
+                        findContributorJournalByReferenceNoAction({referenceNo: journal.referenceNo})
+                    ]),
                     catchError(err => [toastErrorAction({
                             payload: {
                                 life: 5000,
@@ -363,7 +364,7 @@ export class ContributorJournalEffects {
 
     countPooledContributorJournalTask = createEffect(() => this.action$.pipe(
         ofType(countPooledContributorJournalAction),
-        switchMap(action =>
+        switchMap(() =>
             this.registryService.countPooledContributorJournalTask()
                 .pipe(
                     map(result => countPooledContributorJournalSuccessAction({count: result})),
@@ -402,7 +403,7 @@ export class ContributorJournalEffects {
                 )
             ),
             withLatestFrom(this.store.pipe(select(selectContributorJournal))),
-            concatMap(([action, journal]: [TypedAction<any>, ContributorJournal]) => [
+            concatMap(([, journal]: [TypedAction<any>, ContributorJournal]) => [
                 findContributorJournalByReferenceNoAction({referenceNo: journal.referenceNo})
             ])
         ));

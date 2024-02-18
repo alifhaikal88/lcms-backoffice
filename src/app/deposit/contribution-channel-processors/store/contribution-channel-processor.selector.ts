@@ -12,6 +12,10 @@ export const selectRecentContributionChannelProcessors = createSelector(selectCo
 export const selectTodayContributionChannelProcessors = createSelector(selectContributionChannelProcessorState, state => state.todayContributionChannelProcessors);
 export const selectContributionChannelProcessorResult = createSelector(selectContributionChannelProcessorState, state => state.contributionChannelProcessorResult);
 export const selectContributionChannelProcessor = createSelector(selectContributionChannelProcessorState, state => state.contributionChannelProcessor);
+export const selectContributionChannelProcessorLogs = createSelector(selectContributionChannelProcessorState, state => state.contributionChannelProcessorLogs);
+
+
+
 // export const selectContributionsByContributionChannelProcessor = createSelector(selectContributionChannelProcessorState, state => state.contributionChannelProcessorContributions);
 // export const selectRejectedContributionsByContributionChannelProcessor = createSelector(selectContributionChannelProcessorState, state => {
 //     return state.contributionChannelProcessorContributions.filter(contribution => {
