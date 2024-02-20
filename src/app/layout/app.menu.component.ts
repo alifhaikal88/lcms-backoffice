@@ -95,9 +95,9 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/withdrawal/hajj-withdrawals']
                     },
                     {
-                        label: 'One-Off',
+                        label: 'Program',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/oneoff-withdrawals']
+                        routerLink: ['/withdrawal/program-withdrawals/inbox/assigned']
                     },
                     {
                         label: 'Tamat Perkhidmatan - Contributor',
@@ -253,14 +253,19 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/deposit/contribution-channels']
                     },
                     {
+                        label: 'Contribution Codes',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/registry/contribution-codes']
+                    },
+                    {
                         label: 'Account Codes',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/common/account-codes']
                     },
                     {
-                        label: 'Contribution Codes',
+                        label: 'Program',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contribution-codes']
+                        routerLink: ['/withdrawal/programs']
                     },
                 ]
             },

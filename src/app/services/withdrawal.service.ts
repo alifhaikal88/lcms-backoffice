@@ -13,6 +13,15 @@ import {TaskRemover} from "@app/shared/models/task-remover.model";
 import {TaskQuerier} from "@app/shared/models/task-querier.model";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {HajjWithdrawalDocument} from "@app/shared/models/hajj-withdrawal-document.model";
+import {
+    ProgramWithdrawal, ProgramWithdrawalRecordSummary,
+    ProgramWithdrawalRecordSummaryResult, ProgramWithdrawalResult, ProgramWithdrawalTaskSummary,
+    ProgramWithdrawalTaskSummaryResult
+} from "@app/shared/models/program-withdrawal.model";
+import {ProgramWithdrawalDocument} from "@app/shared/models/program-withdrawal-document.model";
+import {ContributionChannel, ContributionChannelResult} from "@app/shared/models/contribution-channel.model";
+import {Program, ProgramResult} from "@app/shared/models/program.model";
+import {ProgramWithdrawalTaskStarter} from "@app/shared/models/program-withdrawal-task-starter.model";
 
 @Injectable()
 export class WithdrawalService {
@@ -22,6 +31,139 @@ export class WithdrawalService {
     constructor(public http: HttpClient) {
     }
 
+
+    // ============================================================================================
+    // CONTRIBUTION CHANNEL
+    // ============================================================================================
+
+    findPagedPrograms(filter: string, page: number): Observable<ProgramResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/programs?filter=${filter}&page=${page}`);
+        return this.http.get<ProgramResult>(url);
+    }
+
+    lookupPrograms(filter: string): Observable<Program[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/programs/lookup?filter=${filter}`);
+        return this.http.get<Program[]>(url);
+    }
+
+    findProgramById(id: number): Observable<Program> {
+        const url = `${this.ENDPOINT_API}/programs/${id}`;
+        return this.http.get<Program>(url);
+    }
+
+    updateProgram(program: Program): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/programs/${program.id}`;
+        return this.http.put<ApplicationSuccess>(url, program);
+    }
+
+    // =================================================================================================================
+    // PROGRAM WITHDRAWAL
+    // =================================================================================================================
+
+    findProgramWithdrawalByReferenceNo(referenceNo: string): Observable<ProgramWithdrawal> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/${referenceNo}`;
+        return this.http.get<ProgramWithdrawal>(url);
+    }
+
+    findAssignedProgramWithdrawals(filter: string, page: number): Observable<ProgramWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ProgramWithdrawalTaskSummaryResult>(url);
+    }
+
+    findPooledProgramWithdrawals(filter: string, page: number): Observable<ProgramWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ProgramWithdrawalTaskSummaryResult>(url);
+    }
+
+    findRecordProgramWithdrawals(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<ProgramWithdrawalRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/program-withdrawals/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<ProgramWithdrawalRecordSummaryResult>(url);
+    }
+
+    findProgramWithdrawalTaskByTaskId(taskId: string): Observable<ProgramWithdrawalTaskSummary> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<ProgramWithdrawalTaskSummary>(url);
+    }
+
+    findProgramWithdrawalRecordByRecordId(recordId: string): Observable<ProgramWithdrawalRecordSummary> {
+        return this.http.get<ProgramWithdrawalRecordSummary>(
+            this.ENDPOINT_API + '/program-withdrawals/view-record/' + recordId
+        );
+    }
+
+    findPagedProgramWithdrawals(filter: string, page: number): Observable<ProgramWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals?filter=${filter}&page=${page}`;
+        return this.http.get<ProgramWithdrawalResult>(url);
+    }
+
+    findProgramWithdrawalDocuments(withdrawal: ProgramWithdrawal): Observable<ProgramWithdrawalDocument[]> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/${withdrawal.id}/program-withdrawal-documents`;
+        return this.http.get<ProgramWithdrawalDocument[]>(url);
+    }
+
+    startProgramWithdrawalTask(starter: ProgramWithdrawalTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/start-task`;
+        return this.http.post<ApplicationSuccess>(url, starter);
+    }
+
+    completeProgramWithdrawalTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseProgramWithdrawalTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/release-task/${taskId}`;
+        return this.http.post(url, null);
+    }
+
+    claimProgramWithdrawalTask(taskIds: string[]) {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/claim-task`;
+        return this.http.post(url, taskIds);
+    }
+
+    removeProgramWithdrawalTask(taskId: string, remover: TaskRemover) {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/remove-task/${taskId}`;
+        return this.http.post(url, remover);
+    }
+
+    updateProgramWithdrawal(withdrawal: ProgramWithdrawal): Observable<ProgramWithdrawal> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/${withdrawal.referenceNo}`;
+        return this.http.put<ProgramWithdrawal>(url, withdrawal);
+    }
+
+    queryProgramWithdrawalTask(taskId: string, task: TaskQuerier) {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/query/${taskId}`;
+        return this.http.post(url, {
+            queryComment: task.queryComment
+        });
+    }
+
+    countAssignedProgramWithdrawalTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/count-assigned-task`;
+        return this.http.get<number>(url);
+    }
+
+    countPooledProgramWithdrawalTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/count-pooled-task`;
+        return this.http.get<number>(url);
+    }
+
+    //  documents
+    uploadProgramWithdrawalDocument(withdrawal: ProgramWithdrawal, file: any): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/${withdrawal.referenceNo}/program-withdrawal-documents/upload`;
+        const formData = new FormData();
+        formData.append('file', file);
+        return this.http.post<ApplicationSuccess>(url, formData);
+    }
     // =================================================================================================================
     // HAJJ WITHDRAWAL
     // =================================================================================================================
@@ -130,5 +272,4 @@ export class WithdrawalService {
         formData.append('file', file);
         return this.http.post<ApplicationSuccess>(url, formData);
     }
-
 }

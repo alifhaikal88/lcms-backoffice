@@ -11,6 +11,29 @@ import {
 } from "@app/shared/models/contribution-channel-processor.model";
 import {ContributionChannelProcessorDrafter} from "@app/shared/models/contribution-channel-processor-drafter.model";
 import {ContributionChannelProcessorLog} from "@app/shared/models/contribution-channel-processor-log.model";
+import {FlowState} from "@app/shared/models/flow-state.enum";
+import {formatDate} from "@app/utils";
+import {TaskRemover} from "@app/shared/models/task-remover.model";
+import {TaskQuerier} from "@app/shared/models/task-querier.model";
+import {
+    ContributionVerification,
+    ContributionVerificationRecordSummary,
+    ContributionVerificationRecordSummaryResult, ContributionVerificationResult,
+    ContributionVerificationTaskSummary,
+    ContributionVerificationTaskSummaryResult
+} from "@app/shared/models/contribution-verification.model";
+import {ContributionVerificationTaskStarter} from "@app/shared/models/contribution-verification-task-starter.model";
+import {
+    ContributionRejection,
+    ContributionRejectionRecordSummary,
+    ContributionRejectionRecordSummaryResult, ContributionRejectionResult,
+    ContributionRejectionTaskSummary,
+    ContributionRejectionTaskSummaryResult
+} from "@app/shared/models/contribution-rejection.model";
+import {ContributionRejectionTaskStarter} from "@app/shared/models/contribution-rejection-task-starter.model";
+import {ContributorJournal} from "@app/shared/models/contributor-journal.model";
+import {ContributorJournalTransaction} from "@app/shared/models/contributor-journal-transaction.model";
+import {ContributionVerificationTransaction} from "@app/shared/models/contribution-verification-transaction.model";
 
 @Injectable()
 export class DepositService {
@@ -136,4 +159,216 @@ export class DepositService {
         const url = `${this.ENDPOINT_API}/contributions/${contribution.id}`;
         return this.http.put<ApplicationSuccess>(url, contribution);
     }
+
+    // ============================================================================================
+    // CONTRIBUTION VERIFICATION
+    // ============================================================================================
+
+    findContributionVerificationByReferenceNo(referenceNo: string): Observable<ContributionVerification> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/${referenceNo}`;
+        return this.http.get<ContributionVerification>(url);
+    }
+
+    findAssignedContributionVerifications(filter: string, page: number): Observable<ContributionVerificationTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ContributionVerificationTaskSummaryResult>(url);
+    }
+
+    findPooledContributionVerifications(filter: string, page: number): Observable<ContributionVerificationTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ContributionVerificationTaskSummaryResult>(url);
+    }
+
+    findRecordContributionVerifications(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<ContributionVerificationRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/contribution-verifications/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<ContributionVerificationRecordSummaryResult>(url);
+    }
+
+    findContributionVerificationTaskByTaskId(taskId: string): Observable<ContributionVerificationTaskSummary> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<ContributionVerificationTaskSummary>(url);
+    }
+
+    findContributionVerificationRecordByRecordId(recordId: string): Observable<ContributionVerificationRecordSummary> {
+        return this.http.get<ContributionVerificationRecordSummary>(
+            this.ENDPOINT_API + '/contribution-verifications/view-record/' + recordId
+        );
+    }
+
+    findPagedContributionVerifications(filter: string, page: number): Observable<ContributionVerificationResult> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/contributionVerifications?filter=${filter}&page=${page}`;
+        return this.http.get<ContributionVerificationResult>(url);
+    }
+
+    startContributionVerificationTask(starter: ContributionVerificationTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/start-task`;
+        return this.http.post<ApplicationSuccess>(url, starter);
+    }
+
+    completeContributionVerificationTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseContributionVerificationTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/release-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    claimContributionVerificationTask(taskIds: string[]): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/claim-task`;
+        return this.http.post<ApplicationSuccess>(url, taskIds);
+    }
+
+    removeContributionVerificationTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/remove-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, remover);
+    }
+
+    updateContributionVerification(revision: ContributionVerification): Observable<ContributionVerification> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/${revision.referenceNo}`;
+        return this.http.put<ContributionVerification>(url, revision);
+    }
+
+    queryContributionVerificationTask(taskId: string, task: TaskQuerier): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/query/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
+    }
+
+    countAssignedContributionVerificationTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/count-assigned-task`;
+        return this.http.get<number>(url);
+    }
+
+    countPooledContributionVerificationTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/count-pooled-task`;
+        return this.http.get<number>(url);
+    }
+
+    // business
+    // ============================================================================================
+    // CONTRIBUTION REJECTION
+    // ============================================================================================
+
+    findContributionRejectionByReferenceNo(referenceNo: string): Observable<ContributionRejection> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/${referenceNo}`;
+        return this.http.get<ContributionRejection>(url);
+    }
+
+    findAssignedContributionRejections(filter: string, page: number): Observable<ContributionRejectionTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ContributionRejectionTaskSummaryResult>(url);
+    }
+
+    findPooledContributionRejections(filter: string, page: number): Observable<ContributionRejectionTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ContributionRejectionTaskSummaryResult>(url);
+    }
+
+    findRecordContributionRejections(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<ContributionRejectionRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/contribution-rejections/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<ContributionRejectionRecordSummaryResult>(url);
+    }
+
+    findContributionRejectionTaskByTaskId(taskId: string): Observable<ContributionRejectionTaskSummary> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<ContributionRejectionTaskSummary>(url);
+    }
+
+    findContributionRejectionRecordByRecordId(recordId: string): Observable<ContributionRejectionRecordSummary> {
+        return this.http.get<ContributionRejectionRecordSummary>(
+            this.ENDPOINT_API + '/contribution-rejections/view-record/' + recordId
+        );
+    }
+
+    findPagedContributionRejections(filter: string, page: number): Observable<ContributionRejectionResult> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/contributionRejections?filter=${filter}&page=${page}`;
+        return this.http.get<ContributionRejectionResult>(url);
+    }
+
+    startContributionRejectionTask(starter: ContributionRejectionTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/start-task`;
+        return this.http.post<ApplicationSuccess>(url, starter);
+    }
+
+    completeContributionRejectionTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseContributionRejectionTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/release-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    claimContributionRejectionTask(taskIds: string[]): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/claim-task`;
+        return this.http.post<ApplicationSuccess>(url, taskIds);
+    }
+
+    removeContributionRejectionTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/remove-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, remover);
+    }
+
+    updateContributionRejection(revision: ContributionRejection): Observable<ContributionRejection> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/${revision.referenceNo}`;
+        return this.http.put<ContributionRejection>(url, revision);
+    }
+
+    queryContributionRejectionTask(taskId: string, task: TaskQuerier): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/query/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
+    }
+
+    countAssignedContributionRejectionTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/count-assigned-task`;
+        return this.http.get<number>(url);
+    }
+
+    countPooledContributionRejectionTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/count-pooled-task`;
+        return this.http.get<number>(url);
+    }
+
+    //  transaction
+    findContributionVerificationTransactions(journal: ContributionVerification): Observable<ContributionVerificationTransaction[]> {
+        const url = `${this.ENDPOINT_API}/contributor-verification/${journal.referenceNo}/contributor-journal-transactions`;
+        return this.http.get<ContributionVerificationTransaction[]>(url);
+    }
+
+    addContributionVerificationTransaction(journal: ContributionVerification, transaction: ContributionVerificationTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-verification/${journal.referenceNo}/contributor-journal-transactions`;
+        return this.http.post<ApplicationSuccess>(url, transaction);
+    }
+
+    updateContributionVerificationTransaction(journal: ContributionVerification, transaction: ContributionVerificationTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-verification/${journal.referenceNo}/contributor-journal-transactions/${transaction.id}`;
+        return this.http.put<ApplicationSuccess>(url, transaction);
+    }
+
+    deleteContributionVerificationTransaction(journal: ContributionVerification, transaction: ContributionVerificationTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-verification/${journal.referenceNo}/contributor-journal-transactions/${transaction.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // business
 }

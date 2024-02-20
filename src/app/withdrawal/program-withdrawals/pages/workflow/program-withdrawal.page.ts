@@ -1,0 +1,131 @@
+import {
+    AfterViewInit,
+    ChangeDetectorRef,
+    Component,
+    ElementRef,
+    Input,
+    OnDestroy,
+    OnInit, SimpleChange,
+    ViewChild
+} from '@angular/core';
+import {Observable} from 'rxjs';
+import {ConfirmationService, MenuItem} from 'primeng/api';
+import {Location} from '@angular/common';
+import {AppState} from '@app/core/core.state';
+import {select, Store} from '@ngrx/store';
+import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {Router} from '@angular/router';
+import {FileUpload} from 'primeng/fileupload';
+import {
+    ProgramWithdrawal,
+    ProgramWithdrawalTaskSummary,
+    initProgramWithdrawal
+} from '@app/shared/models/program-withdrawal.model';
+import {WithdrawalService} from '@app/services/withdrawal.service';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {TaskQuerier} from '@app/shared/models/task-querier.model';
+import {updateProgramWithdrawalAction} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
+
+@UntilDestroy()
+@Component({
+    selector: 'lcms-program-withdrawal-page',
+    template: ''
+})
+export class ProgramWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
+    @Input() programWithdrawalTask!: ProgramWithdrawalTaskSummary;
+    mainForm: FormGroup;
+    totalAmount = 0;
+    programWithdrawal$!: Observable<ProgramWithdrawal>;
+    programWithdrawal: ProgramWithdrawal | null;
+    displayEditorDialog = false;
+    displayEntryEditorDialog = false;
+    displayAboutDialog = false;
+    displayRemoveDialog = false;
+    displayQueryDialog = false;
+    actionMenuItems: MenuItem[] = [];
+    printMenuItems: MenuItem[] = [];
+
+    constructor(public confirmationService: ConfirmationService,
+                public withdrawalService: WithdrawalService,
+                public fb: FormBuilder,
+                public store: Store<AppState>,
+                public cdr: ChangeDetectorRef,
+                public location: Location,
+                public router: Router) {
+        this.programWithdrawal = null;
+        // this.programWithdrawalTransactions$ = this.store.pipe(select(selectProgramWithdrawalTransactions));
+    }
+
+    ngOnInit() {
+    }
+
+    queryTask(val: TaskQuerier) {
+        // this.store.dispatch(
+        //     queryProgramWithdrawalTaskAction({
+        //         taskId: this.ProgramWithdrawalTask.taskId,
+        //         body: {queryComment: val.queryComment, flowStateCandidate: val.flowStateCandidate}
+        //     })
+        // );
+    }
+
+
+    showEditorDialog() {
+        this.displayEditorDialog = true;
+    }
+
+    hideEditorDialog() {
+        this.displayEditorDialog = false;
+    }
+
+
+    onUpdate(verification: ProgramWithdrawal) {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(updateProgramWithdrawalAction(verification));
+            }
+        });
+    }
+
+
+    showAboutDialog() {
+        this.displayAboutDialog = true;
+    }
+
+    hideAboutDialog() {
+        this.displayAboutDialog = false;
+    }
+
+    showRemoveDialog() {
+        this.displayRemoveDialog = true;
+    }
+
+    hideRemoveDialog() {
+        this.displayRemoveDialog = false;
+    }
+
+    showQueryDialog() {
+        this.displayQueryDialog = true;
+    }
+
+    hideQueryDialog() {
+        this.displayQueryDialog = false;
+    }
+
+    goBack() {
+        this.location.back();
+    }
+
+    back() {
+        this.router.navigate(['withdrawal/program-withdrawals/inbox/assigned']);
+    }
+
+    ngAfterViewInit() {
+    }
+
+    ngOnDestroy() {
+    }
+}
+

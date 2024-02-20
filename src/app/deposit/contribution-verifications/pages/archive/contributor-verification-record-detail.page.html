@@ -1,0 +1,22 @@
+<div>
+    <div left>
+        <button (click)="goBack()" icon="fa fa-arrow-left" label="Back"
+                pButton type="button"></button>
+    </div>
+    <div right>
+        <button (click)="showAboutDialog()" class="ui-button-info" icon="fa fa-flag"
+                label="About" pButton type="button"></button>
+    </div>
+</div>
+<div>
+    <div>
+        <label>Description</label>
+        <span>{{contributionVerification.description}}</span>
+    </div>
+</div>
+
+<lcms-about-dialog
+    (onClose)="hideAboutDialog()"
+    [display]="displayAboutDialog"
+    [flowData]="contributionVerification.flowData">
+</lcms-about-dialog>

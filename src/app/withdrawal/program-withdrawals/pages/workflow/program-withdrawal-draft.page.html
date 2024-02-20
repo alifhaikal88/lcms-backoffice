@@ -1,0 +1,106 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card">
+            <div class="flex align-items-center justify-content-between">
+                <h5> {{ programWithdrawalTask?.referenceNo }}: {{ programWithdrawalTask?.description }} </h5>
+                <div>
+                    <p-chip label="{{programWithdrawalTask.flowState}}"
+                            styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-button
+                        icon="pi pi-print"
+                        styleClass="p-button-rounded p-button-text p-button-md"
+                        (click)="onShowMenu($event,printContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-ellipsis-v"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="onShowMenu($event,actionContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-times"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="back()">
+                    </p-button>
+                    <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
+                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+                </div>
+            </div>
+            <p-divider></p-divider>
+            <div class="formgrid grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Month</label>
+                    <p>{{ programWithdrawalTask.document.armyNo }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Description</label>
+                    <p>{{ programWithdrawalTask.document.description }}</p>
+                </div>
+            </div>
+            <div class="p-card-footer flex justify-content-end flex-wrap">
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <p-tabView>
+<!--            <p-tabPanel header="SPBL Verification">-->
+<!--                <p-table-->
+<!--                    #dt-->
+<!--                    [value]="(programWithdrawalTransactions$|async) || []"-->
+<!--                    dataKey="id">-->
+<!--                    <ng-template pTemplate="caption">-->
+<!--                        <div class="flex align-items-center justify-content-between">-->
+<!--                            <h5>Verification Entries</h5>-->
+<!--                        </div>-->
+<!--                    </ng-template>-->
+<!--                    <ng-template pTemplate="header">-->
+<!--                        <tr>-->
+<!--                            <th class="col-8 text-left">Code</th>-->
+<!--                            <th class="col-2 text-right">Debit</th>-->
+<!--                            <th class="col-2 text-right">Credit</th>-->
+<!--                        </tr>-->
+<!--                    </ng-template>-->
+<!--                    <ng-template let-rowData pTemplate="body">-->
+<!--                        <tr>-->
+<!--                            <td class="text-left">-->
+<!--                                {{ rowData?.accountCode?.code }} {{ rowData?.accountCode?.description }}-->
+<!--                            </td>-->
+<!--                            <td class="text-right">-->
+<!--                                {{ rowData?.debit | number:'1.2-2' }}-->
+<!--                            </td>-->
+<!--                            <td class="text-right">-->
+<!--                                {{ rowData?.credit | number:'1.2-2' }}-->
+<!--                            </td>-->
+<!--                        </tr>-->
+<!--                    </ng-template>-->
+<!--                    <ng-template pTemplate="summary">-->
+<!--                    </ng-template>-->
+<!--                    <ng-template pTemplate="emptymessage">-->
+<!--                        <div class="p-d-flex p-ai-center p-jc-between">-->
+<!--                            No data.-->
+<!--                        </div>-->
+<!--                    </ng-template>-->
+<!--                </p-table>-->
+
+<!--            </p-tabPanel>-->
+        </p-tabView>
+    </div>
+</div>
+
+<ng-container *ngIf="programWithdrawal">
+    <lcms-about-dialog
+        (onClose)="hideAboutDialog()"
+        [display]="displayAboutDialog"
+        [flowData]="programWithdrawal.flowData">
+    </lcms-about-dialog>
+</ng-container>
+
+<lcms-program-withdrawal-editor-dialog
+    (hideDialog)="hideEditorDialog()"
+    [showDialog]="displayEditorDialog"
+    [programWithdrawal]="programWithdrawal"
+    (update)="onUpdate($event)">
+</lcms-program-withdrawal-editor-dialog>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

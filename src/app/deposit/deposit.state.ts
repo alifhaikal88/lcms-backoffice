@@ -11,6 +11,12 @@ import {
 import {
     contributionChannelProcessorReducer
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.reducer";
+import {
+    ContributionVerificationState
+} from "@app/deposit/contribution-verifications/store/contributor-verification.state";
+import {
+    contributionVerificationReducer
+} from "@app/deposit/contribution-verifications/store/contributor-verification.reducer";
 
 export const FEATURE_NAME = 'deposit';
 export const selectDepositModuleState = createFeatureSelector<DepositModuleState>(
@@ -21,12 +27,14 @@ export interface DepositModuleState {
     contributionState: ContributionState;
     contributionChannelState: ContributionChannelState;
     contributionChannelProcessorState: ContributionChannelProcessorState;
+    contributionVerificationState: ContributionVerificationState;
 }
 
 export const reducers: ActionReducerMap<DepositModuleState> = {
     contributionState: contributionReducer,
     contributionChannelProcessorState:contributionChannelProcessorReducer,
     contributionChannelState: contributionChannelReducer,
+    contributionVerificationState:contributionVerificationReducer,
 };
 
 

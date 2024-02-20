@@ -1,0 +1,101 @@
+import {AfterViewInit, Component, OnInit} from '@angular/core';
+import {TaskRemover} from '@app/shared/models/task-remover.model';
+import {ContextMenu} from 'primeng/contextmenu';
+import {select} from '@ngrx/store';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {
+    ProgramWithdrawalPage
+} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal.page";
+import {
+    completeProgramWithdrawalTaskAction
+    , removeProgramWithdrawalTaskAction
+} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
+import {selectProgramWithdrawal} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
+
+@UntilDestroy()
+@Component({
+    selector: 'lcms-program-withdrawal-draft-page',
+    templateUrl: './program-withdrawal-draft.page.html',
+})
+export class ProgramWithdrawalDraftPage extends ProgramWithdrawalPage implements OnInit, AfterViewInit {
+
+    override ngOnInit() {
+        this.programWithdrawal$ = this.store.pipe(select(selectProgramWithdrawal));
+
+        this.programWithdrawal$.pipe(untilDestroyed(this)).subscribe(verification => {
+            console.log(this.programWithdrawal);
+            this.programWithdrawal = verification;
+            if (this.programWithdrawal && this.programWithdrawal.referenceNo) {
+                // this.store.dispatch(findProgramWithdrawalTransactionsAction(this.programWithdrawal));
+                this.initializeActionMenu();
+                this.initializePrintMenu();
+            }
+        });
+    }
+
+    override ngAfterViewInit() {
+    }
+
+    initializePrintMenu() {
+        this.printMenuItems = [
+            {
+                id: 'print',
+                label: 'Print',
+                command: (e) => this.downloadOrder()
+            },
+        ];
+    }
+
+    initializeActionMenu() {
+        this.actionMenuItems = [
+            {
+                id: 'removeTask',
+                label: 'Remove Task',
+                command: (e) => this.removeTask({removeComment: 'Removed'})
+            },
+            {
+                id: 'edit',
+                label: 'Edit',
+                command: (e) => this.showEditorDialog()
+            },
+        ];
+    }
+
+    setupActionMenu() {
+    }
+
+
+    onShowMenu(event: MouseEvent, contextMenu: ContextMenu): void {
+        event.stopPropagation();
+        event.preventDefault();
+        if (contextMenu?.model?.length !== 0) {
+            contextMenu?.show(event);
+        }
+    }
+
+    downloadOrder() {
+    }
+
+    completeTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(completeProgramWithdrawalTaskAction({taskId: this.programWithdrawalTask.taskId}));
+            }
+        });
+    }
+
+    removeTask(val: TaskRemover) {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(removeProgramWithdrawalTaskAction({taskId: this.programWithdrawalTask.taskId, body: val}));
+            }
+        });
+    }
+
+}
