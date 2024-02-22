@@ -61,21 +61,12 @@ const routes: Routes = [
                 data: {breadcrumb: 'Maintenance'},
                 loadChildren: () => import('./maintenance/maintenance.module').then(m => m.MaintenanceModule)
             },
-            {
-                path: 'profile',
-                data: {breadcrumb: 'User Management'},
-                loadChildren: () => import('./demo/components/profile/profile.module').then(m => m.ProfileModule)
-            },
         ]
     },
     {
         path: 'auth',
         data: {breadcrumb: 'Auth'},
         loadChildren: () => import('./demo/components/auth/auth.module').then(m => m.AuthModule)
-    },
-    {
-        path: 'landing',
-        loadChildren: () => import('./demo/components/landing/landing.module').then(m => m.LandingModule)
     },
     {
         path: 'notfound',

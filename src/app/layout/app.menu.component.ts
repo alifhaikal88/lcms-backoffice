@@ -63,13 +63,9 @@ export class AppMenuComponent implements OnInit {
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/deposit/contribution-rejections/inbox/assigned']
                     },
-                    {
-                        label: 'Pelarasan CarumanN',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contributor-journals/inbox/assigned']
-                    },
                 ]
             },
+            { separator: true },
             {
                 label: 'Withdrawals',
                 icon: 'pi pi-fw pi-file',

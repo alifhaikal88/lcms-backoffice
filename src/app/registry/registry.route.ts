@@ -89,7 +89,7 @@ import {
             // {
             //     path: 'contributor-accounts/:uuid',
             //     data: {breadcrumb: 'Contributor Account Detail'},
-            //     component: ContributorDetailPage
+            //     component: BusinessYearDetailPage
             // },
             {
                 path: 'contributor-revisions/inbox',

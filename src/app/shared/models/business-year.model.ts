@@ -1,4 +1,5 @@
 import {MetaObject} from '@app/shared/models/meta-object.model';
+import {BusinessYearStatus} from "@app/shared/models/business-year-status.enum";
 
 export interface BusinessYear extends MetaObject {
     code: string;
@@ -6,6 +7,7 @@ export interface BusinessYear extends MetaObject {
     year:number;
     endDate: Date;
     startDate: Date;
+    yearStatus:BusinessYearStatus;
 }
 
 export interface BusinessYearResult {
@@ -15,11 +17,14 @@ export interface BusinessYearResult {
 }
 
 export const initBusinessYear: BusinessYear = {
+    yearStatus: undefined,
     year: 0,
     endDate: undefined, startDate: undefined,
     id: null,
     code: "",
     description: ""
+
+
 };
 
 export const initBusinessYears: BusinessYear[] = [];

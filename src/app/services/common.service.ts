@@ -264,12 +264,6 @@ export class CommonService {
         return this.http.get<BusinessYear>(url);
     }
 
-
-    saveBusinessYear(businessYear: BusinessYear): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/business-years`;
-        return this.http.post<ApplicationSuccess>(url, businessYear);
-    }
-
     updateBusinessYear(businessYear: BusinessYear): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/business-years/${businessYear.id}`;
         return this.http.put<ApplicationSuccess>(url, businessYear);
@@ -278,6 +272,12 @@ export class CommonService {
     removeBusinessYear(businessYear: BusinessYear): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/business-years/${businessYear.id}`;
         return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // months
+    findBusinessMonths(year:BusinessYear): Observable<BusinessMonth[]> {
+        const url = `${this.ENDPOINT_API}/business-years/${year.code}/business-months`;
+        return this.http.get<BusinessMonth[]>(url);
     }
 
     // ============================================================================================

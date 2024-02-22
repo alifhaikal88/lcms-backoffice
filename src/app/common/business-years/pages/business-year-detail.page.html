@@ -1,0 +1,122 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card">
+            <div class="flex align-items-center justify-content-between">
+                <h5>Business Year</h5>
+                <div>
+                    <p-chip label="{{businessYear?.yearStatus}}" styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-button
+                        icon="pi pi-print"
+                        styleClass="p-button-rounded p-button-text p-button-md"
+                        (click)="onShowMenu($event,printContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-ellipsis-v"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="onShowMenu($event,actionContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-times"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="back()">
+                    </p-button>
+                    <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
+                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+                </div>
+            </div>
+            <p-divider></p-divider>
+            <div class="formgrid grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Code</label>
+                    <p>{{businessYear?.code}}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Description</label>
+                    <p>{{businessYear?.description}}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Year</label>
+                    <p>{{businessYear?.year}}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Start Date</label>
+                    <p>{{businessYear?.startDate}}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">End Date</label>
+                    <p>{{businessYear?.endDate}}</p>
+                </div>
+            </div>
+            <div class="p-card-footer flex justify-content-end flex-wrap">
+            </div>
+        </div>
+
+        <div class="p-card-footer flex justify-content-end flex-wrap">
+        </div>
+    </div>
+
+    <div class="col-12">
+        <p-tabView>
+            <p-tabPanel header="Months">
+                <p-table
+                    #dt
+                    [value]="(businessMonths$|async) || []"
+                    dataKey="id">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-1 text-left">#</th>
+                            <th class="col-2 text-left">Description</th>
+                            <th class="col-1 text-center">Month</th>
+                            <th class="col-2 text-left">Start Date</th>
+                            <th class="col-2 text-left">End Date</th>
+                            <th class="col-1 text-center">Status</th>
+                            <th class="col-2 text-center">Action</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body">
+                        <tr>
+                            <td class="text-left">
+                                {{ rowData?.code }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.description }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.month }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.startDate }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.endDate }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.monthStatus }}
+                            </td>
+                            <td class="text-center">
+                                <p-button pRipple
+                                          class="ml-1"
+                                          [pTooltip]="'View'"
+                                          [icon]="'pi pi-eye'"
+                                          (click)="viewAccount(rowData)">
+                                </p-button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+
+            </p-tabPanel>
+        </p-tabView>
+    </div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
+

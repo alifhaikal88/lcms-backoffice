@@ -4,25 +4,23 @@
             <h5>Draft a Contributor Journal</h5>
             <form [formGroup]="editorForm">
                 <div class="field grid">
-                    <label htmlFor="month" class="col-6 mb-2 md:col-2 md:mb-0">Month</label>
+                    <label for="month" class="col-6 mb-2 md:col-2 md:mb-0">Month</label>
                     <div class="col-6 md:col-10">
-                        <input autofocus
-                               formControlName="month"
-                               id="month" pInputText
-                               type="text"/>
+                        <lcms-business-month-autocomplete
+                            formControlName="month"
+                        ></lcms-business-month-autocomplete>
                     </div>
                 </div>
                 <div class="field grid">
-                    <label htmlFor="year" class="col-6 mb-2 md:col-2 md:mb-0">Year</label>
+                    <label for="year" class="col-6 mb-2 md:col-2 md:mb-0">Year</label>
                     <div class="col-6 md:col-10">
-                        <input autofocus
-                               formControlName="year"
-                               id="year" pInputText
-                               type="text"/>
+                        <lcms-business-year-autocomplete
+                            formControlName="month"
+                        ></lcms-business-year-autocomplete>
                     </div>
                 </div>
                 <div class="field grid">
-                    <label htmlFor="journalCategory" class="col-6 mb-2 md:col-2 md:mb-0">Category</label>
+                    <label for="journalCategory" class="col-6 mb-2 md:col-2 md:mb-0">Category</label>
                     <div class="col-6 md:col-10">
                         <lcms-contributor-journal-category-select
                             id="journalCategory"
@@ -31,7 +29,7 @@
                     </div>
                 </div>
                 <div class="field grid">
-                    <label htmlFor="description" class="col-6 mb-2 md:col-2 md:mb-0">Description</label>
+                    <label for="deOscription" class="col-6 mb-2 md:col-2 md:mb-0">Description</label>
                     <div class="col-6 md:col-10">
                         <input autofocus
                                formControlName="description"

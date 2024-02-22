@@ -96,7 +96,7 @@ export class BusinessYearListPage implements OnInit {
     }
 
     view(businessYear: BusinessYear) {
-        this.router.navigate(['/common/business-year', businessYear.code]);
+        this.router.navigate(['/common/business-years', businessYear.code]);
     }
 
     onGlobalFilter(event: Event) {

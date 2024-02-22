@@ -1,7 +1,6 @@
 import { Component, OnDestroy } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { NavigationEnd, Router } from '@angular/router';
-import { Mail } from 'src/app/demo/api/mail';
 import { filter, Subscription } from 'rxjs';
 
 @Component({
@@ -11,7 +10,6 @@ import { filter, Subscription } from 'rxjs';
 export class ProgramWithdrawalSidebar implements OnDestroy {
     items: MenuItem[] = [];
     badgeValues: any;
-    //mailSubscription: Subscription;
     routeSubscription: Subscription;
     url: string = '';
 
@@ -27,7 +25,6 @@ export class ProgramWithdrawalSidebar implements OnDestroy {
             { label: 'Archived', icon: 'pi pi-book', badge: this.badgeValues.archived, routerLink: '/withdrawal/program-withdrawals/inbox/archived' },
             { label: 'Reports', icon: 'pi pi-print' , routerLink: '/withdrawal/program-withdrawals/inbox/report' },
         ];
-        //this.mailSubscription = this.mailService.mails$.subscribe(data => this.getBadgeValues(data));
         this.routeSubscription = this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((params: any) => {
             this.url = params.url;
         });
@@ -37,16 +34,6 @@ export class ProgramWithdrawalSidebar implements OnDestroy {
         if (item.routerLink) {
             this.router.navigate([item.routerLink]);
         }
-    }
-
-    getBadgeValues(data: Mail[]) {
-        this.badgeValues = {
-            assigned: 100,
-            pooled: 20,
-            archived: 22,
-        };
-
-        this.updateSidebar();
     }
 
     updateSidebar() {

@@ -12,10 +12,10 @@ const reducer = createReducer(
         return {...state, businessMonthResult: result};
     }),
     on(findBusinessMonthByCodeSuccessAction, (state, businessMonth) => {
-        return {...state, businessMonth};
+        return {...state, businessMonth: businessMonth};
     }),
     on(lookupBusinessMonthsSuccessAction, (state, {choices}) => {
-        return {...state, choices: choices};
+        return {...state, businessMonthChoices: choices};
     }),
 );
 

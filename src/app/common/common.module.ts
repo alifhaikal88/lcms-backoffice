@@ -41,6 +41,7 @@ import {BusinessMonthListPage} from "@app/common/business-months/pages/business-
 import {BusinessYearAutocomplete} from "@app/common/business-years/components/business-year.autocomplete";
 import {BusinessYearListPage} from "@app/common/business-years/pages/business-year-list.page";
 import {BusinessYearEffects} from "@app/common/business-years/state/business-year.effect";
+import {BusinessYearDetailPage} from "@app/common/business-years/pages/business-year-detail.page";
 
 @NgModule({
     imports: [
@@ -92,6 +93,7 @@ import {BusinessYearEffects} from "@app/common/business-years/state/business-yea
         // business year
         BusinessYearAutocomplete,
         BusinessYearListPage,
+        BusinessYearDetailPage,
         // business month
         BusinessMonthAutocomplete,
         BusinessMonthListPage,

@@ -6,6 +6,7 @@ import {of} from 'rxjs';
 import {toastErrorAction, toastSuccessAction} from '@app/shared/state/toast.action';
 import {CommonService} from '@app/services/common.service';
 import {
+    findBusinessMonthsAction, findBusinessMonthsErrorAction, findBusinessMonthsSuccessAction,
     findBusinessYearByCodeAction,
     findBusinessYearByCodeErrorAction,
     findBusinessYearByCodeSuccessAction,
@@ -120,4 +121,17 @@ export class BusinessYearEffects {
                             }
                         })))
                 ))));
+
+// months
+
+    findPagedBusinessMonths$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findBusinessMonthsAction),
+            switchMap(year => this.commonService.findBusinessMonths(year)
+                .pipe(
+                    map((months) => findBusinessMonthsSuccessAction({months: months})),
+                    catchError(error => of(findBusinessMonthsErrorAction(error)))
+                )
+            )
+        ));
 }

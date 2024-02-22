@@ -5,3 +5,4 @@ export const selectBusinessYearState = createSelector(selectCommonModuleState, s
 export const selectBusinessYearResult = createSelector(selectBusinessYearState, state => state.businessYearResult);
 export const selectBusinessYearChoices = createSelector(selectBusinessYearState, state => state.businessYearChoices);
 export const selectBusinessYear = createSelector(selectBusinessYearState, state => state.businessYear);
+export const selectBusinessMonths = createSelector(selectBusinessYearState, state => state.businessMonths);

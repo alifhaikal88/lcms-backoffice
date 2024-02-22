@@ -1,5 +1,6 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
+    findBusinessMonthsSuccessAction,
     findBusinessYearByCodeSuccessAction,
     findPagedBusinessYearsSuccessAction,
     lookupBusinessYearsSuccessAction
@@ -13,10 +14,13 @@ const reducer = createReducer(
         return {...state, businessYearResult: result};
     }),
     on(findBusinessYearByCodeSuccessAction, (state, businessYear) => {
-        return {...state, businessYear};
+        return {...state, businessYear: businessYear};
     }),
     on(lookupBusinessYearsSuccessAction, (state, {choices}) => {
-        return {...state, choices: choices};
+        return {...state, businessYearChoices: choices};
+    }),
+    on(findBusinessMonthsSuccessAction, (state, {months}) => {
+        return {...state, businessMonths: months};
     }),
 );
 
