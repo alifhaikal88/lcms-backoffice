@@ -2,7 +2,6 @@ import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} fr
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
 import {ExemptionClaim} from '@app/shared/models/exemption-claim.model';
-import {ExemptionClaimItem} from '@app/shared/models/exemption-claim-item.model';
 
 @Component({
     selector: 'lcms-exemption-claim-editor-dialog',

@@ -1,12 +1,16 @@
 import {MetaObject} from '@app/shared/models/meta-object.model';
 import {ContributionAccountType} from "@app/shared/models/contribution-account-type.enum";
+import {AccountCode} from "@app/shared/models/account-code.model";
 
 export interface Program extends MetaObject {
     code: string;
     description: string;
     amountLimit: number;
     accountAge: number;
+    limitAmount:number;
+    accountBalance:number;
     accountType: ContributionAccountType;
+    accountCode:AccountCode;
 }
 
 export interface ProgramResult {
@@ -16,6 +20,7 @@ export interface ProgramResult {
 }
 
 export const initProgram: Program = {
+    accountBalance: 0, accountCode: undefined, limitAmount: 0,
     accountAge: 0, accountType: undefined, amountLimit: 0,
     id: null,
     code: "",

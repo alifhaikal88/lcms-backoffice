@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
-import {select, Store} from '@ngrx/store';
+import {Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {ContributionVerificationTaskStarter} from "@app/shared/models/contribution-verification-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";

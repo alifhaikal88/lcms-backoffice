@@ -1,11 +1,5 @@
-import {
-    initContributorEntryResult,
-    ContributorEntryResult
-} from '@app/shared/models/contributor-entry.model';
-import {
-    ContributorStatement,
-    initContributorStatements
-} from "@app/shared/models/contributor-statement.model";
+import {ContributorEntryResult, initContributorEntryResult} from '@app/shared/models/contributor-entry.model';
+import {ContributorStatement, initContributorStatements} from "@app/shared/models/contributor-statement.model";
 
 export interface ContributorEntryState {
     contributorEntryResult: ContributorEntryResult;

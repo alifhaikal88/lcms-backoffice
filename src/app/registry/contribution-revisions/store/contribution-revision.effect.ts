@@ -1,13 +1,11 @@
-import {catchError, concatMap, map, mergeMap, switchMap, tap, withLatestFrom} from 'rxjs/operators';
+import {catchError, concatMap, map, switchMap, withLatestFrom} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {Action, select, Store} from '@ngrx/store';
+import {select, Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {AppState} from '@app/core/core.state';
 import {RegistryService} from '@app/services/registry.service';
 import {ContributionRevision} from '@app/shared/models/contribution-revision.model';
-import {
-    selectContributionRevision
-} from '@app/registry/contribution-revisions/store/contribution-revision.selector';
+import {selectContributionRevision} from '@app/registry/contribution-revisions/store/contribution-revision.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/state/toast.action';
@@ -22,12 +20,6 @@ import {
     countPooledContributionRevisionSuccessAction,
     findAssignedContributionRevisionsAction,
     findAssignedContributionRevisionsSuccessAction,
-    findPagedContributionRevisionsAction,
-    findPagedContributionRevisionsSuccessAction,
-    findPooledContributionRevisionsAction,
-    findPooledContributionRevisionsSuccessAction,
-    findRecordContributionRevisionsAction,
-    findRecordContributionRevisionsSuccessAction,
     findContributionRevisionByReferenceNoAction,
     findContributionRevisionByReferenceNoErrorAction,
     findContributionRevisionByReferenceNoSuccessAction,
@@ -35,6 +27,12 @@ import {
     findContributionRevisionRecordByRecordIdSuccessAction,
     findContributionRevisionTaskByTaskIdAction,
     findContributionRevisionTaskByTaskIdSuccessAction,
+    findPagedContributionRevisionsAction,
+    findPagedContributionRevisionsSuccessAction,
+    findPooledContributionRevisionsAction,
+    findPooledContributionRevisionsSuccessAction,
+    findRecordContributionRevisionsAction,
+    findRecordContributionRevisionsSuccessAction,
     releaseContributionRevisionTaskAction,
     releaseContributionRevisionTaskSuccessAction,
     removeContributionRevisionTaskAction,

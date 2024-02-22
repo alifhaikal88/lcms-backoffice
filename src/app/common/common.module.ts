@@ -35,6 +35,12 @@ import {AccountCodeListPage} from "@app/common/account-codes/pages/account-code-
 import {AccountCodeLookup} from "@app/common/account-codes/components/account-code.lookup";
 import {AccountCodeEditorDialog} from "@app/common/account-codes/components/account-code-editor.dialog";
 import {AccountCodeAutocomplete} from "@app/common/account-codes/components/account-code.autocomplete";
+import {BusinessMonthEffects} from "@app/common/business-months/state/business-month.effect";
+import {BusinessMonthAutocomplete} from "@app/common/business-months/components/business-month.autocomplete";
+import {BusinessMonthListPage} from "@app/common/business-months/pages/business-month-list.page";
+import {BusinessYearAutocomplete} from "@app/common/business-years/components/business-year.autocomplete";
+import {BusinessYearListPage} from "@app/common/business-years/pages/business-year-list.page";
+import {BusinessYearEffects} from "@app/common/business-years/state/business-year.effect";
 
 @NgModule({
     imports: [
@@ -48,33 +54,47 @@ import {AccountCodeAutocomplete} from "@app/common/account-codes/components/acco
             AccountCodeEffects,
             UniversityCodeEffects,
             DepartmentEffects,
+            BusinessYearEffects,
+            BusinessMonthEffects,
         ])
     ],
     declarations: [
+        // country code
         CountryCodeAutocomplete,
         CountryCodeListPage,
         CountryCodeLookup,
         CountryCodeEditorDialog,
+        // state code
         StateCodeAutocomplete,
         StateCodeListPage,
         StateCodeLookup,
         StateCodeEditorDialog,
+        // bank code
         BankCodeAutocomplete,
         BankCodeListPage,
         BankCodeLookup,
         BankCodeEditorDialog,
+        // account code
         AccountCodeAutocomplete,
         AccountCodeListPage,
         AccountCodeLookup,
         AccountCodeEditorDialog,
+        // university code
         UniversityCodeAutocomplete,
         UniversityCodeListPage,
         UniversityCodeLookup,
         UniversityCodeEditorDialog,
+        // department
         DepartmentAutocomplete,
         DepartmentListPage,
         DepartmentLookup,
         DepartmentEditorDialog,
+        // business year
+        BusinessYearAutocomplete,
+        BusinessYearListPage,
+        // business month
+        BusinessMonthAutocomplete,
+        BusinessMonthListPage,
     ],
     exports: [
         CountryCodeAutocomplete,
@@ -86,6 +106,8 @@ import {AccountCodeAutocomplete} from "@app/common/account-codes/components/acco
         DepartmentAutocomplete,
         DepartmentListPage,
         DepartmentLookup,
+        BusinessYearAutocomplete,
+        BusinessMonthAutocomplete,
     ],
     providers: [
         CommonService,

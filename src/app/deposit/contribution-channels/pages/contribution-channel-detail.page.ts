@@ -5,11 +5,10 @@ import {select, Store} from '@ngrx/store';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {ContributionChannel} from '@app/shared/models/contribution-channel.model';
+import {selectContributionChannel,} from '@app/deposit/contribution-channels/state/contribution-channel.selector';
 import {
-    selectContributionChannel,
-} from '@app/deposit/contribution-channels/state/contribution-channel.selector';
-import {
-    updateContributionChannelAction, findContributionChannelByIdAction, findContributionChannelByUuidAction
+    findContributionChannelByUuidAction,
+    updateContributionChannelAction
 } from '@app/deposit/contribution-channels/state/contribution-channel.action';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {filter} from 'rxjs/operators';

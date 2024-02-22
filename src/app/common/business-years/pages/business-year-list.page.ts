@@ -1,0 +1,105 @@
+import {Component, OnInit} from '@angular/core';
+import {select, Store} from '@ngrx/store';
+import {Observable} from 'rxjs';
+import {ConfirmationService} from 'primeng/api';
+import {Router} from '@angular/router';
+import {BusinessYear, BusinessYearResult} from '@app/shared/models/business-year.model';
+import {
+    findPagedBusinessYearsAction,
+    removeBusinessYearAction,
+    updateBusinessYearAction
+} from '@app/common/business-years/state/business-year.action';
+import {selectBusinessYearResult} from '@app/common/business-years/state/business-year.selector';
+import {LIMIT} from "@app/app.constants";
+import {FormBuilder, FormGroup} from "@angular/forms";
+
+@Component({
+    selector: 'lcms-business-year-list-page',
+    templateUrl: './business-year-list.page.html'
+})
+export class BusinessYearListPage implements OnInit {
+    businessYears$: Observable<BusinessYearResult>;
+    selected: BusinessYear | null = null;
+    display: boolean = false;
+    searchForm: FormGroup;
+
+    constructor(
+        private store: Store<any>,
+        private fb: FormBuilder,
+        private confirmationService: ConfirmationService,
+        private router: Router) {
+        this.businessYears$ = this.store.pipe(select(selectBusinessYearResult));
+
+        this.searchForm = this.fb.group({
+            filter: [''],
+        });
+    }
+
+    ngOnInit(): void {
+    }
+
+    search() {
+        this.store.dispatch(findPagedBusinessYearsAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+    }
+
+    reset() {
+        this.store.dispatch(findPagedBusinessYearsAction({filter: '', page: 1}));
+        this.searchForm.controls['filter'].setValue('');
+    }
+
+    loadBusinessYears($event: any) {
+        const limit = LIMIT;
+        const offset = +$event.first;
+        const computedPage = (offset / limit) + 1;
+        this.store.dispatch(findPagedBusinessYearsAction({
+            filter: this.searchForm.controls['filter'].value,
+            page: computedPage,
+        }));
+    }
+
+    show(): void {
+        this.display = true;
+    }
+
+    hide(): void {
+        this.display = false;
+    }
+
+    add() {
+        this.selected = null;
+        this.show();
+    }
+
+    update(businessYear: BusinessYear) {
+        this.selected = businessYear;
+        this.show();
+    }
+
+    onUpdate(businessYear: BusinessYear): void {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Update Business Year',
+            accept: () => {
+                this.store.dispatch(updateBusinessYearAction(businessYear));
+            }
+        });
+    }
+
+    onDelete(businessYear: BusinessYear): void {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Delete Business Year',
+            accept: () => {
+                this.store.dispatch(removeBusinessYearAction(businessYear));
+            }
+        });
+    }
+
+    view(businessYear: BusinessYear) {
+        this.router.navigate(['/common/business-year', businessYear.code]);
+    }
+
+    onGlobalFilter(event: Event) {
+        var filter = (event.target as HTMLInputElement).value;
+    }
+}

@@ -9,6 +9,8 @@ import {CountryCode, CountryCodeResult} from "@app/shared/models/country-code.mo
 import {BankCode, BankCodeResult} from "@app/shared/models/bank-code.model";
 import {UniversityCode, UniversityCodeResult} from "@app/shared/models/university-code.model";
 import {AccountCode, AccountCodeResult} from "@app/shared/models/account-code.model";
+import {BusinessMonth, BusinessMonthResult} from "@app/shared/models/business-month.model";
+import {BusinessYear, BusinessYearResult} from "@app/shared/models/business-year.model";
 
 @Injectable()
 export class CommonService {
@@ -241,5 +243,76 @@ export class CommonService {
         const url = `${this.ENDPOINT_API}/university-codes/${universityCode.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
+
+
+    // ============================================================================================
+    // BUSINESS YEAR
+    // ============================================================================================
+
+    findPagedBusinessYears(filter: string, page: number): Observable<BusinessYearResult> {
+        const url = `${this.ENDPOINT_API}/business-years?filter=${filter}&page=${page}`;
+        return this.http.get<BusinessYearResult>(url);
+    }
+
+    lookupBusinessYears(filter: string): Observable<BusinessYear[]> {
+        const url = `${this.ENDPOINT_API}/business-years/lookup?filter=${filter}`;
+        return this.http.get<BusinessYear[]>(url);
+    }
+
+    findBusinessYearByCode(code: string): Observable<BusinessYear> {
+        const url = `${this.ENDPOINT_API}/business-years/${code}`;
+        return this.http.get<BusinessYear>(url);
+    }
+
+
+    saveBusinessYear(businessYear: BusinessYear): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/business-years`;
+        return this.http.post<ApplicationSuccess>(url, businessYear);
+    }
+
+    updateBusinessYear(businessYear: BusinessYear): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/business-years/${businessYear.id}`;
+        return this.http.put<ApplicationSuccess>(url, businessYear);
+    }
+
+    removeBusinessYear(businessYear: BusinessYear): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/business-years/${businessYear.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // ============================================================================================
+    // BUSINESS MONTH
+    // ============================================================================================
+
+    findPagedBusinessMonths(filter: string, page: number): Observable<BusinessMonthResult> {
+        const url = `${this.ENDPOINT_API}/business-months?filter=${filter}&page=${page}`;
+        return this.http.get<BusinessMonthResult>(url);
+    }
+
+    lookupBusinessMonths(filter: string): Observable<BusinessMonth[]> {
+        const url = `${this.ENDPOINT_API}/business-months/lookup?filter=${filter}`;
+        return this.http.get<BusinessMonth[]>(url);
+    }
+
+    findBusinessMonthByCode(code: string): Observable<BusinessMonth> {
+        const url = `${this.ENDPOINT_API}/business-months/${code}`;
+        return this.http.get<BusinessMonth>(url);
+    }
+
+    saveBusinessMonth(businessMonth: BusinessMonth): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/business-months`;
+        return this.http.post<ApplicationSuccess>(url, businessMonth);
+    }
+
+    updateBusinessMonth(businessMonth: BusinessMonth): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/business-months/${businessMonth.id}`;
+        return this.http.put<ApplicationSuccess>(url, businessMonth);
+    }
+
+    removeBusinessMonth(businessMonth: BusinessMonth): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/business-months/${businessMonth.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
 }
 

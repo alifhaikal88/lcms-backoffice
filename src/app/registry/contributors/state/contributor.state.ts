@@ -1,14 +1,17 @@
 import {
-    initContributorResult,
-    initContributor,
     Contributor,
-    ContributorResult, initContributors
+    ContributorResult,
+    initContributor,
+    initContributorResult,
+    initContributors
 } from '@app/shared/models/contributor.model';
 import {ContributorBeneficiary, initContributorBeneficiaries} from "@app/shared/models/contributor-beneficiary.model";
+import {ContributorAccount, initContributorAccounts} from "@app/shared/models/contributor-account.model";
 
 export interface ContributorState {
     contributorResult: ContributorResult;
     contributor: Contributor;
+    contributorAccounts: ContributorAccount[];
     contributorBeneficiaries: ContributorBeneficiary[];
     contributorChoices: Contributor[];
 }
@@ -16,6 +19,7 @@ export interface ContributorState {
 export const initState: ContributorState = {
     contributorResult: initContributorResult,
     contributor: initContributor,
+    contributorAccounts: initContributorAccounts,
     contributorBeneficiaries: initContributorBeneficiaries,
     contributorChoices: initContributors, // lookup
 };

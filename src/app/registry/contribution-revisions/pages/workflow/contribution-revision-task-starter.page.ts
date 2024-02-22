@@ -1,15 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
-import {select, Store} from '@ngrx/store';
-import {Observable} from 'rxjs';
+import {Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
-import {ContributorJournalTaskSummary} from '@app/shared/models/contributor-journal.model';
-import {selectContributorJournalTask} from '@app/registry/contributor-journals/store/contributor-journal.selector';
-import {
-    newContributorJournalTaskAction,
-    startContributorJournalTaskAction
-} from '@app/registry/contributor-journals/store/contributor-journal.action';
-import {ContributorJournalTaskStarter} from "@app/shared/models/contributor-journal-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {
     startContributionRevisionTaskAction

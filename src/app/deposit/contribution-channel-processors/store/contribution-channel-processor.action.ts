@@ -6,11 +6,7 @@ import {
 } from "@app/shared/models/contribution-channel-processor.model";
 import {ApplicationError} from "@app/shared/models/application-error.model";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
-import {ContributionChannel} from "@app/shared/models/contribution-channel.model";
 import {Contribution} from "@app/shared/models/contribution.model";
-import {
-    ContributionChannelProcessorDrafterDialog
-} from "@app/deposit/contribution-channel-processors/components/contribution-channel-processor-drafter.dialog";
 import {ContributionChannelProcessorDrafter} from "@app/shared/models/contribution-channel-processor-drafter.model";
 import {ContributionChannelProcessorLog} from "@app/shared/models/contribution-channel-processor-log.model";
 

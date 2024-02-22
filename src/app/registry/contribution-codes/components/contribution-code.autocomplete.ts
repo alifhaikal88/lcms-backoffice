@@ -3,9 +3,7 @@ import {NG_VALUE_ACCESSOR} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {
-    selectContributionCodeChoices
-} from '@app/registry/contribution-codes/state/contribution-code.selector';
+import {selectContributionCodeChoices} from '@app/registry/contribution-codes/state/contribution-code.selector';
 import {ContributionCode} from '@app/shared/models/contribution-code.model';
 import {lookupContributionCodesAction} from "@app/registry/contribution-codes/state/contribution-code.action";
 

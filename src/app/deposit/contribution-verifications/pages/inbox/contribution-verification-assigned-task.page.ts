@@ -7,11 +7,12 @@ import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {LIMIT} from '@app/app.constants';
 import {ContributionVerificationTaskSummaryResult} from '@app/shared/models/contribution-verification.model';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {DepositModuleState} from '@app/deposit/deposit.state';
 import {DepositService} from '@app/services/deposit.service';
 import {
-    countAssignedContributionVerificationAction, countPooledContributionVerificationAction,
+    countAssignedContributionVerificationAction,
+    countPooledContributionVerificationAction,
     findAssignedContributionVerificationsAction
 } from "@app/deposit/contribution-verifications/store/contributor-verification.action";
 import {

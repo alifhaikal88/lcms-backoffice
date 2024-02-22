@@ -1,9 +1,9 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
+    findContributorStatementsSuccessAction,
     findPagedContributorEntriesSuccessAction,
 } from '@app/registry/contributor-entries/state/contributor-entry.action';
-import {initState, ContributorEntryState} from '@app/registry/contributor-entries/state/contributor-entry.state';
-import {findContributorStatementsSuccessAction} from "@app/registry/contributor-entries/state/contributor-entry.action";
+import {ContributorEntryState, initState} from '@app/registry/contributor-entries/state/contributor-entry.state';
 
 
 const reducer = createReducer(

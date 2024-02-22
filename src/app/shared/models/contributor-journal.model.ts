@@ -4,10 +4,12 @@ import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
 import {ContributorJournalCategory} from "@app/shared/models/contributor-journal-category.enum";
+import {BusinessMonth} from "@app/shared/models/business-month.model";
+import {BusinessYear} from "@app/shared/models/business-year.model";
 
 export interface ContributorJournal extends FlowObject {
-    month:number;
-    year:number;
+    month: BusinessMonth;
+    year: BusinessYear;
     journalCategory:ContributorJournalCategory;
 }
 
@@ -41,8 +43,8 @@ export interface ContributorJournalTaskSummary extends Task {
     document: ContributorJournal;
     referenceNo: string;
     description: string;
-    month:number;
-    year:number;
+    month: BusinessMonth;
+    year: BusinessYear;
 }
 
 export interface ContributorJournalTaskSummaryResult {
@@ -73,13 +75,13 @@ export const initContributorJournal: ContributorJournal = {
     label: "",
     metaState: undefined,
     modifiedDate: undefined,
-    month: 0,
+    month: undefined,
     queryComment: "",
     queryFlowState: undefined,
     referenceNo: "",
     removeComment: "",
     sourceNo: "",
-    year: 0
+    year:undefined
 };
 
 export const initContributorJournals: ContributorJournal[] = [];
@@ -105,6 +107,6 @@ export const initContributorJournalTaskSummary: ContributorJournalTaskSummary = 
     flowData: initFlowData,
     flowState: FlowState.DRAFTED,
     // extended
-    month:0,
-    year:0
+    month:undefined,
+    year:undefined
 };

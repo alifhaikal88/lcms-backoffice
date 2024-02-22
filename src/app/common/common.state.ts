@@ -11,6 +11,10 @@ import {UniversityCodeState} from "@app/common/university-codes/state/university
 import {universityCodeReducer} from "@app/common/university-codes/state/university-code.reducer";
 import {accountCodeReducer} from "@app/common/account-codes/state/account-code.reducer";
 import {AccountCodeState} from "@app/common/account-codes/state/account-code.state";
+import {BusinessMonthState} from "@app/common/business-months/state/business-month.state";
+import {businessMonthReducer} from "@app/common/business-months/state/business-month.reducer";
+import {BusinessYearState} from "@app/common/business-years/state/business-year.state";
+import {businessYearReducer} from "@app/common/business-years/state/business-year.reducer";
 
 export const FEATURE_NAME = 'common';
 export const selectCommonModuleState = createFeatureSelector<CommonState>(
@@ -25,6 +29,8 @@ export interface CommonState {
     accountCodeState: AccountCodeState;
     universityCodeState: UniversityCodeState;
     departmentState: DepartmentState;
+    businessYearState: BusinessYearState;
+    businessMonthState: BusinessMonthState;
 }
 
 export const reducers: ActionReducerMap<CommonState> = {
@@ -34,4 +40,6 @@ export const reducers: ActionReducerMap<CommonState> = {
     accountCodeState: accountCodeReducer,
     universityCodeState: universityCodeReducer,
     departmentState: departmentReducer,
+    businessYearState:businessYearReducer,
+    businessMonthState:businessMonthReducer,
 };

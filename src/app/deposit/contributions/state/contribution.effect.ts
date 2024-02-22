@@ -6,6 +6,9 @@ import {of} from 'rxjs';
 import {DepositService} from '@app/services/deposit.service';
 import {toastSuccessAction} from '@app/shared/state/toast.action';
 import {
+    findContributionByIdAction,
+    findContributionByIdErrorAction,
+    findContributionByIdSuccessAction,
     findPagedContributionsAction,
     findPagedContributionsErrorAction,
     findPagedContributionsSuccessAction,
@@ -18,11 +21,6 @@ import {selectContribution} from '@app/deposit/contributions/state/contribution.
 import {TypedAction} from '@ngrx/store/src/models';
 import {Contribution} from '@app/shared/models/contribution.model';
 import {Router} from '@angular/router';
-import {
-    findContributionByIdAction,
-    findContributionByIdErrorAction,
-    findContributionByIdSuccessAction
-} from "@app/deposit/contributions/state/contribution.action";
 
 @Injectable()
 export class ContributionEffects {

@@ -8,43 +8,7 @@ import {ContributorEffects} from '@app/registry/contributors/state/contributor.e
 import {ContributorListPage} from '@app/registry/contributors/pages/contributor-list.page';
 import {ContributorDetailPage} from '@app/registry/contributors/pages/contributor-detail.page';
 import {RegistryService} from "@app/services/registry.service";
-import {ContributorJournalPage} from "@app/registry/contributor-journals/pages/workflow/contributor-journal.page";
-import {
-    ContributorJournalEntryEditorDialog
-} from "@app/registry/contributor-journals/components/contributor-journal-entry-editor.dialog";
-import {
-    ContributorJournalDraftPage
-} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-draft.page";
-import {
-    ContributorJournalPooledTaskPage
-} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-pooled-task.page";
-import {
-    ContributorJournalAssignedTaskPage
-} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-assigned-task.page";
-import {
-    ContributorJournalTaskStarterPage
-} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task-starter.page";
-import {
-    ContributorJournalEditorDialog
-} from "@app/registry/contributor-journals/components/contributor-journal-editor.dialog";
-import {
-    ContributorJournalTaskDetailPage
-} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task-detail.page";
-import {
-    ContributorJournalRecordDetailPage
-} from "@app/registry/contributor-journals/pages/contributor-journal-record-detail.page";
-import {
-    ContributorJournalTaskPage
-} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-task.page";
 import {RegistryRoutingModule} from "@app/registry/registry.route";
-import {ContributorJournalSidebar} from "@app/registry/contributor-journals/components/contributor-journal.sidebar";
-import {ContributorJournalEffects} from "@app/registry/contributor-journals/store/contributor-journal.effect";
-import {
-    ContributorJournalArchivedRecordPage
-} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-archived-record.page";
-import {
-    ContributorJournalInboxPage
-} from "@app/registry/contributor-journals/pages/inbox/contributor-journal-inbox.page";
 import {ContributionCodeEffects} from "@app/registry/contribution-codes/state/contribution-code.effect";
 import {ContributionCodeAutocomplete} from "@app/registry/contribution-codes/components/contribution-code.autocomplete";
 import {ContributionCodeListPage} from "@app/registry/contribution-codes/pages/contribution-code-list.page";
@@ -52,9 +16,6 @@ import {ContributionCodeLookup} from "@app/registry/contribution-codes/component
 import {
     ContributionCodeEditorDialog
 } from "@app/registry/contribution-codes/components/contribution-code-editor.dialog";
-import {
-    ContributorJournalCategorySelect
-} from "@app/registry/contributor-journals/components/contributor-journal-category.select";
 import {ContributorRevisionEffects} from "@app/registry/contributor-revisions/store/contributor-revision.effect";
 import {
     ContributorRevisionAssignedTaskPage
@@ -128,9 +89,6 @@ import {
     ContributionRevisionCategorySelect
 } from "@app/registry/contribution-revisions/components/contribution-revision-category.select";
 import {ContributionRevisionPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision.page";
-import {
-    ContributorJournalWorkflowPage
-} from "@app/registry/contributor-journals/pages/workflow/contributor-journal-workflow.page";
 import {ContributorJournalCategoryPipe} from "@app/shared/pipes/contributor-journal-category.pipe";
 import {ContributorLookup} from "@app/registry/contributors/components/contributor.lookup";
 import {
@@ -157,6 +115,10 @@ import {
 import {ContributorRevisionTypePipe} from "@app/shared/pipes/contributor-revision-type.pipe";
 import {ContributionRevisionCategoryPipe} from "@app/shared/pipes/contribution-revision-category.pipe";
 import {ContributionRevisionEffects} from "@app/registry/contribution-revisions/store/contribution-revision.effect";
+import {
+    ContributorAccountAutocomplete
+} from "@app/registry/contributor-accounts/components/contributor-account.autocomplete";
+import {ContributorAccountEffects} from "@app/registry/contributor-accounts/state/contributor-account.effect";
 
 @NgModule({
     imports: [
@@ -170,7 +132,7 @@ import {ContributionRevisionEffects} from "@app/registry/contribution-revisions/
             PositionCodeEffects,
             ContributionCodeEffects,
             ContributorEffects,
-            ContributorJournalEffects,
+            ContributorAccountEffects,
             ContributorRevisionEffects,
             ContributionRevisionEffects,
         ]),
@@ -197,22 +159,9 @@ import {ContributionRevisionEffects} from "@app/registry/contribution-revisions/
         ContributorLookup,
         ContributorListPage,
         ContributorDetailPage,
-        // contributor journal
-        ContributorJournalCategorySelect,
-        ContributorJournalEditorDialog,
-        ContributorJournalEntryEditorDialog,
-        ContributorJournalSidebar,
-        ContributorJournalInboxPage,
-        ContributorJournalWorkflowPage,
-        ContributorJournalAssignedTaskPage,
-        ContributorJournalPooledTaskPage,
-        ContributorJournalArchivedRecordPage,
-        ContributorJournalTaskStarterPage,
-        ContributorJournalPage,
-        ContributorJournalTaskPage,
-        ContributorJournalTaskDetailPage,
-        ContributorJournalDraftPage,
-        ContributorJournalRecordDetailPage,
+        // contributor account
+        ContributorAccountAutocomplete,
+        // todo: detail, list
         //contributor revision
         ContributorRevisionItemEditorDialog,
         ContributorRevisionTypeSelect,

@@ -1,7 +1,8 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
     findContributionCodeByCodeSuccessAction,
-    findPagedContributionCodesSuccessAction, lookupContributionCodesSuccessAction
+    findPagedContributionCodesSuccessAction,
+    lookupContributionCodesSuccessAction
 } from '@app/registry/contribution-codes/state/contribution-code.action';
 import {ContributionCodeState, initState} from '@app/registry/contribution-codes/state/contribution-code.state';
 

@@ -4,16 +4,13 @@ import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ConfirmationService, MenuItem} from 'primeng/api';
-import {ContributionChannel} from '@app/shared/models/contribution-channel.model';
-import {
-    selectContributionChannel,
-} from '@app/deposit/contribution-channels/state/contribution-channel.selector';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {filter} from 'rxjs/operators';
 import {ContextMenu} from 'primeng/contextmenu';
 import {ContributionChannelProcessor} from "@app/shared/models/contribution-channel-processor.model";
 import {
-    selectContributionChannelProcessor, selectContributionChannelProcessorLogs
+    selectContributionChannelProcessor,
+    selectContributionChannelProcessorLogs
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";
 import {
     findContributionChannelProcessorByUuidAction,

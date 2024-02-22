@@ -10,9 +10,7 @@ import {ContributionChannel, ContributionChannelResult} from '@app/shared/models
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {ConfirmationService, MenuItem} from 'primeng/api';
-import {
-    selectContributionChannelResult
-} from '@app/deposit/contribution-channels/state/contribution-channel.selector';
+import {selectContributionChannelResult} from '@app/deposit/contribution-channels/state/contribution-channel.selector';
 
 @UntilDestroy()
 @Component({

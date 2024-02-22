@@ -1,8 +1,8 @@
 import {
-    initContributionResult,
-    initContribution,
     Contribution,
-    ContributionResult
+    ContributionResult,
+    initContribution,
+    initContributionResult
 } from '@app/shared/models/contribution.model';
 
 export interface ContributionState {

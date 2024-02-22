@@ -1,10 +1,10 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
-    findPagedContributionChannelsSuccessAction,
     findContributionChannelByIdSuccessAction,
+    findPagedContributionChannelsSuccessAction,
     lookupContributionChannelsSuccessAction
 } from "@app/deposit/contribution-channels/state/contribution-channel.action";
-import {initState, ContributionChannelState} from "@app/deposit/contribution-channels/state/contribution-channel.state";
+import {ContributionChannelState, initState} from "@app/deposit/contribution-channels/state/contribution-channel.state";
 
 
 const reducer = createReducer(

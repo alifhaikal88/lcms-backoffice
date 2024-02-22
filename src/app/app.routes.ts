@@ -42,6 +42,11 @@ const routes: Routes = [
                 loadChildren: () => import('./registry/registry.module').then(m => m.RegistryModule)
             },
             {
+                path: 'accounting',
+                data: {breadcrumb: 'Accounting'},
+                loadChildren: () => import('./accounting/accounting.module').then(m => m.AccountingModule)
+            },
+            {
                 path: 'deposit',
                 data: {breadcrumb: 'Deposit'},
                 loadChildren: () => import('./deposit/deposit.module').then(m => m.DepositModule)

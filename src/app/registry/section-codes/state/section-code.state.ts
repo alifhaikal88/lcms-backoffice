@@ -1,9 +1,9 @@
 import {
-    SectionCode,
-    SectionCodeResult,
+    initSectionCode,
     initSectionCodeResult,
     initSectionCodes,
-    initSectionCode
+    SectionCode,
+    SectionCodeResult
 } from '@app/shared/models/section-code.model';
 
 export interface SectionCodeState {

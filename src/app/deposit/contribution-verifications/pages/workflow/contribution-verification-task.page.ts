@@ -18,7 +18,8 @@ import {
     ContributionVerificationDraftPage
 } from "@app/deposit/contribution-verifications/pages/workflow/contribution-verification-draft.page";
 import {
-    loadContributionVerificationAction, resetContributionVerificationAction
+    loadContributionVerificationAction,
+    resetContributionVerificationAction
 } from "@app/deposit/contribution-verifications/store/contributor-verification.action";
 
 @Component({

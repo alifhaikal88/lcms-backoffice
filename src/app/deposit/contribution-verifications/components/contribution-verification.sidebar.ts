@@ -1,8 +1,8 @@
-import { Component, OnDestroy } from '@angular/core';
-import { MenuItem } from 'primeng/api';
-import { NavigationEnd, Router } from '@angular/router';
-import { Mail } from 'src/app/demo/api/mail';
-import { filter, Subscription } from 'rxjs';
+import {Component, OnDestroy} from '@angular/core';
+import {MenuItem} from 'primeng/api';
+import {NavigationEnd, Router} from '@angular/router';
+import {Mail} from 'src/app/demo/api/mail';
+import {filter, Subscription} from 'rxjs';
 
 @Component({
     selector: 'lcms-contribution-verification-sidebar',

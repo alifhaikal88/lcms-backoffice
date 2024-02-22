@@ -6,10 +6,14 @@ import {of} from 'rxjs';
 import {DepositService} from '@app/services/deposit.service';
 import {toastSuccessAction} from '@app/shared/state/toast.action';
 import {
+    findContributionChannelByIdAction,
+    findContributionChannelByIdErrorAction,
+    findContributionChannelByIdSuccessAction,
     findPagedContributionChannelsAction,
     findPagedContributionChannelsErrorAction,
     findPagedContributionChannelsSuccessAction,
-    lookupContributionChannelsAction, lookupContributionChannelsErrorAction,
+    lookupContributionChannelsAction,
+    lookupContributionChannelsErrorAction,
     lookupContributionChannelsSuccessAction,
     navigateToContributionChannelAction,
     updateContributionChannelAction,
@@ -20,11 +24,6 @@ import {selectContributionChannel} from '@app/deposit/contribution-channels/stat
 import {TypedAction} from '@ngrx/store/src/models';
 import {ContributionChannel} from '@app/shared/models/contribution-channel.model';
 import {Router} from '@angular/router';
-import {
-    findContributionChannelByIdAction,
-    findContributionChannelByIdErrorAction,
-    findContributionChannelByIdSuccessAction
-} from "@app/deposit/contribution-channels/state/contribution-channel.action";
 
 @Injectable()
 export class ContributionChannelEffects {

@@ -3,16 +3,12 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {LIMIT} from '@app/app.constants';
 import {Router} from '@angular/router';
-import {
-    findPagedContributionsAction
-} from '@app/deposit/contributions/state/contribution.action';
+import {findPagedContributionsAction} from '@app/deposit/contributions/state/contribution.action';
 import {Contribution, ContributionResult} from '@app/shared/models/contribution.model';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {ConfirmationService, MenuItem} from 'primeng/api';
-import {
-    selectContributionResult
-} from '@app/deposit/contributions/state/contribution.selector';
+import {selectContributionResult} from '@app/deposit/contributions/state/contribution.selector';
 
 @UntilDestroy()
 @Component({

@@ -1,0 +1,23 @@
+<span class="md-inputfield">
+    <p-autoComplete #p
+                    (completeMethod)="search($event)"
+                    (ngModelChange)="writeValue($event)"
+                    [dropdown]="true"
+                    [emptyMessage]="'No Record'"
+                    [forceSelection]="true"
+                    [multiple]="false"
+                    [ngModel]="option"
+                    [placeholder]="placeHolder"
+                    [suggestions]="options"
+                    appendTo="body"
+                    class="ui-autocomplete-dd"
+                    field="description"
+                    id="businessMonth">
+        <ng-template let-value pTemplate="item">
+            <span>{{value?.code}} - {{value?.description | titlecase}}</span>
+        </ng-template>
+        <ng-template let-value pTemplate="selectedItem">
+            <span>{{value?.code}} - {{value?.description | titlecase}}</span>
+        </ng-template>
+    </p-autoComplete>
+</span>

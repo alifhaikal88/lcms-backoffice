@@ -1,12 +1,14 @@
 import {
-    initContributionRevision,
-    initContributionRevisionRecordResult, initContributionRevisionResult,
-    initContributionRevisionTaskResult, initContributionRevisionTaskSummary,
     ContributionRevision,
     ContributionRevisionRecordSummaryResult,
     ContributionRevisionResult,
     ContributionRevisionTaskSummary,
-    ContributionRevisionTaskSummaryResult
+    ContributionRevisionTaskSummaryResult,
+    initContributionRevision,
+    initContributionRevisionRecordResult,
+    initContributionRevisionResult,
+    initContributionRevisionTaskResult,
+    initContributionRevisionTaskSummary
 } from '@app/shared/models/contribution-revision.model';
 
 export interface ContributionRevisionState {

@@ -1,13 +1,11 @@
-import {catchError, concatMap, map, mergeMap, switchMap, tap, withLatestFrom} from 'rxjs/operators';
+import {catchError, concatMap, map, switchMap, withLatestFrom} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {Action, select, Store} from '@ngrx/store';
+import {select, Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {AppState} from '@app/core/core.state';
 import {RegistryService} from '@app/services/registry.service';
 import {ContributorRevision} from '@app/shared/models/contributor-revision.model';
-import {
-    selectContributorRevision
-} from '@app/registry/contributor-revisions/store/contributor-revision.selector';
+import {selectContributorRevision} from '@app/registry/contributor-revisions/store/contributor-revision.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/state/toast.action';

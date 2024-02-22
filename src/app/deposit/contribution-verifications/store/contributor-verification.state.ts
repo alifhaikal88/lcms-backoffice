@@ -1,15 +1,18 @@
 import {
-    initContributionVerification,
-    initContributionVerificationRecordResult, initContributionVerificationResult,
-    initContributionVerificationTaskResult, initContributionVerificationTaskSummary,
     ContributionVerification,
     ContributionVerificationRecordSummaryResult,
     ContributionVerificationResult,
     ContributionVerificationTaskSummary,
-    ContributionVerificationTaskSummaryResult
+    ContributionVerificationTaskSummaryResult,
+    initContributionVerification,
+    initContributionVerificationRecordResult,
+    initContributionVerificationResult,
+    initContributionVerificationTaskResult,
+    initContributionVerificationTaskSummary
 } from '@app/shared/models/contribution-verification.model';
 import {
-    ContributionVerificationTransaction,initContributionVerificationTransactions
+    ContributionVerificationTransaction,
+    initContributionVerificationTransactions
 } from "@app/shared/models/contribution-verification-transaction.model";
 
 export interface ContributionVerificationState {

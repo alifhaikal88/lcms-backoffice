@@ -6,7 +6,9 @@ import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
 import {selectContributorRevisionTask} from '@app/registry/contributor-revisions/store/contributor-revision.selector';
 import {ContributorRevisionTaskSummary} from '@app/shared/models/contributor-revision.model';
-import {findContributorRevisionTaskByTaskIdAction} from '@app/registry/contributor-revisions/store/contributor-revision.action';
+import {
+    findContributorRevisionTaskByTaskIdAction
+} from '@app/registry/contributor-revisions/store/contributor-revision.action';
 
 @Component({
     selector: 'lcms-contributor-revision-task-detail-page',

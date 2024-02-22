@@ -1,12 +1,14 @@
 import {
-    initContributorRevision,
-    initContributorRevisionRecordResult, initContributorRevisionResult,
-    initContributorRevisionTaskResult, initContributorRevisionTaskSummary,
     ContributorRevision,
     ContributorRevisionRecordSummaryResult,
     ContributorRevisionResult,
     ContributorRevisionTaskSummary,
-    ContributorRevisionTaskSummaryResult
+    ContributorRevisionTaskSummaryResult,
+    initContributorRevision,
+    initContributorRevisionRecordResult,
+    initContributorRevisionResult,
+    initContributorRevisionTaskResult,
+    initContributorRevisionTaskSummary
 } from '@app/shared/models/contributor-revision.model';
 import {
     ContributorRevisionItem,

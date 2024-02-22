@@ -1,8 +1,9 @@
 import {
-    initContributionChannelResult,
-    initContributionChannel,
     ContributionChannel,
-    ContributionChannelResult, initContributionChannels
+    ContributionChannelResult,
+    initContributionChannel,
+    initContributionChannelResult,
+    initContributionChannels
 } from '@app/shared/models/contribution-channel.model';
 
 export interface ContributionChannelState {

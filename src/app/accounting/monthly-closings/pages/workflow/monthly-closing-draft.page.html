@@ -1,0 +1,70 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card">
+            <div class="flex align-items-center justify-content-between">
+                <h5> {{ monthlyClosingTask?.referenceNo }}: {{ monthlyClosingTask?.description }} </h5>
+                <div>
+                    <p-chip label="{{monthlyClosingTask.flowState}}"
+                            styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-button
+                        icon="pi pi-print"
+                        styleClass="p-button-rounded p-button-text p-button-md"
+                        (click)="onShowMenu($event,printContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-ellipsis-v"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="onShowMenu($event,actionContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-times"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="back()">
+                    </p-button>
+                    <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
+                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+                </div>
+            </div>
+            <p-divider></p-divider>
+            <div class="formgrid grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Month</label>
+                    <p>{{ monthlyClosingTask.document.month }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Year</label>
+                    <p>{{ monthlyClosingTask.document.year }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Description</label>
+                    <p>{{ monthlyClosingTask.document.description }}</p>
+                </div>
+            </div>
+            <div class="p-card-footer flex justify-content-end flex-wrap">
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <p-tabView>
+        </p-tabView>
+    </div>
+</div>
+
+<ng-container *ngIf="monthlyClosing">
+    <lcms-about-dialog
+        (onClose)="hideAboutDialog()"
+        [display]="displayAboutDialog"
+        [flowData]="monthlyClosing.flowData">
+    </lcms-about-dialog>
+</ng-container>
+
+<lcms-monthly-closing-editor-dialog
+    (hideDialog)="hideEditorDialog()"
+    [showDialog]="displayEditorDialog"
+    [monthlyClosing]="monthlyClosing"
+    (update)="onUpdate($event)">
+</lcms-monthly-closing-editor-dialog>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

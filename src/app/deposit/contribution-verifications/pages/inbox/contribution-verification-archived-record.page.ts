@@ -1,13 +1,10 @@
-import {Component, ElementRef, Input, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {ConfirmationService, SelectItem} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {Router} from '@angular/router';
-import {
-    ContributionVerificationRecordSummary,
-    ContributionVerificationRecordSummaryResult
-} from "@app/shared/models/contribution-verification.model";
+import {ContributionVerificationRecordSummaryResult} from "@app/shared/models/contribution-verification.model";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {

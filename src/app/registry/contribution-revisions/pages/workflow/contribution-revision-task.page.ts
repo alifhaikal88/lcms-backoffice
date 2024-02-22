@@ -16,8 +16,8 @@ import {Store} from '@ngrx/store';
 import {ContributionRevisionTaskSummary} from '@app/shared/models/contribution-revision.model';
 import {ContributionRevisionState} from '@app/registry/contribution-revisions/store/contribution-revision.state';
 import {
-    resetContributionRevisionAction,
-    loadContributionRevisionAction
+    loadContributionRevisionAction,
+    resetContributionRevisionAction
 } from '@app/registry/contribution-revisions/store/contribution-revision.action';
 
 @Component({

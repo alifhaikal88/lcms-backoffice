@@ -10,7 +10,9 @@ import {ContributionListPage} from "@app/deposit/contributions/pages/contributio
 import {ContributionEditorDialog} from "@app/deposit/contributions/components/contribution-editor.dialog";
 import {DepositRoutingModule} from "@app/deposit/deposit.route";
 import {ContributionChannelListPage} from "@app/deposit/contribution-channels/pages/contribution-channel-list.page";
-import {ContributionChannelEditorDialog} from "@app/deposit/contribution-channels/components/contribution-channel-editor.dialog";
+import {
+    ContributionChannelEditorDialog
+} from "@app/deposit/contribution-channels/components/contribution-channel-editor.dialog";
 import {ContributionChannelEffects} from "@app/deposit/contribution-channels/state/contribution-channel.effect";
 import {
     ContributionChannelCategorySelect

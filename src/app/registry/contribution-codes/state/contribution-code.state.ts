@@ -1,11 +1,10 @@
 import {
     ContributionCode,
     ContributionCodeResult,
+    initContributionCode,
     initContributionCodeResult,
-    initContributionCodes,
-    initContributionCode
+    initContributionCodes
 } from '@app/shared/models/contribution-code.model';
-import {initContributions} from "@app/shared/models/contribution.model";
 
 export interface ContributionCodeState {
     contributionCodeResult: ContributionCodeResult;

@@ -1,9 +1,9 @@
 import {
-    UnitCode,
-    UnitCodeResult,
+    initUnitCode,
     initUnitCodeResult,
     initUnitCodes,
-    initUnitCode
+    UnitCode,
+    UnitCodeResult
 } from '@app/shared/models/unit-code.model';
 
 export interface UnitCodeState {

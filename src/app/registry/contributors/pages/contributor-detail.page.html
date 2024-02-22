@@ -15,7 +15,7 @@
                     <p-button
                         icon="pi pi-ellipsis-v"
                         styleClass="p-button-rounded p-button-text  p-button-md"
-                        (click)="onShowMenu($event,actionContextMenu)">
+                        (click)="onShowMenu($event,actionContextMenu)">N
                     </p-button>
                     <p-button
                         icon="pi pi-times"
@@ -59,6 +59,68 @@
 
         <div class="p-card-footer flex justify-content-end flex-wrap">
         </div>
+    </div>
+
+    <div class="col-12">
+        <p-tabView>
+            <p-tabPanel header="Accounts">
+                <p-table
+                    #dt
+                    [value]="(contributorAccounts$|async) || []"
+                    dataKey="id">
+                    <ng-template pTemplate="caption">
+                        <div class="flex align-items-center justify-content-between">
+                            <h5>Accounts</h5>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-1 text-left">#</th>
+                            <th class="col-1 text-left">Army No</th>
+                            <th class="col-2 text-left">Start Date</th>
+                            <th class="col-2 text-left">End Date</th>
+                            <th class="col-2 text-center">Status</th>
+                            <th class="col-2 text-right">Action</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body">
+                        <tr>
+                            <td class="text-left">
+                                {{ rowData?.armyNo }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.accountNo }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.startDate }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.endDate }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.accountStatus }}
+                            </td>
+                            <td class="text-right">
+                                <p-button pRipple
+                                          class="ml-1"
+                                          [pTooltip]="'View'"
+                                          [icon]="'pi pi-eye'"
+                                          (click)="viewAccount(rowData)">
+                                </p-button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+
+            </p-tabPanel>
+        </p-tabView>
     </div>
 </div>
 

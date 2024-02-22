@@ -1,13 +1,10 @@
-import {Component, ElementRef, Input, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {ConfirmationService, SelectItem} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {Router} from '@angular/router';
-import {
-    ContributorRevisionRecordSummary,
-    ContributorRevisionRecordSummaryResult
-} from "@app/shared/models/contributor-revision.model";
+import {ContributorRevisionRecordSummaryResult} from "@app/shared/models/contributor-revision.model";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {selectContributorRevisionRecordResult} from "../../store/contributor-revision.selector";

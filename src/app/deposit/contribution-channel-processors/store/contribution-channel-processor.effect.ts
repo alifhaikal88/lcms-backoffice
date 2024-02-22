@@ -1,12 +1,9 @@
 import {Injectable} from "@angular/core";
-import {act, Actions, createEffect, ofType} from "@ngrx/effects";
+import {Actions, createEffect, ofType} from "@ngrx/effects";
 import {Router} from "@angular/router";
 import {select, Store} from "@ngrx/store";
 import {DepositService} from "@app/services/deposit.service";
-import {
-    lookupContributorsAction, lookupContributorsErrorAction,
-    lookupContributorsSuccessAction
-} from "@app/registry/contributors/state/contributor.action";
+import {lookupContributorsErrorAction} from "@app/registry/contributors/state/contributor.action";
 import {catchError, concatMap, map, switchMap, withLatestFrom} from "rxjs/operators";
 import {of} from "rxjs";
 import {
@@ -36,12 +33,7 @@ import {
     validateContributionChannelProcessorSuccessAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
 import {toastSuccessAction} from "@app/shared/state/toast.action";
-import {selectContributorJournal} from "@app/registry/contributor-journals/store/contributor-journal.selector";
 import {TypedAction} from "@ngrx/store/src/models";
-import {ContributorJournal} from "@app/shared/models/contributor-journal.model";
-import {
-    findContributorJournalByReferenceNoAction
-} from "@app/registry/contributor-journals/store/contributor-journal.action";
 import {
     selectContributionChannelProcessor
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";

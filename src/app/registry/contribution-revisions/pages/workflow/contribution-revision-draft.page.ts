@@ -7,15 +7,11 @@ import {
 import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
-import {
-    selectContributionRevision,
-} from '@app/registry/contribution-revisions/store/contribution-revision.selector';
+import {selectContributionRevision,} from '@app/registry/contribution-revisions/store/contribution-revision.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {findContributorJournalEntriesAction} from "@app/registry/contributor-journals/store/contributor-journal.action";
 import {
     findContributorRevisionItemsAction
 } from "@app/registry/contributor-revisions/store/contributor-revision.action";
-import {selectContributorJournalEntries} from "@app/registry/contributor-journals/store/contributor-journal.selector";
 
 @UntilDestroy()
 @Component({

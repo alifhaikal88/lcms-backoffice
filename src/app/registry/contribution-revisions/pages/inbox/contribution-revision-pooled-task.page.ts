@@ -11,7 +11,7 @@ import {
 } from '../../store/contribution-revision.selector';
 import {LIMIT} from '../../../../app.constants';
 import {ContributionRevisionTaskSummaryResult} from '../../../../shared/models/contribution-revision.model';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {
     countPooledContributionRevisionAction,
     findPooledContributionRevisionsAction

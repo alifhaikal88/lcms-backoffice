@@ -1,22 +1,20 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {
-    initContributionRevisionTaskSummary,
-} from '@app/shared/models/contribution-revision.model';
+import {initContributionRevisionTaskSummary,} from '@app/shared/models/contribution-revision.model';
 import {
     countAssignedContributionRevisionSuccessAction,
     countPooledContributionRevisionSuccessAction,
     findAssignedContributionRevisionsSuccessAction,
+    findContributionRevisionByReferenceNoSuccessAction,
+    findContributionRevisionTaskByTaskIdSuccessAction,
     findPagedContributionRevisionsSuccessAction,
     findPooledContributionRevisionsSuccessAction,
     findRecordContributionRevisionsSuccessAction,
-    findContributionRevisionByReferenceNoSuccessAction,
-    findContributionRevisionTaskByTaskIdSuccessAction,
     loadContributionRevisionAction,
     newContributionRevisionTaskAction
 } from '@app/registry/contribution-revisions/store/contribution-revision.action';
 import {
-    initState,
-    ContributionRevisionState
+    ContributionRevisionState,
+    initState
 } from '@app/registry/contribution-revisions/store/contribution-revision.state';
 
 

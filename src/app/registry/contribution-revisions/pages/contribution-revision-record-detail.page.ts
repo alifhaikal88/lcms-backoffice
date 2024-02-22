@@ -2,7 +2,6 @@ import {select, Store} from '@ngrx/store';
 import {FormBuilder} from '@angular/forms';
 import {Location} from '@angular/common';
 import {FlowState} from "@app/shared/models/flow-state.enum";
-import {toDate} from "@app/utils";
 import {Observable} from "rxjs";
 import {ChangeDetectorRef, Component, OnDestroy, OnInit} from "@angular/core";
 import {ActivatedRoute, Router} from "@angular/router";
@@ -11,7 +10,9 @@ import {ContributionRevision} from "@app/shared/models/contribution-revision.mod
 import {AppState} from "@app/core/core.state";
 import {selectContributionRevision} from "@app/registry/contribution-revisions/store/contribution-revision.selector";
 import {RegistryService} from "@app/services/registry.service";
-import {findContributionRevisionByReferenceNoAction} from "@app/registry/contribution-revisions/store/contribution-revision.action";
+import {
+    findContributionRevisionByReferenceNoAction
+} from "@app/registry/contribution-revisions/store/contribution-revision.action";
 
 @UntilDestroy()
 @Component({

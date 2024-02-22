@@ -8,10 +8,12 @@ import {
 } from "@app/deposit/contribution-verifications/pages/workflow/contribution-verification.page";
 import {
     completeContributionVerificationTaskAction,
-    findContributionVerificationTransactionsAction, removeContributionVerificationTaskAction
+    findContributionVerificationTransactionsAction,
+    removeContributionVerificationTaskAction
 } from "@app/deposit/contribution-verifications/store/contributor-verification.action";
 import {
-    selectContributionVerification, selectContributionVerificationTransactions
+    selectContributionVerification,
+    selectContributionVerificationTransactions
 } from "@app/deposit/contribution-verifications/store/contributor-verification.selector";
 
 @UntilDestroy()

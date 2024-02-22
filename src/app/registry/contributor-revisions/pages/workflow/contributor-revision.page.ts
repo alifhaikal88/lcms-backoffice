@@ -1,37 +1,22 @@
-import {
-    AfterViewInit,
-    ChangeDetectorRef,
-    Component,
-    ElementRef,
-    Input,
-    OnDestroy,
-    OnInit,
-    ViewChild
-} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, Input, OnDestroy, OnInit} from '@angular/core';
 import {Observable} from 'rxjs';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {Location} from '@angular/common';
 import {AppState} from '@app/core/core.state';
 import {select, Store} from '@ngrx/store';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {FormBuilder, FormGroup} from '@angular/forms';
 import {Router} from '@angular/router';
-import {FileUpload} from 'primeng/fileupload';
-import {
-    ContributorRevision,
-    ContributorRevisionTaskSummary,
-    initContributorRevision
-} from '@app/shared/models/contributor-revision.model';
+import {ContributorRevision, ContributorRevisionTaskSummary} from '@app/shared/models/contributor-revision.model';
 import {RegistryService} from '@app/services/registry.service';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
+    addContributorRevisionItemAction,
+    deleteContributorRevisionItemAction,
     updateContributorRevisionAction,
+    updateContributorRevisionItemAction,
 } from '@app/registry/contributor-revisions/store/contributor-revision.action';
 import {selectContributorRevisionItems} from "@app/registry/contributor-revisions/store/contributor-revision.selector";
-import {
-    addContributorRevisionItemAction, deleteContributorRevisionItemAction,
-    updateContributorRevisionItemAction
-} from "@app/registry/contributor-revisions/store/contributor-revision.action";
 import {ContributorRevisionItem} from "@app/shared/models/contributor-revision-item.model";
 
 @UntilDestroy()

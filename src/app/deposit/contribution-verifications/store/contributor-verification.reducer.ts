@@ -1,15 +1,17 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {
-    initContributionVerificationTaskSummary,
-} from '@app/shared/models/contribution-verification.model';
+import {initContributionVerificationTaskSummary,} from '@app/shared/models/contribution-verification.model';
 import {
     countAssignedContributionVerificationSuccessAction,
     countPooledContributionVerificationSuccessAction,
-    findAssignedContributionVerificationsSuccessAction, findContributionVerificationByReferenceNoSuccessAction,
-    findContributionVerificationTaskByTaskIdSuccessAction, findContributionVerificationTransactionsSuccessAction,
+    findAssignedContributionVerificationsSuccessAction,
+    findContributionVerificationByReferenceNoSuccessAction,
+    findContributionVerificationTaskByTaskIdSuccessAction,
+    findContributionVerificationTransactionsSuccessAction,
     findPagedContributionVerificationsSuccessAction,
-    findPooledContributionVerificationsSuccessAction, findRecordContributionVerificationsSuccessAction,
-    loadContributionVerificationAction, newContributionVerificationTaskAction
+    findPooledContributionVerificationsSuccessAction,
+    findRecordContributionVerificationsSuccessAction,
+    loadContributionVerificationAction,
+    newContributionVerificationTaskAction
 } from "@app/deposit/contribution-verifications/store/contributor-verification.action";
 import {
     ContributionVerificationState,

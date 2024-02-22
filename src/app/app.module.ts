@@ -18,6 +18,7 @@ import {WithdrawalModule} from "@app/withdrawal/withdrawal.module";
 import {DepositModule} from "@app/deposit/deposit.module";
 import {IdentityModule} from "@app/identity/identity.module";
 import {SystemModule} from "@app/system/system.module";
+import {AccountingModule} from "@app/accounting/accounting.module";
 
 @NgModule({
     declarations: [
@@ -38,6 +39,7 @@ import {SystemModule} from "@app/system/system.module";
         CommonModule,
         IdentityModule,
         SystemModule,
+        AccountingModule,
         RegistryModule,
         WithdrawalModule,
         DepositModule,

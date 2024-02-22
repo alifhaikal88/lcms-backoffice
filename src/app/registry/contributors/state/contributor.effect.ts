@@ -1,20 +1,29 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {catchError, concatMap, map, switchMap, tap, window, withLatestFrom} from 'rxjs/operators';
+import {catchError, concatMap, map, switchMap, tap, withLatestFrom} from 'rxjs/operators';
 import {select, Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {RegistryService} from '@app/services/registry.service';
 import {toastSuccessAction} from '@app/shared/state/toast.action';
 import {
+    addContributorBeneficiaryAction,
+    addContributorBeneficiaryErrorAction,
+    addContributorBeneficiarySuccessAction,
+    deleteContributorBeneficiaryAction,
+    deleteContributorBeneficiaryErrorAction,
+    deleteContributorBeneficiarySuccessAction,
+    findContributorAccountsAction,
+    findContributorAccountsErrorAction,
+    findContributorAccountsSuccessAction,
+    findContributorBeneficiariesAction,
+    findContributorBeneficiariesErrorAction,
+    findContributorBeneficiariesSuccessAction,
+    findContributorByIdAction,
+    findContributorByIdErrorAction,
+    findContributorByIdSuccessAction,
     findContributorByUuidAction,
     findContributorByUuidErrorAction,
     findContributorByUuidSuccessAction,
-    addContributorBeneficiarySuccessAction,
-    addContributorBeneficiaryAction,
-    addContributorBeneficiaryErrorAction,
-    deleteContributorBeneficiaryAction, deleteContributorBeneficiaryErrorAction,
-    findContributorBeneficiariesAction,
-    findContributorBeneficiariesErrorAction, findContributorBeneficiariesSuccessAction,
     findPagedContributorsAction,
     findPagedContributorsErrorAction,
     findPagedContributorsSuccessAction,
@@ -25,18 +34,14 @@ import {
     updateContributorAction,
     updateContributorBeneficiaryAction,
     updateContributorBeneficiaryErrorAction,
+    updateContributorBeneficiarySuccessAction,
     updateContributorErrorAction,
-    updateContributorSuccessAction, updateContributorBeneficiarySuccessAction, deleteContributorBeneficiarySuccessAction
+    updateContributorSuccessAction
 } from '@app/registry/contributors/state/contributor.action';
 import {selectContributor} from '@app/registry/contributors/state/contributor.selector';
 import {TypedAction} from '@ngrx/store/src/models';
 import {Contributor} from '@app/shared/models/contributor.model';
 import {Router} from '@angular/router';
-import {
-    findContributorByIdAction,
-    findContributorByIdErrorAction,
-    findContributorByIdSuccessAction
-} from "@app/registry/contributors/state/contributor.action";
 
 @Injectable()
 export class ContributorEffects {
@@ -109,10 +114,19 @@ export class ContributorEffects {
             ])
         ));
 
+    // accounts
+
+    findContributorAccounts$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributorAccountsAction),
+            switchMap(contributor => this.registryService.findContributorAccounts(contributor)
+                .pipe(
+                    map((accounts) => findContributorAccountsSuccessAction({accounts: accounts})),
+                    catchError(error => of(findContributorAccountsErrorAction(error))))),
+        ));
+
 
     // beneficiaries
-
-    // callbacks
 
     findContributorBeneficiaries$ = createEffect(() =>
         this.action$.pipe(

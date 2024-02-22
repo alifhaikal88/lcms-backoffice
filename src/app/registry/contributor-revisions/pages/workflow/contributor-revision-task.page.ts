@@ -9,13 +9,15 @@ import {
     ViewContainerRef
 } from '@angular/core';
 import {FlowState} from '@app/shared/models/flow-state.enum';
-import {ContributorRevisionDraftPage} from '@app/registry/contributor-revisions/pages/workflow/contributor-revision-draft.page';
+import {
+    ContributorRevisionDraftPage
+} from '@app/registry/contributor-revisions/pages/workflow/contributor-revision-draft.page';
 import {Store} from '@ngrx/store';
 import {ContributorRevisionTaskSummary} from '@app/shared/models/contributor-revision.model';
 import {ContributorRevisionState} from '@app/registry/contributor-revisions/store/contributor-revision.state';
 import {
-    resetContributorRevisionAction,
-    loadContributorRevisionAction
+    loadContributorRevisionAction,
+    resetContributorRevisionAction
 } from '@app/registry/contributor-revisions/store/contributor-revision.action';
 
 @Component({

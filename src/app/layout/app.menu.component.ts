@@ -190,30 +190,8 @@ export class AppMenuComponent implements OnInit {
             },
             { separator: true },
             {
-                label: 'Penutupan',
-                icon: 'pi pi-fw pi-file-export',
-                items: [
-                    {
-                        label: 'Bulanan',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contributors']
-                    },
-                    {
-                        label: 'Tahun (A)',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contributors']
-                    },
-                    {
-                        label: 'Tahun (B)',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contributors']
-                    },
-                ]
-            },
-            { separator: true },
-            {
                 label: 'Pengiraan Dividen',
-                icon: 'pi pi-fw pi-calculator',
+                icon: 'pi pi-fw pi-dollar',
                 items: [
                     {
                         label: 'Pencarum Layak Dividen',
@@ -229,6 +207,38 @@ export class AppMenuComponent implements OnInit {
                         label: 'Kemaskini',
                         icon: 'pi pi-fw pi-folder',
                         routerLink: ['/registry/contributors']
+                    },
+                ]
+            },
+            { separator: true },
+            {
+                label: 'Accounting',
+                icon: 'pi pi-fw pi-calculator',
+                items: [
+                    {
+                        label: 'Business Year',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/common/business-years']
+                    },
+                    {
+                        label: 'Business Month',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/common/business-months']
+                    },
+                    {
+                        label: 'Monthly',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/accounting/monthly-closing/inbox/assigned']
+                    },
+                    {
+                        label: 'Yearly',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/accounting/yearly-closing/inbox/assigned']
+                    },
+                    {
+                        label: 'Pelarasan Caruman',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/accounting/contributor-journals/inbox/assigned']
                     },
                 ]
             },

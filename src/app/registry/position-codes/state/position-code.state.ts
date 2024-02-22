@@ -1,9 +1,9 @@
 import {
-    PositionCode,
-    PositionCodeResult,
+    initPositionCode,
     initPositionCodeResult,
     initPositionCodes,
-    initPositionCode
+    PositionCode,
+    PositionCodeResult
 } from '@app/shared/models/position-code.model';
 
 export interface PositionCodeState {

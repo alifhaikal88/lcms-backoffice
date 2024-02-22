@@ -27,8 +27,10 @@
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="col-1 text-left">Code</th>
-                        <th class="col-6 text-left">Description</th>
-                        <th class="col-1 text-center">Account</th>
+                        <th class="col-3 text-left">Description</th>
+                        <th class="col-1 text-center">Start</th>
+                        <th class="col-1 text-center">End</th>
+                        <th class="col-2 text-center">Account</th>
                         <th class="col-1 text-center">Limit</th>
                         <th class="col-1 text-right">Account Age</th>
                         <th class="col-2 text-center">Action</th>
@@ -42,8 +44,14 @@
                         <td class="text-left">
                             {{ rowData?.description }}
                         </td>
+                        <td class="text-left">
+                            {{ rowData?.startDate | date:'yyyy-MM-dd' }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.endDate | date:'yyyy-MM-dd' }}
+                        </td>
                         <td class="text-center">
-                            {{ rowData?.accountType }}
+                            {{ rowData?.accountCode.code }} - {{rowData?.accountCode.description}}
                         </td>
                         <td class="text-right">
                             {{ rowData?.limitAmount | number:'1.2-2'}}

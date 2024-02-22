@@ -1,20 +1,20 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {catchError, map, mergeMap, switchMap, tap} from 'rxjs/operators';
+import {catchError, map, mergeMap, switchMap} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {toastErrorAction, toastSuccessAction} from '@app/shared/state/toast.action';
 import {RegistryService} from '@app/services/registry.service';
 import {
+    findPagedPositionCodesAction,
+    findPagedPositionCodesErrorAction,
+    findPagedPositionCodesSuccessAction,
     findPositionCodeByCodeAction,
     findPositionCodeByCodeErrorAction,
     findPositionCodeByCodeSuccessAction,
     findPositionCodesAction,
     findPositionCodesErrorAction,
     findPositionCodesSuccessAction,
-    findPagedPositionCodesAction,
-    findPagedPositionCodesErrorAction,
-    findPagedPositionCodesSuccessAction,
     removePositionCodeAction,
     removePositionCodeErrorAction,
     removePositionCodeSuccessAction,

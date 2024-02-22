@@ -1,14 +1,16 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {ContributorRevisionPage} from '@app/registry/contributor-revisions/pages/workflow/contributor-revision.page';
 import {
-    completeContributorRevisionTaskAction, findContributorRevisionItemsAction,
+    completeContributorRevisionTaskAction,
+    findContributorRevisionItemsAction,
     removeContributorRevisionTaskAction
 } from '@app/registry/contributor-revisions/store/contributor-revision.action';
 import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {
-    selectContributorRevision, selectContributorRevisionItems,
+    selectContributorRevision,
+    selectContributorRevisionItems,
 } from '@app/registry/contributor-revisions/store/contributor-revision.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 

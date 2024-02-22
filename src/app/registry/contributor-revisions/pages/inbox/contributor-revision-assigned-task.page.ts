@@ -11,12 +11,13 @@ import {
 } from '../../store/contributor-revision.selector';
 import {LIMIT} from '@app/app.constants';
 import {ContributorRevisionTaskSummaryResult} from '@app/shared/models/contributor-revision.model';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {RegistryModuleState} from '@app/registry/registry.state';
 import {RegistryService} from '@app/services/registry.service';
 import {
-    countAssignedContributorRevisionAction, countPooledContributorRevisionAction,
-    findAssignedContributorRevisionsAction, findPooledContributorRevisionsAction
+    countAssignedContributorRevisionAction,
+    countPooledContributorRevisionAction,
+    findAssignedContributorRevisionsAction
 } from '../../store/contributor-revision.action';
 
 @UntilDestroy()

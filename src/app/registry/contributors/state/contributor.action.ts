@@ -3,6 +3,7 @@ import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {Contributor, ContributorResult} from "@app/shared/models/contributor.model";
 import {ContributorBeneficiary} from "@app/shared/models/contributor-beneficiary.model";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 
 export const FIND_PAGED_CONTRIBUTORS = '[Contributor] Find Paged Contributors';
 export const FIND_PAGED_CONTRIBUTORS_SUCCESS = '[Contributor] Find Paged Contributors Success';
@@ -19,6 +20,11 @@ export const FIND_CONTRIBUTOR_BY_UUID_ERROR = '[Contributor] Find Contributor By
 export const UPDATE_CONTRIBUTOR = '[Contributor] Update Contributor';
 export const UPDATE_CONTRIBUTOR_SUCCESS = '[Contributor] Update Contributor Success';
 export const UPDATE_CONTRIBUTOR_ERROR = '[Contributor] Update Contributor Error';
+
+// accounts
+export const FIND_CONTRIBUTOR_ACCOUNTS = '[Contributor] Find Contributor Account';
+export const FIND_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[Contributor] Find Contributor Account  Success';
+export const FIND_CONTRIBUTOR_ACCOUNTS_ERROR = '[Contributor] Find Contributor Account  Error';
 
 // beneficiaries
 export const FIND_CONTRIBUTOR_BENEFICIARIES = '[Contributor] Find Contributor Beneficiary';
@@ -102,9 +108,22 @@ export const updateContributorErrorAction = createAction(
     UPDATE_CONTRIBUTOR_ERROR,
     props<ApplicationError>());
 
+// accounts
+
+export const findContributorAccountsAction = createAction(
+    FIND_CONTRIBUTOR_ACCOUNTS,
+    props<Contributor>());
+
+export const findContributorAccountsSuccessAction = createAction(
+    FIND_CONTRIBUTOR_ACCOUNTS_SUCCESS,
+    props<{ accounts: ContributorAccount[] }>());
+
+export const findContributorAccountsErrorAction = createAction(
+    FIND_CONTRIBUTOR_ACCOUNTS_ERROR,
+    props<ApplicationError>());
+
 
 // beneficiaries
-//  callback
 
 export const findContributorBeneficiariesAction = createAction(
     FIND_CONTRIBUTOR_BENEFICIARIES,

@@ -4,9 +4,13 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
-import {selectContributionRevisionTask} from '@app/registry/contribution-revisions/store/contribution-revision.selector';
+import {
+    selectContributionRevisionTask
+} from '@app/registry/contribution-revisions/store/contribution-revision.selector';
 import {ContributionRevisionTaskSummary} from '@app/shared/models/contribution-revision.model';
-import {findContributionRevisionTaskByTaskIdAction} from '@app/registry/contribution-revisions/store/contribution-revision.action';
+import {
+    findContributionRevisionTaskByTaskIdAction
+} from '@app/registry/contribution-revisions/store/contribution-revision.action';
 
 @Component({
     selector: 'lcms-contribution-revision-task-detail-page',

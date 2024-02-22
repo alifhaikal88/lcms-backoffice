@@ -5,15 +5,16 @@ import {select, Store} from '@ngrx/store';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {Contributor} from '@app/shared/models/contributor.model';
+import {selectContributor, selectContributorAccounts,} from '@app/registry/contributors/state/contributor.selector';
 import {
-    selectContributor,
-} from '@app/registry/contributors/state/contributor.selector';
-import {
-    updateContributorAction, findContributorByIdAction, findContributorByUuidAction
+    findContributorAccountsAction,
+    findContributorByUuidAction,
+    updateContributorAction
 } from '@app/registry/contributors/state/contributor.action';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {filter} from 'rxjs/operators';
 import {ContextMenu} from 'primeng/contextmenu';
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 
 @UntilDestroy()
 @Component({
@@ -23,6 +24,7 @@ import {ContextMenu} from 'primeng/contextmenu';
 export class ContributorDetailPage implements OnInit, OnDestroy {
     contributor$: Observable<Contributor>;
     contributor!: Contributor;
+    contributorAccounts$: Observable<ContributorAccount[]>;
     editorForm: FormGroup;
     actionMenuItems!: MenuItem[];
     printMenuItems!: MenuItem[];
@@ -34,6 +36,7 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
         private fb: FormBuilder,
         private confirmationService: ConfirmationService) {
         this.contributor$ = this.store.pipe(select(selectContributor));
+        this.contributorAccounts$ = this.store.pipe(select(selectContributorAccounts));
 
         this.editorForm = this.fb.group({
             voucherNo: [null, Validators.required],
@@ -56,9 +59,9 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
             filter(contributor => contributor.id != null))
             .subscribe(contributor => {
                 this.contributor = contributor;
-                this.editorForm.patchValue({
-                    ...this.contributor
-                });
+                this.store.dispatch(findContributorAccountsAction(contributor));
+
+                // meny=u
                 this.initializeActionMenu();
                 this.setupActionMenu();
             });
@@ -95,8 +98,8 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
         }
     }
 
-    downloadOrder() {
-
+    viewAccount(account: ContributorAccount) {
+        this.router.navigate(['registry/contributor-accounts/', account.uuid]);
     }
 
     back() {
@@ -105,4 +108,5 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
 
     ngOnDestroy(): void {
     }
+
 }

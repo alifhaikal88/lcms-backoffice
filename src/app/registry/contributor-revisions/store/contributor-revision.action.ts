@@ -1,4 +1,4 @@
-import {Action, createAction, props} from '@ngrx/store';
+import {createAction, props} from '@ngrx/store';
 import {
     ContributorRevision,
     ContributorRevisionRecordSummary,
@@ -12,22 +12,6 @@ import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
-import {ContributorJournal} from "@app/shared/models/contributor-journal.model";
-import {ContributorJournalEntry} from "@app/shared/models/contributor-journal-entry.model";
-import {
-    ADD_CONTRIBUTOR_JOURNAL_ENTRY,
-    ADD_CONTRIBUTOR_JOURNAL_ENTRY_ERROR,
-    ADD_CONTRIBUTOR_JOURNAL_ENTRY_SUCCESS,
-    DELETE_CONTRIBUTOR_JOURNAL_ENTRY,
-    DELETE_CONTRIBUTOR_JOURNAL_ENTRY_ERROR,
-    DELETE_CONTRIBUTOR_JOURNAL_ENTRY_SUCCESS,
-    FIND_CONTRIBUTOR_JOURNAL_ENTRIES,
-    FIND_CONTRIBUTOR_JOURNAL_ENTRIES_ERROR,
-    FIND_CONTRIBUTOR_JOURNAL_ENTRIES_SUCCESS,
-    UPDATE_CONTRIBUTOR_JOURNAL_ENTRY,
-    UPDATE_CONTRIBUTOR_JOURNAL_ENTRY_ERROR,
-    UPDATE_CONTRIBUTOR_JOURNAL_ENTRY_SUCCESS
-} from "@app/registry/contributor-journals/store/contributor-journal.action";
 import {ContributorRevisionItem} from "@app/shared/models/contributor-revision-item.model";
 import {ContributorRevisionTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
 

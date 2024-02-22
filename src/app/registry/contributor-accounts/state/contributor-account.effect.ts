@@ -1,0 +1,45 @@
+import {Injectable} from '@angular/core';
+import {Actions, createEffect, ofType} from '@ngrx/effects';
+import {catchError, map, switchMap} from 'rxjs/operators';
+import {Store} from '@ngrx/store';
+import {of} from 'rxjs';
+import {RegistryService} from '@app/services/registry.service';
+import {
+    findContributorAccountByUuidAction,
+    findContributorAccountByUuidErrorAction,
+    findContributorAccountByUuidSuccessAction,
+    findPagedContributorAccountsAction,
+    findPagedContributorAccountsErrorAction,
+    findPagedContributorAccountsSuccessAction,
+} from '@app/registry/contributor-accounts/state/contributor-account.action';
+import {Router} from "@angular/router";
+
+@Injectable()
+export class ContributorAccountEffects {
+
+    constructor(private action$: Actions,
+                private store: Store<any>,
+                private router: Router,
+                private registryService: RegistryService) {
+    }
+
+    findPagedContributorAccount$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findPagedContributorAccountsAction),
+            switchMap(action => this.registryService.findPagedContributorAccounts(action.filter, action.page)
+                .pipe(
+                    map((result) => findPagedContributorAccountsSuccessAction(result)),
+                    catchError(error => of(findPagedContributorAccountsErrorAction(error)))
+                )
+            )
+        ));
+
+    findContributorAccount$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributorAccountByUuidAction),
+            switchMap(action => this.registryService.findContributorAccountByUuid(action.uuid)
+                .pipe(
+                    map((result) => findContributorAccountByUuidSuccessAction(result)),
+                    catchError(error => of(findContributorAccountByUuidErrorAction(error))))),
+        ));
+}

@@ -1,10 +1,10 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
+    findPagedSectionCodesSuccessAction,
     findSectionCodeByCodeSuccessAction,
-    findSectionCodesSuccessAction,
-    findPagedSectionCodesSuccessAction
+    findSectionCodesSuccessAction
 } from '@app/registry/section-codes/state/section-code.action';
-import {SectionCodeState, initState} from '@app/registry/section-codes/state/section-code.state';
+import {initState, SectionCodeState} from '@app/registry/section-codes/state/section-code.state';
 
 
 const reducer = createReducer(

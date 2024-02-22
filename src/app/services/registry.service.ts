@@ -24,7 +24,7 @@ import {UnitCode, UnitCodeResult} from "@app/shared/models/unit-code.model";
 import {SectionCode, SectionCodeResult} from "@app/shared/models/section-code.model";
 import {PositionCode, PositionCodeResult} from "@app/shared/models/position-code.model";
 import {ContributorBeneficiary} from "@app/shared/models/contributor-beneficiary.model";
-import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {ContributorAccount, ContributorAccountResult} from "@app/shared/models/contributor-account.model";
 import {
     ContributionRevision,
     ContributionRevisionRecordSummary,
@@ -240,6 +240,12 @@ export class RegistryService {
         return this.http.put<ApplicationSuccess>(url, contributor);
     }
 
+    // accounts
+    findContributorAccounts(contributor: Contributor): Observable<ContributorAccount[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor/${contributor.uuid}/contributor-accounts`);
+        return this.http.get<ContributorAccount[]>(url);
+    }
+
     // beneficiaries
 
     findContributorBeneficiaries(contributor: Contributor): Observable<ContributorBeneficiary[]> {
@@ -266,159 +272,14 @@ export class RegistryService {
     // CONTRIBUTOR ACCOUNT
     // =================================================================================================================
 
-    findContributorAccounts(contributor: Contributor): Observable<ContributorAccount[]> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-accounts`);
-        return this.http.get<ContributorAccount[]>(url);
+    findPagedContributorAccounts(filter:string, page:number): Observable<ContributorAccountResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts?filter=${filter}&page${page}`);
+        return this.http.get<ContributorAccountResult>(url);
     }
-
-    saveContributorAccount(contributor: Contributor, account: ContributorAccount): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-accounts`;
-        return this.http.post<ApplicationSuccess>(url, account);
+    findContributorAccountByUuid(uuid:string): Observable<ContributorAccount> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${uuid}`);
+        return this.http.get<ContributorAccount>(url);
     }
-
-    updateContributorAccount(contributor: Contributor,account: ContributorAccount): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-accounts`;
-        return this.http.put<ApplicationSuccess>(url, account);
-    }
-
-
-    // =================================================================================================================
-    // CONTRIBUTOR JOURNAL
-    // =================================================================================================================
-
-    findContributorJournalByReferenceNo(referenceNo: string): Observable<ContributorJournal> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/${referenceNo}`;
-        return this.http.get<ContributorJournal>(url);
-    }
-
-    findAssignedContributorJournals(filter: string, page: number): Observable<ContributorJournalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/assigned-tasks?filter=${filter}&page=${page}`;
-        return this.http.get<ContributorJournalTaskSummaryResult>(url);
-    }
-
-    findPooledContributorJournals(filter: string, page: number): Observable<ContributorJournalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/pooled-tasks?filter=${filter}&page=${page}`;
-        return this.http.get<ContributorJournalTaskSummaryResult>(url);
-    }
-
-    findRecordContributorJournals(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<ContributorJournalRecordSummaryResult> {
-        let url = `${this.ENDPOINT_API}/contributor-journals/archived-records?filter=${filter}`;
-        url += page ? `&page=` + page : `&page=1`;
-        if (flowState) {
-            url += `&state=${flowState}`;
-        } else {
-            url += `&state=`;
-        }
-        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
-        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
-        return this.http.get<ContributorJournalRecordSummaryResult>(url);
-    }
-
-    findContributorJournalTaskByTaskId(taskId: string): Observable<ContributorJournalTaskSummary> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/view-task/${taskId}`;
-        console.log(url);
-        return this.http.get<ContributorJournalTaskSummary>(url);
-    }
-
-    findContributorJournalRecordByRecordId(recordId: string): Observable<ContributorJournalRecordSummary> {
-        return this.http.get<ContributorJournalRecordSummary>(
-            this.ENDPOINT_API + '/contributor-journals/view-record/' + recordId
-        );
-    }
-
-    findPagedContributorJournals(filter: string, page: number): Observable<ContributorJournalResult> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/contributorJournals?filter=${filter}&page=${page}`;
-        return this.http.get<ContributorJournalResult>(url);
-    }
-
-    startContributorJournalTask(drafter: ContributorJournalTaskStarter): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/start-task`;
-        return this.http.post<ApplicationSuccess>(url, drafter);
-    }
-
-    completeContributorJournalTask(taskId: string): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/complete-task/${taskId}`;
-        return this.http.post<ApplicationSuccess>(url, null);
-    }
-
-    releaseContributorJournalTask(taskId: string): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/release-task/${taskId}`;
-        return this.http.post<ApplicationSuccess>(url, null);
-    }
-
-    claimContributorJournalTask(taskIds: string[]): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/claim-task`;
-        return this.http.post<ApplicationSuccess>(url, taskIds);
-    }
-
-    removeContributorJournalTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/remove-task/${taskId}`;
-        return this.http.post<ApplicationSuccess>(url, remover);
-    }
-
-    updateContributorJournal(journal: ContributorJournal): Observable<ContributorJournal> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}`;
-        return this.http.put<ContributorJournal>(url, journal);
-    }
-
-    queryContributorJournalTask(taskId: string, task: TaskQuerier): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/query/${taskId}`;
-        return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
-    }
-
-    countAssignedContributorJournalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/count-assigned-task`;
-        return this.http.get<number>(url);
-    }
-
-    countPooledContributorJournalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/count-pooled-task`;
-        return this.http.get<number>(url);
-    }
-
-    //  entry
-    findContributorJournalEntries(journal: ContributorJournal): Observable<ContributorJournalEntry[]> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-entries`;
-        return this.http.get<ContributorJournalEntry[]>(url);
-    }
-
-    addContributorJournalEntry(journal: ContributorJournal, entry: ContributorJournalEntry): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-entries`;
-        return this.http.post<ApplicationSuccess>(url, entry);
-    }
-
-    updateContributorJournalEntry(journal: ContributorJournal, entry: ContributorJournalEntry): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-entries/${entry.id}`;
-        return this.http.put<ApplicationSuccess>(url, entry);
-    }
-
-    deleteContributorJournalEntry(journal: ContributorJournal, entry: ContributorJournalEntry): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-entries/${entry.id}`;
-        return this.http.delete<ApplicationSuccess>(url);
-    }
-
-    //  transaction
-    findContributorJournalTransactions(journal: ContributorJournal): Observable<ContributorJournalTransaction[]> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-transactions`;
-        return this.http.get<ContributorJournalTransaction[]>(url);
-    }
-
-    addContributorJournalTransaction(journal: ContributorJournal, transaction: ContributorJournalTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-transactions`;
-        return this.http.post<ApplicationSuccess>(url, transaction);
-    }
-
-    updateContributorJournalTransaction(journal: ContributorJournal, transaction: ContributorJournalTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-transactions/${transaction.id}`;
-        return this.http.put<ApplicationSuccess>(url, transaction);
-    }
-
-    deleteContributorJournalTransaction(journal: ContributorJournal, transaction: ContributorJournalTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-transactions/${transaction.id}`;
-        return this.http.delete<ApplicationSuccess>(url);
-    }
-
-    // business
 
     // =================================================================================================================
     // CONTRIBUTOR REVISION

@@ -1,8 +1,9 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
-    findPagedContributionsSuccessAction, findContributionByIdSuccessAction
+    findContributionByIdSuccessAction,
+    findPagedContributionsSuccessAction
 } from "@app/deposit/contributions/state/contribution.action";
-import {initState, ContributionState} from "@app/deposit/contributions/state/contribution.state";
+import {ContributionState, initState} from "@app/deposit/contributions/state/contribution.state";
 
 
 const reducer = createReducer(

@@ -5,7 +5,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {DepositModuleState} from "@app/deposit/deposit.state";
 import {ContributionVerificationTaskSummaryResult} from "@app/shared/models/contribution-verification.model";
 import {DepositService} from "@app/services/deposit.service";

@@ -7,9 +7,6 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {
-    selectContributionChannelResult
-} from '@app/deposit/contribution-channels/state/contribution-channel.selector';
-import {
     ContributionChannelProcessor,
     ContributionChannelProcessorResult
 } from "@app/shared/models/contribution-channel-processor.model";
@@ -21,7 +18,6 @@ import {
     findPagedContributionChannelProcessorsAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
 import {ContributionChannelProcessorDrafter} from "@app/shared/models/contribution-channel-processor-drafter.model";
-import {updateContributorJournalAction} from "@app/registry/contributor-journals/store/contributor-journal.action";
 
 @UntilDestroy()
 @Component({
