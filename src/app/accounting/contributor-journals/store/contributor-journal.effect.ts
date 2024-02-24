@@ -214,7 +214,6 @@ export class ContributorJournalEffects {
                 .pipe(
                     map((success: ApplicationSuccess) => {
                         this.router.navigate(['accounting/contributor-journals/workflow/task', success.result]);
-                        // this.router.navigate(['accounting/contributor-journals/inbox/assigned', success.result]);
                         return startContributorJournalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

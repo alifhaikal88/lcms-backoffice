@@ -5,9 +5,14 @@ import {select, Store} from '@ngrx/store';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {Contributor} from '@app/shared/models/contributor.model';
-import {selectContributor, selectContributorAccounts,} from '@app/registry/contributors/state/contributor.selector';
 import {
-    findContributorAccountsAction,
+    selectContributions,
+    selectContributor,
+    selectContributorAccounts, selectContributorAudits,
+} from '@app/registry/contributors/state/contributor.selector';
+import {
+    findContributionsAction,
+    findContributorAccountsAction, findContributorAuditsAction,
     findContributorByUuidAction,
     updateContributorAction
 } from '@app/registry/contributors/state/contributor.action';
@@ -15,6 +20,9 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {filter} from 'rxjs/operators';
 import {ContextMenu} from 'primeng/contextmenu';
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {Contribution} from "@app/shared/models/contribution.model";
+import {selectContribution} from "@app/deposit/contributions/state/contribution.selector";
+import {ContributorAudit} from "@app/shared/models/contributor-audit.model";
 
 @UntilDestroy()
 @Component({
@@ -25,6 +33,8 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
     contributor$: Observable<Contributor>;
     contributor!: Contributor;
     contributorAccounts$: Observable<ContributorAccount[]>;
+    contributorAudits$: Observable<ContributorAudit[]>;
+    contributions$: Observable<Contribution[]>;
     editorForm: FormGroup;
     actionMenuItems!: MenuItem[];
     printMenuItems!: MenuItem[];
@@ -37,6 +47,8 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
         private confirmationService: ConfirmationService) {
         this.contributor$ = this.store.pipe(select(selectContributor));
         this.contributorAccounts$ = this.store.pipe(select(selectContributorAccounts));
+        this.contributorAudits$ = this.store.pipe(select(selectContributorAudits));
+        this.contributions$ = this.store.pipe(select(selectContributions));
 
         this.editorForm = this.fb.group({
             voucherNo: [null, Validators.required],
@@ -56,10 +68,12 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
 
         this.contributor$.pipe(
             untilDestroyed(this),
-            filter(contributor => contributor.id != null))
+            filter(contributor => contributor.uuid != null))
             .subscribe(contributor => {
                 this.contributor = contributor;
                 this.store.dispatch(findContributorAccountsAction(contributor));
+                this.store.dispatch(findContributorAuditsAction(contributor));
+                this.store.dispatch(findContributionsAction(contributor));
 
                 // meny=u
                 this.initializeActionMenu();

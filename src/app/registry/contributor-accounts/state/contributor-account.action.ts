@@ -1,6 +1,7 @@
 import {createAction, props} from '@ngrx/store';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ContributorAccount, ContributorAccountResult} from '@app/shared/models/contributor-account.model';
+import {ContributorAccountEntry} from "@app/shared/models/contributor-account-entry.model";
 
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Find Paged Contributor Accounts';
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Find Paged Contributor Accounts Success';
@@ -11,6 +12,13 @@ export const FIND_CONTRIBUTOR_ACCOUNTS_ERROR = '[ContributorAccount] Find Contri
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID = '[ContributorAccount] Find Contributor Account By Code';
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_SUCCESS = '[ContributorAccount] Find Contributor Account By Code Success';
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_ERROR = '[ContributorAccount] Find Contributor Account By Code Error';
+
+// current entries
+export const FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES = '[ContributorAccount] Find Current Contributor Account Entries';
+export const FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES_SUCCESS = '[ContributorAccount] Find Current Contributor Account Entries Success';
+export const FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES_ERROR = '[ContributorAccount] Find Current Contributor Account Entries Error';
+
+
 
 export const findPagedContributorAccountsAction = createAction(
     FIND_PAGED_CONTRIBUTOR_ACCOUNTS,
@@ -48,3 +56,19 @@ export const findContributorAccountByUuidSuccessAction = createAction(
 export const findContributorAccountByUuidErrorAction = createAction(
     FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_ERROR,
     props<ApplicationError>());
+
+
+// current entries
+export const findCurrentContributorAccountEntriesAction = createAction(
+    FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES,
+    props<ContributorAccount>());
+
+export const findCurrentContributorAccountEntriesSuccessAction = createAction(
+    FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES_SUCCESS,
+    props<{ entries: ContributorAccountEntry[] }>());
+
+export const findCurrentContributorAccountEntriesErrorAction = createAction(
+    FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES_ERROR,
+    props<ApplicationError>());
+
+// entries

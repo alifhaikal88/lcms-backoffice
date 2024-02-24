@@ -7,8 +7,10 @@ import {BusinessMonth} from "@app/shared/models/business-month.model";
 import {BusinessYear} from "@app/shared/models/business-year.model";
 
 export interface MonthlyClosing extends FlowObject {
-    month: BusinessMonth;
-    year: BusinessYear;
+    closingMonth: BusinessMonth;
+    closingYear: BusinessYear;
+    openingMonth: BusinessMonth;
+    openingYear: BusinessYear;
 }
 
 export interface MonthlyClosingResult {
@@ -41,8 +43,10 @@ export interface MonthlyClosingTaskSummary extends Task {
     document: MonthlyClosing;
     referenceNo: string;
     description: string;
-    month: BusinessMonth;
-    year: BusinessYear;
+    closingMonth: BusinessMonth;
+    closingYear: BusinessYear;
+    openingMonth: BusinessMonth;
+    openingYear: BusinessYear;
 }
 
 export interface MonthlyClosingTaskSummaryResult {
@@ -63,46 +67,32 @@ export const initMonthlyClosingRecordResult: MonthlyClosingRecordSummaryResult =
 };
 
 export const initMonthlyClosing: MonthlyClosing = {
-    month: undefined, year: undefined,
-    cancelComment: "",
-    createdDate: undefined,
+    closingMonth: undefined,
+    closingYear: undefined,
     description: "",
     flowData: undefined,
     flowState: undefined,
-    id: undefined,
-    label: "",
-    metaState: undefined,
-    modifiedDate: undefined,
-    queryComment: "",
-    queryFlowState: undefined,
+    openingMonth: undefined,
+    openingYear: undefined,
     referenceNo: "",
-    removeComment: "",
     sourceNo: ""
 };
 
 export const initMonthlyClosings: MonthlyClosing[] = [];
 
 export const initMonthlyClosingTaskSummary: MonthlyClosingTaskSummary = {
-    cancelComment: "",
-    candidate: "",
-    createdDate: undefined,
-    label: "",
-    metaState: undefined,
-    modifiedDate: undefined,
-    queryComment: "",
-    queryFlowState: undefined,
-    removeComment: "",
-    id: null,
-    taskId: "",
-    taskName: "",
     assignee: "",
+    candidate: "",
+    closingMonth: undefined,
+    closingYear: undefined,
+    description: "",
+    document: undefined,
+    flowData: undefined,
+    flowState: undefined,
+    openingMonth: undefined,
+    openingYear: undefined,
     referenceNo: "",
     sourceNo: "",
-    description: "",
-    document: initMonthlyClosing,
-    flowData: initFlowData,
-    flowState: FlowState.DRAFTED,
-    // extended
-    month: undefined,
-    year: undefined
+    taskId: "",
+    taskName: ""
 };

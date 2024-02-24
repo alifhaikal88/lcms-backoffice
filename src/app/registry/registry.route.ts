@@ -48,6 +48,8 @@ import {
 import {
     ContributorRevisionWorkflowPage
 } from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-workflow.page";
+import {ContributorAccountListPage} from "@app/registry/contributor-accounts/pages/contributor-account-list.page";
+import {ContributorAccountDetailPage} from "@app/registry/contributor-accounts/pages/contributor-account-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -81,16 +83,16 @@ import {
                 data: {breadcrumb: 'Contributor Detail'},
                 component: ContributorDetailPage
             },
-            // {
-            //     path: 'contributor-accounts',
-            //     data: {breadcrumb: 'Contributor List'},
-            //     component: ContributorListPage
-            // },
-            // {
-            //     path: 'contributor-accounts/:uuid',
-            //     data: {breadcrumb: 'Contributor Account Detail'},
-            //     component: BusinessYearDetailPage
-            // },
+            {
+                path: 'contributor-accounts',
+                data: {breadcrumb: 'Contributor Accounts List'},
+                component: ContributorAccountListPage
+            },
+            {
+                path: 'contributor-accounts/:uuid',
+                data: {breadcrumb: 'Contributor Account Detail'},
+                component: ContributorAccountDetailPage
+            },
             {
                 path: 'contributor-revisions/inbox',
                 data: {breadcrumb: 'Contributor Revisions'},

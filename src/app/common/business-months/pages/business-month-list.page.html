@@ -1,12 +1,12 @@
 <div class="p-grid">
     <div class="col-12">
-        <div class="p-card">
+        <div class="p-card px-3 py-3">
             <p-table #dt
                      dataKey="id"
                      [value]="(businessMonths$|async)?.data || []"
                      [totalRecords]="(businessMonths$|async)?.totalSize || 0"
                      [paginator]="true"
-                     [rows]="10"
+                     [rows]="12"
                      [lazy]="true"
                      (onLazyLoad)="loadBusinessMonths($event)"
                      [globalFilterFields]="['code', 'description']"
@@ -25,30 +25,26 @@
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="col-2 text-left">Code</th>
-                        <th class="col-8 text-left">Name</th>
+                        <th class="col-6 text-left">Description</th>
+                        <th class="col-2 text-center">Status</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
                 </ng-template>
                 <ng-template let-rowData pTemplate="body">
                     <tr>
                         <td class="text-left">
-                            <span class="p-column-title">Code</span>
                             {{ rowData?.code }}
                         </td>
                         <td class="text-left">
-                            <span class="p-column-title">Description</span>
                             {{ rowData?.description }}
                         </td>
                         <td class="text-center">
-                            <p-button (click)="update(rowData)"
-                                      [icon]="'pi pi-pencil'"
-                                      [pTooltip]="'Edit'"
-                                      class="ml-1"
-                                      pRipple>
-                            </p-button>
-                            <p-button (click)="onDelete(rowData)"
-                                      [icon]="'pi pi-trash'"
-                                      [pTooltip]="'Delete'"
+                            {{ rowData?.monthStatus }}
+                        </td>
+                        <td class="text-center">
+                            <p-button (click)="view(rowData)"
+                                      [icon]="'pi pi-eye'"
+                                      [pTooltip]="'View'"
                                       class="ml-1"
                                       pRipple>
                             </p-button>

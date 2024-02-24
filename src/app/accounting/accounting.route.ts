@@ -40,6 +40,21 @@ import {
 import {
     MonthlyClosingTaskDetailPage
 } from "@app/accounting/monthly-closings/pages/workflow/monthly-closing-task-detail.page";
+import {
+    YearlyClosingTaskDetailPage
+} from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-task-detail.page";
+import {YearlyClosingInboxPage} from "@app/accounting/yearly-closings/pages/inbox/yearly-closing-inbox.page";
+import {
+    YearlyClosingAssignedTaskPage
+} from "@app/accounting/yearly-closings/pages/inbox/yearly-closing-assigned-task.page";
+import {YearlyClosingPooledTaskPage} from "@app/accounting/yearly-closings/pages/inbox/yearly-closing-pooled-task.page";
+import {
+    YearlyClosingArchivedRecordPage
+} from "@app/accounting/yearly-closings/pages/inbox/yearly-closing-archived-record.page";
+import {YearlyClosingWorkflowPage} from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-workflow.page";
+import {
+    YearlyClosingTaskStarterPage
+} from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-task-starter.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -90,8 +105,54 @@ import {
 
             },
             {
+                path: 'yearly-closings/inbox',
+                data: {breadcrumb: 'Yearly Closings'},
+                component: YearlyClosingInboxPage,
+                children: [
+                    {
+                        path: '',
+                        redirectTo: 'assigned',
+                        pathMatch: 'full'
+                    },
+                    {
+                        path: 'assigned',
+                        data: {breadcrumb: 'Assigned Tasks'},
+                        component: YearlyClosingAssignedTaskPage,
+                    },
+                    {
+                        path: 'pooled',
+                        data: {breadcrumb: 'Pooled Tasks'},
+                        component: YearlyClosingPooledTaskPage,
+                    },
+                    {
+                        path: 'archived',
+                        data: {breadcrumb: 'Archived Tasks'},
+                        component: YearlyClosingArchivedRecordPage,
+                    },
+                ]
+
+            },
+            {
+                path: 'yearly-closings/workflow',
+                data: {breadcrumb: 'Yearly Closings'},
+                component: YearlyClosingWorkflowPage,
+                children: [
+                    {
+                        path: 'new',
+                        data: {breadcrumb: 'Start Task'},
+                        component: YearlyClosingTaskStarterPage,
+                    },
+                    {
+                        path: 'task/:taskId',
+                        data: {breadcrumb: 'Task Detail'},
+                        component: YearlyClosingTaskDetailPage,
+                    },
+                ]
+
+            },
+            {
                 path: 'monthly-closings/inbox',
-                data: {breadcrumb: 'Contributor Journals'},
+                data: {breadcrumb: 'Monthly Closings'},
                 component: MonthlyClosingInboxPage,
                 children: [
                     {
@@ -119,7 +180,7 @@ import {
             },
             {
                 path: 'monthly-closings/workflow',
-                data: {breadcrumb: 'Contributor Journals'},
+                data: {breadcrumb: 'Monthly Closings'},
                 component: MonthlyClosingWorkflowPage,
                 children: [
                     {

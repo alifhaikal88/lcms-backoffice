@@ -88,6 +88,11 @@ export class ContributionChannelProcessorDetailPage implements OnInit, OnDestroy
     initializeActionMenu() {
         this.actionMenuItems = [
             {
+                id: 'generate',
+                label: 'Generate',
+                command: (e) => this.doGenerate()
+            },
+            {
                 id: 'validate',
                 label: 'Validate',
                 command: (e) => this.doValidate()
@@ -96,11 +101,6 @@ export class ContributionChannelProcessorDetailPage implements OnInit, OnDestroy
                 id: 'resolve',
                 label: 'Resolve',
                 command: (e) => this.doResolve()
-            },
-            {
-                id: 'generate',
-                label: 'Generate',
-                command: (e) => this.doGenerate()
             },
         ];
     }

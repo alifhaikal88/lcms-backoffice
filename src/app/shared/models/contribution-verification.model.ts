@@ -9,6 +9,8 @@ export interface ContributionVerification extends FlowObject {
     month:number;
     year:number;
     channelCategory:ContributionChannelCategory;
+    totalRecord:number;
+    totalAmount:number;
 }
 
 export interface ContributionVerificationResult {
@@ -63,6 +65,7 @@ export const initContributionVerificationRecordResult: ContributionVerificationR
 };
 
 export const initContributionVerification: ContributionVerification = {
+    totalAmount: 0, totalRecord: 0,
     cancelComment: "",
     createdDate: undefined,
     description: "",

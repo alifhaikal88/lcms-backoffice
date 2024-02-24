@@ -31,9 +31,8 @@ import {
     ContributionRejectionTaskSummaryResult
 } from "@app/shared/models/contribution-rejection.model";
 import {ContributionRejectionTaskStarter} from "@app/shared/models/contribution-rejection-task-starter.model";
-import {ContributorJournal} from "@app/shared/models/contributor-journal.model";
-import {ContributorJournalTransaction} from "@app/shared/models/contributor-journal-transaction.model";
 import {ContributionVerificationTransaction} from "@app/shared/models/contribution-verification-transaction.model";
+import {ContributionRejectionTransaction} from "@app/shared/models/contribution-rejection-transaction.model";
 
 @Injectable()
 export class DepositService {
@@ -254,6 +253,28 @@ export class DepositService {
         return this.http.get<number>(url);
     }
 
+    //  transaction
+    findContributionVerificationTransactions(verification: ContributionVerification): Observable<ContributionVerificationTransaction[]> {
+        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/contributor-verification-transactions`;
+        return this.http.get<ContributionVerificationTransaction[]>(url);
+    }
+
+    addContributionVerificationTransaction(verification: ContributionVerification, transaction: ContributionVerificationTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/contributor-verification-transactions`;
+        return this.http.post<ApplicationSuccess>(url, transaction);
+    }
+
+    updateContributionVerificationTransaction(verification: ContributionVerification, transaction: ContributionVerificationTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/contributor-verification-transactions/${transaction.id}`;
+        return this.http.put<ApplicationSuccess>(url, transaction);
+    }
+
+    deleteContributionVerificationTransaction(verification: ContributionVerification, transaction: ContributionVerificationTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/contributor-verification-transactions/${transaction.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+
     // business
     // ============================================================================================
     // CONTRIBUTION REJECTION
@@ -350,23 +371,23 @@ export class DepositService {
     }
 
     //  transaction
-    findContributionVerificationTransactions(journal: ContributionVerification): Observable<ContributionVerificationTransaction[]> {
-        const url = `${this.ENDPOINT_API}/contributor-verification/${journal.referenceNo}/contributor-journal-transactions`;
-        return this.http.get<ContributionVerificationTransaction[]>(url);
+    findContributionRejectionTransactions(journal: ContributionRejection): Observable<ContributionRejectionTransaction[]> {
+        const url = `${this.ENDPOINT_API}/contributor-rejection/${journal.referenceNo}/contributor-journal-transactions`;
+        return this.http.get<ContributionRejectionTransaction[]>(url);
     }
 
-    addContributionVerificationTransaction(journal: ContributionVerification, transaction: ContributionVerificationTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-verification/${journal.referenceNo}/contributor-journal-transactions`;
+    addContributionRejectionTransaction(journal: ContributionRejection, transaction: ContributionRejectionTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-rejection/${journal.referenceNo}/contributor-journal-transactions`;
         return this.http.post<ApplicationSuccess>(url, transaction);
     }
 
-    updateContributionVerificationTransaction(journal: ContributionVerification, transaction: ContributionVerificationTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-verification/${journal.referenceNo}/contributor-journal-transactions/${transaction.id}`;
+    updateContributionRejectionTransaction(journal: ContributionRejection, transaction: ContributionRejectionTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-rejection/${journal.referenceNo}/contributor-journal-transactions/${transaction.id}`;
         return this.http.put<ApplicationSuccess>(url, transaction);
     }
 
-    deleteContributionVerificationTransaction(journal: ContributionVerification, transaction: ContributionVerificationTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-verification/${journal.referenceNo}/contributor-journal-transactions/${transaction.id}`;
+    deleteContributionRejectionTransaction(journal: ContributionRejection, transaction: ContributionRejectionTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-rejection/${journal.referenceNo}/contributor-journal-transactions/${transaction.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 

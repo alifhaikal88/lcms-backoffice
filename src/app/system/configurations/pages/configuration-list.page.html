@@ -1,6 +1,6 @@
 <div class="p-grid">
     <div class="col-12">
-        <div class="card">
+        <div class="p-card px-3 py-3">
             <div class="p-fluid">
                 <form [formGroup]="searchForm">
                     <h5>Filter</h5>
@@ -28,7 +28,7 @@
         </div>
     </div>
     <div class="col-12">
-        <div class="card">
+        <div class="p-card px-3 py-3">
             <p-table #dt
                      dataKey="id"
                      [value]="(configurations$|async)?.data || []"

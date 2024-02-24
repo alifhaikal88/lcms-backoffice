@@ -4,6 +4,8 @@ import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {Contributor, ContributorResult} from "@app/shared/models/contributor.model";
 import {ContributorBeneficiary} from "@app/shared/models/contributor-beneficiary.model";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {Contribution} from "@app/shared/models/contribution.model";
+import {ContributorAudit} from "@app/shared/models/contributor-audit.model";
 
 export const FIND_PAGED_CONTRIBUTORS = '[Contributor] Find Paged Contributors';
 export const FIND_PAGED_CONTRIBUTORS_SUCCESS = '[Contributor] Find Paged Contributors Success';
@@ -25,6 +27,16 @@ export const UPDATE_CONTRIBUTOR_ERROR = '[Contributor] Update Contributor Error'
 export const FIND_CONTRIBUTOR_ACCOUNTS = '[Contributor] Find Contributor Account';
 export const FIND_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[Contributor] Find Contributor Account  Success';
 export const FIND_CONTRIBUTOR_ACCOUNTS_ERROR = '[Contributor] Find Contributor Account  Error';
+
+// contributions
+export const FIND_CONTRIBUTIONS = '[Contributor] Find Contribution';
+export const FIND_CONTRIBUTIONS_SUCCESS = '[Contributor] Find Contribution  Success';
+export const FIND_CONTRIBUTIONS_ERROR = '[Contributor] Find Contribution  Error';
+
+// audits
+export const FIND_CONTRIBUTOR_AUDITS = '[Contributor] Find Contributor Audit';
+export const FIND_CONTRIBUTOR_AUDITS_SUCCESS = '[Contributor] Find Contributor Audit  Success';
+export const FIND_CONTRIBUTOR_AUDITS_ERROR = '[Contributor] Find Contributor Audit  Error';
 
 // beneficiaries
 export const FIND_CONTRIBUTOR_BENEFICIARIES = '[Contributor] Find Contributor Beneficiary';
@@ -120,6 +132,34 @@ export const findContributorAccountsSuccessAction = createAction(
 
 export const findContributorAccountsErrorAction = createAction(
     FIND_CONTRIBUTOR_ACCOUNTS_ERROR,
+    props<ApplicationError>());
+
+// audits
+
+export const findContributorAuditsAction = createAction(
+    FIND_CONTRIBUTOR_AUDITS,
+    props<Contributor>());
+
+export const findContributorAuditsSuccessAction = createAction(
+    FIND_CONTRIBUTOR_AUDITS_SUCCESS,
+    props<{ audits: ContributorAudit[] }>());
+
+export const findContributorAuditsErrorAction = createAction(
+    FIND_CONTRIBUTOR_AUDITS_ERROR,
+    props<ApplicationError>());
+
+// contributions
+
+export const findContributionsAction = createAction(
+    FIND_CONTRIBUTIONS,
+    props<Contributor>());
+
+export const findContributionsSuccessAction = createAction(
+    FIND_CONTRIBUTIONS_SUCCESS,
+    props<{ contributions: Contribution[] }>());
+
+export const findContributionsErrorAction = createAction(
+    FIND_CONTRIBUTIONS_ERROR,
     props<ApplicationError>());
 
 

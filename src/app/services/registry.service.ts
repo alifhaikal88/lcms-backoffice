@@ -38,6 +38,9 @@ import {ContributorJournalTaskStarter} from "@app/shared/models/contributor-jour
 import {ContributorJournalTransaction} from "@app/shared/models/contributor-journal-transaction.model";
 import {ContributorRevisionTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
 import {ContributionRevisionTaskStarter} from "@app/shared/models/contribution-revision-task-starter.model";
+import {Contribution} from "@app/shared/models/contribution.model";
+import {ContributorAudit} from "@app/shared/models/contributor-audit.model";
+import {ContributorAccountEntry} from "@app/shared/models/contributor-account-entry.model";
 
 @Injectable()
 export class RegistryService {
@@ -242,8 +245,20 @@ export class RegistryService {
 
     // accounts
     findContributorAccounts(contributor: Contributor): Observable<ContributorAccount[]> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contributor/${contributor.uuid}/contributor-accounts`);
+        const url = encodeURI(`${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-accounts`);
         return this.http.get<ContributorAccount[]>(url);
+    }
+
+    // audits
+    findContributorAudits(contributor: Contributor): Observable<ContributorAudit[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-audits`);
+        return this.http.get<ContributorAudit[]>(url);
+    }
+
+    // contributions
+    findContributions(contributor: Contributor): Observable<Contribution[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributions`);
+        return this.http.get<Contribution[]>(url);
     }
 
     // beneficiaries
@@ -258,12 +273,12 @@ export class RegistryService {
         return this.http.post<ApplicationSuccess>(url, beneficiary);
     }
 
-    updateContributorBeneficiary(contributor: Contributor,beneficiary: ContributorBeneficiary): Observable<ApplicationSuccess> {
+    updateContributorBeneficiary(contributor: Contributor, beneficiary: ContributorBeneficiary): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-beneficiaries`;
         return this.http.put<ApplicationSuccess>(url, beneficiary);
     }
 
-    deleteContributorBeneficiary(contributor: Contributor,beneficiary: ContributorBeneficiary): Observable<ApplicationSuccess> {
+    deleteContributorBeneficiary(contributor: Contributor, beneficiary: ContributorBeneficiary): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-beneficiaries`;
         return this.http.delete<ApplicationSuccess>(url);
     }
@@ -272,13 +287,19 @@ export class RegistryService {
     // CONTRIBUTOR ACCOUNT
     // =================================================================================================================
 
-    findPagedContributorAccounts(filter:string, page:number): Observable<ContributorAccountResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts?filter=${filter}&page${page}`);
+    findPagedContributorAccounts(filter: string, page: number): Observable<ContributorAccountResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts?filter=${filter}&page=${page}`);
         return this.http.get<ContributorAccountResult>(url);
     }
-    findContributorAccountByUuid(uuid:string): Observable<ContributorAccount> {
+
+    findContributorAccountByUuid(uuid: string): Observable<ContributorAccount> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${uuid}`);
         return this.http.get<ContributorAccount>(url);
+    }
+
+    findCurrentContributorAccountEntries(account: ContributorAccount): Observable<ContributorAccountEntry[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/contributor-account-entries/current`);
+        return this.http.get<ContributorAccountEntry[]>(url);
     }
 
     // =================================================================================================================

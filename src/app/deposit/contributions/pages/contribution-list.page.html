@@ -1,6 +1,6 @@
 <div class="grid">
     <div class="col-12">
-        <div class="card px-6 py-6">
+        <div class="p-card px-6 py-6">
         <!-- todo: toolbar -->
             <p-table
                 #dt
@@ -28,8 +28,9 @@
                     <tr>
                         <th class="col-1 text-left">Channel</th>
                         <th class="col-1 text-center">Period</th>
+                        <th class="col-1 text-center">Code</th>
                         <th class="col-1 text-left">Army No</th>
-                        <th class="col-4 text-left">Name</th>
+                        <th class="col-3 text-left">Name</th>
                         <th class="col-1 text-right">Employee</th>
                         <th class="col-1 text-right">Employer</th>
                         <th class="col-1 text-center">Status</th>
@@ -44,6 +45,9 @@
                         <td class="text-center">
                             {{ rowData?.year }}/{{ rowData?.month | number:'2.0-0' }}
                         </td>
+                        <td class="text-center">
+                            {{ rowData?.contributionCode?.code }}
+                        </td>
                         <td class="text-left">
                             {{ rowData?.contributor?.armyNo }}
                         </td>
@@ -51,10 +55,10 @@
                             {{ rowData?.contributor?.name }}
                         </td>
                         <td class="text-right">
-                            {{ rowData?.employeeContributionAmount | number:'1.2-2' }}
+                            {{ rowData?.employeeAmount | number:'1.2-2' }}
                         </td>
                         <td class="text-right">
-                            {{ rowData?.employerContributionAmount | number:'1.2-2' }}
+                            {{ rowData?.employerAmount | number:'1.2-2' }}
                         </td>
                         <td class="text-center">
                             <span [class]="'contribution-badge status-' + rowData?.contributionStatus.toLowerCase()">

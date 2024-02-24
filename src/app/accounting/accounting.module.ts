@@ -76,15 +76,42 @@ import {
     MonthlyClosingRecordDetailPage
 } from "@app/accounting/monthly-closings/pages/archive/monthly-closing-record-detail.page";
 import {MonthlyClosingEffects} from "@app/accounting/monthly-closings/store/monthly-closing.effect";
+import {RegistryModule} from "@app/registry/registry.module";
+import {YearlyClosingEditorDialog} from "@app/accounting/yearly-closings/components/yearly-closing-editor.dialog";
+import {YearlyClosingSidebar} from "@app/accounting/yearly-closings/components/yearly-closing.sidebar";
+import {YearlyClosingInboxPage} from "@app/accounting/yearly-closings/pages/inbox/yearly-closing-inbox.page";
+import {YearlyClosingWorkflowPage} from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-workflow.page";
+import {
+    YearlyClosingAssignedTaskPage
+} from "@app/accounting/yearly-closings/pages/inbox/yearly-closing-assigned-task.page";
+import {YearlyClosingPooledTaskPage} from "@app/accounting/yearly-closings/pages/inbox/yearly-closing-pooled-task.page";
+import {
+    YearlyClosingArchivedRecordPage
+} from "@app/accounting/yearly-closings/pages/inbox/yearly-closing-archived-record.page";
+import {
+    YearlyClosingTaskStarterPage
+} from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-task-starter.page";
+import {YearlyClosingPage} from "@app/accounting/yearly-closings/pages/workflow/yearly-closing.page";
+import {YearlyClosingTaskPage} from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-task.page";
+import {
+    YearlyClosingTaskDetailPage
+} from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-task-detail.page";
+import {YearlyClosingDraftPage} from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-draft.page";
+import {
+    YearlyClosingRecordDetailPage
+} from "@app/accounting/yearly-closings/pages/archive/yearly-closing-record-detail.page";
+import {YearlyClosingEffects} from "@app/accounting/yearly-closings/store/yearly-closing.effect";
 
 @NgModule({
     imports: [
         SharedModule,
         CommonModule,
+        RegistryModule,
         AccountingRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
             ContributorJournalEffects,
+            YearlyClosingEffects,
             MonthlyClosingEffects,
         ]),
     ],
@@ -105,7 +132,21 @@ import {MonthlyClosingEffects} from "@app/accounting/monthly-closings/store/mont
         ContributorJournalTaskDetailPage,
         ContributorJournalDraftPage,
         ContributorJournalRecordDetailPage,
-        // contributor journal
+        // yearly closing
+        YearlyClosingEditorDialog,
+        YearlyClosingSidebar,
+        YearlyClosingInboxPage,
+        YearlyClosingWorkflowPage,
+        YearlyClosingAssignedTaskPage,
+        YearlyClosingPooledTaskPage,
+        YearlyClosingArchivedRecordPage,
+        YearlyClosingTaskStarterPage,
+        YearlyClosingPage,
+        YearlyClosingTaskPage,
+        YearlyClosingTaskDetailPage,
+        YearlyClosingDraftPage,
+        YearlyClosingRecordDetailPage,
+        // monthly closing
         MonthlyClosingEditorDialog,
         MonthlyClosingSidebar,
         MonthlyClosingInboxPage,

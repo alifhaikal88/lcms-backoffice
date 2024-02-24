@@ -1,0 +1,81 @@
+<div class="p-grid">
+    <div class="col-12">
+        <div class="p-card px-3 py-3">
+            <p-table #dt
+                     dataKey="id"
+                     [value]="(contributorAccounts$|async)?.data || []"
+                     [totalRecords]="(contributorAccounts$|async)?.totalSize || 0"
+                     [paginator]="true"
+                     [rows]="10"
+                     [lazy]="true"
+                     (onLazyLoad)="loadContributorAccounts($event)"
+                     [globalFilterFields]="['code', 'description']"
+                     [rowHover]="true"
+                     [showCurrentPageReport]="true"
+                     [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                <ng-template pTemplate="caption">
+                    <div class="flex align-items-center justify-content-between">
+                        <h5 class="m-0">Contributor Accounts</h5>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-1 text-left">Account No</th>
+                        <th class="col-3 text-left">Name</th>
+                        <th class="col-2 text-center">Type</th>
+                        <th class="col-1 text-center">Start Date</th>
+                        <th class="col-1 text-center">End Date</th>
+                        <th class="col-2 text-center">Status</th>
+                        <th class="col-2 text-center">Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body">
+                    <tr>
+                        <td class="text-left">
+                            {{ rowData?.accountNo }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.contributor?.name }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.accountType }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.startDate }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.endDate }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.accountStatus }}
+                        </td>
+                        <td class="text-center">
+                            <p-button pRipple
+                                      class="ml-1"
+                                      [pTooltip]="'View'"
+                                      [icon]="'pi pi-eye'"
+                                      (click)="view(rowData)">
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+
+                <ng-template pTemplate="summary">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        In total there are
+                        {{ (contributorAccounts$|async)?.totalSize }}
+                        contributor accounts.
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
+<p-toast></p-toast>

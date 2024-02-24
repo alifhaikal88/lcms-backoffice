@@ -1,43 +1,33 @@
 <div class="grid">
     <div class="col-12">
-        <div class="card p-fluid">
+        <div class="p-card p-fluid px-3 py-3">
             <h5>Draft a Contribution Verification</h5>
             <form [formGroup]="editorForm">
                 <div class="field grid">
-                    <label htmlFor="month" class="col-6 mb-2 md:col-2 md:mb-0">Month</label>
+                    <label for="month" class="col-6 mb-2 md:col-2 md:mb-0">Month</label>
                     <div class="col-6 md:col-10">
-                        <input autofocus
-                               formControlName="month"
-                               id="month" pInputText
-                               type="text"/>
+                        <lcms-month-select
+                            id="month"
+                            formControlName="month">
+                        </lcms-month-select>
                     </div>
                 </div>
                 <div class="field grid">
-                    <label htmlFor="year" class="col-6 mb-2 md:col-2 md:mb-0">Year</label>
+                    <label for="year" class="col-6 mb-2 md:col-2 md:mb-0">Year</label>
                     <div class="col-6 md:col-10">
-                        <input autofocus
-                               formControlName="year"
-                               id="year" pInputText
-                               type="text"/>
+                        <lcms-year-select
+                            id="year"
+                            formControlName="year">
+                        </lcms-year-select>
                     </div>
                 </div>
                 <div class="field grid">
-                    <label htmlFor="verificationCategory" class="col-6 mb-2 md:col-2 md:mb-0">Category</label>
+                    <label for="channelCategory" class="col-6 mb-2 md:col-2 md:mb-0">Category</label>
                     <div class="col-6 md:col-10">
-                        <lcms-contribution-verification-category-select
-                            id="verificationCategory"
-                            formControlName="verificationCategory">
-                        </lcms-contribution-verification-category-select>
-                    </div>
-                </div>
-                <div class="field grid">
-                    <label htmlFor="description" class="col-6 mb-2 md:col-2 md:mb-0">Description</label>
-                    <div class="col-6 md:col-10">
-                        <input autofocus
-                               formControlName="description"
-                               id="description"
-                               pInputText
-                               type="text"/>
+                        <lcms-contribution-channel-category-select
+                            id="channelCategory"
+                            formControlName="channelCategory">
+                        </lcms-contribution-channel-category-select>
                     </div>
                 </div>
             </form>

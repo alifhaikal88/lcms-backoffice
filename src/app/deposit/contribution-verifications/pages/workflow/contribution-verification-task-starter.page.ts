@@ -24,7 +24,7 @@ export class ContributionVerificationTaskStarterPage implements OnInit {
             month: [null, Validators.required],
             year: [null, Validators.required],
             description: [null, Validators.required],
-            verificationCategory: [null, Validators.required],
+            channelCategory: [null, Validators.required],
         });
 
     }

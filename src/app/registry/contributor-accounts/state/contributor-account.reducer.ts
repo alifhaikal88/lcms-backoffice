@@ -1,6 +1,6 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
-    findContributorAccountByUuidSuccessAction,
+    findContributorAccountByUuidSuccessAction, findCurrentContributorAccountEntriesSuccessAction,
     findPagedContributorAccountsSuccessAction
 } from '@app/registry/contributor-accounts/state/contributor-account.action';
 import {ContributorAccountState, initState} from '@app/registry/contributor-accounts/state/contributor-account.state';
@@ -13,6 +13,9 @@ const reducer = createReducer(
     }),
     on(findContributorAccountByUuidSuccessAction, (state, contributorAccount) => {
         return {...state, contributorAccount};
+    }),
+    on(findCurrentContributorAccountEntriesSuccessAction, (state, {entries}) => {
+        return {...state, currentContributorAccountEntries: entries};
     }),
 );
 

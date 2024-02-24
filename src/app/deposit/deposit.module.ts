@@ -74,6 +74,47 @@ import {
 import {
     ContributionVerificationRecordDetailPage
 } from "@app/deposit/contribution-verifications/pages/archive/contributor-verification-record-detail.page";
+import {ContributionChannelCategoryPipe} from "@app/shared/pipes/contribution-channel-category.pipe";
+import {ContributionRejectionEffects} from "@app/deposit/contribution-rejections/store/contributor-rejection.effect";
+import {
+    ContributionRejectionWorkflowPage
+} from "@app/deposit/contribution-rejections/pages/workflow/contribution-rejection-workflow.page";
+import {
+    ContributionRejectionEditorDialog
+} from "@app/deposit/contribution-rejections/components/contribution-rejection-editor.dialog";
+import {
+    ContributionRejectionSidebar
+} from "@app/deposit/contribution-rejections/components/contribution-rejection.sidebar";
+import {
+    ContributionRejectionInboxPage
+} from "@app/deposit/contribution-rejections/pages/inbox/contribution-rejection-inbox.page";
+import {
+    ContributionRejectionAssignedTaskPage
+} from "@app/deposit/contribution-rejections/pages/inbox/contribution-rejection-assigned-task.page";
+import {
+    ContributionRejectionPooledTaskPage
+} from "@app/deposit/contribution-rejections/pages/inbox/contribution-rejection-pooled-task.page";
+import {
+    ContributionRejectionArchivedRecordPage
+} from "@app/deposit/contribution-rejections/pages/inbox/contribution-rejection-archived-record.page";
+import {
+    ContributionRejectionTaskStarterPage
+} from "@app/deposit/contribution-rejections/pages/workflow/contribution-rejection-task-starter.page";
+import {
+    ContributionRejectionPage
+} from "@app/deposit/contribution-rejections/pages/workflow/contribution-rejection.page";
+import {
+    ContributionRejectionTaskPage
+} from "@app/deposit/contribution-rejections/pages/workflow/contribution-rejection-task.page";
+import {
+    ContributionRejectionTaskDetailPage
+} from "@app/deposit/contribution-rejections/pages/workflow/contribution-rejection-task-detail.page";
+import {
+    ContributionRejectionDraftPage
+} from "@app/deposit/contribution-rejections/pages/workflow/contribution-rejection-draft.page";
+import {
+    ContributionRejectionRecordDetailPage
+} from "@app/deposit/contribution-rejections/pages/archive/contributor-rejection-record-detail.page";
 
 @NgModule({
     imports: [
@@ -86,6 +127,7 @@ import {
             ContributionChannelEffects,
             ContributionChannelProcessorEffects,
             ContributionVerificationEffects,
+            ContributionRejectionEffects,
         ]),
     ],
     declarations: [
@@ -115,9 +157,24 @@ import {
         ContributionVerificationTaskDetailPage,
         ContributionVerificationDraftPage,
         ContributionVerificationRecordDetailPage,
+        // contribution rejection
+        ContributionRejectionEditorDialog,
+        ContributionRejectionSidebar,
+        ContributionRejectionInboxPage,
+        ContributionRejectionWorkflowPage,
+        ContributionRejectionAssignedTaskPage,
+        ContributionRejectionPooledTaskPage,
+        ContributionRejectionArchivedRecordPage,
+        ContributionRejectionTaskStarterPage,
+        ContributionRejectionPage,
+        ContributionRejectionTaskPage,
+        ContributionRejectionTaskDetailPage,
+        ContributionRejectionDraftPage,
+        ContributionRejectionRecordDetailPage,
     ],
     exports: [],
     providers: [
+        ContributionChannelCategoryPipe,
         DepositService
     ]
 })

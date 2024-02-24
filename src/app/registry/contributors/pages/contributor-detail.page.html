@@ -1,12 +1,11 @@
 <div class="grid">
     <div class="col-12">
-        <div class="card">
+        <div class="p-card px-3 py-3">
             <div class="flex align-items-center justify-content-between">
                 <h5>Contributor</h5>
                 <div>
                     <p-chip label="{{contributor?.contributorStatus}}" styleClass="status-chip-approved mr-2"></p-chip>
                     <p-chip label="{{contributor?.contributorBranch}}" styleClass="status-chip-approved mr-2"></p-chip>
-                    <p-chip label="{{contributor?.contributorParticipation}}" styleClass="status-chip-approved mr-2"></p-chip>
                     <p-button
                         icon="pi pi-print"
                         styleClass="p-button-rounded p-button-text p-button-md"
@@ -15,7 +14,7 @@
                     <p-button
                         icon="pi pi-ellipsis-v"
                         styleClass="p-button-rounded p-button-text  p-button-md"
-                        (click)="onShowMenu($event,actionContextMenu)">N
+                        (click)="onShowMenu($event,actionContextMenu)">
                     </p-button>
                     <p-button
                         icon="pi pi-times"
@@ -30,27 +29,27 @@
             <div class="formgrid grid">
                 <div class="field col-4">
                     <label class="text-gray-500">Army No</label>
-                    <p>{{contributor?.armyNo}}</p>
+                    <p>{{ contributor?.armyNo }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Name</label>
-                    <p>{{contributor?.name}}</p>
+                    <p>{{ contributor?.name }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Branch</label>
-                    <p>{{contributor?.contributorBranch | contributorBranchPipe}}</p>
+                    <p>{{ contributor?.contributorBranch | contributorBranchPipe }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Gender</label>
-                    <p>{{contributor?.gender | genderPipe}}</p>
+                    <p>{{ contributor?.gender | genderPipe }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Religion</label>
-                    <p>{{contributor?.religion | religionPipe}}</p>
+                    <p>{{ contributor?.religion | religionPipe }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Nationality</label>
-                    <p>{{contributor?.nationality | nationalityPipe}}</p>
+                    <p>{{ contributor?.nationality | nationalityPipe }}</p>
                 </div>
             </div>
             <div class="p-card-footer flex justify-content-end flex-wrap">
@@ -75,32 +74,32 @@
                     </ng-template>
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="col-1 text-left">#</th>
-                            <th class="col-1 text-left">Army No</th>
-                            <th class="col-2 text-left">Start Date</th>
-                            <th class="col-2 text-left">End Date</th>
+                            <th class="col-1 text-left">Account No</th>
+                            <th class="col-2 text-center">Type</th>
+                            <th class="col-2 text-center">Start Date</th>
+                            <th class="col-2 text-center">End Date</th>
                             <th class="col-2 text-center">Status</th>
-                            <th class="col-2 text-right">Action</th>
+                            <th class="col-2 text-center">Action</th>
                         </tr>
                     </ng-template>
                     <ng-template let-rowData pTemplate="body">
                         <tr>
                             <td class="text-left">
-                                {{ rowData?.armyNo }}
-                            </td>
-                            <td class="text-left">
                                 {{ rowData?.accountNo }}
                             </td>
-                            <td class="text-right">
+                            <td class="text-center">
+                                {{ rowData?.accountType }}
+                            </td>
+                            <td class="text-center">
                                 {{ rowData?.startDate }}
                             </td>
-                            <td class="text-right">
+                            <td class="text-center">
                                 {{ rowData?.endDate }}
                             </td>
                             <td class="text-center">
                                 {{ rowData?.accountStatus }}
                             </td>
-                            <td class="text-right">
+                            <td class="text-center">
                                 <p-button pRipple
                                           class="ml-1"
                                           [pTooltip]="'View'"
@@ -120,6 +119,99 @@
                 </p-table>
 
             </p-tabPanel>
+            <p-tabPanel header="Contributions">
+                <p-table
+                    #dt
+                    [value]="(contributions$|async) || []"
+                    dataKey="id">
+                    <ng-template pTemplate="caption">
+                        <div class="flex align-items-center justify-content-between">
+                            <h5>Contributions</h5>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-1 text-left">Period</th>
+                            <th class="col-2 text-center">Contribution Date</th>
+                            <th class="col-3 text-left">Contribution Code</th>
+                            <th class="col-2 text-right">Employee</th>
+                            <th class="col-2 text-right">Employer</th>
+                            <th class="col-2 text-center">Status</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body">
+                        <tr>
+                            <td class="text-left">
+                                {{ rowData?.year }}/{{ rowData?.month }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.contributionDate }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.contributionCode?.code }} - {{ rowData?.contributionCode?.description }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.employeeAmount | number:'1.2-2' }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.employerAmount | number:'1.2-2' }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.contributionStatus }}
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+
+            </p-tabPanel>
+            <p-tabPanel header="Audits">
+                <p-table
+                    #dt
+                    [value]="(contributorAudits$|async) || []"
+                    dataKey="id">
+                    <ng-template pTemplate="caption">
+                        <div class="flex align-items-center justify-content-between">
+                            <h5>Audits</h5>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-3 text-left">Date</th>
+                            <th class="col-1 text-left">User</th>
+                            <th class="col-8 text-center">Description</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body">
+                        <tr>
+                            <td class="text-left">
+                                {{ rowData?.auditedDate | date:'yyyy-MM-dd hh:mm:ss' }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.user?.username }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.description }}
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+
+            </p-tabPanel>
+            <p-tabPanel header="Beneficiaries"></p-tabPanel>
         </p-tabView>
     </div>
 </div>

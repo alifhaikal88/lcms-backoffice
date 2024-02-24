@@ -1,0 +1,70 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="p-card px-3 py-3">
+            <div class="flex align-items-center justify-content-between">
+                <h5> {{ yearlyClosingTask?.referenceNo }}: {{ yearlyClosingTask?.description }} </h5>
+                <div>
+                    <p-chip label="{{yearlyClosingTask.flowState}}"
+                            styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-button
+                        icon="pi pi-print"
+                        styleClass="p-button-rounded p-button-text p-button-md"
+                        (click)="onShowMenu($event,printContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-ellipsis-v"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="onShowMenu($event,actionContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-times"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="back()">
+                    </p-button>
+                    <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
+                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+                </div>
+            </div>
+            <p-divider></p-divider>
+            <div class="formgrid grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Closing Year</label>
+                    <p>{{ yearlyClosingTask.closingYear.code }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Opening Year</label>
+                    <p>{{ yearlyClosingTask.openingYear.code }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Description</label>
+                    <p>{{ yearlyClosingTask.document.description }}</p>
+                </div>
+            </div>
+            <div class="p-card-footer flex justify-content-end flex-wrap">
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <p-tabView>
+        </p-tabView>
+    </div>
+</div>
+
+<ng-container *ngIf="yearlyClosing">
+    <lcms-about-dialog
+        (onClose)="hideAboutDialog()"
+        [display]="displayAboutDialog"
+        [flowData]="yearlyClosing.flowData">
+    </lcms-about-dialog>
+</ng-container>
+
+<lcms-yearly-closing-editor-dialog
+    (hideDialog)="hideEditorDialog()"
+    [showDialog]="displayEditorDialog"
+    [yearlyClosing]="yearlyClosing"
+    (update)="onUpdate($event)">
+</lcms-yearly-closing-editor-dialog>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

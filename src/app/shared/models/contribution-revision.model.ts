@@ -9,6 +9,7 @@ import {Contributor} from "@app/shared/models/contributor.model";
 export interface ContributionRevision extends FlowObject {
     month: number;
     year: number;
+    contributionAmount: number;
     contributor: Contributor | null;
     revisionCategory: ContributionRevisionCategory;
 }
@@ -64,6 +65,7 @@ export const initContributionRevisionRecordResult: ContributionRevisionRecordSum
 };
 
 export const initContributionRevision: ContributionRevision = {
+    contributionAmount: 0,
     cancelComment: "",
     contributor: undefined,
     createdDate: undefined,

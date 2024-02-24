@@ -7,7 +7,6 @@ import {ConfirmationService, MenuItem} from 'primeng/api';
 import {Contribution} from '@app/shared/models/contribution.model';
 import {selectContribution,} from '@app/deposit/contributions/state/contribution.selector';
 import {
-    findContributionByUuidAction,
     updateContributionAction
 } from '@app/deposit/contributions/state/contribution.action';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
@@ -47,7 +46,7 @@ export class ContributionDetailPage implements OnInit, OnDestroy {
             untilDestroyed(this))
             .subscribe((params) => {
                 const uuid = params['uuid'];
-                this.store.dispatch(findContributionByUuidAction({uuid: uuid}));
+                // this.store.dispatch(findContributionByUuidAction({uuid: uuid}));
             });
 
         this.contribution$.pipe(

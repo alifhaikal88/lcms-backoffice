@@ -8,6 +8,8 @@ import {
     findContributorAccountByUuidAction,
     findContributorAccountByUuidErrorAction,
     findContributorAccountByUuidSuccessAction,
+    findCurrentContributorAccountEntriesAction, findCurrentContributorAccountEntriesErrorAction,
+    findCurrentContributorAccountEntriesSuccessAction,
     findPagedContributorAccountsAction,
     findPagedContributorAccountsErrorAction,
     findPagedContributorAccountsSuccessAction,
@@ -42,4 +44,18 @@ export class ContributorAccountEffects {
                     map((result) => findContributorAccountByUuidSuccessAction(result)),
                     catchError(error => of(findContributorAccountByUuidErrorAction(error))))),
         ));
+
+    // current
+    findCurrentContributorAccountEntries$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findCurrentContributorAccountEntriesAction),
+            switchMap(account => this.registryService.findCurrentContributorAccountEntries(account)
+                .pipe(
+                    map((entries) => findCurrentContributorAccountEntriesSuccessAction({entries: entries})),
+                    catchError(error => of(findCurrentContributorAccountEntriesErrorAction(error)))
+                )
+            )
+        ));
+
+
 }

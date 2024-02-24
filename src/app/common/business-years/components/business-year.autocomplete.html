@@ -14,7 +14,7 @@
                     field="description"
                     id="businessYear">
         <ng-template let-value pTemplate="item">
-            <span>{{value?.code}} - {{value?.description | titlecase}}</span>
+            <span>{{value?.code}} - {{value?.description | titlecase}} - {{value?.yearStatus}}</span>
         </ng-template>
         <ng-template let-value pTemplate="selectedItem">
             <span>{{value?.code}} - {{value?.description | titlecase}}</span>

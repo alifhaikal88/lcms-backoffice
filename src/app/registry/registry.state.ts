@@ -31,8 +31,8 @@ export interface RegistryModuleState {
     positionCodeState: PositionCodeState;
     contributionCodeState: ContributionCodeState;
     contributorState: ContributorState;
-    contributorEntryState: ContributorEntryState; // todo: do we need this?
     contributorAccountState: ContributorAccountState;
+    contributorEntryState: ContributorEntryState; // todo: do we need this?
     contributorRevisionState: ContributorRevisionState;
     contributionRevisionState: ContributionRevisionState;
 }
@@ -44,7 +44,7 @@ export const reducers: ActionReducerMap<RegistryModuleState> = {
     contributionCodeState: contributionCodeReducer,
     contributorState: contributorReducer,
     contributorAccountState: contributorAccountReducer,
-    contributorEntryState: contributorEntryReducer,
+    contributorEntryState: contributorEntryReducer, // todo: do we need this
     contributorRevisionState: contributorRevisionReducer,
     contributionRevisionState: contributionRevisionReducer,
 };

@@ -1,11 +1,13 @@
 import {MetaObject} from 'src/app/shared/models/meta-object.model';
 import {ContributorAccountStatus} from "@app/shared/models/contributor-account-status.enum";
 import {Contributor} from "@app/shared/models/contributor.model";
+import {ContributorAccountType} from "@app/shared/models/contributor-account-type.enum";
 
 export interface ContributorAccount extends MetaObject {
     uuid: string;
     accountNo: string;
     armyNo: string;
+    accountType: ContributorAccountType;
     accountStatus: ContributorAccountStatus;
     startDate: Date | null;
     endDate: Date | null;
@@ -21,6 +23,7 @@ export interface ContributorAccountResult {
 export const initContributorAccounts: ContributorAccount[] = [];
 
 export const initContributorAccount: ContributorAccount = {
+    accountType: undefined,
     accountNo: "",
     accountStatus: undefined,
     armyNo: "",

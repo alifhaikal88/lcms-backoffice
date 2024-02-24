@@ -7,8 +7,8 @@ export interface Contribution extends MetaObject {
     armyNo: string;
     month: number;
     year: number;
-    employeeContributionAmount:number;
-    employerContributionAmount:number;
+    employeeAmount:number;
+    employerAmount:number;
     contributionDate: Date | null;
     channel: ContributionChannel;
     contributor: Contributor | null;
@@ -33,8 +33,8 @@ export const initContribution: Contribution = {
     contributor: undefined,
     contributionDate: undefined,
     createdDate: undefined,
-    employeeContributionAmount: 0,
-    employerContributionAmount: 0,
+    employeeAmount: 0,
+    employerAmount: 0,
     metaState: undefined,
     modifiedDate: undefined,
 };

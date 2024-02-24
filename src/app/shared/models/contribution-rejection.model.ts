@@ -9,6 +9,8 @@ export interface ContributionRejection extends FlowObject {
     month:number;
     year:number;
     channelCategory:ContributionChannelCategory;
+    totalRecord:number;
+    totalAmount:number;
 }
 
 export interface ContributionRejectionResult {
@@ -63,6 +65,7 @@ export const initContributionRejectionRecordResult: ContributionRejectionRecordS
 };
 
 export const initContributionRejection: ContributionRejection = {
+    totalAmount: 0, totalRecord: 0,
     cancelComment: "",
     createdDate: undefined,
     description: "",

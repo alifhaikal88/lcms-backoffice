@@ -10,11 +10,12 @@ export interface ContributionChannelProcessor extends MetaObject {
     filename: string;
     totalRejectedRecord: number;
     totalRejectedAmount: number;
-    totalQuarantinedRecord: number;
-    totalQuarantinedAmount: number;
+    totalAcceptedRecord: number;
+    totalAcceptedAmount: number;
     totalRecord: number;
     totalAmount: number;
     channel: ContributionChannel;
+    validatedPercentage: number;
     resolvedPercentage: number;
 }
 
@@ -29,6 +30,7 @@ export const initContributionChannelProcessorResult: ContributionChannelProcesso
 export const initContributionChannelProcessors: ContributionChannelProcessor[] = [];
 
 export const initContributionChannelProcessor: ContributionChannelProcessor = {
+    validatedPercentage: 0,
     month: 0, year: 0,
     uuid: "",
     batchNo: null,
@@ -37,8 +39,8 @@ export const initContributionChannelProcessor: ContributionChannelProcessor = {
     totalRecord: 0,
     totalRejectedRecord: 0,
     totalRejectedAmount: 0.00,
-    totalQuarantinedRecord: 0,
-    totalQuarantinedAmount: 0.00,
+    totalAcceptedRecord: 0,
+    totalAcceptedAmount: 0.00,
     channel: null,
     resolvedPercentage: 0
 };

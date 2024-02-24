@@ -108,6 +108,8 @@ import {ContributorRevisionTypePipe} from "@app/shared/pipes/contributor-revisio
 import {ContributorAccountStatusPipe} from "@app/shared/pipes/contributor-account-status.pipe";
 import {DayTypePipe} from "@app/shared/pipes/day-type.pipe";
 import {EventTypePipe} from "@app/shared/pipes/event-type.pipe";
+import {YearSelect} from "@app/shared/components/year.select";
+import {MonthSelect} from "@app/shared/components/month.select";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -229,6 +231,8 @@ const CUSTOM_PIPES: Pipe[] = [
 
 const SHARED_COMPONENTS: any[] = [
     AboutDialog,
+    YearSelect,
+    MonthSelect,
 ];
 
 @NgModule({

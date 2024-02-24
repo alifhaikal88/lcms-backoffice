@@ -8,7 +8,7 @@
          [value]="(monthlyClosingRecordResult$ | async)?.data || []">
     <ng-template pTemplate="caption">
         <div class="flex flex-column">
-             <h5 class="m-0">Archived Contributor Journals</h5>
+             <h5 class="m-0">Archived Monthly Closings</h5>
              <div class="flex flex-column md:flex-column mt-6">
                 <form [formGroup]="searchForm">
                      <div class="field">
@@ -43,8 +43,11 @@
     </ng-template>
     <ng-template let-rowData pTemplate="body">
         <tr>
-            <td class="text-left">
-                {{rowData?.month | number:'2.0-0'}}/{{rowData?.year}}
+            <td class="text-center">
+                {{rowData?.closingYear.year}}/{{rowData?.closingMonth.month | number:'2.0-0'}}
+            </td>
+            <td class="text-center">
+                {{rowData?.openingYear.year}}/{{rowData?.openingMonth.month | number:'2.0-0'}}
             </td>
             <td class="text-left">
                 {{rowData?.description}}

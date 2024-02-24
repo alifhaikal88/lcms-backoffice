@@ -5,6 +5,8 @@ import {ContributorJournalState} from "@app/accounting/contributor-journals/stor
 import {contributorJournalReducer} from "@app/accounting/contributor-journals/store/contributor-journal.reducer";
 import {monthlyClosingReducer} from "@app/accounting/monthly-closings/store/monthly-closing.reducer";
 import {MonthlyClosingState} from "@app/accounting/monthly-closings/store/monthly-closing.state";
+import {yearlyClosingReducer} from "@app/accounting/yearly-closings/store/yearly-closing.reducer";
+import {YearlyClosingState} from "@app/accounting/yearly-closings/store/yearly-closing.state";
 
 export const FEATURE_NAME = 'accounting';
 export const selectAccountingModuleState = createFeatureSelector<AccountingModuleState>(
@@ -13,11 +15,13 @@ export const selectAccountingModuleState = createFeatureSelector<AccountingModul
 
 export interface AccountingModuleState {
     contributorJournalState:ContributorJournalState;
+    yearlyClosingState:YearlyClosingState;
     monthlyClosingState:MonthlyClosingState;
 }
 
 export const reducers: ActionReducerMap<AccountingModuleState> = {
     contributorJournalState: contributorJournalReducer,
+    yearlyClosingState: yearlyClosingReducer,
     monthlyClosingState: monthlyClosingReducer,
 };
 

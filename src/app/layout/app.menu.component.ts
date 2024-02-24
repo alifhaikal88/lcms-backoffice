@@ -27,6 +27,11 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/registry/contributors']
                     },
                     {
+                        label: 'Contributor Accounts',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/registry/contributor-accounts']
+                    },
+                    {
                         label: 'Kemaskini Pencarum',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributor-revisions/inbox']
@@ -222,14 +227,14 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/common/business-months']
                     },
                     {
-                        label: 'Monthly',
+                        label: 'Monthly Closing',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/accounting/monthly-closing/inbox/assigned']
+                        routerLink: ['/accounting/monthly-closings/inbox/assigned']
                     },
                     {
-                        label: 'Yearly',
+                        label: 'Yearly Closing',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/accounting/yearly-closing/inbox/assigned']
+                        routerLink: ['/accounting/yearly-closings/inbox/assigned']
                     },
                     {
                         label: 'Pelarasan Caruman',

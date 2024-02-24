@@ -12,9 +12,15 @@ import {
     deleteContributorBeneficiaryAction,
     deleteContributorBeneficiaryErrorAction,
     deleteContributorBeneficiarySuccessAction,
+    findContributionsAction,
+    findContributionsErrorAction,
+    findContributionsSuccessAction,
     findContributorAccountsAction,
     findContributorAccountsErrorAction,
     findContributorAccountsSuccessAction,
+    findContributorAuditsAction,
+    findContributorAuditsErrorAction,
+    findContributorAuditsSuccessAction,
     findContributorBeneficiariesAction,
     findContributorBeneficiariesErrorAction,
     findContributorBeneficiariesSuccessAction,
@@ -125,6 +131,27 @@ export class ContributorEffects {
                     catchError(error => of(findContributorAccountsErrorAction(error))))),
         ));
 
+    // audits
+
+    findContributorAudits$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributorAuditsAction),
+            switchMap(contributor => this.registryService.findContributorAudits(contributor)
+                .pipe(
+                    map((audits) => findContributorAuditsSuccessAction({audits: audits})),
+                    catchError(error => of(findContributorAuditsErrorAction(error))))),
+        ));
+
+    // contributions
+
+    findContributions$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributionsAction),
+            switchMap(contributor => this.registryService.findContributions(contributor)
+                .pipe(
+                    map((contributions) => findContributionsSuccessAction({contributions: contributions})),
+                    catchError(error => of(findContributionsErrorAction(error))))),
+        ));
 
     // beneficiaries
 

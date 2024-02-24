@@ -29,6 +29,27 @@ import {
 import {
     ContributionVerificationTaskDetailPage
 } from "@app/deposit/contribution-verifications/pages/workflow/contribution-verification-task-detail.page";
+import {
+    ContributionRejectionInboxPage
+} from "@app/deposit/contribution-rejections/pages/inbox/contribution-rejection-inbox.page";
+import {
+    ContributionRejectionAssignedTaskPage
+} from "@app/deposit/contribution-rejections/pages/inbox/contribution-rejection-assigned-task.page";
+import {
+    ContributionRejectionPooledTaskPage
+} from "@app/deposit/contribution-rejections/pages/inbox/contribution-rejection-pooled-task.page";
+import {
+    ContributionRejectionArchivedRecordPage
+} from "@app/deposit/contribution-rejections/pages/inbox/contribution-rejection-archived-record.page";
+import {
+    ContributionRejectionWorkflowPage
+} from "@app/deposit/contribution-rejections/pages/workflow/contribution-rejection-workflow.page";
+import {
+    ContributionRejectionTaskStarterPage
+} from "@app/deposit/contribution-rejections/pages/workflow/contribution-rejection-task-starter.page";
+import {
+    ContributionRejectionTaskDetailPage
+} from "@app/deposit/contribution-rejections/pages/workflow/contribution-rejection-task-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -94,6 +115,51 @@ import {
                     path: 'task/:taskId',
                     data: {breadcrumb: 'Task Detail'},
                     component: ContributionVerificationTaskDetailPage,
+                },
+            ]
+        },
+        {
+            path: 'contribution-rejections/inbox',
+            data: {breadcrumb: 'Contribution Rejections'},
+            component: ContributionRejectionInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'Assigned Tasks'},
+                    component: ContributionRejectionAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Pooled Tasks'},
+                    component: ContributionRejectionPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: ContributionRejectionArchivedRecordPage,
+                },
+            ]
+        },
+        {
+            path: 'contribution-rejections/workflow',
+            data: {breadcrumb: 'Contribution Rejections'},
+            component: ContributionRejectionWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: ContributionRejectionTaskStarterPage,
+
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: ContributionRejectionTaskDetailPage,
                 },
             ]
         },

@@ -41,7 +41,8 @@
                     <tr>
                         <th class="col-1 text-left">Batch No</th>
                         <th class="col-2 text-center">Period</th>
-                        <th class="col-7 text-left">Channel</th>
+                        <th class="col-6 text-left">Channel</th>
+                        <th class="col-1 text-center">%</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
                 </ng-template>
@@ -55,6 +56,9 @@
                         </td>
                         <td class="text-left">
                             {{ rowData?.channel?.code }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.resolvedPercentage | number:'1.2-2'}}
                         </td>
                         <td class="text-center">
                             <p-button pRipple

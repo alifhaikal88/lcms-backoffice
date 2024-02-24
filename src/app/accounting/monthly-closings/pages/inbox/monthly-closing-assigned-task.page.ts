@@ -27,7 +27,7 @@ import {
 })
 export class MonthlyClosingAssignedTaskPage implements OnInit, OnDestroy {
 
-    title = 'Contributor Journal Request';
+    title = 'Monthly Closing Request';
     monthlyClosingAssignedTaskResult$!: Observable<MonthlyClosingTaskSummaryResult>;
     monthlyClosingAssignedCountTask$!: Observable<number>;
     totalRecords = 0;

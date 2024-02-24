@@ -11,7 +11,7 @@ import {
     updateBusinessMonthAction
 } from '@app/common/business-months/state/business-month.action';
 import {selectBusinessMonthResult} from '@app/common/business-months/state/business-month.selector';
-import {LIMIT} from "@app/app.constants";
+import {LIMIT, LIMIT_12} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 
 @Component({
@@ -49,7 +49,7 @@ export class BusinessMonthListPage implements OnInit {
     }
 
     loadBusinessMonths($event: any) {
-        const limit = LIMIT;
+        const limit = LIMIT_12;
         const offset = +$event.first;
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedBusinessMonthsAction({

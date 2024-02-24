@@ -8,8 +8,7 @@ export interface ContributionVerificationTaskStarter {
     channelCategory: ContributionChannelCategory;
 }
 
-
-export const initContributionJournalDrafter: ContributionVerificationTaskStarter = {
+export const initContributionVerificationTaskStarter: ContributionVerificationTaskStarter = {
     description: "", month: 0, year: 0, channelCategory: undefined
 };
 

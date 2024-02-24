@@ -12,24 +12,17 @@
         <form [formGroup]="editorForm">
             <div class="field">
                 <label for="month">Month</label>
-                <input autofocus
-                       formControlName="month"
-                       id="month" pInputText
-                       type="text"/>
+                <lcms-month-select
+                    id="month"
+                    formControlName="month">
+                </lcms-month-select>
             </div>
             <div class="field">
                 <label for="year">Year</label>
-                <input autofocus
-                       formControlName="year"
-                       id="year" pInputText
-                       type="text"/>
-            </div>
-            <div class="field">
-                <label for="description">Description</label>
-                <input autofocus
-                       formControlName="description"
-                       id="description" pInputText
-                       type="text"/>
+                <lcms-year-select
+                    id="year"
+                    formControlName="year">
+                </lcms-year-select>
             </div>
             <div class="field">
                 <label for="channel">Channel</label>

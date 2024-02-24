@@ -4,6 +4,7 @@ import {AccountCode} from "@app/shared/models/account-code.model";
 
 export interface ContributionCode extends MetaObject {
     code: string;
+    legacyCode: string;
     description: string;
     contributionType: ContributionType;
     accountCode: AccountCode | null;
@@ -16,6 +17,7 @@ export interface ContributionCodeResult {
 }
 
 export const initContributionCode: ContributionCode = {
+    legacyCode: "",
     id: undefined,
     code: "",
     description: "",
@@ -24,7 +26,7 @@ export const initContributionCode: ContributionCode = {
     accountCode: null,
     metaState: undefined,
     createdDate: undefined,
-    modifiedDate: undefined,
+    modifiedDate: undefined
 };
 
 export const initContributionCodes: ContributionCode[] = [];

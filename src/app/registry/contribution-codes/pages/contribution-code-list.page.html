@@ -1,34 +1,6 @@
 <div class="p-grid">
     <div class="col-12">
-        <div class="card">
-            <div class="p-fluid">
-                <form [formGroup]="searchForm">
-                    <h5>Filter</h5>
-                    <div class="formgrid grid">
-                        <div class="field col">
-                            <label for="filter">Keyword</label>
-                            <input pInputText autofocus formControlName="filter" id="filter" type="text"/>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="p-card-footer flex justify-content-end flex-wrap">
-                <button pRipple pButton
-                        label="Reset"
-                        type="button"
-                        class="mr-1"
-                        (click)="reset()">
-                </button>
-                <button pRipple pButton
-                        label="Search"
-                        type="button"
-                        (click)="search()">
-                </button>
-            </div>
-        </div>
-    </div>
-    <div class="col-12">
-        <div class="card">
+        <div class="p-card px-3 py-3">
             <p-table #dt
                      dataKey="id"
                      [value]="(contributionCodes$|async)?.data || []"
@@ -49,19 +21,25 @@
                 </ng-template>
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="col-2 text-left">Code</th>
-                        <th class="col-8 text-left">Name</th>
+                        <th class="col-1 text-left">Code</th>
+                        <th class="col-1 text-left">Legacy</th>
+                        <th class="col-4 text-left">Account Code</th>
+                        <th class="col-6 text-left">Description</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
                 </ng-template>
                 <ng-template let-rowData pTemplate="body">
                     <tr>
                         <td class="text-left">
-                            <span class="p-column-title">Code</span>
                             {{ rowData?.code }}
                         </td>
                         <td class="text-left">
-                            <span class="p-column-title">Description</span>
+                            {{ rowData?.legacyCode }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.accountCode?.code }} - {{ rowData?.accountCode?.description }}
+                        </td>
+                        <td class="text-left">
                             {{ rowData?.description }}
                         </td>
                         <td class="text-center">

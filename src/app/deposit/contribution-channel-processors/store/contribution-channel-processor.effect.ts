@@ -38,6 +38,10 @@ import {
     selectContributionChannelProcessor
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";
 import {ContributionChannelProcessor} from "@app/shared/models/contribution-channel-processor.model";
+import {ApplicationSuccess} from "@app/shared/models/application-success.model";
+import {
+    startContributorJournalTaskSuccessAction
+} from "@app/accounting/contributor-journals/store/contributor-journal.action";
 
 @Injectable()
 export class ContributionChannelProcessorEffects {
@@ -111,18 +115,10 @@ export class ContributionChannelProcessorEffects {
             ofType(draftContributionChannelProcessorAction),
             switchMap(processor => this.depositService.draftContributionChannelProcessor(processor)
                 .pipe(
-                    concatMap((success) => [
-                        draftContributionChannelProcessorSuccessAction(success),
-                        findPagedContributionChannelProcessorsAction({filter: '', page: 1}),
-                        toastSuccessAction({
-                            payload: {
-                                life: 2000,
-                                severity: 'success',
-                                summary: 'Success',
-                                detail: 'Processor has been saved'
-                            }
-                        })
-                    ]),
+                    map((success: ApplicationSuccess) => {
+                        this.router.navigate(['deposit/contribution-channel-processors', success.result]);
+                        return startContributorJournalTaskSuccessAction(success);
+                    }),
                     catchError(error => of(lookupContributorsErrorAction(error)))
                 )
             ),

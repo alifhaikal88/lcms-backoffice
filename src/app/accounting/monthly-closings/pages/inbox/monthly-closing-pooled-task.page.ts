@@ -26,7 +26,7 @@ import {LIMIT} from "@app/app.constants";
 })
 export class MonthlyClosingPooledTaskPage implements OnInit, OnDestroy {
 
-    title = 'Contributor Journal';
+    title = 'Monthly Closing';
     monthlyClosingPooledTaskResult$!: Observable<MonthlyClosingTaskSummaryResult>;
     monthlyClosingPooledCountTask$!: Observable<number>;
     totalRecords = 0;

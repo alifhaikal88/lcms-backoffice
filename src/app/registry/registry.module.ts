@@ -81,7 +81,7 @@ import {
 } from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-pooled-task.page";
 import {
     ContributionRevisionRecordDetailPage
-} from "@app/registry/contribution-revisions/pages/contribution-revision-record-detail.page";
+} from "@app/registry/contribution-revisions/pages/archive/contribution-revision-record-detail.page";
 import {
     ContributionRevisionTaskPage,
 } from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-task.page";
@@ -119,6 +119,8 @@ import {
     ContributorAccountAutocomplete
 } from "@app/registry/contributor-accounts/components/contributor-account.autocomplete";
 import {ContributorAccountEffects} from "@app/registry/contributor-accounts/state/contributor-account.effect";
+import {ContributorAccountListPage} from "@app/registry/contributor-accounts/pages/contributor-account-list.page";
+import {ContributorAccountDetailPage} from "@app/registry/contributor-accounts/pages/contributor-account-detail.page";
 
 @NgModule({
     imports: [
@@ -161,6 +163,8 @@ import {ContributorAccountEffects} from "@app/registry/contributor-accounts/stat
         ContributorDetailPage,
         // contributor account
         ContributorAccountAutocomplete,
+        ContributorAccountListPage,
+        ContributorAccountDetailPage,
         // todo: detail, list
         //contributor revision
         ContributorRevisionItemEditorDialog,
@@ -195,7 +199,10 @@ import {ContributorAccountEffects} from "@app/registry/contributor-accounts/stat
         ContributionRevisionTaskDetailPage,
         ContributionRevisionRecordDetailPage,
     ],
-    exports: [],
+    exports: [
+        ContributorLookup,
+        ContributionCodeAutocomplete,
+    ],
     providers: [
         ContributorJournalCategoryPipe,
         ContributorRevisionTypePipe,
