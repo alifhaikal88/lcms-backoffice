@@ -63,6 +63,26 @@ export class ContributionVerificationDraftPage extends ContributionVerificationP
                 label: 'Edit',
                 command: (e) => this.showEditorDialog()
             },
+            {
+                id: 'link',
+                label: 'Link',
+                command: (e) => this.link()
+            },
+            {
+                id: 'unlink',
+                label: 'Unlink',
+                command: (e) => this.unlink()
+            },
+            {
+                id: 'recalculate',
+                label: 'Recalculate',
+                command: (e) => this.recalculate()
+            },
+            {
+                id: 'post',
+                label: 'Post',
+                command: (e) => this.post()
+            },
         ];
     }
 

@@ -4,7 +4,6 @@ import {Nationality} from "@app/shared/models/nationality.enum";
 import {Religion} from "@app/shared/models/religion.enum";
 import {Gender} from "@app/shared/models/gender.enum";
 import {ContributorBranch} from "@app/shared/models/contributor-branch.enum";
-import {ContributorParticipation} from "@app/shared/models/contributor-participation.enum";
 
 export interface Contributor extends MetaObject {
     uuid: string;
@@ -23,7 +22,6 @@ export interface Contributor extends MetaObject {
     terminatedDate: Date | null;
     contributorStatus: ContributorStatus;
     contributorBranch: ContributorBranch;
-    contributorParticipation: ContributorParticipation;
     gender: Gender;
     religion: Religion;
     nationality: Nationality;
@@ -59,7 +57,6 @@ export const initContributor: Contributor = {
     terminatedDate: null,
     contributorBranch: ContributorBranch.NAVY,
     contributorStatus: ContributorStatus.INACTIVE,
-    contributorParticipation: ContributorParticipation.COMPULSORY,
     gender: Gender.MALE,
     nationality: Nationality.RESIDENT,
     religion: Religion.OTHER

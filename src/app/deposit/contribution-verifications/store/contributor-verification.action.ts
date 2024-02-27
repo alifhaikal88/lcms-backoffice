@@ -106,6 +106,22 @@ export const DELETE_CONTRIBUTION_VERIFICATION_TRANSACTION = '[ContributionVerifi
 export const DELETE_CONTRIBUTION_VERIFICATION_TRANSACTION_SUCCESS = '[ContributionVerification] Delete ContributionVerification Transaction  Success';
 export const DELETE_CONTRIBUTION_VERIFICATION_TRANSACTION_ERROR = '[ContributionVerification] Delete ContributionVerification Transaction  Error';
 
+
+// testing
+export const LINK_CONTRIBUTION_VERIFICATION = '[ContributionVerification] Link ContributionVerification';
+export const LINK_CONTRIBUTION_VERIFICATION_SUCCESS = '[ContributionVerification] Link ContributionVerification success';
+export const LINK_CONTRIBUTION_VERIFICATION_ERROR = '[ContributionVerification] Link ContributionVerification error';
+export const UNLINK_CONTRIBUTION_VERIFICATION = '[ContributionVerification] Unlink ContributionVerification';
+export const UNLINK_CONTRIBUTION_VERIFICATION_SUCCESS = '[ContributionVerification] Unlink ContributionVerification success';
+export const UNLINK_CONTRIBUTION_VERIFICATION_ERROR = '[ContributionVerification] Unlink ContributionVerification error';
+export const RECALCULATE_CONTRIBUTION_VERIFICATION = '[ContributionVerification] Recalculate ContributionVerification';
+export const RECALCULATE_CONTRIBUTION_VERIFICATION_SUCCESS = '[ContributionVerification] Recalculate ContributionVerification success';
+export const RECALCULATE_CONTRIBUTION_VERIFICATION_ERROR = '[ContributionVerification] Recalculate ContributionVerification error';
+export const POST_CONTRIBUTION_VERIFICATION = '[ContributionVerification] Post ContributionVerification';
+export const POST_CONTRIBUTION_VERIFICATION_SUCCESS = '[ContributionVerification] Post ContributionVerification success';
+export const POST_CONTRIBUTION_VERIFICATION_ERROR = '[ContributionVerification] Post ContributionVerification error';
+
+
 export const findContributionVerificationByReferenceNoAction = createAction(
     FIND_CONTRIBUTION_VERIFICATION_BY_REFERENCE_NO,
     props<{ referenceNo: string }>());
@@ -379,3 +395,49 @@ export const deleteContributionVerificationTransactionErrorAction = createAction
     DELETE_CONTRIBUTION_VERIFICATION_TRANSACTION_ERROR,
     props<ApplicationError>());
 
+
+// testing
+export const linkContributionVerificationAction = createAction(
+    LINK_CONTRIBUTION_VERIFICATION,
+    props<ContributionVerification>());
+
+export const linkContributionVerificationSuccessAction = createAction(
+    LINK_CONTRIBUTION_VERIFICATION_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const linkContributionVerificationErrorAction = createAction(
+    LINK_CONTRIBUTION_VERIFICATION_ERROR,
+    props<ApplicationError>());
+export const unlinkContributionVerificationAction = createAction(
+    UNLINK_CONTRIBUTION_VERIFICATION,
+    props<ContributionVerification>());
+
+export const unlinkContributionVerificationSuccessAction = createAction(
+    UNLINK_CONTRIBUTION_VERIFICATION_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const unlinkContributionVerificationErrorAction = createAction(
+    UNLINK_CONTRIBUTION_VERIFICATION_ERROR,
+    props<ApplicationError>());
+export const recalculateContributionVerificationAction = createAction(
+    RECALCULATE_CONTRIBUTION_VERIFICATION,
+    props<ContributionVerification>());
+
+export const recalculateContributionVerificationSuccessAction = createAction(
+    RECALCULATE_CONTRIBUTION_VERIFICATION_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const recalculateContributionVerificationErrorAction = createAction(
+    RECALCULATE_CONTRIBUTION_VERIFICATION_ERROR,
+    props<ApplicationError>());
+export const postContributionVerificationAction = createAction(
+    POST_CONTRIBUTION_VERIFICATION,
+    props<ContributionVerification>());
+
+export const postContributionVerificationSuccessAction = createAction(
+    POST_CONTRIBUTION_VERIFICATION_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const postContributionVerificationErrorAction = createAction(
+    POST_CONTRIBUTION_VERIFICATION_ERROR,
+    props<ApplicationError>());

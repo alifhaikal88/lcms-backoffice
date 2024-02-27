@@ -274,8 +274,28 @@ export class DepositService {
         return this.http.delete<ApplicationSuccess>(url);
     }
 
-
     // business
+
+
+    // testing
+    linkContributionVerification(verification: ContributionVerification): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/link`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+    unlinkContributionVerification(verification: ContributionVerification): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/unlink`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+    recalculateContributionVerification(verification: ContributionVerification): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/recalculate`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+    postContributionVerification(verification: ContributionVerification): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/post`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+
     // ============================================================================================
     // CONTRIBUTION REJECTION
     // ============================================================================================
@@ -392,4 +412,25 @@ export class DepositService {
     }
 
     // business
+
+
+    // testing
+    linkContributionRejection(rejection: ContributionRejection): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-rejection/${rejection.referenceNo}/link`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+    unlinkContributionRejection(rejection: ContributionRejection): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-rejection/${rejection.referenceNo}/unlink`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+    recalculateContributionRejection(rejection: ContributionRejection): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-rejection/${rejection.referenceNo}/recalculate`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+    postContributionRejection(rejection: ContributionRejection): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-rejection/${rejection.referenceNo}/post`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+
 }

@@ -35,6 +35,19 @@
                     <label class="text-gray-500">Opening Month</label>
                     <p>{{ monthlyClosingTask.openingMonth.code }}</p>
                 </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Total Balance</label>
+                    <p>{{ monthlyClosing.totalBalance | number:'1.2-2' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Total Deposit</label>
+                    <p>{{ monthlyClosing.totalDeposit | number:'1.2-2' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Total Withdrawal</label>
+                    <p>{{ monthlyClosing.totalWithdrawal | number:'1.2-2' }}</p>
+                </div>
+
             </div>
             <div class="p-card-footer flex justify-content-end flex-wrap">
             </div>

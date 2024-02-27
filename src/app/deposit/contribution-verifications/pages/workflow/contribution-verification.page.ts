@@ -18,6 +18,10 @@ import {
     selectContributionVerificationTransactions
 } from "@app/deposit/contribution-verifications/store/contributor-verification.selector";
 import {
+    linkContributionVerificationAction,
+    postContributionVerificationAction,
+    recalculateContributionVerificationAction,
+    unlinkContributionVerificationAction,
     updateContributionVerificationAction
 } from "@app/deposit/contribution-verifications/store/contributor-verification.action";
 
@@ -136,6 +140,19 @@ export class ContributionVerificationPage implements OnInit, OnDestroy, AfterVie
 
     back() {
         this.router.navigate(['deposit/contribution-verifications/inbox/assigned']);
+    }
+
+    link() {
+        this.store.dispatch(linkContributionVerificationAction(this.contributionVerification));
+    }
+    unlink() {
+        this.store.dispatch(unlinkContributionVerificationAction(this.contributionVerification));
+    }
+    recalculate() {
+        this.store.dispatch(recalculateContributionVerificationAction(this.contributionVerification));
+    }
+    post() {
+        this.store.dispatch(postContributionVerificationAction(this.contributionVerification));
     }
 
     ngAfterViewInit() {

@@ -1,4 +1,5 @@
 export enum ContributorStatus {
-    INACTIVE = 'INACTIVE',      // 0
+    SHADOW = 'SHADOW',      // 0
     ACTIVE = 'ACTIVE',          // 1
+    INACTIVE = 'INACTIVE',      // 2
 }

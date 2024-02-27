@@ -7,6 +7,9 @@ import {BusinessMonth} from "@app/shared/models/business-month.model";
 import {BusinessYear} from "@app/shared/models/business-year.model";
 
 export interface MonthlyClosing extends FlowObject {
+    totalBalance:number;
+    totalDeposit:number;
+    totalWithdrawal:number;
     closingMonth: BusinessMonth;
     closingYear: BusinessYear;
     openingMonth: BusinessMonth;
@@ -67,6 +70,7 @@ export const initMonthlyClosingRecordResult: MonthlyClosingRecordSummaryResult =
 };
 
 export const initMonthlyClosing: MonthlyClosing = {
+    totalBalance: 0, totalDeposit: 0, totalWithdrawal: 0,
     closingMonth: undefined,
     closingYear: undefined,
     description: "",

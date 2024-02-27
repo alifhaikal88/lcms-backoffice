@@ -46,12 +46,24 @@ import {
     findPooledContributionVerificationsSuccessAction,
     findRecordContributionVerificationsAction,
     findRecordContributionVerificationsSuccessAction,
+    linkContributionVerificationAction,
+    linkContributionVerificationErrorAction,
+    linkContributionVerificationSuccessAction,
+    postContributionVerificationAction,
+    postContributionVerificationErrorAction,
+    postContributionVerificationSuccessAction,
+    recalculateContributionVerificationAction,
+    recalculateContributionVerificationErrorAction,
+    recalculateContributionVerificationSuccessAction,
     releaseContributionVerificationTaskAction,
     releaseContributionVerificationTaskSuccessAction,
     removeContributionVerificationTaskAction,
     removeContributionVerificationTaskSuccessAction,
     startContributionVerificationTaskAction,
     startContributionVerificationTaskSuccessAction,
+    unlinkContributionVerificationAction,
+    unlinkContributionVerificationErrorAction,
+    unlinkContributionVerificationSuccessAction,
     updateContributionVerificationAction,
     updateContributionVerificationSuccessAction,
     updateContributionVerificationTransactionAction,
@@ -426,4 +438,69 @@ export class ContributionVerificationEffects {
                 findContributionVerificationByReferenceNoAction({referenceNo: verification.referenceNo})
             ])
         ));
+
+
+    // testing
+
+    linkContributionVerification$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(linkContributionVerificationAction),
+            switchMap(verification => this.depositService.linkContributionVerification(verification)
+                .pipe(
+                    map(success => linkContributionVerificationSuccessAction(success)),
+                    catchError(error => of(linkContributionVerificationErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributionVerification))),
+            concatMap(([action, verification]: [TypedAction<any>, ContributionVerification]) => [
+                findContributionVerificationByReferenceNoAction({referenceNo: verification.referenceNo})
+            ])
+        ));
+
+    unlinkContributionVerification$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(unlinkContributionVerificationAction),
+            switchMap(verification => this.depositService.unlinkContributionVerification(verification)
+                .pipe(
+                    map(success => unlinkContributionVerificationSuccessAction(success)),
+                    catchError(error => of(unlinkContributionVerificationErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributionVerification))),
+            concatMap(([action, verification]: [TypedAction<any>, ContributionVerification]) => [
+                findContributionVerificationByReferenceNoAction({referenceNo: verification.referenceNo})
+            ])
+        ));
+
+    recalculateContributionVerification$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(recalculateContributionVerificationAction),
+            switchMap(verification => this.depositService.recalculateContributionVerification(verification)
+                .pipe(
+                    map(success => recalculateContributionVerificationSuccessAction(success)),
+                    catchError(error => of(recalculateContributionVerificationErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributionVerification))),
+            concatMap(([action, verification]: [TypedAction<any>, ContributionVerification]) => [
+                findContributionVerificationByReferenceNoAction({referenceNo: verification.referenceNo})
+            ])
+        ));
+
+    postContributionVerification$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(postContributionVerificationAction),
+            switchMap(verification => this.depositService.postContributionVerification(verification)
+                .pipe(
+                    map(success => postContributionVerificationSuccessAction(success)),
+                    catchError(error => of(postContributionVerificationErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributionVerification))),
+            concatMap(([action, verification]: [TypedAction<any>, ContributionVerification]) => [
+                findContributionVerificationByReferenceNoAction({referenceNo: verification.referenceNo})
+            ])
+        ));
+
 }
+
