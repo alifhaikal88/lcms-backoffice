@@ -70,6 +70,7 @@ export const initMonthlyClosingRecordResult: MonthlyClosingRecordSummaryResult =
 };
 
 export const initMonthlyClosing: MonthlyClosing = {
+    uuid: "",
     totalBalance: 0, totalDeposit: 0, totalWithdrawal: 0,
     closingMonth: undefined,
     closingYear: undefined,
@@ -85,6 +86,7 @@ export const initMonthlyClosing: MonthlyClosing = {
 export const initMonthlyClosings: MonthlyClosing[] = [];
 
 export const initMonthlyClosingTaskSummary: MonthlyClosingTaskSummary = {
+    uuid: "",
     assignee: "",
     candidate: "",
     closingMonth: undefined,

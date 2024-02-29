@@ -1,19 +1,19 @@
 import {Pipe, PipeTransform} from '@angular/core';
-import {ContributionRevisionCategory} from "@app/shared/models/contribution-revision-category.enum";
+import {ContributionRevisionType} from "@app/shared/models/contribution-revision-type.enum";
 
 @Pipe({name: 'contributionRevisionCategoryPipe'})
 export class ContributionRevisionCategoryPipe implements PipeTransform {
 
-    transform(value: ContributionRevisionCategory): any {
+    transform(value: ContributionRevisionType): any {
         if (!value) {
             return value;
         }
 
-        switch (ContributionRevisionCategory[value.toString() as keyof typeof ContributionRevisionCategory]) {
-            case ContributionRevisionCategory[ContributionRevisionCategory.VOLUNTARY] : {
+        switch (ContributionRevisionType[value.toString() as keyof typeof ContributionRevisionType]) {
+            case ContributionRevisionType[ContributionRevisionType.VOLUNTARY] : {
                 return 'VOLUNTARY';
             }
-            case ContributionRevisionCategory[ContributionRevisionCategory.TCA] : {
+            case ContributionRevisionType[ContributionRevisionType.TCA] : {
                 return 'TCA';
             }
             default: {

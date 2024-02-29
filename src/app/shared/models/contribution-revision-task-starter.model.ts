@@ -1,10 +1,10 @@
 import {Contributor} from "@app/shared/models/contributor.model";
-import {ContributionRevisionCategory} from "@app/shared/models/contribution-revision-category.enum";
+import {ContributionRevisionType} from "@app/shared/models/contribution-revision-type.enum";
 
 
 export interface ContributionRevisionTaskStarter {
     contributor: Contributor | null;
-    revisionCategory: ContributionRevisionCategory;
+    revisionCategory: ContributionRevisionType;
     contributionAmount:number;
     description: string;
 }

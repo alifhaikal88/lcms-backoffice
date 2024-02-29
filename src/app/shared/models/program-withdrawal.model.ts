@@ -63,6 +63,7 @@ export const initProgramWithdrawalRecordResult: ProgramWithdrawalRecordSummaryRe
 };
 
 export const initProgramWithdrawal: ProgramWithdrawal = {
+    uuid: "",
     description: "", account: undefined, program: undefined,
     referenceNo: "",
     armyNo:"",
@@ -76,6 +77,7 @@ export const initProgramWithdrawal: ProgramWithdrawal = {
 export const initProgramWithdrawals: ProgramWithdrawal[] = [];
 
 export const initProgramWithdrawalTaskSummary: ProgramWithdrawalTaskSummary = {
+    uuid: "",
     candidate: "",
     createdDate: undefined,
     id: null,

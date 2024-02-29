@@ -1,7 +1,7 @@
 import {Component, EventEmitter, forwardRef, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
 import {ContributionRevisionCategoryPipe} from "@app/shared/pipes/contribution-revision-category.pipe";
-import {ContributionRevisionCategory} from "@app/shared/models/contribution-revision-category.enum";
+import {ContributionRevisionType} from "@app/shared/models/contribution-revision-type.enum";
 import {ContributionChannelCategory} from "@app/shared/models/contribution-channel-category.enum";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
@@ -20,7 +20,7 @@ export class ContributionRevisionCategorySelect implements ControlValueAccessor,
 
     @Input() forceSelection = true;
     @Input() hideFloatLabel = true;
-    @Output() onSelect: EventEmitter<ContributionRevisionCategory> = new EventEmitter<ContributionRevisionCategory>();
+    @Output() onSelect: EventEmitter<ContributionRevisionType> = new EventEmitter<ContributionRevisionType>();
     options: any[] = [];
     option: any;
 
@@ -28,10 +28,10 @@ export class ContributionRevisionCategorySelect implements ControlValueAccessor,
     }
 
     ngOnInit(): void {
-        for (let val in ContributionRevisionCategory) {
+        for (let val in ContributionRevisionType) {
             this.options.push({
                 value: val,
-                label: this.pipe.transform(ContributionRevisionCategory[val.toString() as keyof typeof ContributionRevisionCategory])
+                label: this.pipe.transform(ContributionRevisionType[val.toString() as keyof typeof ContributionRevisionType])
             })
         }
     }

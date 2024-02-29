@@ -65,6 +65,7 @@ export const initContributorJournalRecordResult: ContributorJournalRecordSummary
 };
 
 export const initContributorJournal: ContributorJournal = {
+    uuid: "",
     cancelComment: "",
     createdDate: undefined,
     description: "",
@@ -87,6 +88,7 @@ export const initContributorJournal: ContributorJournal = {
 export const initContributorJournals: ContributorJournal[] = [];
 
 export const initContributorJournalTaskSummary: ContributorJournalTaskSummary = {
+    uuid: "",
     cancelComment: "",
     candidate: "",
     createdDate: undefined,

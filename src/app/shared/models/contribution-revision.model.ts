@@ -3,15 +3,17 @@ import {Task} from '@app/shared/models/task.model';
 import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
-import {ContributionRevisionCategory} from "@app/shared/models/contribution-revision-category.enum";
+import {ContributionRevisionType} from "@app/shared/models/contribution-revision-type.enum";
 import {Contributor} from "@app/shared/models/contributor.model";
+import {ContributionRevisionAction} from "@app/shared/models/contribution-revision-action.enum";
 
 export interface ContributionRevision extends FlowObject {
     month: number;
     year: number;
     contributionAmount: number;
     contributor: Contributor | null;
-    revisionCategory: ContributionRevisionCategory;
+    revisionType: ContributionRevisionType;
+    revisionAction: ContributionRevisionAction;
 }
 
 export interface ContributionRevisionResult {
@@ -65,6 +67,7 @@ export const initContributionRevisionRecordResult: ContributionRevisionRecordSum
 };
 
 export const initContributionRevision: ContributionRevision = {
+    uuid: "",
     contributionAmount: 0,
     cancelComment: "",
     contributor: undefined,
@@ -73,7 +76,8 @@ export const initContributionRevision: ContributionRevision = {
     flowData: undefined,
     flowState: undefined,
     id: undefined,
-    revisionCategory: ContributionRevisionCategory.VOLUNTARY,
+    revisionType: ContributionRevisionType.VOLUNTARY,
+    revisionAction: ContributionRevisionAction.START,
     label: "",
     metaState: undefined,
     modifiedDate: undefined,
@@ -89,6 +93,7 @@ export const initContributionRevision: ContributionRevision = {
 export const initContributionRevisions: ContributionRevision[] = [];
 
 export const initContributionRevisionTaskSummary: ContributionRevisionTaskSummary = {
+    uuid: "",
     cancelComment: "",
     candidate: "",
     createdDate: undefined,

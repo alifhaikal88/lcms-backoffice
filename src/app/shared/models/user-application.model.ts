@@ -62,6 +62,7 @@ export const initUserApplicationRecordResult: UserApplicationRecordSummaryResult
 };
 
 export const initUserApplication: UserApplication = {
+    uuid: "",
     description: "",
     referenceNo: "",
     name: "",
@@ -76,6 +77,7 @@ export const initUserApplication: UserApplication = {
 export const initUserApplications: UserApplication[] = [];
 
 export const initUserApplicationTaskSummary: UserApplicationTaskSummary = {
+    uuid: "",
     candidate: "",
     createdDate: undefined,
     id: null,

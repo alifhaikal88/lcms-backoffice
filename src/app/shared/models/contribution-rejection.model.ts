@@ -65,6 +65,7 @@ export const initContributionRejectionRecordResult: ContributionRejectionRecordS
 };
 
 export const initContributionRejection: ContributionRejection = {
+    uuid: "",
     totalAmount: 0, totalRecord: 0,
     cancelComment: "",
     createdDate: undefined,
@@ -88,25 +89,17 @@ export const initContributionRejection: ContributionRejection = {
 export const initContributionRejections: ContributionRejection[] = [];
 
 export const initContributionRejectionTaskSummary: ContributionRejectionTaskSummary = {
-    cancelComment: "",
-    candidate: "",
-    createdDate: undefined,
-    label: "",
-    metaState: undefined,
-    modifiedDate: undefined,
-    queryComment: "",
-    queryFlowState: undefined,
-    removeComment: "",
-    id: null,
-    taskId: "",
-    taskName: "",
     assignee: "",
+    candidate: "",
+    description: "",
+    document: undefined,
+    flowData: undefined,
+    flowState: undefined,
     referenceNo: "",
     sourceNo: "",
-    description: "",
-    document: initContributionRejection,
-    flowData: initFlowData,
-    flowState: FlowState.DRAFTED,
+    taskId: "",
+    taskName: "",
+    uuid: "",
     // extended
     month:0,
     year:0

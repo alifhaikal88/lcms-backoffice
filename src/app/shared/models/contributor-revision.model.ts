@@ -60,6 +60,7 @@ export const initContributorRevisionRecordResult: ContributorRevisionRecordSumma
 };
 
 export const initContributorRevision: ContributorRevision = {
+    uuid: "",
     cancelComment: "",
     createdDate: undefined,
     description: "",
@@ -81,6 +82,7 @@ export const initContributorRevision: ContributorRevision = {
 export const initContributorRevisions: ContributorRevision[] = [];
 
 export const initContributorRevisionTaskSummary: ContributorRevisionTaskSummary = {
+    uuid: "",
     cancelComment: "",
     candidate: "",
     createdDate: undefined,

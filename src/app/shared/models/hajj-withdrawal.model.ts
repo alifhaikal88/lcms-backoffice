@@ -60,6 +60,7 @@ export const initHajjWithdrawalRecordResult: HajjWithdrawalRecordSummaryResult =
 };
 
 export const initHajjWithdrawal: HajjWithdrawal = {
+    uuid: "",
     description: "",
     endDate: null,
     referenceNo: "",
@@ -74,6 +75,7 @@ export const initHajjWithdrawal: HajjWithdrawal = {
 export const initHajjWithdrawals: HajjWithdrawal[] = [];
 
 export const initHajjWithdrawalTaskSummary: HajjWithdrawalTaskSummary = {
+    uuid: "",
     candidate: "",
     createdDate: undefined,
     id: null,

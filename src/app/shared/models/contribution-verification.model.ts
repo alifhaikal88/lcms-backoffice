@@ -65,6 +65,7 @@ export const initContributionVerificationRecordResult: ContributionVerificationR
 };
 
 export const initContributionVerification: ContributionVerification = {
+    uuid: "",
     totalAmount: 0, totalRecord: 0,
     cancelComment: "",
     createdDate: undefined,
@@ -88,6 +89,7 @@ export const initContributionVerification: ContributionVerification = {
 export const initContributionVerifications: ContributionVerification[] = [];
 
 export const initContributionVerificationTaskSummary: ContributionVerificationTaskSummary = {
+    uuid: "",
     cancelComment: "",
     candidate: "",
     createdDate: undefined,

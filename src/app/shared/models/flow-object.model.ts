@@ -3,6 +3,7 @@ import {MetaObject} from './meta-object.model';
 import {FlowData} from "./flow-data.model";
 
 export interface FlowObject extends MetaObject {
+    uuid: string;
     referenceNo: string;
     sourceNo: string;
     description: string;

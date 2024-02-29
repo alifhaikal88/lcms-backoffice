@@ -60,6 +60,7 @@ export const initEducationWithdrawalRecordResult: EducationWithdrawalRecordSumma
 };
 
 export const initEducationWithdrawal: EducationWithdrawal = {
+    uuid: "",
     description: "",
     endDate: null,
     referenceNo: "",
@@ -74,6 +75,7 @@ export const initEducationWithdrawal: EducationWithdrawal = {
 export const initEducationWithdrawals: EducationWithdrawal[] = [];
 
 export const initEducationWithdrawalTaskSummary: EducationWithdrawalTaskSummary = {
+    uuid: "",
     candidate: "",
     createdDate: undefined,
     id: null,

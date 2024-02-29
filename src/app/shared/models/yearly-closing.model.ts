@@ -67,6 +67,7 @@ export const initYearlyClosingRecordResult: YearlyClosingRecordSummaryResult = {
 };
 
 export const initYearlyClosing: YearlyClosing = {
+    uuid: "",
     closingMonth: undefined,
     closingYear: undefined,
     description: "",
@@ -81,6 +82,7 @@ export const initYearlyClosing: YearlyClosing = {
 export const initYearlyClosings: YearlyClosing[] = [];
 
 export const initYearlyClosingTaskSummary: YearlyClosingTaskSummary = {
+    uuid: "",
     assignee: "",
     candidate: "",
     closingMonth: undefined,
