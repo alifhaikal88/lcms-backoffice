@@ -11,10 +11,10 @@ import {AppState} from "@app/core/core.state";
 import {DepositService} from "@app/services/deposit.service";
 import {
     selectContributionVerification
-} from "@app/deposit/contribution-verifications/store/contributor-verification.selector";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.selector";
 import {
     findContributionVerificationByReferenceNoAction
-} from "@app/deposit/contribution-verifications/store/contributor-verification.action";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 
 @UntilDestroy()
 @Component({

@@ -7,10 +7,10 @@ import {AppState} from '@app/core/core.state';
 import {ContributionRejectionTaskSummary} from "@app/shared/models/contribution-rejection.model";
 import {
     selectContributionRejectionTask
-} from "@app/deposit/contribution-rejections/store/contributor-rejection.selector";
+} from "@app/deposit/contribution-rejections/store/contribution-rejection.selector";
 import {
     findContributionRejectionTaskByTaskIdAction
-} from "@app/deposit/contribution-rejections/store/contributor-rejection.action";
+} from "@app/deposit/contribution-rejections/store/contribution-rejection.action";
 
 @Component({
     selector: 'lcms-contribution-rejection-task-detail-page',

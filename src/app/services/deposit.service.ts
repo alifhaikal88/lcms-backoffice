@@ -33,6 +33,10 @@ import {
 import {ContributionRejectionTaskStarter} from "@app/shared/models/contribution-rejection-task-starter.model";
 import {ContributionVerificationTransaction} from "@app/shared/models/contribution-verification-transaction.model";
 import {ContributionRejectionTransaction} from "@app/shared/models/contribution-rejection-transaction.model";
+import {ContributionRejectionItem} from "@app/shared/models/contribution-rejection-item.model";
+import {
+    ContributionChannelProcessorTransaction
+} from "@app/shared/models/contribution-channel-processor-transaction.model";
 
 @Injectable()
 export class DepositService {
@@ -103,6 +107,17 @@ export class DepositService {
         return this.http.get<Contribution[]>(url);
     }
 
+    // related
+    findRejectedContributions(processor: ContributionChannelProcessor): Observable<Contribution[]> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/contributions/rejected`;
+        return this.http.get<Contribution[]>(url);
+    }
+
+    findContributionsByContributionChannelProcessorTransactions(processor: ContributionChannelProcessor): Observable<ContributionChannelProcessorTransaction[]> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/contribution-channel-processor-transactions`;
+        return this.http.get<ContributionChannelProcessorTransaction[]>(url);
+    }
+
     findContributionsByContributionChannelProcessorLogs(processor: ContributionChannelProcessor): Observable<ContributionChannelProcessorLog[]> {
         let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/contribution-channel-processor-logs`;
         return this.http.get<ContributionChannelProcessorLog[]>(url);
@@ -114,15 +129,28 @@ export class DepositService {
         let url = `${this.ENDPOINT_API}/contribution-channel-processors/draft`;
         return this.http.post<ApplicationSuccess>(url, drafter);
     }
-    resolveContributionChannelProcessor(processor:ContributionChannelProcessor): Observable<ApplicationSuccess> {
+
+    resolveContributionChannelProcessor(processor: ContributionChannelProcessor): Observable<ApplicationSuccess> {
         let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/resolve`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
-    validateContributionChannelProcessor(processor:ContributionChannelProcessor): Observable<ApplicationSuccess> {
+
+    validateContributionChannelProcessor(processor: ContributionChannelProcessor): Observable<ApplicationSuccess> {
         let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/validate`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
-    generateContributionChannelProcessor(processor:ContributionChannelProcessor): Observable<ApplicationSuccess> {
+
+    flipContributionChannelProcessor(processor: ContributionChannelProcessor): Observable<ApplicationSuccess> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/flip`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    recalculateContributionChannelProcessor(processor: ContributionChannelProcessor): Observable<ApplicationSuccess> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/recalculate`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    generateContributionChannelProcessor(processor: ContributionChannelProcessor): Observable<ApplicationSuccess> {
         let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/generate`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
@@ -134,6 +162,11 @@ export class DepositService {
 
     flushContributionChannelProcessor(processor: ContributionChannelProcessor): Observable<ApplicationSuccess> {
         let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/flush`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    processContributionChannelProcessor(processor: ContributionChannelProcessor): Observable<ApplicationSuccess> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/process`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
 
@@ -255,22 +288,22 @@ export class DepositService {
 
     //  transaction
     findContributionVerificationTransactions(verification: ContributionVerification): Observable<ContributionVerificationTransaction[]> {
-        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/contributor-verification-transactions`;
+        const url = `${this.ENDPOINT_API}/contribution-verifications/${verification.referenceNo}/contribution-verification-transactions`;
         return this.http.get<ContributionVerificationTransaction[]>(url);
     }
 
     addContributionVerificationTransaction(verification: ContributionVerification, transaction: ContributionVerificationTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/contributor-verification-transactions`;
+        const url = `${this.ENDPOINT_API}/contribution-verifications/${verification.referenceNo}/contribution-verification-transactions`;
         return this.http.post<ApplicationSuccess>(url, transaction);
     }
 
     updateContributionVerificationTransaction(verification: ContributionVerification, transaction: ContributionVerificationTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/contributor-verification-transactions/${transaction.id}`;
+        const url = `${this.ENDPOINT_API}/contribution-verifications/${verification.referenceNo}/contribution-verification-transactions/${transaction.id}`;
         return this.http.put<ApplicationSuccess>(url, transaction);
     }
 
     deleteContributionVerificationTransaction(verification: ContributionVerification, transaction: ContributionVerificationTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/contributor-verification-transactions/${transaction.id}`;
+        const url = `${this.ENDPOINT_API}/contribution-verifications/${verification.referenceNo}/contribution-verification-transactions/${transaction.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 
@@ -279,19 +312,22 @@ export class DepositService {
 
     // testing
     linkContributionVerification(verification: ContributionVerification): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/link`;
+        const url = `${this.ENDPOINT_API}/contribution-verifications/${verification.referenceNo}/link`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
+
     unlinkContributionVerification(verification: ContributionVerification): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/unlink`;
+        const url = `${this.ENDPOINT_API}/contribution-verifications/${verification.referenceNo}/unlink`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
+
     recalculateContributionVerification(verification: ContributionVerification): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/recalculate`;
+        const url = `${this.ENDPOINT_API}/contribution-verifications/${verification.referenceNo}/recalculate`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
+
     postContributionVerification(verification: ContributionVerification): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-verification/${verification.referenceNo}/post`;
+        const url = `${this.ENDPOINT_API}/contribution-verifications/${verification.referenceNo}/post`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
 
@@ -390,24 +426,30 @@ export class DepositService {
         return this.http.get<number>(url);
     }
 
+    //  item
+    findContributionRejectionItems(rejection: ContributionRejection): Observable<ContributionRejectionItem[]> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/${rejection.referenceNo}/contribution-rejection-items`;
+        return this.http.get<ContributionRejectionItem[]>(url);
+    }
+
     //  transaction
-    findContributionRejectionTransactions(journal: ContributionRejection): Observable<ContributionRejectionTransaction[]> {
-        const url = `${this.ENDPOINT_API}/contributor-rejection/${journal.referenceNo}/contributor-journal-transactions`;
+    findContributionRejectionTransactions(rejection: ContributionRejection): Observable<ContributionRejectionTransaction[]> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/${rejection.referenceNo}/contribution-rejection-transactions`;
         return this.http.get<ContributionRejectionTransaction[]>(url);
     }
 
-    addContributionRejectionTransaction(journal: ContributionRejection, transaction: ContributionRejectionTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-rejection/${journal.referenceNo}/contributor-journal-transactions`;
+    addContributionRejectionTransaction(rejection: ContributionRejection, transaction: ContributionRejectionTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/${rejection.referenceNo}/contribution-rejection-transactions`;
         return this.http.post<ApplicationSuccess>(url, transaction);
     }
 
-    updateContributionRejectionTransaction(journal: ContributionRejection, transaction: ContributionRejectionTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-rejection/${journal.referenceNo}/contributor-journal-transactions/${transaction.id}`;
+    updateContributionRejectionTransaction(rejection: ContributionRejection, transaction: ContributionRejectionTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/${rejection.referenceNo}/contribution-rejection-transactions/${transaction.id}`;
         return this.http.put<ApplicationSuccess>(url, transaction);
     }
 
-    deleteContributionRejectionTransaction(journal: ContributionRejection, transaction: ContributionRejectionTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-rejection/${journal.referenceNo}/contributor-journal-transactions/${transaction.id}`;
+    deleteContributionRejectionTransaction(rejection: ContributionRejection, transaction: ContributionRejectionTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/${rejection.referenceNo}/contribution-rejection-transactions/${transaction.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 
@@ -416,19 +458,22 @@ export class DepositService {
 
     // testing
     linkContributionRejection(rejection: ContributionRejection): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-rejection/${rejection.referenceNo}/link`;
+        const url = `${this.ENDPOINT_API}/contribution-rejections/${rejection.referenceNo}/link`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
+
     unlinkContributionRejection(rejection: ContributionRejection): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-rejection/${rejection.referenceNo}/unlink`;
+        const url = `${this.ENDPOINT_API}/contribution-rejections/${rejection.referenceNo}/unlink`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
+
     recalculateContributionRejection(rejection: ContributionRejection): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-rejection/${rejection.referenceNo}/recalculate`;
+        const url = `${this.ENDPOINT_API}/contribution-rejections/${rejection.referenceNo}/recalculate`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
+
     postContributionRejection(rejection: ContributionRejection): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-rejection/${rejection.referenceNo}/post`;
+        const url = `${this.ENDPOINT_API}/contribution-rejections/${rejection.referenceNo}/post`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
 

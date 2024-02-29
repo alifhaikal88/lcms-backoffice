@@ -10,11 +10,11 @@ import {
     completeContributionVerificationTaskAction,
     findContributionVerificationTransactionsAction,
     removeContributionVerificationTaskAction
-} from "@app/deposit/contribution-verifications/store/contributor-verification.action";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 import {
     selectContributionVerification,
     selectContributionVerificationTransactions
-} from "@app/deposit/contribution-verifications/store/contributor-verification.selector";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.selector";
 
 @UntilDestroy()
 @Component({

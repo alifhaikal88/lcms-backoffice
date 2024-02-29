@@ -9,13 +9,13 @@ import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {
     selectContributionVerificationRecordResult
-} from "@app/deposit/contribution-verifications/store/contributor-verification.selector";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.selector";
 import {
     ContributionVerificationState
-} from "@app/deposit/contribution-verifications/store/contributor-verification.state";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.state";
 import {
     findRecordContributionVerificationsAction
-} from "@app/deposit/contribution-verifications/store/contributor-verification.action";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 
 @UntilDestroy()
 @Component({

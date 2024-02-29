@@ -16,14 +16,14 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ContributionVerificationTransaction} from "@app/shared/models/contribution-verification-transaction.model";
 import {
     selectContributionVerificationTransactions
-} from "@app/deposit/contribution-verifications/store/contributor-verification.selector";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.selector";
 import {
     linkContributionVerificationAction,
     postContributionVerificationAction,
     recalculateContributionVerificationAction,
     unlinkContributionVerificationAction,
     updateContributionVerificationAction
-} from "@app/deposit/contribution-verifications/store/contributor-verification.action";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 
 @UntilDestroy()
 @Component({

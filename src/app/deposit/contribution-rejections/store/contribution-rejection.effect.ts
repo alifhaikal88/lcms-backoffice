@@ -12,7 +12,7 @@ import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {
     selectContributionRejection
-} from "@app/deposit/contribution-rejections/store/contributor-rejection.selector";
+} from "@app/deposit/contribution-rejections/store/contribution-rejection.selector";
 import {
     addContributionRejectionTransactionAction,
     addContributionRejectionTransactionErrorAction,
@@ -33,6 +33,8 @@ import {
     findContributionRejectionByReferenceNoAction,
     findContributionRejectionByReferenceNoErrorAction,
     findContributionRejectionByReferenceNoSuccessAction,
+    findContributionRejectionItemsAction, findContributionRejectionItemsErrorAction,
+    findContributionRejectionItemsSuccessAction,
     findContributionRejectionRecordByRecordIdAction,
     findContributionRejectionRecordByRecordIdSuccessAction,
     findContributionRejectionTaskByTaskIdAction,
@@ -57,7 +59,7 @@ import {
     updateContributionRejectionTransactionAction,
     updateContributionRejectionTransactionErrorAction,
     updateContributionRejectionTransactionSuccessAction
-} from "@app/deposit/contribution-rejections/store/contributor-rejection.action";
+} from "@app/deposit/contribution-rejections/store/contribution-rejection.action";
 
 @Injectable()
 export class ContributionRejectionEffects {
@@ -370,6 +372,18 @@ export class ContributionRejectionEffects {
 
 
     // related
+    // items
+
+    findContributionRejectionItems$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributionRejectionItemsAction),
+            switchMap(rejection => this.depositService.findContributionRejectionItems(rejection)
+                .pipe(
+                    map((result) => findContributionRejectionItemsSuccessAction({items: result})),
+                    catchError(error => of(findContributionRejectionItemsErrorAction(error))))),
+        ));
+
+
     // transactions
 
     findContributionRejectionTransactions$ = createEffect(() =>

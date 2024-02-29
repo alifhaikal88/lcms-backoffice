@@ -15,16 +15,27 @@ import {
     findContributionChannelProcessorLogsAction,
     findContributionChannelProcessorLogsErrorAction,
     findContributionChannelProcessorLogsSuccessAction,
+    findContributionChannelProcessorTransactionsAction, findContributionChannelProcessorTransactionsErrorAction,
+    findContributionChannelProcessorTransactionsSuccessAction,
     findPagedContributionChannelProcessorsAction,
     findPagedContributionChannelProcessorsSuccessAction,
     findRecentContributionChannelProcessorsAction,
     findRecentContributionChannelProcessorsSuccessAction,
+    findRejectedContributionsAction,
+    findRejectedContributionsErrorAction,
+    findRejectedContributionsSuccessAction,
     findTodayContributionChannelProcessorsAction,
     findTodayContributionChannelProcessorsSuccessAction,
+    flipContributionChannelProcessorAction,
+    flipContributionChannelProcessorSuccessAction,
     flushContributionChannelProcessorAction,
     flushContributionChannelProcessorSuccessAction,
     generateContributionChannelProcessorAction,
     generateContributionChannelProcessorSuccessAction,
+    processContributionChannelProcessorAction,
+    processContributionChannelProcessorSuccessAction,
+    recalculateContributionChannelProcessorAction,
+    recalculateContributionChannelProcessorSuccessAction,
     resolveContributionChannelProcessorAction,
     resolveContributionChannelProcessorSuccessAction,
     scrubContributionChannelProcessorAction,
@@ -96,6 +107,30 @@ export class ContributionChannelProcessorEffects {
             ),
         ));
 
+    // contributions
+    findRejectedContributions$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findRejectedContributionsAction),
+            switchMap((processor) => this.depositService.findRejectedContributions(processor)
+                .pipe(
+                    map((contributions) => findRejectedContributionsSuccessAction({contributions})),
+                    catchError(error => of(findRejectedContributionsErrorAction(error)))
+                )
+            ),
+        ));
+
+    // transactions
+    findContributionChannelProcessorTransactions$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributionChannelProcessorTransactionsAction),
+            switchMap((processor) => this.depositService.findContributionsByContributionChannelProcessorTransactions(processor)
+                .pipe(
+                    map((transactions) => findContributionChannelProcessorTransactionsSuccessAction({transactions})),
+                    catchError(error => of(findContributionChannelProcessorTransactionsErrorAction(error)))
+                )
+            ),
+        ));
+
     // logs
     findContributionChannelProcessorLogs$ = createEffect(() =>
         this.action$.pipe(
@@ -110,7 +145,7 @@ export class ContributionChannelProcessorEffects {
 
     // business
 
-    draftContributionChannelProcessorByBatchNo$ = createEffect(() =>
+    draftContributionChannelProcessor$ = createEffect(() =>
         this.action$.pipe(
             ofType(draftContributionChannelProcessorAction),
             switchMap(processor => this.depositService.draftContributionChannelProcessor(processor)
@@ -124,7 +159,7 @@ export class ContributionChannelProcessorEffects {
             ),
         ));
 
-    resolveContributionChannelProcessorByBatchNo$ = createEffect(() =>
+    resolveContributionChannelProcessor$ = createEffect(() =>
         this.action$.pipe(
             ofType(resolveContributionChannelProcessorAction),
             switchMap(processor => this.depositService.resolveContributionChannelProcessor(processor)
@@ -141,7 +176,7 @@ export class ContributionChannelProcessorEffects {
             ]),
         ));
 
-    validateContributionChannelProcessorByBatchNo$ = createEffect(() =>
+    validateContributionChannelProcessor$ = createEffect(() =>
         this.action$.pipe(
             ofType(validateContributionChannelProcessorAction),
             switchMap(processor => this.depositService.validateContributionChannelProcessor(processor)
@@ -156,7 +191,37 @@ export class ContributionChannelProcessorEffects {
             ]),
         ));
 
-    generateContributionChannelProcessorByBatchNo$ = createEffect(() =>
+    flipContributionChannelProcessor$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(flipContributionChannelProcessorAction),
+            switchMap(processor => this.depositService.flipContributionChannelProcessor(processor)
+                .pipe(
+                    map((success) => flipContributionChannelProcessorSuccessAction(success)),
+                    catchError(error => of(lookupContributorsErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributionChannelProcessor))),
+            concatMap(([action, processor]: [TypedAction<any>, ContributionChannelProcessor]) => [
+                findContributionChannelProcessorByUuidAction({uuid: processor.uuid})
+            ]),
+        ));
+
+    recalculateContributionChannelProcessor$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(recalculateContributionChannelProcessorAction),
+            switchMap(processor => this.depositService.recalculateContributionChannelProcessor(processor)
+                .pipe(
+                    map((success) => recalculateContributionChannelProcessorSuccessAction(success)),
+                    catchError(error => of(lookupContributorsErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributionChannelProcessor))),
+            concatMap(([action, processor]: [TypedAction<any>, ContributionChannelProcessor]) => [
+                findContributionChannelProcessorByUuidAction({uuid: processor.uuid})
+            ]),
+        ));
+
+    generateContributionChannelProcessor$ = createEffect(() =>
         this.action$.pipe(
             ofType(generateContributionChannelProcessorAction),
             switchMap(processor => this.depositService.generateContributionChannelProcessor(processor)
@@ -171,7 +236,7 @@ export class ContributionChannelProcessorEffects {
             ]),
         ));
 
-    scrubContributionChannelProcessorByBatchNo$ = createEffect(() =>
+    scrubContributionChannelProcessor$ = createEffect(() =>
         this.action$.pipe(
             ofType(scrubContributionChannelProcessorAction),
             switchMap(processor => this.depositService.scrubContributionChannelProcessor(processor)
@@ -180,9 +245,13 @@ export class ContributionChannelProcessorEffects {
                     catchError(error => of(lookupContributorsErrorAction(error)))
                 )
             ),
+            withLatestFrom(this.store.pipe(select(selectContributionChannelProcessor))),
+            concatMap(([action, processor]: [TypedAction<any>, ContributionChannelProcessor]) => [
+                findContributionChannelProcessorByUuidAction({uuid: processor.uuid})
+            ]),
         ));
 
-    flushContributionChannelProcessorByBatchNo$ = createEffect(() =>
+    flushContributionChannelProcessor$ = createEffect(() =>
         this.action$.pipe(
             ofType(flushContributionChannelProcessorAction),
             switchMap(processor => this.depositService.flushContributionChannelProcessor(processor)
@@ -191,5 +260,24 @@ export class ContributionChannelProcessorEffects {
                     catchError(error => of(lookupContributorsErrorAction(error)))
                 )
             ),
+            withLatestFrom(this.store.pipe(select(selectContributionChannelProcessor))),
+            concatMap(([action, processor]: [TypedAction<any>, ContributionChannelProcessor]) => [
+                findContributionChannelProcessorByUuidAction({uuid: processor.uuid})
+            ]),
+        ));
+
+    processContributionChannelProcessor$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(processContributionChannelProcessorAction),
+            switchMap(processor => this.depositService.processContributionChannelProcessor(processor)
+                .pipe(
+                    map((success) => processContributionChannelProcessorSuccessAction(success)),
+                    catchError(error => of(lookupContributorsErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributionChannelProcessor))),
+            concatMap(([action, processor]: [TypedAction<any>, ContributionChannelProcessor]) => [
+                findContributionChannelProcessorByUuidAction({uuid: processor.uuid})
+            ]),
         ));
 }

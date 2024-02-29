@@ -12,11 +12,11 @@ import {
     findRecordContributionVerificationsSuccessAction,
     loadContributionVerificationAction,
     newContributionVerificationTaskAction
-} from "@app/deposit/contribution-verifications/store/contributor-verification.action";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 import {
     ContributionVerificationState,
     initState
-} from "@app/deposit/contribution-verifications/store/contributor-verification.state";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.state";
 
 
 const reducer = createReducer(

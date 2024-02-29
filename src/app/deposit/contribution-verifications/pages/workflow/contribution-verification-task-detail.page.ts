@@ -7,10 +7,10 @@ import {AppState} from '@app/core/core.state';
 import {ContributionVerificationTaskSummary} from "@app/shared/models/contribution-verification.model";
 import {
     selectContributionVerificationTask
-} from "@app/deposit/contribution-verifications/store/contributor-verification.selector";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.selector";
 import {
     findContributionVerificationTaskByTaskIdAction
-} from "@app/deposit/contribution-verifications/store/contributor-verification.action";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 
 @Component({
     selector: 'lcms-contribution-verification-task-detail-page',

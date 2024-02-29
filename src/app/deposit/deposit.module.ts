@@ -34,7 +34,7 @@ import {
 } from "@app/deposit/contribution-channels/components/contribution-channel.autocomplete";
 import {
     ContributionVerificationEffects
-} from "@app/deposit/contribution-verifications/store/contributor-verification.effect";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.effect";
 import {
     ContributionVerificationEditorDialog
 } from "@app/deposit/contribution-verifications/components/contribution-verification-editor.dialog";
@@ -75,7 +75,7 @@ import {
     ContributionVerificationRecordDetailPage
 } from "@app/deposit/contribution-verifications/pages/archive/contributor-verification-record-detail.page";
 import {ContributionChannelCategoryPipe} from "@app/shared/pipes/contribution-channel-category.pipe";
-import {ContributionRejectionEffects} from "@app/deposit/contribution-rejections/store/contributor-rejection.effect";
+import {ContributionRejectionEffects} from "@app/deposit/contribution-rejections/store/contribution-rejection.effect";
 import {
     ContributionRejectionWorkflowPage
 } from "@app/deposit/contribution-rejections/pages/workflow/contribution-rejection-workflow.page";

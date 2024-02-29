@@ -10,16 +10,28 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {ContributionChannelProcessor} from "@app/shared/models/contribution-channel-processor.model";
 import {
     selectContributionChannelProcessor,
-    selectContributionChannelProcessorLogs
+    selectContributionChannelProcessorLogs, selectRejectedContributions
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";
 import {
     findContributionChannelProcessorByUuidAction,
     findContributionChannelProcessorLogsAction,
+    findContributionChannelProcessorTransactionsAction,
+    findRejectedContributionsAction,
+    flipContributionChannelProcessorAction,
     generateContributionChannelProcessorAction,
+    processContributionChannelProcessorAction,
+    recalculateContributionChannelProcessorAction,
     resolveContributionChannelProcessorAction,
     validateContributionChannelProcessorAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
 import {ContributionChannelProcessorLog} from "@app/shared/models/contribution-channel-processor-log.model";
+import {Contribution} from "@app/shared/models/contribution.model";
+import {
+    ContributionChannelProcessorTransaction
+} from "@app/shared/models/contribution-channel-processor-transaction.model";
+import {
+    selectContributionVerificationTransactions
+} from "@app/deposit/contribution-verifications/store/contribution-verification.selector";
 
 @UntilDestroy()
 @Component({
@@ -29,6 +41,8 @@ import {ContributionChannelProcessorLog} from "@app/shared/models/contribution-c
 export class ContributionChannelProcessorDetailPage implements OnInit, OnDestroy {
     processor$: Observable<ContributionChannelProcessor>;
     processor!: ContributionChannelProcessor;
+    rejectedContributions$: Observable<Contribution[]>;
+    contributionTransactions$: Observable<ContributionChannelProcessorTransaction[]>;
     logs$: Observable<ContributionChannelProcessorLog[]>;
     editorForm: FormGroup;
     actionMenuItems!: MenuItem[];
@@ -41,7 +55,9 @@ export class ContributionChannelProcessorDetailPage implements OnInit, OnDestroy
         private fb: FormBuilder,
         private confirmationService: ConfirmationService) {
         this.processor$ = this.store.pipe(select(selectContributionChannelProcessor));
+        this.contributionTransactions$ = this.store.pipe(select(selectContributionVerificationTransactions));
         this.logs$ = this.store.pipe(select(selectContributionChannelProcessorLogs));
+        this.rejectedContributions$ = this.store.pipe(select(selectRejectedContributions));
 
         this.editorForm = this.fb.group({
             voucherNo: [null, Validators.required],
@@ -64,6 +80,8 @@ export class ContributionChannelProcessorDetailPage implements OnInit, OnDestroy
             filter(processor => processor.id != null))
             .subscribe(processor => {
                 this.processor = processor;
+                this.store.dispatch(findRejectedContributionsAction(processor));
+                this.store.dispatch(findContributionChannelProcessorTransactionsAction(processor));
                 this.store.dispatch(findContributionChannelProcessorLogsAction(processor));
                 this.initializeActionMenu();
                 this.setupActionMenu();
@@ -93,6 +111,11 @@ export class ContributionChannelProcessorDetailPage implements OnInit, OnDestroy
                 command: (e) => this.doGenerate()
             },
             {
+                id: 'flip',
+                label: 'Flip',
+                command: (e) => this.doFlip()
+            },
+            {
                 id: 'validate',
                 label: 'Validate',
                 command: (e) => this.doValidate()
@@ -101,6 +124,16 @@ export class ContributionChannelProcessorDetailPage implements OnInit, OnDestroy
                 id: 'resolve',
                 label: 'Resolve',
                 command: (e) => this.doResolve()
+            },
+            {
+                id: 'recalculate',
+                label: 'Recalculate',
+                command: (e) => this.doRecalculate()
+            },
+            {
+                id: 'process',
+                label: 'Process',
+                command: (e) => this.doProcess()
             },
         ];
     }
@@ -116,13 +149,27 @@ export class ContributionChannelProcessorDetailPage implements OnInit, OnDestroy
         }
     }
 
-    doValidate(){
+    doValidate() {
         this.store.dispatch(validateContributionChannelProcessorAction(this.processor));
     }
-    doResolve(){
+
+    doResolve() {
         this.store.dispatch(resolveContributionChannelProcessorAction(this.processor));
     }
-    doGenerate(){
+
+    doFlip() {
+        this.store.dispatch(flipContributionChannelProcessorAction(this.processor));
+    }
+
+    doRecalculate() {
+        this.store.dispatch(recalculateContributionChannelProcessorAction(this.processor));
+    }
+
+    doProcess() {
+        this.store.dispatch(processContributionChannelProcessorAction(this.processor));
+    }
+
+    doGenerate() {
         this.store.dispatch(generateContributionChannelProcessorAction(this.processor));
     }
 

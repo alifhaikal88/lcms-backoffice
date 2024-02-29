@@ -8,7 +8,7 @@ import {DepositService} from "@app/services/deposit.service";
 import {ContributionVerificationTaskStarter} from "@app/shared/models/contribution-verification-task-starter.model";
 import {
     startContributionVerificationTaskAction
-} from "@app/deposit/contribution-verifications/store/contributor-verification.action";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 
 @Component({
     templateUrl: './contribution-verification-inbox.page.html',

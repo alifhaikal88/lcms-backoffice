@@ -13,12 +13,12 @@ import {
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.reducer";
 import {
     ContributionVerificationState
-} from "@app/deposit/contribution-verifications/store/contributor-verification.state";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.state";
 import {
     contributionVerificationReducer
-} from "@app/deposit/contribution-verifications/store/contributor-verification.reducer";
-import {ContributionRejectionState} from "@app/deposit/contribution-rejections/store/contributor-rejection.state";
-import {contributionRejectionReducer} from "@app/deposit/contribution-rejections/store/contributor-rejection.reducer";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.reducer";
+import {ContributionRejectionState} from "@app/deposit/contribution-rejections/store/contribution-rejection.state";
+import {contributionRejectionReducer} from "@app/deposit/contribution-rejections/store/contribution-rejection.reducer";
 
 export const FEATURE_NAME = 'deposit';
 export const selectDepositModuleState = createFeatureSelector<DepositModuleState>(

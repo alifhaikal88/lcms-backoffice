@@ -13,14 +13,14 @@ import {Store} from '@ngrx/store';
 import {ContributionVerificationTaskSummary} from '@app/shared/models/contribution-verification.model';
 import {
     ContributionVerificationState
-} from "@app/deposit/contribution-verifications/store/contributor-verification.state";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.state";
 import {
     ContributionVerificationDraftPage
 } from "@app/deposit/contribution-verifications/pages/workflow/contribution-verification-draft.page";
 import {
     loadContributionVerificationAction,
     resetContributionVerificationAction
-} from "@app/deposit/contribution-verifications/store/contributor-verification.action";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 
 @Component({
     selector: 'lcms-contribution-verification-task-page',

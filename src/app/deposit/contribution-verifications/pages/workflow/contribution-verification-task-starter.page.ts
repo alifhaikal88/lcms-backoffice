@@ -6,7 +6,7 @@ import {ContributionVerificationTaskStarter} from "@app/shared/models/contributi
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {
     startContributionVerificationTaskAction
-} from "@app/deposit/contribution-verifications/store/contributor-verification.action";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 
 @Component({
     selector: 'lcms-contribution-verification-task-starter-page',

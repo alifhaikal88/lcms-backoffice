@@ -11,10 +11,10 @@ import {AppState} from "@app/core/core.state";
 import {DepositService} from "@app/services/deposit.service";
 import {
     selectContributionRejection
-} from "@app/deposit/contribution-rejections/store/contributor-rejection.selector";
+} from "@app/deposit/contribution-rejections/store/contribution-rejection.selector";
 import {
     findContributionRejectionByReferenceNoAction
-} from "@app/deposit/contribution-rejections/store/contributor-rejection.action";
+} from "@app/deposit/contribution-rejections/store/contribution-rejection.action";
 
 @UntilDestroy()
 @Component({

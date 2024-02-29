@@ -11,4 +11,5 @@ export const selectContributionRejectionPooledTaskResult = createSelector(select
 export const selectContributionRejectionPooledCountTask = createSelector(selectContributionRejectionState, state => state.contributionRejectionPooledTaskCount);
 export const selectContributionRejectionTask = createSelector(selectContributionRejectionState, state => state.contributionRejectionTask);
 export const selectContributionRejectionRecordResult = createSelector(selectContributionRejectionState, state => state.contributionRejectionRecordResult);
+export const selectContributionRejectionItems = createSelector(selectContributionRejectionState, state => state.contributionRejectionItems);
 export const selectContributionRejectionTransactions = createSelector(selectContributionRejectionState, state => state.contributionRejectionTransactions);

@@ -14,6 +14,7 @@ import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {ContributionRejectionTaskStarter} from "@app/shared/models/contribution-rejection-task-starter.model";
 import {ContributionRejectionTransaction} from "@app/shared/models/contribution-rejection-transaction.model";
+import {ContributionRejectionItem} from "@app/shared/models/contribution-rejection-item.model";
 
 export const FIND_ASSIGNED_CONTRIBUTION_REJECTIONS = '[ContributionRejection] Find Assigned ContributionRejections';
 export const FIND_ASSIGNED_CONTRIBUTION_REJECTIONS_SUCCESS = '[ContributionRejection] Find Assigned ContributionRejections Success';
@@ -79,20 +80,14 @@ export const RELOAD_CONTRIBUTION_REJECTION_PAGE = '[ContributionRejection] Reloa
 export const LOAD_CONTRIBUTION_REJECTION = '[ContributionRejection] Load ContributionRejection';
 export const RESET_CONTRIBUTION_REJECTION = '[ContributionRejection] Reset ContributionRejection';
 
-// entry
-export const FIND_CONTRIBUTION_REJECTION_ENTRIES = '[ContributionRejection] Find ContributionRejection Entry';
-export const FIND_CONTRIBUTION_REJECTION_ENTRIES_SUCCESS = '[ContributionRejection] Find ContributionRejection Entry  Success';
-export const FIND_CONTRIBUTION_REJECTION_ENTRIES_ERROR = '[ContributionRejection] Find ContributionRejection Entry  Error';
-export const ADD_CONTRIBUTION_REJECTION_ENTRY = '[ContributionRejection] Add ContributionRejection Entry';
-export const ADD_CONTRIBUTION_REJECTION_ENTRY_SUCCESS = '[ContributionRejection] Add ContributionRejection Entry  Success';
-export const ADD_CONTRIBUTION_REJECTION_ENTRY_ERROR = '[ContributionRejection] Add ContributionRejection Entry  Error';
-export const UPDATE_CONTRIBUTION_REJECTION_ENTRY = '[ContributionRejection] Update ContributionRejection Entry';
-export const UPDATE_CONTRIBUTION_REJECTION_ENTRY_SUCCESS = '[ContributionRejection] Update ContributionRejection Entry  Success';
-export const UPDATE_CONTRIBUTION_REJECTION_ENTRY_ERROR = '[ContributionRejection] Update ContributionRejection Entry  Error';
-export const DELETE_CONTRIBUTION_REJECTION_ENTRY = '[ContributionRejection] Delete ContributionRejection Entry';
-export const DELETE_CONTRIBUTION_REJECTION_ENTRY_SUCCESS = '[ContributionRejection] Delete ContributionRejection Entry  Success';
-export const DELETE_CONTRIBUTION_REJECTION_ENTRY_ERROR = '[ContributionRejection] Delete ContributionRejection Entry  Error';
-// entry
+
+// item
+export const FIND_CONTRIBUTION_REJECTION_ITEMS = '[ContributionRejection] Find ContributionRejection Item';
+export const FIND_CONTRIBUTION_REJECTION_ITEMS_SUCCESS = '[ContributionRejection] Find ContributionRejection Item  Success';
+export const FIND_CONTRIBUTION_REJECTION_ITEMS_ERROR = '[ContributionRejection] Find ContributionRejection Item  Error';
+
+
+// transaction
 export const FIND_CONTRIBUTION_REJECTION_TRANSACTIONS = '[ContributionRejection] Find ContributionRejection Transaction';
 export const FIND_CONTRIBUTION_REJECTION_TRANSACTIONS_SUCCESS = '[ContributionRejection] Find ContributionRejection Transaction  Success';
 export const FIND_CONTRIBUTION_REJECTION_TRANSACTIONS_ERROR = '[ContributionRejection] Find ContributionRejection Transaction  Error';
@@ -329,6 +324,19 @@ export const resetContributionRejectionAction = createAction(
     RESET_CONTRIBUTION_REJECTION);
 
 //  related
+
+// item
+export const findContributionRejectionItemsAction = createAction(
+    FIND_CONTRIBUTION_REJECTION_ITEMS,
+    props<ContributionRejection>());
+
+export const findContributionRejectionItemsSuccessAction = createAction(
+    FIND_CONTRIBUTION_REJECTION_ITEMS_SUCCESS,
+    props<{ items: ContributionRejectionItem[] }>());
+
+export const findContributionRejectionItemsErrorAction = createAction(
+    FIND_CONTRIBUTION_REJECTION_ITEMS_ERROR,
+    props<ApplicationError>());
 
 // transaction
 export const findContributionRejectionTransactionsAction = createAction(

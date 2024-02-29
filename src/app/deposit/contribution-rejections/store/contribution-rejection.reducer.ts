@@ -4,7 +4,7 @@ import {
     countAssignedContributionRejectionSuccessAction,
     countPooledContributionRejectionSuccessAction,
     findAssignedContributionRejectionsSuccessAction,
-    findContributionRejectionByReferenceNoSuccessAction,
+    findContributionRejectionByReferenceNoSuccessAction, findContributionRejectionItemsSuccessAction,
     findContributionRejectionTaskByTaskIdSuccessAction,
     findContributionRejectionTransactionsSuccessAction,
     findPagedContributionRejectionsSuccessAction,
@@ -12,11 +12,11 @@ import {
     findRecordContributionRejectionsSuccessAction,
     loadContributionRejectionAction,
     newContributionRejectionTaskAction
-} from "@app/deposit/contribution-rejections/store/contributor-rejection.action";
+} from "@app/deposit/contribution-rejections/store/contribution-rejection.action";
 import {
     ContributionRejectionState,
     initState
-} from "@app/deposit/contribution-rejections/store/contributor-rejection.state";
+} from "@app/deposit/contribution-rejections/store/contribution-rejection.state";
 
 
 const reducer = createReducer(
@@ -50,6 +50,9 @@ const reducer = createReducer(
     }),
     on(findContributionRejectionByReferenceNoSuccessAction, (state, result) => {
         return {...state, contributionRejection: result};
+    }),
+    on(findContributionRejectionItemsSuccessAction, (state, {items}) => {
+        return {...state, contributionRejectionItems:items };
     }),
     on(findContributionRejectionTransactionsSuccessAction, (state, {transactions}) => {
         return {...state, contributionRejectionTransactions:transactions };

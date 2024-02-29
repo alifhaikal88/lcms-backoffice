@@ -1,0 +1,42 @@
+import {Component, OnInit} from '@angular/core';
+import {ActivatedRoute} from '@angular/router';
+import {Store} from '@ngrx/store';
+import {AppState} from '@app/core/core.state';
+import {ContributionRejectionTaskStarter} from "@app/shared/models/contribution-rejection-task-starter.model";
+import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {
+    startContributionRejectionTaskAction
+} from "@app/deposit/contribution-rejections/store/contribution-rejection.action";
+
+@Component({
+    selector: 'lcms-contribution-rejection-task-starter-page',
+    templateUrl: './contribution-rejection-task-starter.page.html'
+})
+
+export class ContributionRejectionTaskStarterPage implements OnInit {
+
+    editorForm: FormGroup;
+
+    constructor(public route: ActivatedRoute,
+                public fb: FormBuilder,
+                public store: Store<AppState>) {
+        this.editorForm = this.fb.group({
+            month: [null, Validators.required],
+            year: [null, Validators.required],
+            description: [null, Validators.required],
+            channelCategory: [null, Validators.required],
+        });
+
+    }
+
+    ngOnInit(): void {
+    }
+
+    doDraft() {
+        const value: ContributionRejectionTaskStarter = {
+            ...this.editorForm.value
+        };
+        this.store.dispatch(startContributionRejectionTaskAction(value));
+
+    }
+}

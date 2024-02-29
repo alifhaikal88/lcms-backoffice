@@ -1,12 +1,13 @@
 import {MetaObject} from "@app/shared/models/meta-object.model";
 import {Staff} from "@app/shared/models/staff.model";
 import {ContributionChannel} from "@app/shared/models/contribution-channel.model";
+import {ContributionChannelProcessorStatus} from "@app/shared/models/contribution-channel-processor-status.model";
 
 export interface ContributionChannelProcessor extends MetaObject {
     uuid: string;
     batchNo: string;
-    month:number,
-    year:number,
+    month: number,
+    year: number,
     filename: string;
     totalRejectedRecord: number;
     totalRejectedAmount: number;
@@ -14,9 +15,11 @@ export interface ContributionChannelProcessor extends MetaObject {
     totalAcceptedAmount: number;
     totalRecord: number;
     totalAmount: number;
+    receivedAmount: number;
     channel: ContributionChannel;
     validatedPercentage: number;
     resolvedPercentage: number;
+    processorStatus: ContributionChannelProcessorStatus;
 }
 
 export interface ContributionChannelProcessorResult {
@@ -30,6 +33,8 @@ export const initContributionChannelProcessorResult: ContributionChannelProcesso
 export const initContributionChannelProcessors: ContributionChannelProcessor[] = [];
 
 export const initContributionChannelProcessor: ContributionChannelProcessor = {
+    receivedAmount: 0,
+    processorStatus: undefined,
     validatedPercentage: 0,
     month: 0, year: 0,
     uuid: "",

@@ -2,9 +2,9 @@
     <div class="col-12">
         <div class="p-card px-3 py-3">
             <div class="flex align-items-center justify-content-between">
-                <h5>Contribution Channel Processor</h5>
+                <h5>{{ processor?.batchNo }}: Contribution Channel Processor</h5>
                 <div>
-<!--                    <p-chip label="{{processor?.processorStatus}}" styleClass="status-chip-approved mr-2"></p-chip>-->
+                    <p-chip label="{{processor?.processorStatus}}" styleClass="status-chip-approved mr-2"></p-chip>
                     <p-button
                         icon="pi pi-print"
                         styleClass="p-button-rounded p-button-text p-button-md"
@@ -27,40 +27,40 @@
             <p-divider></p-divider>
             <div class="formgrid grid">
                 <div class="field col-4">
-                    <label class="text-gray-500">Batch No</label>
-                    <p>{{processor?.batchNo}}</p>
-                </div>
-                <div class="field col-4">
                     <label class="text-gray-500">Period</label>
-                    <p>{{processor?.year}}/{{processor?.month | number:'2.0-0'}}</p>
+                    <p>{{ processor?.year }}/{{ processor?.month | number:'2.0-0' }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Channel</label>
-                    <p>{{processor?.channel?.code}}</p>
+                    <p>{{ processor?.channel?.code }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Total Record</label>
-                    <p>{{processor?.totalRecord | number:'1.0-2'}}</p>
+                    <p>{{ processor?.receivedAmount | number:'1.0-2' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Total Record</label>
+                    <p>{{ processor?.totalRecord | number:'1.0-2' }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Total Amount</label>
-                    <p>{{processor?.totalAmount | number:'1.2-2'}}</p>
+                    <p>{{ processor?.totalAmount | number:'1.2-2' }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Total Rejected</label>
-                    <p>{{processor?.totalRejectedRecord | number:'1.0-2'}}</p>
+                    <p>{{ processor?.totalRejectedRecord | number:'1.0-2' }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Total Rejected</label>
-                    <p>{{processor?.totalRejectedAmount | number:'1.2-2'}}</p>
+                    <p>{{ processor?.totalRejectedAmount | number:'1.2-2' }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Total Accepted</label>
-                    <p>{{processor?.totalAcceptedRecord | number:'1.0-2'}}</p>
+                    <p>{{ processor?.totalAcceptedRecord | number:'1.0-2' }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Total Accepted</label>
-                    <p>{{processor?.totalAcceptedAmount | number:'1.2-2'}}</p>
+                    <p>{{ processor?.totalAcceptedAmount | number:'1.2-2' }}</p>
                 </div>
             </div>
             <div class="p-card-footer flex justify-content-end flex-wrap">
@@ -71,10 +71,51 @@
             <div class="col-12">
                 <p-tabView>
                     <p-tabPanel header="Summaries"></p-tabPanel>
-                    <p-tabPanel header="Rejects"></p-tabPanel>
-                    <p-tabPanel header="Logs">
+                    <p-tabPanel header="Rejects">
                         <p-table
                             #dt
+                            [value]="(rejectedContributions$|async) || []"
+                            dataKey="id">
+                            <ng-template pTemplate="caption">
+                                <div class="flex align-items-center justify-content-between">
+                                    <h5>Issues</h5>
+                                </div>
+                            </ng-template>
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th class="col-2 text-left">Army No</th>
+                                    <th class="col-2 text-right">Army No</th>
+                                    <th class="col-2 text-right">Army No</th>
+                                    <th class="col-2 text-center">Status</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template let-rowData pTemplate="body">
+                                <tr>
+                                    <td class="text-left">
+                                        {{ rowData?.armyNo }}
+                                    </td>
+                                    <td class="text-right">
+                                        {{ rowData?.employeeAmount | number:'1.2-2' }}
+                                    </td>
+                                    <td class="text-right">
+                                        {{ rowData?.employerAmount | number:'1.2-2' }}
+                                    </td>
+                                    <td class="text-center">
+                                        {{ rowData?.contributionStatus }}
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="summary">
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                                <div class="p-d-flex p-ai-center p-jc-between">
+                                    No data.
+                                </div>
+                            </ng-template>
+                        </p-table>
+                    </p-tabPanel>
+                    <p-tabPanel header="Logs">
+                        <p-table
                             [value]="(logs$|async) || []"
                             dataKey="id">
                             <ng-template pTemplate="caption">
@@ -91,12 +132,48 @@
                             <ng-template let-rowData pTemplate="body">
                                 <tr>
                                     <td class="text-left">
+                                        {{ rowData?.contribution?.armyNo }}
                                     </td>
                                     <td class="text-left">
+                                        {{ rowData?.description }}
                                     </td>
-                                    <td class="text-right">
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="summary">
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage">
+                                <div class="p-d-flex p-ai-center p-jc-between">
+                                    No data.
+                                </div>
+                            </ng-template>
+                        </p-table>
+                    </p-tabPanel>
+                    <p-tabPanel header="SPBL Journal">
+                        <p-table
+                            [value]="(contributionTransactions$|async) || []"
+                            dataKey="id">
+                            <ng-template pTemplate="caption">
+                                <div class="flex align-items-center justify-content-between">
+                                    <h5>Issues</h5>
+                                </div>
+                            </ng-template>
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th class="col-8 text-left">Contribution</th>
+                                    <th class="col-2 text-left">Debit</th>
+                                    <th class="col-2 text-left">Credit</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template let-rowData pTemplate="body">
+                                <tr>
+                                    <td class="text-left">
+                                        {{ rowData?.accountCode?.code }} - {{ rowData?.accountCode?.description }}
                                     </td>
-                                    <td class="text-center">
+                                    <td class="text-left">
+                                        {{ rowData?.debit }}
+                                    </td>
+                                    <td class="text-left">
+                                        {{ rowData?.credit }}
                                     </td>
                                 </tr>
                             </ng-template>
@@ -112,9 +189,9 @@
                 </p-tabView>
 
             </div>
+        </div>
     </div>
-</div>
 
-<p-toast></p-toast>
-<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
+    <p-toast></p-toast>
+    <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
 

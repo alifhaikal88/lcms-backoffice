@@ -45,7 +45,7 @@
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Total Amount</label>
-                    <p>{{ contributionRejectionTask.document.totalAmount }}</p>
+                    <p>{{ contributionRejectionTask.document.totalAmount | number: '1.2-2'}}</p>
                 </div>
             </div>
             <div class="p-card-footer flex justify-content-end flex-wrap">
@@ -55,7 +55,54 @@
 
     <div class="col-12">
         <p-tabView>
-            <p-tabPanel header="SPBL Rejection">
+            <p-tabPanel header="Rejects">
+                <p-table
+                    #dt
+                    [value]="(contributionRejectionItems$|async) || []"
+                    dataKey="id">
+                    <ng-template pTemplate="caption">
+                        <div class="flex align-items-center justify-content-between">
+                            <h5>Rejects</h5>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-2 text-left">Channel</th>
+                            <th class="col-2 text-left">Army No</th>
+                            <th class="col-4 text-left">Name</th>
+                            <th class="col-2 text-right">Employee</th>
+                            <th class="col-2 text-right">Employer</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body">
+                        <tr>
+                            <td class="text-left">
+                                {{ rowData?.contribution?.channel?.code }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.contribution?.armyNo }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.contribution?.contributor?.name }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.contribution?.employeeAmount | number:'1.2-2' }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.contribution?.employerAmount | number:'1.2-2' }}
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </p-tabPanel>
+            <p-tabPanel header="SPBL Transactions">
                 <p-table
                     #dt
                     [value]="(contributionRejectionTransactions$|async) || []"

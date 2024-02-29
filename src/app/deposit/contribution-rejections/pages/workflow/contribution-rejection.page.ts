@@ -16,10 +16,11 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ContributionRejectionTransaction} from "@app/shared/models/contribution-rejection-transaction.model";
 import {
     selectContributionRejectionTransactions
-} from "@app/deposit/contribution-rejections/store/contributor-rejection.selector";
+} from "@app/deposit/contribution-rejections/store/contribution-rejection.selector";
 import {
     updateContributionRejectionAction
-} from "@app/deposit/contribution-rejections/store/contributor-rejection.action";
+} from "@app/deposit/contribution-rejections/store/contribution-rejection.action";
+import {ContributionRejectionItem} from "@app/shared/models/contribution-rejection-item.model";
 
 @UntilDestroy()
 @Component({
@@ -32,6 +33,7 @@ export class ContributionRejectionPage implements OnInit, OnDestroy, AfterViewIn
     totalAmount = 0;
     contributionRejection$!: Observable<ContributionRejection>;
     contributionRejection: ContributionRejection | null;
+    contributionRejectionItems$!: Observable<ContributionRejectionItem[]>;
     contributionRejectionTransactions$!: Observable<ContributionRejectionTransaction[]>;
     displayEditorDialog = false;
     displayEntryEditorDialog = false;

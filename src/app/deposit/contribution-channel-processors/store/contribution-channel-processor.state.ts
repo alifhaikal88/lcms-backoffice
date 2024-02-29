@@ -1,7 +1,6 @@
 import {
     ContributionChannelProcessor,
-    ContributionChannelProcessorResult,
-    initContributionChannelProcessor,
+    ContributionChannelProcessorResult, initContributionChannelProcessor,
     initContributionChannelProcessorResult,
     initContributionChannelProcessors
 } from "@app/shared/models/contribution-channel-processor.model";
@@ -14,6 +13,10 @@ import {
     ContributionChannelProcessorLog,
     initContributionChannelProcessorLogs
 } from "@app/shared/models/contribution-channel-processor-log.model";
+import {Contribution, initContributions} from "@app/shared/models/contribution.model";
+import {
+    ContributionChannelProcessorTransaction, initContributionChannelProcessorTransactions
+} from "@app/shared/models/contribution-channel-processor-transaction.model";
 
 export interface ContributionChannelProcessorState {
     contributionChannelProcessorResponse: ContributionChannelProcessorStatus & ContributionChannelProcessorResponse;
@@ -21,6 +24,8 @@ export interface ContributionChannelProcessorState {
     todayContributionChannelProcessors: ContributionChannelProcessor[];
     contributionChannelProcessorResult: ContributionChannelProcessorResult;
     contributionChannelProcessor: ContributionChannelProcessor;
+    rejectedContributions: Contribution[];
+    contributionChannelProcessorTransactions: ContributionChannelProcessorTransaction[];
     contributionChannelProcessorLogs: ContributionChannelProcessorLog[];
     // contributionChannelProcessorContributions: Contribution[];
 }
@@ -31,6 +36,8 @@ export const initState: ContributionChannelProcessorState = {
     todayContributionChannelProcessors: initContributionChannelProcessors,
     contributionChannelProcessorResult: initContributionChannelProcessorResult,
     contributionChannelProcessor: initContributionChannelProcessor,
+    rejectedContributions: initContributions,
+    contributionChannelProcessorTransactions: initContributionChannelProcessorTransactions,
     contributionChannelProcessorLogs: initContributionChannelProcessorLogs,
     // contributionChannelProcessorContributions: contributionsByContributionUploadReducer,
 }

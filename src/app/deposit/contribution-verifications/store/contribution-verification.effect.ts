@@ -12,7 +12,7 @@ import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {
     selectContributionVerification
-} from "@app/deposit/contribution-verifications/store/contributor-verification.selector";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.selector";
 import {
     addContributionVerificationTransactionAction,
     addContributionVerificationTransactionErrorAction,
@@ -69,7 +69,7 @@ import {
     updateContributionVerificationTransactionAction,
     updateContributionVerificationTransactionErrorAction,
     updateContributionVerificationTransactionSuccessAction
-} from "@app/deposit/contribution-verifications/store/contributor-verification.action";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 
 @Injectable()
 export class ContributionVerificationEffects {

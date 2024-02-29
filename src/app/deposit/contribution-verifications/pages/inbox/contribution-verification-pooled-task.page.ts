@@ -12,11 +12,11 @@ import {DepositService} from "@app/services/deposit.service";
 import {
     selectContributionVerificationPooledCountTask,
     selectContributionVerificationPooledTaskResult
-} from "@app/deposit/contribution-verifications/store/contributor-verification.selector";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.selector";
 import {
     countPooledContributionVerificationAction,
     findPooledContributionVerificationsAction
-} from "@app/deposit/contribution-verifications/store/contributor-verification.action";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 import {LIMIT} from "@app/app.constants";
 
 @UntilDestroy()

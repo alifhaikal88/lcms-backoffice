@@ -14,11 +14,11 @@ import {
     countAssignedContributionVerificationAction,
     countPooledContributionVerificationAction,
     findAssignedContributionVerificationsAction
-} from "@app/deposit/contribution-verifications/store/contributor-verification.action";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 import {
     selectContributionVerificationAssignedCountTask,
     selectContributionVerificationAssignedTaskResult
-} from "@app/deposit/contribution-verifications/store/contributor-verification.selector";
+} from "@app/deposit/contribution-verifications/store/contribution-verification.selector";
 
 @UntilDestroy()
 @Component({

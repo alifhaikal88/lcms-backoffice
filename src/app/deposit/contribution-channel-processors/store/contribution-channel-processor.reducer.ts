@@ -5,8 +5,11 @@ import {
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.state";
 import {
     findContributionChannelProcessorByUuidSuccessAction,
+    findContributionChannelProcessorLogsSuccessAction,
+    findContributionChannelProcessorTransactionsSuccessAction,
     findPagedContributionChannelProcessorsSuccessAction,
     findRecentContributionChannelProcessorsSuccessAction,
+    findRejectedContributionsSuccessAction,
     findTodayContributionChannelProcessorsSuccessAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
 
@@ -23,19 +26,22 @@ const reducer = createReducer(
         return {...state, contributionChannelProcessor: processor};
     }),
     on(findPagedContributionChannelProcessorsSuccessAction, (state, result) => {
-        return {...state, contributionChannelProcessorResult:result};
+        return {...state, contributionChannelProcessorResult: result};
     }),
-    on(findPagedContributionChannelProcessorsSuccessAction, (state, result) => {
-        return {...state, contributionChannelProcessorResult:result};
+    on(findRejectedContributionsSuccessAction, (state, {contributions}) => {
+        return {...state, rejectedContributions: contributions};
+    }),
+    on(findContributionChannelProcessorLogsSuccessAction, (state, {logs}) => {
+        return {...state, contributionChannelProcessorLogs: logs};
+    }),
+    on(findContributionChannelProcessorTransactionsSuccessAction, (state, {transactions}) => {
+        return {...state, contributionChannelProcessorTransactions: transactions};
     }),
 );
 
 export function contributionChannelProcessorReducer(state: ContributionChannelProcessorState | undefined, action: Action) {
     return reducer(state, action);
 }
-
-
-
 
 
 // export function collectionUploadResponseReducer(state = initStateChannelCollectionUploadStatus,
