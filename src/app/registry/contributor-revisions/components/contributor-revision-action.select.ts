@@ -1,37 +1,36 @@
 import {Component, EventEmitter, forwardRef, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
-import {ContributionRevisionCategoryPipe} from "@app/shared/pipes/contribution-revision-category.pipe";
-import {ContributionRevisionType} from "@app/shared/models/contribution-revision-type.enum";
-import {ContributionChannelCategory} from "@app/shared/models/contribution-channel-category.enum";
+import {ContributorRevisionAction} from "@app/shared/models/contributor-revision-action.enum";
+import {ContributorRevisionActionPipe} from "@app/shared/pipes/contributor-revision-action.pipe";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
-    useExisting: forwardRef(() => ContributionRevisionCategorySelect),
+    useExisting: forwardRef(() => ContributorRevisionActionSelect),
     multi: true
 };
 
 @Component({
-    selector: 'lcms-contribution-revision-category-select',
-    templateUrl: './contribution-revision-category.select.html',
+    selector: 'lcms-contributor-revision-action-select',
+    templateUrl: './contributor-revision-action.select.html',
     providers: [CONTROL_VALUE_ACCESSOR]
 })
 
-export class ContributionRevisionCategorySelect implements ControlValueAccessor, OnInit, OnDestroy {
+export class ContributorRevisionActionSelect implements ControlValueAccessor, OnInit, OnDestroy {
 
     @Input() forceSelection = true;
     @Input() hideFloatLabel = true;
-    @Output() onSelect: EventEmitter<ContributionRevisionType> = new EventEmitter<ContributionRevisionType>();
+    @Output() onSelect: EventEmitter<ContributorRevisionAction> = new EventEmitter<ContributorRevisionAction>();
     options: any[] = [];
     option: any;
 
-    constructor(private pipe: ContributionRevisionCategoryPipe) {
+    constructor(private pipe: ContributorRevisionActionPipe) {
     }
 
     ngOnInit(): void {
-        for (let val in ContributionRevisionType) {
+        for (let val in ContributorRevisionAction) {
             this.options.push({
                 value: val,
-                label: this.pipe.transform(ContributionRevisionType[val.toString() as keyof typeof ContributionRevisionType])
+                label: this.pipe.transform(ContributorRevisionAction[val.toString() as keyof typeof ContributorRevisionAction])
             })
         }
     }

@@ -2,7 +2,6 @@ import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {ContributorRevisionPage} from '@app/registry/contributor-revisions/pages/workflow/contributor-revision.page';
 import {
     completeContributorRevisionTaskAction,
-    findContributorRevisionItemsAction,
     removeContributorRevisionTaskAction
 } from '@app/registry/contributor-revisions/store/contributor-revision.action';
 import {TaskRemover} from '@app/shared/models/task-remover.model';
@@ -10,7 +9,6 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {
     selectContributorRevision,
-    selectContributorRevisionItems,
 } from '@app/registry/contributor-revisions/store/contributor-revision.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 
@@ -23,12 +21,10 @@ export class ContributorRevisionDraftPage extends ContributorRevisionPage implem
 
     override ngOnInit() {
         this.contributorRevision$ = this.store.pipe(select(selectContributorRevision));
-        this.contributorRevisionItems$ = this.store.pipe(select(selectContributorRevisionItems));
         this.contributorRevision$.pipe(untilDestroyed(this)).subscribe(revision => {
             console.log(this.contributorRevision);
             this.contributorRevision = revision;
             if (this.contributorRevision && this.contributorRevision.referenceNo) {
-                this.store.dispatch(findContributorRevisionItemsAction(this.contributorRevision));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
 

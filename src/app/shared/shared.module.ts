@@ -102,13 +102,15 @@ import {NationalityPipe} from "@app/shared/pipes/nationality.pipe";
 import {ContributorBranchPipe} from "@app/shared/pipes/contributor-branch.pipe";
 import {ContributionStatusPipe} from "@app/shared/pipes/contribution-status.pipe";
 import {ContributorJournalCategoryPipe} from "@app/shared/pipes/contributor-journal-category.pipe";
-import {ContributionRevisionCategoryPipe} from "@app/shared/pipes/contribution-revision-category.pipe";
 import {ContributorRevisionTypePipe} from "@app/shared/pipes/contributor-revision-type.pipe";
 import {ContributorAccountStatusPipe} from "@app/shared/pipes/contributor-account-status.pipe";
 import {DayTypePipe} from "@app/shared/pipes/day-type.pipe";
 import {EventTypePipe} from "@app/shared/pipes/event-type.pipe";
 import {YearSelect} from "@app/shared/components/year.select";
 import {MonthSelect} from "@app/shared/components/month.select";
+import {ContributorRevisionActionPipe} from "@app/shared/pipes/contributor-revision-action.pipe";
+import {ContributionRevisionActionPipe} from "@app/shared/pipes/contribution-revision-action.pipe";
+import {ContributionRevisionTypePipe} from "@app/shared/pipes/contribution-revision-type.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -221,8 +223,10 @@ const CUSTOM_PIPES: Pipe[] = [
     ContributorAccountStatusPipe,
     ContributionStatusPipe,
     ContributorJournalCategoryPipe,
-    ContributionRevisionCategoryPipe,
+    ContributionRevisionTypePipe,
+    ContributionRevisionActionPipe,
     ContributorRevisionTypePipe,
+    ContributorRevisionActionPipe,
     DayTypePipe,
     EventTypePipe
 ];

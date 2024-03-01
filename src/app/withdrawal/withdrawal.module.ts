@@ -22,47 +22,6 @@ import {WithdrawalRoutingModule} from "@app/withdrawal/withdrawal.route";
 import {ProgramEffects} from "@app/withdrawal/programs/state/program.effect";
 import {ProgramAutocomplete} from "@app/withdrawal/programs/components/program.autocomplete";
 import {ProgramListPage} from "@app/withdrawal/programs/pages/program-list.page";
-import {
-    ContributorRevisionItemEditorDialog
-} from "@app/registry/contributor-revisions/components/contributor-revision-item-editor.dialog";
-import {
-    ContributorRevisionTypeSelect
-} from "@app/registry/contributor-revisions/components/contributor-revision-type.select";
-import {
-    ContributorRevisionInboxPage
-} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-inbox.page";
-import {
-    ContributorRevisionWorkflowPage
-} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-workflow.page";
-import {ContributorRevisionSidebar} from "@app/registry/contributor-revisions/components/contributor-revision.sidebar";
-import {
-    ContributorRevisionAssignedTaskPage
-} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-assigned-task.page";
-import {
-    ContributorRevisionPooledTaskPage
-} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-pooled-task.page";
-import {
-    ContributorRevisionArchivedRecordPage
-} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-archived-record.page";
-import {ContributorRevisionPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision.page";
-import {
-    ContributorRevisionTaskPage
-} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-task.page";
-import {
-    ContributorRevisionTaskStarterPage
-} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-task-starter.page";
-import {
-    ContributorRevisionDraftPage
-} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-draft.page";
-import {
-    ContributorRevisionTaskDetailPage
-} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-task-detail.page";
-import {
-    ContributorRevisionRecordDetailPage
-} from "@app/registry/contributor-revisions/pages/contributor-revision-record-detail.page";
-import {
-    ContributorRevisionEditorDialog
-} from "@app/registry/contributor-revisions/components/contributor-revision-editor.dialog";
 import {ProgramWithdrawalSidebar} from "@app/withdrawal/program-withdrawals/components/program-withdrawal.sidebar";
 import {
     ProgramWithdrawalAssignedTaskPage

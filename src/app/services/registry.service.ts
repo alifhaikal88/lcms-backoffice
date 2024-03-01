@@ -33,9 +33,6 @@ import {
     ContributionRevisionTaskSummary,
     ContributionRevisionTaskSummaryResult
 } from "@app/shared/models/contribution-revision.model";
-import {ContributorRevisionItem} from "@app/shared/models/contributor-revision-item.model";
-import {ContributorJournalTaskStarter} from "@app/shared/models/contributor-journal-task-starter.model";
-import {ContributorJournalTransaction} from "@app/shared/models/contributor-journal-transaction.model";
 import {ContributorRevisionTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
 import {ContributionRevisionTaskStarter} from "@app/shared/models/contribution-revision-task-starter.model";
 import {Contribution} from "@app/shared/models/contribution.model";
@@ -394,27 +391,6 @@ export class RegistryService {
     countPooledContributorRevisionTask(): Observable<number> {
         const url = `${this.ENDPOINT_API}/contributor-revisions/count-pooled-task`;
         return this.http.get<number>(url);
-    }
-
-    //  item
-    findContributorRevisionItems(revision: ContributorRevision): Observable<ContributorRevisionItem[]> {
-        const url = `${this.ENDPOINT_API}/contributor-revisions/${revision.referenceNo}/contributor-revision-items`;
-        return this.http.get<ContributorRevisionItem[]>(url);
-    }
-
-    addContributorRevisionItem(revision: ContributorRevision, item: ContributorRevisionItem): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-revisions/${revision.referenceNo}/contributor-revision-items`;
-        return this.http.post<ApplicationSuccess>(url, item);
-    }
-
-    updateContributorRevisionItem(revision: ContributorRevision, item: ContributorRevisionItem): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-revisions/${revision.referenceNo}/contributor-revision-items/${item.id}`;
-        return this.http.put<ApplicationSuccess>(url, item);
-    }
-
-    deleteContributorRevisionItem(revision: ContributorRevision, item: ContributorRevisionItem): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-revisions/${revision.referenceNo}/contributor-revision-items/${item.id}`;
-        return this.http.delete<ApplicationSuccess>(url);
     }
 
     // business

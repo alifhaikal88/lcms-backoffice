@@ -3,10 +3,13 @@ import {Task} from '@app/shared/models/task.model';
 import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
+import {Contributor} from "@app/shared/models/contributor.model";
+import {ContributorRevisionType} from "@app/shared/models/contributor-revision-type.enum";
 
 export interface ContributorRevision extends FlowObject {
-    month: number;
-    year: number;
+    armyNo: string;
+    revisionType: ContributorRevisionType;
+    contributor: Contributor | null;
 }
 
 export interface ContributorRevisionResult {
@@ -38,8 +41,8 @@ export interface ContributorRevisionRecordSummaryResult {
 export interface ContributorRevisionTaskSummary extends Task {
     document: ContributorRevision;
     description: string;
-    month: number;
-    year: number;
+    revisionType:ContributorRevisionType;
+    armyNo: string;
 }
 
 export interface ContributorRevisionTaskSummaryResult {
@@ -60,6 +63,7 @@ export const initContributorRevisionRecordResult: ContributorRevisionRecordSumma
 };
 
 export const initContributorRevision: ContributorRevision = {
+    armyNo: "", contributor: undefined, revisionType: undefined,
     uuid: "",
     cancelComment: "",
     createdDate: undefined,
@@ -70,18 +74,18 @@ export const initContributorRevision: ContributorRevision = {
     label: "",
     metaState: undefined,
     modifiedDate: undefined,
-    month: 0,
     queryComment: "",
     queryFlowState: undefined,
     referenceNo: "",
     removeComment: "",
-    sourceNo: "",
-    year: 0
+    sourceNo: ""
 };
 
 export const initContributorRevisions: ContributorRevision[] = [];
 
 export const initContributorRevisionTaskSummary: ContributorRevisionTaskSummary = {
+    revisionType: undefined,
+    armyNo: "",
     uuid: "",
     cancelComment: "",
     candidate: "",
@@ -101,8 +105,6 @@ export const initContributorRevisionTaskSummary: ContributorRevisionTaskSummary 
     description: "",
     document: initContributorRevision,
     flowData: initFlowData,
-    flowState: FlowState.DRAFTED,
+    flowState: FlowState.DRAFTED
     // extended
-    month: 0,
-    year: 0
 };

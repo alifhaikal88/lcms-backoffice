@@ -86,8 +86,8 @@ import {
     ContributionRevisionTaskPage,
 } from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-task.page";
 import {
-    ContributionRevisionCategorySelect
-} from "@app/registry/contribution-revisions/components/contribution-revision-category.select";
+    ContributionRevisionActionSelect,
+} from "@app/registry/contribution-revisions/components/contribution-revision-action.select";
 import {ContributionRevisionPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision.page";
 import {ContributorJournalCategoryPipe} from "@app/shared/pipes/contributor-journal-category.pipe";
 import {ContributorLookup} from "@app/registry/contributors/components/contributor.lookup";
@@ -109,11 +109,7 @@ import {
 import {
     ContributionRevisionTaskStarterPage
 } from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-task-starter.page";
-import {
-    ContributorRevisionItemEditorDialog
-} from "@app/registry/contributor-revisions/components/contributor-revision-item-editor.dialog";
 import {ContributorRevisionTypePipe} from "@app/shared/pipes/contributor-revision-type.pipe";
-import {ContributionRevisionCategoryPipe} from "@app/shared/pipes/contribution-revision-category.pipe";
 import {ContributionRevisionEffects} from "@app/registry/contribution-revisions/store/contribution-revision.effect";
 import {
     ContributorAccountAutocomplete
@@ -121,6 +117,12 @@ import {
 import {ContributorAccountEffects} from "@app/registry/contributor-accounts/state/contributor-account.effect";
 import {ContributorAccountListPage} from "@app/registry/contributor-accounts/pages/contributor-account-list.page";
 import {ContributorAccountDetailPage} from "@app/registry/contributor-accounts/pages/contributor-account-detail.page";
+import {
+    ContributionRevisionTypeSelect
+} from "@app/registry/contribution-revisions/components/contribution-revision-type.select";
+import {ContributionRevisionTypePipe} from "@app/shared/pipes/contribution-revision-type.pipe";
+import {ContributionRevisionActionPipe} from "@app/shared/pipes/contribution-revision-action.pipe";
+import {ContributorRevisionActionPipe} from "@app/shared/pipes/contributor-revision-action.pipe";
 
 @NgModule({
     imports: [
@@ -167,8 +169,8 @@ import {ContributorAccountDetailPage} from "@app/registry/contributor-accounts/p
         ContributorAccountDetailPage,
         // todo: detail, list
         //contributor revision
-        ContributorRevisionItemEditorDialog,
         ContributorRevisionTypeSelect,
+        ContributionRevisionActionSelect,
         ContributorRevisionInboxPage,
         ContributorRevisionWorkflowPage,
         ContributorRevisionSidebar,
@@ -184,7 +186,8 @@ import {ContributorAccountDetailPage} from "@app/registry/contributor-accounts/p
         ContributorRevisionRecordDetailPage,
         ContributorRevisionEditorDialog,
         // contribution revision
-        ContributionRevisionCategorySelect,
+        ContributionRevisionTypeSelect,
+        ContributionRevisionActionSelect,
         ContributionRevisionEditorDialog,
         ContributionRevisionInboxPage,
         ContributionRevisionWorkflowPage,
@@ -206,7 +209,9 @@ import {ContributorAccountDetailPage} from "@app/registry/contributor-accounts/p
     providers: [
         ContributorJournalCategoryPipe,
         ContributorRevisionTypePipe,
-        ContributionRevisionCategoryPipe,
+        ContributorRevisionActionPipe,
+        ContributionRevisionTypePipe,
+        ContributionRevisionActionPipe,
         RegistryService
     ]
 })

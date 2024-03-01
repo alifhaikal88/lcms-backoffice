@@ -36,10 +36,6 @@
                     <p>{{ contributionRejectionTask.document.year }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Description</label>
-                    <p>{{ contributionRejectionTask.document.description }}</p>
-                </div>
-                <div class="field col-4">
                     <label class="text-gray-500">Total Record</label>
                     <p>{{ contributionRejectionTask.document.totalRecord }}</p>
                 </div>
@@ -102,7 +98,7 @@
                     </ng-template>
                 </p-table>
             </p-tabPanel>
-            <p-tabPanel header="SPBL Transactions">
+            <p-tabPanel header="SPBL Journal">
                 <p-table
                     #dt
                     [value]="(contributionRejectionTransactions$|async) || []"

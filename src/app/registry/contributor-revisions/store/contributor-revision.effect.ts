@@ -12,9 +12,6 @@ import {toastErrorAction} from '@app/shared/state/toast.action';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {TypedAction} from "@ngrx/store/src/models";
 import {
-    addContributorRevisionItemAction,
-    addContributorRevisionItemErrorAction,
-    addContributorRevisionItemSuccessAction,
     claimContributorRevisionTaskAction,
     claimContributorRevisionTaskSuccessAction,
     completeContributorRevisionTaskAction,
@@ -23,17 +20,11 @@ import {
     countAssignedContributorRevisionSuccessAction,
     countPooledContributorRevisionAction,
     countPooledContributorRevisionSuccessAction,
-    deleteContributorRevisionItemAction,
-    deleteContributorRevisionItemErrorAction,
-    deleteContributorRevisionItemSuccessAction,
     findAssignedContributorRevisionsAction,
     findAssignedContributorRevisionsSuccessAction,
     findContributorRevisionByReferenceNoAction,
     findContributorRevisionByReferenceNoErrorAction,
     findContributorRevisionByReferenceNoSuccessAction,
-    findContributorRevisionItemsAction,
-    findContributorRevisionItemsErrorAction,
-    findContributorRevisionItemsSuccessAction,
     findContributorRevisionRecordByRecordIdAction,
     findContributorRevisionRecordByRecordIdSuccessAction,
     findContributorRevisionTaskByTaskIdAction,
@@ -51,9 +42,6 @@ import {
     startContributorRevisionTaskAction,
     startContributorRevisionTaskSuccessAction,
     updateContributorRevisionAction,
-    updateContributorRevisionItemAction,
-    updateContributorRevisionItemErrorAction,
-    updateContributorRevisionItemSuccessAction,
     updateContributorRevisionSuccessAction
 } from "@app/registry/contributor-revisions/store/contributor-revision.action";
 
@@ -362,61 +350,4 @@ export class ContributorRevisionEffects {
                 )
         )
     ));
-
-    // items
-
-    findContributorRevisionItems$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findContributorRevisionItemsAction),
-            switchMap(revision => this.registryService.findContributorRevisionItems(revision)
-                .pipe(
-                    map((result) => findContributorRevisionItemsSuccessAction({items: result})),
-                    catchError(error => of(findContributorRevisionItemsErrorAction(error))))),
-        ));
-
-
-    addContributorRevisionItem$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(addContributorRevisionItemAction),
-            switchMap(action => this.registryService.addContributorRevisionItem(action.revision, action.item)
-                .pipe(
-                    map(success => addContributorRevisionItemSuccessAction(success)),
-                    catchError(error => of(addContributorRevisionItemErrorAction(error)))
-                )
-            ),
-            withLatestFrom(this.store.pipe(select(selectContributorRevision))),
-            concatMap(([action, revision]: [TypedAction<any>, ContributorRevision]) => [
-                findContributorRevisionByReferenceNoAction({referenceNo: revision.referenceNo})
-            ])
-        ));
-
-    updateContributorRevisionItem$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(updateContributorRevisionItemAction),
-            switchMap(action => this.registryService.updateContributorRevisionItem(action.revision, action.item)
-                .pipe(
-                    map(success => updateContributorRevisionItemSuccessAction(success)),
-                    catchError(error => of(updateContributorRevisionItemErrorAction(error)))
-                )
-            ),
-            withLatestFrom(this.store.pipe(select(selectContributorRevision))),
-            concatMap(([action, revision]: [TypedAction<any>, ContributorRevision]) => [
-                findContributorRevisionByReferenceNoAction({referenceNo: revision.referenceNo})
-            ])
-        ));
-
-    deleteContributorRevisionItem$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(deleteContributorRevisionItemAction),
-            switchMap(action => this.registryService.deleteContributorRevisionItem(action.revision, action.item)
-                .pipe(
-                    map(success => deleteContributorRevisionItemSuccessAction(success)),
-                    catchError(error => of(deleteContributorRevisionItemErrorAction(error)))
-                )
-            ),
-            withLatestFrom(this.store.pipe(select(selectContributorRevision))),
-            concatMap(([action, revision]: [TypedAction<any>, ContributorRevision]) => [
-                findContributorRevisionByReferenceNoAction({referenceNo: revision.referenceNo})
-            ])
-        ));
 }

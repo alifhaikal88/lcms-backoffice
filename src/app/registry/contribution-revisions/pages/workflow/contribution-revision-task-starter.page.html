@@ -3,39 +3,43 @@
         <div class="card p-fluid">
             <h5>Draft a Contribution Revision</h5>
             <form [formGroup]="editorForm">
-                <div class="field col-12">
-                    <label for="contributor">Contributor</label>
-                    <lcms-contributor-lookup
-                        id="contributor"
-                        formControlName="contributor">
-                    </lcms-contributor-lookup>
-                </div>
                 <div class="field grid">
-                    <label htmlFor="revisionCategory" class="col-6 mb-2 md:col-2 md:mb-0">Category</label>
+                    <label for="armyNo" class="col-6 mb-2 md:col-2 md:mb-0">ArmyNo</label>
                     <div class="col-6 md:col-10">
-                        <lcms-contribution-revision-category-select
-                            id="revisionCategory"
-                            formControlName="revisionCategory">
-                        </lcms-contribution-revision-category-select>
+                        <input autofocus
+                               formControlName="armyNo"
+                               id="armyNo"
+                               pInputText
+                               type="text"/>
                     </div>
                 </div>
                 <div class="field grid">
-                    <label for="contributionAmount">ContributionAmount</label>
-                    <p-inputNumber autofocus
-                                   formControlName="contributionAmount"
-                                   id="contributionAmount"
-                                   [minFractionDigits]="2"
-                                   [maxFractionDigits]="2">
-                    </p-inputNumber>
+                    <label for="revisionType" class="col-6 mb-2 md:col-2 md:mb-0">Type</label>
+                    <div class="col-6 md:col-10">
+                        <lcms-contribution-revision-type-select
+                            id="revisionType"
+                            formControlName="revisionType">
+                        </lcms-contribution-revision-type-select>
+                    </div>
                 </div>
                 <div class="field grid">
-                    <label htmlFor="description" class="col-6 mb-2 md:col-2 md:mb-0">Description</label>
+                    <label for="revisionAction" class="col-6 mb-2 md:col-2 md:mb-0">Action</label>
                     <div class="col-6 md:col-10">
-                        <input autofocus
-                               formControlName="description"
-                               id="description"
-                               pInputText
-                               type="text"/>
+                        <lcms-contribution-revision-action-select
+                            id="revisionAction"
+                            formControlName="revisionAction">
+                        </lcms-contribution-revision-action-select>
+                    </div>
+                </div>
+                <div class="field grid">
+                    <label for="contributionAmount" class="col-6 mb-2 md:col-2 md:mb-0">Contribution Amount</label>
+                    <div class="col-6 md:col-10">
+                        <p-inputNumber autofocus
+                                       formControlName="contributionAmount"
+                                       id="contributionAmount"
+                                       [minFractionDigits]="2"
+                                       [maxFractionDigits]="2">
+                        </p-inputNumber>
                     </div>
                 </div>
             </form>

@@ -14,19 +14,18 @@ import {ContributionRevisionTaskStarter} from "@app/shared/models/contribution-r
 })
 
 export class ContributionRevisionTaskStarterPage implements OnInit {
-
     editorForm: FormGroup;
 
     constructor(public route: ActivatedRoute,
                 public fb: FormBuilder,
                 public store: Store<AppState>) {
         this.editorForm = this.fb.group({
-            contributor: [null, Validators.required],
+            armyNo: [null, Validators.required],
             contributionAmount: [0.00, Validators.required],
             description: [null, Validators.required],
-            revisionCategory: [null, Validators.required],
+            revisionType: [null, Validators.required],
+            revisionAction: [null, Validators.required],
         });
-
     }
 
     ngOnInit(): void {

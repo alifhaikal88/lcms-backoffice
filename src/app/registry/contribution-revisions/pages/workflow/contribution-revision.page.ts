@@ -135,7 +135,7 @@ export class ContributionRevisionPage implements OnInit, OnDestroy, AfterViewIni
     }
 
     back() {
-        this.router.navigate(['registry/contribution-revisions/assigned']);
+        this.router.navigate(['registry/contribution-revisions/inbox/assigned']);
     }
 
     ngAfterViewInit() {

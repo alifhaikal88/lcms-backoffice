@@ -58,7 +58,7 @@ export class ContributionRevisionAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['registry/contribution-revisions/task', taskId]);
+        this.router.navigate(['registry/contribution-revisions/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {

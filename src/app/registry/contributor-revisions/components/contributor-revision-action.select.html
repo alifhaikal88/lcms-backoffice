@@ -1,0 +1,10 @@
+<span class="md-inputfield">
+    <p-dropdown (ngModelChange)="writeValue($event)"
+                [ngModel]="option"
+                [options]="options"
+                [placeholder]="'Select action'"
+                [showClear]="true"
+                id="revisionAction">
+    </p-dropdown>
+    <label [hidden]="hideFloatLabel" for="revisionAction">Revision Action</label>
+</span>

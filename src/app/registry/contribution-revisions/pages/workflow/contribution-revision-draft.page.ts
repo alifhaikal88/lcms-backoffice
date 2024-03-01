@@ -9,9 +9,6 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {selectContributionRevision,} from '@app/registry/contribution-revisions/store/contribution-revision.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {
-    findContributorRevisionItemsAction
-} from "@app/registry/contributor-revisions/store/contributor-revision.action";
 
 @UntilDestroy()
 @Component({
@@ -27,7 +24,6 @@ export class ContributionRevisionDraftPage extends ContributionRevisionPage impl
             console.log(this.contributionRevision);
             this.contributionRevision = revision;
             if (this.contributionRevision && this.contributionRevision.referenceNo) {
-                this.store.dispatch(findContributorRevisionItemsAction(this.contributionRevision));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
 

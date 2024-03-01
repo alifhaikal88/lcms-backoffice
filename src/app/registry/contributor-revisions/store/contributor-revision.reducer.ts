@@ -5,7 +5,6 @@ import {
     countPooledContributorRevisionSuccessAction,
     findAssignedContributorRevisionsSuccessAction,
     findContributorRevisionByReferenceNoSuccessAction,
-    findContributorRevisionItemsSuccessAction,
     findContributorRevisionTaskByTaskIdSuccessAction,
     findPagedContributorRevisionsSuccessAction,
     findPooledContributorRevisionsSuccessAction,
@@ -50,9 +49,6 @@ const reducer = createReducer(
     }),
     on(findContributorRevisionByReferenceNoSuccessAction, (state, result) => {
         return {...state, contributorRevision: result};
-    }),
-    on(findContributorRevisionItemsSuccessAction, (state, {items}) => {
-        return {...state, contributorRevisionItems: items};
     }),
 );
 

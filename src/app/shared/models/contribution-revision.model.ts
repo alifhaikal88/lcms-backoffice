@@ -45,8 +45,9 @@ export interface ContributionRevisionRecordSummaryResult {
 export interface ContributionRevisionTaskSummary extends Task {
     document: ContributionRevision;
     description: string;
-    month: number;
-    year: number;
+    armyNo: string;
+    revisionType: ContributionRevisionType;
+    revisionAction: ContributionRevisionAction;
 }
 
 export interface ContributionRevisionTaskSummaryResult {
@@ -93,6 +94,7 @@ export const initContributionRevision: ContributionRevision = {
 export const initContributionRevisions: ContributionRevision[] = [];
 
 export const initContributionRevisionTaskSummary: ContributionRevisionTaskSummary = {
+    armyNo: "", revisionAction: undefined, revisionType: undefined,
     uuid: "",
     cancelComment: "",
     candidate: "",
@@ -112,8 +114,6 @@ export const initContributionRevisionTaskSummary: ContributionRevisionTaskSummar
     description: "",
     document: initContributionRevision,
     flowData: initFlowData,
-    flowState: FlowState.DRAFTED,
+    flowState: FlowState.DRAFTED
     // extended
-    month: 0,
-    year: 0
 };

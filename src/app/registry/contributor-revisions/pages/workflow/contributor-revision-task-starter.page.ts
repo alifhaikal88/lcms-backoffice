@@ -21,10 +21,8 @@ export class ContributorRevisionTaskStarterPage implements OnInit {
                 public fb: FormBuilder,
                 public store: Store<AppState>) {
         this.editorForm = this.fb.group({
-            month: [null, Validators.required],
-            year: [null, Validators.required],
-            description: [null, Validators.required],
-            journalCategory: [null, Validators.required],
+            armyNo: [null, Validators.required],
+            revisionType: [null, Validators.required],
         });
 
     }

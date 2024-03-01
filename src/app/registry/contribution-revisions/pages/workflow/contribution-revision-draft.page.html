@@ -2,7 +2,7 @@
     <div class="col-12">
         <div class="p-card px-3 py-3">
             <div class="flex align-items-center justify-content-between">
-                <h5>Contribution Revision : {{ contributionRevisionTask?.description}} </h5>
+                <h5>{{ contributionRevisionTask?.referenceNo}}: Contribution Revision </h5>
                 <div>
                     <p-chip label="{{contributionRevisionTask.flowState}}" styleClass="status-chip-approved mr-2"></p-chip>
                     <p-button
@@ -33,6 +33,10 @@
                 <div class="field col-4">
                     <label class="text-gray-500">Category</label>
                     <p>{{ contributionRevisionTask.document.revisionType }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Action</label>
+                    <p>{{ contributionRevisionTask.document.revisionAction }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">ArmyNo</label>
