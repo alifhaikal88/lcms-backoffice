@@ -61,6 +61,7 @@ export const initProgramWithdrawalRecordResult: ProgramWithdrawalRecordSummaryRe
 };
 
 export const initProgramWithdrawal: ProgramWithdrawal = {
+    withdrawalType: undefined,
     budget: undefined, paymentMethod: undefined,
     approvedAmount: 0, entitledAmount: 0,
     uuid: "",

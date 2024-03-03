@@ -111,6 +111,7 @@ import {MonthSelect} from "@app/shared/components/month.select";
 import {ContributorRevisionActionPipe} from "@app/shared/pipes/contributor-revision-action.pipe";
 import {ContributionRevisionActionPipe} from "@app/shared/pipes/contribution-revision-action.pipe";
 import {ContributionRevisionTypePipe} from "@app/shared/pipes/contribution-revision-type.pipe";
+import {ConvertToKilobytePipe} from "@app/shared/pipes/convert-to-kilobyte.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -228,7 +229,8 @@ const CUSTOM_PIPES: Pipe[] = [
     ContributorRevisionTypePipe,
     ContributorRevisionActionPipe,
     DayTypePipe,
-    EventTypePipe
+    EventTypePipe,
+    ConvertToKilobytePipe,
 ];
 
 const SHARED_COMPONENTS: any[] = [

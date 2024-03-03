@@ -7,13 +7,17 @@ import {
     ProgramWithdrawalPage
 } from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal.page";
 import {
-    completeProgramWithdrawalTaskAction, findTodayWithdrawalBudgetAction, pickupWithdrawalDocumentAction
-    , removeProgramWithdrawalTaskAction
+    completeProgramWithdrawalTaskAction, findTodayWithdrawalBudgetAction,
+    findWithdrawalDocumentsAction,
+    findWithdrawalTransactionsAction,
+    pickupWithdrawalDocumentAction
+    ,
+    removeProgramWithdrawalTaskAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {
     selectProgramWithdrawal, selectProgramWithdrawalBudget,
-    selectProgramWithdrawalResult
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
+import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
 @UntilDestroy()
 @Component({
@@ -29,8 +33,9 @@ export class ProgramWithdrawalDraftPage extends ProgramWithdrawalPage implements
             console.log(this.programWithdrawal);
             this.programWithdrawal = withdrawal;
             if (this.programWithdrawal && this.programWithdrawal.referenceNo) {
-                // this.store.dispatch(findTodayWithdrawalBudgetAction());
-                // this.store.dispatch(findProgramWithdrawalTransactionsAction(this.programWithdrawal));
+                this.store.dispatch(findTodayWithdrawalBudgetAction());
+                this.store.dispatch(findWithdrawalDocumentsAction(this.programWithdrawal));
+                this.store.dispatch(findWithdrawalTransactionsAction(this.programWithdrawal));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
             }
@@ -55,6 +60,11 @@ export class ProgramWithdrawalDraftPage extends ProgramWithdrawalPage implements
                 label: 'Print',
                 command: (e) => this.downloadOrder()
             },
+            {
+                id: 'print',
+                label: 'Print',
+                command: (e) => this.downloadOrder()
+            },
         ];
     }
 
@@ -73,6 +83,11 @@ export class ProgramWithdrawalDraftPage extends ProgramWithdrawalPage implements
             {
                 id: 'pickup',
                 label: 'Pickup',
+                command: (e) => this.doPickup()
+            },
+            {
+                id: 'compare',
+                label: 'Doc vs Data',
                 command: (e) => this.doPickup()
             },
         ];
@@ -121,12 +136,18 @@ export class ProgramWithdrawalDraftPage extends ProgramWithdrawalPage implements
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(removeProgramWithdrawalTaskAction({taskId: this.programWithdrawalTask.taskId, body: val}));
+                this.store.dispatch(removeProgramWithdrawalTaskAction({
+                    taskId: this.programWithdrawalTask.taskId,
+                    body: val
+                }));
             }
         });
     }
 
-    doPickup():void{
+    doPickup(): void {
         this.store.dispatch(pickupWithdrawalDocumentAction(this.programWithdrawal));
+    }
+
+    viewDocument(document: WithdrawalDocument): void {
     }
 }

@@ -85,6 +85,7 @@ export const RESET_PROGRAM_WITHDRAWAL = '[ProgramWithdrawal] Reset ProgramWithdr
 export const FIND_WITHDRAWAL_TRANSACTIONS = '[ProgramWithdrawal] Find     Withdrawal Transaction';
 export const FIND_WITHDRAWAL_TRANSACTIONS_SUCCESS = '[ProgramWithdrawal] Find Withdrawal Transaction By Id Success';
 export const FIND_WITHDRAWAL_TRANSACTIONS_ERROR = '[ProgramWithdrawal] Find Withdrawal Transaction By Id Error';
+
 // documents
 export const FIND_WITHDRAWAL_DOCUMENTS = '[ProgramWithdrawal] Find  Withdrawal Doc';
 export const FIND_WITHDRAWAL_DOCUMENTS_SUCCESS = '[ProgramWithdrawal] Find  Withdrawal Doc By Id Success';
@@ -353,11 +354,11 @@ export const pickupWithdrawalDocumentAction = createAction(
     props<ProgramWithdrawal>());
 
 export const pickupWithdrawalDocumentSuccessAction = createAction(
-    PICKUP_WITHDRAWAL_DOCUMENT,
+    PICKUP_WITHDRAWAL_DOCUMENT_SUCCESS,
     props<ApplicationSuccess>());
 
 export const pickupWithdrawalDocumentErrorAction = createAction(
-    PICKUP_WITHDRAWAL_DOCUMENT,
+    PICKUP_WITHDRAWAL_DOCUMENT_ERROR,
     props<ApplicationError>());
 
 
@@ -368,9 +369,9 @@ export const findTodayWithdrawalBudgetAction = createAction(
     FIND_TODAY_WITHDRAWAL_BUDGET);
 
 export const findTodayWithdrawalBudgetSuccessAction = createAction(
-    FIND_TODAY_WITHDRAWAL_BUDGET,
+    FIND_TODAY_WITHDRAWAL_BUDGET_SUCCESS,
     props<WithdrawalBudget>());
 
 export const findTodayWithdrawalBudgetErrorAction = createAction(
-    FIND_TODAY_WITHDRAWAL_BUDGET,
+    FIND_TODAY_WITHDRAWAL_BUDGET_ERROR,
     props<ApplicationError>());

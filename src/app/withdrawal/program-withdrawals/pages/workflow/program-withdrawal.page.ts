@@ -27,6 +27,11 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {updateProgramWithdrawalAction} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
+import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {
+    selectProgramWithdrawalDocuments,
+    selectProgramWithdrawalTransactions
+} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 
 @UntilDestroy()
 @Component({
@@ -40,7 +45,8 @@ export class ProgramWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     programWithdrawal$!: Observable<ProgramWithdrawal>;
     programWithdrawal: ProgramWithdrawal | null;
     programWithdrawalBudget$: Observable<WithdrawalBudget>;
-    programWithdrawalTransactions$: Observable<WithdrawalTransaction>;
+    programWithdrawalDocuments$: Observable<WithdrawalDocument[]>;
+    programWithdrawalTransactions$: Observable<WithdrawalTransaction[]>;
     displayEditorDialog = false;
     displayEntryEditorDialog = false;
     displayAboutDialog = false;
@@ -58,7 +64,8 @@ export class ProgramWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
                 public location: Location,
                 public router: Router) {
         this.programWithdrawal = null;
-        // this.programWithdrawalTransactions$ = this.store.pipe(select(selectProgramWithdrawalTransactions));
+        this.programWithdrawalDocuments$ = this.store.pipe(select(selectProgramWithdrawalDocuments));
+        this.programWithdrawalTransactions$ = this.store.pipe(select(selectProgramWithdrawalTransactions));
         this.states = [
             {status: 'DRAFT', current: true},
             {status: 'VERIFY', current: false},

@@ -89,18 +89,18 @@ export class WithdrawalService {
     //  WITHDRAWAL DOCUMENTS
     // =================================================================================================================
     findWithdrawalDocuments(withdrawal: Withdrawal): Observable<WithdrawalDocument[]> {
-        const url = `${this.ENDPOINT_API}/withdrawals/${withdrawal.id}/withdrawal-documents`;
+        const url = `${this.ENDPOINT_API}/withdrawals/${withdrawal.uuid}/withdrawal-documents`;
         return this.http.get<WithdrawalDocument[]>(url);
     }
 
     findWithdrawalTransactions(withdrawal: Withdrawal): Observable<WithdrawalTransaction[]> {
-        const url = `${this.ENDPOINT_API}/withdrawals/${withdrawal.id}/withdrawal-transactions`;
+        const url = `${this.ENDPOINT_API}/withdrawals/${withdrawal.uuid}/withdrawal-transactions`;
         return this.http.get<WithdrawalTransaction[]>(url);
     }
 
     pickupWithdrawalDocuments(withdrawal: Withdrawal): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/withdrawals/${withdrawal.id}/withdrawal-documents/pickup`;
-        return this.http.get<ApplicationSuccess>(url);
+        const url = `${this.ENDPOINT_API}/withdrawals/${withdrawal.uuid}/withdrawal-documents/pickup`;
+        return this.http.post<ApplicationSuccess>(url, null);
     }
 
     // =================================================================================================================
@@ -153,7 +153,7 @@ export class WithdrawalService {
     }
 
     findProgramWithdrawalDocuments(withdrawal: ProgramWithdrawal): Observable<ProgramWithdrawalDocument[]> {
-        const url = `${this.ENDPOINT_API}/program-withdrawals/${withdrawal.id}/program-withdrawal-documents`;
+        const url = `${this.ENDPOINT_API}/program-withdrawals/${withdrawal.uuid}/program-withdrawal-documents`;
         return this.http.get<ProgramWithdrawalDocument[]>(url);
     }
 
@@ -262,7 +262,7 @@ export class WithdrawalService {
     }
 
     findHajjWithdrawalDocuments(withdrawal: HajjWithdrawal): Observable<HajjWithdrawalDocument[]> {
-        const url = `${this.ENDPOINT_API}/hajj-withdrawals/${withdrawal.id}/hajj-withdrawal-documents`;
+        const url = `${this.ENDPOINT_API}/hajj-withdrawals/${withdrawal.uuid}/hajj-withdrawal-documents`;
         return this.http.get<HajjWithdrawalDocument[]>(url);
     }
 

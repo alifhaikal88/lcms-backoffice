@@ -63,6 +63,12 @@
     <div class="col-9 flex">
         <div class="p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
             <p-tabView>
+                <p-tabPanel header="Documents">
+                    <lcms-program-withdrawal-document-table
+                        [programWithdrawal]="this.programWithdrawal"
+                        [withdrawalDocuments]="programWithdrawalDocuments$|async">
+                    </lcms-program-withdrawal-document-table>
+                </p-tabPanel>
                 <!--            <p-tabPanel header="SPBL Verification">-->
                 <!--                <p-table-->
                 <!--                    #dt-->

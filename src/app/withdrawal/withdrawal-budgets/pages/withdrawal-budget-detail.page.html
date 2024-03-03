@@ -2,7 +2,7 @@
     <div class="col-12">
         <div class="p-card px-3 py-3">
             <div class="flex align-items-center justify-content-between">
-                <h5>Business Year</h5>
+                <h5>{{ withdrawalBudget?.code }}: Withdrawal Budget</h5>
                 <div>
                     <p-chip label="{{withdrawalBudget?.code}}" styleClass="status-chip-approved mr-2"></p-chip>
                     <p-button
@@ -36,11 +36,11 @@
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Budgeted</label>
-                    <p>{{ withdrawalBudget?.budgetedAmount }}</p>
+                    <p>{{ withdrawalBudget?.budgetedAmount | number:'1.2-2' }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Accumulated</label>
-                    <p>{{ withdrawalBudget?.accumulatedAmount }}</p>
+                    <p>{{ withdrawalBudget?.accumulatedAmount | number:'1.2-2' }}</p>
                 </div>
             </div>
             <div class="p-card-footer flex justify-content-end flex-wrap">
@@ -53,19 +53,18 @@
 
     <div class="col-12">
         <p-tabView>
-            <p-tabPanel header="Months">
+            <p-tabPanel header="Approved Withdrawals">
                 <p-table
-                    #dt
                     [value]="(withdrawals$|async) || []"
                     dataKey="id">
                     <ng-template pTemplate="header">
                         <tr>
                             <th class="col-1 text-left">Ref No</th>
-                            <th class="col-2 text-left">Army No</th>
-                            <th class="col-1 text-center">Name</th>
-                            <th class="col-2 text-left">Type</th>
-                            <th class="col-2 text-left">Approved Amount</th>
-                            <th class="col-1 text-center">Status</th>
+                            <th class="col-2 text-left">Account No</th>
+                            <th class="col-1 text-left">Account Type</th>
+                            <th class="col-3 text-left">Name</th>
+                            <th class="col-1 text-center">Type</th>
+                            <th class="col-2 text-right">Approved Amount</th>
                             <th class="col-2 text-center">Action</th>
                         </tr>
                     </ng-template>
@@ -74,17 +73,20 @@
                             <td class="text-left">
                                 {{ rowData?.referenceNo }}
                             </td>
-                            <td class="text-center">
-                                {{ rowData?.armyNo }}
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.conributor?.name }}
+                            <td class="text-left">
+                                {{ rowData?.account?.accountNo }}
                             </td>
                             <td class="text-left">
+                                {{ rowData?.account?.accountType }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.contributor?.name }}
+                            </td>
+                            <td class="text-center">
                                 {{ rowData?.withdrawalType }}
                             </td>
-                            <td class="text-left">
-                                {{ rowData?.approvedAmount }}
+                            <td class="text-right">
+                                {{ rowData?.approvedAmount | number:'1.2-2' }}
                             </td>
                             <td class="text-center">
                                 <p-button pRipple

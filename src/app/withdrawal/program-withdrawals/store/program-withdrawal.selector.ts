@@ -11,4 +11,6 @@ export const selectProgramWithdrawalPooledTaskResult = createSelector(selectProg
 export const selectProgramWithdrawalPooledCountTask = createSelector(selectProgramWithdrawalState, state => state.programWithdrawalPooledTaskCount);
 export const selectProgramWithdrawalTask = createSelector(selectProgramWithdrawalState, state => state.programWithdrawalTask);
 export const selectProgramWithdrawalRecordResult = createSelector(selectProgramWithdrawalState, state => state.programWithdrawalRecordResult);
+export const selectProgramWithdrawalDocuments = createSelector(selectProgramWithdrawalState, state => state.programWithdrawalDocuments);
+export const selectProgramWithdrawalTransactions = createSelector(selectProgramWithdrawalState, state => state.programWithdrawalTransactions);
 export const selectProgramWithdrawalBudget = createSelector(selectProgramWithdrawalState, state => state.programWithdrawalBudget);

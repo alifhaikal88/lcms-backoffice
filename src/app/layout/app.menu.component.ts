@@ -101,12 +101,12 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/withdrawal/program-withdrawals/inbox/assigned']
                     },
                     {
-                        label: 'Tamat Perkhidmatan - Contributor',
+                        label: 'Tamat Perkhidmatan(Pencarum)',
                         icon: 'pi pi-fw pi-folder',
                         routerLink: ['/withdrawal/contributors']
                     },
                     {
-                        label: 'Tamat Perkhidmatan - Waris',
+                        label: 'Tamat Perkhidmatan(Waris)',
                         icon: 'pi pi-fw pi-folder',
                         routerLink: ['/withdrawal/contributors']
                     },
@@ -159,33 +159,18 @@ export class AppMenuComponent implements OnInit {
             },
             { separator: true },
             {
-                label: 'Pembayaran',
+                label: 'Payment',
                 icon: 'pi pi-fw pi-check-square',
                 items: [
                     {
-                        label: 'Dividen',
+                        label: 'Voucher',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/payment/vouchers']
                     },
                     {
-                        label: 'Pengeluaran',
+                        label: 'EFT/Cheque',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
-                    },
-                    {
-                        label: 'Dormant',
-                        icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
-                    },
-                    {
-                        label: 'Pembatalan',
-                        icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
-                    },
-                    {
-                        label: 'Penolakan Caruman',
-                        icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/payment/disbursement']
                     },
                 ]
             },

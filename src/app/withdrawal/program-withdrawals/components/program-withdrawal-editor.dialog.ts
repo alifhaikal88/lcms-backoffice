@@ -14,7 +14,6 @@ export class ProgramWithdrawalEditorDialog implements OnInit, OnDestroy {
     @ViewChild("dlg", {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() programWithdrawal!: ProgramWithdrawal | null;
-
     @Output() update: EventEmitter<ProgramWithdrawal> = new EventEmitter<ProgramWithdrawal>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 

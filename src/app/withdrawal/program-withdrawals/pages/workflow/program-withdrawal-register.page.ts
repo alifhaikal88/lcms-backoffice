@@ -7,10 +7,17 @@ import {
     ProgramWithdrawalPage
 } from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal.page";
 import {
-    completeProgramWithdrawalTaskAction
-    , removeProgramWithdrawalTaskAction
+    completeProgramWithdrawalTaskAction,
+    findTodayWithdrawalBudgetAction,
+    findWithdrawalDocumentsAction,
+    findWithdrawalTransactionsAction
+    ,
+    removeProgramWithdrawalTaskAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
-import {selectProgramWithdrawal} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
+import {
+    selectProgramWithdrawal,
+    selectProgramWithdrawalBudget
+} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 
 @UntilDestroy()
 @Component({
@@ -21,12 +28,14 @@ export class ProgramWithdrawalRegisterPage extends ProgramWithdrawalPage impleme
 
     override ngOnInit() {
         this.programWithdrawal$ = this.store.pipe(select(selectProgramWithdrawal));
-
-        this.programWithdrawal$.pipe(untilDestroyed(this)).subscribe(verification => {
+        this.programWithdrawalBudget$ = this.store.pipe(select(selectProgramWithdrawalBudget));
+        this.programWithdrawal$.pipe(untilDestroyed(this)).subscribe(withdrawal => {
             console.log(this.programWithdrawal);
-            this.programWithdrawal = verification;
+            this.programWithdrawal = withdrawal;
             if (this.programWithdrawal && this.programWithdrawal.referenceNo) {
-                // this.store.dispatch(findProgramWithdrawalTransactionsAction(this.programWithdrawal));
+                this.store.dispatch(findTodayWithdrawalBudgetAction());
+                this.store.dispatch(findWithdrawalDocumentsAction(this.programWithdrawal));
+                this.store.dispatch(findWithdrawalTransactionsAction(this.programWithdrawal));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
             }

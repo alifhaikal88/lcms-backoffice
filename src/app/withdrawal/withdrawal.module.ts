@@ -79,6 +79,9 @@ import {WithdrawalBudgetDetailPage} from "@app/withdrawal/withdrawal-budgets/pag
 import {
     WithdrawalBudgetEditorDialog
 } from "@app/withdrawal/withdrawal-budgets/components/withdrawal-budget-editor.dialog";
+import {
+    ProgramWithdrawalDocumentTable
+} from "@app/withdrawal/program-withdrawals/components/program-withdrawal-document-table.component";
 
 @NgModule({
     imports: [
@@ -103,6 +106,7 @@ import {
         ProgramAutocomplete,
         ProgramListPage,
         // program withdrawal
+        ProgramWithdrawalDocumentTable,
         ProgramWithdrawalInboxPage,
         ProgramWithdrawalWorkflowPage,
         ProgramWithdrawalSidebar,

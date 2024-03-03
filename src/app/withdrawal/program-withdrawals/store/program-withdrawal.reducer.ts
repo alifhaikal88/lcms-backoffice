@@ -12,7 +12,10 @@ import {
     findProgramWithdrawalByReferenceNoSuccessAction,
     findProgramWithdrawalTaskByTaskIdSuccessAction,
     loadProgramWithdrawalAction,
-    newProgramWithdrawalTaskAction, findTodayWithdrawalBudgetAction, findTodayWithdrawalBudgetSuccessAction
+    newProgramWithdrawalTaskAction,
+    findTodayWithdrawalBudgetAction,
+    findTodayWithdrawalBudgetSuccessAction,
+    findWithdrawalDocumentsSuccessAction, findWithdrawalTransactionsSuccessAction
 } from '@app/withdrawal/program-withdrawals/store/program-withdrawal.action';
 import {
     initState,
@@ -51,6 +54,12 @@ const reducer = createReducer(
     }),
     on(findProgramWithdrawalByReferenceNoSuccessAction, (state, result) => {
         return {...state, programWithdrawal: result};
+    }),
+    on(findWithdrawalDocumentsSuccessAction, (state, {documents}) => {
+        return {...state, programWithdrawalDocuments: documents};
+    }),
+    on(findWithdrawalTransactionsSuccessAction, (state, {transactions}) => {
+        return {...state, programWithdrawalTransactions: transactions};
     }),
     on(findTodayWithdrawalBudgetSuccessAction, (state, result) => {
         return {...state, programWithdrawalBudget: result};

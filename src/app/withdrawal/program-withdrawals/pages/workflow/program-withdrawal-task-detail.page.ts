@@ -33,7 +33,6 @@ export class ProgramWithdrawalTaskDetailPage implements OnInit {
         this.route.params.subscribe((params) => {
             const taskId = params['taskId'];
             console.log(`taskId ${taskId}`);
-
             this.store.dispatch(findProgramWithdrawalTaskByTaskIdAction({taskId: taskId}));
         });
     }
