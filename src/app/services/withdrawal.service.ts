@@ -35,7 +35,6 @@ export class WithdrawalService {
     constructor(public http: HttpClient) {
     }
 
-
     // ============================================================================================
     // CONTRIBUTION CHANNEL
     // ============================================================================================
@@ -65,9 +64,25 @@ export class WithdrawalService {
     //  WITHDRAWAL BUDGET
     // =================================================================================================================
 
+    findWithdrawalBudgets(year: number): Observable<WithdrawalBudget[]> {
+        const url = `${this.ENDPOINT_API}/withdrawal-budgets?year=${year}`;
+        return this.http.get<WithdrawalBudget[]>(url);
+    }
+
+    findWithdrawalBudgetByUuid(uuid: string): Observable<WithdrawalBudget> {
+        console.log(uuid);
+        const url = `${this.ENDPOINT_API}/withdrawal-budgets/${uuid}`;
+        return this.http.get<WithdrawalBudget>(url);
+    }
+
     findTodayWithdrawalBudget(): Observable<WithdrawalBudget> {
         const url = `${this.ENDPOINT_API}/withdrawal-budgets/today`;
         return this.http.get<WithdrawalBudget>(url);
+    }
+
+    findWithdrawals(budget: WithdrawalBudget): Observable<Withdrawal[]> {
+        const url = `${this.ENDPOINT_API}/withdrawal-budgets/${budget.uuid}/withdrawals`;
+        return this.http.get<Withdrawal[]>(url);
     }
 
     // =================================================================================================================

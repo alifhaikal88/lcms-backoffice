@@ -217,6 +217,11 @@ export class AppMenuComponent implements OnInit {
                 icon: 'pi pi-fw pi-calculator',
                 items: [
                     {
+                        label: 'Withdrawal Budget',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/withdrawal/withdrawal-budgets']
+                    },
+                    {
                         label: 'Business Year',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/common/business-years']

@@ -6,27 +6,6 @@ import {HajjWithdrawalPooledTaskPage} from "@app/withdrawal/hajj-withdrawals/pag
 import {HajjWithdrawalAssignedTaskPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-assigned-task.page";
 import {ProgramListPage} from "@app/withdrawal/programs/pages/program-list.page";
 import {
-    ContributionVerificationInboxPage
-} from "@app/deposit/contribution-verifications/pages/inbox/contribution-verification-inbox.page";
-import {
-    ContributionVerificationAssignedTaskPage
-} from "@app/deposit/contribution-verifications/pages/inbox/contribution-verification-assigned-task.page";
-import {
-    ContributionVerificationPooledTaskPage
-} from "@app/deposit/contribution-verifications/pages/inbox/contribution-verification-pooled-task.page";
-import {
-    ContributionVerificationArchivedRecordPage
-} from "@app/deposit/contribution-verifications/pages/inbox/contribution-verification-archived-record.page";
-import {
-    ContributionVerificationWorkflowPage
-} from "@app/deposit/contribution-verifications/pages/workflow/contribution-verification-workflow.page";
-import {
-    ContributionVerificationTaskStarterPage
-} from "@app/deposit/contribution-verifications/pages/workflow/contribution-verification-task-starter.page";
-import {
-    ContributionVerificationTaskDetailPage
-} from "@app/deposit/contribution-verifications/pages/workflow/contribution-verification-task-detail.page";
-import {
     ProgramWithdrawalInboxPage
 } from "@app/withdrawal/program-withdrawals/pages/inbox/program-withdrawal-inbox.page";
 import {
@@ -47,12 +26,22 @@ import {
 import {
     ProgramWithdrawalTaskDetailPage
 } from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-task-detail.page";
+import {WithdrawalBudgetListPage} from "@app/withdrawal/withdrawal-budgets/pages/withdrawal-budget-list.page";
+import {WithdrawalBudgetDetailPage} from "@app/withdrawal/withdrawal-budgets/pages/withdrawal-budget-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
         {
             path: 'programs',
             component: ProgramListPage,
+        },
+        {
+            path: 'withdrawal-budgets',
+            component: WithdrawalBudgetListPage,
+        },
+        {
+            path: 'withdrawal-budgets/:uuid',
+            component: WithdrawalBudgetDetailPage,
         },
         {
             path: 'program-withdrawals/inbox',

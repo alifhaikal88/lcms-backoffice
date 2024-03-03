@@ -1,6 +1,7 @@
 import {MetaObject} from '@app/shared/models/meta-object.model';
 
 export interface WithdrawalBudget extends MetaObject {
+    uuid: string;
     code: string;
     description: string;
     budgetDate: Date;
@@ -15,6 +16,7 @@ export interface WithdrawalBudgetResult {
 }
 
 export const initWithdrawalBudget: WithdrawalBudget = {
+    uuid: "",
     accumulatedAmount: 0, budgetDate: undefined, budgetedAmount: 0, code: "", description: ""
 };
 

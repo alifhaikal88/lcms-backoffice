@@ -6,17 +6,29 @@ import {CommonModule} from '@app/common/common.module';
 import {FEATURE_NAME, reducers} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {HajjWithdrawalEffects} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.effect";
-import {HajjWithdrawalDocumentUploaderDialog} from "@app/withdrawal/hajj-withdrawals/components/hajj-withdrawal-document-uploader.dialog";
-import {HajjWithdrawalPooledTaskPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-pooled-task.page";
-import {HajjWithdrawalWorkflowPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-workflow.page";
+import {
+    HajjWithdrawalDocumentUploaderDialog
+} from "@app/withdrawal/hajj-withdrawals/components/hajj-withdrawal-document-uploader.dialog";
+import {
+    HajjWithdrawalPooledTaskPage
+} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-pooled-task.page";
+import {
+    HajjWithdrawalWorkflowPage
+} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-workflow.page";
 import {HajjWithdrawalPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal.page";
 import {HajjWithdrawalNewPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-new.page";
 import {HajjWithdrawalTaskNewPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-task-new.page";
 import {HajjWithdrawalRecordListPage} from "@app/withdrawal/hajj-withdrawals/pages/hajj-withdrawal-record-list.page";
 import {HajjWithdrawalDraftPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-draft.page";
-import {HajjWithdrawalRecordDetailPage} from "@app/withdrawal/hajj-withdrawals/pages/hajj-withdrawal-record-detail.page";
-import {HajjWithdrawalAssignedTaskPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-assigned-task.page";
-import {HajjWithdrawalTaskDetailPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-task-detail.page";
+import {
+    HajjWithdrawalRecordDetailPage
+} from "@app/withdrawal/hajj-withdrawals/pages/hajj-withdrawal-record-detail.page";
+import {
+    HajjWithdrawalAssignedTaskPage
+} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-assigned-task.page";
+import {
+    HajjWithdrawalTaskDetailPage
+} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-task-detail.page";
 import {HajjWithdrawalEditorDialog} from "@app/withdrawal/hajj-withdrawals/components/hajj-withdrawal-editor.dialog";
 import {WithdrawalRoutingModule} from "@app/withdrawal/withdrawal.route";
 import {ProgramEffects} from "@app/withdrawal/programs/state/program.effect";
@@ -61,6 +73,12 @@ import {
 import {
     ProgramWithdrawalCheckPage
 } from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-check.page";
+import {WithdrawalBudgetEffects} from "@app/withdrawal/withdrawal-budgets/state/withdrawal-budget.effect";
+import {WithdrawalBudgetListPage} from "@app/withdrawal/withdrawal-budgets/pages/withdrawal-budget-list.page";
+import {WithdrawalBudgetDetailPage} from "@app/withdrawal/withdrawal-budgets/pages/withdrawal-budget-detail.page";
+import {
+    WithdrawalBudgetEditorDialog
+} from "@app/withdrawal/withdrawal-budgets/components/withdrawal-budget-editor.dialog";
 
 @NgModule({
     imports: [
@@ -70,12 +88,17 @@ import {
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
             ProgramEffects,
+            WithdrawalBudgetEffects,
             ProgramWithdrawalEffects,
             HajjWithdrawalEffects,
 
         ]),
     ],
     declarations: [
+        // budget withdrawals
+        WithdrawalBudgetEditorDialog,
+        WithdrawalBudgetListPage,
+        WithdrawalBudgetDetailPage,
         // program
         ProgramAutocomplete,
         ProgramListPage,

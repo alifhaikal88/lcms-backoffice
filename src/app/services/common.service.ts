@@ -313,6 +313,5 @@ export class CommonService {
         const url = `${this.ENDPOINT_API}/business-months/${businessMonth.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
-
 }
 
