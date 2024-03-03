@@ -12,7 +12,7 @@ import {
     findProgramWithdrawalByReferenceNoSuccessAction,
     findProgramWithdrawalTaskByTaskIdSuccessAction,
     loadProgramWithdrawalAction,
-    newProgramWithdrawalTaskAction
+    newProgramWithdrawalTaskAction, findTodayWithdrawalBudgetAction, findTodayWithdrawalBudgetSuccessAction
 } from '@app/withdrawal/program-withdrawals/store/program-withdrawal.action';
 import {
     initState,
@@ -51,6 +51,9 @@ const reducer = createReducer(
     }),
     on(findProgramWithdrawalByReferenceNoSuccessAction, (state, result) => {
         return {...state, programWithdrawal: result};
+    }),
+    on(findTodayWithdrawalBudgetSuccessAction, (state, result) => {
+        return {...state, programWithdrawalBudget: result};
     }),
 );
 

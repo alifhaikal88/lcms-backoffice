@@ -8,6 +8,7 @@ import {
     ProgramWithdrawalTaskSummary,
     ProgramWithdrawalTaskSummaryResult
 } from '@app/shared/models/program-withdrawal.model';
+import {initWithdrawalBudget, WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 
 export interface ProgramWithdrawalState {
     programWithdrawalTaskResult: ProgramWithdrawalTaskSummaryResult;
@@ -17,6 +18,7 @@ export interface ProgramWithdrawalState {
     programWithdrawal: ProgramWithdrawal;
     programWithdrawalAssignedTaskCount: number;
     programWithdrawalPooledTaskCount: number;
+    programWithdrawalBudget: WithdrawalBudget;
 }
 
 export const initState: ProgramWithdrawalState = {
@@ -27,4 +29,5 @@ export const initState: ProgramWithdrawalState = {
     programWithdrawal: initProgramWithdrawal,
     programWithdrawalAssignedTaskCount: 0,
     programWithdrawalPooledTaskCount: 0,
+    programWithdrawalBudget: initWithdrawalBudget,
 };

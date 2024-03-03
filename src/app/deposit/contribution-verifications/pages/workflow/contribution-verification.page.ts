@@ -44,6 +44,7 @@ export class ContributionVerificationPage implements OnInit, OnDestroy, AfterVie
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
+    states: any[] = [];
 
     constructor(public confirmationService: ConfirmationService,
                 public depositService: DepositService,
@@ -54,6 +55,13 @@ export class ContributionVerificationPage implements OnInit, OnDestroy, AfterVie
                 public router: Router) {
         this.contributionVerification = null;
         this.contributionVerificationTransactions$ = this.store.pipe(select(selectContributionVerificationTransactions));
+        this.states = [
+            {status: 'DRAFT', current: false},
+            {status: 'VALIDATE', current: false},
+            {status: 'VERIFY', current: true},
+            {status: 'CHECK', current: false},
+            {status: 'APPROVE', current: false}
+        ];
     }
 
     ngOnInit() {
@@ -145,12 +153,15 @@ export class ContributionVerificationPage implements OnInit, OnDestroy, AfterVie
     link() {
         this.store.dispatch(linkContributionVerificationAction(this.contributionVerification));
     }
+
     unlink() {
         this.store.dispatch(unlinkContributionVerificationAction(this.contributionVerification));
     }
+
     recalculate() {
         this.store.dispatch(recalculateContributionVerificationAction(this.contributionVerification));
     }
+
     post() {
         this.store.dispatch(postContributionVerificationAction(this.contributionVerification));
     }

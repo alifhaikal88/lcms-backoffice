@@ -22,9 +22,9 @@ export class ContributionVerificationSidebar implements OnDestroy {
             archived: 22,
         };
         this.items = [
-            { label: 'Inbox', icon: 'pi pi-star', badge: this.badgeValues.assigned, routerLink: '/deposit/contribution-verifications/inbox/assigned' },
-            { label: 'Pool', icon: 'pi pi-bookmark', badge: this.badgeValues.pooled, routerLink: '/deposit/contribution-verifications/inbox/pooled' },
-            { label: 'Archived', icon: 'pi pi-book', badge: this.badgeValues.archived, routerLink: '/deposit/contribution-verifications/inbox/archived' },
+            { label: 'MyTask', icon: 'pi pi-star', badge: this.badgeValues.assigned, routerLink: '/deposit/contribution-verifications/inbox/assigned' },
+            { label: 'Open', icon: 'pi pi-bookmark', badge: this.badgeValues.pooled, routerLink: '/deposit/contribution-verifications/inbox/pooled' },
+            { label: 'Archived', icon: 'pi pi-book', routerLink: '/deposit/contribution-verifications/inbox/archived' },
             { label: 'Reports', icon: 'pi pi-print' , routerLink: '/deposit/contribution-verifications/inbox/report' },
         ];
         //this.mailSubscription = this.mailService.mails$.subscribe(data => this.getBadgeValues(data));

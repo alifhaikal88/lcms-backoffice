@@ -1,0 +1,99 @@
+import {FlowState} from '@app/shared/models/flow-state.enum';
+import {Task} from '@app/shared/models/task.model';
+import {FlowObject} from '@app/shared/models/flow-object.model';
+import {Record} from '@app/shared/models/record.model';
+import {initFlowData} from "@app/shared/models/flow-data.model";
+import {Contributor} from "@app/shared/models/contributor.model";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
+import {PaymentMethod} from "@app/shared/models/payment-method.enum";
+
+export interface Withdrawal extends FlowObject {
+    armyNo: string;
+    entitledAmount: number;
+    approvedAmount: number;
+    paymentMethod: PaymentMethod;
+    contributor: Contributor | null;
+    account: ContributorAccount | null;
+    budget: WithdrawalBudget | null;
+}
+
+export interface WithdrawalResult {
+    totalSize: number;
+    data: Withdrawal[];
+}
+
+export interface WithdrawalRecordSummary extends Record {
+    title: string;
+    flowState: FlowState;
+}
+
+export interface WithdrawalSearchSummary {
+    referenceNo: string;
+    description: string;
+    title: string;
+}
+
+export interface WithdrawalSearchSummaryResult {
+    totalSize: number;
+    data: WithdrawalSearchSummary[];
+}
+
+export interface WithdrawalRecordSummaryResult {
+    totalSize: number;
+    data: WithdrawalRecordSummary[];
+}
+
+export interface WithdrawalTaskSummary extends Task {
+    document: Withdrawal;
+    title: string;
+}
+
+export interface WithdrawalTaskSummaryResult {
+    totalSize: number;
+    data: WithdrawalTaskSummary[];
+}
+
+export const initWithdrawalResult: WithdrawalResult = {
+    data: [], totalSize: 0
+};
+
+export const initWithdrawalTaskResult: WithdrawalTaskSummaryResult = {
+    data: [], totalSize: 0
+};
+
+export const initWithdrawalRecordResult: WithdrawalRecordSummaryResult = {
+    data: [], totalSize: 0
+};
+
+export const initWithdrawal: Withdrawal = {
+    budget: undefined, paymentMethod: undefined,
+    approvedAmount: 0, entitledAmount: 0,
+    uuid: "",
+    description: "", account: undefined,
+    referenceNo: "",
+    armyNo: "",
+    contributor: null,
+    sourceNo: "",
+    flowData: initFlowData,
+    flowState: FlowState.DRAFTED
+};
+
+export const initWithdrawals: Withdrawal[] = [];
+
+export const initWithdrawalTaskSummary: WithdrawalTaskSummary = {
+    uuid: "",
+    candidate: "",
+    createdDate: undefined,
+    id: null,
+    taskId: "",
+    taskName: "",
+    assignee: "",
+    referenceNo: "",
+    sourceNo: "",
+    description: "",
+    title: "",
+    document: initWithdrawal,
+    flowData: initFlowData,
+    flowState: FlowState.DRAFTED
+};

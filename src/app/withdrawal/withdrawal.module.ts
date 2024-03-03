@@ -55,6 +55,12 @@ import {
     ProgramWithdrawalEditorDialog
 } from "@app/withdrawal/program-withdrawals/components/program-withdrawal-editor.dialog";
 import {ProgramWithdrawalEffects} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.effect";
+import {
+    ProgramWithdrawalRegisterPage
+} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-register.page";
+import {
+    ProgramWithdrawalCheckPage
+} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-check.page";
 
 @NgModule({
     imports: [
@@ -84,6 +90,8 @@ import {ProgramWithdrawalEffects} from "@app/withdrawal/program-withdrawals/stor
         ProgramWithdrawalTaskPage,
         ProgramWithdrawalTaskStarterPage,
         ProgramWithdrawalDraftPage,
+        ProgramWithdrawalRegisterPage,
+        ProgramWithdrawalCheckPage,
         ProgramWithdrawalTaskDetailPage,
         ProgramWithdrawalWorkflowPage,
         ProgramWithdrawalEditorDialog,

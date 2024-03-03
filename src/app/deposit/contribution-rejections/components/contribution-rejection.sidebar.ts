@@ -22,9 +22,9 @@ export class ContributionRejectionSidebar implements OnDestroy {
             archived: 22,
         };
         this.items = [
-            { label: 'Inbox', icon: 'pi pi-star', badge: this.badgeValues.assigned, routerLink: '/deposit/contribution-rejections/inbox/assigned' },
-            { label: 'Pool', icon: 'pi pi-bookmark', badge: this.badgeValues.pooled, routerLink: '/deposit/contribution-rejections/inbox/pooled' },
-            { label: 'Archived', icon: 'pi pi-book', badge: this.badgeValues.archived, routerLink: '/deposit/contribution-rejections/inbox/archived' },
+            { label: 'MyTask', icon: 'pi pi-star', badge: this.badgeValues.assigned, routerLink: '/deposit/contribution-rejections/inbox/assigned' },
+            { label: 'Open', icon: 'pi pi-bookmark', badge: this.badgeValues.pooled, routerLink: '/deposit/contribution-rejections/inbox/pooled' },
+            { label: 'Archived', icon: 'pi pi-book', routerLink: '/deposit/contribution-rejections/inbox/archived' },
             { label: 'Reports', icon: 'pi pi-print' , routerLink: '/deposit/contribution-rejections/inbox/report' },
         ];
         //this.mailSubscription = this.mailService.mails$.subscribe(data => this.getBadgeValues(data));

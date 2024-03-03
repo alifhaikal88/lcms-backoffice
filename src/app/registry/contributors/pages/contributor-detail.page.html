@@ -62,7 +62,7 @@
 
     <div class="col-12">
         <p-tabView>
-            <p-tabPanel header="Accounts">
+            <p-tabPanel header="Accounts ({{(contributorAccounts$|async).length}})">
                 <p-table
                     #dt
                     [value]="(contributorAccounts$|async) || []"

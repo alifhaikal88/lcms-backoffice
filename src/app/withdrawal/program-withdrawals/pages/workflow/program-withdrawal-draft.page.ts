@@ -7,10 +7,13 @@ import {
     ProgramWithdrawalPage
 } from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal.page";
 import {
-    completeProgramWithdrawalTaskAction
+    completeProgramWithdrawalTaskAction, findTodayWithdrawalBudgetAction, pickupWithdrawalDocumentAction
     , removeProgramWithdrawalTaskAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
-import {selectProgramWithdrawal} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
+import {
+    selectProgramWithdrawal, selectProgramWithdrawalBudget,
+    selectProgramWithdrawalResult
+} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 
 @UntilDestroy()
 @Component({
@@ -21,16 +24,25 @@ export class ProgramWithdrawalDraftPage extends ProgramWithdrawalPage implements
 
     override ngOnInit() {
         this.programWithdrawal$ = this.store.pipe(select(selectProgramWithdrawal));
-
-        this.programWithdrawal$.pipe(untilDestroyed(this)).subscribe(verification => {
+        this.programWithdrawalBudget$ = this.store.pipe(select(selectProgramWithdrawalBudget));
+        this.programWithdrawal$.pipe(untilDestroyed(this)).subscribe(withdrawal => {
             console.log(this.programWithdrawal);
-            this.programWithdrawal = verification;
+            this.programWithdrawal = withdrawal;
             if (this.programWithdrawal && this.programWithdrawal.referenceNo) {
+                // this.store.dispatch(findTodayWithdrawalBudgetAction());
                 // this.store.dispatch(findProgramWithdrawalTransactionsAction(this.programWithdrawal));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
             }
         });
+
+        this.states = [
+            {status: 'DRAFT', current: false},
+            {status: 'REGISTER', current: true},
+            {status: 'VERIFY', current: false},
+            {status: 'CHECK', current: false},
+            {status: 'APPROVE', current: false}
+        ];
     }
 
     override ngAfterViewInit() {
@@ -58,6 +70,11 @@ export class ProgramWithdrawalDraftPage extends ProgramWithdrawalPage implements
                 label: 'Edit',
                 command: (e) => this.showEditorDialog()
             },
+            {
+                id: 'pickup',
+                label: 'Pickup',
+                command: (e) => this.doPickup()
+            },
         ];
     }
 
@@ -77,12 +94,23 @@ export class ProgramWithdrawalDraftPage extends ProgramWithdrawalPage implements
     }
 
     completeTask() {
+        console.log(this.programWithdrawalTask);
         this.confirmationService.confirm({
             message: 'Are sure you want to perform this action?',
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
                 this.store.dispatch(completeProgramWithdrawalTaskAction({taskId: this.programWithdrawalTask.taskId}));
+            }
+        });
+    }
+
+    rejectTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
             }
         });
     }
@@ -98,4 +126,7 @@ export class ProgramWithdrawalDraftPage extends ProgramWithdrawalPage implements
         });
     }
 
+    doPickup():void{
+        this.store.dispatch(pickupWithdrawalDocumentAction(this.programWithdrawal));
+    }
 }

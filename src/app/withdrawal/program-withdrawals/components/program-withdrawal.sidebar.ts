@@ -20,9 +20,9 @@ export class ProgramWithdrawalSidebar implements OnDestroy {
             archived: 22,
         };
         this.items = [
-            { label: 'Inbox', icon: 'pi pi-star', badge: this.badgeValues.assigned, routerLink: '/withdrawal/program-withdrawals/inbox/assigned' },
-            { label: 'Pool', icon: 'pi pi-bookmark', badge: this.badgeValues.pooled, routerLink: '/withdrawal/program-withdrawals/inbox/pooled' },
-            { label: 'Archived', icon: 'pi pi-book', badge: this.badgeValues.archived, routerLink: '/withdrawal/program-withdrawals/inbox/archived' },
+            { label: 'MyTask', icon: 'pi pi-star', badge: this.badgeValues.assigned, routerLink: '/withdrawal/program-withdrawals/inbox/assigned' },
+            { label: 'Open', icon: 'pi pi-bookmark', badge: this.badgeValues.pooled, routerLink: '/withdrawal/program-withdrawals/inbox/pooled' },
+            { label: 'Archived', icon: 'pi pi-book', routerLink: '/withdrawal/program-withdrawals/inbox/archived' },
             { label: 'Reports', icon: 'pi pi-print' , routerLink: '/withdrawal/program-withdrawals/inbox/report' },
         ];
         this.routeSubscription = this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((params: any) => {

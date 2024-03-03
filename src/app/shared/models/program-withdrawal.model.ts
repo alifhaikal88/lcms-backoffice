@@ -6,12 +6,10 @@ import {initFlowData} from "@app/shared/models/flow-data.model";
 import {Contributor} from "@app/shared/models/contributor.model";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {Program} from "@app/shared/models/program.model";
+import {Withdrawal} from "@app/shared/models/withdrawal.model";
 
-export interface ProgramWithdrawal extends FlowObject {
-    armyNo: string;
+export interface ProgramWithdrawal extends Withdrawal {
     program: Program;
-    contributor: Contributor | null;
-    account: ContributorAccount | null;
 }
 
 export interface ProgramWithdrawalResult {
@@ -63,6 +61,8 @@ export const initProgramWithdrawalRecordResult: ProgramWithdrawalRecordSummaryRe
 };
 
 export const initProgramWithdrawal: ProgramWithdrawal = {
+    budget: undefined, paymentMethod: undefined,
+    approvedAmount: 0, entitledAmount: 0,
     uuid: "",
     description: "", account: undefined, program: undefined,
     referenceNo: "",

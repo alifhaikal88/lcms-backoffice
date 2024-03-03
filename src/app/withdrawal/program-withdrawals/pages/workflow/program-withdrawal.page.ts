@@ -25,6 +25,8 @@ import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {updateProgramWithdrawalAction} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
+import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
+import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 
 @UntilDestroy()
 @Component({
@@ -37,6 +39,8 @@ export class ProgramWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     totalAmount = 0;
     programWithdrawal$!: Observable<ProgramWithdrawal>;
     programWithdrawal: ProgramWithdrawal | null;
+    programWithdrawalBudget$: Observable<WithdrawalBudget>;
+    programWithdrawalTransactions$: Observable<WithdrawalTransaction>;
     displayEditorDialog = false;
     displayEntryEditorDialog = false;
     displayAboutDialog = false;
@@ -44,6 +48,7 @@ export class ProgramWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
+    states: any[] = [];
 
     constructor(public confirmationService: ConfirmationService,
                 public withdrawalService: WithdrawalService,
@@ -54,6 +59,12 @@ export class ProgramWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
                 public router: Router) {
         this.programWithdrawal = null;
         // this.programWithdrawalTransactions$ = this.store.pipe(select(selectProgramWithdrawalTransactions));
+        this.states = [
+            {status: 'DRAFT', current: true},
+            {status: 'VERIFY', current: false},
+            {status: 'CHECK', current: false},
+            {status: 'APPROVE', current: false}
+        ];
     }
 
     ngOnInit() {

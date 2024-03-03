@@ -11,6 +11,8 @@ export interface Program extends MetaObject {
     accountBalance:number;
     accountType: ContributionAccountType;
     accountCode:AccountCode;
+    startDate: Date;
+    endDate:Date;
 }
 
 export interface ProgramResult {
@@ -20,6 +22,7 @@ export interface ProgramResult {
 }
 
 export const initProgram: Program = {
+    endDate: undefined, startDate: undefined,
     accountBalance: 0, accountCode: undefined, limitAmount: 0,
     accountAge: 0, accountType: undefined, amountLimit: 0,
     id: null,

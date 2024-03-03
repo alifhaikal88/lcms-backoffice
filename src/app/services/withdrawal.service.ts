@@ -22,6 +22,10 @@ import {ProgramWithdrawalDocument} from "@app/shared/models/program-withdrawal-d
 import {ContributionChannel, ContributionChannelResult} from "@app/shared/models/contribution-channel.model";
 import {Program, ProgramResult} from "@app/shared/models/program.model";
 import {ProgramWithdrawalTaskStarter} from "@app/shared/models/program-withdrawal-task-starter.model";
+import {Withdrawal} from "@app/shared/models/withdrawal.model";
+import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
+import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 
 @Injectable()
 export class WithdrawalService {
@@ -54,6 +58,34 @@ export class WithdrawalService {
     updateProgram(program: Program): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/programs/${program.id}`;
         return this.http.put<ApplicationSuccess>(url, program);
+    }
+
+
+    // =================================================================================================================
+    //  WITHDRAWAL BUDGET
+    // =================================================================================================================
+
+    findTodayWithdrawalBudget(): Observable<WithdrawalBudget> {
+        const url = `${this.ENDPOINT_API}/withdrawal-budgets/today`;
+        return this.http.get<WithdrawalBudget>(url);
+    }
+
+    // =================================================================================================================
+    //  WITHDRAWAL DOCUMENTS
+    // =================================================================================================================
+    findWithdrawalDocuments(withdrawal: Withdrawal): Observable<WithdrawalDocument[]> {
+        const url = `${this.ENDPOINT_API}/withdrawals/${withdrawal.id}/withdrawal-documents`;
+        return this.http.get<WithdrawalDocument[]>(url);
+    }
+
+    findWithdrawalTransactions(withdrawal: Withdrawal): Observable<WithdrawalTransaction[]> {
+        const url = `${this.ENDPOINT_API}/withdrawals/${withdrawal.id}/withdrawal-transactions`;
+        return this.http.get<WithdrawalTransaction[]>(url);
+    }
+
+    pickupWithdrawalDocuments(withdrawal: Withdrawal): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/withdrawals/${withdrawal.id}/withdrawal-documents/pickup`;
+        return this.http.get<ApplicationSuccess>(url);
     }
 
     // =================================================================================================================
@@ -125,9 +157,9 @@ export class WithdrawalService {
         return this.http.post(url, null);
     }
 
-    claimProgramWithdrawalTask(taskIds: string[]) {
-        const url = `${this.ENDPOINT_API}/program-withdrawals/claim-task`;
-        return this.http.post(url, taskIds);
+    claimProgramWithdrawalTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/claim-task/${taskId}`;
+        return this.http.post(url, null);
     }
 
     removeProgramWithdrawalTask(taskId: string, remover: TaskRemover) {
@@ -158,12 +190,13 @@ export class WithdrawalService {
     }
 
     //  documents
-    uploadProgramWithdrawalDocument(withdrawal: ProgramWithdrawal, file: any): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/program-withdrawals/${withdrawal.referenceNo}/program-withdrawal-documents/upload`;
-        const formData = new FormData();
-        formData.append('file', file);
-        return this.http.post<ApplicationSuccess>(url, formData);
-    }
+    // uploadProgramWithdrawalDocument(withdrawal: ProgramWithdrawal, file: any): Observable<ApplicationSuccess> {
+    //     const url = `${this.ENDPOINT_API}/program-withdrawals/${withdrawal.referenceNo}/program-withdrawal-documents/upload`;
+    //     const formData = new FormData();
+    //     formData.append('file', file);
+    //     return this.http.post<ApplicationSuccess>(url, formData);
+    // }
+
     // =================================================================================================================
     // HAJJ WITHDRAWAL
     // =================================================================================================================

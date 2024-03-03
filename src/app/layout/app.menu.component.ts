@@ -334,6 +334,28 @@ export class AppMenuComponent implements OnInit {
             },
             { separator: true },
             {
+                label: 'Monitor',
+                icon: 'pi pi-fw pi-camera',
+                items: [
+                    {
+                        label: 'SMS Queue',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/maintenance/events']
+                    },
+                    {
+                        label: 'Contributor Changes',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/common/country-codes']
+                    },
+                    {
+                        label: 'Contributor Account Changes',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/common/country-codes']
+                    },
+                ]
+            },
+            { separator: true },
+            {
                 label: 'User & Groups Management',
                 icon: 'pi pi-fw pi-user',
                 items: [

@@ -14,6 +14,7 @@ import {
     selectProgramWithdrawalPooledTaskResult
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 import {
+    countAssignedProgramWithdrawalAction,
     countPooledProgramWithdrawalAction,
     findPooledProgramWithdrawalsAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
@@ -30,22 +31,6 @@ export class ProgramWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     programWithdrawalPooledTaskResult$!: Observable<ProgramWithdrawalTaskSummaryResult>;
     programWithdrawalPooledCountTask$!: Observable<number>;
     totalRecords = 0;
-    cols = [
-        {field: 'referenceNo', header: 'No ProgramWithdrawal Request', style: {class: 'col-1'}},
-        {field: 'requestedDate', header: 'Requested Date', style: {class: 'col-1'}},
-        {field: 'description', header: 'Description', style: {class: 'col-1'}},
-        {field: 'flowState', header: 'Status', style: {class: 'col-1'}},
-    ];
-    cols2 = [
-        {field: 'referenceNo', header: 'No ProgramWithdrawal', style: {class: 'col-0-25'}},
-        {field: 'createdDate', header: 'Tkh Permohonan', style: {class: 'col-0-25'}},
-        {field: 'departmentCode', header: 'Jabatan', style: {class: 'col-0-25'}},
-        {field: 'description', header: 'Description', style: {class: 'col-1'}},
-        {field: 'flowState', header: 'Status', style: {class: 'col-0-25'}},
-        {field: 'payableAmount', header: 'Jumlah (RM)', style: {class: 'col-0-25'}},
-        {field: 'dueDate', header: 'Tkh Akhir', style: {class: 'col-0-25'}},
-        {field: 'action', header: '', style: {class: 'col-0-25'}},
-    ];
     searchForm: FormGroup;
     keyword = '';
 
@@ -68,12 +53,14 @@ export class ProgramWithdrawalPooledTaskPage implements OnInit, OnDestroy {
         this.store.dispatch(countPooledProgramWithdrawalAction());
     }
 
-    createTask() {
-        this.router.navigate(['ProgramWithdrawal/ProgramWithdrawal-tasks/pooled/new']);
-    }
-
-    viewTask(taskId: string) {
-        this.router.navigate(['ProgramWithdrawal/ProgramWithdrawal-tasks/pooled', taskId]);
+    claimTask(taskId: string) {
+        this.withdrawalService.claimProgramWithdrawalTask(taskId)
+            .pipe(take(1))
+            .subscribe(() => {
+                this.filterPoolData();
+                this.store.dispatch(countAssignedProgramWithdrawalAction());
+                this.store.dispatch(countPooledProgramWithdrawalAction());
+            });
     }
 
     completeTask(taskId: string) {
@@ -81,7 +68,7 @@ export class ProgramWithdrawalPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countPooledProgramWithdrawalAction());
+                this.store.dispatch(countAssignedProgramWithdrawalAction());
                 this.store.dispatch(countPooledProgramWithdrawalAction());
             });
     }

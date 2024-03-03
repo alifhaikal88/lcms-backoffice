@@ -56,7 +56,7 @@ import {
         },
         {
             path: 'program-withdrawals/inbox',
-            data: {breadcrumb: 'Contribution Verifications'},
+            data: {breadcrumb: 'Program Withdrawals'},
             component: ProgramWithdrawalInboxPage,
             children: [
                 {
@@ -83,7 +83,7 @@ import {
         },
         {
             path: 'program-withdrawals/workflow',
-            data: {breadcrumb: 'Contribution Verifications'},
+            data: {breadcrumb: 'Program Withdrawals'},
             component: ProgramWithdrawalWorkflowPage,
             children: [
                 {

@@ -13,8 +13,9 @@ $gutter: 1rem; //for primeflex grid system
 @import "../node_modules/quill/dist/quill.snow.css";
 
 
-/*ltat badges*/
-@import "assets/ltat/styles/badges.scss";
+/*LCMS*/
+@import "assets/lcms/styles/badges.scss";
+@import "assets/lcms/styles/colors.scss";
 
 /* Demos */
 @import "assets/demo/styles/flags/flags.css";
@@ -24,4 +25,68 @@ $gutter: 1rem; //for primeflex grid system
 /* branding */
 .p-component {
     border-radius: 10px; /* Adjust the border-radius value as desired */
+}
+
+//.p-button {
+//    background-color: $lcms-dark-blue;
+//    &:hover {
+//        background-color: darken($lcms-dark-blue, 10%);
+//    }
+//}
+
+.lcms-budget-card {
+    color: $neutral-1;
+    background-color: $lcms-red-500 ;
+}
+
+.lcms-number-card {
+    color: $neutral-1;
+    background-color: $lcms-dark-blue-500 ;
+}
+
+
+.lcms-button-workflow {
+    background-color: $lcms-dark-blue;
+    color: white; // assuming you want white text, adjust as needed
+}
+
+.lcms-button-back {
+    background-color: $lcms-light-blue;
+    color: white;
+}
+
+.lcms-button-reject {
+    background-color: $lcms-red;
+    color: white;
+}
+
+.badge-container {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Ensure the badges and icons are centered */
+    border: 2px solid $neutral-3; /* Set border style */
+    border-radius: 20px; /* Adjust the border-radius value as desired */
+    padding-left:10px;
+    padding-right:10px;
+}
+
+.state-badge-off .p-badge {
+    color: $neutral-6; /* Text color */
+    background-color: #fff; /* Background color (white) */
+    border: 2px solid $neutral-3; /* Set border style */
+    font-size: 12px; /* Increase badge text size */
+    padding: 0 0.5em; /* Adjust badge size */
+}
+
+.state-badge-on .p-badge {
+    color: $neutral-8; /* Text color */
+    background-color: #fff; /* Background color (white) */
+    border: 2px solid $neutral-8; /* Set border style */
+    font-size: 12px; /* Increase badge text size */
+    padding: 0 0.5em; /* Adjust badge size */
+}
+
+.arrow-icon {
+    margin: 0 5px; /* Adjust the spacing around the arrow icon */
+    color: $neutral-8; /* Match the arrow color with the badge outline */
 }

@@ -42,11 +42,15 @@ import {
     startProgramWithdrawalTaskSuccessAction,
     updateProgramWithdrawalAction,
     updateProgramWithdrawalSuccessAction,
-    findProgramWithdrawalDocumentsAction,
-    findProgramWithdrawalDocumentsSuccessAction,
-    uploadProgramWithdrawalDocumentAction,
-    uploadProgramWithdrawalDocumentSuccessAction,
-    uploadProgramWithdrawalDocumentErrorAction, completeProgramWithdrawalTaskSuccessAction,
+    findWithdrawalDocumentsAction,
+    findWithdrawalDocumentsSuccessAction,
+    completeProgramWithdrawalTaskSuccessAction,
+    pickupWithdrawalDocumentAction,
+    findWithdrawalTransactionsAction,
+    findWithdrawalTransactionsSuccessAction,
+    pickupWithdrawalDocumentSuccessAction,
+    pickupWithdrawalDocumentErrorAction,
+    findTodayWithdrawalBudgetAction, findTodayWithdrawalBudgetSuccessAction,
 } from '@app/withdrawal/program-withdrawals/store/program-withdrawal.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
@@ -195,7 +199,7 @@ export class ProgramWithdrawalEffects {
             switchMap(starter => this.withdrawalService.startProgramWithdrawalTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/program-withdrawals/assigned', success.result]);
+                        this.router.navigate(['withdrawal/program-withdrawals/workflow/task', success.result]);
                         return startProgramWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -216,7 +220,7 @@ export class ProgramWithdrawalEffects {
             switchMap(action => this.withdrawalService.completeProgramWithdrawalTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/program-withdrawals/assigned']);
+                        this.router.navigate(['withdrawal/program-withdrawals/inbox/assigned']);
                         return completeProgramWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -236,7 +240,7 @@ export class ProgramWithdrawalEffects {
         this.action$.pipe(
             ofType(claimProgramWithdrawalTaskAction),
             switchMap(action =>
-                this.withdrawalService.claimProgramWithdrawalTask(action.taskIds)
+                this.withdrawalService.claimProgramWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
                             this.router.navigate(['withdrawal/program-withdrawal-tasks/assigned']);
@@ -358,14 +362,15 @@ export class ProgramWithdrawalEffects {
         )
     ));
 
-
-    findProgramWithdrawalDocuments$ = createEffect(() =>
+    // related
+    // transactions
+    findWithdrawalTransactions$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findProgramWithdrawalDocumentsAction),
+            ofType(findWithdrawalTransactionsAction),
             switchMap(withdrawal =>
-                this.withdrawalService.findProgramWithdrawalDocuments(withdrawal)
+                this.withdrawalService.findWithdrawalTransactions(withdrawal)
                     .pipe(
-                        map(result => findProgramWithdrawalDocumentsSuccessAction({documents: result})),
+                        map(result => findWithdrawalTransactionsSuccessAction({transactions: result})),
                         catchError(err => of(toastErrorAction({
                             payload: {
                                 life: 5000,
@@ -378,23 +383,61 @@ export class ProgramWithdrawalEffects {
             )
         ));
 
-
     // documents
-    uploadProgramWithdrawalDocument$ = createEffect(() =>
+    findWithdrawalDocuments$ = createEffect(() =>
         this.action$.pipe(
-            ofType(uploadProgramWithdrawalDocumentAction),
-            switchMap(action => this.withdrawalService.uploadProgramWithdrawalDocument(action.withdrawal, action.file)
+            ofType(findWithdrawalDocumentsAction),
+            switchMap(withdrawal =>
+                this.withdrawalService.findWithdrawalDocuments(withdrawal)
+                    .pipe(
+                        map(result => findWithdrawalDocumentsSuccessAction({documents: result})),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        ));
+
+    pickupWithdrawalDocument$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(pickupWithdrawalDocumentAction),
+            switchMap(withdrawal => this.withdrawalService.pickupWithdrawalDocuments(withdrawal)
                 .pipe(
                     concatMap(success => [
-                        uploadProgramWithdrawalDocumentSuccessAction(success),
+                        pickupWithdrawalDocumentSuccessAction(success),
                     ]),
                     withLatestFrom(this.store.pipe(select(selectProgramWithdrawal))),
                     concatMap(([action, withdrawal]: [TypedAction<any>, ProgramWithdrawal]) => [
                         findProgramWithdrawalByReferenceNoAction({referenceNo: withdrawal.referenceNo})
                     ]),
-                    catchError(error => of(uploadProgramWithdrawalDocumentErrorAction(error)))
+                    catchError(error => of(pickupWithdrawalDocumentErrorAction(error)))
                 )
             ),
+        ));
+
+    // budget
+    findWithdrawalBudgets$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findTodayWithdrawalBudgetAction),
+            switchMap(todayWithdrawal =>
+                this.withdrawalService.findTodayWithdrawalBudget()
+                    .pipe(
+                        map(result => findTodayWithdrawalBudgetSuccessAction(result)),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
         ));
 
 }

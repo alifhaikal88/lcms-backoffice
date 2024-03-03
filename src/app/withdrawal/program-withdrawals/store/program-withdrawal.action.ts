@@ -14,6 +14,9 @@ import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {ProgramWithdrawalDocument} from "@app/shared/models/program-withdrawal-document.model";
 import {ProgramWithdrawalTaskStarter} from "@app/shared/models/program-withdrawal-task-starter.model";
+import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
+import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 
 export const FIND_ASSIGNED_PROGRAM_WITHDRAWALS = '[ProgramWithdrawal] Find Assigned ProgramWithdrawals';
 export const FIND_ASSIGNED_PROGRAM_WITHDRAWALS_SUCCESS = '[ProgramWithdrawal] Find Assigned ProgramWithdrawals Success';
@@ -77,14 +80,24 @@ export const RELOAD_PROGRAM_WITHDRAWAL_PAGE = '[ProgramWithdrawal] Reload Progra
 export const LOAD_PROGRAM_WITHDRAWAL = '[ProgramWithdrawal] Load ProgramWithdrawal';
 export const RESET_PROGRAM_WITHDRAWAL = '[ProgramWithdrawal] Reset ProgramWithdrawal';
 
+// related
+// transactions
+export const FIND_WITHDRAWAL_TRANSACTIONS = '[ProgramWithdrawal] Find     Withdrawal Transaction';
+export const FIND_WITHDRAWAL_TRANSACTIONS_SUCCESS = '[ProgramWithdrawal] Find Withdrawal Transaction By Id Success';
+export const FIND_WITHDRAWAL_TRANSACTIONS_ERROR = '[ProgramWithdrawal] Find Withdrawal Transaction By Id Error';
 // documents
-export const FIND_PROGRAM_WITHDRAWAL_DOCUMENTS = '[ProgramWithdrawal] Find    Program Withdrawal Doc';
-export const FIND_PROGRAM_WITHDRAWAL_DOCUMENTS_SUCCESS = '[ProgramWithdrawal] Find Program Withdrawal Doc By Id Success';
-export const FIND_PROGRAM_WITHDRAWAL_DOCUMENTS_ERROR = '[ProgramWithdrawal] Find Program Withdrawal Doc By Id Error';
-export const UPLOAD_PROGRAM_WITHDRAWAL_DOCUMENT = '[ProgramWithdrawal] Upload Program Withdrawal Document';
-export const UPLOAD_PROGRAM_WITHDRAWAL_DOCUMENT_SUCCESS = '[ProgramWithdrawal] Upload Program Withdrawal Document Success';
-export const UPLOAD_PROGRAM_WITHDRAWAL_DOCUMENT_ERROR = '[ProgramWithdrawal] Upload Program Withdrawal Document Error';
+export const FIND_WITHDRAWAL_DOCUMENTS = '[ProgramWithdrawal] Find  Withdrawal Doc';
+export const FIND_WITHDRAWAL_DOCUMENTS_SUCCESS = '[ProgramWithdrawal] Find  Withdrawal Doc By Id Success';
+export const FIND_WITHDRAWAL_DOCUMENTS_ERROR = '[ProgramWithdrawal] Find  Withdrawal Doc By Id Error';
+export const PICKUP_WITHDRAWAL_DOCUMENT = '[ProgramWithdrawal] Pickup  Withdrawal Document';
+export const PICKUP_WITHDRAWAL_DOCUMENT_SUCCESS = '[ProgramWithdrawal] Pickup  Withdrawal Document Success';
+export const PICKUP_WITHDRAWAL_DOCUMENT_ERROR = '[ProgramWithdrawal] Pickup  Withdrawal Document Error';
 
+
+// budget
+export const FIND_TODAY_WITHDRAWAL_BUDGET = '[ProgramWithdrawal] Find  Withdrawal Budget';
+export const FIND_TODAY_WITHDRAWAL_BUDGET_SUCCESS = '[ProgramWithdrawal] Find Withdrawal Budget By Id Success';
+export const FIND_TODAY_WITHDRAWAL_BUDGET_ERROR = '[ProgramWithdrawal] Find Withdrawal Budget By Id Error';
 
 export const findProgramWithdrawalByReferenceNoAction = createAction(
     FIND_PROGRAM_WITHDRAWAL_BY_REFERENCE_NO,
@@ -213,7 +226,7 @@ export const findProgramWithdrawalRecordByRecordIdErrorAction = createAction(
 
 export const claimProgramWithdrawalTaskAction = createAction(
     CLAIM_PROGRAM_WITHDRAWAL_TASK,
-    props<{ taskIds: string[] }>());
+    props<{ taskId: string }>());
 
 export const claimProgramWithdrawalTaskSuccessAction = createAction(
     CLAIM_PROGRAM_WITHDRAWAL_TASK_SUCCESS,
@@ -308,28 +321,56 @@ export const loadProgramWithdrawalAction = createAction(
 export const resetProgramWithdrawalAction = createAction(
     RESET_PROGRAM_WITHDRAWAL);
 
-//  document
-export const findProgramWithdrawalDocumentsAction = createAction(
-    FIND_PROGRAM_WITHDRAWAL_DOCUMENTS,
+
+//  transaction
+export const findWithdrawalTransactionsAction = createAction(
+    FIND_WITHDRAWAL_TRANSACTIONS,
     props<ProgramWithdrawal>());
 
-export const findProgramWithdrawalDocumentsSuccessAction = createAction(
-    FIND_PROGRAM_WITHDRAWAL_DOCUMENTS_SUCCESS,
-    props<{ documents: ProgramWithdrawalDocument[] }>());
+export const findWithdrawalTransactionsSuccessAction = createAction(
+    FIND_WITHDRAWAL_TRANSACTIONS_SUCCESS,
+    props<{ transactions: WithdrawalTransaction[] }>());
 
-export const findProgramWithdrawalDocumentsErrorAction = createAction(
-    FIND_PROGRAM_WITHDRAWAL_DOCUMENTS_ERROR,
+export const findWithdrawalTransactionsErrorAction = createAction(
+    FIND_WITHDRAWAL_TRANSACTIONS_ERROR,
     props<ApplicationError>());
 
-export const uploadProgramWithdrawalDocumentAction = createAction(
-    UPLOAD_PROGRAM_WITHDRAWAL_DOCUMENT,
-    props<{ withdrawal: ProgramWithdrawal, file: File }>());
+//  document
+export const findWithdrawalDocumentsAction = createAction(
+    FIND_WITHDRAWAL_DOCUMENTS,
+    props<ProgramWithdrawal>());
 
-export const uploadProgramWithdrawalDocumentSuccessAction = createAction(
-    UPLOAD_PROGRAM_WITHDRAWAL_DOCUMENT,
+export const findWithdrawalDocumentsSuccessAction = createAction(
+    FIND_WITHDRAWAL_DOCUMENTS_SUCCESS,
+    props<{ documents: WithdrawalDocument[] }>());
+
+export const findWithdrawalDocumentsErrorAction = createAction(
+    FIND_WITHDRAWAL_DOCUMENTS_ERROR,
+    props<ApplicationError>());
+
+export const pickupWithdrawalDocumentAction = createAction(
+    PICKUP_WITHDRAWAL_DOCUMENT,
+    props<ProgramWithdrawal>());
+
+export const pickupWithdrawalDocumentSuccessAction = createAction(
+    PICKUP_WITHDRAWAL_DOCUMENT,
     props<ApplicationSuccess>());
 
-export const uploadProgramWithdrawalDocumentErrorAction = createAction(
-    UPLOAD_PROGRAM_WITHDRAWAL_DOCUMENT,
+export const pickupWithdrawalDocumentErrorAction = createAction(
+    PICKUP_WITHDRAWAL_DOCUMENT,
     props<ApplicationError>());
 
+
+
+// budget
+
+export const findTodayWithdrawalBudgetAction = createAction(
+    FIND_TODAY_WITHDRAWAL_BUDGET);
+
+export const findTodayWithdrawalBudgetSuccessAction = createAction(
+    FIND_TODAY_WITHDRAWAL_BUDGET,
+    props<WithdrawalBudget>());
+
+export const findTodayWithdrawalBudgetErrorAction = createAction(
+    FIND_TODAY_WITHDRAWAL_BUDGET,
+    props<ApplicationError>());

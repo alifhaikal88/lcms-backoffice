@@ -23,9 +23,9 @@ export class UserApplicationSidebar implements OnDestroy {
             archived: 22,
         };
         this.items = [
-            { label: 'Inbox', icon: 'pi pi-star', badge: this.badgeValues.assigned, routerLink: '/registry/user-applications/inbox/assigned' },
-            { label: 'Pool', icon: 'pi pi-bookmark', badge: this.badgeValues.pooled, routerLink: '/registry/user-applications/inbox/pooled' },
-            { label: 'Archived', icon: 'pi pi-book', badge: this.badgeValues.archived, routerLink: '/registry/user-applications/inbox/archived' },
+            { label: 'MyTask', icon: 'pi pi-star', badge: this.badgeValues.assigned, routerLink: '/registry/user-applications/inbox/assigned' },
+            { label: 'Open', icon: 'pi pi-bookmark', badge: this.badgeValues.pooled, routerLink: '/registry/user-applications/inbox/pooled' },
+            { label: 'Archived', icon: 'pi pi-book', routerLink: '/registry/user-applications/inbox/archived' },
             { label: 'Reports', icon: 'pi pi-print', routerLink: '/registry/user-applications/inbox/report' },
         ];
         //this.mailSubscription = this.mailService.mails$.subscribe(data => this.getBadgeValues(data));
