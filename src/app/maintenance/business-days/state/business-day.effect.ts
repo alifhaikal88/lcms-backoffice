@@ -6,23 +6,22 @@ import {of} from 'rxjs';
 import {toastErrorAction, toastSuccessAction} from '@app/shared/state/toast.action';
 import {MaintenanceService} from '@app/services/maintenance.service';
 import {
-    findDayByCodeAction,
-    findDayByCodeErrorAction,
-    findDayByCodeSuccessAction,
-    findDaysAction,
-    findDaysErrorAction,
-    findDaysSuccessAction,
-    updateDayAction,
-    updateDayErrorAction,
-    updateDaySuccessAction
-} from './day.action';
-import {Day} from '@app/shared/models/day.model';
+    findBusinessDayByUuidAction,
+    findBusinessDayByUuidErrorAction, findBusinessDayByUuidSuccessAction,
+    findBusinessDaysAction,
+    findBusinessDaysErrorAction,
+    findBusinessDaysSuccessAction,
+    updateBusinessDayAction,
+    updateBusinessDayErrorAction,
+    updateBusinessDaySuccessAction
+} from './business-day.action';
 import {Router} from "@angular/router";
 import {selectContribution} from "@app/deposit/contributions/state/contribution.selector";
 import {TypedAction} from "@ngrx/store/src/models";
 import {Contribution} from "@app/shared/models/contribution.model";
 import {findContributionByIdAction} from "@app/deposit/contributions/state/contribution.action";
-import {selectDay, selectMonth, selectYear} from "@app/maintenance/days/state/day.selector";
+import {selectDay, selectMonth, selectYear} from "@app/maintenance/business-days/state/business-day.selector";
+import {BusinessDay} from "@app/shared/models/business-day.model";
 
 @Injectable()
 export class DayEffects {
@@ -33,32 +32,32 @@ export class DayEffects {
                 private maintenanceService: MaintenanceService) {
     }
 
-    findDays$ = createEffect(() =>
+    findBusinessDays$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findDaysAction),
-            switchMap(action => this.maintenanceService.findDays(action.month, action.year)
+            ofType(findBusinessDaysAction),
+            switchMap(action => this.maintenanceService.findBusinessDays(action.month, action.year)
                 .pipe(
-                    map((days) => findDaysSuccessAction({days})),
-                    catchError(error => of(findDaysErrorAction(error))))),
+                    map((days) => findBusinessDaysSuccessAction({days})),
+                    catchError(error => of(findBusinessDaysErrorAction(error))))),
         ));
 
-    findDayByCode$ = createEffect(() =>
+    findBusinessDayByUuid$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findDayByCodeAction),
-            switchMap(action => this.maintenanceService.findDayByCode(action.code)
+            ofType(findBusinessDayByUuidAction),
+            switchMap(action => this.maintenanceService.findBusinessDayByUuid(action.uuid)
                 .pipe(
-                    map((result) => findDayByCodeSuccessAction(result)),
-                    catchError(error => of(findDayByCodeErrorAction(error))))),
+                    map((result) => findBusinessDayByUuidSuccessAction(result)),
+                    catchError(error => of(findBusinessDayByUuidErrorAction(error))))),
         ));
 
 
-    updateDay$ = createEffect(() =>
+    updateBusinessDay$ = createEffect(() =>
         this.action$.pipe(
-            ofType(updateDayAction),
-            switchMap((day: Day) => this.maintenanceService.updateDay(day)
+            ofType(updateBusinessDayAction),
+            switchMap((day: BusinessDay) => this.maintenanceService.updateBusinessDay(day)
                 .pipe(
                     mergeMap((success) => [
-                        updateDaySuccessAction(success),
+                        updateBusinessDaySuccessAction(success),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -69,7 +68,7 @@ export class DayEffects {
                         }),
                     ]),
                     catchError(err => of(
-                        updateDayErrorAction(err),
+                        updateBusinessDayErrorAction(err),
                         toastErrorAction({
                             payload: {
                                 life: 5000,
@@ -83,7 +82,7 @@ export class DayEffects {
                         this.store.pipe(select(selectMonth)),
                         this.store.pipe(select(selectYear))),
                     mergeMap(([action, month, year]) =>
-                        of(findDaysAction({ month, year }))
+                        of(findBusinessDaysAction({month, year}))
                     )
                 ))));
 

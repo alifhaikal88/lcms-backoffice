@@ -3,26 +3,27 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
-import {Day} from '@app/shared/models/day.model';
+import {BusinessDay} from '@app/shared/models/business-day.model';
 import {FormBuilder, FormGroup} from "@angular/forms";
 import {
-    findDayByCodeAction,
-    findDaysAction,
-    updateDayAction
-} from "@app/maintenance/days/state/day.action";
-import {selectDay, selectDays} from "@app/maintenance/days/state/day.selector";
+    findBusinessDayByUuidAction,
+    findBusinessDaysAction,
+    updateBusinessDayAction
+} from "@app/maintenance/business-days/state/business-day.action";
+import {selectDay, selectDays} from "@app/maintenance/business-days/state/business-day.selector";
 import dayGridPlugin from '@fullcalendar/daygrid';
-import {DayType} from "@app/shared/models/day-type.enum";
+import {BusinessDayType} from "@app/shared/models/business-day-type.enum";
+import {BusinessDayState} from "@app/maintenance/business-days/state/business-day.state";
 
 @Component({
     selector: 'lcms-day-calendar-page',
-    templateUrl: './day-calendar.page.html'
+    templateUrl: './business-day-calendar.page.html'
 })
-export class DayCalendarPage implements OnInit {
-    days$: Observable<Day[]>;
-    day$: Observable<Day>;
+export class BusinessDayCalendarPage implements OnInit {
+    days$: Observable<BusinessDay[]>;
+    day$: Observable<BusinessDay>;
     calendarOptions: any;
-    selected!: Day;
+    selected!: BusinessDay;
     display: boolean = false;
     searchForm: FormGroup;
 
@@ -39,7 +40,7 @@ export class DayCalendarPage implements OnInit {
         const currentDate = new Date();
         const currentMonth = currentDate.getMonth() + 1;
         const currentYear = currentDate.getFullYear();
-        this.store.dispatch(findDaysAction({
+        this.store.dispatch(findBusinessDaysAction({
             month: currentMonth,
             year: currentYear,
         }));
@@ -56,11 +57,11 @@ export class DayCalendarPage implements OnInit {
         };
 
         this.days$.subscribe(days => {
-            var events = days.map((day: Day) => ({
-                id: day.code,
+            var events = days.map((day: BusinessDay) => ({
+                id: day.uuid,
                 title: `${day.description} ${day.remarks == null ? '' : day.remarks}`,
-                start: day.calendarDate.toString(),
-                end: day.calendarDate.toString(),
+                start: day.businessDate.toString(),
+                end: day.businessDate.toString(),
                 backgroundColor: this.getColorForDayType(day.dayType),
 
             }));
@@ -76,26 +77,26 @@ export class DayCalendarPage implements OnInit {
         this.display = false;
     }
 
-    update(day: Day) {
+    update(day: BusinessDay) {
         this.selected = day;
         this.show();
     }
 
-    onUpdate(day: Day): void {
+    onUpdate(day: BusinessDay): void {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
             header: 'Update Day',
             accept: () => {
-                this.store.dispatch(updateDayAction(day));
+                this.store.dispatch(updateBusinessDayAction(day));
             }
         });
     }
 
     handleEventClick(args) {
-        const dayCode = args.event.id;
-        console.log(dayCode);
-        this.store.dispatch(findDayByCodeAction({
-            code: dayCode,
+        const dayUuid = args.event.id;
+        console.log(dayUuid);
+        this.store.dispatch(findBusinessDayByUuidAction({
+            uuid: dayUuid,
         }));
         this.day$.subscribe(day => {
             this.update(day);
@@ -106,13 +107,13 @@ export class DayCalendarPage implements OnInit {
         console.log(args);
     }
 
-    getColorForDayType(dayType: DayType): string {
+    getColorForDayType(dayType: BusinessDayType): string {
         switch (dayType) {
-            case DayType.WEEKDAY:
+            case BusinessDayType.WEEKDAY:
                 return '#1E90FF';
-            case DayType.WEEKEND:
+            case BusinessDayType.WEEKEND:
                 return '#FFD700';
-            case DayType.PUBLIC_HOLIDAY:
+            case BusinessDayType.PUBLIC_HOLIDAY:
                 return '#FF6347';
             default:
                 return '#FFFFFF'; // Default color

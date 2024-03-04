@@ -12,7 +12,7 @@
         <form [formGroup]="editorForm">
             <div class="field">
                 <label for="code">Code</label>
-                <div>{{day.code}}</div>
+                <div id="code">{{businessDay.code}}</div>
             </div>
             <div class="field">
                 <label for="description">Description</label>
@@ -29,8 +29,9 @@
                        type="text"/>
             </div>
             <div class="field">
-                <label for="remarks">Remarks</label>
+                <label for="dayType">Type</label>
                 <lcms-day-type-select
+                    id="dayType"
                     formControlName="dayType">
                 </lcms-day-type-select>
             </div>
@@ -44,7 +45,7 @@
                 pButton
                 pRipple>
         </button>
-        <button (click)="updateDay()"
+        <button (click)="updateBusinessDay()"
                 [label]="'Update'"
                 [disabled]="editorForm.invalid"
                 icon="pi pi-check"

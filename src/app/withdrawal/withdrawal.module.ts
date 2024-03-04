@@ -82,6 +82,9 @@ import {
 import {
     ProgramWithdrawalDocumentTable
 } from "@app/withdrawal/program-withdrawals/components/program-withdrawal-document-table.component";
+import {WithdrawalSourcePipe} from "@app/shared/pipes/withdrawal-source.pipe";
+import {WithdrawalSource} from "@app/shared/models/withdrawal-source.enum";
+import {WithdrawalSourceSelect} from "@app/withdrawal/withdrawals/components/withdrawal-source.select";
 
 @NgModule({
     imports: [
@@ -98,13 +101,15 @@ import {
         ]),
     ],
     declarations: [
-        // budget withdrawals
+        // withdrawal budgets
         WithdrawalBudgetEditorDialog,
         WithdrawalBudgetListPage,
         WithdrawalBudgetDetailPage,
         // program
         ProgramAutocomplete,
         ProgramListPage,
+        // withdrawal
+        WithdrawalSourceSelect,
         // program withdrawal
         ProgramWithdrawalDocumentTable,
         ProgramWithdrawalInboxPage,
@@ -139,6 +144,7 @@ import {
     ],
     exports: [],
     providers: [
+        WithdrawalSourcePipe,
         WithdrawalService
     ]
 })

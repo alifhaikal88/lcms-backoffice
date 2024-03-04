@@ -43,6 +43,18 @@
                     <p>{{ programWithdrawalTask.document.contributor?.contributorBranch }}</p>
                 </div>
                 <div class="field col-4">
+                    <label class="text-gray-500">Source</label>
+                    <p>{{ programWithdrawalTask.document.withdrawalSource }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Type</label>
+                    <p>{{ programWithdrawalTask.document.withdrawalType }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Status</label>
+                    <p>{{ programWithdrawalTask.document.withdrawalStatus }}</p>
+                </div>
+                <div class="field col-4">
                     <label class="text-gray-500">Program</label>
                     <p>{{ programWithdrawalTask.document.program?.code }}
                         - {{ programWithdrawalTask.document.program?.description }}</p>

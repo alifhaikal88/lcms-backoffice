@@ -3,9 +3,9 @@ import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {environment} from "@app/environments/environment";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
-import {Day} from "@app/shared/models/day.model";
 import {Event, EventResult} from "@app/shared/models/event.model";
 import {EventCallback} from "@app/shared/models/event-callback.model";
+import {BusinessDay} from "@app/shared/models/business-day.model";
 
 @Injectable()
 export class MaintenanceService {
@@ -63,26 +63,21 @@ export class MaintenanceService {
 
 
     // ============================================================================================
-    // DAY
+    // BUSINESSDAY
     // ============================================================================================
 
-    findDays(month: number, year: number): Observable<Day[]> {
-        const url = `${this.ENDPOINT_API}/days?month=${month}&year=${year}`;
-        return this.http.get<Day[]>(url);
+    findBusinessDays(month: number, year: number): Observable<BusinessDay[]> {
+        const url = `${this.ENDPOINT_API}/business-days?month=${month}&year=${year}`;
+        return this.http.get<BusinessDay[]>(url);
     }
 
-    findDayById(id: number): Observable<Day> {
-        const url = `${this.ENDPOINT_API}/days/${id}`;
-        return this.http.get<Day>(url);
+    findBusinessDayByUuid(uuid: string): Observable<BusinessDay> {
+        const url = `${this.ENDPOINT_API}/business-days/${uuid}`;
+        return this.http.get<BusinessDay>(url);
     }
 
-    findDayByCode(code: string): Observable<Day> {
-        const url = `${this.ENDPOINT_API}/days/${code}`;
-        return this.http.get<Day>(url);
-    }
-
-    updateDay(day: Day): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/days/${day.code}`;
+    updateBusinessDay(day: BusinessDay): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/business-days/${day.uuid}`;
         return this.http.put<ApplicationSuccess>(url, day);
     }
 }

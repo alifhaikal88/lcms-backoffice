@@ -22,6 +22,7 @@ export class ProgramWithdrawalTaskStarterPage implements OnInit {
                 public store: Store<AppState>) {
         this.editorForm = this.fb.group({
             armyNo: [null, Validators.required],
+            withdrawalSource: [null, Validators.required],
             program: [null, Validators.required],
         });
 

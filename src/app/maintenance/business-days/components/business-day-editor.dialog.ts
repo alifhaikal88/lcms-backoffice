@@ -1,19 +1,19 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
-import {Day} from "@app/shared/models/day.model";
+import {BusinessDay} from "@app/shared/models/business-day.model";
 
 @Component({
-    selector: 'lcms-day-editor-dialog',
-    templateUrl: './day-editor.dialog.html'
+    selector: 'lcms-business-day-editor-dialog',
+    templateUrl: './business-day-editor.dialog.html'
 })
 
-export class DayEditorDialog implements OnInit, OnDestroy {
+export class BusinessDayEditorDialog implements OnInit, OnDestroy {
     editorForm: FormGroup;
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
-    @Input() day!: Day;
-    @Output() onUpdate: EventEmitter<Day> = new EventEmitter<Day>();
+    @Input() businessDay!: BusinessDay;
+    @Output() onUpdate: EventEmitter<BusinessDay> = new EventEmitter<BusinessDay>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
@@ -27,9 +27,9 @@ export class DayEditorDialog implements OnInit, OnDestroy {
     ngOnInit() {
     }
 
-    updateDay() {
-        const value: Day = {
-            ...this.day,
+    updateBusinessDay() {
+        const value: BusinessDay = {
+            ...this.businessDay,
             ...this.editorForm.value
         };
         this.onUpdate.emit(value);
@@ -37,7 +37,7 @@ export class DayEditorDialog implements OnInit, OnDestroy {
     }
 
     show() {
-        this.editorForm.patchValue(this.day);
+        this.editorForm.patchValue(this.businessDay);
     }
 
     hide() {
