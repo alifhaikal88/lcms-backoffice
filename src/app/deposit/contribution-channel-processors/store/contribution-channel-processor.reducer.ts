@@ -5,7 +5,7 @@ import {
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.state";
 import {
     findContributionChannelProcessorByUuidSuccessAction,
-    findContributionChannelProcessorLogsSuccessAction,
+    findContributionChannelProcessorLogsSuccessAction, findContributionChannelProcessorSummariesSuccessAction,
     findContributionChannelProcessorTransactionsSuccessAction,
     findPagedContributionChannelProcessorsSuccessAction,
     findRecentContributionChannelProcessorsSuccessAction,
@@ -33,6 +33,9 @@ const reducer = createReducer(
     }),
     on(findContributionChannelProcessorLogsSuccessAction, (state, {logs}) => {
         return {...state, contributionChannelProcessorLogs: logs};
+    }),
+    on(findContributionChannelProcessorSummariesSuccessAction, (state, {summaries}) => {
+        return {...state, contributionChannelProcessorSummaries: summaries};
     }),
     on(findContributionChannelProcessorTransactionsSuccessAction, (state, {transactions}) => {
         return {...state, contributionChannelProcessorTransactions: transactions};

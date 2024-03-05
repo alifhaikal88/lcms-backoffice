@@ -72,10 +72,46 @@
     <div class="col-9 flex">
         <div class="p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
             <p-tabView>
-                <p-tabPanel header="Summaries"></p-tabPanel>
+                <p-tabPanel header="Summaries">
+                    <p-table
+                        [value]="(contributionSummaries$|async) || []"
+                        dataKey="id">
+                        <ng-template pTemplate="caption">
+                            <div class="flex align-items-center justify-content-between">
+                                <h5>Issues</h5>
+                            </div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="col-6 text-left">Position</th>
+                                <th class="col-2 text-right">Employee</th>
+                                <th class="col-2 text-right">Employer</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template let-rowData pTemplate="body">
+                            <tr>
+                                <td class="text-left">
+                                    {{ rowData?.position }} {{ rowData?.extension }}
+                                </td>
+                                <td class="text-right">
+                                    {{ rowData?.totalEmployeeAmount | number:'1.2-2' }}
+                                </td>
+                                <td class="text-right">
+                                    {{ rowData?.totalEmployerAmount | number:'1.2-2' }}
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <div class="p-d-flex p-ai-center p-jc-between">
+                                No data.
+                            </div>
+                        </ng-template>
+                    </p-table>
+                </p-tabPanel>
                 <p-tabPanel header="Rejects">
                     <p-table
-                        #dt
                         [value]="(rejectedContributions$|async) || []"
                         dataKey="id">
                         <ng-template pTemplate="caption">

@@ -14,8 +14,11 @@ import {
     findContributionChannelProcessorByUuidSuccessAction,
     findContributionChannelProcessorLogsAction,
     findContributionChannelProcessorLogsErrorAction,
-    findContributionChannelProcessorLogsSuccessAction,
-    findContributionChannelProcessorTransactionsAction, findContributionChannelProcessorTransactionsErrorAction,
+    findContributionChannelProcessorLogsSuccessAction, findContributionChannelProcessorSummariesAction,
+    findContributionChannelProcessorSummariesErrorAction,
+    findContributionChannelProcessorSummariesSuccessAction,
+    findContributionChannelProcessorTransactionsAction,
+    findContributionChannelProcessorTransactionsErrorAction,
     findContributionChannelProcessorTransactionsSuccessAction,
     findPagedContributionChannelProcessorsAction,
     findPagedContributionChannelProcessorsSuccessAction,
@@ -115,6 +118,18 @@ export class ContributionChannelProcessorEffects {
                 .pipe(
                     map((contributions) => findRejectedContributionsSuccessAction({contributions})),
                     catchError(error => of(findRejectedContributionsErrorAction(error)))
+                )
+            ),
+        ));
+
+    // summaries
+    findContributionChannelProcessorSummaries$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributionChannelProcessorSummariesAction),
+            switchMap((processor) => this.depositService.findContributionsByContributionChannelProcessorSummaries(processor)
+                .pipe(
+                    map((summaries) => findContributionChannelProcessorSummariesSuccessAction({summaries})),
+                    catchError(error => of(findContributionChannelProcessorSummariesErrorAction(error)))
                 )
             ),
         ));

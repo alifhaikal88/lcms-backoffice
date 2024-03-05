@@ -10,11 +10,14 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {ContributionChannelProcessor} from "@app/shared/models/contribution-channel-processor.model";
 import {
     selectContributionChannelProcessor,
-    selectContributionChannelProcessorLogs, selectRejectedContributions
+    selectContributionChannelProcessorLogs,
+    selectContributionChannelProcessorSummaries,
+    selectContributionChannelProcessorTransactions,
+    selectRejectedContributions
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";
 import {
     findContributionChannelProcessorByUuidAction,
-    findContributionChannelProcessorLogsAction,
+    findContributionChannelProcessorLogsAction, findContributionChannelProcessorSummariesAction,
     findContributionChannelProcessorTransactionsAction,
     findRejectedContributionsAction,
     flipContributionChannelProcessorAction,
@@ -32,6 +35,7 @@ import {
 import {
     selectContributionVerificationTransactions
 } from "@app/deposit/contribution-verifications/store/contribution-verification.selector";
+import {ContributionChannelProcessorSummary} from "@app/shared/models/contribution-channel-processor-summary.model";
 
 @UntilDestroy()
 @Component({
@@ -43,6 +47,7 @@ export class ContributionChannelProcessorDetailPage implements OnInit, OnDestroy
     processor!: ContributionChannelProcessor;
     rejectedContributions$: Observable<Contribution[]>;
     contributionTransactions$: Observable<ContributionChannelProcessorTransaction[]>;
+    contributionSummaries$: Observable<ContributionChannelProcessorSummary[]>;
     logs$: Observable<ContributionChannelProcessorLog[]>;
     editorForm: FormGroup;
     actionMenuItems!: MenuItem[];
@@ -55,7 +60,8 @@ export class ContributionChannelProcessorDetailPage implements OnInit, OnDestroy
         private fb: FormBuilder,
         private confirmationService: ConfirmationService) {
         this.processor$ = this.store.pipe(select(selectContributionChannelProcessor));
-        this.contributionTransactions$ = this.store.pipe(select(selectContributionVerificationTransactions));
+        this.contributionTransactions$ = this.store.pipe(select(selectContributionChannelProcessorTransactions));
+        this.contributionSummaries$ = this.store.pipe(select(selectContributionChannelProcessorSummaries));
         this.logs$ = this.store.pipe(select(selectContributionChannelProcessorLogs));
         this.rejectedContributions$ = this.store.pipe(select(selectRejectedContributions));
 
@@ -82,6 +88,7 @@ export class ContributionChannelProcessorDetailPage implements OnInit, OnDestroy
                 this.processor = processor;
                 this.store.dispatch(findRejectedContributionsAction(processor));
                 this.store.dispatch(findContributionChannelProcessorTransactionsAction(processor));
+                this.store.dispatch(findContributionChannelProcessorSummariesAction(processor));
                 this.store.dispatch(findContributionChannelProcessorLogsAction(processor));
                 this.initializeActionMenu();
                 this.setupActionMenu();

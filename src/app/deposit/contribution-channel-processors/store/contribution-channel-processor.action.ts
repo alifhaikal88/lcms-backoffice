@@ -12,6 +12,7 @@ import {ContributionChannelProcessorLog} from "@app/shared/models/contribution-c
 import {
     ContributionChannelProcessorTransaction
 } from "@app/shared/models/contribution-channel-processor-transaction.model";
+import {ContributionChannelProcessorSummary} from "@app/shared/models/contribution-channel-processor-summary.model";
 
 export const FIND_RECENT_CONTRIBUTION_CHANNEL_PROCESSORS = '[ContributionChannelProcessor] Find Recent Channel Contribution Uploads';
 export const FIND_RECENT_CONTRIBUTION_CHANNEL_PROCESSORS_SUCCESS = '[ContributionChannelProcessor] Find Recent Channel Contribution Uploads Success';
@@ -33,6 +34,11 @@ export const FIND_CONTRIBUTIONS_BY_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR = '[Cont
 export const FIND_REJECTED_CONTRIBUTIONS = '[ContributionChannelProcessor] Find  Channel Contributions';
 export const FIND_REJECTED_CONTRIBUTIONS_SUCCESS = '[ContributionChannelProcessor] Find Channel Contributions Success';
 export const FIND_REJECTED_CONTRIBUTIONS_ERROR = '[ContributionChannelProcessor] Find Channel Contributions Error';
+
+// transaction
+export const FIND_CONTRIBUTION_CHANNEL_PROCESSOR_SUMMARIES = '[ContributionChannelProcessor] Find  Channel Contribution Processor Summaries';
+export const FIND_CONTRIBUTION_CHANNEL_PROCESSOR_SUMMARIES_SUCCESS = '[ContributionChannelProcessor] Find Channel Contribution Processor Summaries Success';
+export const FIND_CONTRIBUTION_CHANNEL_PROCESSOR_SUMMARIES_ERROR = '[ContributionChannelProcessor] Find Channel Contribution Processor Summaries Error';
 
 // transaction
 export const FIND_CONTRIBUTION_CHANNEL_PROCESSOR_TRANSACTIONS = '[ContributionChannelProcessor] Find  Channel Contribution Processor Transaction';
@@ -148,6 +154,20 @@ export const findRejectedContributionsSuccessAction = createAction(
 export const findRejectedContributionsErrorAction = createAction(
     FIND_REJECTED_CONTRIBUTIONS_ERROR,
     props<ApplicationError>());
+
+// summaries
+export const findContributionChannelProcessorSummariesAction = createAction(
+    FIND_CONTRIBUTION_CHANNEL_PROCESSOR_SUMMARIES,
+    props<ContributionChannelProcessor>());
+
+export const findContributionChannelProcessorSummariesSuccessAction = createAction(
+    FIND_CONTRIBUTION_CHANNEL_PROCESSOR_SUMMARIES_SUCCESS,
+    props<{ summaries: ContributionChannelProcessorSummary[] }>());
+
+export const findContributionChannelProcessorSummariesErrorAction = createAction(
+    FIND_CONTRIBUTION_CHANNEL_PROCESSOR_SUMMARIES_ERROR,
+    props<ApplicationError>());
+
 // transactions
 export const findContributionChannelProcessorTransactionsAction = createAction(
     FIND_CONTRIBUTION_CHANNEL_PROCESSOR_TRANSACTIONS,
@@ -176,7 +196,6 @@ export const findContributionChannelProcessorLogsErrorAction = createAction(
 
 
 // business
-
 
 export const draftContributionChannelProcessorAction = createAction(
     DRAFT_CONTRIBUTION_CHANNEL_PROCESSOR,

@@ -146,17 +146,17 @@
     font-size: 12px;
     letter-spacing: .3px;
 
-    &.branch-army {
+    &.branch-tdm {
         background: var(--green-200);
         color: var(--green-800);
     }
 
-    &.branch-navy {
+    &.branch-tldm {
         background: var(--pink-200);
         color: var(--pink-800);
     }
 
-    &.branch-air_force {
+    &.branch-tudm {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
@@ -167,15 +167,15 @@
     font-size: 12px;
     letter-spacing: .3px;
 
-    &.branch-army {
+    &.branch-tdm {
         color: var(--green-500);
     }
 
-    &.branch-navy {
+    &.branch-tldm {
         color: var(--pink-500);
     }
 
-    &.branch-air_force {
+    &.branch-tudm {
         color: var(--yellow-500);
     }
 }

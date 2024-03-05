@@ -37,6 +37,7 @@ import {ContributionRejectionItem} from "@app/shared/models/contribution-rejecti
 import {
     ContributionChannelProcessorTransaction
 } from "@app/shared/models/contribution-channel-processor-transaction.model";
+import {ContributionChannelProcessorSummary} from "@app/shared/models/contribution-channel-processor-summary.model";
 
 @Injectable()
 export class DepositService {
@@ -111,6 +112,11 @@ export class DepositService {
     findRejectedContributions(processor: ContributionChannelProcessor): Observable<Contribution[]> {
         let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/contributions/rejected`;
         return this.http.get<Contribution[]>(url);
+    }
+
+    findContributionsByContributionChannelProcessorSummaries(processor: ContributionChannelProcessor): Observable<ContributionChannelProcessorSummary[]> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/contribution-channel-processor-summaries`;
+        return this.http.get<ContributionChannelProcessorSummary[]>(url);
     }
 
     findContributionsByContributionChannelProcessorTransactions(processor: ContributionChannelProcessor): Observable<ContributionChannelProcessorTransaction[]> {

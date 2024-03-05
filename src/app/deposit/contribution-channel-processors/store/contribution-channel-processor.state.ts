@@ -17,6 +17,10 @@ import {Contribution, initContributions} from "@app/shared/models/contribution.m
 import {
     ContributionChannelProcessorTransaction, initContributionChannelProcessorTransactions
 } from "@app/shared/models/contribution-channel-processor-transaction.model";
+import {
+    ContributionChannelProcessorSummary,
+    initContributionChannelProcessorSummaries
+} from "@app/shared/models/contribution-channel-processor-summary.model";
 
 export interface ContributionChannelProcessorState {
     contributionChannelProcessorResponse: ContributionChannelProcessorStatus & ContributionChannelProcessorResponse;
@@ -26,6 +30,7 @@ export interface ContributionChannelProcessorState {
     contributionChannelProcessor: ContributionChannelProcessor;
     rejectedContributions: Contribution[];
     contributionChannelProcessorTransactions: ContributionChannelProcessorTransaction[];
+    contributionChannelProcessorSummaries: ContributionChannelProcessorSummary[];
     contributionChannelProcessorLogs: ContributionChannelProcessorLog[];
     // contributionChannelProcessorContributions: Contribution[];
 }
@@ -38,6 +43,7 @@ export const initState: ContributionChannelProcessorState = {
     contributionChannelProcessor: initContributionChannelProcessor,
     rejectedContributions: initContributions,
     contributionChannelProcessorTransactions: initContributionChannelProcessorTransactions,
+    contributionChannelProcessorSummaries: initContributionChannelProcessorSummaries,
     contributionChannelProcessorLogs: initContributionChannelProcessorLogs,
     // contributionChannelProcessorContributions: contributionsByContributionUploadReducer,
 }
