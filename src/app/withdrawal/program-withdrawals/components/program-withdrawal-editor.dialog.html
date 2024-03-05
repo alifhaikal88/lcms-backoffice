@@ -10,15 +10,37 @@
           styleClass="p-fluid">
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">
-            <div class="formgrid grid">
-                <div class="field col-12">
-                    <label for="price">Description</label>
-                    <input autofocus
-                    formControlName="description"
-                    id="description" pInputText
-                    type="text"/>
-                </div>
-                <div class="field col-6">
+            <div class="grid">
+                <div class="col-12">
+                    <div class="formgrid grid">
+                        <div class="field grid">
+                            <label for="description" class="col-6 mb-2 md:col-2 md:mb-0">Description</label>
+                            <div class="col-6 md:col-10">
+                                <input autofocus
+                                       formControlName="description"
+                                       id="description" pInputText
+                                       type="text"/>
+                            </div>
+                        </div>
+                        <div class="field grid">
+                            <label for="withdrawalSource" class="col-6 mb-2 md:col-2 md:mb-0">Source</label>
+                            <div class="col-6 md:col-10">
+                                <lcms-withdrawal-source-select
+                                    id="withdrawalSource"
+                                    formControlName="withdrawalSource"
+                                ></lcms-withdrawal-source-select>
+                            </div>
+                        </div>
+                        <div class="field grid">
+                            <label for="program" class="col-6 mb-2 md:col-2 md:mb-0">Program</label>
+                            <div class="col-6 md:col-10">
+                                <lcms-program-autocomplete
+                                    id="program"
+                                    formControlName="program"
+                                ></lcms-program-autocomplete>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </form>

@@ -7,6 +7,7 @@ import {ConfirmationService} from "primeng/api";
 import {RegistryService} from "@app/services/registry.service";
 
 @Component({
+    selector:'contributor-revision-workflow-inbox',
     templateUrl: './contributor-revision-workflow.page.html',
 })
 export class ContributorRevisionWorkflowPage {

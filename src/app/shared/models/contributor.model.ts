@@ -55,7 +55,7 @@ export const initContributor: Contributor = {
     birthDate: null,
     hiredDate: null,
     terminatedDate: null,
-    contributorBranch: ContributorBranch.NAVY,
+    contributorBranch: ContributorBranch.TLDM,
     contributorStatus: ContributorStatus.INACTIVE,
     gender: Gender.MALE,
     nationality: Nationality.RESIDENT,

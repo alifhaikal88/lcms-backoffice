@@ -11,6 +11,7 @@ import {
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 
 @Component({
+    selector:'program-withdrawal-inbox',
     templateUrl: './program-withdrawal-inbox.page.html',
 })
 export class ProgramWithdrawalInboxPage {

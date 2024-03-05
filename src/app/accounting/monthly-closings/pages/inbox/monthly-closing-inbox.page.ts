@@ -9,6 +9,7 @@ import {startMonthlyClosingTaskAction} from "@app/accounting/monthly-closings/st
 import {MonthlyClosingTaskStarter} from "@app/shared/models/monthly-closing-task-starter.model";
 
 @Component({
+    selector:'monthly-closing-inbox',
     templateUrl: './monthly-closing-inbox.page.html',
 })
 export class MonthlyClosingInboxPage {

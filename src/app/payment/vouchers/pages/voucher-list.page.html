@@ -12,7 +12,6 @@
             </p-toolbar>
 
             <p-table
-                #dt
                 dataKey="id"
                 [value]="(vouchers$|async)?.data || []"
                 [totalRecords]="(vouchers$|async)?.totalSize || 0"

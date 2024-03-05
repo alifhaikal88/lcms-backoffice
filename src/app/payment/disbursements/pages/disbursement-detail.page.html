@@ -1,0 +1,152 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="p-card px-3 py-3">
+            <div class="flex align-items-center justify-content-between">
+                <h5>{{ disbursement?.batchNo }}: Disbursement</h5>
+                <div>
+                    <p-chip label="{{disbursement?.disbursementStatus}}"
+                            styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-button
+                        icon="pi pi-print"
+                        styleClass="p-button-rounded p-button-text p-button-md"
+                        (click)="onShowMenu($event,printContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-ellipsis-v"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="onShowMenu($event,actionContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-times"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="back()">
+                    </p-button>
+                    <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
+                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+                </div>
+            </div>
+            <p-divider></p-divider>
+            <div class="formgrid grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Payment Method</label>
+                    <p>{{ disbursement?.paymentMethod }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Total Amount</label>
+                    <p>{{ disbursement?.totalAmount | number:'1.2-2' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Total Record</label>
+                    <p>{{ disbursement?.totalRecord }}</p>
+                </div>
+            </div>
+            <div class="p-card-footer flex justify-content-end flex-wrap">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="grid flex flex-wrap">
+    <div class="col-9 flex">
+        <div class="p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
+            <p-tabView>
+                <p-tabPanel header="Vouchers">
+                    <p-table
+                        [value]="(disbursementItems$|async) || []"
+                        dataKey="id">
+                        <ng-template pTemplate="caption">
+                            <div class="flex align-items-center justify-content-between">
+                                <h5>Voucher</h5>
+                            </div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th style="width: 3rem"></th>
+                                <th class="col-1 text-left">Voucher No</th>
+                                <th class="col-2 text-left">Identity No</th>
+                                <th class="col-2 text-left">Name</th>
+                                <th class="col-1 text-center">Payment Method</th>
+                                <th class="col-2 text-center">Type</th>
+                                <th class="col-2 text-center">Status</th>
+                                <th class="col-2 text-center">Action</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-rowData let-expanded="expanded">
+                            <tr>
+                                <td>
+                                    <button type="button" pButton pRipple [pRowToggler]="rowData"
+                                            class="p-button-text p-button-rounded p-button-plain"
+                                            [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
+                                </td>
+                                <td class="text-left">
+                                    {{ rowData?.voucher?.voucherNo }}
+                                </td>
+                                <td class="text-left">
+                                    {{ rowData?.voucher?.identityNo }}
+                                </td>
+                                <td class="text-left">
+                                    {{ rowData?.voucher?.name }}
+                                </td>
+                                <td class="text-center">
+                                    {{ rowData?.voucher?.voucherType }}
+                                </td>
+                                <td class="text-center">
+                                    {{ rowData?.voucher?.voucherStatus }}
+                                </td>
+                                <td class="text-center">
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="rowexpansion" let-rowData>
+                            <tr>
+                                <td colspan="7">
+                                    <div class="formgrid grid">
+                                        <div class="field col-6">
+                                            <label class="text-gray-500">Total Amount</label>
+                                            <p>{{ rowData?.voucher?.totalAmount }}</p>
+                                        </div>
+                                        <div class="field col-6">
+                                            <label class="text-gray-500">Identity No</label>
+                                            <p>{{ rowData?.voucher?.identityNo }}</p>
+                                        </div>
+                                        <div class="field col-6">
+                                            <label class="text-gray-500">Name</label>
+                                            <p>{{ rowData?.voucher?.name }}</p>
+                                        </div>
+                                        <div class="field col-6">
+                                            <label class="text-gray-500">Mobile</label>
+                                            <p>{{ rowData?.voucher?.mobile }}</p>
+                                        </div>
+                                        <div class="field col-6">
+                                            <label class="text-gray-500">Phone</label>
+                                            <p>{{ rowData?.voucher?.phone }}</p>
+                                        </div>
+                                        <div class="field col-6">
+                                            <label class="text-gray-500">Email</label>
+                                            <p>{{ rowData?.voucher?.email }}</p>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <div class="p-d-flex p-ai-center p-jc-between">
+                                No data.
+                            </div>
+                        </ng-template>
+                    </p-table>
+                </p-tabPanel>
+            </p-tabView>
+        </div>
+    </div>
+    <div class="col-3 flex">
+        <div class="p-card flex-column flex-grow-1 flex-shrink-1 flex-auto px-3 py-3 lcms-number-card">
+            <div class="formgrid grid"></div>
+        </div>
+    </div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
+

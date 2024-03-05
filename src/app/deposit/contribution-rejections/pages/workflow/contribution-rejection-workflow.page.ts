@@ -7,6 +7,7 @@ import {ConfirmationService} from "primeng/api";
 import {DepositService} from "@app/services/deposit.service";
 
 @Component({
+    selector:'contribution-rejection-workflow-inbox',
     templateUrl: './contribution-rejection-workflow.page.html',
 })
 export class ContributionRejectionWorkflowPage {

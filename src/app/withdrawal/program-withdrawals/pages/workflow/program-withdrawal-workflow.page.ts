@@ -7,6 +7,7 @@ import {ConfirmationService} from "primeng/api";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 
 @Component({
+    selector:'program-withdrawal-workflow-inbox',
     templateUrl: './program-withdrawal-workflow.page.html',
 })
 export class ProgramWithdrawalWorkflowPage {

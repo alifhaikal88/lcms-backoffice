@@ -1,5 +1,5 @@
 export enum ContributorBranch {
-    ARMY = 'ARMY',
-    NAVY = 'NAVY',
-    AIR_FORCE = 'AIR_FORCE',
+    TDM = 'TDM',
+    TLDM = 'TLDM',
+    TUDM = 'TUDM',
 }

@@ -170,7 +170,7 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'EFT/Cheque',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/payment/disbursement']
+                        routerLink: ['/payment/disbursements']
                     },
                 ]
             },

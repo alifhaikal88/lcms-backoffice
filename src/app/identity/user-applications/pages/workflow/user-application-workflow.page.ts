@@ -7,6 +7,7 @@ import {ConfirmationService} from "primeng/api";
 import {RegistryService} from "@app/services/registry.service";
 
 @Component({
+    selector:'user-application-workflow-inbox',
     templateUrl: './user-application-workflow.page.html',
 })
 export class UserApplicationWorkflowPage {

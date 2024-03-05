@@ -11,6 +11,7 @@ import {
 } from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 
 @Component({
+    selector:'contribution-verification-inbox',
     templateUrl: './contribution-verification-inbox.page.html',
 })
 export class ContributionVerificationInboxPage {

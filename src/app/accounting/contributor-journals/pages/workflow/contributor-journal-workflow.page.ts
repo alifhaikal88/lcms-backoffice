@@ -7,6 +7,7 @@ import {AccountingModuleState} from "@app/accounting/accounting.state";
 import {AccountingService} from "@app/services/accounting.service";
 
 @Component({
+    selector:'contributor-journal-workflow-inbox',
     templateUrl: './contributor-journal-workflow.page.html',
 })
 export class ContributorJournalWorkflowPage {

@@ -20,6 +20,8 @@ export class ProgramWithdrawalEditorDialog implements OnInit, OnDestroy {
     constructor(public fb: FormBuilder) {
         this.editorForm = this.fb.group({
             description: [null, Validators.required],
+            withdrawalSource: [null, Validators.required],
+            program: [null, Validators.required]
         });
     }
 

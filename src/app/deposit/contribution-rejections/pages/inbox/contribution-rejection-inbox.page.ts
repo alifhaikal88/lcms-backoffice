@@ -11,6 +11,7 @@ import {
 } from "@app/deposit/contribution-rejections/store/contribution-rejection.action";
 
 @Component({
+    selector:'contribution-rejection-inbox',
     templateUrl: './contribution-rejection-inbox.page.html',
 })
 export class ContributionRejectionInboxPage {

@@ -10,14 +10,14 @@ export class ContributorBranchPipe implements PipeTransform {
         }
 
         switch (ContributorBranch[value.toString() as keyof typeof ContributorBranch]) {
-            case ContributorBranch[ContributorBranch.ARMY] : {
-                return 'Darat';
+            case ContributorBranch[ContributorBranch.TDM] : {
+                return 'TDM';
             }
-            case ContributorBranch[ContributorBranch.NAVY] : {
-                return 'Laut';
+            case ContributorBranch[ContributorBranch.TLDM] : {
+                return 'TLDM';
             }
-            case ContributorBranch[ContributorBranch.AIR_FORCE] : {
-                return 'Udara';
+            case ContributorBranch[ContributorBranch.TUDM] : {
+                return 'TUDM';
             }
             default: {
 

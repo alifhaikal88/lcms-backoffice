@@ -64,7 +64,6 @@
         <p-tabView>
             <p-tabPanel header="Accounts ({{(contributorAccounts$|async).length}})">
                 <p-table
-                    #dt
                     [value]="(contributorAccounts$|async) || []"
                     dataKey="id">
                     <ng-template pTemplate="caption">
@@ -74,16 +73,21 @@
                     </ng-template>
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="col-1 text-left">Account No</th>
+                            <th style="width: 3rem"></th>
+                            <th class="col-2 text-left">Account No</th>
                             <th class="col-2 text-center">Type</th>
-                            <th class="col-2 text-center">Start Date</th>
-                            <th class="col-2 text-center">End Date</th>
+                            <th class="col-4 text-center">Position</th>
                             <th class="col-2 text-center">Status</th>
                             <th class="col-2 text-center">Action</th>
                         </tr>
                     </ng-template>
-                    <ng-template let-rowData pTemplate="body">
+                    <ng-template let-rowData pTemplate="body" let-expanded="expanded">
                         <tr>
+                            <td>
+                                <button type="button" pButton pRipple [pRowToggler]="rowData"
+                                        class="p-button-text p-button-rounded p-button-plain"
+                                        [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
+                            </td>
                             <td class="text-left">
                                 {{ rowData?.accountNo }}
                             </td>
@@ -91,10 +95,7 @@
                                 {{ rowData?.accountType }}
                             </td>
                             <td class="text-center">
-                                {{ rowData?.startDate }}
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.endDate }}
+                                {{ rowData?.positionCode?.description }}
                             </td>
                             <td class="text-center">
                                 {{ rowData?.accountStatus }}
@@ -106,6 +107,31 @@
                                           [icon]="'pi pi-eye'"
                                           (click)="viewAccount(rowData)">
                                 </p-button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="rowexpansion" let-rowData>
+                        <tr>
+                            <td colspan="6">
+                                <div class="formgrid grid">
+                                    <div class="field col-6">
+                                        <label class="text-gray-500">Branch</label>
+                                        <p>{{ rowData?.positionCode?.contributorBranch }}</p>
+                                    </div>
+                                    <div class="field col-6">
+                                        <label class="text-gray-500">Position</label>
+                                        <p>{{ rowData?.positionCode?.code }}
+                                            -{{ rowData?.positionCode?.description }}</p>
+                                    </div>
+                                    <div class="field col-6">
+                                        <label class="text-gray-500">Opening Balance</label>
+                                        <p>{{ rowData?.openingBalance }}</p>
+                                    </div>
+                                    <div class="field col-6">
+                                        <label class="text-gray-500">Current Balance</label>
+                                        <p>{{ rowData?.currentBalance }}</p>
+                                    </div>
+                                </div>
                             </td>
                         </tr>
                     </ng-template>

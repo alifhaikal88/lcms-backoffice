@@ -1,8 +1,12 @@
 import {MetaObject} from '@app/shared/models/meta-object.model';
+import {ContributorBranch} from "@app/shared/models/contributor-branch.enum";
 
 export interface PositionCode extends MetaObject {
     code: string;
+    grade: string;
     description: string;
+    contributor: ContributorBranch;
+    officer: boolean;
 }
 
 export interface PositionCodeResult {
@@ -12,9 +16,10 @@ export interface PositionCodeResult {
 }
 
 export const initPositionCode: PositionCode = {
+    contributor: undefined, grade: "", officer: false,
     id: null,
     code: "",
-    description: "",
+    description: ""
 };
 
 export const initPositionCodes: PositionCode[] = [];

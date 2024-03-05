@@ -9,6 +9,7 @@ import {startContributorJournalTaskAction} from "@app/accounting/contributor-jou
 import {ContributorJournalTaskStarter} from "@app/shared/models/contributor-journal-task-starter.model";
 
 @Component({
+    selector:'contributor-journal-inbox',
     templateUrl: './contributor-journal-inbox.page.html',
 })
 export class ContributorJournalInboxPage {

@@ -331,7 +331,6 @@ export const resetContributorJournalAction = createAction(
 
 //  entry
 
-
 export const findContributorJournalEntriesAction = createAction(
     FIND_CONTRIBUTOR_JOURNAL_ENTRIES,
     props<ContributorJournal>());

@@ -7,6 +7,7 @@ import {ConfirmationService} from "primeng/api";
 import {AccountingService} from "@app/services/accounting.service";
 
 @Component({
+    selector:'monthly-closing-workflow-inbox',
     templateUrl: './monthly-closing-workflow.page.html',
 })
 export class MonthlyClosingWorkflowPage {

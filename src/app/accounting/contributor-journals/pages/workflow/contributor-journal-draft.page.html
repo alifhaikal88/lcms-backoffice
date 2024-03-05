@@ -53,7 +53,6 @@
         <p-tabView>
             <p-tabPanel header="Entries">
                 <p-table
-                    #dt
                     [value]="(contributorJournalEntries$|async) || []"
                     dataKey="id">
                     <ng-template pTemplate="caption">
