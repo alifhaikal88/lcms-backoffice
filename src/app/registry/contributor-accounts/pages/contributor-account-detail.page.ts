@@ -4,12 +4,6 @@ import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ConfirmationService, MenuItem} from 'primeng/api';
-import {Contributor} from '@app/shared/models/contributor.model';
-import {
-    selectContributions,
-    selectContributor,
-    selectContributorAccounts, selectContributorAudits,
-} from '@app/registry/contributors/state/contributor.selector';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {filter} from 'rxjs/operators';
 import {ContextMenu} from 'primeng/contextmenu';
@@ -17,11 +11,13 @@ import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {ContributorAccountEntry} from "@app/shared/models/contributor-account-entry.model";
 import {
     findContributorAccountByUuidAction,
-    findCurrentContributorAccountEntriesAction
+    findCurrentContributorAccountEntriesAction,
+    findYearlyContributorAccountEntriesAction,
+    findYearlyContributorAccountEntriesErrorAction
 } from "@app/registry/contributor-accounts/state/contributor-account.action";
 import {
     selectContributorAccount,
-    selectContributorAccountResult, selectCurrentContributorAccountEntries
+    selectContributorAccountResult, selectCurrentContributorAccountEntries, selectYearlyContributorAccountEntries
 } from "@app/registry/contributor-accounts/state/contributor-account.selector";
 
 @UntilDestroy()
@@ -33,8 +29,8 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
     contributorAccount$: Observable<ContributorAccount>;
     contributorAccount!: ContributorAccount;
     currentContributorEntries$: Observable<ContributorAccountEntry[]>;
-    totalDebit: number = 0;
-    totalCredit: number = 0;
+    yearlyContributorEntries$: Observable<ContributorAccountEntry[]>;
+    selectedYear: number = 2024; // todo: default using date-fns
     editorForm: FormGroup;
     actionMenuItems!: MenuItem[];
     printMenuItems!: MenuItem[];
@@ -47,10 +43,7 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
         private confirmationService: ConfirmationService) {
         this.contributorAccount$ = this.store.pipe(select(selectContributorAccount));
         this.currentContributorEntries$ = this.store.pipe(select(selectCurrentContributorAccountEntries));
-
-        this.editorForm = this.fb.group({
-            voucherNo: [null, Validators.required],
-        });
+        this.yearlyContributorEntries$ = this.store.pipe(select(selectYearlyContributorAccountEntries));
     }
 
     ngOnInit(): void {
@@ -66,19 +59,19 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
 
         this.contributorAccount$.pipe(
             untilDestroyed(this),
-            filter(account => account.uuid != null))
+            filter(account => account.id != null))
             .subscribe(account => {
                 this.contributorAccount = account;
                 this.store.dispatch(findCurrentContributorAccountEntriesAction(account));
+                this.store.dispatch(findYearlyContributorAccountEntriesAction({
+                    year: this.selectedYear,
+                    account: this.contributorAccount
+                }));
 
                 // menu
                 this.initializeActionMenu();
                 this.setupActionMenu();
             });
-
-        this.currentContributorEntries$.subscribe(entries => {
-            this.calculateTotals(entries || []);
-        });
     }
 
     initializePrintMenu() {
@@ -100,15 +93,10 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
         }
     }
 
-    calculateTotals(entries: ContributorAccountEntry[]): void {
-        this.totalDebit = entries.reduce((sum, item) => sum + (item.debit || 0), 0);
-        this.totalCredit = entries.reduce((sum, item) => sum + (item.credit || 0), 0);
-    }
     back() {
         this.router.navigate(['registry/contributor-accounts']);
     }
 
     ngOnDestroy(): void {
     }
-
 }

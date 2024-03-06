@@ -101,6 +101,17 @@ import {
     YearlyClosingRecordDetailPage
 } from "@app/accounting/yearly-closings/pages/archive/yearly-closing-record-detail.page";
 import {YearlyClosingEffects} from "@app/accounting/yearly-closings/store/yearly-closing.effect";
+import {ContributorAccountAllocationPipe} from "@app/shared/pipes/contributor-account-allocation.pipe";
+import {
+    ContributorAccountAllocationSelect
+} from "@app/accounting/contributor-journals/components/contributor-account-allocation.select";
+import {ContributorJournalCategoryPipe} from "@app/shared/pipes/contributor-journal-category.pipe";
+import {
+    ContributorJournalRegisterPage
+} from "@app/accounting/contributor-journals/pages/workflow/contributor-journal-register.page";
+import {
+    ContributorJournalCheckPage
+} from "@app/accounting/contributor-journals/pages/workflow/contributor-journal-check.page";
 
 @NgModule({
     imports: [
@@ -117,6 +128,7 @@ import {YearlyClosingEffects} from "@app/accounting/yearly-closings/store/yearly
     ],
     declarations: [
         // contributor journal
+        ContributorAccountAllocationSelect,
         ContributorJournalCategorySelect,
         ContributorJournalEditorDialog,
         ContributorJournalEntryEditorDialog,
@@ -131,6 +143,8 @@ import {YearlyClosingEffects} from "@app/accounting/yearly-closings/store/yearly
         ContributorJournalTaskPage,
         ContributorJournalTaskDetailPage,
         ContributorJournalDraftPage,
+        ContributorJournalRegisterPage,
+        ContributorJournalCheckPage,
         ContributorJournalRecordDetailPage,
         // yearly closing
         YearlyClosingEditorDialog,
@@ -164,6 +178,8 @@ import {YearlyClosingEffects} from "@app/accounting/yearly-closings/store/yearly
     ],
     exports: [],
     providers: [
+        ContributorAccountAllocationPipe,
+        ContributorJournalCategoryPipe,
         AccountingService
     ]
 })

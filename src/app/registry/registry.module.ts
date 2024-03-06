@@ -123,6 +123,9 @@ import {
 import {ContributionRevisionTypePipe} from "@app/shared/pipes/contribution-revision-type.pipe";
 import {ContributionRevisionActionPipe} from "@app/shared/pipes/contribution-revision-action.pipe";
 import {ContributorRevisionActionPipe} from "@app/shared/pipes/contributor-revision-action.pipe";
+import {
+    ContributorAccountEntryTable
+} from "@app/registry/contributor-accounts/components/contributor-account-entry.table";
 
 @NgModule({
     imports: [
@@ -164,6 +167,7 @@ import {ContributorRevisionActionPipe} from "@app/shared/pipes/contributor-revis
         ContributorListPage,
         ContributorDetailPage,
         // contributor account
+        ContributorAccountEntryTable,
         ContributorAccountAutocomplete,
         ContributorAccountListPage,
         ContributorAccountDetailPage,
@@ -205,6 +209,7 @@ import {ContributorRevisionActionPipe} from "@app/shared/pipes/contributor-revis
     exports: [
         ContributorLookup,
         ContributionCodeAutocomplete,
+        ContributorAccountAutocomplete,
     ],
     providers: [
         ContributorJournalCategoryPipe,

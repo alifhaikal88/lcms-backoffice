@@ -125,7 +125,7 @@
     <div class="col-3 flex">
         <div>
             <div class="p-card flex-column flex-grow-1 flex-shrink-1 flex-auto px-3 py-3 lcms-budget-card">
-                <h6 class="text-white">{{(programWithdrawalBudget$|async)?.code}}</h6>
+                <h6 class="text-white">{{ (programWithdrawalBudget$|async)?.code }}</h6>
                 <div class="formgrid grid">
                     <div class="field col-12">
                         <label class="text-gray-500">Daily Budget</label>
@@ -168,7 +168,7 @@
     <div class="col-12">
         <div class="flex justify-content-end py-3">
             <button pButton pRipple
-                    (click)="rejectTask()"
+                    (click)="goBack()"
                     label="Back"
                     class="lcms-button-back mr-2"></button>
             <button pButton pRipple
@@ -183,13 +183,11 @@
     </div>
 </div>
 
-<ng-container *ngIf="programWithdrawal">
-    <lcms-about-dialog
-        (onClose)="hideAboutDialog()"
-        [display]="displayAboutDialog"
-        [flowData]="programWithdrawal.flowData">
-    </lcms-about-dialog>
-</ng-container>
+<lcms-about-dialog
+    (onClose)="hideAboutDialog()"
+    [display]="displayAboutDialog"
+    [flowData]="programWithdrawal.flowData">
+</lcms-about-dialog>
 
 <lcms-program-withdrawal-editor-dialog
     (hideDialog)="hideEditorDialog()"

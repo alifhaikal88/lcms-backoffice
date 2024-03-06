@@ -1,4 +1,6 @@
-// flow state
+// **************************************8*********************************************************
+// FLOW STATE
+// **************************************8*********************************************************
 .flow-state-badge {
     border-radius: var(--border-radius);
     padding: .25em .5rem;
@@ -93,8 +95,9 @@
     }
 }
 
-
-// contributor
+// ************************************************************************************************
+// CONTRIBUTOR
+// ************************************************************************************************
 .contributor-badge {
     border-radius: var(--border-radius);
     padding: .25em .5rem;
@@ -103,6 +106,7 @@
     font-size: 12px;
     letter-spacing: .3px;
 
+    // status
     &.status-active {
         background: var(--green-200);
         color: var(--green-800);
@@ -113,7 +117,18 @@
         color: var(--pink-800);
     }
 
-    &.status-dormant {
+    // branch
+    &.branch-tdm {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+
+    &.branch-tldm {
+        background: var(--pink-200);
+        color: var(--pink-800);
+    }
+
+    &.branch-tudm {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
@@ -132,41 +147,7 @@
         color: var(--pink-500);
     }
 
-    &.status-dormant {
-        color: var(--yellow-500);
-    }
-}
-
-// contributor-branch
-.contributor-branch-badge {
-    border-radius: var(--border-radius);
-    padding: .25em .5rem;
-    text-transform: uppercase;
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: .3px;
-
-    &.branch-tdm {
-        background: var(--green-200);
-        color: var(--green-800);
-    }
-
-    &.branch-tldm {
-        background: var(--pink-200);
-        color: var(--pink-800);
-    }
-
-    &.branch-tudm {
-        background: var(--yellow-200);
-        color: var(--yellow-800);
-    }
-}
-
-.contributor-branch-badge-text {
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: .3px;
-
+    // branch
     &.branch-tdm {
         color: var(--green-500);
     }
@@ -178,11 +159,76 @@
     &.branch-tudm {
         color: var(--yellow-500);
     }
+
 }
 
 
+// ************************************************************************************************
+// CONTRIBUTOR ACCOUNT
+// ************************************************************************************************
 
-// contribution
+.contributor-account-badge {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    // type
+    &.type-compulsory {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    &.type-voluntary {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    // status - todo
+    // allocation
+    &.allocation-account_0 {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    &.allocation-account_1 {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    &.allocation-account_2 {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+}
+
+.contributor-account-badge-text {
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    // type
+    &.type-compulsory {
+        color: var(--yellow-500);
+    }
+    &.type-compulsory {
+        color: var(--yellow-500);
+    }
+    // status - todo
+    // allocation
+    &.allocation-account_0 {
+        color: var(--yellow-500);
+    }
+    &.allocation-account_1 {
+        color: var(--yellow-500);
+    }
+    &.allocation-account_2 {
+        color: var(--yellow-500);
+    }
+}
+
+// ************************************************************************************************
+// CONTRIBUTION
+// ************************************************************************************************
+
 .contribution-badge {
     border-radius: var(--border-radius);
     padding: .25em .5rem;
@@ -191,6 +237,7 @@
     font-size: 12px;
     letter-spacing: .3px;
 
+    // status
     &.status-received {
         background: var(--yellow-200);
         color: var(--yellow-800);
@@ -240,15 +287,5 @@
     font-size: 12px;
     letter-spacing: .3px;
 
-    &.status-active {
-        color: var(--green-500);
-    }
-
-    &.status-inactive {
-        color: var(--pink-500);
-    }
-
-    &.status-dormant {
-        color: var(--yellow-500);
-    }
+    // todo
 }

@@ -13,13 +13,17 @@ import {
 export interface ContributorAccountState {
     contributorAccountResult: ContributorAccountResult;
     contributorAccounts: ContributorAccount[];
+    contributorAccountChoices: ContributorAccount[];
     contributorAccount: ContributorAccount;
     currentContributorAccountEntries: ContributorAccountEntry[];
+    yearlyContributorAccountEntries: ContributorAccountEntry[];
 }
 
 export const initState: ContributorAccountState = {
     contributorAccount: initContributorAccount,
     contributorAccounts: initContributorAccounts,
+    contributorAccountChoices: initContributorAccounts,
     contributorAccountResult: initContributorAccountResult,
-    currentContributorAccountEntries:initContributorAccountEntries,
+    currentContributorAccountEntries: initContributorAccountEntries,
+    yearlyContributorAccountEntries: initContributorAccountEntries,
 };

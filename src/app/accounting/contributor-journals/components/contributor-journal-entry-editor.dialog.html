@@ -6,41 +6,50 @@
           [focusOnShow]="false"
           [header]="isEdit? 'Edit Entry' : 'Add Entry'"
           [modal]="true"
-          [style]="{width: '720px',height: '520px'}"
+          [style]="{width: '720px',height: '620px'}"
           styleClass="p-fluid">
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">
             <div class="formgrid grid">
                 <div class="field col-12">
-                    <label for="contributor">Contributor</label>
-                    <lcms-contributor-lookup
-                        id="contributor"
-                       formControlName="contributor">
-                    </lcms-contributor-lookup>
+                    <label for="account">Account</label>
+                    <lcms-contributor-account-autocomplete
+                        id="account"
+                        formControlName="account">
+                    </lcms-contributor-account-autocomplete>
                 </div>
-                <div class="field col-12">
+                <div class="field col-9">
                     <label for="contributionCode">Contribution Code</label>
                     <lcms-contribution-code-autocomplete
                         id="contributionCode"
-                       formControlName="contributionCode">
+                        formControlName="contributionCode">
                     </lcms-contribution-code-autocomplete>
                 </div>
-                <div class="field col-12">
+                <div class="field col-3">
+                    <label for="accountAllocation">Allocation</label>
+                    <div class="col-6 md:col-10">
+                        <lcms-contributor-account-allocation-select
+                            id="accountAllocation"
+                            formControlName="accountAllocation">
+                        </lcms-contributor-account-allocation-select>
+                    </div>
+                </div>
+                <div class="field col-6">
                     <label for="employeeAmount">EmployeeAmount</label>
                     <p-inputNumber autofocus
-                        formControlName="employeeAmount"
-                        id="employeeAmount"
-                        [minFractionDigits]="2"
-                        [maxFractionDigits]="2">
+                                   formControlName="employeeAmount"
+                                   id="employeeAmount"
+                                   [minFractionDigits]="2"
+                                   [maxFractionDigits]="2">
                     </p-inputNumber>
                 </div>
-                <div class="field col-12">
+                <div class="field col-6">
                     <label for="employerAmount">EmployerAmount</label>
                     <p-inputNumber autofocus
-                        formControlName="employerAmount"
-                        id="employerAmount"
-                        [minFractionDigits]="2"
-                        [maxFractionDigits]="2">
+                                   formControlName="employerAmount"
+                                   id="employerAmount"
+                                   [minFractionDigits]="2"
+                                   [maxFractionDigits]="2">
                     </p-inputNumber>
                 </div>
                 <div class="field col-12"></div>

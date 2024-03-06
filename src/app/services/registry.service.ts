@@ -289,6 +289,11 @@ export class RegistryService {
         return this.http.get<ContributorAccountResult>(url);
     }
 
+    lookupContributorAccounts(filter: string): Observable<ContributorAccount[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/lookup?filter=${filter}`);
+        return this.http.get<ContributorAccount[]>(url);
+    }
+
     findContributorAccountByUuid(uuid: string): Observable<ContributorAccount> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${uuid}`);
         return this.http.get<ContributorAccount>(url);
@@ -296,6 +301,11 @@ export class RegistryService {
 
     findCurrentContributorAccountEntries(account: ContributorAccount): Observable<ContributorAccountEntry[]> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/contributor-account-entries/current`);
+        return this.http.get<ContributorAccountEntry[]>(url);
+    }
+
+    findYearlyContributorAccountEntries(year: number, account: ContributorAccount): Observable<ContributorAccountEntry[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/contributor-account-entries/yearly?year=${year}`);
         return this.http.get<ContributorAccountEntry[]>(url);
     }
 

@@ -18,6 +18,10 @@ import {
 } from '../../store/contributor-journal.action';
 import {AccountingModuleState} from "../../../accounting.state";
 import {AccountingService} from "../../../../services/accounting.service";
+import {
+    countAssignedProgramWithdrawalAction,
+    countPooledProgramWithdrawalAction
+} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -74,6 +78,16 @@ export class ContributorJournalPooledTaskPage implements OnInit, OnDestroy {
 
     viewTask(taskId: string) {
         this.router.navigate(['ContributorJournal/ContributorJournal-tasks/pooled', taskId]);
+    }
+
+    claimTask(taskId: string) {
+        this.accountingService.claimContributorJournalTask(taskId)
+            .pipe(take(1))
+            .subscribe(() => {
+                this.filterPoolData();
+                this.store.dispatch(countAssignedProgramWithdrawalAction());
+                this.store.dispatch(countPooledProgramWithdrawalAction());
+            });
     }
 
     completeTask(taskId: string) {

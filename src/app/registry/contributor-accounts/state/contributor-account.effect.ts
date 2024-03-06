@@ -8,11 +8,17 @@ import {
     findContributorAccountByUuidAction,
     findContributorAccountByUuidErrorAction,
     findContributorAccountByUuidSuccessAction,
-    findCurrentContributorAccountEntriesAction, findCurrentContributorAccountEntriesErrorAction,
+    findCurrentContributorAccountEntriesAction,
+    findCurrentContributorAccountEntriesErrorAction,
     findCurrentContributorAccountEntriesSuccessAction,
     findPagedContributorAccountsAction,
     findPagedContributorAccountsErrorAction,
     findPagedContributorAccountsSuccessAction,
+    findYearlyContributorAccountEntriesAction,
+    findYearlyContributorAccountEntriesErrorAction,
+    findYearlyContributorAccountEntriesSuccessAction,
+    lookupContributorAccountsAction, lookupContributorAccountsErrorAction,
+    lookupContributorAccountsSuccessAction,
 } from '@app/registry/contributor-accounts/state/contributor-account.action';
 import {Router} from "@angular/router";
 
@@ -36,6 +42,15 @@ export class ContributorAccountEffects {
             )
         ));
 
+    lookupContributorAccount$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(lookupContributorAccountsAction),
+            switchMap(action => this.registryService.lookupContributorAccounts(action.filter)
+                .pipe(
+                    map((choices) => lookupContributorAccountsSuccessAction({choices: choices})),
+                    catchError(error => of(lookupContributorAccountsErrorAction(error))))),
+        ));
+
     findContributorAccount$ = createEffect(() =>
         this.action$.pipe(
             ofType(findContributorAccountByUuidAction),
@@ -45,7 +60,7 @@ export class ContributorAccountEffects {
                     catchError(error => of(findContributorAccountByUuidErrorAction(error))))),
         ));
 
-    // current
+    // current entries
     findCurrentContributorAccountEntries$ = createEffect(() =>
         this.action$.pipe(
             ofType(findCurrentContributorAccountEntriesAction),
@@ -53,6 +68,18 @@ export class ContributorAccountEffects {
                 .pipe(
                     map((entries) => findCurrentContributorAccountEntriesSuccessAction({entries: entries})),
                     catchError(error => of(findCurrentContributorAccountEntriesErrorAction(error)))
+                )
+            )
+        ));
+
+    // yearly entries
+    findYearlyContributorAccountEntries$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findYearlyContributorAccountEntriesAction),
+            switchMap(action => this.registryService.findYearlyContributorAccountEntries(action.year, action.account)
+                .pipe(
+                    map((entries) => findYearlyContributorAccountEntriesSuccessAction({entries: entries})),
+                    catchError(error => of(findYearlyContributorAccountEntriesErrorAction(error)))
                 )
             )
         ));

@@ -127,7 +127,7 @@ export class ContributorEffects {
             ofType(findContributorAccountsAction),
             switchMap(contributor => this.registryService.findContributorAccounts(contributor)
                 .pipe(
-                    map((accounts) => findContributorAccountsSuccessAction({accounts: accounts})),
+                    map((accounts) => findContributorAccountsSuccessAction({accounts})),
                     catchError(error => of(findContributorAccountsErrorAction(error))))),
         ));
 

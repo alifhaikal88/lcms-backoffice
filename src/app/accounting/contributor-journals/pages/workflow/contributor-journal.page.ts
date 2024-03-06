@@ -44,6 +44,7 @@ export class ContributorJournalPage implements OnInit, OnDestroy, AfterViewInit 
     selectedEntry: ContributorJournalEntry | null = null;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
+    states: any[] = [];
 
     constructor(public confirmationService: ConfirmationService,
                 public accountingService: AccountingService,

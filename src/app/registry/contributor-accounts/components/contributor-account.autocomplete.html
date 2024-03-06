@@ -11,13 +11,29 @@
                     [suggestions]="options"
                     appendTo="body"
                     class="ui-autocomplete-dd"
-                    field="description"
                     id="contributorAccount">
         <ng-template let-value pTemplate="item">
-            <span>{{value?.accountNo}} - {{value?.contributor?.name | titlecase}}</span>
+            <div class="grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Account</label>
+                    <p>{{ value?.accountNo }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Army No</label>
+                    <p>{{ value?.contributor?.name }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Position</label>
+                    <p>{{ value?.positionCode?.code }}-{{ value?.positionCode?.description }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Branch</label>
+                    <p>{{ value?.positionCode?.contributorBranch }}</p>
+                </div>
+            </div>
         </ng-template>
         <ng-template let-value pTemplate="selectedItem">
-            <span>{{value?.accountNo}} - {{value?.contributor?.name | titlecase}}</span>
+            <span>{{ value?.accountNo }} - {{ value?.contributor?.name | titlecase }}</span>
         </ng-template>
     </p-autoComplete>
 </span>

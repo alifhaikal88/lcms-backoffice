@@ -5,7 +5,7 @@ export interface PositionCode extends MetaObject {
     code: string;
     grade: string;
     description: string;
-    contributor: ContributorBranch;
+    contributorBranch: ContributorBranch;
     officer: boolean;
 }
 
@@ -16,7 +16,7 @@ export interface PositionCodeResult {
 }
 
 export const initPositionCode: PositionCode = {
-    contributor: undefined, grade: "", officer: false,
+    contributorBranch: undefined, grade: "", officer: false,
     id: null,
     code: "",
     description: ""

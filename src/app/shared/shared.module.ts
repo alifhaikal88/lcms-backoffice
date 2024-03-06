@@ -113,6 +113,7 @@ import {ContributionRevisionActionPipe} from "@app/shared/pipes/contribution-rev
 import {ContributionRevisionTypePipe} from "@app/shared/pipes/contribution-revision-type.pipe";
 import {ConvertToKilobytePipe} from "@app/shared/pipes/convert-to-kilobyte.pipe";
 import {WithdrawalSourcePipe} from "@app/shared/pipes/withdrawal-source.pipe";
+import {ContributorAccountAllocationPipe} from "@app/shared/pipes/contributor-account-allocation.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -223,6 +224,7 @@ const CUSTOM_PIPES: Pipe[] = [
     ContributorStatusPipe,
     ContributorBranchPipe,
     ContributorAccountStatusPipe,
+    ContributorAccountAllocationPipe,
     ContributionStatusPipe,
     ContributorJournalCategoryPipe,
     ContributionRevisionTypePipe,

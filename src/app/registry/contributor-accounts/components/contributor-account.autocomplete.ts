@@ -3,8 +3,12 @@ import {NG_VALUE_ACCESSOR} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {selectContributorAccounts} from '@app/registry/contributor-accounts/state/contributor-account.selector';
-import {findContributorAccountsAction} from '@app/registry/contributor-accounts/state/contributor-account.action';
+import {
+    selectContributorAccountChoices,
+} from '@app/registry/contributor-accounts/state/contributor-account.selector';
+import {
+    lookupContributorAccountsAction
+} from '@app/registry/contributor-accounts/state/contributor-account.action';
 import {ContributorAccount} from '@app/shared/models/contributor-account.model';
 
 export const CONTROL_VALUE_ACCESSOR: any = {
@@ -34,14 +38,14 @@ export class ContributorAccountAutocomplete implements OnInit, OnDestroy {
     ngOnInit() {
         this.store.pipe(
             untilDestroyed(this),
-            select(selectContributorAccounts))
-            .subscribe((ContributorAccounts: ContributorAccount[]) => {
-                this.options = ContributorAccounts;
+            select(selectContributorAccountChoices))
+            .subscribe((choices: ContributorAccount[]) => {
+                this.options = choices;
             });
     }
 
     search(evt: AutoCompleteCompleteEvent) {
-        this.store.dispatch(findContributorAccountsAction({filter: evt.query}));
+        this.store.dispatch(lookupContributorAccountsAction({filter: evt.query}));
     }
 
     registerOnChange(fn: any): void {
@@ -55,7 +59,11 @@ export class ContributorAccountAutocomplete implements OnInit, OnDestroy {
     }
 
     writeValue(obj: any): void {
-        this.option = obj;
+        if (obj && obj.accountNo && obj.contributor) {
+            this.option = obj;
+        } else {
+            this.option = null; // or some default
+        }
         this.onChange(obj);
     }
 

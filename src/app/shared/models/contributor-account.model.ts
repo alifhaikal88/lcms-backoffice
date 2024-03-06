@@ -2,6 +2,8 @@ import {MetaObject} from 'src/app/shared/models/meta-object.model';
 import {ContributorAccountStatus} from "@app/shared/models/contributor-account-status.enum";
 import {Contributor} from "@app/shared/models/contributor.model";
 import {ContributorAccountType} from "@app/shared/models/contributor-account-type.enum";
+import {PositionCode} from "@app/shared/models/position-code.model";
+import {ContributorServiceExtension} from "@app/shared/models/contributor-service-extension.enum";
 
 export interface ContributorAccount extends MetaObject {
     uuid: string;
@@ -12,6 +14,12 @@ export interface ContributorAccount extends MetaObject {
     startDate: Date | null;
     endDate: Date | null;
     contributor: Contributor | null;
+    positionCode: PositionCode;
+    serviceExtension: ContributorServiceExtension;
+
+    // transient
+    currentOpeningBalance: number;
+    currentBalance: number;
 }
 
 export interface ContributorAccountResult {
@@ -23,6 +31,8 @@ export interface ContributorAccountResult {
 export const initContributorAccounts: ContributorAccount[] = [];
 
 export const initContributorAccount: ContributorAccount = {
+    currentBalance: 0, currentOpeningBalance: 0,
+    positionCode: undefined, serviceExtension: undefined,
     accountType: undefined,
     accountNo: "",
     accountStatus: undefined,

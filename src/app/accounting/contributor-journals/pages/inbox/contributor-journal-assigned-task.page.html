@@ -17,7 +17,7 @@
     </ng-template>
     <ng-template let-columns pTemplate="header">
         <tr>
-            <th class="col-1 text-center">#</th>
+            <th class="col-1 text-center">Ref No</th>
             <th class="col-1 text-center">Period</th>
             <th class="col-1 text-center">Category</th>
             <th class="col-6 text-left">Description</th>
@@ -28,10 +28,10 @@
     <ng-template let-rowData pTemplate="body">
         <tr>
             <td class="text-left">
-                {{rowData?.referenceNo | uuidTruncate}}
+                {{rowData?.referenceNo}}
             </td>
-            <td class="text-left">
-                {{rowData?.month | number:'2.0-0'}}/{{rowData?.year}}
+            <td class="text-center">
+                {{rowData?.month.code}}
             </td>
             <td class="text-left">
                 {{rowData?.journalCategory | contributorJournalCategoryPipe}}

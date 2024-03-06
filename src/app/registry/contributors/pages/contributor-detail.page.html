@@ -92,7 +92,9 @@
                                 {{ rowData?.accountNo }}
                             </td>
                             <td class="text-center">
-                                {{ rowData?.accountType }}
+                                <span [class]="'contributor-account-badge type-' + rowData?.accountType.toLowerCase()">
+                                    {{ rowData?.accountType}}
+                                </span>
                             </td>
                             <td class="text-center">
                                 {{ rowData?.positionCode?.description }}

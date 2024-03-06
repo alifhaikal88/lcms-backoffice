@@ -25,7 +25,8 @@ export class ContributorJournalEntryEditorDialog implements OnInit, OnDestroy {
 
     constructor(public fb: FormBuilder) {
         this.editorForm = this.fb.group({
-            contributor: [null, Validators.required],
+            account: [null, Validators.required],
+            accountAllocation: [null, Validators.required],
             contributionCode: [null, Validators.required],
             employeeAmount: [null, Validators.required],
             employerAmount: [null, Validators.required],

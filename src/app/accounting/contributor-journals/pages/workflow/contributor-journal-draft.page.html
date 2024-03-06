@@ -1,27 +1,26 @@
 <div class="grid">
     <div class="col-12">
         <div class="p-card px-3 py-3">
-            <div class="flex align-items-center justify-content-between">
-                <h5> {{ contributorJournalTask?.referenceNo }}: {{ contributorJournalTask?.description }} </h5>
+            <div class="flex justify-content-between">
                 <div>
-                    <p-chip label="{{contributorJournalTask.flowState}}"
-                            styleClass="status-chip-approved mr-2"></p-chip>
-                    <p-button
-                        icon="pi pi-print"
-                        styleClass="p-button-rounded p-button-text p-button-md"
-                        (click)="onShowMenu($event,printContextMenu)">
-                    </p-button>
+                    <h5> {{ contributorJournalTask?.referenceNo }}: {{ contributorJournalTask?.description }} </h5>
+                </div>
+                <div class="flex">
+                    <div class="badge-container">
+                        <ng-container *ngFor="let state of states; let i = index; let last = last;">
+                            <div class="badge-item">
+                                <p-badge [value]="state.status"
+                                         [ngClass]="{'state-badge-on': state.current, 'state-badge-off': !state.current}"></p-badge>
+                            </div>
+                            <!-- Display the arrow icon for all items except the last one -->
+                            <i *ngIf="!last" class="pi pi-chevron-right arrow-icon"></i>
+                        </ng-container>
+                    </div>
                     <p-button
                         icon="pi pi-ellipsis-v"
                         styleClass="p-button-rounded p-button-text  p-button-md"
                         (click)="onShowMenu($event,actionContextMenu)">
                     </p-button>
-                    <p-button
-                        icon="pi pi-times"
-                        styleClass="p-button-rounded p-button-text  p-button-md"
-                        (click)="back()">
-                    </p-button>
-                    <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
                     <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
                 </div>
             </div>
@@ -29,11 +28,11 @@
             <div class="formgrid grid">
                 <div class="field col-4">
                     <label class="text-gray-500">Month</label>
-                    <p>{{ contributorJournalTask.document.month }}</p>
+                    <p>{{ contributorJournalTask.document.month.code }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Year</label>
-                    <p>{{ contributorJournalTask.document.year }}</p>
+                    <p>{{ contributorJournalTask.document.year.code }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Category</label>
@@ -43,8 +42,6 @@
                     <label class="text-gray-500">Description</label>
                     <p>{{ contributorJournalTask.document.description }}</p>
                 </div>
-            </div>
-            <div class="p-card-footer flex justify-content-end flex-wrap">
             </div>
         </div>
     </div>
@@ -76,10 +73,12 @@
                     <ng-template let-rowData pTemplate="body">
                         <tr>
                             <td class="text-left">
-                                {{ rowData?.contributor?.armyNo }} {{ rowData?.contributor?.name }}
+                                {{ rowData?.account?.accountNo }} {{ rowData?.account?.contributor?.name }}
                             </td>
                             <td class="text-left">
-                                {{ rowData?.contributionCode?.code }} {{ rowData?.contributionCode?.description }}
+                                <span pTooltip="{{rowData?.contributionCode?.description}}" tooltipPosition="bottom">
+                                    {{ rowData?.contributionCode?.code }}
+                                </span>
                             </td>
                             <td class="text-right">
                                 {{ rowData?.employeeAmount | number:'1.2-2' }}
@@ -144,9 +143,22 @@
                         </div>
                     </ng-template>
                 </p-table>
-
             </p-tabPanel>
         </p-tabView>
+    </div>
+</div>
+<div class="grid">
+    <div class="col-12">
+        <div class="flex justify-content-end py-3">
+            <button pButton pRipple
+                    (click)="goBack()"
+                    label="Back"
+                    class="lcms-button-back mr-2"></button>
+            <button pButton pRipple
+                    (click)="completeTask()"
+                    label="Register"
+                    class="lcms-button-workflow mr-2"></button>
+        </div>
     </div>
 </div>
 

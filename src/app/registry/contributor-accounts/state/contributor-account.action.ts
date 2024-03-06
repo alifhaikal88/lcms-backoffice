@@ -6,9 +6,9 @@ import {ContributorAccountEntry} from "@app/shared/models/contributor-account-en
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Find Paged Contributor Accounts';
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Find Paged Contributor Accounts Success';
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS_ERROR = '[ContributorAccount] Find Paged Contributor Accounts Error';
-export const FIND_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Find Contributor Accounts';
-export const FIND_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Find Contributor Accounts Success';
-export const FIND_CONTRIBUTOR_ACCOUNTS_ERROR = '[ContributorAccount] Find Contributor Accounts Error';
+export const LOOKUP_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Lookup Contributor Accounts';
+export const LOOKUP_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Lookup Contributor Accounts Success';
+export const LOOKUP_CONTRIBUTOR_ACCOUNTS_ERROR = '[ContributorAccount] Lookup Contributor Accounts Error';
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID = '[ContributorAccount] Find Contributor Account By Code';
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_SUCCESS = '[ContributorAccount] Find Contributor Account By Code Success';
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_ERROR = '[ContributorAccount] Find Contributor Account By Code Error';
@@ -18,6 +18,10 @@ export const FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES = '[ContributorAccount] Fi
 export const FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES_SUCCESS = '[ContributorAccount] Find Current Contributor Account Entries Success';
 export const FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES_ERROR = '[ContributorAccount] Find Current Contributor Account Entries Error';
 
+// yearly entries
+export const FIND_YEARLY_CONTRIBUTOR_ACCOUNT_ENTRIES = '[ContributorAccount] Find Yearly Contributor Account Entries';
+export const FIND_YEARLY_CONTRIBUTOR_ACCOUNT_ENTRIES_SUCCESS = '[ContributorAccount] Find Yearly Contributor Account Entries Success';
+export const FIND_YEARLY_CONTRIBUTOR_ACCOUNT_ENTRIES_ERROR = '[ContributorAccount] Find Yearly Contributor Account Entries Error';
 
 
 export const findPagedContributorAccountsAction = createAction(
@@ -32,17 +36,16 @@ export const findPagedContributorAccountsErrorAction = createAction(
     FIND_PAGED_CONTRIBUTOR_ACCOUNTS_ERROR,
     props<ApplicationError>());
 
-
-export const findContributorAccountsAction = createAction(
-    FIND_CONTRIBUTOR_ACCOUNTS,
+export const lookupContributorAccountsAction = createAction(
+    LOOKUP_CONTRIBUTOR_ACCOUNTS,
     props<{ filter: string }>());
 
-export const findContributorAccountsSuccessAction = createAction(
-    FIND_CONTRIBUTOR_ACCOUNTS_SUCCESS,
-    props<{ contributorAccounts: ContributorAccount[] }>());
+export const lookupContributorAccountsSuccessAction = createAction(
+    LOOKUP_CONTRIBUTOR_ACCOUNTS_SUCCESS,
+    props<{ choices: ContributorAccount[] }>());
 
-export const findContributorAccountsErrorAction = createAction(
-    FIND_CONTRIBUTOR_ACCOUNTS_ERROR,
+export const lookupContributorAccountsErrorAction = createAction(
+    LOOKUP_CONTRIBUTOR_ACCOUNTS_ERROR,
     props<ApplicationError>());
 
 export const findContributorAccountByUuidAction = createAction(
@@ -71,4 +74,16 @@ export const findCurrentContributorAccountEntriesErrorAction = createAction(
     FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES_ERROR,
     props<ApplicationError>());
 
-// entries
+// yearly entries
+export const findYearlyContributorAccountEntriesAction = createAction(
+    FIND_YEARLY_CONTRIBUTOR_ACCOUNT_ENTRIES,
+    props<{ year: number, account: ContributorAccount }>());
+
+export const findYearlyContributorAccountEntriesSuccessAction = createAction(
+    FIND_YEARLY_CONTRIBUTOR_ACCOUNT_ENTRIES_SUCCESS,
+    props<{ entries: ContributorAccountEntry[] }>());
+
+export const findYearlyContributorAccountEntriesErrorAction = createAction(
+    FIND_YEARLY_CONTRIBUTOR_ACCOUNT_ENTRIES_ERROR,
+    props<ApplicationError>());
+

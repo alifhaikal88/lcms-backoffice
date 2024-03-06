@@ -101,9 +101,9 @@ export class AccountingService {
         return this.http.post<ApplicationSuccess>(url, null);
     }
 
-    claimContributorJournalTask(taskIds: string[]): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/claim-task`;
-        return this.http.post<ApplicationSuccess>(url, taskIds);
+    claimContributorJournalTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-journals/claim-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
     }
 
     removeContributorJournalTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {

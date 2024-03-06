@@ -234,7 +234,7 @@ export const findContributorJournalRecordByRecordIdErrorAction = createAction(
 
 export const claimContributorJournalTaskAction = createAction(
     CLAIM_CONTRIBUTOR_JOURNAL_TASK,
-    props<{ taskIds: string[] }>());
+    props<{ taskId: string }>());
 
 export const claimContributorJournalTaskSuccessAction = createAction(
     CLAIM_CONTRIBUTOR_JOURNAL_TASK_SUCCESS,

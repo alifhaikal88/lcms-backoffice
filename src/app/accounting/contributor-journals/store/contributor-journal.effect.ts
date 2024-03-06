@@ -254,10 +254,10 @@ export class ContributorJournalEffects {
         this.action$.pipe(
             ofType(claimContributorJournalTaskAction),
             switchMap(action =>
-                this.accountingService.claimContributorJournalTask(action.taskIds)
+                this.accountingService.claimContributorJournalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['accounting/contributor-journal-tasks/assigned']);
+                            this.router.navigate(['accounting/contributor-journals/inbox/assigned']);
                             return claimContributorJournalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({

@@ -38,6 +38,12 @@ export class ContributorJournalDraftPage extends ContributorJournalPage implemen
                 this.initializePrintMenu();
             }
         });
+
+        this.states = [
+            {status: 'DRAFT', current: false},
+            {status: 'REGISTER', current: true},
+            {status: 'APPROVE', current: false}
+        ];
     }
 
     override ngAfterViewInit() {
