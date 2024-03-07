@@ -1,5 +1,5 @@
-import { OnInit } from '@angular/core';
-import { Component } from '@angular/core';
+import {OnInit} from '@angular/core';
+import {Component} from '@angular/core';
 
 @Component({
     selector: 'lcms-menu',
@@ -16,7 +16,7 @@ export class AppMenuComponent implements OnInit {
                 icon: 'pi pi-home',
                 routerLink: ['/dashboard']
             },
-            { separator: true },
+            {separator: true},
             {
                 label: 'Registry',
                 icon: 'pi pi-fw pi-database',
@@ -43,7 +43,7 @@ export class AppMenuComponent implements OnInit {
                     },
                 ]
             },
-            { separator: true },
+            {separator: true},
             {
                 label: 'Deposit',
                 icon: 'pi pi-fw pi-percentage',
@@ -70,7 +70,7 @@ export class AppMenuComponent implements OnInit {
                     },
                 ]
             },
-            { separator: true },
+            {separator: true},
             {
                 label: 'Withdrawals',
                 icon: 'pi pi-fw pi-file',
@@ -157,7 +157,7 @@ export class AppMenuComponent implements OnInit {
                     },
                 ]
             },
-            { separator: true },
+            {separator: true},
             {
                 label: 'Payment',
                 icon: 'pi pi-fw pi-check-square',
@@ -174,29 +174,19 @@ export class AppMenuComponent implements OnInit {
                     },
                 ]
             },
-            { separator: true },
+            {separator: true},
             {
                 label: 'Pengiraan Dividen',
                 icon: 'pi pi-fw pi-dollar',
                 items: [
                     {
-                        label: 'Pencarum Layak Dividen',
+                        label: 'Dividend Simulation',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contributors']
-                    },
-                    {
-                        label: 'Anggaran',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contributors']
-                    },
-                    {
-                        label: 'Kemaskini',
-                        icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/registry/contributors']
+                        routerLink: ['/dividend/dividend-simulations/inbox/assigned']
                     },
                 ]
             },
-            { separator: true },
+            {separator: true},
             {
                 label: 'Accounting',
                 icon: 'pi pi-fw pi-calculator',
@@ -233,7 +223,7 @@ export class AppMenuComponent implements OnInit {
                     },
                 ]
             },
-            { separator: true },
+            {separator: true},
             {
                 label: 'Penyelenggaraan',
                 icon: 'pi pi-fw pi-cog',
@@ -270,7 +260,7 @@ export class AppMenuComponent implements OnInit {
                     },
                 ]
             },
-            { separator: true },
+            {separator: true},
             {
                 label: 'Commons',
                 icon: 'pi pi-fw pi-wrench',
@@ -322,7 +312,7 @@ export class AppMenuComponent implements OnInit {
                     },
                 ]
             },
-            { separator: true },
+            {separator: true},
             {
                 label: 'Monitor',
                 icon: 'pi pi-fw pi-camera',
@@ -344,7 +334,7 @@ export class AppMenuComponent implements OnInit {
                     },
                 ]
             },
-            { separator: true },
+            {separator: true},
             {
                 label: 'User & Groups Management',
                 icon: 'pi pi-fw pi-user',

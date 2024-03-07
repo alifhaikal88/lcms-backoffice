@@ -1,0 +1,88 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="p-card px-3 py-3">
+            <div class="flex justify-content-between">
+                <div>
+                    <h5> {{ dividendSimulationTask?.referenceNo }}: {{ dividendSimulationTask?.description }} </h5>
+                </div>
+                <div class="flex">
+                    <div class="badge-container">
+                        <ng-container *ngFor="let state of states; let i = index; let last = last;">
+                            <div class="badge-item">
+                                <p-badge [value]="state.status"
+                                         [ngClass]="{'state-badge-on': state.current, 'state-badge-off': !state.current}"></p-badge>
+                            </div>
+                            <!-- Display the arrow icon for all items except the last one -->
+                            <i *ngIf="!last" class="pi pi-chevron-right arrow-icon"></i>
+                        </ng-container>
+                    </div>
+                    <p-button
+                        icon="pi pi-ellipsis-v"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="onShowMenu($event,actionContextMenu)">
+                    </p-button>
+                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+                </div>
+            </div>
+            <p-divider></p-divider>
+            <div class="formgrid grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Closing Month</label>
+                    <p>{{ dividendSimulationTask.closingMonth.code }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Opening Month</label>
+                    <p>{{ dividendSimulationTask.openingMonth.code }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Total Balance</label>
+                    <p>{{ dividendSimulation.totalBalance | number:'1.2-2' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Total Deposit</label>
+                    <p>{{ dividendSimulation.totalDeposit | number:'1.2-2' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Total Withdrawal</label>
+                    <p>{{ dividendSimulation.totalWithdrawal | number:'1.2-2' }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <p-tabView>
+        </p-tabView>
+    </div>
+</div>
+
+<div class="grid">
+    <div class="col-12">
+        <div class="flex justify-content-end py-3">
+            <button pButton pRipple
+                    (click)="goBack()"
+                    label="Back"
+                    class="lcms-button-back mr-2"></button>
+            <button pButton pRipple
+                    (click)="completeTask()"
+                    label="Verify"
+                    class="lcms-button-workflow mr-2"></button>
+        </div>
+    </div>
+</div>
+
+<lcms-about-dialog
+    (onClose)="hideAboutDialog()"
+    [display]="displayAboutDialog"
+    [flowData]="dividendSimulation.flowData">
+</lcms-about-dialog>
+
+<lcms-dividend-simulation-editor-dialog
+    (hideDialog)="hideEditorDialog()"
+    [showDialog]="displayEditorDialog"
+    [dividendSimulation]="dividendSimulation"
+    (update)="onUpdate($event)">
+</lcms-dividend-simulation-editor-dialog>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
