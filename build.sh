@@ -3,4 +3,4 @@
 rm -rf dist
 npm run build:do
 echo "FINANCE FRONTEND COMPLETED!"
-cp -r dist/* /var/www/html
+cp -r dist/diamond-ng/* /var/www/html
