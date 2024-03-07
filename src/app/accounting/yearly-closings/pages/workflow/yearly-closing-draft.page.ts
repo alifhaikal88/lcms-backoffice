@@ -30,6 +30,13 @@ export class YearlyClosingDraftPage extends YearlyClosingPage implements OnInit,
                 this.initializePrintMenu();
             }
         });
+
+        this.states = [
+            {status: 'DRAFT', current: false},
+            {status: 'CHECK', current: false},
+            {status: 'REGISTER', current: true},
+            {status: 'APPROVE', current: false}
+        ];
     }
 
     override ngAfterViewInit() {

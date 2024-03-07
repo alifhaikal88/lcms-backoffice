@@ -219,7 +219,7 @@ export const findYearlyClosingRecordByRecordIdErrorAction = createAction(
 
 export const claimYearlyClosingTaskAction = createAction(
     CLAIM_YEARLY_CLOSING_TASK,
-    props<{ taskIds: string[] }>());
+    props<{ taskId: string }>());
 
 export const claimYearlyClosingTaskSuccessAction = createAction(
     CLAIM_YEARLY_CLOSING_TASK_SUCCESS,

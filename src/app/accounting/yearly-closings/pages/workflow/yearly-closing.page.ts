@@ -29,6 +29,7 @@ export class YearlyClosingPage implements OnInit, OnDestroy, AfterViewInit {
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
+    states: any[] = [];
 
     constructor(public confirmationService: ConfirmationService,
                 public accountingService: AccountingService,

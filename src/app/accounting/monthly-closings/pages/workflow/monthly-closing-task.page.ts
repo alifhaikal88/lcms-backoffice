@@ -17,6 +17,7 @@ import {
     loadMonthlyClosingAction,
     resetMonthlyClosingAction
 } from '@app/accounting/monthly-closings/store/monthly-closing.action';
+import {MonthlyClosingCheckPage} from "@app/accounting/monthly-closings/pages/workflow/monthly-closing-check.page";
 
 @Component({
     selector: 'lcms-monthly-closing-task-page',
@@ -40,26 +41,18 @@ export class MonthlyClosingTaskPage implements OnDestroy, OnChanges {
                 if (this.componentRef) {
                     this.componentRef.destroy();
                 }
-                // if (flowState === FlowState.QUERIED) {
-                //     flowState = this.MonthlyClosingTask.document.queryFlowState;
-                // }
-
-                if (this.monthlyClosingTask?.flowState === FlowState.DRAFTED) {
-                    this.componentRef = this.viewContainerRef.createComponent(MonthlyClosingDraftPage);
-                }
-                // this.componentRef.changeDetectorRef.detectChanges();
-                // this.componentRef.instance.MonthlyClosingTask = this.MonthlyClosingTask;
-                // this.store.dispatch(loadMonthlyClosingAction(this.MonthlyClosingTask.document));
             }
         } else {
             console.log(this.monthlyClosingTask?.flowState)
-             if (this.monthlyClosingTask?.flowState === FlowState.DRAFTED) {
-                 console.log(this.monthlyClosingTask);
+            if (this.monthlyClosingTask?.flowState === FlowState.DRAFTED) {
                 this.componentRef = this.viewContainerRef.createComponent(MonthlyClosingDraftPage);
+            }
+            if (this.monthlyClosingTask?.flowState === FlowState.CHECKED) {
+                this.componentRef = this.viewContainerRef.createComponent(MonthlyClosingCheckPage);
             }
             this.componentRef.instance.monthlyClosingTask = this.monthlyClosingTask;
             // if(!this.monthlyClosingTask?.document){
-                this.store.dispatch(loadMonthlyClosingAction(this.monthlyClosingTask.document));
+            this.store.dispatch(loadMonthlyClosingAction(this.monthlyClosingTask.document));
             // }
         }
     }

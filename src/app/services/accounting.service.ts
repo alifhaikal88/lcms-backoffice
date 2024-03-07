@@ -239,9 +239,9 @@ export class AccountingService {
         return this.http.post<ApplicationSuccess>(url, null);
     }
 
-    claimYearlyClosingTask(taskIds: string[]): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/yearly-closings/claim-task`;
-        return this.http.post<ApplicationSuccess>(url, taskIds);
+    claimYearlyClosingTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/yearly-closings/claim-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
     }
 
     removeYearlyClosingTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {
@@ -357,9 +357,9 @@ export class AccountingService {
         return this.http.post<ApplicationSuccess>(url, null);
     }
 
-    claimMonthlyClosingTask(taskIds: string[]): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/monthly-closings/claim-task`;
-        return this.http.post<ApplicationSuccess>(url, taskIds);
+    claimMonthlyClosingTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/monthly-closings/claim-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
     }
 
     removeMonthlyClosingTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {

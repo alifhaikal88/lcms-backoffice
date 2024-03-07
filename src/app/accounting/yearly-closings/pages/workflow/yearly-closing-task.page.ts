@@ -17,6 +17,8 @@ import {
     loadYearlyClosingAction,
     resetYearlyClosingAction
 } from '@app/accounting/yearly-closings/store/yearly-closing.action';
+import {YearlyClosingRegisterPage} from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-register.page";
+import {YearlyClosingCheckPage} from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-check.page";
 
 @Component({
     selector: 'lcms-yearly-closing-task-page',
@@ -40,26 +42,21 @@ export class YearlyClosingTaskPage implements OnDestroy, OnChanges {
                 if (this.componentRef) {
                     this.componentRef.destroy();
                 }
-                // if (flowState === FlowState.QUERIED) {
-                //     flowState = this.YearlyClosingTask.document.queryFlowState;
-                // }
-
-                if (this.yearlyClosingTask?.flowState === FlowState.DRAFTED) {
-                    this.componentRef = this.viewContainerRef.createComponent(YearlyClosingDraftPage);
-                }
-                // this.componentRef.changeDetectorRef.detectChanges();
-                // this.componentRef.instance.YearlyClosingTask = this.YearlyClosingTask;
-                // this.store.dispatch(loadYearlyClosingAction(this.YearlyClosingTask.document));
             }
         } else {
             console.log(this.yearlyClosingTask?.flowState)
-             if (this.yearlyClosingTask?.flowState === FlowState.DRAFTED) {
-                 console.log(this.yearlyClosingTask);
+            if (this.yearlyClosingTask?.flowState === FlowState.DRAFTED) {
                 this.componentRef = this.viewContainerRef.createComponent(YearlyClosingDraftPage);
+            }
+            if (this.yearlyClosingTask?.flowState === FlowState.REGISTERED) {
+                this.componentRef = this.viewContainerRef.createComponent(YearlyClosingRegisterPage);
+            }
+            if (this.yearlyClosingTask?.flowState === FlowState.CHECKED) {
+                this.componentRef = this.viewContainerRef.createComponent(YearlyClosingCheckPage);
             }
             this.componentRef.instance.yearlyClosingTask = this.yearlyClosingTask;
             // if(!this.yearlyClosingTask?.document){
-                this.store.dispatch(loadYearlyClosingAction(this.yearlyClosingTask.document));
+            this.store.dispatch(loadYearlyClosingAction(this.yearlyClosingTask.document));
             // }
         }
     }

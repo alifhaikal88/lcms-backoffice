@@ -231,10 +231,10 @@ export class MonthlyClosingEffects {
         this.action$.pipe(
             ofType(claimMonthlyClosingTaskAction),
             switchMap(action =>
-                this.accountingService.claimMonthlyClosingTask(action.taskIds)
+                this.accountingService.claimMonthlyClosingTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['accounting/monthly-closing-tasks/assigned']);
+                            this.router.navigate(['accounting/monthly-closings/inbox/assigned']);
                             return claimMonthlyClosingTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -256,7 +256,7 @@ export class MonthlyClosingEffects {
                 this.accountingService.releaseMonthlyClosingTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['accounting/monthly-closing-tasks/assigned']);
+                            this.router.navigate(['accounting/mnthly-closings/inbox/assigned']);
                             return releaseMonthlyClosingTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -278,7 +278,7 @@ export class MonthlyClosingEffects {
             switchMap(action => this.accountingService.removeMonthlyClosingTask(action.taskId, action.body)
                 .pipe(
                     map(success => {
-                        this.router.navigate(['accounting/monthly-closing-tasks/assigned']);
+                        this.router.navigate(['accounting/mnthly-closings/inbox/assigned']);
                         return removeMonthlyClosingTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

@@ -219,7 +219,7 @@ export const findMonthlyClosingRecordByRecordIdErrorAction = createAction(
 
 export const claimMonthlyClosingTaskAction = createAction(
     CLAIM_MONTHLY_CLOSING_TASK,
-    props<{ taskIds: string[] }>());
+    props<{ taskId: string }>());
 
 export const claimMonthlyClosingTaskSuccessAction = createAction(
     CLAIM_MONTHLY_CLOSING_TASK_SUCCESS,

@@ -14,10 +14,15 @@ import {MonthlyClosingTaskSummaryResult} from "@app/shared/models/monthly-closin
 import {AccountingModuleState} from "@app/accounting/accounting.state";
 import {AccountingService} from "@app/services/accounting.service";
 import {
+    countAssignedMonthlyClosingAction,
     countPooledMonthlyClosingAction,
     findPooledMonthlyClosingsAction
 } from "@app/accounting/monthly-closings/store/monthly-closing.action";
 import {LIMIT} from "@app/app.constants";
+import {
+    countAssignedProgramWithdrawalAction,
+    countPooledProgramWithdrawalAction
+} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -74,6 +79,17 @@ export class MonthlyClosingPooledTaskPage implements OnInit, OnDestroy {
 
     viewTask(taskId: string) {
         this.router.navigate(['MonthlyClosing/MonthlyClosing-tasks/pooled', taskId]);
+    }
+
+
+    claimTask(taskId: string) {
+        this.accountingService.claimMonthlyClosingTask(taskId)
+            .pipe(take(1))
+            .subscribe(() => {
+                this.filterPoolData();
+                this.store.dispatch(countAssignedMonthlyClosingAction());
+                this.store.dispatch(countPooledMonthlyClosingAction());
+            });
     }
 
     completeTask(taskId: string) {

@@ -14,10 +14,15 @@ import {YearlyClosingTaskSummaryResult} from "@app/shared/models/yearly-closing.
 import {AccountingModuleState} from "@app/accounting/accounting.state";
 import {AccountingService} from "@app/services/accounting.service";
 import {
+    countAssignedYearlyClosingAction,
     countPooledYearlyClosingAction,
     findPooledYearlyClosingsAction
 } from "@app/accounting/yearly-closings/store/yearly-closing.action";
 import {LIMIT} from "@app/app.constants";
+import {
+    countAssignedMonthlyClosingAction,
+    countPooledMonthlyClosingAction
+} from "@app/accounting/monthly-closings/store/monthly-closing.action";
 
 @UntilDestroy()
 @Component({
@@ -69,11 +74,21 @@ export class YearlyClosingPooledTaskPage implements OnInit, OnDestroy {
     }
 
     createTask() {
-        this.router.navigate(['YearlyClosing/YearlyClosing-tasks/pooled/new']);
+        this.router.navigate(['accounting/yearly-closings/inbox/assigned']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['YearlyClosing/YearlyClosing-tasks/pooled', taskId]);
+        this.router.navigate(['accounting/yearly-closings/inbox/pooled', taskId]);
+    }
+
+    claimTask(taskId: string) {
+        this.accountingService.claimYearlyClosingTask(taskId)
+            .pipe(take(1))
+            .subscribe(() => {
+                this.filterPoolData();
+                this.store.dispatch(countAssignedYearlyClosingAction());
+                this.store.dispatch(countPooledYearlyClosingAction());
+            });
     }
 
     completeTask(taskId: string) {

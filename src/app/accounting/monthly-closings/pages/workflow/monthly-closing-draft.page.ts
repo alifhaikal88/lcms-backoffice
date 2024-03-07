@@ -30,6 +30,12 @@ export class MonthlyClosingDraftPage extends MonthlyClosingPage implements OnIni
                 this.initializePrintMenu();
             }
         });
+
+        this.states = [
+            {status: 'DRAFT', current: false},
+            {status: 'REGISTER', current: true},
+            {status: 'APPROVE', current: false}
+        ];
     }
 
     override ngAfterViewInit() {

@@ -12,7 +12,7 @@
          [value]="(monthlyClosingPooledTaskResult$ | async)?.data || []">
     <ng-template pTemplate="caption">
         <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
-            <h5 class="m-0">Pooled Monthly Closings</h5>
+            <h5 class="m-0">Open Tasks</h5>
             <span class="block mt-2 md:mt-0 p-input-icon-left">
                 <i class="pi pi-search"></i>
                 <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."  class="w-full sm:w-auto"/>
@@ -21,7 +21,7 @@
     </ng-template>
     <ng-template let-columns pTemplate="header">
         <tr>
-            <th class="col-1 text-center">#</th>
+            <th class="col-1 text-left">Ref No</th>
             <th class="col-2 text-center">Closing Period</th>
             <th class="col-2 text-center">Opening Period</th>
             <th class="col-4 text-left">Description</th>
@@ -48,11 +48,13 @@
                     {{rowData?.flowState | flowStatePipe}}
                 </span>
             </td>
-            <td class="center">
-                <button
-                    (click)="completeTask(rowData?.taskId)"
-                    [label]="rowData?.flowState"
-                    pButton></button>
+            <td class="text-center">
+                <p-button pRipple
+                          class="ml-1"
+                          [pTooltip]="'Claim'"
+                          [icon]="'pi pi-thumbs-up'"
+                          (click)="claimTask(rowData?.taskId)">
+                </p-button>
             </td>
         </tr>
     </ng-template>
