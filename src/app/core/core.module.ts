@@ -27,8 +27,8 @@ export function tokenGetter() {
         JwtModule.forRoot({
             config: {
                 tokenGetter,
-                allowedDomains: ['127.0.0.1:8083', 'localhost:8083', '128.199.255.197:8083', '128.199.255.197:8083'],
-                disallowedRoutes: ['127.0.0.1:8083/oauth/token', '128.199.255.197:8083/lcms-platform/oauth/token'],
+                allowedDomains: ['127.0.0.1:8083', 'localhost:8083', '128.199.255.197:8083', '128.199.255.197:8083', '159.223.47.172:8080'],
+                disallowedRoutes: ['127.0.0.1:8083/oauth/token', '128.199.255.197:8083/lcms-platform/oauth/token', '159.223.47.172:8080/lcms-platform/oauth/token'],
                 throwNoTokenError: true
             }
         }),
