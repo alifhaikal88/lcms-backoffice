@@ -70,12 +70,12 @@ import {
                     },
                     {
                         path: 'assigned',
-                        data: {breadcrumb: 'Assigned Tasks'},
+                        data: {breadcrumb: 'My Tasks'},
                         component: ContributorJournalAssignedTaskPage,
                     },
                     {
                         path: 'pooled',
-                        data: {breadcrumb: 'Pooled Tasks'},
+                        data: {breadcrumb: 'Open Tasks'},
                         component: ContributorJournalPooledTaskPage,
                     },
                     {
@@ -116,12 +116,12 @@ import {
                     },
                     {
                         path: 'assigned',
-                        data: {breadcrumb: 'Assigned Tasks'},
+                        data: {breadcrumb: 'My Tasks'},
                         component: YearlyClosingAssignedTaskPage,
                     },
                     {
                         path: 'pooled',
-                        data: {breadcrumb: 'Pooled Tasks'},
+                        data: {breadcrumb: 'Open Tasks'},
                         component: YearlyClosingPooledTaskPage,
                     },
                     {
@@ -162,12 +162,12 @@ import {
                     },
                     {
                         path: 'assigned',
-                        data: {breadcrumb: 'Assigned Tasks'},
+                        data: {breadcrumb: 'My Tasks'},
                         component: MonthlyClosingAssignedTaskPage,
                     },
                     {
                         path: 'pooled',
-                        data: {breadcrumb: 'Pooled Tasks'},
+                        data: {breadcrumb: 'Open Tasks'},
                         component: MonthlyClosingPooledTaskPage,
                     },
                     {

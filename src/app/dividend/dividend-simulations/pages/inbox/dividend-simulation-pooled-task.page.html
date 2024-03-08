@@ -22,9 +22,8 @@
     <ng-template let-columns pTemplate="header">
         <tr>
             <th class="col-1 text-left">Ref No</th>
-            <th class="col-2 text-center">Closing Period</th>
-            <th class="col-2 text-center">Opening Period</th>
-            <th class="col-4 text-left">Description</th>
+            <th class="col-2 text-center">Year</th>
+            <th class="col-6 text-left">Description</th>
             <th class="col-1 text-center">Status</th>
             <th class="col-2 text-center">Action</th>
         </tr>
@@ -32,13 +31,10 @@
     <ng-template let-rowData pTemplate="body">
         <tr [pSelectableRow]="rowData">
             <td class="text-left">
-                {{rowData?.referenceNo | uuidTruncate}}
+                {{rowData?.referenceNo}}
             </td>
             <td class="text-center">
-                {{rowData?.closingYear.year}}/{{rowData?.closingMonth.month | number:'2.0-0'}}
-            </td>
-            <td class="text-center">
-                {{rowData?.openingYear.year}}/{{rowData?.openingMonth.month | number:'2.0-0'}}
+                {{rowData?.year.code}}
             </td>
             <td class="text-left">
                 {{rowData?.description}}

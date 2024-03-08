@@ -13,6 +13,7 @@ import {
     DividendSimulationTaskSummaryResult
 } from "@app/shared/models/dividend-simulation.model";
 import {DividendSimulationTaskStarter} from "@app/shared/models/dividend-simulation-task-starter.model";
+import {DividendSimulationOption} from "@app/shared/models/dividend-simulation-option.model";
 
 @Injectable()
 export class DividendService {
@@ -21,7 +22,6 @@ export class DividendService {
 
     constructor(public http: HttpClient) {
     }
-
 
     // =================================================================================================================
     // DIVIDEND SIMULATION
@@ -97,9 +97,9 @@ export class DividendService {
         return this.http.post<ApplicationSuccess>(url, remover);
     }
 
-    updateDividendSimulation(closing: DividendSimulation): Observable<DividendSimulation> {
-        const url = `${this.ENDPOINT_API}/dividend-simulations/${closing.referenceNo}`;
-        return this.http.put<DividendSimulation>(url, closing);
+    updateDividendSimulation(simulation: DividendSimulation): Observable<DividendSimulation> {
+        const url = `${this.ENDPOINT_API}/dividend-simulations/${simulation.uuid}`;
+        return this.http.put<DividendSimulation>(url, simulation);
     }
 
     queryDividendSimulationTask(taskId: string, task: TaskQuerier): Observable<ApplicationSuccess> {
@@ -116,6 +116,28 @@ export class DividendService {
         const url = `${this.ENDPOINT_API}/dividend-simulations/count-pooled-task`;
         return this.http.get<number>(url);
     }
+
+    // options
+    findDividendSimulationOptions(simulation: DividendSimulation): Observable<DividendSimulationOption[]> {
+        const url = `${this.ENDPOINT_API}/dividend-simulations/${simulation.uuid}/dividend-simulation-options`;
+        return this.http.get<DividendSimulationOption[]>(url);
+    }
+
+    addDividendSimulationOption(simulation: DividendSimulation, option: DividendSimulationOption): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/dividend-simulations/${simulation.uuid}/dividend-simulation-options`;
+        return this.http.post<ApplicationSuccess>(url, option);
+    }
+
+    updateDividendSimulationOption(simulation: DividendSimulation, option: DividendSimulationOption): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/dividend-simulations/${simulation.uuid}/dividend-simulation-options/${option.id}`;
+        return this.http.put<ApplicationSuccess>(url, option);
+    }
+
+    deleteDividendSimulationOption(simulation: DividendSimulation, option: DividendSimulationOption): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/dividend-simulations/${simulation.uuid}/dividend-simulation-options/${option.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
 
     // business
 }

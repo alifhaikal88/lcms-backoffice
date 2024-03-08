@@ -52,7 +52,8 @@ export class ContributionChannelProcessorDetailPage implements OnInit, OnDestroy
     editorForm: FormGroup;
     actionMenuItems!: MenuItem[];
     printMenuItems!: MenuItem[];
-
+    totalEmployeeAmount: number = 0;
+    totalEmployerAmount: number = 0;
     constructor(
         private store: Store<any>,
         public route: ActivatedRoute,

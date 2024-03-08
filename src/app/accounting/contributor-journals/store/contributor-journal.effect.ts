@@ -434,8 +434,8 @@ export class ContributorJournalEffects {
                 findContributorJournalByReferenceNoAction({referenceNo: journal.referenceNo})
             ])
         ));
-    // transactions
 
+    // transactions
     findContributorJournalTransactions$ = createEffect(() =>
         this.action$.pipe(
             ofType(findContributorJournalTransactionsAction),

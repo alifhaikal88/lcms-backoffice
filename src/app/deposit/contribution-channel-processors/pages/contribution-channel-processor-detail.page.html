@@ -88,7 +88,7 @@
                                 <th class="col-2 text-right">Employer</th>
                             </tr>
                         </ng-template>
-                        <ng-template let-rowData pTemplate="body">
+                        <ng-template let-rowData let-rowIndex="rowIndex" pTemplate="body">
                             <tr>
                                 <td class="text-left">
                                     {{ rowData?.position }} {{ rowData?.extension }}
@@ -100,6 +100,19 @@
                                     {{ rowData?.totalEmployerAmount | number:'1.2-2' }}
                                 </td>
                             </tr>
+
+                            <!-- summary -->
+                            <ng-container *ngIf="rowData && rowIndex === rowData.length">
+                                <tr>
+                                    <td class="text-right" colspan="2"><strong>Total</strong></td>
+                                    <td class="text-right">
+                                        {{ totalEmployeeAmount | number:'1.2-2' }}
+                                    </td>
+                                    <td class="text-right">
+                                        {{ totalEmployerAmount | number:'1.2-2' }}
+                                    </td>
+                                </tr>
+                            </ng-container>
                         </ng-template>
                         <ng-template pTemplate="summary">
                         </ng-template>

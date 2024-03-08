@@ -26,7 +26,7 @@ import {
     imports: [RouterModule.forChild([
             {
                 path: 'dividend-simulations/inbox',
-                data: {breadcrumb: 'Contributor Journals'},
+                data: {breadcrumb: 'Dividend Simulation'},
                 component: DividendSimulationInboxPage,
                 children: [
                     {
@@ -36,12 +36,12 @@ import {
                     },
                     {
                         path: 'assigned',
-                        data: {breadcrumb: 'Assigned Tasks'},
+                        data: {breadcrumb: 'My Tasks'},
                         component: DividendSimulationAssignedTaskPage,
                     },
                     {
                         path: 'pooled',
-                        data: {breadcrumb: 'Pooled Tasks'},
+                        data: {breadcrumb: 'Open Tasks'},
                         component: DividendSimulationPooledTaskPage,
                     },
                     {
@@ -54,7 +54,7 @@ import {
             },
             {
                 path: 'dividend-simulations/workflow',
-                data: {breadcrumb: 'Contributor Journals'},
+                data: {breadcrumb: 'Dividend Simulation'},
                 component: DividendSimulationWorkflowPage,
                 children: [
                     {

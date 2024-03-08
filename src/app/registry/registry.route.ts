@@ -105,12 +105,12 @@ import {ContributorAccountDetailPage} from "@app/registry/contributor-accounts/p
                     },
                     {
                         path: 'assigned',
-                        data: {breadcrumb: 'Assigned Tasks'},
+                        data: {breadcrumb: 'My Tasks'},
                         component: ContributorRevisionAssignedTaskPage,
                     },
                     {
                         path: 'pooled',
-                        data: {breadcrumb: 'Pooled Tasks'},
+                        data: {breadcrumb: 'Open Tasks'},
                         component: ContributorRevisionPooledTaskPage,
                     },
                     {
@@ -150,12 +150,12 @@ import {ContributorAccountDetailPage} from "@app/registry/contributor-accounts/p
                     },
                     {
                         path: 'assigned',
-                        data: {breadcrumb: 'Assigned Tasks'},
+                        data: {breadcrumb: 'My Tasks'},
                         component: ContributionRevisionAssignedTaskPage,
                     },
                     {
                         path: 'pooled',
-                        data: {breadcrumb: 'Pooled Tasks'},
+                        data: {breadcrumb: 'Open Tasks'},
                         component: ContributionRevisionPooledTaskPage,
                     },
                     {

@@ -80,27 +80,4 @@ export class DividendSimulationCheckPage extends DividendSimulationPage implemen
 
     downloadOrder() {
     }
-
-    completeTask() {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(completeDividendSimulationTaskAction({taskId: this.dividendSimulationTask.taskId}));
-            }
-        });
-    }
-
-    removeTask(val: TaskRemover) {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(removeDividendSimulationTaskAction({taskId: this.dividendSimulationTask.taskId, body: val}));
-            }
-        });
-    }
-
 }

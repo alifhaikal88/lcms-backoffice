@@ -85,12 +85,12 @@ import {
                 },
                 {
                     path: 'assigned',
-                    data: {breadcrumb: 'Assigned Tasks'},
+                    data: {breadcrumb: 'My Tasks'},
                     component: ContributionVerificationAssignedTaskPage,
                 },
                 {
                     path: 'pooled',
-                    data: {breadcrumb: 'Pooled Tasks'},
+                    data: {breadcrumb: 'Open Tasks'},
                     component: ContributionVerificationPooledTaskPage,
                 },
                 {
@@ -130,12 +130,12 @@ import {
                 },
                 {
                     path: 'assigned',
-                    data: {breadcrumb: 'Assigned Tasks'},
+                    data: {breadcrumb: 'My Tasks'},
                     component: ContributionRejectionAssignedTaskPage,
                 },
                 {
                     path: 'pooled',
-                    data: {breadcrumb: 'Pooled Tasks'},
+                    data: {breadcrumb: 'Open Tasks'},
                     component: ContributionRejectionPooledTaskPage,
                 },
                 {

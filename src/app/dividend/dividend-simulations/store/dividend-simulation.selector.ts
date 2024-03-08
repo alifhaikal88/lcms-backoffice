@@ -11,3 +11,4 @@ export const selectDividendSimulationPooledTaskResult = createSelector(selectDiv
 export const selectDividendSimulationPooledCountTask = createSelector(selectDividendSimulationState, state => state.dividendSimulationPooledTaskCount);
 export const selectDividendSimulationTask = createSelector(selectDividendSimulationState, state => state.dividendSimulationTask);
 export const selectDividendSimulationRecordResult = createSelector(selectDividendSimulationState, state => state.dividendSimulationRecordResult);
+export const selectDividendSimulationOptions = createSelector(selectDividendSimulationState, state => state.dividendSimulationOptions);

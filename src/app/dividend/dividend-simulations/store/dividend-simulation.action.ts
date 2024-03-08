@@ -13,6 +13,7 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {DividendSimulationTaskStarter} from "@app/shared/models/dividend-simulation-task-starter.model";
+import {DividendSimulationOption} from "@app/shared/models/dividend-simulation-option.model";
 
 export const FIND_ASSIGNED_DIVIDEND_SIMULATIONS = '[DividendSimulation] Find Assigned DividendSimulations';
 export const FIND_ASSIGNED_DIVIDEND_SIMULATIONS_SUCCESS = '[DividendSimulation] Find Assigned DividendSimulations Success';
@@ -78,19 +79,19 @@ export const RELOAD_DIVIDEND_SIMULATION_PAGE = '[DividendSimulation] Reload Divi
 export const LOAD_DIVIDEND_SIMULATION = '[DividendSimulation] Load DividendSimulation';
 export const RESET_DIVIDEND_SIMULATION = '[DividendSimulation] Reset DividendSimulation';
 
-// transaction
-export const FIND_DIVIDEND_SIMULATION_TRANSACTIONS = '[DividendSimulation] Find DividendSimulation Transaction';
-export const FIND_DIVIDEND_SIMULATION_TRANSACTIONS_SUCCESS = '[DividendSimulation] Find DividendSimulation Transaction  Success';
-export const FIND_DIVIDEND_SIMULATION_TRANSACTIONS_ERROR = '[DividendSimulation] Find DividendSimulation Transaction  Error';
-export const ADD_DIVIDEND_SIMULATION_TRANSACTION = '[DividendSimulation] Add DividendSimulation Transaction';
-export const ADD_DIVIDEND_SIMULATION_TRANSACTION_SUCCESS = '[DividendSimulation] Add DividendSimulation Transaction  Success';
-export const ADD_DIVIDEND_SIMULATION_TRANSACTION_ERROR = '[DividendSimulation] Add DividendSimulation Transaction  Error';
-export const UPDATE_DIVIDEND_SIMULATION_TRANSACTION = '[DividendSimulation] Update DividendSimulation Transaction';
-export const UPDATE_DIVIDEND_SIMULATION_TRANSACTION_SUCCESS = '[DividendSimulation] Update DividendSimulation Transaction  Success';
-export const UPDATE_DIVIDEND_SIMULATION_TRANSACTION_ERROR = '[DividendSimulation] Update DividendSimulation Transaction  Error';
-export const DELETE_DIVIDEND_SIMULATION_TRANSACTION = '[DividendSimulation] Delete DividendSimulation Transaction';
-export const DELETE_DIVIDEND_SIMULATION_TRANSACTION_SUCCESS = '[DividendSimulation] Delete DividendSimulation Transaction  Success';
-export const DELETE_DIVIDEND_SIMULATION_TRANSACTION_ERROR = '[DividendSimulation] Delete DividendSimulation Transaction  Error';
+// option
+export const FIND_DIVIDEND_SIMULATION_OPTIONS = '[DividendSimulation] Find DividendSimulation Option';
+export const FIND_DIVIDEND_SIMULATION_OPTIONS_SUCCESS = '[DividendSimulation] Find DividendSimulation Option  Success';
+export const FIND_DIVIDEND_SIMULATION_OPTIONS_ERROR = '[DividendSimulation] Find DividendSimulation Option  Error';
+export const ADD_DIVIDEND_SIMULATION_OPTION = '[DividendSimulation] Add DividendSimulation Option';
+export const ADD_DIVIDEND_SIMULATION_OPTION_SUCCESS = '[DividendSimulation] Add DividendSimulation Option  Success';
+export const ADD_DIVIDEND_SIMULATION_OPTION_ERROR = '[DividendSimulation] Add DividendSimulation Option  Error';
+export const UPDATE_DIVIDEND_SIMULATION_OPTION = '[DividendSimulation] Update DividendSimulation Option';
+export const UPDATE_DIVIDEND_SIMULATION_OPTION_SUCCESS = '[DividendSimulation] Update DividendSimulation Option  Success';
+export const UPDATE_DIVIDEND_SIMULATION_OPTION_ERROR = '[DividendSimulation] Update DividendSimulation Option  Error';
+export const DELETE_DIVIDEND_SIMULATION_OPTION = '[DividendSimulation] Delete DividendSimulation Option';
+export const DELETE_DIVIDEND_SIMULATION_OPTION_SUCCESS = '[DividendSimulation] Delete DividendSimulation Option  Success';
+export const DELETE_DIVIDEND_SIMULATION_OPTION_ERROR = '[DividendSimulation] Delete DividendSimulation Option  Error';
 
 export const findDividendSimulationByReferenceNoAction = createAction(
     FIND_DIVIDEND_SIMULATION_BY_REFERENCE_NO,
@@ -314,53 +315,53 @@ export const loadDividendSimulationAction = createAction(
 export const resetDividendSimulationAction = createAction(
     RESET_DIVIDEND_SIMULATION);
 
-//  transaction
+//  option
 
-// export const findDividendSimulationTransactionsAction = createAction(
-//     FIND_DIVIDEND_SIMULATION_TRANSACTIONS,
-//     props<DividendSimulation>());
-//
-// export const findDividendSimulationTransactionsSuccessAction = createAction(
-//     FIND_DIVIDEND_SIMULATION_TRANSACTIONS_SUCCESS,
-//     props<{ transactions: DividendSimulationTransaction[] }>());
-//
-// export const findDividendSimulationTransactionsErrorAction = createAction(
-//     FIND_DIVIDEND_SIMULATION_TRANSACTIONS_ERROR,
-//     props<ApplicationError>());
-//
-// export const addDividendSimulationTransactionAction = createAction(
-//     ADD_DIVIDEND_SIMULATION_TRANSACTION,
-//     props<{ journal: DividendSimulation, transaction: DividendSimulationTransaction }>());
-//
-// export const addDividendSimulationTransactionSuccessAction = createAction(
-//     ADD_DIVIDEND_SIMULATION_TRANSACTION_SUCCESS,
-//     props<ApplicationSuccess>());
-//
-// export const addDividendSimulationTransactionErrorAction = createAction(
-//     ADD_DIVIDEND_SIMULATION_TRANSACTION_ERROR,
-//     props<ApplicationError>());
-//
-// export const updateDividendSimulationTransactionAction = createAction(
-//     UPDATE_DIVIDEND_SIMULATION_TRANSACTION,
-//     props<{ journal: DividendSimulation, transaction: DividendSimulationTransaction }>());
-//
-// export const updateDividendSimulationTransactionSuccessAction = createAction(
-//     UPDATE_DIVIDEND_SIMULATION_TRANSACTION_SUCCESS,
-//     props<ApplicationSuccess>());
-//
-// export const updateDividendSimulationTransactionErrorAction = createAction(
-//     UPDATE_DIVIDEND_SIMULATION_TRANSACTION_ERROR,
-//     props<ApplicationError>());
-//
-// export const deleteDividendSimulationTransactionAction = createAction(
-//     DELETE_DIVIDEND_SIMULATION_TRANSACTION,
-//     props<{ journal: DividendSimulation, transaction: DividendSimulationTransaction }>());
-//
-// export const deleteDividendSimulationTransactionSuccessAction = createAction(
-//     DELETE_DIVIDEND_SIMULATION_TRANSACTION_SUCCESS,
-//     props<ApplicationSuccess>());
-//
-// export const deleteDividendSimulationTransactionErrorAction = createAction(
-//     DELETE_DIVIDEND_SIMULATION_TRANSACTION_ERROR,
-//     props<ApplicationError>());
+export const findDividendSimulationOptionsAction = createAction(
+    FIND_DIVIDEND_SIMULATION_OPTIONS,
+    props<DividendSimulation>());
+
+export const findDividendSimulationOptionsSuccessAction = createAction(
+    FIND_DIVIDEND_SIMULATION_OPTIONS_SUCCESS,
+    props<{ options: DividendSimulationOption[] }>());
+
+export const findDividendSimulationOptionsErrorAction = createAction(
+    FIND_DIVIDEND_SIMULATION_OPTIONS_ERROR,
+    props<ApplicationError>());
+
+export const addDividendSimulationOptionAction = createAction(
+    ADD_DIVIDEND_SIMULATION_OPTION,
+    props<{ simulation: DividendSimulation, option: DividendSimulationOption }>());
+
+export const addDividendSimulationOptionSuccessAction = createAction(
+    ADD_DIVIDEND_SIMULATION_OPTION_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const addDividendSimulationOptionErrorAction = createAction(
+    ADD_DIVIDEND_SIMULATION_OPTION_ERROR,
+    props<ApplicationError>());
+
+export const updateDividendSimulationOptionAction = createAction(
+    UPDATE_DIVIDEND_SIMULATION_OPTION,
+    props<{ simulation: DividendSimulation, option: DividendSimulationOption }>());
+
+export const updateDividendSimulationOptionSuccessAction = createAction(
+    UPDATE_DIVIDEND_SIMULATION_OPTION_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const updateDividendSimulationOptionErrorAction = createAction(
+    UPDATE_DIVIDEND_SIMULATION_OPTION_ERROR,
+    props<ApplicationError>());
+
+export const deleteDividendSimulationOptionAction = createAction(
+    DELETE_DIVIDEND_SIMULATION_OPTION,
+    props<{ simulation: DividendSimulation, option: DividendSimulationOption }>());
+
+export const deleteDividendSimulationOptionSuccessAction = createAction(
+    DELETE_DIVIDEND_SIMULATION_OPTION_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const deleteDividendSimulationOptionErrorAction = createAction(
+    DELETE_DIVIDEND_SIMULATION_OPTION_ERROR,
+    props<ApplicationError>());
 

@@ -12,6 +12,9 @@ import {toastErrorAction} from '@app/shared/state/toast.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {
+    addDividendSimulationOptionAction,
+    addDividendSimulationOptionErrorAction,
+    addDividendSimulationOptionSuccessAction,
     claimDividendSimulationTaskAction,
     claimDividendSimulationTaskSuccessAction,
     completeDividendSimulationTaskAction,
@@ -20,11 +23,16 @@ import {
     countAssignedDividendSimulationSuccessAction,
     countPooledDividendSimulationAction,
     countPooledDividendSimulationSuccessAction,
+    deleteDividendSimulationOptionAction, deleteDividendSimulationOptionErrorAction,
+    deleteDividendSimulationOptionSuccessAction,
     findAssignedDividendSimulationsAction,
     findAssignedDividendSimulationsSuccessAction,
     findDividendSimulationByReferenceNoAction,
     findDividendSimulationByReferenceNoErrorAction,
     findDividendSimulationByReferenceNoSuccessAction,
+    findDividendSimulationOptionsAction,
+    findDividendSimulationOptionsErrorAction,
+    findDividendSimulationOptionsSuccessAction,
     findDividendSimulationRecordByRecordIdAction,
     findDividendSimulationRecordByRecordIdSuccessAction,
     findDividendSimulationTaskByTaskIdAction,
@@ -42,6 +50,9 @@ import {
     startDividendSimulationTaskAction,
     startDividendSimulationTaskSuccessAction,
     updateDividendSimulationAction,
+    updateDividendSimulationOptionAction,
+    updateDividendSimulationOptionErrorAction,
+    updateDividendSimulationOptionSuccessAction,
     updateDividendSimulationSuccessAction
 } from "@app/dividend/dividend-simulations/store/dividend-simulation.action";
 
@@ -298,11 +309,11 @@ export class DividendSimulationEffects {
             ofType(updateDividendSimulationAction),
             switchMap(action => this.dividendService.updateDividendSimulation(action)
                 .pipe(
-                    concatMap((journal: DividendSimulation) => [
-                        updateDividendSimulationSuccessAction(journal)]),
+                    concatMap((simulation: DividendSimulation) => [
+                        updateDividendSimulationSuccessAction(simulation)]),
                     withLatestFrom(this.store.pipe(select(selectDividendSimulation))),
-                    concatMap(([action, journal]: [TypedAction<any>, DividendSimulation]) => [
-                        findDividendSimulationByReferenceNoAction({referenceNo: journal.referenceNo})
+                    concatMap(([action, simulation]: [TypedAction<any>, DividendSimulation]) => [
+                        findDividendSimulationByReferenceNoAction({referenceNo: simulation.referenceNo})
                     ]),
                     catchError(err => [toastErrorAction({
                             payload: {
@@ -353,4 +364,61 @@ export class DividendSimulationEffects {
                 )
         )
     ));
+
+    // options
+    findDividendSimulationOptions$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findDividendSimulationOptionsAction),
+            switchMap(simulation => this.dividendService.findDividendSimulationOptions(simulation)
+                .pipe(
+                    map((result) => findDividendSimulationOptionsSuccessAction({options: result})),
+                    catchError(error => of(findDividendSimulationOptionsErrorAction(error))))),
+        ));
+
+
+    addDividendSimulationOption$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(addDividendSimulationOptionAction),
+            switchMap(action => this.dividendService.addDividendSimulationOption(action.simulation, action.option)
+                .pipe(
+                    map(success => addDividendSimulationOptionSuccessAction(success)),
+                    catchError(error => of(addDividendSimulationOptionErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectDividendSimulation))),
+            concatMap(([action, simulation]: [TypedAction<any>, DividendSimulation]) => [
+                findDividendSimulationByReferenceNoAction({referenceNo: simulation.referenceNo})
+            ])
+        ));
+
+    updateDividendSimulationOption$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(updateDividendSimulationOptionAction),
+            switchMap(action => this.dividendService.updateDividendSimulationOption(action.simulation, action.option)
+                .pipe(
+                    map(success => updateDividendSimulationOptionSuccessAction(success)),
+                    catchError(error => of(updateDividendSimulationOptionErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectDividendSimulation))),
+            concatMap(([action, simulation]: [TypedAction<any>, DividendSimulation]) => [
+                findDividendSimulationByReferenceNoAction({referenceNo: simulation.referenceNo})
+            ])
+        ));
+
+    deleteDividendSimulationOption$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(deleteDividendSimulationOptionAction),
+            switchMap(action => this.dividendService.deleteDividendSimulationOption(action.simulation, action.option)
+                .pipe(
+                    map(success => deleteDividendSimulationOptionSuccessAction(success)),
+                    catchError(error => of(deleteDividendSimulationOptionErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectDividendSimulation))),
+            concatMap(([action, simulation]: [TypedAction<any>, DividendSimulation]) => [
+                findDividendSimulationByReferenceNoAction({referenceNo: simulation.referenceNo})
+            ])
+        ));
+
 }

@@ -10,6 +10,10 @@ import {
     DividendSimulationTaskSummary,
     DividendSimulationTaskSummaryResult
 } from '@app/shared/models/dividend-simulation.model';
+import {
+    DividendSimulationOption,
+    initDividendSimulationOptions
+} from "@app/shared/models/dividend-simulation-option.model";
 
 export interface DividendSimulationState {
     dividendSimulationTaskResult: DividendSimulationTaskSummaryResult;
@@ -19,6 +23,7 @@ export interface DividendSimulationState {
     dividendSimulation: DividendSimulation;
     dividendSimulationAssignedTaskCount: number;
     dividendSimulationPooledTaskCount: number;
+    dividendSimulationOptions: DividendSimulationOption[];
 }
 
 export const initState: DividendSimulationState = {
@@ -29,4 +34,5 @@ export const initState: DividendSimulationState = {
     dividendSimulation: initDividendSimulation,
     dividendSimulationAssignedTaskCount: 0,
     dividendSimulationPooledTaskCount: 0,
+    dividendSimulationOptions:initDividendSimulationOptions,
 };

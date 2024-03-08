@@ -55,12 +55,12 @@ import {WithdrawalBudgetDetailPage} from "@app/withdrawal/withdrawal-budgets/pag
                 },
                 {
                     path: 'assigned',
-                    data: {breadcrumb: 'Assigned Tasks'},
+                    data: {breadcrumb: 'My Tasks'},
                     component: ProgramWithdrawalAssignedTaskPage,
                 },
                 {
                     path: 'pooled',
-                    data: {breadcrumb: 'Pooled Tasks'},
+                    data: {breadcrumb: 'Open Tasks'},
                     component: ProgramWithdrawalPooledTaskPage,
                 },
                 {

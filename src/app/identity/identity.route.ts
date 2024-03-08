@@ -61,12 +61,12 @@ import {
                 },
                 {
                     path: 'assigned',
-                    data: {breadcrumb: 'Assigned Tasks'},
+                    data: {breadcrumb: 'My Tasks'},
                     component: UserApplicationAssignedTaskPage,
                 },
                 {
                     path: 'pooled',
-                    data: {breadcrumb: 'Pooled Tasks'},
+                    data: {breadcrumb: 'Open Tasks'},
                     component: UserApplicationPooledTaskPage,
                 },
                 {

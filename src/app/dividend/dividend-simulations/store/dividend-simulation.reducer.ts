@@ -4,7 +4,7 @@ import {
     countAssignedDividendSimulationSuccessAction,
     countPooledDividendSimulationSuccessAction,
     findAssignedDividendSimulationsSuccessAction,
-    findDividendSimulationByReferenceNoSuccessAction,
+    findDividendSimulationByReferenceNoSuccessAction, findDividendSimulationOptionsSuccessAction,
     findDividendSimulationTaskByTaskIdSuccessAction,
     findPagedDividendSimulationsSuccessAction,
     findPooledDividendSimulationsSuccessAction,
@@ -46,6 +46,9 @@ const reducer = createReducer(
     }),
     on(findDividendSimulationByReferenceNoSuccessAction, (state, result) => {
         return {...state, dividendSimulation: result};
+    }),
+    on(findDividendSimulationOptionsSuccessAction, (state, {options}) => {
+        return {...state, dividendSimulationOptions: options};
     }),
 );
 

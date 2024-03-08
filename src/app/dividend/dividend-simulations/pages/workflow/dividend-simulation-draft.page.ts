@@ -1,7 +1,7 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {DividendSimulationPage} from '@app/dividend/dividend-simulations/pages/workflow/dividend-simulation.page';
 import {
-    completeDividendSimulationTaskAction,
+    completeDividendSimulationTaskAction, findDividendSimulationOptionsAction,
     removeDividendSimulationTaskAction
 } from '@app/dividend/dividend-simulations/store/dividend-simulation.action';
 import {TaskRemover} from '@app/shared/models/task-remover.model';
@@ -18,14 +18,11 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 export class DividendSimulationDraftPage extends DividendSimulationPage implements OnInit, AfterViewInit {
 
     override ngOnInit() {
-        this.dividendSimulation$ = this.store.pipe(select(selectDividendSimulation));
-        // this.dividendSimulationTransactions$ = this.store.pipe(select(selectDividendSimulationTransactions));
-
         this.dividendSimulation$.pipe(untilDestroyed(this)).subscribe(journal => {
             console.log(this.dividendSimulation);
             this.dividendSimulation = journal;
             if (this.dividendSimulation && this.dividendSimulation.referenceNo) {
-                // this.store.dispatch(findDividendSimulationTransactionsAction(this.dividendSimulation));
+                this.store.dispatch(findDividendSimulationOptionsAction(this.dividendSimulation));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
             }
@@ -69,7 +66,6 @@ export class DividendSimulationDraftPage extends DividendSimulationPage implemen
     setupActionMenu() {
     }
 
-
     onShowMenu(event: MouseEvent, contextMenu: ContextMenu): void {
         event.stopPropagation();
         event.preventDefault();
@@ -80,27 +76,4 @@ export class DividendSimulationDraftPage extends DividendSimulationPage implemen
 
     downloadOrder() {
     }
-
-    completeTask() {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(completeDividendSimulationTaskAction({taskId: this.dividendSimulationTask.taskId}));
-            }
-        });
-    }
-
-    removeTask(val: TaskRemover) {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(removeDividendSimulationTaskAction({taskId: this.dividendSimulationTask.taskId, body: val}));
-            }
-        });
-    }
-
 }
