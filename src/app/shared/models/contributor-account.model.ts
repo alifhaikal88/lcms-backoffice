@@ -8,7 +8,7 @@ import {MilitaryServiceExtension} from "@app/shared/models/military-service-exte
 export interface ContributorAccount extends MetaObject {
     uuid: string;
     accountNo: string;
-    militaryNo: string;
+    militaryId: string;
     accountType: ContributorAccountType;
     accountStatus: ContributorAccountStatus;
     startDate: Date | null;
@@ -37,7 +37,7 @@ export const initContributorAccount: ContributorAccount = {
     accountType: undefined,
     accountNo: "",
     accountStatus: undefined,
-    militaryNo: "",
+    militaryId: "",
     contributor: undefined,
     createdDate: undefined,
     endDate: undefined,

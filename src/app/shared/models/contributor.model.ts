@@ -9,7 +9,7 @@ export interface Contributor extends MetaObject {
     uuid: string;
     name: string;
     contributorNo: string;
-    militaryNo: string;
+    militaryId: string;
     nricNo: string;
     officialPhone: string;
     officialMobile: string;
@@ -58,7 +58,7 @@ export const initContributor: Contributor = {
     name: "",
     contributorNo: "",
     createdDate: undefined,
-    militaryNo: "",
+    militaryId: "",
     label: "",
     metaState: undefined,
     modifiedDate: undefined,

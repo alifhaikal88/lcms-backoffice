@@ -2,13 +2,13 @@ import {Program} from "./program.model";
 
 
 export interface ProgramWithdrawalTaskStarter {
-    militaryNo: string;
+    militaryId: string;
     program: Program;
 }
 
 
 export const initProgramWithdrawalDrafter: ProgramWithdrawalTaskStarter = {
-    militaryNo: "",
+    militaryId: "",
     program:undefined
 };
 

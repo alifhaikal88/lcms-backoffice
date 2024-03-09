@@ -45,7 +45,7 @@ export interface ContributionRevisionRecordSummaryResult {
 export interface ContributionRevisionTaskSummary extends Task {
     document: ContributionRevision;
     description: string;
-    militaryNo: string;
+    militaryId: string;
     revisionType: ContributionRevisionType;
     revisionAction: ContributionRevisionAction;
 }
@@ -94,7 +94,7 @@ export const initContributionRevision: ContributionRevision = {
 export const initContributionRevisions: ContributionRevision[] = [];
 
 export const initContributionRevisionTaskSummary: ContributionRevisionTaskSummary = {
-    militaryNo: "", revisionAction: undefined, revisionType: undefined,
+    militaryId: "", revisionAction: undefined, revisionType: undefined,
     uuid: "",
     cancelComment: "",
     candidate: "",

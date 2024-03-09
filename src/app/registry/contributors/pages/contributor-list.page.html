@@ -48,10 +48,10 @@
                 <ng-template pTemplate="body" let-rowData>
                     <tr>
                         <td class="text-left">
-                            {{ rowData?.militaryNo }}
+                            {{ rowData?.militaryId }}
                         </td>
                         <td class="text-center">
-                            <span [class]="'contributor-badge branch-' + rowData?.militaryService.toLowerCase()">
+                            <span [class]="'contributor-badge military-service-' + rowData?.militaryService.toLowerCase()">
                             {{ rowData?.militaryService | militaryServicePipe}}
                             </span>
                         </td>

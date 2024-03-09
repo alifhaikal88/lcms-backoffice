@@ -4,7 +4,7 @@ import {Contributor} from "@app/shared/models/contributor.model";
 
 export interface Contribution extends MetaObject {
     batchNo: string;
-    militaryNo: string;
+    militaryId: string;
     month: number;
     year: number;
     employeeAmount:number;
@@ -25,7 +25,7 @@ export const initContributions: Contribution[] = [];
 export const initContribution: Contribution = {
     id: undefined,
     label: "",
-    militaryNo: "",
+    militaryId: "",
     batchNo: "",
     month: 0,
     year: 0,

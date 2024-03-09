@@ -7,7 +7,7 @@ import {Contributor} from "@app/shared/models/contributor.model";
 import {ContributorRevisionType} from "@app/shared/models/contributor-revision-type.enum";
 
 export interface ContributorRevision extends FlowObject {
-    militaryNo: string;
+    militaryId: string;
     revisionType: ContributorRevisionType;
     contributor: Contributor | null;
 }
@@ -42,7 +42,7 @@ export interface ContributorRevisionTaskSummary extends Task {
     document: ContributorRevision;
     description: string;
     revisionType:ContributorRevisionType;
-    militaryNo: string;
+    militaryId: string;
 }
 
 export interface ContributorRevisionTaskSummaryResult {
@@ -63,7 +63,7 @@ export const initContributorRevisionRecordResult: ContributorRevisionRecordSumma
 };
 
 export const initContributorRevision: ContributorRevision = {
-    militaryNo: "", contributor: undefined, revisionType: undefined,
+    militaryId: "", contributor: undefined, revisionType: undefined,
     uuid: "",
     cancelComment: "",
     createdDate: undefined,
@@ -85,7 +85,7 @@ export const initContributorRevisions: ContributorRevision[] = [];
 
 export const initContributorRevisionTaskSummary: ContributorRevisionTaskSummary = {
     revisionType: undefined,
-    militaryNo: "",
+    militaryId: "",
     uuid: "",
     cancelComment: "",
     candidate: "",

@@ -20,7 +20,7 @@ export class ContributionRevisionTaskStarterPage implements OnInit {
                 public fb: FormBuilder,
                 public store: Store<AppState>) {
         this.editorForm = this.fb.group({
-            militaryNo: [null, Validators.required],
+            militaryId: [null, Validators.required],
             contributionAmount: [0.00, Validators.required],
             description: [null, Validators.required],
             revisionType: [null, Validators.required],
