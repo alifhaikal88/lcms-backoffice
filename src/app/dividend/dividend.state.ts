@@ -1,8 +1,8 @@
 import {ActionReducerMap, createFeatureSelector} from '@ngrx/store';
 
 import {AppState} from '@app/core/core.state';
-import {DividendSimulationState} from "@app/dividend/dividend-simulations/store/dividend-simulation.state";
-import {dividendSimulationReducer} from "@app/dividend/dividend-simulations/store/dividend-simulation.reducer";
+import {DividendCalculationState} from "@app/dividend/dividend-calculations/store/dividend-calculation.state";
+import {dividendCalculationReducer} from "@app/dividend/dividend-calculations/store/dividend-calculation.reducer";
 
 export const FEATURE_NAME = 'dividend';
 export const selectDividendModuleState = createFeatureSelector<DividendModuleState>(
@@ -10,11 +10,11 @@ export const selectDividendModuleState = createFeatureSelector<DividendModuleSta
 );
 
 export interface DividendModuleState {
-    dividendSimulationState: DividendSimulationState;
+    dividendCalculationState: DividendCalculationState;
 }
 
 export const reducers: ActionReducerMap<DividendModuleState> = {
-    dividendSimulationState: dividendSimulationReducer,
+    dividendCalculationState: dividendCalculationReducer,
 };
 
 export interface State extends AppState {

@@ -6,46 +6,46 @@ import {CommonModule} from '@app/common/common.module';
 import {FEATURE_NAME, reducers} from '@app/dividend/dividend.state';
 import {DividendService} from "@app/services/dividend.service";
 import {DividendRoutingModule} from "@app/dividend/dividend.route";
-import {
-    DividendSimulationRecordDetailPage
-} from "@app/dividend/dividend-simulations/pages/archive/dividend-simulation-record-detail.page";
-import {
-    DividendSimulationEditorDialog
-} from "@app/dividend/dividend-simulations/components/dividend-simulation-editor.dialog";
-import {DividendSimulationSidebar} from "@app/dividend/dividend-simulations/components/dividend-simulation.sidebar";
-import {
-    DividendSimulationInboxPage
-} from "@app/dividend/dividend-simulations/pages/inbox/dividend-simulation-inbox.page";
-import {
-    DividendSimulationWorkflowPage
-} from "@app/dividend/dividend-simulations/pages/workflow/dividend-simulation-workflow.page";
-import {
-    DividendSimulationAssignedTaskPage
-} from "@app/dividend/dividend-simulations/pages/inbox/dividend-simulation-assigned-task.page";
-import {
-    DividendSimulationPooledTaskPage
-} from "@app/dividend/dividend-simulations/pages/inbox/dividend-simulation-pooled-task.page";
-import {
-    DividendSimulationArchivedRecordPage
-} from "@app/dividend/dividend-simulations/pages/inbox/dividend-simulation-archived-record.page";
-import {
-    DividendSimulationTaskStarterPage
-} from "@app/dividend/dividend-simulations/pages/workflow/dividend-simulation-task-starter.page";
-import {DividendSimulationPage} from "@app/dividend/dividend-simulations/pages/workflow/dividend-simulation.page";
-import {
-    DividendSimulationTaskPage
-} from "@app/dividend/dividend-simulations/pages/workflow/dividend-simulation-task.page";
-import {
-    DividendSimulationTaskDetailPage
-} from "@app/dividend/dividend-simulations/pages/workflow/dividend-simulation-task-detail.page";
-import {
-    DividendSimulationDraftPage
-} from "@app/dividend/dividend-simulations/pages/workflow/dividend-simulation-draft.page";
 import {RegistryModule} from "@app/registry/registry.module";
-import {DividendSimulationEffects} from "@app/dividend/dividend-simulations/store/dividend-simulation.effect";
+import {DividendCalculationEffects} from "@app/dividend/dividend-calculations/store/dividend-calculation.effect";
 import {
-    DividendSimulationCheckPage
-} from "@app/dividend/dividend-simulations/pages/workflow/dividend-simulation-check.page";
+    DividendCalculationEditorDialog
+} from "@app/dividend/dividend-calculations/components/dividend-calculation-editor.dialog";
+import {DividendCalculationSidebar} from "@app/dividend/dividend-calculations/components/dividend-calculation.sidebar";
+import {
+    DividendCalculationInboxPage
+} from "@app/dividend/dividend-calculations/pages/inbox/dividend-calculation-inbox.page";
+import {
+    DividendCalculationWorkflowPage
+} from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-workflow.page";
+import {
+    DividendCalculationAssignedTaskPage
+} from "@app/dividend/dividend-calculations/pages/inbox/dividend-calculation-assigned-task.page";
+import {
+    DividendCalculationPooledTaskPage
+} from "@app/dividend/dividend-calculations/pages/inbox/dividend-calculation-pooled-task.page";
+import {
+    DividendCalculationArchivedRecordPage
+} from "@app/dividend/dividend-calculations/pages/inbox/dividend-calculation-archived-record.page";
+import {
+    DividendCalculationTaskStarterPage
+} from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-task-starter.page";
+import {DividendCalculationPage} from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation.page";
+import {
+    DividendCalculationTaskPage
+} from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-task.page";
+import {
+    DividendCalculationTaskDetailPage
+} from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-task-detail.page";
+import {
+    DividendCalculationDraftPage
+} from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-draft.page";
+import {
+    DividendCalculationCheckPage
+} from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-check.page";
+import {
+    DividendCalculationRecordDetailPage
+} from "@app/dividend/dividend-calculations/pages/archive/dividend-calculation-record-detail.page";
 
 @NgModule({
     imports: [
@@ -55,25 +55,25 @@ import {
         DividendRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
-            DividendSimulationEffects,
+            DividendCalculationEffects,
         ]),
     ],
     declarations: [
-        // dividend simulation
-        DividendSimulationEditorDialog,
-        DividendSimulationSidebar,
-        DividendSimulationInboxPage,
-        DividendSimulationWorkflowPage,
-        DividendSimulationAssignedTaskPage,
-        DividendSimulationPooledTaskPage,
-        DividendSimulationArchivedRecordPage,
-        DividendSimulationTaskStarterPage,
-        DividendSimulationPage,
-        DividendSimulationTaskPage,
-        DividendSimulationTaskDetailPage,
-        DividendSimulationDraftPage,
-        DividendSimulationCheckPage,
-        DividendSimulationRecordDetailPage,
+        // dividend calculation
+        DividendCalculationEditorDialog,
+        DividendCalculationSidebar,
+        DividendCalculationInboxPage,
+        DividendCalculationWorkflowPage,
+        DividendCalculationAssignedTaskPage,
+        DividendCalculationPooledTaskPage,
+        DividendCalculationArchivedRecordPage,
+        DividendCalculationTaskStarterPage,
+        DividendCalculationPage,
+        DividendCalculationTaskPage,
+        DividendCalculationTaskDetailPage,
+        DividendCalculationDraftPage,
+        DividendCalculationCheckPage,
+        DividendCalculationRecordDetailPage,
     ],
     exports: [],
     providers: [

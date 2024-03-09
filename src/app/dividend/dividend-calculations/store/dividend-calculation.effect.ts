@@ -1,0 +1,424 @@
+import {catchError, concatMap, map, switchMap, withLatestFrom} from 'rxjs/operators';
+import {Actions, createEffect, ofType} from '@ngrx/effects';
+import {select, Store} from '@ngrx/store';
+import {Router} from '@angular/router';
+import {AppState} from '@app/core/core.state';
+import {DividendService} from '@app/services/dividend.service';
+import {DividendCalculation} from '@app/shared/models/dividend-calculation.model';
+import {selectDividendCalculation} from '@app/dividend/dividend-calculations/store/dividend-calculation.selector';
+import {Injectable} from '@angular/core';
+import {of} from 'rxjs';
+import {toastErrorAction} from '@app/shared/state/toast.action';
+import {TypedAction} from '@ngrx/store/src/models';
+import {ApplicationSuccess} from "@app/shared/models/application-success.model";
+import {
+    addDividendCalculationOptionAction,
+    addDividendCalculationOptionErrorAction,
+    addDividendCalculationOptionSuccessAction,
+    claimDividendCalculationTaskAction,
+    claimDividendCalculationTaskSuccessAction,
+    completeDividendCalculationTaskAction,
+    completeDividendCalculationTaskSuccessAction,
+    countAssignedDividendCalculationAction,
+    countAssignedDividendCalculationSuccessAction,
+    countPooledDividendCalculationAction,
+    countPooledDividendCalculationSuccessAction,
+    deleteDividendCalculationOptionAction, deleteDividendCalculationOptionErrorAction,
+    deleteDividendCalculationOptionSuccessAction,
+    findAssignedDividendCalculationsAction,
+    findAssignedDividendCalculationsSuccessAction,
+    findDividendCalculationByReferenceNoAction,
+    findDividendCalculationByReferenceNoErrorAction,
+    findDividendCalculationByReferenceNoSuccessAction,
+    findDividendCalculationOptionsAction,
+    findDividendCalculationOptionsErrorAction,
+    findDividendCalculationOptionsSuccessAction,
+    findDividendCalculationRecordByRecordIdAction,
+    findDividendCalculationRecordByRecordIdSuccessAction,
+    findDividendCalculationTaskByTaskIdAction,
+    findDividendCalculationTaskByTaskIdSuccessAction,
+    findPagedDividendCalculationsAction,
+    findPagedDividendCalculationsSuccessAction,
+    findPooledDividendCalculationsAction,
+    findPooledDividendCalculationsSuccessAction,
+    findRecordDividendCalculationsAction,
+    findRecordDividendCalculationsSuccessAction,
+    releaseDividendCalculationTaskAction,
+    releaseDividendCalculationTaskSuccessAction,
+    removeDividendCalculationTaskAction,
+    removeDividendCalculationTaskSuccessAction,
+    startDividendCalculationTaskAction,
+    startDividendCalculationTaskSuccessAction,
+    updateDividendCalculationAction,
+    updateDividendCalculationOptionAction,
+    updateDividendCalculationOptionErrorAction,
+    updateDividendCalculationOptionSuccessAction,
+    updateDividendCalculationSuccessAction
+} from "@app/dividend/dividend-calculations/store/dividend-calculation.action";
+
+@Injectable()
+export class DividendCalculationEffects {
+    constructor(private action$: Actions,
+                private router: Router,
+                private store: Store<AppState>,
+                private dividendService: DividendService) {
+    }
+
+    findDividendCalculationByReferenceNo$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findDividendCalculationByReferenceNoAction),
+            switchMap(action => this.dividendService.findDividendCalculationByReferenceNo(action.referenceNo)
+                .pipe(
+                    map(result => findDividendCalculationByReferenceNoSuccessAction(result)),
+                    catchError(err => of(
+                        findDividendCalculationByReferenceNoErrorAction(err),
+                        toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                ))));
+
+
+    findAssignedDividendCalculationTasks$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findAssignedDividendCalculationsAction),
+            switchMap(action => this.dividendService.findAssignedDividendCalculations(action.filter, action.page)
+                .pipe(
+                    map(result => findAssignedDividendCalculationsSuccessAction(result)),
+                    catchError(err => of(
+                        findDividendCalculationByReferenceNoErrorAction(err),
+                    ))))
+        )
+    );
+
+    findPooledDividendCalculationTasks$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findPooledDividendCalculationsAction),
+            switchMap(action => this.dividendService.findPooledDividendCalculations(action.filter, action.page)
+                .pipe(
+                    map(result => findPooledDividendCalculationsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            ))
+    );
+
+    findDividendCalculationTaskByTaskId = createEffect(() =>
+        this.action$.pipe(
+            ofType(findDividendCalculationTaskByTaskIdAction),
+            switchMap(action => this.dividendService.findDividendCalculationTaskByTaskId(action.taskId)
+                .pipe(
+                    map(task => findDividendCalculationTaskByTaskIdSuccessAction(task)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
+    findDividendCalculationRecordByRecordId = createEffect(() =>
+        this.action$.pipe(
+            ofType(findDividendCalculationRecordByRecordIdAction),
+            switchMap(action =>
+                this.dividendService.findDividendCalculationRecordByRecordId(action.recordId)
+                    .pipe(
+                        map(record => findDividendCalculationRecordByRecordIdSuccessAction(record)),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        ));
+
+    findRecordDividendCalculations$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findRecordDividendCalculationsAction),
+            switchMap(action =>
+                this.dividendService.findRecordDividendCalculations(
+                    action.filter,
+                    action.page,
+                    action.flowState,
+                    action.fromDate,
+                    action.toDate
+                ).pipe(
+                    map(result => findRecordDividendCalculationsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
+    findPagedDividendCalculations$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findPagedDividendCalculationsAction),
+            switchMap(action =>
+                this.dividendService.findPagedDividendCalculations(action.filter, action.page)
+                    .pipe(
+                        map(result => findPagedDividendCalculationsSuccessAction(result)),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        ));
+
+
+    startDividendCalculationTask$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(startDividendCalculationTaskAction),
+            switchMap(starter => this.dividendService.startDividendCalculationTask(starter)
+                .pipe(
+                    map((success: ApplicationSuccess) => {
+                        this.router.navigate(['dividend/dividend-calculations/workflow/task', success.result]);
+                        // this.router.navigate(['dividend/dividend-calculations/inbox/assigned', success.result]);
+                        return startDividendCalculationTaskSuccessAction(success);
+                    }),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                ))
+        ));
+
+
+    completeDividendCalculationTask$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(completeDividendCalculationTaskAction),
+            switchMap(action => this.dividendService.completeDividendCalculationTask(action.taskId)
+                .pipe(
+                    map((success: ApplicationSuccess) => {
+                        this.router.navigate(['dividend/dividend-calculations/inbox/assigned']);
+                        return completeDividendCalculationTaskSuccessAction(success);
+                    }),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
+
+    claimDividendCalculationTask$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(claimDividendCalculationTaskAction),
+            switchMap(action =>
+                this.dividendService.claimDividendCalculationTask(action.taskId)
+                    .pipe(
+                        map((success: ApplicationSuccess) => {
+                            this.router.navigate(['dividend/dividend-calculations/inbox/assigned']);
+                            return claimDividendCalculationTaskSuccessAction(success);
+                        }),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        ));
+
+    releaseDividendCalculationTask$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(releaseDividendCalculationTaskAction),
+            switchMap(action =>
+                this.dividendService.releaseDividendCalculationTask(action.taskId)
+                    .pipe(
+                        map(success => {
+                            this.router.navigate(['dividend/mnthly-closings/inbox/assigned']);
+                            return releaseDividendCalculationTaskSuccessAction(success);
+                        }),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        ));
+
+
+    removeDividendCalculationTask$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(removeDividendCalculationTaskAction),
+            switchMap(action => this.dividendService.removeDividendCalculationTask(action.taskId, action.body)
+                .pipe(
+                    map(success => {
+                        this.router.navigate(['dividend/mnthly-closings/inbox/assigned']);
+                        return removeDividendCalculationTaskSuccessAction(success);
+                    }),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )),
+        ));
+
+
+    updateDividendCalculation$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(updateDividendCalculationAction),
+            switchMap(action => this.dividendService.updateDividendCalculation(action)
+                .pipe(
+                    concatMap((calculation: DividendCalculation) => [
+                        updateDividendCalculationSuccessAction(calculation)]),
+                    withLatestFrom(this.store.pipe(select(selectDividendCalculation))),
+                    concatMap(([action, calculation]: [TypedAction<any>, DividendCalculation]) => [
+                        findDividendCalculationByReferenceNoAction({referenceNo: calculation.referenceNo})
+                    ]),
+                    catchError(err => [toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })]
+                    )
+                )
+            ),
+        ));
+
+
+    countAssignedDividendCalculationTask = createEffect(() => this.action$.pipe(
+        ofType(countAssignedDividendCalculationAction),
+        switchMap(action =>
+            this.dividendService.countAssignedDividendCalculationTask()
+                .pipe(
+                    map(result => countAssignedDividendCalculationSuccessAction({count: result})),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+        )
+    ));
+
+    countPooledDividendCalculationTask = createEffect(() => this.action$.pipe(
+        ofType(countPooledDividendCalculationAction),
+        switchMap(() =>
+            this.dividendService.countPooledDividendCalculationTask()
+                .pipe(
+                    map(result => countPooledDividendCalculationSuccessAction({count: result})),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+        )
+    ));
+
+    // options
+    findDividendCalculationOptions$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findDividendCalculationOptionsAction),
+            switchMap(calculation => this.dividendService.findDividendCalculationOptions(calculation)
+                .pipe(
+                    map((result) => findDividendCalculationOptionsSuccessAction({options: result})),
+                    catchError(error => of(findDividendCalculationOptionsErrorAction(error))))),
+        ));
+
+
+    addDividendCalculationOption$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(addDividendCalculationOptionAction),
+            switchMap(action => this.dividendService.addDividendCalculationOption(action.calculation, action.option)
+                .pipe(
+                    map(success => addDividendCalculationOptionSuccessAction(success)),
+                    catchError(error => of(addDividendCalculationOptionErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectDividendCalculation))),
+            concatMap(([action, calculation]: [TypedAction<any>, DividendCalculation]) => [
+                findDividendCalculationByReferenceNoAction({referenceNo: calculation.referenceNo})
+            ])
+        ));
+
+    updateDividendCalculationOption$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(updateDividendCalculationOptionAction),
+            switchMap(action => this.dividendService.updateDividendCalculationOption(action.calculation, action.option)
+                .pipe(
+                    map(success => updateDividendCalculationOptionSuccessAction(success)),
+                    catchError(error => of(updateDividendCalculationOptionErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectDividendCalculation))),
+            concatMap(([action, calculation]: [TypedAction<any>, DividendCalculation]) => [
+                findDividendCalculationByReferenceNoAction({referenceNo: calculation.referenceNo})
+            ])
+        ));
+
+    deleteDividendCalculationOption$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(deleteDividendCalculationOptionAction),
+            switchMap(action => this.dividendService.deleteDividendCalculationOption(action.calculation, action.option)
+                .pipe(
+                    map(success => deleteDividendCalculationOptionSuccessAction(success)),
+                    catchError(error => of(deleteDividendCalculationOptionErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectDividendCalculation))),
+            concatMap(([action, calculation]: [TypedAction<any>, DividendCalculation]) => [
+                findDividendCalculationByReferenceNoAction({referenceNo: calculation.referenceNo})
+            ])
+        ));
+
+}

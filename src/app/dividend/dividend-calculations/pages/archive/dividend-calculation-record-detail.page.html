@@ -1,0 +1,34 @@
+<div>
+    <div left>
+        <button (click)="goBack()" icon="fa fa-arrow-left" label="Back"
+                pButton type="button"></button>
+    </div>
+    <div right>
+        <button (click)="showAboutDialog()" class="ui-button-info" icon="fa fa-flag"
+                label="About" pButton type="button"></button>
+    </div>
+</div>
+<div>
+    <div>
+        <label>Description</label>
+        <span>{{dividendCalculation.description}}</span>
+    </div>
+    <div>
+        <label>Total Balance</label>
+        <span>{{dividendCalculation.totalBalance}}</span>
+    </div>
+    <div>
+        <label>Total Deposit</label>
+        <span>{{dividendCalculation.totalDeposit}}</span>
+    </div>
+    <div>
+        <label>Total Withdrawal</label>
+        <span>{{dividendCalculation.totalWithdrawal}}</span>
+    </div>
+</div>
+
+<lcms-about-dialog
+    (onClose)="hideAboutDialog()"
+    [display]="displayAboutDialog"
+    [flowData]="dividendCalculation.flowData">
+</lcms-about-dialog>

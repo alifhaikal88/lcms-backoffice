@@ -180,9 +180,9 @@ export class AppMenuComponent implements OnInit {
                 icon: 'pi pi-fw pi-dollar',
                 items: [
                     {
-                        label: 'Dividend Simulation',
+                        label: 'Dividend Calculation',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/dividend/dividend-simulations/inbox/assigned']
+                        routerLink: ['/dividend/dividend-calculations/inbox/assigned']
                     },
                 ]
             },

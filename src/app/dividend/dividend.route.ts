@@ -1,33 +1,33 @@
 import {NgModule} from '@angular/core';
 import {RouterModule} from '@angular/router';
 import {
-    DividendSimulationInboxPage
-} from "@app/dividend/dividend-simulations/pages/inbox/dividend-simulation-inbox.page";
+    DividendCalculationInboxPage
+} from "@app/dividend/dividend-calculations/pages/inbox/dividend-calculation-inbox.page";
 import {
-    DividendSimulationAssignedTaskPage
-} from "@app/dividend/dividend-simulations/pages/inbox/dividend-simulation-assigned-task.page";
+    DividendCalculationAssignedTaskPage
+} from "@app/dividend/dividend-calculations/pages/inbox/dividend-calculation-assigned-task.page";
 import {
-    DividendSimulationPooledTaskPage
-} from "@app/dividend/dividend-simulations/pages/inbox/dividend-simulation-pooled-task.page";
+    DividendCalculationPooledTaskPage
+} from "@app/dividend/dividend-calculations/pages/inbox/dividend-calculation-pooled-task.page";
 import {
-    DividendSimulationArchivedRecordPage
-} from "@app/dividend/dividend-simulations/pages/inbox/dividend-simulation-archived-record.page";
+    DividendCalculationArchivedRecordPage
+} from "@app/dividend/dividend-calculations/pages/inbox/dividend-calculation-archived-record.page";
 import {
-    DividendSimulationWorkflowPage
-} from "@app/dividend/dividend-simulations/pages/workflow/dividend-simulation-workflow.page";
+    DividendCalculationWorkflowPage
+} from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-workflow.page";
 import {
-    DividendSimulationTaskStarterPage
-} from "@app/dividend/dividend-simulations/pages/workflow/dividend-simulation-task-starter.page";
+    DividendCalculationTaskStarterPage
+} from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-task-starter.page";
 import {
-    DividendSimulationTaskDetailPage
-} from "@app/dividend/dividend-simulations/pages/workflow/dividend-simulation-task-detail.page";
+    DividendCalculationTaskDetailPage
+} from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-task-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
             {
-                path: 'dividend-simulations/inbox',
-                data: {breadcrumb: 'Dividend Simulation'},
-                component: DividendSimulationInboxPage,
+                path: 'dividend-calculations/inbox',
+                data: {breadcrumb: 'Dividend Calculation'},
+                component: DividendCalculationInboxPage,
                 children: [
                     {
                         path: '',
@@ -37,35 +37,35 @@ import {
                     {
                         path: 'assigned',
                         data: {breadcrumb: 'My Tasks'},
-                        component: DividendSimulationAssignedTaskPage,
+                        component: DividendCalculationAssignedTaskPage,
                     },
                     {
                         path: 'pooled',
                         data: {breadcrumb: 'Open Tasks'},
-                        component: DividendSimulationPooledTaskPage,
+                        component: DividendCalculationPooledTaskPage,
                     },
                     {
                         path: 'archived',
                         data: {breadcrumb: 'Archived Tasks'},
-                        component: DividendSimulationArchivedRecordPage,
+                        component: DividendCalculationArchivedRecordPage,
                     },
                 ]
 
             },
             {
-                path: 'dividend-simulations/workflow',
-                data: {breadcrumb: 'Dividend Simulation'},
-                component: DividendSimulationWorkflowPage,
+                path: 'dividend-calculations/workflow',
+                data: {breadcrumb: 'Dividend Calculation'},
+                component: DividendCalculationWorkflowPage,
                 children: [
                     {
                         path: 'new',
                         data: {breadcrumb: 'Start Task'},
-                        component: DividendSimulationTaskStarterPage,
+                        component: DividendCalculationTaskStarterPage,
                     },
                     {
                         path: 'task/:taskId',
                         data: {breadcrumb: 'Task Detail'},
-                        component: DividendSimulationTaskDetailPage,
+                        component: DividendCalculationTaskDetailPage,
                     },
                 ]
 
