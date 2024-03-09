@@ -36,7 +36,7 @@
                 </ng-template>
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="col-1 text-left">Army No</th>
+                        <th class="col-1 text-left">Military Id</th>
                         <th class="col-1 text-center">Branch</th>
                         <th class="col-3 text-left">Name</th>
                         <th class="col-2 text-center">Hired</th>
@@ -48,11 +48,11 @@
                 <ng-template pTemplate="body" let-rowData>
                     <tr>
                         <td class="text-left">
-                            {{ rowData?.armyNo }}
+                            {{ rowData?.militaryNo }}
                         </td>
                         <td class="text-center">
-                            <span [class]="'contributor-badge branch-' + rowData?.contributorBranch.toLowerCase()">
-                            {{ rowData?.contributorBranch | contributorBranchPipe}}
+                            <span [class]="'contributor-badge branch-' + rowData?.militaryService.toLowerCase()">
+                            {{ rowData?.militaryService | militaryServicePipe}}
                             </span>
                         </td>
                         <td class="text-left">

@@ -1,22 +1,22 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
-import {PositionCode} from "@app/shared/models/position-code.model";
+import {RankCode} from "@app/shared/models/rank-code.model";
 
 @Component({
-    selector: 'lcms-position-code-editor-dialog',
-    templateUrl: './position-code-editor.dialog.html'
+    selector: 'lcms-rank-code-editor-dialog',
+    templateUrl: './rank-code-editor.dialog.html'
 })
 
-export class PositionCodeEditorDialog implements OnInit, OnDestroy {
+export class RankCodeEditorDialog implements OnInit, OnDestroy {
 
     editorForm: FormGroup;
     isEdit: boolean = false;
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
-    @Input() positionCode: PositionCode | null = null;
-    @Output() onAdd: EventEmitter<PositionCode> = new EventEmitter<PositionCode>();
-    @Output() onUpdate: EventEmitter<PositionCode> = new EventEmitter<PositionCode>();
+    @Input() rankCode: RankCode | null = null;
+    @Output() onAdd: EventEmitter<RankCode> = new EventEmitter<RankCode>();
+    @Output() onUpdate: EventEmitter<RankCode> = new EventEmitter<RankCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
@@ -29,17 +29,17 @@ export class PositionCodeEditorDialog implements OnInit, OnDestroy {
     ngOnInit() {
     }
 
-    updatePositionCode() {
-        const value: PositionCode = {
-            ...this.positionCode,
+    updateRankCode() {
+        const value: RankCode = {
+            ...this.rankCode,
             ...this.editorForm.value
         };
         this.onUpdate.emit(value);
         this.hide();
     }
 
-    addPositionCode() {
-        const tag: PositionCode = {
+    addRankCode() {
+        const tag: RankCode = {
             ...this.editorForm.value
         };
         this.onAdd.emit(tag);
@@ -47,9 +47,9 @@ export class PositionCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     show() {
-        this.isEdit = this.positionCode != null;
+        this.isEdit = this.rankCode != null;
         if (this.isEdit) {
-            this.editorForm.patchValue({positionCode: this.positionCode}); // todo
+            this.editorForm.patchValue({rankCode: this.rankCode}); // todo
         }
     }
 

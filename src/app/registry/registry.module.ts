@@ -45,16 +45,16 @@ import {
 } from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-pooled-task.page";
 import {SectionCodeEffects} from "@app/registry/section-codes/state/section-code.effect";
 import {UnitCodeEffects} from "@app/registry/unit-codes/state/unit-code.effect";
-import {PositionCodeEffects} from "@app/registry/position-codes/state/position-code.effect";
+import {RankCodeEffects} from "@app/registry/rank-codes/state/rank-code.effect";
 import {SectionCodeAutocomplete} from "@app/registry/section-codes/components/section-code.autocomplete";
 import {SectionCodeEditorDialog} from "@app/registry/section-codes/components/section-code-editor.dialog";
 import {SectionCodeListPage} from "@app/registry/section-codes/pages/section-code-list.page";
 import {UnitCodeAutocomplete} from "@app/registry/unit-codes/components/unit-code.autocomplete";
-import {PositionCodeListPage} from "@app/registry/position-codes/pages/position-code-list.page";
+import {RankCodeListPage} from "@app/registry/rank-codes/pages/rank-code-list.page";
 import {UnitCodeListPage} from "@app/registry/unit-codes/pages/unit-code-list.page";
-import {PositionCodeAutocomplete} from "@app/registry/position-codes/components/position-code.autocomplete";
+import {RankCodeAutocomplete} from "@app/registry/rank-codes/components/rank-code.autocomplete";
 import {UnitCodeEditorDialog} from "@app/registry/unit-codes/components/unit-code-editor.dialog";
-import {PositionCodeEditorDialog} from "@app/registry/position-codes/components/position-code-editor.dialog";
+import {RankCodeEditorDialog} from "@app/registry/rank-codes/components/rank-code-editor.dialog";
 import {
     ContributionRevisionSidebar
 } from "@app/registry/contribution-revisions/components/contribution-revision.sidebar";
@@ -136,7 +136,7 @@ import {
         EffectsModule.forFeature([
             SectionCodeEffects,
             UnitCodeEffects,
-            PositionCodeEffects,
+            RankCodeEffects,
             ContributionCodeEffects,
             ContributorEffects,
             ContributorAccountEffects,
@@ -154,9 +154,9 @@ import {
         UnitCodeListPage,
         UnitCodeEditorDialog,
         // position
-        PositionCodeAutocomplete,
-        PositionCodeListPage,
-        PositionCodeEditorDialog,
+        RankCodeAutocomplete,
+        RankCodeListPage,
+        RankCodeEditorDialog,
         // contributor code
         ContributionCodeAutocomplete,
         ContributionCodeListPage,

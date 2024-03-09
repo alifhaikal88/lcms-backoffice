@@ -22,7 +22,7 @@ import {
 } from "@app/shared/models/contributor-revision.model";
 import {UnitCode, UnitCodeResult} from "@app/shared/models/unit-code.model";
 import {SectionCode, SectionCodeResult} from "@app/shared/models/section-code.model";
-import {PositionCode, PositionCodeResult} from "@app/shared/models/position-code.model";
+import {RankCode, RankCodeResult} from "@app/shared/models/rank-code.model";
 import {ContributorBeneficiary} from "@app/shared/models/contributor-beneficiary.model";
 import {ContributorAccount, ContributorAccountResult} from "@app/shared/models/contributor-account.model";
 import {
@@ -128,41 +128,41 @@ export class RegistryService {
 
 
     // ============================================================================================
-    // POSITION CODE
+    // RANK CODE
     // ============================================================================================
 
-    findPagedPositionCodes(filter: string, page: number): Observable<PositionCodeResult> {
+    findPagedRankCodes(filter: string, page: number): Observable<RankCodeResult> {
         const url = `${this.ENDPOINT_API}/position-codes?filter=${filter}&page=${page}`;
-        return this.http.get<PositionCodeResult>(url);
+        return this.http.get<RankCodeResult>(url);
     }
 
-    findPositionCodeById(id: number): Observable<PositionCode> {
+    findRankCodeById(id: number): Observable<RankCode> {
         const url = `${this.ENDPOINT_API}/position-codes/${id}`;
-        return this.http.get<PositionCode>(url);
+        return this.http.get<RankCode>(url);
     }
 
-    findPositionCodeByCode(code: string): Observable<PositionCode> {
+    findRankCodeByCode(code: string): Observable<RankCode> {
         const url = `${this.ENDPOINT_API}/position-codes/${code}`;
-        return this.http.get<PositionCode>(url);
+        return this.http.get<RankCode>(url);
     }
 
-    findPositionCodes(filter: string): Observable<PositionCode[]> {
+    findRankCodes(filter: string): Observable<RankCode[]> {
         const url = `${this.ENDPOINT_API}/position-codes?filter=${filter}`;
-        return this.http.get<PositionCode[]>(url);
+        return this.http.get<RankCode[]>(url);
     }
 
-    savePositionCode(positionCode: PositionCode): Observable<ApplicationSuccess> {
+    saveRankCode(rankCode: RankCode): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/position-codes`;
-        return this.http.post<ApplicationSuccess>(url, positionCode);
+        return this.http.post<ApplicationSuccess>(url, rankCode);
     }
 
-    updatePositionCode(positionCode: PositionCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/position-codes/${positionCode.id}`;
-        return this.http.put<ApplicationSuccess>(url, positionCode);
+    updateRankCode(rankCode: RankCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/position-codes/${rankCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, rankCode);
     }
 
-    removePositionCode(positionCode: PositionCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/position-codes/${positionCode.id}`;
+    removeRankCode(rankCode: RankCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/position-codes/${rankCode.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 

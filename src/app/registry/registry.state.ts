@@ -10,9 +10,9 @@ import {contributionCodeReducer} from "@app/registry/contribution-codes/state/co
 import {ContributorRevisionState} from "@app/registry/contributor-revisions/store/contributor-revision.state";
 import {contributorRevisionReducer} from "@app/registry/contributor-revisions/store/contributor-revision.reducer";
 import {UnitCodeState} from "@app/registry/unit-codes/state/unit-code.state";
-import {PositionCodeState} from "@app/registry/position-codes/state/position-code.state";
+import {RankCodeState} from "@app/registry/rank-codes/state/rank-code.state";
 import {sectionCodeReducer} from "@app/registry/section-codes/state/section-code.reducer";
-import {positionCodeReducer} from "@app/registry/position-codes/state/position-code.reducer";
+import {rankCodeReducer} from "@app/registry/rank-codes/state/rank-code.reducer";
 import {unitCodeReducer} from "@app/registry/unit-codes/state/unit-code.reducer";
 import {SectionCodeState} from "@app/registry/section-codes/state/section-code.state";
 import {ContributionRevisionState} from "@app/registry/contribution-revisions/store/contribution-revision.state";
@@ -28,7 +28,7 @@ export const selectRegistryModuleState = createFeatureSelector<RegistryModuleSta
 export interface RegistryModuleState {
     sectionCodeState: SectionCodeState;
     unitCodeState: UnitCodeState;
-    positionCodeState: PositionCodeState;
+    rankCodeState: RankCodeState;
     contributionCodeState: ContributionCodeState;
     contributorState: ContributorState;
     contributorAccountState: ContributorAccountState;
@@ -40,7 +40,7 @@ export interface RegistryModuleState {
 export const reducers: ActionReducerMap<RegistryModuleState> = {
     sectionCodeState: sectionCodeReducer,
     unitCodeState: unitCodeReducer,
-    positionCodeState: positionCodeReducer,
+    rankCodeState: rankCodeReducer,
     contributionCodeState: contributionCodeReducer,
     contributorState: contributorReducer,
     contributorAccountState: contributorAccountReducer,

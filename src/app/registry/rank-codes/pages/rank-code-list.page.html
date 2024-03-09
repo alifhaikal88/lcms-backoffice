@@ -31,19 +31,19 @@
         <div class="p-card px-3 py-3">
             <p-table #dt
                      dataKey="id"
-                     [value]="(positionCodes$|async)?.data || []"
-                     [totalRecords]="(positionCodes$|async)?.totalSize || 0"
+                     [value]="(rankCodes$|async)?.data || []"
+                     [totalRecords]="(rankCodes$|async)?.totalSize || 0"
                      [paginator]="true"
                      [rows]="10"
                      [lazy]="true"
-                     (onLazyLoad)="loadPositionCodes($event)"
+                     (onLazyLoad)="loadRankCodes($event)"
                      [globalFilterFields]="['code', 'description']"
                      [rowHover]="true"
                      [showCurrentPageReport]="true"
                      [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
                 <ng-template pTemplate="caption">
                     <div class="flex align-items-center justify-content-between">
-                        <h5 class="m-0">Position Codes</h5>
+                        <h5 class="m-0">Rank Codes</h5>
                         <button (click)="add()" icon="pi pi-plus" label="New" pButton pRipple></button>
                     </div>
                 </ng-template>
@@ -83,8 +83,8 @@
                 <ng-template pTemplate="summary">
                     <div class="p-d-flex p-ai-center p-jc-between">
                         In total there are
-                        {{ (positionCodes$|async)?.totalSize }}
-                        position codes.
+                        {{ (rankCodes$|async)?.totalSize }}
+                        rank codes.
                     </div>
                 </ng-template>
                 <ng-template pTemplate="emptymessage">
@@ -97,13 +97,13 @@
     </div>
 </div>
 
-<lcms-position-code-editor-dialog
+<lcms-rank-code-editor-dialog
     (onAdd)="onSave($event)"
     (onClose)="hide()"
     (onUpdate)="onUpdate($event)"
-    [positionCode]="selected"
+    [rankCode]="selected"
     [showDialog]="display">
-</lcms-position-code-editor-dialog>
+</lcms-rank-code-editor-dialog>
 
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
 <p-toast></p-toast>

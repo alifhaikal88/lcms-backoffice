@@ -17,7 +17,7 @@
             <ng-template let-columns pTemplate="header">
                 <tr>
                     <th class="col-1 text-left">Ref</th>
-                    <th class="col-1 text-left">Army No</th>
+                    <th class="col-1 text-left">Military Id</th>
                     <th class="col-2 text-left">Contributor</th>
                     <th class="col-1 text-right">Requested Amount</th>
                     <th class="col-1 text-right">Approved Amount</th>
@@ -31,7 +31,7 @@
                         {{rowData?.referenceNo}}
                     </td>
                     <td class="text-left">
-                        {{rowData?.contributor?.armyNo}}
+                        {{rowData?.contributor?.militaryNo}}
                     </td>
                     <td class="text-left">
                         {{rowData?.contributor?.name}}

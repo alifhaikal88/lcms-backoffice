@@ -3,7 +3,7 @@ export interface DummyTask  {
     id: string;
     name: string;
     description: string;
-    armyNo: string;
+    militaryNo: string;
     taskType: string;
 }
 

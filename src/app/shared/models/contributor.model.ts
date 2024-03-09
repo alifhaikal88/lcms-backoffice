@@ -3,28 +3,33 @@ import {ContributorStatus} from "@app/shared/models/contributor-status.enum";
 import {Nationality} from "@app/shared/models/nationality.enum";
 import {Religion} from "@app/shared/models/religion.enum";
 import {Gender} from "@app/shared/models/gender.enum";
-import {ContributorBranch} from "@app/shared/models/contributor-branch.enum";
+import {MilitaryService} from "@app/shared/models/military-service.enum";
 
 export interface Contributor extends MetaObject {
     uuid: string;
     name: string;
     contributorNo: string;
-    armyNo: string;
+    militaryNo: string;
     nricNo: string;
-    phone: string;
-    mobile: string;
-    email: string;
-    address1: string;
-    address2: string;
-    address3: string;
+    officialPhone: string;
+    officialMobile: string;
+    officialEmail: string;
+    officialAddress1: string;
+    officialAddress2: string;
+    officialAddress3: string;
+    personalPhone: string;
+    personalMobile: string;
+    personalEmail: string;
+    personalAddress1: string;
+    personalAddress2: string;
+    personalAddress3: string;
     birthDate: Date | null;
     hiredDate: Date | null;
     terminatedDate: Date | null;
     contributorStatus: ContributorStatus;
-    contributorBranch: ContributorBranch;
+    militaryService: MilitaryService;
     gender: Gender;
     religion: Religion;
-    nationality: Nationality;
 }
 
 export interface ContributorResult {
@@ -36,29 +41,34 @@ export interface ContributorResult {
 export const initContributors: Contributor[] = [];
 
 export const initContributor: Contributor = {
+    officialAddress1: "",
+    officialAddress2: "",
+    officialAddress3: "",
+    officialEmail: "",
+    officialMobile: "",
+    officialPhone: "",
+    personalAddress1: "",
+    personalAddress2: "",
+    personalAddress3: "",
+    personalEmail: "",
+    personalMobile: "",
+    personalPhone: "",
     id: 0,
     uuid: "",
     name: "",
-    address1: "",
-    address2: "",
-    address3: "",
     contributorNo: "",
     createdDate: undefined,
-    email: "",
-    armyNo: "",
+    militaryNo: "",
     label: "",
     metaState: undefined,
-    mobile: "",
     modifiedDate: undefined,
     nricNo: "",
-    phone: "",
     birthDate: null,
     hiredDate: null,
     terminatedDate: null,
-    contributorBranch: ContributorBranch.TLDM,
+    militaryService: MilitaryService.TLDM,
     contributorStatus: ContributorStatus.INACTIVE,
     gender: Gender.MALE,
-    nationality: Nationality.RESIDENT,
     religion: Religion.OTHER
 
 };

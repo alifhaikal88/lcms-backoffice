@@ -134,7 +134,7 @@
                         </ng-template>
                         <ng-template pTemplate="header">
                             <tr>
-                                <th class="col-2 text-left">Army No</th>
+                                <th class="col-2 text-left">Military Id</th>
                                 <th class="col-2 text-right">Employee</th>
                                 <th class="col-2 text-right">Employer</th>
                                 <th class="col-2 text-center">Status</th>
@@ -143,7 +143,7 @@
                         <ng-template let-rowData pTemplate="body">
                             <tr>
                                 <td class="text-left">
-                                    {{ rowData?.armyNo }}
+                                    {{ rowData?.militaryNo }}
                                 </td>
                                 <td class="text-right">
                                     {{ rowData?.employeeAmount | number:'1.2-2' }}
@@ -183,7 +183,7 @@
                         <ng-template let-rowData pTemplate="body">
                             <tr>
                                 <td class="text-left">
-                                    {{ rowData?.contribution?.armyNo }}
+                                    {{ rowData?.contribution?.militaryNo }}
                                 </td>
                                 <td class="text-left">
                                     {{ rowData?.description }}

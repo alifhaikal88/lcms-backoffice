@@ -15,7 +15,7 @@ import {
 import {
     ContributorRevisionPooledTaskPage
 } from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-pooled-task.page";
-import {PositionCodeListPage} from "@app/registry/position-codes/pages/position-code-list.page";
+import {RankCodeListPage} from "@app/registry/rank-codes/pages/rank-code-list.page";
 import {UnitCodeListPage} from "@app/registry/unit-codes/pages/unit-code-list.page";
 import {SectionCodeListPage} from "@app/registry/section-codes/pages/section-code-list.page";
 import {
@@ -64,9 +64,9 @@ import {ContributorAccountDetailPage} from "@app/registry/contributor-accounts/p
                 component: UnitCodeListPage
             },
             {
-                path: 'position-codes',
-                data: {breadcrumb: 'Position Code List'},
-                component: PositionCodeListPage
+                path: 'rank-codes',
+                data: {breadcrumb: 'Rank Code List'},
+                component: RankCodeListPage
             },
             {
                 path: 'contribution-codes',

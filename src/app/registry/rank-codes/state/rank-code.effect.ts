@@ -6,30 +6,30 @@ import {of} from 'rxjs';
 import {toastErrorAction, toastSuccessAction} from '@app/shared/state/toast.action';
 import {RegistryService} from '@app/services/registry.service';
 import {
-    findPagedPositionCodesAction,
-    findPagedPositionCodesErrorAction,
-    findPagedPositionCodesSuccessAction,
-    findPositionCodeByCodeAction,
-    findPositionCodeByCodeErrorAction,
-    findPositionCodeByCodeSuccessAction,
-    findPositionCodesAction,
-    findPositionCodesErrorAction,
-    findPositionCodesSuccessAction,
-    removePositionCodeAction,
-    removePositionCodeErrorAction,
-    removePositionCodeSuccessAction,
-    savePositionCodeAction,
-    savePositionCodeErrorAction,
-    savePositionCodeSuccessAction,
-    updatePositionCodeAction,
-    updatePositionCodeErrorAction,
-    updatePositionCodeSuccessAction
-} from '@app/registry/position-codes/state/position-code.action';
-import {PositionCode} from '@app/shared/models/position-code.model';
+    findPagedRankCodesAction,
+    findPagedRankCodesErrorAction,
+    findPagedRankCodesSuccessAction,
+    findRankCodeByCodeAction,
+    findRankCodeByCodeErrorAction,
+    findRankCodeByCodeSuccessAction,
+    findRankCodesAction,
+    findRankCodesErrorAction,
+    findRankCodesSuccessAction,
+    removeRankCodeAction,
+    removeRankCodeErrorAction,
+    removeRankCodeSuccessAction,
+    saveRankCodeAction,
+    saveRankCodeErrorAction,
+    saveRankCodeSuccessAction,
+    updateRankCodeAction,
+    updateRankCodeErrorAction,
+    updateRankCodeSuccessAction
+} from '@app/registry/rank-codes/state/rank-code.action';
+import {RankCode} from '@app/shared/models/rank-code.model';
 import {Router} from "@angular/router";
 
 @Injectable()
-export class PositionCodeEffects {
+export class RankCodeEffects {
 
     constructor(private action$: Actions,
                 private store: Store<any>,
@@ -37,54 +37,54 @@ export class PositionCodeEffects {
                 private registryService: RegistryService) {
     }
 
-    findPagedPositionCode$ = createEffect(() =>
+    findPagedRankCode$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findPagedPositionCodesAction),
-            switchMap(action => this.registryService.findPagedPositionCodes(action.filter, action.page)
+            ofType(findPagedRankCodesAction),
+            switchMap(action => this.registryService.findPagedRankCodes(action.filter, action.page)
                 .pipe(
-                    map((result) => findPagedPositionCodesSuccessAction(result)),
-                    catchError(error => of(findPagedPositionCodesErrorAction(error)))
+                    map((result) => findPagedRankCodesSuccessAction(result)),
+                    catchError(error => of(findPagedRankCodesErrorAction(error)))
                 )
             )
         ));
 
-    findPositionCode$ = createEffect(() =>
+    findRankCode$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findPositionCodeByCodeAction),
-            switchMap(action => this.registryService.findPositionCodeById(action.id)
+            ofType(findRankCodeByCodeAction),
+            switchMap(action => this.registryService.findRankCodeById(action.id)
                 .pipe(
-                    map((result) => findPositionCodeByCodeSuccessAction(result)),
-                    catchError(error => of(findPositionCodeByCodeErrorAction(error))))),
+                    map((result) => findRankCodeByCodeSuccessAction(result)),
+                    catchError(error => of(findRankCodeByCodeErrorAction(error))))),
         ));
 
-    findPositionCodes$ = createEffect(() =>
+    findRankCodes$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findPositionCodesAction),
-            switchMap(action => this.registryService.findPositionCodes(action.filter)
+            ofType(findRankCodesAction),
+            switchMap(action => this.registryService.findRankCodes(action.filter)
                 .pipe(
-                    map((positionCodes) => findPositionCodesSuccessAction({positionCodes})),
-                    catchError(error => of(findPositionCodesErrorAction(error))))),
+                    map((rankCodes) => findRankCodesSuccessAction({rankCodes})),
+                    catchError(error => of(findRankCodesErrorAction(error))))),
         ));
 
-    savePositionCode$ = createEffect(() =>
+    saveRankCode$ = createEffect(() =>
         this.action$.pipe(
-            ofType(savePositionCodeAction),
-            switchMap((positionCode: PositionCode) => this.registryService.savePositionCode(positionCode)
+            ofType(saveRankCodeAction),
+            switchMap((rankCode: RankCode) => this.registryService.saveRankCode(rankCode)
                 .pipe(
                     mergeMap((success) => [
-                        savePositionCodeSuccessAction(success),
-                        findPagedPositionCodesAction({filter: '', page: 1}),
+                        saveRankCodeSuccessAction(success),
+                        findPagedRankCodesAction({filter: '', page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
                                 severity: 'success',
                                 summary: 'Success',
-                                detail: 'Position code has been saved'
+                                detail: 'Rank code has been saved'
                             }
                         }),
                     ]),
                     catchError(err => of(
-                        savePositionCodeErrorAction(err),
+                        saveRankCodeErrorAction(err),
                         toastErrorAction({
                             payload: {
                                 life: 5000,
@@ -95,25 +95,25 @@ export class PositionCodeEffects {
                         })))
                 ))));
 
-    updatePositionCode$ = createEffect(() =>
+    updateRankCode$ = createEffect(() =>
         this.action$.pipe(
-            ofType(updatePositionCodeAction),
-            switchMap((positionCode: PositionCode) => this.registryService.updatePositionCode(positionCode)
+            ofType(updateRankCodeAction),
+            switchMap((rankCode: RankCode) => this.registryService.updateRankCode(rankCode)
                 .pipe(
                     mergeMap((success) => [
-                        updatePositionCodeSuccessAction(success),
-                        findPagedPositionCodesAction({filter: '', page: 1}),
+                        updateRankCodeSuccessAction(success),
+                        findPagedRankCodesAction({filter: '', page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
                                 severity: 'success',
                                 summary: 'Success',
-                                detail: 'Position code has been saved'
+                                detail: 'Rank code has been saved'
                             }
                         }),
                     ]),
                     catchError(err => of(
-                        updatePositionCodeErrorAction(err),
+                        updateRankCodeErrorAction(err),
                         toastErrorAction({
                             payload: {
                                 life: 5000,
@@ -124,25 +124,25 @@ export class PositionCodeEffects {
                         })))
                 ))));
 
-    removePositionCode$ = createEffect(() =>
+    removeRankCode$ = createEffect(() =>
         this.action$.pipe(
-            ofType(removePositionCodeAction),
-            switchMap((positionCode: PositionCode) => this.registryService.removePositionCode(positionCode)
+            ofType(removeRankCodeAction),
+            switchMap((rankCode: RankCode) => this.registryService.removeRankCode(rankCode)
                 .pipe(
                     mergeMap((success) => [
-                        removePositionCodeSuccessAction(success),
-                        findPagedPositionCodesAction({filter: '', page: 1}),
+                        removeRankCodeSuccessAction(success),
+                        findPagedRankCodesAction({filter: '', page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
                                 severity: 'success',
                                 summary: 'Success',
-                                detail: 'Position code has been removed'
+                                detail: 'Rank code has been removed'
                             }
                         }),
                     ]),
                     catchError(err => of(
-                        removePositionCodeErrorAction(err),
+                        removeRankCodeErrorAction(err),
                         toastErrorAction({
                             payload: {
                                 life: 5000,

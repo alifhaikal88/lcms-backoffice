@@ -99,7 +99,7 @@ import {GenderPipe} from "@app/shared/pipes/gender.pipe";
 import {ReligionPipe} from "@app/shared/pipes/religion.pipe";
 import {ContributorStatusPipe} from "@app/shared/pipes/contributor-status.pipe";
 import {NationalityPipe} from "@app/shared/pipes/nationality.pipe";
-import {ContributorBranchPipe} from "@app/shared/pipes/contributor-branch.pipe";
+import {MilitaryServicePipe} from "@app/shared/pipes/military-service.pipe";
 import {ContributionStatusPipe} from "@app/shared/pipes/contribution-status.pipe";
 import {ContributorJournalCategoryPipe} from "@app/shared/pipes/contributor-journal-category.pipe";
 import {ContributorRevisionTypePipe} from "@app/shared/pipes/contributor-revision-type.pipe";
@@ -222,7 +222,7 @@ const CUSTOM_PIPES: Pipe[] = [
     ReligionPipe,
     NationalityPipe,
     ContributorStatusPipe,
-    ContributorBranchPipe,
+    MilitaryServicePipe,
     ContributorAccountStatusPipe,
     ContributorAccountAllocationPipe,
     ContributionStatusPipe,

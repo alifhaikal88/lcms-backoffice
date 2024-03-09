@@ -69,7 +69,7 @@ export const initProgramWithdrawal: ProgramWithdrawal = {
     uuid: "",
     description: "", account: undefined, program: undefined,
     referenceNo: "",
-    armyNo:"",
+    militaryNo:"",
     contributor: null,
     sourceNo: "",
     flowData: initFlowData,

@@ -67,7 +67,7 @@ export class ContributorLookup implements ControlValueAccessor, OnInit, OnChange
         if (this.contributor !== contributor) {
             this.contributor = contributor;
             if (contributor) {
-                this.control.setValue(contributor.armyNo + ' - ' + contributor.name);
+                this.control.setValue(contributor.militaryNo + ' - ' + contributor.name);
             }
         }
     }

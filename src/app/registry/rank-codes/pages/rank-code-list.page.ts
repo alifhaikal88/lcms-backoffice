@@ -3,24 +3,24 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
-import {PositionCode, PositionCodeResult} from '@app/shared/models/position-code.model';
+import {RankCode, RankCodeResult} from '@app/shared/models/rank-code.model';
 import {
-    findPagedPositionCodesAction,
-    removePositionCodeAction,
-    savePositionCodeAction,
-    updatePositionCodeAction
-} from '@app/registry/position-codes/state/position-code.action';
-import {selectPositionCodeResult} from '@app/registry/position-codes/state/position-code.selector';
+    findPagedRankCodesAction,
+    removeRankCodeAction,
+    saveRankCodeAction,
+    updateRankCodeAction
+} from '@app/registry/rank-codes/state/rank-code.action';
+import {selectRankCodeResult} from '@app/registry/rank-codes/state/rank-code.selector';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 
 @Component({
-    selector: 'lcms-position-list-page',
-    templateUrl: './position-code-list.page.html'
+    selector: 'lcms-rank-code-list-page',
+    templateUrl: './rank-code-list.page.html'
 })
-export class PositionCodeListPage implements OnInit {
-    positionCodes$: Observable<PositionCodeResult>;
-    selected: PositionCode | null = null;
+export class RankCodeListPage implements OnInit {
+    rankCodes$: Observable<RankCodeResult>;
+    selected: RankCode | null = null;
     display: boolean = false;
     searchForm: FormGroup;
 
@@ -29,7 +29,7 @@ export class PositionCodeListPage implements OnInit {
         private fb: FormBuilder,
         private confirmationService: ConfirmationService,
         private router: Router) {
-        this.positionCodes$ = this.store.pipe(select(selectPositionCodeResult));
+        this.rankCodes$ = this.store.pipe(select(selectRankCodeResult));
 
         this.searchForm = this.fb.group({
             filter: [''],
@@ -40,19 +40,19 @@ export class PositionCodeListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedPositionCodesAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedRankCodesAction({filter: this.searchForm.controls['filter'].value, page: 1}));
     }
 
     reset() {
-        this.store.dispatch(findPagedPositionCodesAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedRankCodesAction({filter: '', page: 1}));
         this.searchForm.controls['filter'].setValue('');
     }
 
-    loadPositionCodes($event: any) {
+    loadRankCodes($event: any) {
         const limit = LIMIT;
         const offset = +$event.first;
         const computedPage = (offset / limit) + 1;
-        this.store.dispatch(findPagedPositionCodesAction({
+        this.store.dispatch(findPagedRankCodesAction({
             filter: this.searchForm.controls['filter'].value,
             page: computedPage,
         }));
@@ -71,42 +71,42 @@ export class PositionCodeListPage implements OnInit {
         this.show();
     }
 
-    update(positionCode: PositionCode) {
-        this.selected = positionCode;
+    update(rankCode: RankCode) {
+        this.selected = rankCode;
         this.show();
     }
 
-    onSave(positionCode: PositionCode): void {
+    onSave(rankCode: RankCode): void {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
-            header: 'Save Position Code',
+            header: 'Save Rank Code',
             accept: () => {
-                this.store.dispatch(savePositionCodeAction(positionCode));
+                this.store.dispatch(saveRankCodeAction(rankCode));
             }
         });
     }
 
-    onUpdate(positionCode: PositionCode): void {
+    onUpdate(rankCode: RankCode): void {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
-            header: 'Update Position Code',
+            header: 'Update Rank Code',
             accept: () => {
-                this.store.dispatch(updatePositionCodeAction(positionCode));
+                this.store.dispatch(updateRankCodeAction(rankCode));
             }
         });
     }
 
-    onDelete(positionCode: PositionCode): void {
+    onDelete(rankCode: RankCode): void {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
-            header: 'Delete Position Code',
+            header: 'Delete Rank Code',
             accept: () => {
-                this.store.dispatch(removePositionCodeAction(positionCode));
+                this.store.dispatch(removeRankCodeAction(rankCode));
             }
         });
     }
 
-    view(positionCode: PositionCode) {
-        this.router.navigate(['/registry/position-code', positionCode.code]);
+    view(rankCode: RankCode) {
+        this.router.navigate(['/registry/rank-code', rankCode.code]);
     }
 }

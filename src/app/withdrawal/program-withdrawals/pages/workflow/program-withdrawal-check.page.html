@@ -27,8 +27,8 @@
             <p-divider></p-divider>
             <div class="formgrid grid">
                 <div class="field col-4">
-                    <label class="text-gray-500">Army No</label>
-                    <p>{{ programWithdrawalTask.document.armyNo }}</p>
+                    <label class="text-gray-500">Military Id</label>
+                    <p>{{ programWithdrawalTask.document.militaryNo }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Name</label>
@@ -40,7 +40,7 @@
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Branch</label>
-                    <p>{{ programWithdrawalTask.document.contributor?.contributorBranch }}</p>
+                    <p>{{ programWithdrawalTask.document.contributor?.militaryService }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Program</label>

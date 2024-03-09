@@ -5,7 +5,7 @@
                 <h5>Contributor</h5>
                 <div>
                     <p-chip label="{{contributor?.contributorStatus}}" styleClass="status-chip-approved mr-2"></p-chip>
-                    <p-chip label="{{contributor?.contributorBranch}}" styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-chip label="{{contributor?.militaryService}}" styleClass="status-chip-approved mr-2"></p-chip>
                     <p-button
                         icon="pi pi-print"
                         styleClass="p-button-rounded p-button-text p-button-md"
@@ -28,8 +28,8 @@
             <p-divider></p-divider>
             <div class="formgrid grid">
                 <div class="field col-4">
-                    <label class="text-gray-500">Army No</label>
-                    <p>{{ contributor?.armyNo }}</p>
+                    <label class="text-gray-500">Military Id</label>
+                    <p>{{ contributor?.militaryNo }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Name</label>
@@ -37,7 +37,7 @@
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Branch</label>
-                    <p>{{ contributor?.contributorBranch | contributorBranchPipe }}</p>
+                    <p>{{ contributor?.militaryService | militaryServicePipe }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Gender</label>
@@ -46,10 +46,6 @@
                 <div class="field col-4">
                     <label class="text-gray-500">Religion</label>
                     <p>{{ contributor?.religion | religionPipe }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Nationality</label>
-                    <p>{{ contributor?.nationality | nationalityPipe }}</p>
                 </div>
             </div>
             <div class="p-card-footer flex justify-content-end flex-wrap">
@@ -97,7 +93,7 @@
                                 </span>
                             </td>
                             <td class="text-center">
-                                {{ rowData?.positionCode?.description }}
+                                {{ rowData?.rankCode?.description }}
                             </td>
                             <td class="text-center">
                                 {{ rowData?.accountStatus }}
@@ -118,12 +114,12 @@
                                 <div class="formgrid grid">
                                     <div class="field col-6">
                                         <label class="text-gray-500">Branch</label>
-                                        <p>{{ rowData?.positionCode?.contributorBranch }}</p>
+                                        <p>{{ rowData?.rankCode?.militaryService }}</p>
                                     </div>
                                     <div class="field col-6">
                                         <label class="text-gray-500">Position</label>
-                                        <p>{{ rowData?.positionCode?.code }}
-                                            -{{ rowData?.positionCode?.description }}</p>
+                                        <p>{{ rowData?.rankCode?.code }}
+                                            -{{ rowData?.rankCode?.description }}</p>
                                     </div>
                                     <div class="field col-6">
                                         <label class="text-gray-500">Opening Balance</label>
