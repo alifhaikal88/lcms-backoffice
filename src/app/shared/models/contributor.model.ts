@@ -8,7 +8,6 @@ import {MilitaryService} from "@app/shared/models/military-service.enum";
 export interface Contributor extends MetaObject {
     uuid: string;
     name: string;
-    contributorNo: string;
     militaryId: string;
     nricNo: string;
     officialPhone: string;
@@ -56,7 +55,6 @@ export const initContributor: Contributor = {
     id: 0,
     uuid: "",
     name: "",
-    contributorNo: "",
     createdDate: undefined,
     militaryId: "",
     label: "",

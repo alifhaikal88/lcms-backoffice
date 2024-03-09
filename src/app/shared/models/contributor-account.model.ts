@@ -31,7 +31,8 @@ export interface ContributorAccountResult {
 export const initContributorAccounts: ContributorAccount[] = [];
 
 export const initContributorAccount: ContributorAccount = {
-    currentBalance: 0, currentOpeningBalance: 0,
+    currentBalance: 0,
+    currentOpeningBalance: 0,
     rankCode: undefined,
     serviceExtension: undefined,
     accountType: undefined,
