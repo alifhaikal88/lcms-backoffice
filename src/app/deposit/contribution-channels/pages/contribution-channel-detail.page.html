@@ -5,7 +5,7 @@
                 <h5>ContributionChannel</h5>
                 <div>
 <!--                    <p-chip label="{{contribution?.contributionStatus}}" styleClass="status-chip-approved mr-2"></p-chip>-->
-<!--                    <p-chip label="{{contribution?.contributionBranch}}" styleClass="status-chip-approved mr-2"></p-chip>-->
+<!--                    <p-chip label="{{contribution?.militaryService}}" styleClass="status-chip-approved mr-2"></p-chip>-->
 <!--                    <p-chip label="{{contribution?.contributionParticipation}}" styleClass="status-chip-approved mr-2"></p-chip>-->
                     <p-button
                         icon="pi pi-print"
@@ -37,8 +37,8 @@
                     <p>{{contribution?.name}}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Branch</label>
-                    <p>{{contribution?.contributionBranch | contributionBranchPipe}}</p>
+                    <label class="text-gray-500">Service</label>
+                    <p>{{contribution?.militaryService | militaryServicePipe}}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Gender</label>
