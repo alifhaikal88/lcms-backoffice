@@ -1,7 +1,6 @@
 import {MetaObject} from "@app/shared/models/meta-object.model";
 import {DisbursementStatus} from "@app/shared/models/disbursement-status.enum";
 import {Voucher} from "@app/shared/models/voucher.model";
-import {Disbursement} from "@app/shared/models/disbursement.model";
 
 export interface DisbursementItem extends MetaObject {
     uuid: string;

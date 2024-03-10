@@ -10,9 +10,7 @@ import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/state/toast.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
-import {
-    selectContributionRejection
-} from "@app/deposit/contribution-rejections/store/contribution-rejection.selector";
+import {selectContributionRejection} from "@app/deposit/contribution-rejections/store/contribution-rejection.selector";
 import {
     addContributionRejectionTransactionAction,
     addContributionRejectionTransactionErrorAction,
@@ -33,7 +31,8 @@ import {
     findContributionRejectionByReferenceNoAction,
     findContributionRejectionByReferenceNoErrorAction,
     findContributionRejectionByReferenceNoSuccessAction,
-    findContributionRejectionItemsAction, findContributionRejectionItemsErrorAction,
+    findContributionRejectionItemsAction,
+    findContributionRejectionItemsErrorAction,
     findContributionRejectionItemsSuccessAction,
     findContributionRejectionRecordByRecordIdAction,
     findContributionRejectionRecordByRecordIdSuccessAction,

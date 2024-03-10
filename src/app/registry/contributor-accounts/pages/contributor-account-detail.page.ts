@@ -4,21 +4,30 @@ import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ConfirmationService, MenuItem} from 'primeng/api';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {FormBuilder, FormGroup} from '@angular/forms';
 import {filter} from 'rxjs/operators';
 import {ContextMenu} from 'primeng/contextmenu';
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {ContributorAccountEntry} from "@app/shared/models/contributor-account-entry.model";
 import {
     findContributorAccountByUuidAction,
+    findContributorAccountMonthlyClosingBalancesAction,
+    findContributorAccountYearlyClosingBalancesAction,
     findCurrentContributorAccountEntriesAction,
-    findYearlyContributorAccountEntriesAction,
-    findYearlyContributorAccountEntriesErrorAction
+    findYearlyContributorAccountEntriesAction
 } from "@app/registry/contributor-accounts/state/contributor-account.action";
 import {
+    selectContributionAccountMonthlyClosingBalances, selectContributionAccountYearlyClosingBalances,
     selectContributorAccount,
-    selectContributorAccountResult, selectCurrentContributorAccountEntries, selectYearlyContributorAccountEntries
+    selectCurrentContributorAccountEntries,
+    selectYearlyContributorAccountEntries
 } from "@app/registry/contributor-accounts/state/contributor-account.selector";
+import {
+    ContributorAccountMonthlyClosingBalance
+} from "@app/shared/models/contributor-account-monthly-closing-balance.model";
+import {
+    ContributorAccountYearlyClosingBalance
+} from "@app/shared/models/contributor-account-yearly-closing-balance.model";
 
 @UntilDestroy()
 @Component({
@@ -30,6 +39,8 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
     contributorAccount!: ContributorAccount;
     currentContributorEntries$: Observable<ContributorAccountEntry[]>;
     yearlyContributorEntries$: Observable<ContributorAccountEntry[]>;
+    contributorAccountMonthlyClosingBalances$: Observable<ContributorAccountMonthlyClosingBalance[]>;
+    contributorAccountYearlyClosingBalances$: Observable<ContributorAccountYearlyClosingBalance[]>;
     selectedYear: number = 2024; // todo: default using date-fns
     editorForm: FormGroup;
     actionMenuItems!: MenuItem[];
@@ -44,6 +55,8 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
         this.contributorAccount$ = this.store.pipe(select(selectContributorAccount));
         this.currentContributorEntries$ = this.store.pipe(select(selectCurrentContributorAccountEntries));
         this.yearlyContributorEntries$ = this.store.pipe(select(selectYearlyContributorAccountEntries));
+        this.contributorAccountMonthlyClosingBalances$ = this.store.pipe(select(selectContributionAccountMonthlyClosingBalances));
+        this.contributorAccountYearlyClosingBalances$ = this.store.pipe(select(selectContributionAccountYearlyClosingBalances));
     }
 
     ngOnInit(): void {
@@ -67,6 +80,8 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
                     year: this.selectedYear,
                     account: this.contributorAccount
                 }));
+                this.store.dispatch(findContributorAccountMonthlyClosingBalancesAction(account));
+                this.store.dispatch(findContributorAccountYearlyClosingBalancesAction(account));
 
                 // menu
                 this.initializeActionMenu();

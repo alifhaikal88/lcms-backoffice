@@ -3,16 +3,12 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {LIMIT} from '@app/app.constants';
 import {Router} from '@angular/router';
-import {
-    findPagedProgramsAction
-} from '@app/withdrawal/programs/state/program.action';
+import {findPagedProgramsAction} from '@app/withdrawal/programs/state/program.action';
 import {Program, ProgramResult} from '@app/shared/models/program.model';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {ConfirmationService, MenuItem} from 'primeng/api';
-import {
-    selectProgramResult
-} from '@app/withdrawal/programs/state/program.selector';
+import {selectProgramResult} from '@app/withdrawal/programs/state/program.selector';
 
 @UntilDestroy()
 @Component({

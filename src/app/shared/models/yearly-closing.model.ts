@@ -2,7 +2,6 @@ import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Task} from '@app/shared/models/task.model';
 import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
-import {initFlowData} from "@app/shared/models/flow-data.model";
 import {BusinessMonth} from "@app/shared/models/business-month.model";
 import {BusinessYear} from "@app/shared/models/business-year.model";
 

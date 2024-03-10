@@ -1,7 +1,4 @@
-import {ContributionCode} from "@app/shared/models/contribution-code.model";
-import {Contributor} from "@app/shared/models/contributor.model";
 import {MetaObject} from "@app/shared/models/meta-object.model";
-import {AccountCode} from "@app/shared/models/account-code.model";
 import {PaymentMethod} from "@app/shared/models/payment-method.enum";
 import {BankCode} from "@app/shared/models/bank-code.model";
 

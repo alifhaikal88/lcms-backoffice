@@ -14,8 +14,8 @@ import {Store} from '@ngrx/store';
 import {UserApplicationTaskSummary} from '@app/shared/models/user-application.model';
 import {UserApplicationState} from '@app/identity/user-applications/store/user-application.state';
 import {
-    resetUserApplicationAction,
-    loadUserApplicationAction
+    loadUserApplicationAction,
+    resetUserApplicationAction
 } from '@app/identity/user-applications/store/user-application.action';
 
 @Component({

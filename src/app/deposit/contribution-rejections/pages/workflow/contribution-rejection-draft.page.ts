@@ -7,12 +7,14 @@ import {
     ContributionRejectionPage
 } from "@app/deposit/contribution-rejections/pages/workflow/contribution-rejection.page";
 import {
-    completeContributionRejectionTaskAction, findContributionRejectionItemsAction,
+    completeContributionRejectionTaskAction,
+    findContributionRejectionItemsAction,
     findContributionRejectionTransactionsAction,
     removeContributionRejectionTaskAction
 } from "@app/deposit/contribution-rejections/store/contribution-rejection.action";
 import {
-    selectContributionRejection, selectContributionRejectionItems,
+    selectContributionRejection,
+    selectContributionRejectionItems,
     selectContributionRejectionTransactions
 } from "@app/deposit/contribution-rejections/store/contribution-rejection.selector";
 

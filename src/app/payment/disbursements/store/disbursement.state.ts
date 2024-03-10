@@ -1,6 +1,7 @@
 import {
     Disbursement,
-    DisbursementResult, initDisbursement,
+    DisbursementResult,
+    initDisbursement,
     initDisbursementResult,
 } from "@app/shared/models/disbursement.model";
 import {initVouchers, Voucher} from "@app/shared/models/voucher.model";

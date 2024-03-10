@@ -3,9 +3,7 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
-import {
-    findPagedEventsAction,
-} from '@app/maintenance/events/state/event.action';
+import {findPagedEventsAction,} from '@app/maintenance/events/state/event.action';
 import {selectEventResult} from '@app/maintenance/events/state/event.selector';
 import {Event, EventResult} from '@app/shared/models/event.model';
 import {LIMIT} from "@app/app.constants";

@@ -4,9 +4,7 @@ import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {BusinessMonth} from '@app/shared/models/business-month.model';
-import {
-    selectBusinessMonthChoices,
-} from "@app/common/business-months/state/business-month.selector";
+import {selectBusinessMonthChoices,} from "@app/common/business-months/state/business-month.selector";
 import {lookupBusinessMonthsAction} from "@app/common/business-months/state/business-month.action";
 
 export const CONTROL_VALUE_ACCESSOR: any = {

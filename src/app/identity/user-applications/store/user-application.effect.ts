@@ -1,13 +1,11 @@
-import {catchError, concatMap, map, mergeMap, switchMap, tap, withLatestFrom} from 'rxjs/operators';
+import {catchError, concatMap, map, switchMap, withLatestFrom} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {Action, select, Store} from '@ngrx/store';
+import {select, Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {AppState} from '@app/core/core.state';
 import {IdentityService} from '@app/services/identity.service';
 import {UserApplication} from '@app/shared/models/user-application.model';
-import {
-    selectUserApplication
-} from '@app/identity/user-applications/store/user-application.selector';
+import {selectUserApplication} from '@app/identity/user-applications/store/user-application.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/state/toast.action';
@@ -15,6 +13,7 @@ import {
     claimUserApplicationTaskAction,
     claimUserApplicationTaskSuccessAction,
     completeUserApplicationTaskAction,
+    completeUserApplicationTaskSuccessAction,
     countAssignedUserApplicationAction,
     countAssignedUserApplicationSuccessAction,
     countPooledUserApplicationAction,
@@ -42,9 +41,7 @@ import {
     startUserApplicationTaskSuccessAction,
     updateUserApplicationAction,
     updateUserApplicationSuccessAction,
-    completeUserApplicationTaskSuccessAction,
 } from '@app/identity/user-applications/store/user-application.action';
-import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 
 @Injectable()

@@ -10,7 +10,6 @@ import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/state/toast.action';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
-import {TypedAction} from "@ngrx/store/src/models";
 import {
     claimContributorRevisionTaskAction,
     claimContributorRevisionTaskSuccessAction,

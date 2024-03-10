@@ -5,7 +5,9 @@ import {DividendModuleState} from "@app/dividend/dividend.state";
 import {ActivatedRoute, Router} from "@angular/router";
 import {ConfirmationService} from "primeng/api";
 import {DividendService} from "@app/services/dividend.service";
-import {startDividendCalculationTaskAction} from "@app/dividend/dividend-calculations/store/dividend-calculation.action";
+import {
+    startDividendCalculationTaskAction
+} from "@app/dividend/dividend-calculations/store/dividend-calculation.action";
 import {DividendCalculationTaskStarter} from "@app/shared/models/dividend-calculation-task-starter.model";
 
 @Component({

@@ -1,4 +1,4 @@
-import {Action, createAction, props} from '@ngrx/store';
+import {createAction, props} from '@ngrx/store';
 import {Group, GroupResult} from "@app/shared/models/group.model";
 import {GroupMember} from "@app/shared/models/group-member.model";
 import {ApplicationError} from "@app/shared/models/application-error.model";

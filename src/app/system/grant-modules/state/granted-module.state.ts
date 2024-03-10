@@ -1,4 +1,4 @@
-import {GrantedModule, initGrantedModule, initGrantedModules} from "@app/shared/models/granted-module.model";
+import {GrantedModule, initGrantedModules} from "@app/shared/models/granted-module.model";
 
 export interface GrantedModuleState {
     grantedModules: GrantedModule[];

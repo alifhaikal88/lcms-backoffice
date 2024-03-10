@@ -1,14 +1,14 @@
 import {
-    initDividendCalculation,
-    initDividendCalculationRecordResult,
-    initDividendCalculationResult,
-    initDividendCalculationTaskResult,
-    initDividendCalculationTaskSummary,
     DividendCalculation,
     DividendCalculationRecordSummaryResult,
     DividendCalculationResult,
     DividendCalculationTaskSummary,
-    DividendCalculationTaskSummaryResult
+    DividendCalculationTaskSummaryResult,
+    initDividendCalculation,
+    initDividendCalculationRecordResult,
+    initDividendCalculationResult,
+    initDividendCalculationTaskResult,
+    initDividendCalculationTaskSummary
 } from '@app/shared/models/dividend-calculation.model';
 import {
     DividendCalculationOption,

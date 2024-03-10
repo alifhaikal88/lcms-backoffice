@@ -1,26 +1,21 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {
-    initProgramWithdrawalTaskSummary,
-} from '@app/shared/models/program-withdrawal.model';
+import {initProgramWithdrawalTaskSummary,} from '@app/shared/models/program-withdrawal.model';
 import {
     countAssignedProgramWithdrawalSuccessAction,
     countPooledProgramWithdrawalSuccessAction,
     findAssignedProgramWithdrawalsSuccessAction,
     findPagedProgramWithdrawalsSuccessAction,
     findPooledProgramWithdrawalsSuccessAction,
-    findRecordProgramWithdrawalsSuccessAction,
     findProgramWithdrawalByReferenceNoSuccessAction,
     findProgramWithdrawalTaskByTaskIdSuccessAction,
-    loadProgramWithdrawalAction,
-    newProgramWithdrawalTaskAction,
-    findTodayWithdrawalBudgetAction,
+    findRecordProgramWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetSuccessAction,
-    findWithdrawalDocumentsSuccessAction, findWithdrawalTransactionsSuccessAction
+    findWithdrawalDocumentsSuccessAction,
+    findWithdrawalTransactionsSuccessAction,
+    loadProgramWithdrawalAction,
+    newProgramWithdrawalTaskAction
 } from '@app/withdrawal/program-withdrawals/store/program-withdrawal.action';
-import {
-    initState,
-    ProgramWithdrawalState
-} from '@app/withdrawal/program-withdrawals/store/program-withdrawal.state';
+import {initState, ProgramWithdrawalState} from '@app/withdrawal/program-withdrawals/store/program-withdrawal.state';
 
 
 const reducer = createReducer(

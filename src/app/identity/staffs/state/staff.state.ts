@@ -1,9 +1,4 @@
-import {
-    initStaffResult,
-    initStaff,
-    Staff,
-    StaffResult
-} from '@app/shared/models/staff.model';
+import {initStaff, initStaffResult, Staff, StaffResult} from '@app/shared/models/staff.model';
 import {initStaffDetail, StaffDetail} from "@app/shared/models/staff-detail.model";
 
 export interface StaffState {

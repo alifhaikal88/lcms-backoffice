@@ -13,7 +13,6 @@ import {
 import {selectDay, selectDays} from "@app/maintenance/business-days/state/business-day.selector";
 import dayGridPlugin from '@fullcalendar/daygrid';
 import {BusinessDayType} from "@app/shared/models/business-day-type.enum";
-import {BusinessDayState} from "@app/maintenance/business-days/state/business-day.state";
 
 @Component({
     selector: 'lcms-day-calendar-page',

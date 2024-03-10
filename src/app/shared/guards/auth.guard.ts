@@ -11,7 +11,7 @@ import {
     UrlSegment
 } from '@angular/router';
 import {AuthenticationService} from '@app/services/authentication.service';
-import {loginAction, logoutSuccessAction} from '@app/core/authentication/state/authentication.action';
+import {logoutSuccessAction} from '@app/core/authentication/state/authentication.action';
 import {Store} from '@ngrx/store';
 
 @Injectable({

@@ -1,7 +1,8 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
     findBusinessMonthByCodeSuccessAction,
-    findPagedBusinessMonthsSuccessAction, lookupBusinessMonthsSuccessAction
+    findPagedBusinessMonthsSuccessAction,
+    lookupBusinessMonthsSuccessAction
 } from '@app/common/business-months/state/business-month.action';
 import {BusinessMonthState, initState} from '@app/common/business-months/state/business-month.state';
 

@@ -1,13 +1,10 @@
-import {Component, ElementRef, Input, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {ConfirmationService, SelectItem} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {Router} from '@angular/router';
-import {
-    ProgramWithdrawalRecordSummary,
-    ProgramWithdrawalRecordSummaryResult
-} from "@app/shared/models/program-withdrawal.model";
+import {ProgramWithdrawalRecordSummaryResult} from "@app/shared/models/program-withdrawal.model";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {ProgramWithdrawalState} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.state";

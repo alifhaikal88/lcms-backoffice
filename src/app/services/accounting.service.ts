@@ -2,12 +2,14 @@ import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
-import {Contributor, ContributorResult} from "@app/shared/models/contributor.model";
 import {environment} from "@app/environments/environment";
 import {
-    ContributorJournal, ContributorJournalRecordSummary, ContributorJournalRecordSummaryResult,
+    ContributorJournal,
+    ContributorJournalRecordSummary,
+    ContributorJournalRecordSummaryResult,
     ContributorJournalResult,
-    ContributorJournalTaskSummary, ContributorJournalTaskSummaryResult
+    ContributorJournalTaskSummary,
+    ContributorJournalTaskSummaryResult
 } from "@app/shared/models/contributor-journal.model";
 import {ContributorJournalEntry} from "@app/shared/models/contributor-journal-entry.model";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
@@ -17,14 +19,20 @@ import {formatDate} from "@app/utils";
 import {ContributorJournalTaskStarter} from "@app/shared/models/contributor-journal-task-starter.model";
 import {ContributorJournalTransaction} from "@app/shared/models/contributor-journal-transaction.model";
 import {
-    MonthlyClosing, MonthlyClosingRecordSummary,
-    MonthlyClosingRecordSummaryResult, MonthlyClosingResult, MonthlyClosingTaskSummary,
+    MonthlyClosing,
+    MonthlyClosingRecordSummary,
+    MonthlyClosingRecordSummaryResult,
+    MonthlyClosingResult,
+    MonthlyClosingTaskSummary,
     MonthlyClosingTaskSummaryResult
 } from "@app/shared/models/monthly-closing.model";
 import {MonthlyClosingTaskStarter} from "@app/shared/models/monthly-closing-task-starter.model";
 import {
-    YearlyClosing, YearlyClosingRecordSummary,
-    YearlyClosingRecordSummaryResult, YearlyClosingResult, YearlyClosingTaskSummary,
+    YearlyClosing,
+    YearlyClosingRecordSummary,
+    YearlyClosingRecordSummaryResult,
+    YearlyClosingResult,
+    YearlyClosingTaskSummary,
     YearlyClosingTaskSummaryResult
 } from "@app/shared/models/yearly-closing.model";
 import {YearlyClosingTaskStarter} from "@app/shared/models/yearly-closing-task-starter.model";

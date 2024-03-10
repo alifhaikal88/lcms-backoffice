@@ -1,7 +1,8 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
     findBankCodeByCodeSuccessAction,
-    findPagedBankCodesSuccessAction, lookupBankCodesSuccessAction
+    findPagedBankCodesSuccessAction,
+    lookupBankCodesSuccessAction
 } from '@app/common/bank-codes/state/bank-code.action';
 import {BankCodeState, initState} from '@app/common/bank-codes/state/bank-code.state';
 

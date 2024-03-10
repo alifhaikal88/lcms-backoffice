@@ -2,7 +2,9 @@ import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
-import {startDividendCalculationTaskAction} from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
+import {
+    startDividendCalculationTaskAction
+} from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {DividendCalculationTaskStarter} from "@app/shared/models/dividend-calculation-task-starter.model";
 

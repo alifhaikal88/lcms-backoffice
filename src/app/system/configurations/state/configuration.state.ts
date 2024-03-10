@@ -1,9 +1,9 @@
 import {
-    initConfigurationResult,
-    initConfigurations,
-    initConfiguration,
     Configuration,
-    ConfigurationResult
+    ConfigurationResult,
+    initConfiguration,
+    initConfigurationResult,
+    initConfigurations
 } from '@app/shared/models/configuration.model';
 
 export interface ConfigurationState {

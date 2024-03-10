@@ -10,9 +10,11 @@ import {filter} from 'rxjs/operators';
 import {Staff} from '@app/shared/models/staff.model';
 import {selectStaff, selectStaffDetail} from '@app/identity/staffs/state/staff.selector';
 import {
-    activateStaffAction, deactivateStaffAction,
+    activateStaffAction,
+    deactivateStaffAction,
     findStaffDetailByUsernameAction,
-    removeStaffAction, resetPasswordStaffAction,
+    removeStaffAction,
+    resetPasswordStaffAction,
     updateStaffAction
 } from '@app/identity/staffs/state/staff.action';
 import {initStaffDetail, StaffDetail} from "@app/shared/models/staff-detail.model";

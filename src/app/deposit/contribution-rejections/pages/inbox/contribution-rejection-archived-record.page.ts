@@ -10,9 +10,7 @@ import {LIMIT} from "@app/app.constants";
 import {
     selectContributionRejectionRecordResult
 } from "@app/deposit/contribution-rejections/store/contribution-rejection.selector";
-import {
-    ContributionRejectionState
-} from "@app/deposit/contribution-rejections/store/contribution-rejection.state";
+import {ContributionRejectionState} from "@app/deposit/contribution-rejections/store/contribution-rejection.state";
 import {
     findRecordContributionRejectionsAction
 } from "@app/deposit/contribution-rejections/store/contribution-rejection.action";

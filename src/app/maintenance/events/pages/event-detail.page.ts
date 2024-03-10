@@ -5,10 +5,8 @@ import {select, Store} from '@ngrx/store';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {Event} from '@app/shared/models/event.model';
-import {
-    selectEvent,
-} from '@app/maintenance/events/state/event.selector';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {selectEvent,} from '@app/maintenance/events/state/event.selector';
+import {FormBuilder, FormGroup} from '@angular/forms';
 import {filter} from 'rxjs/operators';
 import {ContextMenu} from 'primeng/contextmenu';
 import {findEventByCodeAction} from "@app/maintenance/events/state/event.action";

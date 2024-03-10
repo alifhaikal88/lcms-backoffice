@@ -15,8 +15,8 @@ import {Store} from '@ngrx/store';
 import {HajjWithdrawalTaskSummary} from '@app/shared/models/hajj-withdrawal.model';
 import {HajjWithdrawalState} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.state';
 import {
-    resetHajjWithdrawalAction,
-    loadHajjWithdrawalAction
+    loadHajjWithdrawalAction,
+    resetHajjWithdrawalAction
 } from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
 
 @Component({

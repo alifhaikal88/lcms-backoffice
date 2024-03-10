@@ -9,7 +9,9 @@ import {
     ViewContainerRef
 } from '@angular/core';
 import {FlowState} from '@app/shared/models/flow-state.enum';
-import {DividendCalculationDraftPage} from '@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-draft.page';
+import {
+    DividendCalculationDraftPage
+} from '@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-draft.page';
 import {Store} from '@ngrx/store';
 import {DividendCalculationTaskSummary} from '@app/shared/models/dividend-calculation.model';
 import {DividendCalculationState} from '@app/dividend/dividend-calculations/store/dividend-calculation.state';
@@ -17,7 +19,9 @@ import {
     loadDividendCalculationAction,
     resetDividendCalculationAction
 } from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
-import {DividendCalculationCheckPage} from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-check.page";
+import {
+    DividendCalculationCheckPage
+} from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-check.page";
 
 @Component({
     selector: 'lcms-dividend-calculation-task-page',

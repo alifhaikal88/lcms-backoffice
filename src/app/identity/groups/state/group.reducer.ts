@@ -1,7 +1,8 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
     findGroupByIdSuccessAction,
-    findGroupMembersSuccessAction, findPagedGroupsSuccessAction
+    findGroupMembersSuccessAction,
+    findPagedGroupsSuccessAction
 } from "@app/identity/groups/state/group.action";
 import {GroupState, initState} from "@app/identity/groups/state/group.state";
 

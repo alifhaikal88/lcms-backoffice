@@ -1,7 +1,7 @@
 import {createAction, props} from '@ngrx/store';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
-import {WithdrawalBudget, WithdrawalBudgetResult} from '@app/shared/models/withdrawal-budget.model';
+import {WithdrawalBudget} from '@app/shared/models/withdrawal-budget.model';
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 
 export const FIND_WITHDRAWAL_BUDGETS = '[WithdrawalBudget] Find  Withdrawal Budgets';

@@ -1,6 +1,6 @@
-import { NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NotfoundComponent } from './notfound.component';
+import {NgModule} from '@angular/core';
+import {RouterModule} from '@angular/router';
+import {NotfoundComponent} from './notfound.component';
 
 @NgModule({
     imports: [RouterModule.forChild([

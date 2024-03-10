@@ -11,12 +11,14 @@ import {
 } from '@app/identity/user-applications/store/user-application.selector';
 import {LIMIT} from '@app/app.constants';
 import {UserApplicationTaskSummaryResult} from '@app/shared/models/user-application.model';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {IdentityModuleState} from '@app/identity/identity.state';
 import {IdentityService} from '@app/services/identity.service';
 import {
-    countAssignedUserApplicationAction, countPooledUserApplicationAction,
-    findAssignedUserApplicationsAction} from '@app/identity/user-applications/store/user-application.action';
+    countAssignedUserApplicationAction,
+    countPooledUserApplicationAction,
+    findAssignedUserApplicationsAction
+} from '@app/identity/user-applications/store/user-application.action';
 
 @UntilDestroy()
 @Component({

@@ -1,9 +1,9 @@
 import {
     AccountCode,
     AccountCodeResult,
+    initAccountCode,
     initAccountCodeResult,
-    initAccountCodes,
-    initAccountCode
+    initAccountCodes
 } from '@app/shared/models/account-code.model';
 
 export interface AccountCodeState {

@@ -1,36 +1,38 @@
-import {catchError, concatMap, map, mergeMap, switchMap, tap, withLatestFrom} from 'rxjs/operators';
+import {catchError, concatMap, map, switchMap} from 'rxjs/operators';
 import {Injectable} from '@angular/core';
 import {
-    ADD_GROUP_MEMBER, addGroupMemberAction,
+    addGroupMemberAction,
     addGroupMemberSuccessAction,
-    FIND_GROUP_BY_ID,
-    FIND_GROUP_MEMBERS,
-    FIND_PAGED_GROUPS, findGroupByIdAction,
-    findGroupByIdErrorAction, findGroupByIdSuccessAction,
+    findGroupByIdAction,
+    findGroupByIdErrorAction,
+    findGroupByIdSuccessAction,
     findGroupMembersAction,
-    findGroupMembersErrorAction, findGroupMembersSuccessAction,
+    findGroupMembersErrorAction,
+    findGroupMembersSuccessAction,
     findPagedGroupsAction,
-    findPagedGroupsErrorAction, findPagedGroupsSuccessAction,
-    REMOVE_GROUP,
-    REMOVE_GROUP_MEMBER, removeGroupAction,
-    removeGroupErrorAction, removeGroupMemberAction,
-    removeGroupMemberErrorAction, removeGroupMemberSuccessAction,
+    findPagedGroupsErrorAction,
+    findPagedGroupsSuccessAction,
+    removeGroupAction,
+    removeGroupErrorAction,
+    removeGroupMemberAction,
+    removeGroupMemberErrorAction,
+    removeGroupMemberSuccessAction,
     removeGroupSuccessAction,
-    SAVE_GROUP,
-    UPDATE_GROUP,
-    UPDATE_GROUP_MEMBER, updateGroupAction,
-    updateGroupErrorAction, updateGroupMemberAction,
-    updateGroupMemberErrorAction, updateGroupMemberSuccessAction,
+    saveGroupAction,
+    saveGroupErrorAction,
+    saveGroupSuccessAction,
+    updateGroupAction,
+    updateGroupErrorAction,
+    updateGroupMemberAction,
+    updateGroupMemberErrorAction,
+    updateGroupMemberSuccessAction,
     updateGroupSuccessAction,
 } from './group.action';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {from, Observable, of} from 'rxjs';
+import {of} from 'rxjs';
 import {IdentityService} from "@app/services/identity.service";
 import {Router} from "@angular/router";
 import {toastSuccessAction} from "@app/shared/state/toast.action";
-import {saveGroupAction} from "./group.action";
-import {saveGroupSuccessAction} from "./group.action";
-import {saveGroupErrorAction} from "./group.action";
 import {Store} from "@ngrx/store";
 
 @Injectable()

@@ -5,7 +5,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {ProgramWithdrawalTaskSummaryResult} from "@app/shared/models/program-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";

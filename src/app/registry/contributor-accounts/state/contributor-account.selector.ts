@@ -8,3 +8,5 @@ export const selectContributorAccountChoices = createSelector(selectContributorA
 export const selectContributorAccount = createSelector(selectContributorAccountState, state => state.contributorAccount);
 export const selectCurrentContributorAccountEntries = createSelector(selectContributorAccountState, state => state.currentContributorAccountEntries);
 export const selectYearlyContributorAccountEntries = createSelector(selectContributorAccountState, state => state.yearlyContributorAccountEntries);
+export const selectContributionAccountMonthlyClosingBalances = createSelector(selectContributorAccountState, state => state.contributorAccountMonthlyClosingBalances);
+export const selectContributionAccountYearlyClosingBalances = createSelector(selectContributorAccountState, state => state.contributorAccountYearlyClosingBalances);

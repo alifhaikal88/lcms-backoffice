@@ -6,7 +6,6 @@ import {Observable} from 'rxjs';
 import {ApplicationSuccess} from '../shared/models/application-success.model';
 import {AUTH_STAFF, TOKEN_AUTH_PASSWORD, TOKEN_AUTH_USERNAME, TOKEN_NAME} from '../app.constants';
 import {environment} from "@app/environments/environment";
-import {window} from "rxjs/operators";
 import {AuthResult} from "@app/shared/models/auth-result.model";
 
 @Injectable()

@@ -1,9 +1,9 @@
 import {
     BusinessMonth,
     BusinessMonthResult,
+    initBusinessMonth,
     initBusinessMonthResult,
-    initBusinessMonths,
-    initBusinessMonth
+    initBusinessMonths
 } from '@app/shared/models/business-month.model';
 
 export interface BusinessMonthState {

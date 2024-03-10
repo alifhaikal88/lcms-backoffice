@@ -1,5 +1,5 @@
 import {catchError, exhaustMap, map, tap} from 'rxjs/operators';
-import {inject, Injectable} from '@angular/core';
+import {Injectable} from '@angular/core';
 import {Router} from '@angular/router';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {of} from 'rxjs';
@@ -8,7 +8,6 @@ import {
     loginAction,
     loginErrorAction,
     loginSuccessAction,
-    LOGOUT, LOGOUT_ERROR, LOGOUT_SUCCESS,
     logoutAction,
     logoutErrorAction,
     logoutSuccessAction
@@ -16,7 +15,6 @@ import {
 import {IdentityService} from '@app/services/identity.service';
 import {AUTH_STAFF, TOKEN_NAME} from '@app/app.constants';
 import {JwtHelperService} from '@auth0/angular-jwt';
-import {LoginRequest} from "@app/core/authentication/models/login-request.model";
 import {AuthResult} from "@app/shared/models/auth-result.model";
 
 @Injectable()

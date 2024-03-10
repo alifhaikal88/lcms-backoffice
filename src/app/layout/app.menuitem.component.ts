@@ -1,11 +1,20 @@
-import { ChangeDetectorRef, Component, ElementRef, HostBinding, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { IsActiveMatchOptions, NavigationEnd, Router } from '@angular/router';
-import { animate, state, style, transition, trigger,AnimationEvent } from '@angular/animations';
-import { Subscription } from 'rxjs';
-import { filter } from 'rxjs/operators';
-import { MenuService } from './app.menu.service';
-import { LayoutService } from './service/app.layout.service';
-import { AppSidebarComponent } from './app.sidebar.component';
+import {
+    ChangeDetectorRef,
+    Component,
+    ElementRef,
+    HostBinding,
+    Input,
+    OnDestroy,
+    OnInit,
+    ViewChild
+} from '@angular/core';
+import {IsActiveMatchOptions, NavigationEnd, Router} from '@angular/router';
+import {animate, AnimationEvent, state, style, transition, trigger} from '@angular/animations';
+import {Subscription} from 'rxjs';
+import {filter} from 'rxjs/operators';
+import {MenuService} from './app.menu.service';
+import {LayoutService} from './service/app.layout.service';
+import {AppSidebarComponent} from './app.sidebar.component';
 import {DomHandler} from 'primeng/dom';
 
 @Component({
@@ -171,7 +180,7 @@ export class AppMenuitemComponent implements OnInit, OnDestroy {
             // reset
             overlay.style.top = '';
             overlay.style.left = '';
-      
+
             if (this.layoutService.isHorizontal()) {
                 const width = left + oWidth + scrollbarWidth;
                 overlay.style.left = vWidth < width ? `${left - (width - vWidth)}px` : `${left}px`;
@@ -250,7 +259,7 @@ export class AppMenuitemComponent implements OnInit, OnDestroy {
         return this.layoutService.isCompact();
     }
 
-    @HostBinding('class.active-menuitem') 
+    @HostBinding('class.active-menuitem')
     get activeClass() {
         return this.active && !this.root;
     }

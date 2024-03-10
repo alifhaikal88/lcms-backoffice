@@ -1,9 +1,9 @@
 import {
-    UniversityCode,
-    UniversityCodeResult,
+    initUniversityCode,
     initUniversityCodeResult,
     initUniversityCodes,
-    initUniversityCode
+    UniversityCode,
+    UniversityCodeResult
 } from '@app/shared/models/university-code.model';
 
 export interface UniversityCodeState {

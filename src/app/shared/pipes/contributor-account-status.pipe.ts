@@ -1,5 +1,4 @@
 import {Pipe, PipeTransform} from '@angular/core';
-import {ContributorStatus} from "@app/shared/models/contributor-status.enum";
 import {ContributorAccountStatus} from "@app/shared/models/contributor-account-status.enum";
 
 @Pipe({name: 'contributorAccountStatusPipe'})

@@ -1,9 +1,4 @@
-import {
-    initUserResult,
-    initUser,
-    User,
-    UserResult
-} from '@app/shared/models/user.model';
+import {initUser, initUserResult, User, UserResult} from '@app/shared/models/user.model';
 import {initUserRegisterer, UserRegisterer} from "@app/shared/models/user-registerer.model";
 
 export interface UserState {

@@ -1,9 +1,9 @@
 import {
     CountryCode,
     CountryCodeResult,
+    initCountryCode,
     initCountryCodeResult,
-    initCountryCodes,
-    initCountryCode
+    initCountryCodes
 } from '@app/shared/models/country-code.model';
 
 export interface CountryCodeState {

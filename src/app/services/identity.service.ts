@@ -11,20 +11,17 @@ import {UserRegisterer} from "../shared/models/user-registerer.model";
 import {StaffDetail} from "../shared/models/staff-detail.model";
 import {PasswordResetter} from "../shared/models/password-resetter.model";
 import {environment} from "@app/environments/environment";
-import {
-    HajjWithdrawal, HajjWithdrawalRecordSummary,
-    HajjWithdrawalRecordSummaryResult, HajjWithdrawalResult, HajjWithdrawalTaskSummary,
-    HajjWithdrawalTaskSummaryResult
-} from "@app/shared/models/hajj-withdrawal.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
 import {formatDate} from "@app/utils";
-import {HajjWithdrawalDocument} from "@app/shared/models/hajj-withdrawal-document.model";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
 import {TaskQuerier} from "@app/shared/models/task-querier.model";
 import {
     UserApplication,
-    UserApplicationRecordSummary, UserApplicationRecordSummaryResult,
-    UserApplicationResult, UserApplicationTaskSummary, UserApplicationTaskSummaryResult
+    UserApplicationRecordSummary,
+    UserApplicationRecordSummaryResult,
+    UserApplicationResult,
+    UserApplicationTaskSummary,
+    UserApplicationTaskSummaryResult
 } from "@app/shared/models/user-application.model";
 import {Group, GroupResult} from "@app/shared/models/group.model";
 import {GroupMember} from "@app/shared/models/group-member.model";

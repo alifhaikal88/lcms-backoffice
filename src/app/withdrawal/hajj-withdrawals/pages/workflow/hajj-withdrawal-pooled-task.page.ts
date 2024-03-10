@@ -11,7 +11,7 @@ import {
 } from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector';
 import {LIMIT} from '@app/app.constants';
 import {HajjWithdrawalTaskSummaryResult} from '@app/shared/models/hajj-withdrawal.model';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {
     countPooledHajjWithdrawalAction,
     findPooledHajjWithdrawalsAction

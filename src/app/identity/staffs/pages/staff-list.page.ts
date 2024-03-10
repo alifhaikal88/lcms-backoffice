@@ -8,8 +8,8 @@ import {LIMIT} from '@app/app.constants';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {
     findPagedStaffAction,
-    removeStaffAction,
     registerStaffAction,
+    removeStaffAction,
     updateStaffAction
 } from '@app/identity/staffs/state/staff.action';
 import {selectStaffResult} from '@app/identity/staffs/state/staff.selector';

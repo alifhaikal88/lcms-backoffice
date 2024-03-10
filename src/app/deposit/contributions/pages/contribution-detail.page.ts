@@ -6,9 +6,7 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {Contribution} from '@app/shared/models/contribution.model';
 import {selectContribution,} from '@app/deposit/contributions/state/contribution.selector';
-import {
-    updateContributionAction
-} from '@app/deposit/contributions/state/contribution.action';
+import {updateContributionAction} from '@app/deposit/contributions/state/contribution.action';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {filter} from 'rxjs/operators';
 import {ContextMenu} from 'primeng/contextmenu';

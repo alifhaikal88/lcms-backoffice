@@ -1,32 +1,16 @@
-import {
-    AfterViewInit,
-    ChangeDetectorRef,
-    Component,
-    ElementRef,
-    Input,
-    OnDestroy,
-    OnInit,
-    ViewChild
-} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, Input, OnDestroy, OnInit} from '@angular/core';
 import {Observable} from 'rxjs';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {Location} from '@angular/common';
 import {AppState} from '@app/core/core.state';
-import {select, Store} from '@ngrx/store';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {Store} from '@ngrx/store';
+import {FormBuilder, FormGroup} from '@angular/forms';
 import {Router} from '@angular/router';
-import {FileUpload} from 'primeng/fileupload';
-import {
-    UserApplication,
-    UserApplicationTaskSummary,
-    initUserApplication
-} from '@app/shared/models/user-application.model';
+import {UserApplication, UserApplicationTaskSummary} from '@app/shared/models/user-application.model';
 import {IdentityService} from '@app/services/identity.service';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
-import {
-    updateUserApplicationAction,
-} from '@app/identity/user-applications/store/user-application.action';
+import {updateUserApplicationAction,} from '@app/identity/user-applications/store/user-application.action';
 
 @UntilDestroy()
 @Component({

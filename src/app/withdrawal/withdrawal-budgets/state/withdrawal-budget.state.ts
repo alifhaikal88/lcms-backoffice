@@ -1,9 +1,7 @@
 import {
-    WithdrawalBudget,
-    WithdrawalBudgetResult,
     initWithdrawalBudget,
-    initWithdrawalBudgetResult,
-    initWithdrawalBudgets
+    initWithdrawalBudgets,
+    WithdrawalBudget
 } from '@app/shared/models/withdrawal-budget.model';
 import {initWithdrawals, Withdrawal} from "@app/shared/models/withdrawal.model";
 

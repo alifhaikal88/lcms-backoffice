@@ -1,6 +1,5 @@
-import {DecimalPipe} from '@angular/common';
+import {DecimalPipe, formatDate as angularFormatDate} from '@angular/common';
 import {Injectable} from '@angular/core';
-import {formatDate as angularFormatDate} from '@angular/common';
 import {environment} from "@app/environments/environment";
 
 @Injectable({

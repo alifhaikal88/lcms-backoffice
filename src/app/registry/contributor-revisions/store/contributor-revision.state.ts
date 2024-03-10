@@ -10,6 +10,7 @@ import {
     initContributorRevisionTaskResult,
     initContributorRevisionTaskSummary
 } from '@app/shared/models/contributor-revision.model';
+
 export interface ContributorRevisionState {
     contributorRevisionTaskResult: ContributorRevisionTaskSummaryResult;
     contributorRevisionTask: ContributorRevisionTaskSummary;

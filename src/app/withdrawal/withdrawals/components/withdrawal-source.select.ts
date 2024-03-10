@@ -1,6 +1,5 @@
 import {Component, EventEmitter, forwardRef, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
-import {BusinessDayType} from "@app/shared/models/business-day-type.enum";
 import {WithdrawalSourcePipe} from "@app/shared/pipes/withdrawal-source.pipe";
 import {WithdrawalSource} from "@app/shared/models/withdrawal-source.enum";
 

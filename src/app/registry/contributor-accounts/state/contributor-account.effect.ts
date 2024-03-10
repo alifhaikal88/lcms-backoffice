@@ -8,6 +8,11 @@ import {
     findContributorAccountByUuidAction,
     findContributorAccountByUuidErrorAction,
     findContributorAccountByUuidSuccessAction,
+    findContributorAccountMonthlyClosingBalancesAction, findContributorAccountMonthlyClosingBalancesErrorAction,
+    findContributorAccountMonthlyClosingBalancesSuccessAction,
+    findContributorAccountYearlyClosingBalancesAction,
+    findContributorAccountYearlyClosingBalancesErrorAction,
+    findContributorAccountYearlyClosingBalancesSuccessAction,
     findCurrentContributorAccountEntriesAction,
     findCurrentContributorAccountEntriesErrorAction,
     findCurrentContributorAccountEntriesSuccessAction,
@@ -17,7 +22,8 @@ import {
     findYearlyContributorAccountEntriesAction,
     findYearlyContributorAccountEntriesErrorAction,
     findYearlyContributorAccountEntriesSuccessAction,
-    lookupContributorAccountsAction, lookupContributorAccountsErrorAction,
+    lookupContributorAccountsAction,
+    lookupContributorAccountsErrorAction,
     lookupContributorAccountsSuccessAction,
 } from '@app/registry/contributor-accounts/state/contributor-account.action';
 import {Router} from "@angular/router";
@@ -80,6 +86,32 @@ export class ContributorAccountEffects {
                 .pipe(
                     map((entries) => findYearlyContributorAccountEntriesSuccessAction({entries: entries})),
                     catchError(error => of(findYearlyContributorAccountEntriesErrorAction(error)))
+                )
+            )
+        ));
+
+
+    // yearly/monthly balances
+
+    findContributorAccountMonthlyClosingBalances$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributorAccountMonthlyClosingBalancesAction),
+            switchMap(account => this.registryService.findContributorAccountMonthlyClosingBalancesAction(account)
+                .pipe(
+                    map((balances) => findContributorAccountMonthlyClosingBalancesSuccessAction({balances: balances})),
+                    catchError(error => of(findContributorAccountMonthlyClosingBalancesErrorAction(error)))
+                )
+            )
+        ));
+
+
+    findContributorAccountYearlyClosingBalances$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributorAccountYearlyClosingBalancesAction),
+            switchMap(account => this.registryService.findContributorAccountYearlyClosingBalancesAction(account)
+                .pipe(
+                    map((balances) => findContributorAccountYearlyClosingBalancesSuccessAction({balances: balances})),
+                    catchError(error => of(findContributorAccountYearlyClosingBalancesErrorAction(error)))
                 )
             )
         ));

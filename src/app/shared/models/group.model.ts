@@ -1,6 +1,5 @@
 import {Principal} from './principal.model';
 import {PrincipalType} from "@app/shared/models/principal-type.enum";
-import {UserResult} from "@app/shared/models/user.model";
 
 export interface Group extends Principal {
     memberCount: number;

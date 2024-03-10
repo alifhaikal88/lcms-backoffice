@@ -1,8 +1,8 @@
 import {catchError, map, mergeMap, switchMap} from 'rxjs/operators';
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {Action, Store} from '@ngrx/store';
-import {Observable,of} from 'rxjs';
+import {Store} from '@ngrx/store';
+import {of} from 'rxjs';
 import {Router} from "@angular/router";
 import {SystemService} from "@app/services/system.service";
 import {

@@ -1,10 +1,10 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
-    findPagedConfigurationsSuccessAction,
     findConfigurationByKeySuccessAction,
-    findConfigurationsSuccessAction
+    findConfigurationsSuccessAction,
+    findPagedConfigurationsSuccessAction
 } from '@app/system/configurations/state/configuration.action';
-import {initState, ConfigurationState} from '@app/system/configurations/state/configuration.state';
+import {ConfigurationState, initState} from '@app/system/configurations/state/configuration.state';
 
 
 const reducer = createReducer(

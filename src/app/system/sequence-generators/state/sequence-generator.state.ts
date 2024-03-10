@@ -1,7 +1,7 @@
 import {
+    initSequenceGenerator,
     initSequenceGeneratorResult,
     initSequenceGenerators,
-    initSequenceGenerator,
     SequenceGenerator,
     SequenceGeneratorResult
 } from '@app/shared/models/sequence-generator.model';

@@ -5,11 +5,7 @@ import {Location} from '@angular/common';
 import {ConfirmationService, MessageService} from 'primeng/api';
 import {AppState} from '@app/core/core.state';
 import {InputTextarea} from 'primeng/inputtextarea';
-import {
-    initHajjWithdrawal,
-    HajjWithdrawal,
-    HajjWithdrawalTaskSummary
-} from "@app/shared/models/hajj-withdrawal.model";
+import {HajjWithdrawal, HajjWithdrawalTaskSummary, initHajjWithdrawal} from "@app/shared/models/hajj-withdrawal.model";
 import {startHajjWithdrawalTaskAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 
 @Component({

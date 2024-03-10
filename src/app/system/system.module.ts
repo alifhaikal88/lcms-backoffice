@@ -14,7 +14,9 @@ import {ConfigurationEditorDialog} from "@app/system/configurations/components/c
 import {ConfigurationEffects} from "@app/system/configurations/state/configuration.effect";
 import {SequenceGeneratorEffects} from "@app/system/sequence-generators/state/sequence-generator.effect";
 import {SequenceGeneratorListPage} from "@app/system/sequence-generators/pages/sequence-generator-list.page";
-import {SequenceGeneratorEditorDialog} from "@app/system/sequence-generators/components/sequence-generator-editor.dialog";
+import {
+    SequenceGeneratorEditorDialog
+} from "@app/system/sequence-generators/components/sequence-generator-editor.dialog";
 import {GrantedModuleEffects} from "@app/system/grant-modules/state/granted-module.effect";
 import {GrantedModuleListPage} from "@app/system/grant-modules/pages/granted-module-list.page";
 import {IdentityModule} from "@app/identity/identity.module";

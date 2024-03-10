@@ -1,5 +1,5 @@
 import {AuthenticationState, initState} from '@app/core/authentication/state/authentication.state';
-import {Action, createReducer,on} from '@ngrx/store';
+import {Action, createReducer, on} from '@ngrx/store';
 import {loginAction, loginErrorAction, loginSuccessAction} from '@app/core/authentication/state/authentication.action';
 
 

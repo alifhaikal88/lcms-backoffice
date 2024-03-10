@@ -11,12 +11,13 @@ import {
 } from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector';
 import {LIMIT} from '@app/app.constants';
 import {HajjWithdrawalTaskSummaryResult} from '@app/shared/models/hajj-withdrawal.model';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
-    countAssignedHajjWithdrawalAction, countPooledHajjWithdrawalAction,
-    findAssignedHajjWithdrawalsAction, findPooledHajjWithdrawalsAction
+    countAssignedHajjWithdrawalAction,
+    countPooledHajjWithdrawalAction,
+    findAssignedHajjWithdrawalsAction
 } from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
 
 @UntilDestroy()

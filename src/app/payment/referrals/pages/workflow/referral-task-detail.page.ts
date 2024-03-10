@@ -6,9 +6,7 @@ import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
 import {selectReferralTask} from '@app/payment/referrals/store/referral.selector';
 import {ReferralTaskSummary} from '@app/shared/models/referral.model';
-import {
-    findReferralTaskByTaskIdAction
-} from '@app/payment/referrals/store/referral.action';
+import {findReferralTaskByTaskIdAction} from '@app/payment/referrals/store/referral.action';
 
 @Component({
     selector: 'lcms-referral-task-detail-page',

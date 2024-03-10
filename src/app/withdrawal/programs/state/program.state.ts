@@ -1,9 +1,4 @@
-import {
-    initProgramResult,
-    initProgram,
-    Program,
-    ProgramResult, initPrograms
-} from '@app/shared/models/program.model';
+import {initProgram, initProgramResult, initPrograms, Program, ProgramResult} from '@app/shared/models/program.model';
 
 export interface ProgramState {
     programResult: ProgramResult;

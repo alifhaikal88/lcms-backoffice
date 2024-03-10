@@ -1,5 +1,4 @@
 import {MetaObject} from "@app/shared/models/meta-object.model";
-import {Staff} from "@app/shared/models/staff.model";
 import {ContributionChannel} from "@app/shared/models/contribution-channel.model";
 import {ContributionChannelProcessorStatus} from "@app/shared/models/contribution-channel-processor-status.model";
 

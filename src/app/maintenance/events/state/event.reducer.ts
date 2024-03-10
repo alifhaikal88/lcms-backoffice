@@ -1,10 +1,11 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
-    findPagedEventsSuccessAction,
     findEventByCodeSuccessAction,
-    findEventsSuccessAction, findEventCallbacksSuccessAction
+    findEventCallbacksSuccessAction,
+    findEventsSuccessAction,
+    findPagedEventsSuccessAction
 } from '@app/maintenance/events/state/event.action';
-import {initState, EventState} from '@app/maintenance/events/state/event.state';
+import {EventState, initState} from '@app/maintenance/events/state/event.state';
 
 
 const reducer = createReducer(

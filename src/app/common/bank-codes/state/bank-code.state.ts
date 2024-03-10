@@ -1,9 +1,9 @@
 import {
     BankCode,
     BankCodeResult,
+    initBankCode,
     initBankCodeResult,
-    initBankCodes,
-    initBankCode
+    initBankCodes
 } from '@app/shared/models/bank-code.model';
 
 export interface BankCodeState {

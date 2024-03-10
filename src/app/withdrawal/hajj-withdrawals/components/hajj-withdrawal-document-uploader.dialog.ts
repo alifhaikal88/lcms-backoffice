@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {FormBuilder, FormGroup} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {Store} from '@ngrx/store';

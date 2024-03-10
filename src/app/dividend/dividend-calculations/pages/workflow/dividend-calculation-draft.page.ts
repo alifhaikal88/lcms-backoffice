@@ -1,13 +1,9 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {DividendCalculationPage} from '@app/dividend/dividend-calculations/pages/workflow/dividend-calculation.page';
 import {
-    completeDividendCalculationTaskAction, findDividendCalculationOptionsAction,
-    removeDividendCalculationTaskAction
+    findDividendCalculationOptionsAction
 } from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
-import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
-import {select} from '@ngrx/store';
-import {selectDividendCalculation,} from '@app/dividend/dividend-calculations/store/dividend-calculation.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 
 @UntilDestroy()

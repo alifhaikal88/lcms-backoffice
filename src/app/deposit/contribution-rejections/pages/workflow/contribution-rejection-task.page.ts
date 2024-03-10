@@ -11,9 +11,7 @@ import {
 import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Store} from '@ngrx/store';
 import {ContributionRejectionTaskSummary} from '@app/shared/models/contribution-rejection.model';
-import {
-    ContributionRejectionState
-} from "@app/deposit/contribution-rejections/store/contribution-rejection.state";
+import {ContributionRejectionState} from "@app/deposit/contribution-rejections/store/contribution-rejection.state";
 import {
     ContributionRejectionDraftPage
 } from "@app/deposit/contribution-rejections/pages/workflow/contribution-rejection-draft.page";

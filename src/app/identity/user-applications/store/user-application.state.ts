@@ -1,7 +1,9 @@
 import {
     initUserApplication,
-    initUserApplicationRecordResult, initUserApplicationResult,
-    initUserApplicationTaskResult, initUserApplicationTaskSummary,
+    initUserApplicationRecordResult,
+    initUserApplicationResult,
+    initUserApplicationTaskResult,
+    initUserApplicationTaskSummary,
     UserApplication,
     UserApplicationRecordSummaryResult,
     UserApplicationResult,

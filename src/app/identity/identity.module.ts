@@ -34,6 +34,7 @@ import {
     UserApplicationAssignedTaskPage
 } from "@app/identity/user-applications/pages/inbox/user-application-assigned-task.page";
 import {UserApplicationInboxPage} from "@app/identity/user-applications/pages/inbox/user-application-inbox.page";
+
 @NgModule({
     imports: [
         SharedModule,

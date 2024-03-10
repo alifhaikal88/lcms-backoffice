@@ -11,14 +11,13 @@ import {
 import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Store} from '@ngrx/store';
 import {ProgramWithdrawalTaskSummary} from '@app/shared/models/program-withdrawal.model';
-import {
-    ProgramWithdrawalState
-} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.state";
+import {ProgramWithdrawalState} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.state";
 import {
     ProgramWithdrawalDraftPage
 } from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-draft.page";
 import {
-    loadProgramWithdrawalAction, resetProgramWithdrawalAction
+    loadProgramWithdrawalAction,
+    resetProgramWithdrawalAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {
     ProgramWithdrawalRegisterPage

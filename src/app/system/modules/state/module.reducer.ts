@@ -1,8 +1,8 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
-    findPagedModulesSuccessAction,
     findModuleByCodeSuccessAction,
-    findModulesSuccessAction
+    findModulesSuccessAction,
+    findPagedModulesSuccessAction
 } from '@app/system/modules/state/module.action';
 import {initState, ModuleState} from '@app/system/modules/state/module.state';
 

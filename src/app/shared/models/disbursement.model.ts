@@ -1,7 +1,5 @@
 import {MetaObject} from "@app/shared/models/meta-object.model";
 import {PaymentMethod} from "@app/shared/models/payment-method.enum";
-import {Voucher} from "@app/shared/models/voucher.model";
-import {DisbursementState} from "@app/payment/disbursements/store/disbursement.state";
 import {DisbursementStatus} from "@app/shared/models/disbursement-status.enum";
 
 export interface Disbursement extends MetaObject {

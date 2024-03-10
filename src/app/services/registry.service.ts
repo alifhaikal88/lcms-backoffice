@@ -4,20 +4,17 @@ import {Observable} from 'rxjs';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {Contributor, ContributorResult} from "@app/shared/models/contributor.model";
 import {environment} from "@app/environments/environment";
-import {
-    ContributorJournal, ContributorJournalRecordSummary, ContributorJournalRecordSummaryResult,
-    ContributorJournalResult,
-    ContributorJournalTaskSummary, ContributorJournalTaskSummaryResult
-} from "@app/shared/models/contributor-journal.model";
-import {ContributorJournalEntry} from "@app/shared/models/contributor-journal-entry.model";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
 import {TaskQuerier} from "@app/shared/models/task-querier.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
 import {formatDate} from "@app/utils";
 import {ContributionCode, ContributionCodeResult} from "@app/shared/models/contribution-code.model";
 import {
-    ContributorRevision, ContributorRevisionRecordSummary,
-    ContributorRevisionRecordSummaryResult, ContributorRevisionResult, ContributorRevisionTaskSummary,
+    ContributorRevision,
+    ContributorRevisionRecordSummary,
+    ContributorRevisionRecordSummaryResult,
+    ContributorRevisionResult,
+    ContributorRevisionTaskSummary,
     ContributorRevisionTaskSummaryResult
 } from "@app/shared/models/contributor-revision.model";
 import {UnitCode, UnitCodeResult} from "@app/shared/models/unit-code.model";
@@ -38,6 +35,12 @@ import {ContributionRevisionTaskStarter} from "@app/shared/models/contribution-r
 import {Contribution} from "@app/shared/models/contribution.model";
 import {ContributorAudit} from "@app/shared/models/contributor-audit.model";
 import {ContributorAccountEntry} from "@app/shared/models/contributor-account-entry.model";
+import {
+    ContributorAccountMonthlyClosingBalance
+} from "@app/shared/models/contributor-account-monthly-closing-balance.model";
+import {
+    ContributorAccountYearlyClosingBalance
+} from "@app/shared/models/contributor-account-yearly-closing-balance.model";
 
 @Injectable()
 export class RegistryService {
@@ -308,6 +311,18 @@ export class RegistryService {
         const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/contributor-account-entries/yearly?year=${year}`);
         return this.http.get<ContributorAccountEntry[]>(url);
     }
+
+    // monthly/yearly balances
+    findContributorAccountMonthlyClosingBalancesAction(account: ContributorAccount): Observable<ContributorAccountMonthlyClosingBalance[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/contributor-account-monthly-closing-balances`);
+        return this.http.get<ContributorAccountMonthlyClosingBalance[]>(url);
+    }
+
+    findContributorAccountYearlyClosingBalancesAction(account: ContributorAccount): Observable<ContributorAccountYearlyClosingBalance[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/contributor-account-yearly-closing-balances`);
+        return this.http.get<ContributorAccountYearlyClosingBalance[]>(url);
+    }
+
 
     // =================================================================================================================
     // CONTRIBUTOR REVISION

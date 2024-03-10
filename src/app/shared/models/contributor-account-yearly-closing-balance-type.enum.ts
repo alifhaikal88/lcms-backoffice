@@ -1,0 +1,5 @@
+export enum ContributorAccountYearlyClosingBalanceType {
+    FULL_YEAR = 'FULL_YEAR',
+    PARTIAL_YEAR_PRE_DIVIDEND = 'PARTIAL_YEAR_PRE_DIVIDEND',
+    PARTIAL_YEAR_POST_DIVIDEND = 'PARTIAL_YEAR_POST_DIVIDEND',
+}

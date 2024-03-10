@@ -1,9 +1,6 @@
 // begin:upload
 import {createAction, props} from "@ngrx/store";
-import {
-    Disbursement,
-    DisbursementResult
-} from "@app/shared/models/disbursement.model";
+import {Disbursement, DisbursementResult} from "@app/shared/models/disbursement.model";
 import {ApplicationError} from "@app/shared/models/application-error.model";
 import {PaymentMethod} from "@app/shared/models/payment-method.enum";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";

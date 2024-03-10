@@ -6,7 +6,9 @@ import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
 import {selectDividendCalculationTask} from '@app/dividend/dividend-calculations/store/dividend-calculation.selector';
 import {DividendCalculationTaskSummary} from '@app/shared/models/dividend-calculation.model';
-import {findDividendCalculationTaskByTaskIdAction} from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
+import {
+    findDividendCalculationTaskByTaskIdAction
+} from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
 
 @Component({
     selector: 'lcms-dividend-calculation-task-detail-page',

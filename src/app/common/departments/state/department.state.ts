@@ -1,9 +1,9 @@
 import {
-    initDepartmentResult,
-    initDepartments,
-    initDepartment,
     Department,
-    DepartmentResult
+    DepartmentResult,
+    initDepartment,
+    initDepartmentResult,
+    initDepartments
 } from '@app/shared/models/department.model';
 
 export interface DepartmentState {

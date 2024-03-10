@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
-import { SelectItem } from 'primeng/api';
-import { LayoutService } from './service/app.layout.service';
+import {Component} from '@angular/core';
+import {SelectItem} from 'primeng/api';
+import {LayoutService} from './service/app.layout.service';
 
 @Component({
     selector: 'lcms-rightmenu',

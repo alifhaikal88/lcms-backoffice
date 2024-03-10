@@ -4,7 +4,8 @@ import {
     countAssignedDividendCalculationSuccessAction,
     countPooledDividendCalculationSuccessAction,
     findAssignedDividendCalculationsSuccessAction,
-    findDividendCalculationByReferenceNoSuccessAction, findDividendCalculationOptionsSuccessAction,
+    findDividendCalculationByReferenceNoSuccessAction,
+    findDividendCalculationOptionsSuccessAction,
     findDividendCalculationTaskByTaskIdSuccessAction,
     findPagedDividendCalculationsSuccessAction,
     findPooledDividendCalculationsSuccessAction,
@@ -12,7 +13,10 @@ import {
     loadDividendCalculationAction,
     newDividendCalculationTaskAction,
 } from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
-import {initState, DividendCalculationState} from '@app/dividend/dividend-calculations/store/dividend-calculation.state';
+import {
+    DividendCalculationState,
+    initState
+} from '@app/dividend/dividend-calculations/store/dividend-calculation.state';
 
 
 const reducer = createReducer(

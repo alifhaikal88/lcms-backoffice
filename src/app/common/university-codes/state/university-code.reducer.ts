@@ -1,10 +1,10 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
+    findPagedUniversityCodesSuccessAction,
     findUniversityCodeByCodeSuccessAction,
-    findUniversityCodesSuccessAction,
-    findPagedUniversityCodesSuccessAction
+    findUniversityCodesSuccessAction
 } from '@app/common/university-codes/state/university-code.action';
-import {UniversityCodeState, initState} from '@app/common/university-codes/state/university-code.state';
+import {initState, UniversityCodeState} from '@app/common/university-codes/state/university-code.state';
 
 
 const reducer = createReducer(

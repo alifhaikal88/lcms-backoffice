@@ -8,8 +8,11 @@ import {TaskQuerier} from "@app/shared/models/task-querier.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
 import {formatDate} from "@app/utils";
 import {
-    DividendCalculation, DividendCalculationRecordSummary,
-    DividendCalculationRecordSummaryResult, DividendCalculationResult, DividendCalculationTaskSummary,
+    DividendCalculation,
+    DividendCalculationRecordSummary,
+    DividendCalculationRecordSummaryResult,
+    DividendCalculationResult,
+    DividendCalculationTaskSummary,
     DividendCalculationTaskSummaryResult
 } from "@app/shared/models/dividend-calculation.model";
 import {DividendCalculationTaskStarter} from "@app/shared/models/dividend-calculation-task-starter.model";

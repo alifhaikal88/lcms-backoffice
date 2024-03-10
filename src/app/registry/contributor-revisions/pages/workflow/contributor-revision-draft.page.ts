@@ -7,9 +7,7 @@ import {
 import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
-import {
-    selectContributorRevision,
-} from '@app/registry/contributor-revisions/store/contributor-revision.selector';
+import {selectContributorRevision,} from '@app/registry/contributor-revisions/store/contributor-revision.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 
 @UntilDestroy()

@@ -1,5 +1,5 @@
-import { Injectable, effect, signal } from '@angular/core';
-import { Subject } from 'rxjs';
+import {effect, Injectable, signal} from '@angular/core';
+import {Subject} from 'rxjs';
 
 export type MenuMode =
     | 'static'

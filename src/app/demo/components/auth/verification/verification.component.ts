@@ -1,6 +1,4 @@
-import { Component, ElementRef } from '@angular/core';
-import { DomHandler } from 'primeng/dom';
-import { InputNumber } from 'primeng/inputnumber';
+import {Component} from '@angular/core';
 
 @Component({
     templateUrl: './verification.component.html'
@@ -8,11 +6,11 @@ import { InputNumber } from 'primeng/inputnumber';
 export class VerificationComponent {
 
     val1!: number;
-    
+
     val2!: number;
-    
+
     val3!: number;
-    
+
     val4!: number;
 
     onDigitInput(event: any) {

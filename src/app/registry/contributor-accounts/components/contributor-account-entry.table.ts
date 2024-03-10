@@ -1,7 +1,5 @@
-import {Component, EventEmitter, Input, OnDestroy, Output, SimpleChanges} from '@angular/core';
-import {ProgramWithdrawal} from "@app/shared/models/program-withdrawal.model";
-import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
-import {FormBuilder, Validators} from "@angular/forms";
+import {Component, Input, OnDestroy, SimpleChanges} from '@angular/core';
+import {FormBuilder} from "@angular/forms";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {ContributorAccountEntry} from "@app/shared/models/contributor-account-entry.model";
 

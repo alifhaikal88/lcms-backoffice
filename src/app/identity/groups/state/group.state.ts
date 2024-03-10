@@ -1,9 +1,5 @@
-import {
-    initGroup,
-    Group,
-    GroupResult, initGroupResult, initGroups
-} from '@app/shared/models/group.model';
-import {GroupMember, initGroupMembers, initStateGroupMember} from "@app/shared/models/group-member.model";
+import {Group, GroupResult, initGroup, initGroupResult, initGroups} from '@app/shared/models/group.model';
+import {GroupMember, initGroupMembers} from "@app/shared/models/group-member.model";
 
 export interface GroupState {
     groupResult: GroupResult;

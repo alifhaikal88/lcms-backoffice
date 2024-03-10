@@ -4,15 +4,17 @@ import {
     countAssignedReferralSuccessAction,
     countPooledReferralSuccessAction,
     findAssignedReferralsSuccessAction,
-    findReferralByReferenceNoSuccessAction,
-    findReferralTaskByTaskIdSuccessAction,
     findPagedReferralsSuccessAction,
     findPooledReferralsSuccessAction,
     findRecordReferralsSuccessAction,
+    findReferralByReferenceNoSuccessAction,
+    findReferralRecipientsSuccessAction,
+    findReferralRecipientTransactionsSuccessAction,
+    findReferralTaskByTaskIdSuccessAction,
     loadReferralAction,
-    newReferralTaskAction, findReferralRecipientTransactionsSuccessAction, findReferralRecipientsSuccessAction
+    newReferralTaskAction
 } from '@app/payment/referrals/store/referral.action';
-import {ReferralState, initState} from '@app/payment/referrals/store/referral.state';
+import {initState, ReferralState} from '@app/payment/referrals/store/referral.state';
 
 
 const reducer = createReducer(

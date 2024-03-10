@@ -2,6 +2,12 @@ import {createAction, props} from '@ngrx/store';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ContributorAccount, ContributorAccountResult} from '@app/shared/models/contributor-account.model';
 import {ContributorAccountEntry} from "@app/shared/models/contributor-account-entry.model";
+import {
+    ContributorAccountMonthlyClosingBalance
+} from "@app/shared/models/contributor-account-monthly-closing-balance.model";
+import {
+    ContributorAccountYearlyClosingBalance
+} from "@app/shared/models/contributor-account-yearly-closing-balance.model";
 
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Find Paged Contributor Accounts';
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Find Paged Contributor Accounts Success';
@@ -22,6 +28,17 @@ export const FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES_ERROR = '[ContributorAccou
 export const FIND_YEARLY_CONTRIBUTOR_ACCOUNT_ENTRIES = '[ContributorAccount] Find Yearly Contributor Account Entries';
 export const FIND_YEARLY_CONTRIBUTOR_ACCOUNT_ENTRIES_SUCCESS = '[ContributorAccount] Find Yearly Contributor Account Entries Success';
 export const FIND_YEARLY_CONTRIBUTOR_ACCOUNT_ENTRIES_ERROR = '[ContributorAccount] Find Yearly Contributor Account Entries Error';
+
+// monthly closing balance
+export const FIND_CONTRIBUTOR_ACCOUNT_MONTHLY_CLOSING_BALANCE = '[ContributorAccount] Find Monthly Contributor Account Entries';
+export const FIND_CONTRIBUTOR_ACCOUNT_MONTHLY_CLOSING_BALANCE_SUCCESS = '[ContributorAccount] Find Monthly Contributor Account Entries Success';
+export const FIND_CONTRIBUTOR_ACCOUNT_MONTHLY_CLOSING_BALANCE_ERROR = '[ContributorAccount] Find Monthly Contributor Account Entries Error';
+
+
+// yearly closing balance
+export const FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE = '[ContributorAccount] Find Yearly Contributor Account Entries';
+export const FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE_SUCCESS = '[ContributorAccount] Find Yearly Contributor Account Entries Success';
+export const FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE_ERROR = '[ContributorAccount] Find Yearly Contributor Account Entries Error';
 
 
 export const findPagedContributorAccountsAction = createAction(
@@ -85,5 +102,30 @@ export const findYearlyContributorAccountEntriesSuccessAction = createAction(
 
 export const findYearlyContributorAccountEntriesErrorAction = createAction(
     FIND_YEARLY_CONTRIBUTOR_ACCOUNT_ENTRIES_ERROR,
+    props<ApplicationError>());
+
+
+// monthly yearly
+export const findContributorAccountMonthlyClosingBalancesAction = createAction(
+    FIND_CONTRIBUTOR_ACCOUNT_MONTHLY_CLOSING_BALANCE,
+    props<ContributorAccount>());
+
+export const findContributorAccountMonthlyClosingBalancesSuccessAction = createAction(
+    FIND_CONTRIBUTOR_ACCOUNT_MONTHLY_CLOSING_BALANCE_SUCCESS,
+    props<{ balances: ContributorAccountMonthlyClosingBalance[] }>());
+
+export const findContributorAccountMonthlyClosingBalancesErrorAction = createAction(
+    FIND_CONTRIBUTOR_ACCOUNT_MONTHLY_CLOSING_BALANCE_ERROR,
+    props<ApplicationError>());
+export const findContributorAccountYearlyClosingBalancesAction = createAction(
+    FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE,
+    props<ContributorAccount>());
+
+export const findContributorAccountYearlyClosingBalancesSuccessAction = createAction(
+    FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE_SUCCESS,
+    props<{ balances: ContributorAccountYearlyClosingBalance[] }>());
+
+export const findContributorAccountYearlyClosingBalancesErrorAction = createAction(
+    FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE_ERROR,
     props<ApplicationError>());
 

@@ -1,10 +1,6 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { MenuService } from '../app.menu.service';
-import {
-    ColorScheme,
-    LayoutService,
-    MenuMode,
-} from '../service/app.layout.service';
+import {Component, Input, OnInit} from '@angular/core';
+import {MenuService} from '../app.menu.service';
+import {ColorScheme, LayoutService, MenuMode,} from '../service/app.layout.service';
 
 @Component({
     selector: 'lcms-config',

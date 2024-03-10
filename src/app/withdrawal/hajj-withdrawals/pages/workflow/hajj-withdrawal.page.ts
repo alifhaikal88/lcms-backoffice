@@ -1,32 +1,16 @@
-import {
-    AfterViewInit,
-    ChangeDetectorRef,
-    Component,
-    ElementRef,
-    Input,
-    OnDestroy,
-    OnInit,
-    ViewChild
-} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, Input, OnDestroy, OnInit} from '@angular/core';
 import {Observable} from 'rxjs';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {Location} from '@angular/common';
 import {AppState} from '@app/core/core.state';
-import {select, Store} from '@ngrx/store';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {Store} from '@ngrx/store';
+import {FormBuilder, FormGroup} from '@angular/forms';
 import {Router} from '@angular/router';
-import {FileUpload} from 'primeng/fileupload';
-import {
-    HajjWithdrawal,
-    HajjWithdrawalTaskSummary,
-    initHajjWithdrawal
-} from '@app/shared/models/hajj-withdrawal.model';
+import {HajjWithdrawal, HajjWithdrawalTaskSummary} from '@app/shared/models/hajj-withdrawal.model';
 import {WithdrawalService} from '@app/services/withdrawal.service';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
-import {
-    updateHajjWithdrawalAction,
-} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
+import {updateHajjWithdrawalAction,} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
 
 @UntilDestroy()
 @Component({

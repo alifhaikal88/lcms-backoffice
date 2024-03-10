@@ -9,7 +9,11 @@ import {
     findPagedProgramsAction,
     findPagedProgramsErrorAction,
     findPagedProgramsSuccessAction,
-    lookupProgramsAction, lookupProgramsErrorAction,
+    findProgramByIdAction,
+    findProgramByIdErrorAction,
+    findProgramByIdSuccessAction,
+    lookupProgramsAction,
+    lookupProgramsErrorAction,
     lookupProgramsSuccessAction,
     navigateToProgramAction,
     updateProgramAction,
@@ -20,11 +24,6 @@ import {selectProgram} from '@app/withdrawal/programs/state/program.selector';
 import {TypedAction} from '@ngrx/store/src/models';
 import {Program} from '@app/shared/models/program.model';
 import {Router} from '@angular/router';
-import {
-    findProgramByIdAction,
-    findProgramByIdErrorAction,
-    findProgramByIdSuccessAction
-} from "@app/withdrawal/programs/state/program.action";
 
 @Injectable()
 export class ProgramEffects {

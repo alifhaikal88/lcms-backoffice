@@ -1,18 +1,18 @@
 import {
-    Referral,
-    ReferralRecordSummaryResult,
-    ReferralResult,
-    ReferralTaskSummary,
-    ReferralTaskSummaryResult,
     initReferral,
     initReferralRecordResult,
     initReferralResult,
     initReferralTaskResult,
-    initReferralTaskSummary
+    initReferralTaskSummary,
+    Referral,
+    ReferralRecordSummaryResult,
+    ReferralResult,
+    ReferralTaskSummary,
+    ReferralTaskSummaryResult
 } from '@app/shared/models/referral.model';
 import {initReferralRecipients, ReferralRecipient} from "@app/shared/models/referral-recipient.model";
 import {
-    initReferralRecipientTransaction, initReferralRecipientTransactions,
+    initReferralRecipientTransactions,
     ReferralRecipientTransaction
 } from "@app/shared/models/referral-recipient-transaction.model";
 

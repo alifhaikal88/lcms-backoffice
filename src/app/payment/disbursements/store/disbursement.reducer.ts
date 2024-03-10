@@ -1,11 +1,10 @@
 import {Action, createReducer, on} from '@ngrx/store';
+import {DisbursementState, initState} from "@app/payment/disbursements/store/disbursement.state";
 import {
-    DisbursementState,
-    initState
-} from "@app/payment/disbursements/store/disbursement.state";
-import {
-    findDisbursementByUuidSuccessAction, findDisbursementItemsAction, findDisbursementItemsSuccessAction,
-    findPagedDisbursementsSuccessAction, findUndisbursedVouchersAction, findUndisbursedVouchersSuccessAction,
+    findDisbursementByUuidSuccessAction,
+    findDisbursementItemsSuccessAction,
+    findPagedDisbursementsSuccessAction,
+    findUndisbursedVouchersSuccessAction,
 } from "@app/payment/disbursements/store/disbursement.action";
 
 

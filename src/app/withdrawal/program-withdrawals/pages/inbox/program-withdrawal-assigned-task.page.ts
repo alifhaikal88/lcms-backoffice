@@ -7,11 +7,12 @@ import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {LIMIT} from '@app/app.constants';
 import {ProgramWithdrawalTaskSummaryResult} from '@app/shared/models/program-withdrawal.model';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
-    countAssignedProgramWithdrawalAction, countPooledProgramWithdrawalAction,
+    countAssignedProgramWithdrawalAction,
+    countPooledProgramWithdrawalAction,
     findAssignedProgramWithdrawalsAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {

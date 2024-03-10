@@ -4,9 +4,7 @@ import {Observable} from 'rxjs';
 import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
 import {ContributorAccount, ContributorAccountResult} from '@app/shared/models/contributor-account.model';
-import {
-    findPagedContributorAccountsAction,
-} from '@app/registry/contributor-accounts/state/contributor-account.action';
+import {findPagedContributorAccountsAction,} from '@app/registry/contributor-accounts/state/contributor-account.action';
 import {selectContributorAccountResult} from '@app/registry/contributor-accounts/state/contributor-account.selector';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";

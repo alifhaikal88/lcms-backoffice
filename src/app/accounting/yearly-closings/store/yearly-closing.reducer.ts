@@ -4,11 +4,11 @@ import {
     countAssignedYearlyClosingSuccessAction,
     countPooledYearlyClosingSuccessAction,
     findAssignedYearlyClosingsSuccessAction,
-    findYearlyClosingByReferenceNoSuccessAction,
-    findYearlyClosingTaskByTaskIdSuccessAction,
     findPagedYearlyClosingsSuccessAction,
     findPooledYearlyClosingsSuccessAction,
     findRecordYearlyClosingsSuccessAction,
+    findYearlyClosingByReferenceNoSuccessAction,
+    findYearlyClosingTaskByTaskIdSuccessAction,
     loadYearlyClosingAction,
     newYearlyClosingTaskAction,
 } from '@app/accounting/yearly-closings/store/yearly-closing.action';

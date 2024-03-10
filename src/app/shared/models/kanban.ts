@@ -1,5 +1,3 @@
-import {CalendarEvent} from "@app/shared/models/calendar-event.model";
-
 export interface KanbanCard {
     id: string;
     title?: string;

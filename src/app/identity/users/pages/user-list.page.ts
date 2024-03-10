@@ -7,8 +7,8 @@ import {User, UserResult} from '@app/shared/models/user.model';
 import {selectUserResult} from '@app/identity/users/state/user.selector';
 import {
     findPagedUsersAction,
-    removeUserAction,
     registerUserAction,
+    removeUserAction,
     updateUserAction
 } from '@app/identity/users/state/user.action';
 import {LIMIT} from '@app/app.constants';

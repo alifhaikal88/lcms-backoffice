@@ -6,10 +6,7 @@ import {AppState} from '@app/core/core.state';
 import {select, Store} from '@ngrx/store';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {Router} from '@angular/router';
-import {
-    ContributionRejection,
-    ContributionRejectionTaskSummary
-} from '@app/shared/models/contribution-rejection.model';
+import {ContributionRejection, ContributionRejectionTaskSummary} from '@app/shared/models/contribution-rejection.model';
 import {DepositService} from '@app/services/deposit.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';

@@ -1,26 +1,28 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {catchError, concatMap, map, mergeMap, switchMap, tap, withLatestFrom} from 'rxjs/operators';
+import {catchError, concatMap, map, switchMap, withLatestFrom} from 'rxjs/operators';
 import {select, Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {MaintenanceService} from '@app/services/maintenance.service';
 import {
-    findPagedEventsAction,
-    findPagedEventsErrorAction,
-    findPagedEventsSuccessAction,
+    addEventCallbackAction,
+    addEventCallbackErrorAction,
+    addEventCallbackSuccessAction,
+    deleteEventCallbackAction,
+    deleteEventCallbackErrorAction,
+    deleteEventCallbackSuccessAction,
     findEventByCodeAction,
     findEventByCodeErrorAction,
     findEventByCodeSuccessAction,
-    updateEventCallbackAction,
-    deleteEventCallbackAction,
-    addEventCallbackSuccessAction,
-    addEventCallbackErrorAction,
-    deleteEventCallbackSuccessAction,
+    findEventCallbacksAction,
     findEventCallbacksErrorAction,
-    addEventCallbackAction,
     findEventCallbacksSuccessAction,
-    deleteEventCallbackErrorAction,
-    updateEventCallbackSuccessAction, updateEventCallbackErrorAction, findEventCallbacksAction,
+    findPagedEventsAction,
+    findPagedEventsErrorAction,
+    findPagedEventsSuccessAction,
+    updateEventCallbackAction,
+    updateEventCallbackErrorAction,
+    updateEventCallbackSuccessAction,
 } from './event.action';
 import {Event} from '@app/shared/models/event.model';
 import {Router} from "@angular/router";

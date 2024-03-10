@@ -1,6 +1,5 @@
 import {MetaObject} from 'src/app/shared/models/meta-object.model';
 import {ContributorStatus} from "@app/shared/models/contributor-status.enum";
-import {Nationality} from "@app/shared/models/nationality.enum";
 import {Religion} from "@app/shared/models/religion.enum";
 import {Gender} from "@app/shared/models/gender.enum";
 import {MilitaryService} from "@app/shared/models/military-service.enum";

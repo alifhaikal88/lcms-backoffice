@@ -1,6 +1,6 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
-import { LayoutService } from 'src/app/layout/service/app.layout.service';
-import { AppSidebarComponent } from './app.sidebar.component';
+import {Component, ElementRef, ViewChild} from '@angular/core';
+import {LayoutService} from 'src/app/layout/service/app.layout.service';
+import {AppSidebarComponent} from './app.sidebar.component';
 
 @Component({
     selector: 'lcms-topbar',

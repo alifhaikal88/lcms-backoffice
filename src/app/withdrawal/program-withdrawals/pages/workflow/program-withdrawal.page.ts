@@ -1,28 +1,14 @@
-import {
-    AfterViewInit,
-    ChangeDetectorRef,
-    Component,
-    ElementRef,
-    Input,
-    OnDestroy,
-    OnInit, SimpleChange,
-    ViewChild
-} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, Input, OnDestroy, OnInit} from '@angular/core';
 import {Observable} from 'rxjs';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {Location} from '@angular/common';
 import {AppState} from '@app/core/core.state';
 import {select, Store} from '@ngrx/store';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {FormBuilder, FormGroup} from '@angular/forms';
 import {Router} from '@angular/router';
-import {FileUpload} from 'primeng/fileupload';
-import {
-    ProgramWithdrawal,
-    ProgramWithdrawalTaskSummary,
-    initProgramWithdrawal
-} from '@app/shared/models/program-withdrawal.model';
+import {ProgramWithdrawal, ProgramWithdrawalTaskSummary} from '@app/shared/models/program-withdrawal.model';
 import {WithdrawalService} from '@app/services/withdrawal.service';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {updateProgramWithdrawalAction} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";

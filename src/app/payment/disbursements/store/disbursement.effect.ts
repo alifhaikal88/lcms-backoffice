@@ -1,5 +1,5 @@
 import {Injectable} from "@angular/core";
-import {act, Actions, createEffect, ofType} from "@ngrx/effects";
+import {Actions, createEffect, ofType} from "@ngrx/effects";
 import {Router} from "@angular/router";
 import {select, Store} from "@ngrx/store";
 import {PaymentService} from "@app/services/payment.service";
@@ -23,19 +23,16 @@ import {
     findPagedDisbursementsSuccessAction,
     findUndisbursedVouchersAction,
     findUndisbursedVouchersErrorAction,
-    findUndisbursedVouchersSuccessAction, generateDisbursementAction, generateDisbursementsSuccessAction,
+    findUndisbursedVouchersSuccessAction,
+    generateDisbursementAction,
+    generateDisbursementsSuccessAction,
     updateDisbursementItemAction,
     updateDisbursementItemErrorAction,
     updateDisbursementItemSuccessAction,
 } from "@app/payment/disbursements/store/disbursement.action";
 import {TypedAction} from "@ngrx/store/src/models";
-import {DisbursementItem} from "@app/shared/models/disbursement-item.model";
 import {Disbursement} from "@app/shared/models/disbursement.model";
 import {selectDisbursement} from "@app/payment/disbursements/store/disbursement.selector";
-import {
-    startProgramWithdrawalTaskAction,
-    startProgramWithdrawalTaskSuccessAction
-} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {toastErrorAction} from "@app/shared/state/toast.action";
 

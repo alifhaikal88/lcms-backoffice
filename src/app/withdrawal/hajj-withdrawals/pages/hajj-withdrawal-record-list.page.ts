@@ -4,10 +4,7 @@ import {select, Store} from '@ngrx/store';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {Router} from '@angular/router';
-import {
-    HajjWithdrawalRecordSummary,
-    HajjWithdrawalRecordSummaryResult
-} from "@app/shared/models/hajj-withdrawal.model";
+import {HajjWithdrawalRecordSummary, HajjWithdrawalRecordSummaryResult} from "@app/shared/models/hajj-withdrawal.model";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {selectHajjWithdrawalRecordResult} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";

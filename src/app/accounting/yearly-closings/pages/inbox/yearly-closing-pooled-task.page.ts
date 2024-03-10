@@ -19,10 +19,6 @@ import {
     findPooledYearlyClosingsAction
 } from "@app/accounting/yearly-closings/store/yearly-closing.action";
 import {LIMIT} from "@app/app.constants";
-import {
-    countAssignedMonthlyClosingAction,
-    countPooledMonthlyClosingAction
-} from "@app/accounting/monthly-closings/store/monthly-closing.action";
 
 @UntilDestroy()
 @Component({

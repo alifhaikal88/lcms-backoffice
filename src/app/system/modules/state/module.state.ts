@@ -1,9 +1,4 @@
-import {
-    initModuleResult,
-    initModule,
-    Module,
-    ModuleResult, initModules
-} from '@app/shared/models/module.model';
+import {initModule, initModuleResult, initModules, Module, ModuleResult} from '@app/shared/models/module.model';
 
 export interface ModuleState {
     moduleResult: ModuleResult;

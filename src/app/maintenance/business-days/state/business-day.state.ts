@@ -1,8 +1,9 @@
 import {
-    initBusinessDayResult,
-    initBusinessDay,
     BusinessDay,
-    BusinessDayResult, initBusinessDays
+    BusinessDayResult,
+    initBusinessDay,
+    initBusinessDayResult,
+    initBusinessDays
 } from '@app/shared/models/business-day.model';
 
 export interface BusinessDayState {

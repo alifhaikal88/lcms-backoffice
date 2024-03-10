@@ -1,6 +1,8 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
     findContributorAccountByUuidSuccessAction,
+    findContributorAccountMonthlyClosingBalancesSuccessAction,
+    findContributorAccountYearlyClosingBalancesSuccessAction,
     findCurrentContributorAccountEntriesSuccessAction,
     findPagedContributorAccountsSuccessAction,
     findYearlyContributorAccountEntriesSuccessAction,
@@ -25,6 +27,12 @@ const reducer = createReducer(
     }),
     on(findYearlyContributorAccountEntriesSuccessAction, (state, {entries}) => {
         return {...state, yearlyContributorAccountEntries: entries};
+    }),
+    on(findContributorAccountMonthlyClosingBalancesSuccessAction, (state, {balances}) => {
+        return {...state, contributorAccountMonthlyClosingBalances: balances};
+    }),
+    on(findContributorAccountYearlyClosingBalancesSuccessAction, (state, {balances}) => {
+        return {...state, contributorAccountYearlyClosingBalances: balances};
     }),
 );
 

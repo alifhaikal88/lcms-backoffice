@@ -2,7 +2,6 @@ import {Injectable} from '@angular/core';
 import {HttpEvent, HttpHandler, HttpInterceptor, HttpRequest, HttpResponse} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {tap} from 'rxjs/operators';
-import {TOKEN_NAME} from '@app/app.constants';
 import {LoaderService} from '@app/services/loader.service';
 
 @Injectable({providedIn: 'root'})

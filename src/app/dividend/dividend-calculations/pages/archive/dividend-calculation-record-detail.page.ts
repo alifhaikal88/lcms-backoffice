@@ -10,7 +10,9 @@ import {DividendCalculation} from "@app/shared/models/dividend-calculation.model
 import {AppState} from "@app/core/core.state";
 import {selectDividendCalculation} from "@app/dividend/dividend-calculations/store/dividend-calculation.selector";
 import {DividendService} from "@app/services/dividend.service";
-import {findDividendCalculationByReferenceNoAction} from "@app/dividend/dividend-calculations/store/dividend-calculation.action";
+import {
+    findDividendCalculationByReferenceNoAction
+} from "@app/dividend/dividend-calculations/store/dividend-calculation.action";
 
 @UntilDestroy()
 @Component({

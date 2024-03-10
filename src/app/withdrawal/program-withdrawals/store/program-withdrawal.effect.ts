@@ -1,13 +1,11 @@
-import {catchError, concatMap, map, mergeMap, switchMap, tap, withLatestFrom} from 'rxjs/operators';
+import {catchError, concatMap, map, switchMap, withLatestFrom} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {Action, select, Store} from '@ngrx/store';
+import {select, Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {AppState} from '@app/core/core.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {ProgramWithdrawal} from '@app/shared/models/program-withdrawal.model';
-import {
-    selectProgramWithdrawal
-} from '@app/withdrawal/program-withdrawals/store/program-withdrawal.selector';
+import {selectProgramWithdrawal} from '@app/withdrawal/program-withdrawals/store/program-withdrawal.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/state/toast.action';
@@ -15,6 +13,7 @@ import {
     claimProgramWithdrawalTaskAction,
     claimProgramWithdrawalTaskSuccessAction,
     completeProgramWithdrawalTaskAction,
+    completeProgramWithdrawalTaskSuccessAction,
     countAssignedProgramWithdrawalAction,
     countAssignedProgramWithdrawalSuccessAction,
     countPooledProgramWithdrawalAction,
@@ -25,8 +24,6 @@ import {
     findPagedProgramWithdrawalsSuccessAction,
     findPooledProgramWithdrawalsAction,
     findPooledProgramWithdrawalsSuccessAction,
-    findRecordProgramWithdrawalsAction,
-    findRecordProgramWithdrawalsSuccessAction,
     findProgramWithdrawalByReferenceNoAction,
     findProgramWithdrawalByReferenceNoErrorAction,
     findProgramWithdrawalByReferenceNoSuccessAction,
@@ -34,6 +31,17 @@ import {
     findProgramWithdrawalRecordByRecordIdSuccessAction,
     findProgramWithdrawalTaskByTaskIdAction,
     findProgramWithdrawalTaskByTaskIdSuccessAction,
+    findRecordProgramWithdrawalsAction,
+    findRecordProgramWithdrawalsSuccessAction,
+    findTodayWithdrawalBudgetAction,
+    findTodayWithdrawalBudgetSuccessAction,
+    findWithdrawalDocumentsAction,
+    findWithdrawalDocumentsSuccessAction,
+    findWithdrawalTransactionsAction,
+    findWithdrawalTransactionsSuccessAction,
+    pickupWithdrawalDocumentAction,
+    pickupWithdrawalDocumentErrorAction,
+    pickupWithdrawalDocumentSuccessAction,
     releaseProgramWithdrawalTaskAction,
     releaseProgramWithdrawalTaskSuccessAction,
     removeProgramWithdrawalTaskAction,
@@ -42,15 +50,6 @@ import {
     startProgramWithdrawalTaskSuccessAction,
     updateProgramWithdrawalAction,
     updateProgramWithdrawalSuccessAction,
-    findWithdrawalDocumentsAction,
-    findWithdrawalDocumentsSuccessAction,
-    completeProgramWithdrawalTaskSuccessAction,
-    pickupWithdrawalDocumentAction,
-    findWithdrawalTransactionsAction,
-    findWithdrawalTransactionsSuccessAction,
-    pickupWithdrawalDocumentSuccessAction,
-    pickupWithdrawalDocumentErrorAction,
-    findTodayWithdrawalBudgetAction, findTodayWithdrawalBudgetSuccessAction,
 } from '@app/withdrawal/program-withdrawals/store/program-withdrawal.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";

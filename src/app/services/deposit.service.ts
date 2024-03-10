@@ -18,7 +18,8 @@ import {TaskQuerier} from "@app/shared/models/task-querier.model";
 import {
     ContributionVerification,
     ContributionVerificationRecordSummary,
-    ContributionVerificationRecordSummaryResult, ContributionVerificationResult,
+    ContributionVerificationRecordSummaryResult,
+    ContributionVerificationResult,
     ContributionVerificationTaskSummary,
     ContributionVerificationTaskSummaryResult
 } from "@app/shared/models/contribution-verification.model";
@@ -26,7 +27,8 @@ import {ContributionVerificationTaskStarter} from "@app/shared/models/contributi
 import {
     ContributionRejection,
     ContributionRejectionRecordSummary,
-    ContributionRejectionRecordSummaryResult, ContributionRejectionResult,
+    ContributionRejectionRecordSummaryResult,
+    ContributionRejectionResult,
     ContributionRejectionTaskSummary,
     ContributionRejectionTaskSummaryResult
 } from "@app/shared/models/contribution-rejection.model";

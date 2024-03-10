@@ -3,8 +3,11 @@ import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {environment} from "@app/environments/environment";
 import {
-    HajjWithdrawal, HajjWithdrawalRecordSummary,
-    HajjWithdrawalRecordSummaryResult, HajjWithdrawalResult, HajjWithdrawalTaskSummary,
+    HajjWithdrawal,
+    HajjWithdrawalRecordSummary,
+    HajjWithdrawalRecordSummaryResult,
+    HajjWithdrawalResult,
+    HajjWithdrawalTaskSummary,
     HajjWithdrawalTaskSummaryResult
 } from "@app/shared/models/hajj-withdrawal.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
@@ -14,12 +17,14 @@ import {TaskQuerier} from "@app/shared/models/task-querier.model";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {HajjWithdrawalDocument} from "@app/shared/models/hajj-withdrawal-document.model";
 import {
-    ProgramWithdrawal, ProgramWithdrawalRecordSummary,
-    ProgramWithdrawalRecordSummaryResult, ProgramWithdrawalResult, ProgramWithdrawalTaskSummary,
+    ProgramWithdrawal,
+    ProgramWithdrawalRecordSummary,
+    ProgramWithdrawalRecordSummaryResult,
+    ProgramWithdrawalResult,
+    ProgramWithdrawalTaskSummary,
     ProgramWithdrawalTaskSummaryResult
 } from "@app/shared/models/program-withdrawal.model";
 import {ProgramWithdrawalDocument} from "@app/shared/models/program-withdrawal-document.model";
-import {ContributionChannel, ContributionChannelResult} from "@app/shared/models/contribution-channel.model";
 import {Program, ProgramResult} from "@app/shared/models/program.model";
 import {ProgramWithdrawalTaskStarter} from "@app/shared/models/program-withdrawal-task-starter.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";

@@ -1,5 +1,3 @@
-import {ContributionChannelProcessorStatus} from "@app/shared/models/contribution-channel-processor-status.model";
-
 export interface ContributionChannelProcessorResponse {
     batchNo?: string;
     filename?: string;

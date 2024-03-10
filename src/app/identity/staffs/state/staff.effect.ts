@@ -7,6 +7,12 @@ import {IdentityService} from '@app/services/identity.service';
 import {toastErrorAction, toastSuccessAction} from '@app/shared/state/toast.action';
 import {Router} from '@angular/router';
 import {
+    activateStaffAction,
+    activateStaffErrorAction,
+    activateStaffSuccessAction,
+    deactivateStaffAction,
+    deactivateStaffErrorAction,
+    deactivateStaffSuccessAction,
     findPagedStaffAction,
     findPagedStaffErrorAction,
     findPagedStaffSuccessAction,
@@ -19,22 +25,18 @@ import {
     findStaffsAction,
     findStaffsSuccessAction,
     navigateToStaffListAction,
+    registerStaffAction,
+    registerStaffErrorAction,
+    registerStaffSuccessAction,
     removeStaffAction,
     removeStaffErrorAction,
     removeStaffSuccessAction,
     resetPasswordStaffAction,
     resetPasswordStaffErrorAction,
     resetPasswordStaffSuccessAction,
-    registerStaffAction,
-    registerStaffErrorAction,
-    registerStaffSuccessAction,
     updateStaffAction,
     updateStaffErrorAction,
-    updateStaffSuccessAction,
-    activateStaffSuccessAction,
-    activateStaffAction,
-    activateStaffErrorAction,
-    deactivateStaffSuccessAction, deactivateStaffErrorAction, deactivateStaffAction
+    updateStaffSuccessAction
 } from '@app/identity/staffs/state/staff.action';
 import {selectStaffDetail} from "@app/identity/staffs/state/staff.selector";
 import {TypedAction} from "@ngrx/store/src/models";

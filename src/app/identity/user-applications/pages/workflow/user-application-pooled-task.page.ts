@@ -11,7 +11,7 @@ import {
 } from '@app/identity/user-applications/store/user-application.selector';
 import {LIMIT} from '@app/app.constants';
 import {UserApplicationTaskSummaryResult} from '@app/shared/models/user-application.model';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {
     countPooledUserApplicationAction,
     findPooledUserApplicationsAction

@@ -30,7 +30,6 @@ import {ReferralRecordDetailPage} from "@app/payment/referrals/pages/archive/ref
 import {ReferralTypeSelect} from "@app/payment/referrals/components/referral-type.select";
 import {ReferralRegisterPage} from "@app/payment/referrals/pages/workflow/referral-register.page";
 import {ReferralRecipientEditorDialog} from "@app/payment/referrals/components/referral-recipient-editor.dialog";
-import {ReferralType} from "@app/shared/models/referral-type.enum";
 import {ReferralTypePipe} from "@app/shared/pipes/referral-type.pipe";
 import {ReferralEffects} from "@app/payment/referrals/store/referral.effect";
 import {PaymentMethodPipe} from "@app/shared/pipes/payment-method.pipe";

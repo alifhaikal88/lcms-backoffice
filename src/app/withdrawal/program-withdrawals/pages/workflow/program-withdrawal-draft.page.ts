@@ -3,19 +3,18 @@ import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {ProgramWithdrawalPage} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal.page";
 import {
-    ProgramWithdrawalPage
-} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal.page";
-import {
-    completeProgramWithdrawalTaskAction, findTodayWithdrawalBudgetAction,
+    completeProgramWithdrawalTaskAction,
+    findTodayWithdrawalBudgetAction,
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
-    pickupWithdrawalDocumentAction
-    ,
+    pickupWithdrawalDocumentAction,
     removeProgramWithdrawalTaskAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {
-    selectProgramWithdrawal, selectProgramWithdrawalBudget,
+    selectProgramWithdrawal,
+    selectProgramWithdrawalBudget,
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 

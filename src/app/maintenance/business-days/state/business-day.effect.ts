@@ -1,13 +1,14 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {catchError, concatMap, map, mergeMap, switchMap, tap, withLatestFrom} from 'rxjs/operators';
+import {catchError, map, mergeMap, switchMap, withLatestFrom} from 'rxjs/operators';
 import {select, Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {toastErrorAction, toastSuccessAction} from '@app/shared/state/toast.action';
 import {MaintenanceService} from '@app/services/maintenance.service';
 import {
     findBusinessDayByUuidAction,
-    findBusinessDayByUuidErrorAction, findBusinessDayByUuidSuccessAction,
+    findBusinessDayByUuidErrorAction,
+    findBusinessDayByUuidSuccessAction,
     findBusinessDaysAction,
     findBusinessDaysErrorAction,
     findBusinessDaysSuccessAction,
@@ -16,11 +17,7 @@ import {
     updateBusinessDaySuccessAction
 } from './business-day.action';
 import {Router} from "@angular/router";
-import {selectContribution} from "@app/deposit/contributions/state/contribution.selector";
-import {TypedAction} from "@ngrx/store/src/models";
-import {Contribution} from "@app/shared/models/contribution.model";
-import {findContributionByIdAction} from "@app/deposit/contributions/state/contribution.action";
-import {selectDay, selectMonth, selectYear} from "@app/maintenance/business-days/state/business-day.selector";
+import {selectMonth, selectYear} from "@app/maintenance/business-days/state/business-day.selector";
 import {BusinessDay} from "@app/shared/models/business-day.model";
 
 @Injectable()

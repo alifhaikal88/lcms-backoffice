@@ -1,7 +1,5 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {
-    initUserApplicationTaskSummary,
-} from '@app/shared/models/user-application.model';
+import {initUserApplicationTaskSummary,} from '@app/shared/models/user-application.model';
 import {
     countAssignedUserApplicationSuccessAction,
     countPooledUserApplicationSuccessAction,
@@ -14,10 +12,7 @@ import {
     loadUserApplicationAction,
     newUserApplicationTaskAction
 } from '@app/identity/user-applications/store/user-application.action';
-import {
-    initState,
-    UserApplicationState
-} from '@app/identity/user-applications/store/user-application.state';
+import {initState, UserApplicationState} from '@app/identity/user-applications/store/user-application.state';
 
 
 const reducer = createReducer(

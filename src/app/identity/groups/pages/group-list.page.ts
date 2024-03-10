@@ -5,11 +5,7 @@ import {Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Group, GroupResult} from '@app/shared/models/group.model';
 import {selectGroupResult} from '@app/identity/groups/state/group.selector';
-import {
-    findPagedGroupsAction,
-    removeGroupAction,
-    updateGroupAction
-} from '@app/identity/groups/state/group.action';
+import {findPagedGroupsAction, removeGroupAction, updateGroupAction} from '@app/identity/groups/state/group.action';
 import {LIMIT} from '@app/app.constants';
 import {GroupRegisterer} from "@app/shared/models/group-registerer.model";
 

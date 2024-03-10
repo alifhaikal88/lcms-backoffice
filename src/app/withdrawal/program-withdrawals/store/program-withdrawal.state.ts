@@ -1,7 +1,9 @@
 import {
     initProgramWithdrawal,
-    initProgramWithdrawalRecordResult, initProgramWithdrawalResult,
-    initProgramWithdrawalTaskResult, initProgramWithdrawalTaskSummary,
+    initProgramWithdrawalRecordResult,
+    initProgramWithdrawalResult,
+    initProgramWithdrawalTaskResult,
+    initProgramWithdrawalTaskSummary,
     ProgramWithdrawal,
     ProgramWithdrawalRecordSummaryResult,
     ProgramWithdrawalResult,

@@ -1,23 +1,18 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {
-    initHajjWithdrawalTaskSummary,
-} from '@app/shared/models/hajj-withdrawal.model';
+import {initHajjWithdrawalTaskSummary,} from '@app/shared/models/hajj-withdrawal.model';
 import {
     countAssignedHajjWithdrawalSuccessAction,
     countPooledHajjWithdrawalSuccessAction,
     findAssignedHajjWithdrawalsSuccessAction,
+    findHajjWithdrawalByReferenceNoSuccessAction,
+    findHajjWithdrawalTaskByTaskIdSuccessAction,
     findPagedHajjWithdrawalsSuccessAction,
     findPooledHajjWithdrawalsSuccessAction,
     findRecordHajjWithdrawalsSuccessAction,
-    findHajjWithdrawalByReferenceNoSuccessAction,
-    findHajjWithdrawalTaskByTaskIdSuccessAction,
     loadHajjWithdrawalAction,
     newHajjWithdrawalTaskAction
 } from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
-import {
-    initState,
-    HajjWithdrawalState
-} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.state';
+import {HajjWithdrawalState, initState} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.state';
 
 
 const reducer = createReducer(

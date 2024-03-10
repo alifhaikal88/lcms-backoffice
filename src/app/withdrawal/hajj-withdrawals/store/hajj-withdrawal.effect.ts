@@ -1,13 +1,11 @@
-import {catchError, concatMap, map, mergeMap, switchMap, tap, withLatestFrom} from 'rxjs/operators';
+import {catchError, concatMap, map, switchMap, withLatestFrom} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {Action, select, Store} from '@ngrx/store';
+import {select, Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {AppState} from '@app/core/core.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {HajjWithdrawal} from '@app/shared/models/hajj-withdrawal.model';
-import {
-    selectHajjWithdrawal
-} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector';
+import {selectHajjWithdrawal} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/state/toast.action';
@@ -15,25 +13,28 @@ import {
     claimHajjWithdrawalTaskAction,
     claimHajjWithdrawalTaskSuccessAction,
     completeHajjWithdrawalTaskAction,
+    completeHajjWithdrawalTaskSuccessAction,
     countAssignedHajjWithdrawalAction,
     countAssignedHajjWithdrawalSuccessAction,
     countPooledHajjWithdrawalAction,
     countPooledHajjWithdrawalSuccessAction,
     findAssignedHajjWithdrawalsAction,
     findAssignedHajjWithdrawalsSuccessAction,
+    findHajjWithdrawalByReferenceNoAction,
+    findHajjWithdrawalByReferenceNoErrorAction,
+    findHajjWithdrawalByReferenceNoSuccessAction,
+    findHajjWithdrawalDocumentsAction,
+    findHajjWithdrawalDocumentsSuccessAction,
+    findHajjWithdrawalRecordByRecordIdAction,
+    findHajjWithdrawalRecordByRecordIdSuccessAction,
+    findHajjWithdrawalTaskByTaskIdAction,
+    findHajjWithdrawalTaskByTaskIdSuccessAction,
     findPagedHajjWithdrawalsAction,
     findPagedHajjWithdrawalsSuccessAction,
     findPooledHajjWithdrawalsAction,
     findPooledHajjWithdrawalsSuccessAction,
     findRecordHajjWithdrawalsAction,
     findRecordHajjWithdrawalsSuccessAction,
-    findHajjWithdrawalByReferenceNoAction,
-    findHajjWithdrawalByReferenceNoErrorAction,
-    findHajjWithdrawalByReferenceNoSuccessAction,
-    findHajjWithdrawalRecordByRecordIdAction,
-    findHajjWithdrawalRecordByRecordIdSuccessAction,
-    findHajjWithdrawalTaskByTaskIdAction,
-    findHajjWithdrawalTaskByTaskIdSuccessAction,
     releaseHajjWithdrawalTaskAction,
     releaseHajjWithdrawalTaskSuccessAction,
     removeHajjWithdrawalTaskAction,
@@ -42,11 +43,9 @@ import {
     startHajjWithdrawalTaskSuccessAction,
     updateHajjWithdrawalAction,
     updateHajjWithdrawalSuccessAction,
-    findHajjWithdrawalDocumentsAction,
-    findHajjWithdrawalDocumentsSuccessAction,
     uploadHajjWithdrawalDocumentAction,
+    uploadHajjWithdrawalDocumentErrorAction,
     uploadHajjWithdrawalDocumentSuccessAction,
-    uploadHajjWithdrawalDocumentErrorAction, completeHajjWithdrawalTaskSuccessAction,
 } from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";

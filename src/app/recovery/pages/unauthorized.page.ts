@@ -1,9 +1,8 @@
-import {Component, EventEmitter, OnInit, Output} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {FormBuilder} from '@angular/forms';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {Router} from '@angular/router';
-import {passwordRecoveryAction} from '@app/recovery/store/recovery.action';
 
 @UntilDestroy()
 @Component({

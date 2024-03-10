@@ -1,19 +1,9 @@
-import {
-    Component,
-    EventEmitter,
-    Input,
-    OnChanges,
-    OnDestroy,
-    OnInit,
-    Output,
-    SimpleChange,
-    ViewChild
-} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
 import {AppState} from '@app/core/core.state';
-import {select, Store} from '@ngrx/store';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {Store} from '@ngrx/store';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {PasswordResetter} from "@app/shared/models/password-resetter.model";
 import {passwordMatchValidator} from '@app/shared/validators/password-match.validator';
 

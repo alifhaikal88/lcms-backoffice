@@ -1,25 +1,20 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
-import {LIMIT} from '@app/app.constants';
 import {Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {ConfirmationService, MenuItem} from 'primeng/api';
-import {DisbursementResult} from "@app/shared/models/disbursement.model";
+import {selectUndisbursedVouchers} from "@app/payment/disbursements/store/disbursement.selector";
 import {
-    selectDisbursementResult,
-    selectUndisbursedVouchers
-} from "@app/payment/disbursements/store/disbursement.selector";
-import {
-    findUndisbursedVouchersAction, generateDisbursementAction
+    findUndisbursedVouchersAction,
+    generateDisbursementAction
 } from "@app/payment/disbursements/store/disbursement.action";
 import {PaymentMethod} from "@app/shared/models/payment-method.enum";
 import {VoucherType} from "@app/shared/models/voucher-type.enum";
 import {Voucher} from "@app/shared/models/voucher.model";
 import {take} from "rxjs/operators";
 import {toastErrorWithSummaryAction} from "@app/shared/state/toast.action";
-import {PaymentModule} from "@app/payment/payment.module";
 
 @UntilDestroy()
 @Component({

@@ -1,8 +1,9 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {ContributorState, initState} from "@app/registry/contributors/state/contributor.state";
 import {
-    findContributionsAction, findContributionsSuccessAction,
-    findContributorAccountsSuccessAction, findContributorAuditsSuccessAction,
+    findContributionsSuccessAction,
+    findContributorAccountsSuccessAction,
+    findContributorAuditsSuccessAction,
     findContributorBeneficiariesSuccessAction,
     findContributorByIdSuccessAction,
     findContributorByUuidSuccessAction,

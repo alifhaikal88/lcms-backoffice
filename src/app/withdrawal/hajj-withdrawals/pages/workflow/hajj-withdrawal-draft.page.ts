@@ -7,9 +7,7 @@ import {
 import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
-import {
-    selectHajjWithdrawal,
-} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector';
+import {selectHajjWithdrawal,} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector';
 import {untilDestroyed} from '@ngneat/until-destroy';
 
 @Component({

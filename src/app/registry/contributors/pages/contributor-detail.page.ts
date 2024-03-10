@@ -8,11 +8,13 @@ import {Contributor} from '@app/shared/models/contributor.model';
 import {
     selectContributions,
     selectContributor,
-    selectContributorAccounts, selectContributorAudits,
+    selectContributorAccounts,
+    selectContributorAudits,
 } from '@app/registry/contributors/state/contributor.selector';
 import {
     findContributionsAction,
-    findContributorAccountsAction, findContributorAuditsAction,
+    findContributorAccountsAction,
+    findContributorAuditsAction,
     findContributorByUuidAction,
     updateContributorAction
 } from '@app/registry/contributors/state/contributor.action';
@@ -21,7 +23,6 @@ import {filter} from 'rxjs/operators';
 import {ContextMenu} from 'primeng/contextmenu';
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {Contribution} from "@app/shared/models/contribution.model";
-import {selectContribution} from "@app/deposit/contributions/state/contribution.selector";
 import {ContributorAudit} from "@app/shared/models/contributor-audit.model";
 
 @UntilDestroy()

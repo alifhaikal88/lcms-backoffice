@@ -1,5 +1,4 @@
 import {NgModule} from '@angular/core';
-import {RouterModule} from '@angular/router';
 
 import {AppLayoutComponent} from './app.layout.component';
 import {AppBreadcrumbComponent} from './app.breadcrumb.component';

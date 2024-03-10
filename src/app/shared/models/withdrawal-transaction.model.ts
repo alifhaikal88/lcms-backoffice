@@ -1,5 +1,3 @@
-import {ContributionCode} from "@app/shared/models/contribution-code.model";
-import {Contributor} from "@app/shared/models/contributor.model";
 import {MetaObject} from "@app/shared/models/meta-object.model";
 import {AccountCode} from "@app/shared/models/account-code.model";
 

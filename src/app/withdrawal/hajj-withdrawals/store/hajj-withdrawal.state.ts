@@ -1,12 +1,14 @@
 import {
-    initHajjWithdrawal,
-    initHajjWithdrawalRecordResult, initHajjWithdrawalResult,
-    initHajjWithdrawalTaskResult, initHajjWithdrawalTaskSummary,
     HajjWithdrawal,
     HajjWithdrawalRecordSummaryResult,
     HajjWithdrawalResult,
     HajjWithdrawalTaskSummary,
-    HajjWithdrawalTaskSummaryResult
+    HajjWithdrawalTaskSummaryResult,
+    initHajjWithdrawal,
+    initHajjWithdrawalRecordResult,
+    initHajjWithdrawalResult,
+    initHajjWithdrawalTaskResult,
+    initHajjWithdrawalTaskSummary
 } from '@app/shared/models/hajj-withdrawal.model';
 
 export interface HajjWithdrawalState {

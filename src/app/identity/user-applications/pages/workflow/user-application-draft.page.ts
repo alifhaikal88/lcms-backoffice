@@ -7,9 +7,7 @@ import {
 import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
-import {
-    selectUserApplication,
-} from '@app/identity/user-applications/store/user-application.selector';
+import {selectUserApplication,} from '@app/identity/user-applications/store/user-application.selector';
 import {untilDestroyed} from '@ngneat/until-destroy';
 
 @Component({

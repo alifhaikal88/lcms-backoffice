@@ -83,7 +83,6 @@ import {
     ProgramWithdrawalDocumentTable
 } from "@app/withdrawal/program-withdrawals/components/program-withdrawal-document.table";
 import {WithdrawalSourcePipe} from "@app/shared/pipes/withdrawal-source.pipe";
-import {WithdrawalSource} from "@app/shared/models/withdrawal-source.enum";
 import {WithdrawalSourceSelect} from "@app/withdrawal/withdrawals/components/withdrawal-source.select";
 
 @NgModule({

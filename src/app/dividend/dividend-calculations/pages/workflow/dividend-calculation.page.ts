@@ -10,7 +10,8 @@ import {DividendCalculation, DividendCalculationTaskSummary} from '@app/shared/m
 import {DividendService} from '@app/services/dividend.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {
-    completeDividendCalculationTaskAction, removeDividendCalculationTaskAction,
+    completeDividendCalculationTaskAction,
+    removeDividendCalculationTaskAction,
     updateDividendCalculationAction,
 } from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
 import {DividendCalculationOption} from "@app/shared/models/dividend-calculation-option.model";

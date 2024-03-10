@@ -1,7 +1,7 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {Injectable} from '@angular/core';
 
-import { Product } from 'src/app/demo/api/product';
+import {Product} from 'src/app/demo/api/product';
 
 @Injectable({
     providedIn: 'root',

@@ -1,4 +1,4 @@
-import {Action, createAction, props} from '@ngrx/store';
+import {createAction, props} from '@ngrx/store';
 import {Principal} from "@app/shared/models/principal.model";
 import {GrantedModule} from "@app/shared/models/granted-module.model";
 import {ApplicationError} from "@app/shared/models/application-error.model";

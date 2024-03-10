@@ -1,7 +1,7 @@
 import {
+    initStateCode,
     initStateCodeResult,
     initStateCodes,
-    initStateCode,
     StateCode,
     StateCodeResult
 } from '@app/shared/models/state-code.model';

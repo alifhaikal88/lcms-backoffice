@@ -5,9 +5,7 @@ import {Observable} from 'rxjs';
 import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
 import {ProgramWithdrawalTaskSummary} from "@app/shared/models/program-withdrawal.model";
-import {
-    selectProgramWithdrawalTask
-} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
+import {selectProgramWithdrawalTask} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 import {
     findProgramWithdrawalTaskByTaskIdAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
