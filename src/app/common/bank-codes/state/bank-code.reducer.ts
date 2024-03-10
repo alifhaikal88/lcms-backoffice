@@ -1,8 +1,7 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
     findBankCodeByCodeSuccessAction,
-    findBankCodesSuccessAction,
-    findPagedBankCodesSuccessAction
+    findPagedBankCodesSuccessAction, lookupBankCodesSuccessAction
 } from '@app/common/bank-codes/state/bank-code.action';
 import {BankCodeState, initState} from '@app/common/bank-codes/state/bank-code.state';
 
@@ -15,8 +14,8 @@ const reducer = createReducer(
     on(findBankCodeByCodeSuccessAction, (state, bankCode) => {
         return {...state, bankCode};
     }),
-    on(findBankCodesSuccessAction, (state, {bankCodes}) => {
-        return {...state, bankCodes};
+    on(lookupBankCodesSuccessAction, (state, {choices}) => {
+        return {...state, bankCodeChoices: choices};
     }),
 );
 

@@ -114,6 +114,9 @@ import {ContributionRevisionTypePipe} from "@app/shared/pipes/contribution-revis
 import {ConvertToKilobytePipe} from "@app/shared/pipes/convert-to-kilobyte.pipe";
 import {WithdrawalSourcePipe} from "@app/shared/pipes/withdrawal-source.pipe";
 import {ContributorAccountAllocationPipe} from "@app/shared/pipes/contributor-account-allocation.pipe";
+import {ReferralTypePipe} from "@app/shared/pipes/referral-type.pipe";
+import {PaymentMethodPipe} from "@app/shared/pipes/payment-method.pipe";
+import {PaymentMethodSelect} from "@app/shared/components/payment-method.select";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -221,6 +224,7 @@ const CUSTOM_PIPES: Pipe[] = [
     GenderPipe,
     ReligionPipe,
     NationalityPipe,
+    PaymentMethodPipe,
     ContributorStatusPipe,
     MilitaryServicePipe,
     ContributorAccountStatusPipe,
@@ -233,6 +237,7 @@ const CUSTOM_PIPES: Pipe[] = [
     ContributorRevisionActionPipe,
     BusinessDayTypePipePipe,
     WithdrawalSourcePipe,
+    ReferralTypePipe,
     EventTypePipe,
     ConvertToKilobytePipe,
 ];
@@ -241,6 +246,7 @@ const SHARED_COMPONENTS: any[] = [
     AboutDialog,
     YearSelect,
     MonthSelect,
+    PaymentMethodSelect,
 ];
 
 @NgModule({

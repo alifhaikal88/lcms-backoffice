@@ -12,6 +12,18 @@ import {map} from "rxjs/operators";
 import {DisbursementStatus} from "@app/shared/models/disbursement-status.enum";
 import {VoucherType} from "@app/shared/models/voucher-type.enum";
 import {DisbursementGenerator} from "@app/shared/models/disbursement-generator.model";
+import {FlowState} from "@app/shared/models/flow-state.enum";
+import {TaskRemover} from "@app/shared/models/task-remover.model";
+import {TaskQuerier} from "@app/shared/models/task-querier.model";
+import {
+    Referral, ReferralRecordSummary,
+    ReferralRecordSummaryResult, ReferralResult,
+    ReferralTaskSummary,
+    ReferralTaskSummaryResult
+} from "@app/shared/models/referral.model";
+import {ReferralTaskStarter} from "@app/shared/models/referral-task-starter.model";
+import {ReferralRecipient} from "@app/shared/models/referral-recipient.model";
+import {ReferralRecipientTransaction} from "@app/shared/models/referral-recipient-transaction.model";
 
 @Injectable()
 export class PaymentService {
@@ -20,6 +32,144 @@ export class PaymentService {
 
     constructor(public http: HttpClient) {
     }
+
+
+    // =================================================================================================================
+    // REFERRAL
+    // =================================================================================================================
+
+    findReferralByReferenceNo(referenceNo: string): Observable<Referral> {
+        const url = `${this.ENDPOINT_API}/referrals/${referenceNo}`;
+        return this.http.get<Referral>(url);
+    }
+
+    findAssignedReferrals(filter: string, page: number): Observable<ReferralTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/referrals/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ReferralTaskSummaryResult>(url);
+    }
+
+    findPooledReferrals(filter: string, page: number): Observable<ReferralTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/referrals/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ReferralTaskSummaryResult>(url);
+    }
+
+    findRecordReferrals(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<ReferralRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/referrals/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<ReferralRecordSummaryResult>(url);
+    }
+
+    findReferralTaskByTaskId(taskId: string): Observable<ReferralTaskSummary> {
+        const url = `${this.ENDPOINT_API}/referrals/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<ReferralTaskSummary>(url);
+    }
+
+    findReferralRecordByRecordId(recordId: string): Observable<ReferralRecordSummary> {
+        return this.http.get<ReferralRecordSummary>(
+            this.ENDPOINT_API + '/referrals/view-record/' + recordId
+        );
+    }
+
+    findPagedReferrals(filter: string, page: number): Observable<ReferralResult> {
+        const url = `${this.ENDPOINT_API}/referrals/referrals?filter=${filter}&page=${page}`;
+        return this.http.get<ReferralResult>(url);
+    }
+
+    startReferralTask(drafter: ReferralTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/referrals/start-task`;
+        return this.http.post<ApplicationSuccess>(url, drafter);
+    }
+
+    completeReferralTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/referrals/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseReferralTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/referrals/release-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    claimReferralTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/referrals/claim-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    removeReferralTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/referrals/remove-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, remover);
+    }
+
+    updateReferral(referral: Referral): Observable<Referral> {
+        const url = `${this.ENDPOINT_API}/referrals/${referral.uuid}`;
+        return this.http.put<Referral>(url, referral);
+    }
+
+    queryReferralTask(taskId: string, task: TaskQuerier): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/referrals/query/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
+    }
+
+    countAssignedReferralTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/referrals/count-assigned-task`;
+        return this.http.get<number>(url);
+    }
+
+    countPooledReferralTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/referrals/count-pooled-task`;
+        return this.http.get<number>(url);
+    }
+
+    // recipients
+    findReferralRecipients(referral: Referral): Observable<ReferralRecipient[]> {
+        const url = `${this.ENDPOINT_API}/referrals/${referral.uuid}/referral-recipients`;
+        return this.http.get<ReferralRecipient[]>(url);
+    }
+
+    addReferralRecipient(referral: Referral, recipient: ReferralRecipient): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/referrals/${referral.uuid}/referral-recipients`;
+        return this.http.post<ApplicationSuccess>(url, recipient);
+    }
+
+    updateReferralRecipient(referral: Referral, recipient: ReferralRecipient): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/referrals/${referral.uuid}/referral-recipients/${recipient.id}`;
+        return this.http.put<ApplicationSuccess>(url, recipient);
+    }
+
+    deleteReferralRecipient(referral: Referral, recipient: ReferralRecipient): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/referrals/${referral.uuid}/referral-recipients/${recipient.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // recipients
+    findReferralRecipientTransactions(referral: Referral, recipient: ReferralRecipient): Observable<ReferralRecipientTransaction[]> {
+        const url = `${this.ENDPOINT_API}/referrals/${referral.uuid}/referral-recipients`;
+        return this.http.get<ReferralRecipientTransaction[]>(url);
+    }
+
+    addReferralRecipientTransaction(referral: Referral, recipient: ReferralRecipient, transaction: ReferralRecipientTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/referrals/${referral.uuid}/referral-recipients`;
+        return this.http.post<ApplicationSuccess>(url, recipient);
+    }
+
+    updateReferralRecipientTransaction(referral: Referral, recipient: ReferralRecipient, transaction: ReferralRecipientTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/referrals/${referral.uuid}/referral-recipients/${recipient.id}`;
+        return this.http.put<ApplicationSuccess>(url, recipient);
+    }
+
+    deleteReferralRecipientTransaction(referral: Referral, recipient: ReferralRecipient, transaction: ReferralRecipientTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/referrals/${referral.uuid}/referral-recipients/${recipient.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
 
     // ============================================================================================
     // VOUCHER

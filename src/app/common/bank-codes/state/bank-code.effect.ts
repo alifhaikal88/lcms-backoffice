@@ -9,9 +9,9 @@ import {
     findBankCodeByCodeAction,
     findBankCodeByCodeErrorAction,
     findBankCodeByCodeSuccessAction,
-    findBankCodesAction,
-    findBankCodesErrorAction,
-    findBankCodesSuccessAction,
+    lookupBankCodesAction,
+    lookupBankCodesErrorAction,
+    lookupBankCodesSuccessAction,
     findPagedBankCodesAction,
     findPagedBankCodesErrorAction,
     findPagedBankCodesSuccessAction,
@@ -48,23 +48,25 @@ export class BankCodeEffects {
             )
         ));
 
-    findBankCode$ = createEffect(() =>
+
+    lookupBankCodes$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(lookupBankCodesAction),
+            switchMap(action => this.commonService.lookupBankCodes(action.filter)
+                .pipe(
+                    map((choices) => lookupBankCodesSuccessAction({choices: choices})),
+                    catchError(error => of(lookupBankCodesErrorAction(error))))),
+        ));
+
+    findBankCodeByCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findBankCodeByCodeAction),
-            switchMap(action => this.commonService.findBankCodeById(action.id)
+            switchMap(action => this.commonService.findBankCodeByCode(action.code)
                 .pipe(
                     map((result) => findBankCodeByCodeSuccessAction(result)),
                     catchError(error => of(findBankCodeByCodeErrorAction(error))))),
         ));
 
-    findBankCodes$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findBankCodesAction),
-            switchMap(action => this.commonService.findBankCodes(action.filter)
-                .pipe(
-                    map((bankCodes) => findBankCodesSuccessAction({bankCodes})),
-                    catchError(error => of(findBankCodesErrorAction(error))))),
-        ));
 
     saveBankCode$ = createEffect(() =>
         this.action$.pipe(

@@ -6,9 +6,9 @@ import {BankCode, BankCodeResult} from '@app/shared/models/bank-code.model';
 export const FIND_PAGED_BANK_CODES = '[BankCode] Find Paged Bank Codes';
 export const FIND_PAGED_BANK_CODES_SUCCESS = '[BankCode] Find Paged Bank Codes Success';
 export const FIND_PAGED_BANK_CODES_ERROR = '[BankCode] Find Paged Bank Codes Error';
-export const FIND_BANK_CODES = '[BankCode] Find Bank Codes';
-export const FIND_BANK_CODES_SUCCESS = '[BankCode] Find Bank Codes Success';
-export const FIND_BANK_CODES_ERROR = '[BankCode] Find Bank Codes Error';
+export const LOOKUP_BANK_CODES = '[BankCode] Lookup Bank Codes';
+export const LOOKUP_BANK_CODES_SUCCESS = '[BankCode] Lookup Bank Codes Success';
+export const LOOKUP_BANK_CODES_ERROR = '[BankCode] Lookup Bank Codes Error';
 export const FIND_BANK_CODE_BY_CODE = '[BankCode] Find Bank Code By Code';
 export const FIND_BANK_CODE_BY_CODE_SUCCESS = '[BankCode] Find Bank Code By Code Success';
 export const FIND_BANK_CODE_BY_CODE_ERROR = '[BankCode] Find Bank Code By Code Error';
@@ -36,21 +36,21 @@ export const findPagedBankCodesErrorAction = createAction(
     props<ApplicationError>());
 
 
-export const findBankCodesAction = createAction(
-    FIND_BANK_CODES,
+export const lookupBankCodesAction = createAction(
+    LOOKUP_BANK_CODES,
     props<{ filter: string }>());
 
-export const findBankCodesSuccessAction = createAction(
-    FIND_BANK_CODES_SUCCESS,
-    props<{ bankCodes: BankCode[] }>());
+export const lookupBankCodesSuccessAction = createAction(
+    LOOKUP_BANK_CODES_SUCCESS,
+    props<{ choices: BankCode[] }>());
 
-export const findBankCodesErrorAction = createAction(
-    FIND_BANK_CODES_ERROR,
+export const lookupBankCodesErrorAction = createAction(
+    LOOKUP_BANK_CODES_ERROR,
     props<ApplicationError>());
 
 export const findBankCodeByCodeAction = createAction(
     FIND_BANK_CODE_BY_CODE,
-    props<{ id: number }>());
+    props<{ code: string }>());
 
 export const findBankCodeByCodeSuccessAction = createAction(
     FIND_BANK_CODE_BY_CODE_SUCCESS,

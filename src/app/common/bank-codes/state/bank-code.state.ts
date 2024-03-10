@@ -8,12 +8,12 @@ import {
 
 export interface BankCodeState {
     bankCodeResult: BankCodeResult;
-    bankCodes: BankCode[];
+    bankCodeChoices: BankCode[];
     bankCode: BankCode;
 }
 
 export const initState: BankCodeState = {
     bankCode: initBankCode,
-    bankCodes: initBankCodes,
+    bankCodeChoices: initBankCodes,
     bankCodeResult: initBankCodeResult,
 };

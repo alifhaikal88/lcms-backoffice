@@ -163,6 +163,11 @@ export class AppMenuComponent implements OnInit {
                 icon: 'pi pi-fw pi-check-square',
                 items: [
                     {
+                        label: 'Referral',
+                        icon: 'pi pi-fw pi-folder',
+                        routerLink: ['/payment/referrals/inbox/assigned']
+                    },
+                    {
                         label: 'Voucher',
                         icon: 'pi pi-fw pi-folder',
                         routerLink: ['/payment/vouchers']

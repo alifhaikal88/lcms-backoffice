@@ -15,9 +15,9 @@ import {ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR} from '@angular/for
 import {Dialog} from 'primeng/dialog';
 import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
-import {selectBankCodes} from '@app/common/bank-codes/state/bank-code.selector';
-import {findPagedBankCodesAction} from '@app/common/bank-codes/state/bank-code.action';
+import {findPagedBankCodesAction, lookupBankCodesAction} from '@app/common/bank-codes/state/bank-code.action';
 import {BankCode} from '@app/shared/models/bank-code.model';
+import {selectBankCodeChoices} from "@app/common/bank-codes/state/bank-code.selector";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
@@ -50,16 +50,15 @@ export class BankCodeLookup implements ControlValueAccessor, OnInit, OnChanges, 
     ];
 
     constructor(private store: Store<any>) {
-        this.bankCodes$ = this.store.pipe(select(selectBankCodes));
+        this.bankCodes$ = this.store.pipe(select(selectBankCodeChoices));
     }
 
     ngOnChanges(changes: SimpleChanges) {
     }
 
     ngOnInit() {
-        this.store.dispatch(findPagedBankCodesAction({
+        this.store.dispatch(lookupBankCodesAction({
             filter: this.filterCtl.value,
-            page: 1,
         }));
         this.focusOnInput();
     }

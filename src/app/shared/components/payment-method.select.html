@@ -1,0 +1,10 @@
+<span class="md-inputfield">
+    <p-dropdown (ngModelChange)="writeValue($event)"
+                [ngModel]="option"
+                [options]="options"
+                [placeholder]="'Select method'"
+                [showClear]="true"
+                id="paymentMethod">
+    </p-dropdown>
+    <label [hidden]="hideFloatLabel" for="paymentMethod">Payment Method</label>
+</span>

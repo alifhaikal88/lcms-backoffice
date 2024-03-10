@@ -136,18 +136,13 @@ export class CommonService {
         return this.http.get<BankCodeResult>(url);
     }
 
-    findBankCodeById(id: number): Observable<BankCode> {
-        const url = `${this.ENDPOINT_API}/bank-codes/${id}`;
-        return this.http.get<BankCode>(url);
-    }
-
     findBankCodeByCode(code: string): Observable<BankCode> {
         const url = `${this.ENDPOINT_API}/bank-codes/${code}`;
         return this.http.get<BankCode>(url);
     }
 
-    findBankCodes(filter: string): Observable<BankCode[]> {
-        const url = `${this.ENDPOINT_API}/bank-codes?filter=${filter}`;
+    lookupBankCodes(filter: string): Observable<BankCode[]> {
+        const url = `${this.ENDPOINT_API}/bank-codes/lookup?filter=${filter}`;
         return this.http.get<BankCode[]>(url);
     }
 
