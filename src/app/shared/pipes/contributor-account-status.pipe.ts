@@ -14,7 +14,7 @@ export class ContributorAccountStatusPipe implements PipeTransform {
                 return 'Opened';
             }
             case ContributorAccountStatus[ContributorAccountStatus.SUSPENDED] : {
-                return 'Opened';
+                return 'Suspended';
             }
             case ContributorAccountStatus[ContributorAccountStatus.STOPPED] : {
                 return 'Stopped';

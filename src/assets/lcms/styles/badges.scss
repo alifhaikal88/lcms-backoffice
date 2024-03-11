@@ -184,7 +184,31 @@
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
-    // status - todo
+    // status
+    &.status-opened {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    &.status-suspended {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    &.status-stopped {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    &.status-dormant {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    &.status-gazetted {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+    &.status-closed {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
     // allocation
     &.allocation-account_0 {
         background: var(--yellow-200);
@@ -212,7 +236,25 @@
     &.type-compulsory {
         color: var(--yellow-500);
     }
-    // status - todo
+    // status
+    &.status-opened {
+        color: var(--yellow-500);
+    }
+    &.status-suspended {
+        color: var(--yellow-500);
+    }
+    &.status-stopped {
+        color: var(--yellow-500);
+    }
+    &.status-dormant {
+        color: var(--yellow-500);
+    }
+    &.status-gazetted {
+        color: var(--yellow-500);
+    }
+    &.status-closed {
+        color: var(--yellow-500);
+    }
     // allocation
     &.allocation-account_0 {
         color: var(--yellow-500);

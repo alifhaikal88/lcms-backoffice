@@ -47,7 +47,9 @@
                             {{ rowData?.endDate }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.accountStatus }}
+                            <span [class]="'contributor-account-badge status-' + rowData?.accountStatus.toLowerCase()">
+                                {{ rowData?.accountStatus | contributorAccountStatusPipe}}
+                            </span>
                         </td>
                         <td class="text-center">
                             <p-button pRipple
