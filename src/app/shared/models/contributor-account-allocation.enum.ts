@@ -1,5 +1,5 @@
 export enum ContributorAccountAllocation {
-    ACCOUNT_0 = 'ACCOUNT_0',
-    ACCOUNT_1 = 'ACCOUNT_1',
-    ACCOUNT_2 = 'ACCOUNT_2',
+    FUND_0 = 'FUND_0',
+    FUND_1 = 'FUND_1',
+    FUND_2 = 'FUND_2',
 }

@@ -10,14 +10,14 @@ export class ContributorAccountAllocationPipe implements PipeTransform {
         }
 
         switch (ContributorAccountAllocation[value.toString() as keyof typeof ContributorAccountAllocation]) {
-            case ContributorAccountAllocation[ContributorAccountAllocation.ACCOUNT_0] : {
-                return 'AC-G';
+            case ContributorAccountAllocation[ContributorAccountAllocation.FUND_0] : {
+                return 'F-G';
             }
-            case ContributorAccountAllocation[ContributorAccountAllocation.ACCOUNT_1] : {
-                return 'AC-1';
+            case ContributorAccountAllocation[ContributorAccountAllocation.FUND_1] : {
+                return 'F-1';
             }
-            case ContributorAccountAllocation[ContributorAccountAllocation.ACCOUNT_2] : {
-                return 'AC-2';
+            case ContributorAccountAllocation[ContributorAccountAllocation.FUND_2] : {
+                return 'F-2';
             }
             default: {
 
