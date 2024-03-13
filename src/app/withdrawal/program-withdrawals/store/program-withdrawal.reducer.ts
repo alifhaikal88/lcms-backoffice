@@ -9,7 +9,7 @@ import {
     findProgramWithdrawalByReferenceNoSuccessAction,
     findProgramWithdrawalTaskByTaskIdSuccessAction,
     findRecordProgramWithdrawalsSuccessAction,
-    findTodayWithdrawalBudgetSuccessAction,
+    findTodayWithdrawalBudgetSuccessAction, findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
     loadProgramWithdrawalAction,
@@ -52,6 +52,9 @@ const reducer = createReducer(
     }),
     on(findWithdrawalDocumentsSuccessAction, (state, {documents}) => {
         return {...state, programWithdrawalDocuments: documents};
+    }),
+    on(findWithdrawalDocumentChecklistsSuccessAction, (state, {checklists}) => {
+        return {...state, programWithdrawalDocumentChecklists: checklists};
     }),
     on(findWithdrawalTransactionsSuccessAction, (state, {transactions}) => {
         return {...state, programWithdrawalTransactions: transactions};

@@ -84,6 +84,14 @@ import {
 } from "@app/withdrawal/program-withdrawals/components/program-withdrawal-document.table";
 import {WithdrawalSourcePipe} from "@app/shared/pipes/withdrawal-source.pipe";
 import {WithdrawalSourceSelect} from "@app/withdrawal/withdrawals/components/withdrawal-source.select";
+import {
+    ProgramWithdrawalDocumentChecklistTable
+} from "@app/withdrawal/program-withdrawals/components/program-withdrawal-document-checklist.table";
+import {WithdrawalChecklistEffects} from "@app/withdrawal/withdrawal-checklists/state/withdrawal-checklist.effect";
+import {WithdrawalChecklistListPage} from "@app/withdrawal/withdrawal-checklists/pages/withdrawal-checklist-list.page";
+import {
+    WithdrawalChecklistEditorDialog
+} from "@app/withdrawal/withdrawal-checklists/components/withdrawal-checklist-editor.dialog";
 
 @NgModule({
     imports: [
@@ -94,6 +102,7 @@ import {WithdrawalSourceSelect} from "@app/withdrawal/withdrawals/components/wit
         EffectsModule.forFeature([
             ProgramEffects,
             WithdrawalBudgetEffects,
+            WithdrawalChecklistEffects,
             ProgramWithdrawalEffects,
             HajjWithdrawalEffects,
 
@@ -104,6 +113,9 @@ import {WithdrawalSourceSelect} from "@app/withdrawal/withdrawals/components/wit
         WithdrawalBudgetEditorDialog,
         WithdrawalBudgetListPage,
         WithdrawalBudgetDetailPage,
+        // withdrawal checklist
+        WithdrawalChecklistListPage,
+        WithdrawalChecklistEditorDialog,
         // program
         ProgramAutocomplete,
         ProgramListPage,
@@ -111,6 +123,7 @@ import {WithdrawalSourceSelect} from "@app/withdrawal/withdrawals/components/wit
         WithdrawalSourceSelect,
         // program withdrawal
         ProgramWithdrawalDocumentTable,
+        ProgramWithdrawalDocumentChecklistTable,
         ProgramWithdrawalInboxPage,
         ProgramWithdrawalWorkflowPage,
         ProgramWithdrawalSidebar,

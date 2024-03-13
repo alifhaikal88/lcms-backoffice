@@ -31,6 +31,8 @@ import {Withdrawal} from "@app/shared/models/withdrawal.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
+import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {WithdrawalChecklist, WithdrawalChecklistResult} from "@app/shared/models/withdrawal-checklist.model";
 
 @Injectable()
 export class WithdrawalService {
@@ -41,7 +43,7 @@ export class WithdrawalService {
     }
 
     // ============================================================================================
-    // CONTRIBUTION CHANNEL
+    // PROGRAM
     // ============================================================================================
 
     findPagedPrograms(filter: string, page: number): Observable<ProgramResult> {
@@ -61,6 +63,30 @@ export class WithdrawalService {
 
     updateProgram(program: Program): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/programs/${program.id}`;
+        return this.http.put<ApplicationSuccess>(url, program);
+    }
+
+    // ============================================================================================
+    // WITHDRAWAL CHECKLIST
+    // ============================================================================================
+
+    findPagedWithdrawalChecklists(filter: string, page: number): Observable<WithdrawalChecklistResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/withdrawal-checklists?filter=${filter}&page=${page}`);
+        return this.http.get<WithdrawalChecklistResult>(url);
+    }
+
+    lookupWithdrawalChecklists(filter: string): Observable<WithdrawalChecklist[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/withdrawal-checklists/lookup?filter=${filter}`);
+        return this.http.get<WithdrawalChecklist[]>(url);
+    }
+
+    findWithdrawalChecklistById(id: number): Observable<WithdrawalChecklist> {
+        const url = `${this.ENDPOINT_API}/withdrawal-checklists/${id}`;
+        return this.http.get<WithdrawalChecklist>(url);
+    }
+
+    updateWithdrawalChecklist(program: WithdrawalChecklist): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/withdrawal-checklists/${program.id}`;
         return this.http.put<ApplicationSuccess>(url, program);
     }
 
@@ -98,10 +124,17 @@ export class WithdrawalService {
         return this.http.get<WithdrawalDocument[]>(url);
     }
 
+    findWithdrawalDocumentChecklists(withdrawal: Withdrawal): Observable<WithdrawalDocumentChecklist[]> {
+        const url = `${this.ENDPOINT_API}/withdrawals/${withdrawal.uuid}/withdrawal-document-checklists`;
+        return this.http.get<WithdrawalDocumentChecklist[]>(url);
+    }
+
     findWithdrawalTransactions(withdrawal: Withdrawal): Observable<WithdrawalTransaction[]> {
         const url = `${this.ENDPOINT_API}/withdrawals/${withdrawal.uuid}/withdrawal-transactions`;
         return this.http.get<WithdrawalTransaction[]>(url);
     }
+
+    // business
 
     pickupWithdrawalDocuments(withdrawal: Withdrawal): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/withdrawals/${withdrawal.uuid}/withdrawal-documents/pickup`;

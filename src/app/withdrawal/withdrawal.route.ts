@@ -34,12 +34,17 @@ import {
 } from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-task-detail.page";
 import {WithdrawalBudgetListPage} from "@app/withdrawal/withdrawal-budgets/pages/withdrawal-budget-list.page";
 import {WithdrawalBudgetDetailPage} from "@app/withdrawal/withdrawal-budgets/pages/withdrawal-budget-detail.page";
+import {WithdrawalChecklistListPage} from "@app/withdrawal/withdrawal-checklists/pages/withdrawal-checklist-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
         {
             path: 'programs',
             component: ProgramListPage,
+        },
+        {
+            path: 'withdrawal-checklists',
+            component: WithdrawalChecklistListPage,
         },
         {
             path: 'withdrawal-budgets',

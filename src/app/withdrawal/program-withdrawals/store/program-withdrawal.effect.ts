@@ -35,6 +35,8 @@ import {
     findRecordProgramWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetAction,
     findTodayWithdrawalBudgetSuccessAction,
+    findWithdrawalDocumentChecklistsAction,
+    findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsAction,
@@ -417,6 +419,27 @@ export class ProgramWithdrawalEffects {
                     catchError(error => of(pickupWithdrawalDocumentErrorAction(error)))
                 )
             ),
+        ));
+
+
+    // document checklists
+    findWithdrawalDocumentChecklists$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findWithdrawalDocumentChecklistsAction),
+            switchMap(withdrawal =>
+                this.withdrawalService.findWithdrawalDocumentChecklists(withdrawal)
+                    .pipe(
+                        map(result => findWithdrawalDocumentChecklistsSuccessAction({checklists: result})),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
         ));
 
     // budget

@@ -5,7 +5,7 @@ import {Program} from "@app/shared/models/program.model";
 
 @Component({
     selector: 'lcms-program-editor-dialog',
-    templateUrl: './program-editor, dialog'
+    templateUrl: './program-editor.dialog.html'
 })
 
 export class ProgramEditorDialog implements OnInit, OnDestroy {

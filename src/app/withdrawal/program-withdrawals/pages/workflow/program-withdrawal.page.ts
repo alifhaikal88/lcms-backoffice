@@ -15,9 +15,11 @@ import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
+    selectProgramWithdrawalDocumentChecklists,
     selectProgramWithdrawalDocuments,
     selectProgramWithdrawalTransactions
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
+import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 
 @UntilDestroy()
 @Component({
@@ -32,6 +34,7 @@ export class ProgramWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     programWithdrawal: ProgramWithdrawal | null;
     programWithdrawalBudget$: Observable<WithdrawalBudget>;
     programWithdrawalDocuments$: Observable<WithdrawalDocument[]>;
+    programWithdrawalDocumentChecklists$: Observable<WithdrawalDocumentChecklist[]>;
     programWithdrawalTransactions$: Observable<WithdrawalTransaction[]>;
     displayEditorDialog = false;
     displayEntryEditorDialog = false;
@@ -51,6 +54,7 @@ export class ProgramWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
                 public router: Router) {
         this.programWithdrawal = null;
         this.programWithdrawalDocuments$ = this.store.pipe(select(selectProgramWithdrawalDocuments));
+        this.programWithdrawalDocumentChecklists$ = this.store.pipe(select(selectProgramWithdrawalDocumentChecklists));
         this.programWithdrawalTransactions$ = this.store.pipe(select(selectProgramWithdrawalTransactions));
         this.states = [
             {status: 'DRAFT', current: true},

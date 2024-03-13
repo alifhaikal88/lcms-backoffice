@@ -258,6 +258,11 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/common/account-codes']
                     },
                     {
+                        label: 'Withdrawal Checklist',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/withdrawal/withdrawal-checklists']
+                    },
+                    {
                         label: 'Program',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/withdrawal/programs']

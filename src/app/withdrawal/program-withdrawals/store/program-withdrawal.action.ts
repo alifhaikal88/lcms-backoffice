@@ -16,6 +16,7 @@ import {ProgramWithdrawalTaskStarter} from "@app/shared/models/program-withdrawa
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
+import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 
 export const FIND_ASSIGNED_PROGRAM_WITHDRAWALS = '[ProgramWithdrawal] Find Assigned ProgramWithdrawals';
 export const FIND_ASSIGNED_PROGRAM_WITHDRAWALS_SUCCESS = '[ProgramWithdrawal] Find Assigned ProgramWithdrawals Success';
@@ -93,6 +94,10 @@ export const PICKUP_WITHDRAWAL_DOCUMENT = '[ProgramWithdrawal] Pickup  Withdrawa
 export const PICKUP_WITHDRAWAL_DOCUMENT_SUCCESS = '[ProgramWithdrawal] Pickup  Withdrawal Document Success';
 export const PICKUP_WITHDRAWAL_DOCUMENT_ERROR = '[ProgramWithdrawal] Pickup  Withdrawal Document Error';
 
+// document checklist
+export const FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS = '[ProgramWithdrawal] Find  Withdrawal Doc Checklist';
+export const FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS_SUCCESS = '[ProgramWithdrawal] Find  Withdrawal Doc Checklist By Id Success';
+export const FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS_ERROR = '[ProgramWithdrawal] Find  Withdrawal Doc Checklist By Id Error';
 
 // budget
 export const FIND_TODAY_WITHDRAWAL_BUDGET = '[ProgramWithdrawal] Find  Withdrawal Budget';
@@ -360,6 +365,19 @@ export const pickupWithdrawalDocumentErrorAction = createAction(
     PICKUP_WITHDRAWAL_DOCUMENT_ERROR,
     props<ApplicationError>());
 
+
+// document checklist
+export const findWithdrawalDocumentChecklistsAction = createAction(
+    FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS,
+    props<ProgramWithdrawal>());
+
+export const findWithdrawalDocumentChecklistsSuccessAction = createAction(
+    FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS_SUCCESS,
+    props<{ checklists: WithdrawalDocumentChecklist[] }>());
+
+export const findWithdrawalDocumentChecklistsErrorAction = createAction(
+    FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS_ERROR,
+    props<ApplicationError>());
 
 
 // budget

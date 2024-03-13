@@ -80,6 +80,12 @@
                         [withdrawalDocuments]="programWithdrawalDocuments$|async">
                     </lcms-program-withdrawal-document-table>
                 </p-tabPanel>
+                <p-tabPanel header="Checklist">
+                    <lcms-program-withdrawal-document-checklist-table
+                        [programWithdrawal]="this.programWithdrawal"
+                        [withdrawalDocumentChecklists]="programWithdrawalDocumentChecklists$|async">
+                    </lcms-program-withdrawal-document-checklist-table>
+                </p-tabPanel>
                 <p-tabPanel header="SPBL Journal">
                     <p-table
                         [value]="(programWithdrawalTransactions$|async) || []"

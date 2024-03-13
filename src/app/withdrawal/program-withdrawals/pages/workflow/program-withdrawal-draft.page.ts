@@ -6,7 +6,7 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {ProgramWithdrawalPage} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal.page";
 import {
     completeProgramWithdrawalTaskAction,
-    findTodayWithdrawalBudgetAction,
+    findTodayWithdrawalBudgetAction, findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
     pickupWithdrawalDocumentAction,
@@ -34,6 +34,7 @@ export class ProgramWithdrawalDraftPage extends ProgramWithdrawalPage implements
             if (this.programWithdrawal && this.programWithdrawal.referenceNo) {
                 this.store.dispatch(findTodayWithdrawalBudgetAction());
                 this.store.dispatch(findWithdrawalDocumentsAction(this.programWithdrawal));
+                this.store.dispatch(findWithdrawalDocumentChecklistsAction(this.programWithdrawal));
                 this.store.dispatch(findWithdrawalTransactionsAction(this.programWithdrawal));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
