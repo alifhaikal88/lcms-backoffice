@@ -3,14 +3,23 @@ import {Observable} from 'rxjs';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {Location} from '@angular/common';
 import {AppState} from '@app/core/core.state';
-import {Store} from '@ngrx/store';
+import {select, Store} from '@ngrx/store';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {Router} from '@angular/router';
 import {HajjWithdrawal, HajjWithdrawalTaskSummary} from '@app/shared/models/hajj-withdrawal.model';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
-import {updateHajjWithdrawalAction,} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
+import {updateHajjWithdrawalAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
+import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
+import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
+import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {
+    selectHajjWithdrawalDocumentChecklists,
+    selectHajjWithdrawalDocuments,
+    selectHajjWithdrawalTransactions
+} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
+import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 
 @UntilDestroy()
 @Component({
@@ -21,8 +30,12 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     @Input() hajjWithdrawalTask!: HajjWithdrawalTaskSummary;
     mainForm: FormGroup;
     totalAmount = 0;
-    hajjWithdrawal$: Observable<HajjWithdrawal>;
+    hajjWithdrawal$!: Observable<HajjWithdrawal>;
     hajjWithdrawal: HajjWithdrawal | null;
+    hajjWithdrawalBudget$: Observable<WithdrawalBudget>;
+    hajjWithdrawalDocuments$: Observable<WithdrawalDocument[]>;
+    hajjWithdrawalDocumentChecklists$: Observable<WithdrawalDocumentChecklist[]>;
+    hajjWithdrawalTransactions$: Observable<WithdrawalTransaction[]>;
     displayEditorDialog = false;
     displayEntryEditorDialog = false;
     displayAboutDialog = false;
@@ -30,6 +43,7 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
+    states: any[] = [];
 
     constructor(public confirmationService: ConfirmationService,
                 public withdrawalService: WithdrawalService,
@@ -38,13 +52,16 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
                 public cdr: ChangeDetectorRef,
                 public location: Location,
                 public router: Router) {
-        this.mainForm = this.fb.group({
-            sourceNo: [null],
-            description: [null],
-            remarks: [null],
-            requestedDate: [null],
-        });
         this.hajjWithdrawal = null;
+        this.hajjWithdrawalDocuments$ = this.store.pipe(select(selectHajjWithdrawalDocuments));
+        this.hajjWithdrawalDocumentChecklists$ = this.store.pipe(select(selectHajjWithdrawalDocumentChecklists));
+        this.hajjWithdrawalTransactions$ = this.store.pipe(select(selectHajjWithdrawalTransactions));
+        this.states = [
+            {status: 'DRAFT', current: true},
+            {status: 'VERIFY', current: false},
+            {status: 'CHECK', current: false},
+            {status: 'APPROVE', current: false}
+        ];
     }
 
     ngOnInit() {
@@ -60,26 +77,6 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
 
-    // handleUploadOtherFile(event: any) {
-    //     let file = event.files[0];
-    //     this.withdrawalService.uploadOtherFile(this.HajjWithdrawalTask.referenceNo, file)
-    //         .toPromise()
-    //         .then(value => {
-    //             this.mainForm.patchValue({otherFile: value.filename});
-    //             this.uploader4.clear();
-    //         })
-    //         .catch(err => {
-    //             this.store.dispatch(new ToastErrorOpen({
-    //                 detail: `Upload error`
-    //             }));
-    //         });
-    // }
-
-    // downloadFile(filename: string) {
-    //     this.withdrawalService.downloadAttachementFile(this.HajjWithdrawalTask.referenceNo, filename);
-    // }
-
-
     showEditorDialog() {
         this.displayEditorDialog = true;
     }
@@ -89,13 +86,13 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
 
-    onUpdate(withdrawal: HajjWithdrawal) {
+    onUpdate(verification: HajjWithdrawal) {
         this.confirmationService.confirm({
             message: 'Are sure you want to perform this action?',
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(updateHajjWithdrawalAction(withdrawal));
+                this.store.dispatch(updateHajjWithdrawalAction(verification));
             }
         });
     }
@@ -125,13 +122,12 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
         this.displayQueryDialog = false;
     }
 
-
     goBack() {
         this.location.back();
     }
 
     back() {
-        this.router.navigate(['withdrawal/hajj-withdrawals/assigned']);
+        this.router.navigate(['withdrawal/hajj-withdrawals/inbox/assigned']);
     }
 
     ngAfterViewInit() {

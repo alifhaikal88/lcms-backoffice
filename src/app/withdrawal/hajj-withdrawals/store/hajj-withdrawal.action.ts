@@ -12,7 +12,11 @@ import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
-import {HajjWithdrawalDocument} from "@app/shared/models/hajj-withdrawal-document.model";
+import {HajjWithdrawalTaskStarter} from "@app/shared/models/hajj-withdrawal-task-starter.model";
+import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
+import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
+import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 
 export const FIND_ASSIGNED_HAJJ_WITHDRAWALS = '[HajjWithdrawal] Find Assigned HajjWithdrawals';
 export const FIND_ASSIGNED_HAJJ_WITHDRAWALS_SUCCESS = '[HajjWithdrawal] Find Assigned HajjWithdrawals Success';
@@ -76,14 +80,29 @@ export const RELOAD_HAJJ_WITHDRAWAL_PAGE = '[HajjWithdrawal] Reload HajjWithdraw
 export const LOAD_HAJJ_WITHDRAWAL = '[HajjWithdrawal] Load HajjWithdrawal';
 export const RESET_HAJJ_WITHDRAWAL = '[HajjWithdrawal] Reset HajjWithdrawal';
 
-// documents
-export const FIND_HAJJ_WITHDRAWAL_DOCUMENTS = '[HajjWithdrawal] Find    Hajj Withdrawal Doc';
-export const FIND_HAJJ_WITHDRAWAL_DOCUMENTS_SUCCESS = '[HajjWithdrawal] Find Hajj Withdrawal Doc By Id Success';
-export const FIND_HAJJ_WITHDRAWAL_DOCUMENTS_ERROR = '[HajjWithdrawal] Find Hajj Withdrawal Doc By Id Error';
-export const UPLOAD_HAJJ_WITHDRAWAL_DOCUMENT = '[HajjWithdrawal] Upload Hajj Withdrawal Document';
-export const UPLOAD_HAJJ_WITHDRAWAL_DOCUMENT_SUCCESS = '[HajjWithdrawal] Upload Hajj Withdrawal Document Success';
-export const UPLOAD_HAJJ_WITHDRAWAL_DOCUMENT_ERROR = '[HajjWithdrawal] Upload Hajj Withdrawal Document Error';
+// related
+// transactions
+export const FIND_WITHDRAWAL_TRANSACTIONS = '[HajjWithdrawal] Find     Withdrawal Transaction';
+export const FIND_WITHDRAWAL_TRANSACTIONS_SUCCESS = '[HajjWithdrawal] Find Withdrawal Transaction By Id Success';
+export const FIND_WITHDRAWAL_TRANSACTIONS_ERROR = '[HajjWithdrawal] Find Withdrawal Transaction By Id Error';
 
+// documents
+export const FIND_WITHDRAWAL_DOCUMENTS = '[HajjWithdrawal] Find  Withdrawal Doc';
+export const FIND_WITHDRAWAL_DOCUMENTS_SUCCESS = '[HajjWithdrawal] Find  Withdrawal Doc By Id Success';
+export const FIND_WITHDRAWAL_DOCUMENTS_ERROR = '[HajjWithdrawal] Find  Withdrawal Doc By Id Error';
+export const PICKUP_WITHDRAWAL_DOCUMENT = '[HajjWithdrawal] Pickup  Withdrawal Document';
+export const PICKUP_WITHDRAWAL_DOCUMENT_SUCCESS = '[HajjWithdrawal] Pickup  Withdrawal Document Success';
+export const PICKUP_WITHDRAWAL_DOCUMENT_ERROR = '[HajjWithdrawal] Pickup  Withdrawal Document Error';
+
+// document checklist
+export const FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS = '[HajjWithdrawal] Find  Withdrawal Doc Checklist';
+export const FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS_SUCCESS = '[HajjWithdrawal] Find  Withdrawal Doc Checklist By Id Success';
+export const FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS_ERROR = '[HajjWithdrawal] Find  Withdrawal Doc Checklist By Id Error';
+
+// budget
+export const FIND_TODAY_WITHDRAWAL_BUDGET = '[HajjWithdrawal] Find  Withdrawal Budget';
+export const FIND_TODAY_WITHDRAWAL_BUDGET_SUCCESS = '[HajjWithdrawal] Find Withdrawal Budget By Id Success';
+export const FIND_TODAY_WITHDRAWAL_BUDGET_ERROR = '[HajjWithdrawal] Find Withdrawal Budget By Id Error';
 
 export const findHajjWithdrawalByReferenceNoAction = createAction(
     FIND_HAJJ_WITHDRAWAL_BY_REFERENCE_NO,
@@ -212,7 +231,7 @@ export const findHajjWithdrawalRecordByRecordIdErrorAction = createAction(
 
 export const claimHajjWithdrawalTaskAction = createAction(
     CLAIM_HAJJ_WITHDRAWAL_TASK,
-    props<{ taskIds: string[] }>());
+    props<{ taskId: string }>());
 
 export const claimHajjWithdrawalTaskSuccessAction = createAction(
     CLAIM_HAJJ_WITHDRAWAL_TASK_SUCCESS,
@@ -248,7 +267,7 @@ export const cancelHajjWithdrawalTaskErrorAction = createAction(
 
 export const startHajjWithdrawalTaskAction = createAction(
     START_HAJJ_WITHDRAWAL_TASK,
-    props<HajjWithdrawal>());
+    props<HajjWithdrawalTaskStarter>());
 
 export const startHajjWithdrawalTaskSuccessAction = createAction(
     START_HAJJ_WITHDRAWAL_TASK_SUCCESS,
@@ -307,28 +326,69 @@ export const loadHajjWithdrawalAction = createAction(
 export const resetHajjWithdrawalAction = createAction(
     RESET_HAJJ_WITHDRAWAL);
 
-//  document
-export const findHajjWithdrawalDocumentsAction = createAction(
-    FIND_HAJJ_WITHDRAWAL_DOCUMENTS,
+
+//  transaction
+export const findWithdrawalTransactionsAction = createAction(
+    FIND_WITHDRAWAL_TRANSACTIONS,
     props<HajjWithdrawal>());
 
-export const findHajjWithdrawalDocumentsSuccessAction = createAction(
-    FIND_HAJJ_WITHDRAWAL_DOCUMENTS_SUCCESS,
-    props<{ documents: HajjWithdrawalDocument[] }>());
+export const findWithdrawalTransactionsSuccessAction = createAction(
+    FIND_WITHDRAWAL_TRANSACTIONS_SUCCESS,
+    props<{ transactions: WithdrawalTransaction[] }>());
 
-export const findHajjWithdrawalDocumentsErrorAction = createAction(
-    FIND_HAJJ_WITHDRAWAL_DOCUMENTS_ERROR,
+export const findWithdrawalTransactionsErrorAction = createAction(
+    FIND_WITHDRAWAL_TRANSACTIONS_ERROR,
     props<ApplicationError>());
 
-export const uploadHajjWithdrawalDocumentAction = createAction(
-    UPLOAD_HAJJ_WITHDRAWAL_DOCUMENT,
-    props<{ withdrawal: HajjWithdrawal, file: File }>());
+//  document
+export const findWithdrawalDocumentsAction = createAction(
+    FIND_WITHDRAWAL_DOCUMENTS,
+    props<HajjWithdrawal>());
 
-export const uploadHajjWithdrawalDocumentSuccessAction = createAction(
-    UPLOAD_HAJJ_WITHDRAWAL_DOCUMENT,
+export const findWithdrawalDocumentsSuccessAction = createAction(
+    FIND_WITHDRAWAL_DOCUMENTS_SUCCESS,
+    props<{ documents: WithdrawalDocument[] }>());
+
+export const findWithdrawalDocumentsErrorAction = createAction(
+    FIND_WITHDRAWAL_DOCUMENTS_ERROR,
+    props<ApplicationError>());
+
+export const pickupWithdrawalDocumentAction = createAction(
+    PICKUP_WITHDRAWAL_DOCUMENT,
+    props<HajjWithdrawal>());
+
+export const pickupWithdrawalDocumentSuccessAction = createAction(
+    PICKUP_WITHDRAWAL_DOCUMENT_SUCCESS,
     props<ApplicationSuccess>());
 
-export const uploadHajjWithdrawalDocumentErrorAction = createAction(
-    UPLOAD_HAJJ_WITHDRAWAL_DOCUMENT,
+export const pickupWithdrawalDocumentErrorAction = createAction(
+    PICKUP_WITHDRAWAL_DOCUMENT_ERROR,
     props<ApplicationError>());
 
+
+// document checklist
+export const findWithdrawalDocumentChecklistsAction = createAction(
+    FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS,
+    props<HajjWithdrawal>());
+
+export const findWithdrawalDocumentChecklistsSuccessAction = createAction(
+    FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS_SUCCESS,
+    props<{ checklists: WithdrawalDocumentChecklist[] }>());
+
+export const findWithdrawalDocumentChecklistsErrorAction = createAction(
+    FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS_ERROR,
+    props<ApplicationError>());
+
+
+// budget
+
+export const findTodayWithdrawalBudgetAction = createAction(
+    FIND_TODAY_WITHDRAWAL_BUDGET);
+
+export const findTodayWithdrawalBudgetSuccessAction = createAction(
+    FIND_TODAY_WITHDRAWAL_BUDGET_SUCCESS,
+    props<WithdrawalBudget>());
+
+export const findTodayWithdrawalBudgetErrorAction = createAction(
+    FIND_TODAY_WITHDRAWAL_BUDGET_ERROR,
+    props<ApplicationError>());

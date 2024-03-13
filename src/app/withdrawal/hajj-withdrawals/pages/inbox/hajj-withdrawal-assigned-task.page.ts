@@ -5,10 +5,6 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
-import {
-    selectHajjWithdrawalAssignedCountTask,
-    selectHajjWithdrawalAssignedTaskResult,
-} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector';
 import {LIMIT} from '@app/app.constants';
 import {HajjWithdrawalTaskSummaryResult} from '@app/shared/models/hajj-withdrawal.model';
 import {UntilDestroy} from '@ngneat/until-destroy';
@@ -18,7 +14,11 @@ import {
     countAssignedHajjWithdrawalAction,
     countPooledHajjWithdrawalAction,
     findAssignedHajjWithdrawalsAction
-} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
+} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
+import {
+    selectHajjWithdrawalAssignedCountTask,
+    selectHajjWithdrawalAssignedTaskResult
+} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
 
 @UntilDestroy()
 @Component({
@@ -26,8 +26,6 @@ import {
     templateUrl: './hajj-withdrawal-assigned-task.page.html',
 })
 export class HajjWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
-
-    title = 'Contributor Withdrawal Request';
     hajjWithdrawalAssignedTaskResult$!: Observable<HajjWithdrawalTaskSummaryResult>;
     hajjWithdrawalAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
@@ -54,11 +52,11 @@ export class HajjWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     createTask() {
-        this.router.navigate(['withdrawal/hajj-withdrawals/task/new']);
+        this.router.navigate(['withdrawal/hajj-withdrawals/workflow/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['withdrawal/hajj-withdrawals/task', taskId]);
+        this.router.navigate(['withdrawal/hajj-withdrawals/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {
@@ -83,6 +81,11 @@ export class HajjWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
         const page = (offset / limit) + 1;
         this.store.dispatch(findAssignedHajjWithdrawalsAction({filter: '', page}));
     }
+
+    onGlobalFilter(event: Event) {
+        var filter = (event.target as HTMLInputElement).value;
+    }
+
     ngOnDestroy() {
     }
 }

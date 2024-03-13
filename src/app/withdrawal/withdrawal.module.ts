@@ -5,31 +5,15 @@ import {EffectsModule} from '@ngrx/effects';
 import {CommonModule} from '@app/common/common.module';
 import {FEATURE_NAME, reducers} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from "@app/services/withdrawal.service";
-import {HajjWithdrawalEffects} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.effect";
 import {
-    HajjWithdrawalDocumentUploaderDialog
-} from "@app/withdrawal/hajj-withdrawals/components/hajj-withdrawal-document-uploader.dialog";
+    EducationWithdrawalWorkflowPage
+} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-workflow.page";
+import {EducationWithdrawalPage} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal.page";
+import {EducationWithdrawalDraftPage} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-draft.page";
 import {
-    HajjWithdrawalPooledTaskPage
-} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-pooled-task.page";
-import {
-    HajjWithdrawalWorkflowPage
-} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-workflow.page";
-import {HajjWithdrawalPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal.page";
-import {HajjWithdrawalNewPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-new.page";
-import {HajjWithdrawalTaskNewPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-task-new.page";
-import {HajjWithdrawalRecordListPage} from "@app/withdrawal/hajj-withdrawals/pages/hajj-withdrawal-record-list.page";
-import {HajjWithdrawalDraftPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-draft.page";
-import {
-    HajjWithdrawalRecordDetailPage
-} from "@app/withdrawal/hajj-withdrawals/pages/hajj-withdrawal-record-detail.page";
-import {
-    HajjWithdrawalAssignedTaskPage
-} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-assigned-task.page";
-import {
-    HajjWithdrawalTaskDetailPage
-} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-task-detail.page";
-import {HajjWithdrawalEditorDialog} from "@app/withdrawal/hajj-withdrawals/components/hajj-withdrawal-editor.dialog";
+    EducationWithdrawalTaskDetailPage
+} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-task-detail.page";
+import {EducationWithdrawalEditorDialog} from "@app/withdrawal/education-withdrawals/components/education-withdrawal-editor.dialog";
 import {WithdrawalRoutingModule} from "@app/withdrawal/withdrawal.route";
 import {ProgramEffects} from "@app/withdrawal/programs/state/program.effect";
 import {ProgramAutocomplete} from "@app/withdrawal/programs/components/program.autocomplete";
@@ -92,6 +76,56 @@ import {WithdrawalChecklistListPage} from "@app/withdrawal/withdrawal-checklists
 import {
     WithdrawalChecklistEditorDialog
 } from "@app/withdrawal/withdrawal-checklists/components/withdrawal-checklist-editor.dialog";
+import {EducationWithdrawalDocumentTable} from "@app/withdrawal/education-withdrawals/components/education-withdrawal-document.table";
+import {
+    EducationWithdrawalDocumentChecklistTable
+} from "@app/withdrawal/education-withdrawals/components/education-withdrawal-document-checklist.table";
+import {EducationWithdrawalInboxPage} from "@app/withdrawal/education-withdrawals/pages/inbox/education-withdrawal-inbox.page";
+import {EducationWithdrawalSidebar} from "@app/withdrawal/education-withdrawals/components/education-withdrawal.sidebar";
+import {
+    EducationWithdrawalArchivedRecordPage
+} from "@app/withdrawal/education-withdrawals/pages/inbox/education-withdrawal-archived-record.page";
+import {EducationWithdrawalTaskPage} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-task.page";
+import {
+    EducationWithdrawalTaskStarterPage
+} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-task-starter.page";
+import {
+    EducationWithdrawalAssignedTaskPage
+} from "@app/withdrawal/education-withdrawals/pages/inbox/education-withdrawal-assigned-task.page";
+import {
+    EducationWithdrawalPooledTaskPage
+} from "@app/withdrawal/education-withdrawals/pages/inbox/education-withdrawal-pooled-task.page";
+import {
+    HajjWithdrawalDocumentChecklistTable
+} from "@app/withdrawal/hajj-withdrawals/components/hajj-withdrawal-document-checklist.table";
+import {HajjWithdrawalDocumentTable} from "@app/withdrawal/hajj-withdrawals/components/hajj-withdrawal-document.table";
+import {HajjWithdrawalInboxPage} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-inbox.page";
+import {
+    HajjWithdrawalWorkflowPage
+} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-workflow.page";
+import {HajjWithdrawalSidebar} from "@app/withdrawal/hajj-withdrawals/components/hajj-withdrawal.sidebar";
+import {
+    HajjWithdrawalAssignedTaskPage
+} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-assigned-task.page";
+import {
+    HajjWithdrawalPooledTaskPage
+} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-pooled-task.page";
+import {
+    HajjWithdrawalArchivedRecordPage
+} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-archived-record.page";
+import {HajjWithdrawalPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal.page";
+import {HajjWithdrawalTaskPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-task.page";
+import {
+    HajjWithdrawalTaskStarterPage
+} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-task-starter.page";
+import {HajjWithdrawalDraftPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-draft.page";
+import {
+    HajjWithdrawalTaskDetailPage
+} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-task-detail.page";
+import {HajjWithdrawalEditorDialog} from "@app/withdrawal/hajj-withdrawals/components/hajj-withdrawal-editor.dialog";
+import {EducationWithdrawalEffects} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.effect";
+import {HajjWithdrawalEffects} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.effect";
+import {WithdrawalSource} from "@app/shared/models/withdrawal-source.enum";
 
 @NgModule({
     imports: [
@@ -105,6 +139,7 @@ import {
             WithdrawalChecklistEffects,
             ProgramWithdrawalEffects,
             HajjWithdrawalEffects,
+            EducationWithdrawalEffects,
 
         ]),
     ],
@@ -114,6 +149,7 @@ import {
         WithdrawalBudgetListPage,
         WithdrawalBudgetDetailPage,
         // withdrawal checklist
+        WithdrawalSourceSelect,
         WithdrawalChecklistListPage,
         WithdrawalChecklistEditorDialog,
         // program
@@ -141,18 +177,38 @@ import {
         ProgramWithdrawalEditorDialog,
 
         // hajj withdrawal
-        HajjWithdrawalPage,
-        HajjWithdrawalNewPage,
-        HajjWithdrawalTaskNewPage,
+        HajjWithdrawalDocumentTable,
+        HajjWithdrawalDocumentChecklistTable,
+        HajjWithdrawalInboxPage,
+        HajjWithdrawalWorkflowPage,
+        HajjWithdrawalSidebar,
         HajjWithdrawalAssignedTaskPage,
         HajjWithdrawalPooledTaskPage,
+        HajjWithdrawalArchivedRecordPage,
+        HajjWithdrawalPage,
+        HajjWithdrawalTaskPage,
+        HajjWithdrawalTaskStarterPage,
         HajjWithdrawalDraftPage,
         HajjWithdrawalTaskDetailPage,
         HajjWithdrawalWorkflowPage,
-        HajjWithdrawalRecordListPage,
-        HajjWithdrawalRecordDetailPage,
         HajjWithdrawalEditorDialog,
-        HajjWithdrawalDocumentUploaderDialog
+
+        // education withdrawal
+        EducationWithdrawalDocumentTable,
+        EducationWithdrawalDocumentChecklistTable,
+        EducationWithdrawalInboxPage,
+        EducationWithdrawalWorkflowPage,
+        EducationWithdrawalSidebar,
+        EducationWithdrawalAssignedTaskPage,
+        EducationWithdrawalPooledTaskPage,
+        EducationWithdrawalArchivedRecordPage,
+        EducationWithdrawalPage,
+        EducationWithdrawalTaskPage,
+        EducationWithdrawalTaskStarterPage,
+        EducationWithdrawalDraftPage,
+        EducationWithdrawalTaskDetailPage,
+        EducationWithdrawalWorkflowPage,
+        EducationWithdrawalEditorDialog,
     ],
     exports: [],
     providers: [

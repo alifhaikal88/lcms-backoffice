@@ -3,8 +3,12 @@ import {NG_VALUE_ACCESSOR} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {selectUniversityCodes} from '@app/common/university-codes/state/university-code.selector';
-import {findUniversityCodesAction} from '@app/common/university-codes/state/university-code.action';
+import {
+    selectUniversityCodeChoices,
+} from '@app/common/university-codes/state/university-code.selector';
+import {
+    lookupUniversityCodesAction
+} from '@app/common/university-codes/state/university-code.action';
 import {UniversityCode} from '@app/shared/models/university-code.model';
 
 export const CONTROL_VALUE_ACCESSOR: any = {
@@ -34,14 +38,14 @@ export class UniversityCodeAutocomplete implements OnInit, OnDestroy {
     ngOnInit() {
         this.store.pipe(
             untilDestroyed(this),
-            select(selectUniversityCodes))
-            .subscribe((UniversityCodes: UniversityCode[]) => {
-                this.options = UniversityCodes;
+            select(selectUniversityCodeChoices))
+            .subscribe((choices: UniversityCode[]) => {
+                this.options = choices;
             });
     }
 
     search(evt: AutoCompleteCompleteEvent) {
-        this.store.dispatch(findUniversityCodesAction({filter: evt.query}));
+        this.store.dispatch(lookupUniversityCodesAction({filter: evt.query}));
     }
 
     registerOnChange(fn: any): void {

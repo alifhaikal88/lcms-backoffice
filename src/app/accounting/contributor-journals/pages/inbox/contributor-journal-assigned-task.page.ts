@@ -26,8 +26,6 @@ import {
     templateUrl: './contributor-journal-assigned-task.page.html',
 })
 export class ContributorJournalAssignedTaskPage implements OnInit, OnDestroy {
-
-    title = 'Contributor Journal Request';
     contributorJournalAssignedTaskResult$!: Observable<ContributorJournalTaskSummaryResult>;
     contributorJournalAssignedCountTask$!: Observable<number>;
     totalRecords = 0;

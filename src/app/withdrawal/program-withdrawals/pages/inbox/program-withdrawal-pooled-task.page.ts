@@ -26,8 +26,6 @@ import {LIMIT} from "@app/app.constants";
     templateUrl: './program-withdrawal-pooled-task.page.html',
 })
 export class ProgramWithdrawalPooledTaskPage implements OnInit, OnDestroy {
-
-    title = 'Contribution Verification';
     programWithdrawalPooledTaskResult$!: Observable<ProgramWithdrawalTaskSummaryResult>;
     programWithdrawalPooledCountTask$!: Observable<number>;
     totalRecords = 0;

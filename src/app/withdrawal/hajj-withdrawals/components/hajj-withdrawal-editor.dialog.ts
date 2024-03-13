@@ -14,13 +14,14 @@ export class HajjWithdrawalEditorDialog implements OnInit, OnDestroy {
     @ViewChild("dlg", {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() hajjWithdrawal!: HajjWithdrawal | null;
-
     @Output() update: EventEmitter<HajjWithdrawal> = new EventEmitter<HajjWithdrawal>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
         this.editorForm = this.fb.group({
             description: [null, Validators.required],
+            withdrawalSource: [null, Validators.required],
+            hajj: [null, Validators.required]
         });
     }
 

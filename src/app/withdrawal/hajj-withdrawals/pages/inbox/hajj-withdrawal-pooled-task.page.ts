@@ -5,19 +5,20 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
+import {UntilDestroy} from '@ngneat/until-destroy';
+import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
+import {HajjWithdrawalTaskSummaryResult} from "@app/shared/models/hajj-withdrawal.model";
+import {WithdrawalService} from "@app/services/withdrawal.service";
 import {
     selectHajjWithdrawalPooledCountTask,
     selectHajjWithdrawalPooledTaskResult
-} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector';
-import {LIMIT} from '@app/app.constants';
-import {HajjWithdrawalTaskSummaryResult} from '@app/shared/models/hajj-withdrawal.model';
-import {UntilDestroy} from '@ngneat/until-destroy';
+} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
 import {
+    countAssignedHajjWithdrawalAction,
     countPooledHajjWithdrawalAction,
     findPooledHajjWithdrawalsAction
-} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
-import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
-import {WithdrawalService} from "@app/services/withdrawal.service";
+} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
+import {LIMIT} from "@app/app.constants";
 
 @UntilDestroy()
 @Component({
@@ -25,27 +26,9 @@ import {WithdrawalService} from "@app/services/withdrawal.service";
     templateUrl: './hajj-withdrawal-pooled-task.page.html',
 })
 export class HajjWithdrawalPooledTaskPage implements OnInit, OnDestroy {
-
-    title = 'Contributor Withdrawal';
     hajjWithdrawalPooledTaskResult$!: Observable<HajjWithdrawalTaskSummaryResult>;
     hajjWithdrawalPooledCountTask$!: Observable<number>;
     totalRecords = 0;
-    cols = [
-        {field: 'referenceNo', header: 'No HajjWithdrawal Request', style: {class: 'col-1'}},
-        {field: 'requestedDate', header: 'Requested Date', style: {class: 'col-1'}},
-        {field: 'description', header: 'Description', style: {class: 'col-1'}},
-        {field: 'flowState', header: 'Status', style: {class: 'col-1'}},
-    ];
-    cols2 = [
-        {field: 'referenceNo', header: 'No HajjWithdrawal', style: {class: 'col-0-25'}},
-        {field: 'createdDate', header: 'Tkh Permohonan', style: {class: 'col-0-25'}},
-        {field: 'departmentCode', header: 'Jabatan', style: {class: 'col-0-25'}},
-        {field: 'description', header: 'Description', style: {class: 'col-1'}},
-        {field: 'flowState', header: 'Status', style: {class: 'col-0-25'}},
-        {field: 'payableAmount', header: 'Jumlah (RM)', style: {class: 'col-0-25'}},
-        {field: 'dueDate', header: 'Tkh Akhir', style: {class: 'col-0-25'}},
-        {field: 'action', header: '', style: {class: 'col-0-25'}},
-    ];
     searchForm: FormGroup;
     keyword = '';
 
@@ -68,12 +51,14 @@ export class HajjWithdrawalPooledTaskPage implements OnInit, OnDestroy {
         this.store.dispatch(countPooledHajjWithdrawalAction());
     }
 
-    createTask() {
-        this.router.navigate(['HajjWithdrawal/HajjWithdrawal-tasks/pooled/new']);
-    }
-
-    viewTask(taskId: string) {
-        this.router.navigate(['HajjWithdrawal/HajjWithdrawal-tasks/pooled', taskId]);
+    claimTask(taskId: string) {
+        this.withdrawalService.claimHajjWithdrawalTask(taskId)
+            .pipe(take(1))
+            .subscribe(() => {
+                this.filterPoolData();
+                this.store.dispatch(countAssignedHajjWithdrawalAction());
+                this.store.dispatch(countPooledHajjWithdrawalAction());
+            });
     }
 
     completeTask(taskId: string) {
@@ -81,7 +66,7 @@ export class HajjWithdrawalPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countPooledHajjWithdrawalAction());
+                this.store.dispatch(countAssignedHajjWithdrawalAction());
                 this.store.dispatch(countPooledHajjWithdrawalAction());
             });
     }
@@ -99,6 +84,10 @@ export class HajjWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     filterPoolData(page: number = 1) {
         this.keyword = this.searchForm.controls['filter'].value;
         this.store.dispatch(findPooledHajjWithdrawalsAction({filter: this.keyword, page}));
+    }
+
+    onGlobalFilter(event: Event) {
+        var filter = (event.target as HTMLInputElement).value;
     }
 
     ngOnDestroy() {

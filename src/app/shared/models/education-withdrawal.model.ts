@@ -1,14 +1,12 @@
-import {Staff} from '@app/shared/models/staff.model';
 import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Task} from '@app/shared/models/task.model';
-import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
+import {UniversityCode} from "@app/shared/models/university-code.model";
+import {Withdrawal} from "@app/shared/models/withdrawal.model";
 
-export interface EducationWithdrawal extends FlowObject {
-    remarks: string;
-    endDate: Date | null;
-    requester: Staff | null;
+export interface EducationWithdrawal extends Withdrawal {
+    universityCode: UniversityCode | null;
 }
 
 export interface EducationWithdrawalResult {
@@ -39,7 +37,7 @@ export interface EducationWithdrawalRecordSummaryResult {
 
 export interface EducationWithdrawalTaskSummary extends Task {
     document: EducationWithdrawal;
-    title: string;
+    universityCode: UniversityCode;
 }
 
 export interface EducationWithdrawalTaskSummaryResult {
@@ -60,12 +58,22 @@ export const initEducationWithdrawalRecordResult: EducationWithdrawalRecordSumma
 };
 
 export const initEducationWithdrawal: EducationWithdrawal = {
+    account: undefined,
+    approvedAmount: 0,
+    budget: undefined,
+    contributionPortion: 0,
+    contributor: undefined,
+    dividendPortion: 0,
+    entitledAmount: 0,
+    militaryId: "",
+    paymentMethod: undefined,
+    withdrawalSource: undefined,
+    withdrawalStatus: undefined,
+    withdrawalType: undefined,
+    universityCode: undefined,
     uuid: "",
     description: "",
-    endDate: null,
     referenceNo: "",
-    remarks: "",
-    requester: null,
     sourceNo: "",
     flowData: initFlowData,
     flowState: FlowState.DRAFTED
@@ -75,6 +83,7 @@ export const initEducationWithdrawal: EducationWithdrawal = {
 export const initEducationWithdrawals: EducationWithdrawal[] = [];
 
 export const initEducationWithdrawalTaskSummary: EducationWithdrawalTaskSummary = {
+    universityCode: undefined,
     uuid: "",
     candidate: "",
     createdDate: undefined,
@@ -85,7 +94,6 @@ export const initEducationWithdrawalTaskSummary: EducationWithdrawalTaskSummary 
     referenceNo: "",
     sourceNo: "",
     description: "",
-    title: "",
     document: initEducationWithdrawal,
     flowData: initFlowData,
     flowState: FlowState.DRAFTED

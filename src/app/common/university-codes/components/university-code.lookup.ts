@@ -15,8 +15,11 @@ import {ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR} from '@angular/for
 import {Dialog} from 'primeng/dialog';
 import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
-import {selectUniversityCodes} from '@app/common/university-codes/state/university-code.selector';
-import {findPagedUniversityCodesAction} from '@app/common/university-codes/state/university-code.action';
+import {selectUniversityCodeChoices} from '@app/common/university-codes/state/university-code.selector';
+import {
+    findPagedUniversityCodesAction,
+    lookupUniversityCodesAction
+} from '@app/common/university-codes/state/university-code.action';
 import {UniversityCode} from '@app/shared/models/university-code.model';
 
 export const CONTROL_VALUE_ACCESSOR: any = {
@@ -33,7 +36,7 @@ export const CONTROL_VALUE_ACCESSOR: any = {
 
 export class UniversityCodeLookup implements ControlValueAccessor, OnInit, OnChanges, OnDestroy {
     @Input() visible: boolean = false;
-    @Input() readonly:boolean = false;
+    @Input() readonly: boolean = false;
     @Output() select: EventEmitter<UniversityCode> = new EventEmitter<UniversityCode>();
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @ViewChild('filterRef', {static: true}) filterEl!: ElementRef;
@@ -50,16 +53,15 @@ export class UniversityCodeLookup implements ControlValueAccessor, OnInit, OnCha
     ];
 
     constructor(private store: Store<any>) {
-        this.universityCodes$ = this.store.pipe(select(selectUniversityCodes));
+        this.universityCodes$ = this.store.pipe(select(selectUniversityCodeChoices));
     }
 
     ngOnChanges(changes: SimpleChanges) {
     }
 
     ngOnInit() {
-        this.store.dispatch(findPagedUniversityCodesAction({
+        this.store.dispatch(lookupUniversityCodesAction({
             filter: this.filterCtl.value,
-            page: 1,
         }));
         this.focusOnInput();
     }
@@ -110,9 +112,8 @@ export class UniversityCodeLookup implements ControlValueAccessor, OnInit, OnCha
     }
 
     search() {
-        this.store.dispatch(findPagedUniversityCodesAction({
-            filter: this.filterCtl.value,
-            page: 1,
+        this.store.dispatch(lookupUniversityCodesAction({
+            filter: this.filterCtl.value
         }));
         this.focusOnInput();
     }

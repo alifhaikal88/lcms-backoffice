@@ -26,8 +26,6 @@ import {
     templateUrl: './referral-assigned-task.page.html',
 })
 export class ReferralAssignedTaskPage implements OnInit, OnDestroy {
-
-    title = 'Contributor Journal Request';
     referralAssignedTaskResult$!: Observable<ReferralTaskSummaryResult>;
     referralAssignedCountTask$!: Observable<number>;
     totalRecords = 0;

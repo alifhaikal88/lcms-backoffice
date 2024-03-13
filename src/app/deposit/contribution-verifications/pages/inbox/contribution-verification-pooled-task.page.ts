@@ -25,8 +25,6 @@ import {LIMIT} from "@app/app.constants";
     templateUrl: './contribution-verification-pooled-task.page.html',
 })
 export class ContributionVerificationPooledTaskPage implements OnInit, OnDestroy {
-
-    title = 'Contribution Verification';
     contributionVerificationPooledTaskResult$!: Observable<ContributionVerificationTaskSummaryResult>;
     contributionVerificationPooledCountTask$!: Observable<number>;
     totalRecords = 0;

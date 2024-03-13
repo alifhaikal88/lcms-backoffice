@@ -11,3 +11,7 @@ export const selectHajjWithdrawalPooledTaskResult = createSelector(selectHajjWit
 export const selectHajjWithdrawalPooledCountTask = createSelector(selectHajjWithdrawalState, state => state.hajjWithdrawalPooledTaskCount);
 export const selectHajjWithdrawalTask = createSelector(selectHajjWithdrawalState, state => state.hajjWithdrawalTask);
 export const selectHajjWithdrawalRecordResult = createSelector(selectHajjWithdrawalState, state => state.hajjWithdrawalRecordResult);
+export const selectHajjWithdrawalDocuments = createSelector(selectHajjWithdrawalState, state => state.hajjWithdrawalDocuments);
+export const selectHajjWithdrawalDocumentChecklists = createSelector(selectHajjWithdrawalState, state => state.hajjWithdrawalDocumentChecklists);
+export const selectHajjWithdrawalTransactions = createSelector(selectHajjWithdrawalState, state => state.hajjWithdrawalTransactions);
+export const selectHajjWithdrawalBudget = createSelector(selectHajjWithdrawalState, state => state.hajjWithdrawalBudget);

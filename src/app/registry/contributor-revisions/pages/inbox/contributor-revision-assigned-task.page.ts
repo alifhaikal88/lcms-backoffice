@@ -26,8 +26,6 @@ import {
     templateUrl: './contributor-revision-assigned-task.page.html',
 })
 export class ContributorRevisionAssignedTaskPage implements OnInit, OnDestroy {
-
-    title = 'Contributor Revision Request';
     contributorRevisionAssignedTaskResult$!: Observable<ContributorRevisionTaskSummaryResult>;
     contributorRevisionAssignedCountTask$!: Observable<number>;
     totalRecords = 0;

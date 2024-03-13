@@ -25,27 +25,9 @@ import {LIMIT} from "@app/app.constants";
     templateUrl: './contribution-rejection-pooled-task.page.html',
 })
 export class ContributionRejectionPooledTaskPage implements OnInit, OnDestroy {
-
-    title = 'Contribution Rejection';
     contributionRejectionPooledTaskResult$!: Observable<ContributionRejectionTaskSummaryResult>;
     contributionRejectionPooledCountTask$!: Observable<number>;
     totalRecords = 0;
-    cols = [
-        {field: 'referenceNo', header: 'No ContributionRejection Request', style: {class: 'col-1'}},
-        {field: 'requestedDate', header: 'Requested Date', style: {class: 'col-1'}},
-        {field: 'description', header: 'Description', style: {class: 'col-1'}},
-        {field: 'flowState', header: 'Status', style: {class: 'col-1'}},
-    ];
-    cols2 = [
-        {field: 'referenceNo', header: 'No ContributionRejection', style: {class: 'col-0-25'}},
-        {field: 'createdDate', header: 'Tkh Permohonan', style: {class: 'col-0-25'}},
-        {field: 'departmentCode', header: 'Jabatan', style: {class: 'col-0-25'}},
-        {field: 'description', header: 'Description', style: {class: 'col-1'}},
-        {field: 'flowState', header: 'Status', style: {class: 'col-0-25'}},
-        {field: 'payableAmount', header: 'Jumlah (RM)', style: {class: 'col-0-25'}},
-        {field: 'dueDate', header: 'Tkh Akhir', style: {class: 'col-0-25'}},
-        {field: 'action', header: '', style: {class: 'col-0-25'}},
-    ];
     searchForm: FormGroup;
     keyword = '';
 

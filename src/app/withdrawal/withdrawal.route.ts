@@ -1,15 +1,8 @@
 import {NgModule} from '@angular/core';
 import {RouterModule} from '@angular/router';
 import {
-    HajjWithdrawalTaskDetailPage
-} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-task-detail.page";
-import {HajjWithdrawalTaskNewPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-task-new.page";
-import {
-    HajjWithdrawalPooledTaskPage
-} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-pooled-task.page";
-import {
-    HajjWithdrawalAssignedTaskPage
-} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-assigned-task.page";
+    EducationWithdrawalTaskDetailPage
+} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-task-detail.page";
 import {ProgramListPage} from "@app/withdrawal/programs/pages/program-list.page";
 import {
     ProgramWithdrawalInboxPage
@@ -35,6 +28,41 @@ import {
 import {WithdrawalBudgetListPage} from "@app/withdrawal/withdrawal-budgets/pages/withdrawal-budget-list.page";
 import {WithdrawalBudgetDetailPage} from "@app/withdrawal/withdrawal-budgets/pages/withdrawal-budget-detail.page";
 import {WithdrawalChecklistListPage} from "@app/withdrawal/withdrawal-checklists/pages/withdrawal-checklist-list.page";
+import {
+    EducationWithdrawalArchivedRecordPage
+} from "@app/withdrawal/education-withdrawals/pages/inbox/education-withdrawal-archived-record.page";
+import {EducationWithdrawalInboxPage} from "@app/withdrawal/education-withdrawals/pages/inbox/education-withdrawal-inbox.page";
+import {
+    EducationWithdrawalWorkflowPage
+} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-workflow.page";
+import {
+    EducationWithdrawalTaskStarterPage
+} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-task-starter.page";
+import {
+    EducationWithdrawalAssignedTaskPage
+} from "@app/withdrawal/education-withdrawals/pages/inbox/education-withdrawal-assigned-task.page";
+import {
+    EducationWithdrawalPooledTaskPage
+} from "@app/withdrawal/education-withdrawals/pages/inbox/education-withdrawal-pooled-task.page";
+import {
+    HajjWithdrawalTaskDetailPage
+} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-task-detail.page";
+import {HajjWithdrawalInboxPage} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-inbox.page";
+import {
+    HajjWithdrawalAssignedTaskPage
+} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-assigned-task.page";
+import {
+    HajjWithdrawalPooledTaskPage
+} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-pooled-task.page";
+import {
+    HajjWithdrawalArchivedRecordPage
+} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-archived-record.page";
+import {
+    HajjWithdrawalWorkflowPage
+} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-workflow.page";
+import {
+    HajjWithdrawalTaskStarterPage
+} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-task-starter.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -100,26 +128,95 @@ import {WithdrawalChecklistListPage} from "@app/withdrawal/withdrawal-checklists
             ]
         },
         {
-            path: 'hajj-withdrawals',
-            component: HajjWithdrawalAssignedTaskPage,
+            path: 'hajj-withdrawals/inbox',
+            data: {breadcrumb: 'Hajj Withdrawals'},
+            component: HajjWithdrawalInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'My Tasks'},
+                    component: HajjWithdrawalAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Open Tasks'},
+                    component: HajjWithdrawalPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: HajjWithdrawalArchivedRecordPage,
+                },
+            ]
         },
         {
-            path: 'hajj-withdrawals/assigned',
-            component: HajjWithdrawalAssignedTaskPage,
-        },
-        {
-            path: 'hajj-withdrawals/pooled',
-            component: HajjWithdrawalPooledTaskPage,
-        },
-        {
-            path: 'hajj-withdrawals/task/new',
-            component: HajjWithdrawalTaskNewPage,
-        },
-        {
-            path: 'hajj-withdrawals/task/:taskId',
-            component: HajjWithdrawalTaskDetailPage,
-        },
+            path: 'hajj-withdrawals/workflow',
+            data: {breadcrumb: 'Hajj Withdrawals'},
+            component: HajjWithdrawalWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: HajjWithdrawalTaskStarterPage,
 
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: HajjWithdrawalTaskDetailPage,
+                },
+            ]
+        },
+        {
+            path: 'education-withdrawals/inbox',
+            data: {breadcrumb: 'Education Withdrawals'},
+            component: EducationWithdrawalInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'My Tasks'},
+                    component: EducationWithdrawalAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Open Tasks'},
+                    component: EducationWithdrawalPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: EducationWithdrawalArchivedRecordPage,
+                },
+            ]
+        },
+        {
+            path: 'education-withdrawals/workflow',
+            data: {breadcrumb: 'Education Withdrawals'},
+            component: EducationWithdrawalWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: EducationWithdrawalTaskStarterPage,
+
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: EducationWithdrawalTaskDetailPage,
+                },
+            ]
+        },
     ])],
     exports: [RouterModule]
 })

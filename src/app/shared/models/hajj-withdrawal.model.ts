@@ -4,11 +4,11 @@ import {Task} from '@app/shared/models/task.model';
 import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
+import {Withdrawal} from "@app/shared/models/withdrawal.model";
 
-export interface HajjWithdrawal extends FlowObject {
-    remarks: string;
-    endDate: Date | null;
-    requester: Staff | null;
+export interface HajjWithdrawal extends Withdrawal {
+    fromDate: Date | null;
+    toDate: Date | null;
 }
 
 export interface HajjWithdrawalResult {
@@ -38,8 +38,9 @@ export interface HajjWithdrawalRecordSummaryResult {
 }
 
 export interface HajjWithdrawalTaskSummary extends Task {
+    fromDate: Date;
+    toDate: Date;
     document: HajjWithdrawal;
-    title: string;
 }
 
 export interface HajjWithdrawalTaskSummaryResult {
@@ -60,12 +61,23 @@ export const initHajjWithdrawalRecordResult: HajjWithdrawalRecordSummaryResult =
 };
 
 export const initHajjWithdrawal: HajjWithdrawal = {
+    account: undefined,
+    approvedAmount: 0,
+    budget: undefined,
+    contributionPortion: 0,
+    contributor: undefined,
+    dividendPortion: 0,
+    entitledAmount: 0,
+    militaryId: "",
+    paymentMethod: undefined,
+    toDate: undefined,
+    withdrawalSource: undefined,
+    withdrawalStatus: undefined,
+    withdrawalType: undefined,
     uuid: "",
     description: "",
-    endDate: null,
+    fromDate: null,
     referenceNo: "",
-    remarks: "",
-    requester: null,
     sourceNo: "",
     flowData: initFlowData,
     flowState: FlowState.DRAFTED
@@ -75,6 +87,7 @@ export const initHajjWithdrawal: HajjWithdrawal = {
 export const initHajjWithdrawals: HajjWithdrawal[] = [];
 
 export const initHajjWithdrawalTaskSummary: HajjWithdrawalTaskSummary = {
+    fromDate: undefined, toDate: undefined,
     uuid: "",
     candidate: "",
     createdDate: undefined,
@@ -85,7 +98,6 @@ export const initHajjWithdrawalTaskSummary: HajjWithdrawalTaskSummary = {
     referenceNo: "",
     sourceNo: "",
     description: "",
-    title: "",
     document: initHajjWithdrawal,
     flowData: initFlowData,
     flowState: FlowState.DRAFTED

@@ -6,9 +6,9 @@ import {UniversityCode, UniversityCodeResult} from '@app/shared/models/universit
 export const FIND_PAGED_UNIVERSITY_CODES = '[UniversityCode] Find Paged University Codes';
 export const FIND_PAGED_UNIVERSITY_CODES_SUCCESS = '[UniversityCode] Find Paged University Codes Success';
 export const FIND_PAGED_UNIVERSITY_CODES_ERROR = '[UniversityCode] Find Paged University Codes Error';
-export const FIND_UNIVERSITY_CODES = '[UniversityCode] Find University Codes';
-export const FIND_UNIVERSITY_CODES_SUCCESS = '[UniversityCode] Find University Codes Success';
-export const FIND_UNIVERSITY_CODES_ERROR = '[UniversityCode] Find University Codes Error';
+export const LOOKUP_UNIVERSITY_CODES = '[UniversityCode] Lookup University Codes';
+export const LOOKUP_UNIVERSITY_CODES_SUCCESS = '[UniversityCode] Lookup University Codes Success';
+export const LOOKUP_UNIVERSITY_CODES_ERROR = '[UniversityCode] Lookup University Codes Error';
 export const FIND_UNIVERSITY_CODE_BY_CODE = '[UniversityCode] Find University Code By Code';
 export const FIND_UNIVERSITY_CODE_BY_CODE_SUCCESS = '[UniversityCode] Find University Code By Code Success';
 export const FIND_UNIVERSITY_CODE_BY_CODE_ERROR = '[UniversityCode] Find University Code By Code Error';
@@ -36,16 +36,16 @@ export const findPagedUniversityCodesErrorAction = createAction(
     props<ApplicationError>());
 
 
-export const findUniversityCodesAction = createAction(
-    FIND_UNIVERSITY_CODES,
+export const lookupUniversityCodesAction = createAction(
+    LOOKUP_UNIVERSITY_CODES,
     props<{ filter: string }>());
 
-export const findUniversityCodesSuccessAction = createAction(
-    FIND_UNIVERSITY_CODES_SUCCESS,
-    props<{ universityCodes: UniversityCode[] }>());
+export const lookupUniversityCodesSuccessAction = createAction(
+    LOOKUP_UNIVERSITY_CODES_SUCCESS,
+    props<{ choices: UniversityCode[] }>());
 
-export const findUniversityCodesErrorAction = createAction(
-    FIND_UNIVERSITY_CODES_ERROR,
+export const lookupUniversityCodesErrorAction = createAction(
+    LOOKUP_UNIVERSITY_CODES_ERROR,
     props<ApplicationError>());
 
 export const findUniversityCodeByCodeAction = createAction(

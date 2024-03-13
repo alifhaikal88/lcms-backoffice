@@ -15,7 +15,6 @@ import {formatDate} from "@app/utils";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
 import {TaskQuerier} from "@app/shared/models/task-querier.model";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
-import {HajjWithdrawalDocument} from "@app/shared/models/hajj-withdrawal-document.model";
 import {
     ProgramWithdrawal,
     ProgramWithdrawalRecordSummary,
@@ -33,6 +32,13 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {WithdrawalChecklist, WithdrawalChecklistResult} from "@app/shared/models/withdrawal-checklist.model";
+import {
+    EducationWithdrawal, EducationWithdrawalRecordSummary,
+    EducationWithdrawalRecordSummaryResult, EducationWithdrawalResult, EducationWithdrawalTaskSummary,
+    EducationWithdrawalTaskSummaryResult
+} from "@app/shared/models/education-withdrawal.model";
+import {HajjWithdrawalTaskStarter} from "@app/shared/models/hajj-withdrawal-task-starter.model";
+import {EducationWithdrawalTaskStarter} from "@app/shared/models/education-withdrawal-task-starter.model";
 
 @Injectable()
 export class WithdrawalService {
@@ -242,14 +248,6 @@ export class WithdrawalService {
         return this.http.get<number>(url);
     }
 
-    //  documents
-    // uploadProgramWithdrawalDocument(withdrawal: ProgramWithdrawal, file: any): Observable<ApplicationSuccess> {
-    //     const url = `${this.ENDPOINT_API}/program-withdrawals/${withdrawal.referenceNo}/program-withdrawal-documents/upload`;
-    //     const formData = new FormData();
-    //     formData.append('file', file);
-    //     return this.http.post<ApplicationSuccess>(url, formData);
-    // }
-
     // =================================================================================================================
     // HAJJ WITHDRAWAL
     // =================================================================================================================
@@ -299,14 +297,9 @@ export class WithdrawalService {
         return this.http.get<HajjWithdrawalResult>(url);
     }
 
-    findHajjWithdrawalDocuments(withdrawal: HajjWithdrawal): Observable<HajjWithdrawalDocument[]> {
-        const url = `${this.ENDPOINT_API}/hajj-withdrawals/${withdrawal.uuid}/hajj-withdrawal-documents`;
-        return this.http.get<HajjWithdrawalDocument[]>(url);
-    }
-
-    startHajjWithdrawalTask(withdrawal: HajjWithdrawal): Observable<ApplicationSuccess> {
+    startHajjWithdrawalTask(starter: HajjWithdrawalTaskStarter): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/hajj-withdrawals/start-task`;
-        return this.http.post<ApplicationSuccess>(url, withdrawal);
+        return this.http.post<ApplicationSuccess>(url, starter);
     }
 
     completeHajjWithdrawalTask(taskId: string): Observable<ApplicationSuccess> {
@@ -319,9 +312,9 @@ export class WithdrawalService {
         return this.http.post(url, null);
     }
 
-    claimHajjWithdrawalTask(taskIds: string[]) {
-        const url = `${this.ENDPOINT_API}/hajj-withdrawals/claim-task`;
-        return this.http.post(url, taskIds);
+    claimHajjWithdrawalTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/hajj-withdrawals/claim-task/${taskId}`;
+        return this.http.post(url, null);
     }
 
     removeHajjWithdrawalTask(taskId: string, remover: TaskRemover) {
@@ -351,11 +344,100 @@ export class WithdrawalService {
         return this.http.get<number>(url);
     }
 
-    //  documents
-    uploadHajjWithdrawalDocument(withdrawal: HajjWithdrawal, file: any): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/hajj-withdrawals/${withdrawal.referenceNo}/hajj-withdrawal-documents/upload`;
-        const formData = new FormData();
-        formData.append('file', file);
-        return this.http.post<ApplicationSuccess>(url, formData);
+    // =================================================================================================================
+    // EDUCATION WITHDRAWAL
+    // =================================================================================================================
+
+    findEducationWithdrawalByReferenceNo(referenceNo: string): Observable<EducationWithdrawal> {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/${referenceNo}`;
+        return this.http.get<EducationWithdrawal>(url);
     }
+
+    findAssignedEducationWithdrawals(filter: string, page: number): Observable<EducationWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<EducationWithdrawalTaskSummaryResult>(url);
+    }
+
+    findPooledEducationWithdrawals(filter: string, page: number): Observable<EducationWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<EducationWithdrawalTaskSummaryResult>(url);
+    }
+
+    findRecordEducationWithdrawals(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<EducationWithdrawalRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/education-withdrawals/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<EducationWithdrawalRecordSummaryResult>(url);
+    }
+
+    findEducationWithdrawalTaskByTaskId(taskId: string): Observable<EducationWithdrawalTaskSummary> {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<EducationWithdrawalTaskSummary>(url);
+    }
+
+    findEducationWithdrawalRecordByRecordId(recordId: string): Observable<EducationWithdrawalRecordSummary> {
+        return this.http.get<EducationWithdrawalRecordSummary>(
+            this.ENDPOINT_API + '/education-withdrawals/view-record/' + recordId
+        );
+    }
+
+    findPagedEducationWithdrawals(filter: string, page: number): Observable<EducationWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/education-withdrawals?filter=${filter}&page=${page}`;
+        return this.http.get<EducationWithdrawalResult>(url);
+    }
+
+    startEducationWithdrawalTask(starter: EducationWithdrawalTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/start-task`;
+        return this.http.post<ApplicationSuccess>(url, starter);
+    }
+
+    completeEducationWithdrawalTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseEducationWithdrawalTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/release-task/${taskId}`;
+        return this.http.post(url, null);
+    }
+
+    claimEducationWithdrawalTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/claim-task/${taskId}`;
+        return this.http.post(url, null);
+    }
+
+    removeEducationWithdrawalTask(taskId: string, remover: TaskRemover) {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/remove-task/${taskId}`;
+        return this.http.post(url, remover);
+    }
+
+    updateEducationWithdrawal(withdrawal: EducationWithdrawal): Observable<EducationWithdrawal> {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/${withdrawal.referenceNo}`;
+        return this.http.put<EducationWithdrawal>(url, withdrawal);
+    }
+
+    queryEducationWithdrawalTask(taskId: string, task: TaskQuerier) {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/query/${taskId}`;
+        return this.http.post(url, {
+            queryComment: task.queryComment
+        });
+    }
+
+    countAssignedEducationWithdrawalTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/count-assigned-task`;
+        return this.http.get<number>(url);
+    }
+
+    countPooledEducationWithdrawalTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/count-pooled-task`;
+        return this.http.get<number>(url);
+    }
+
 }

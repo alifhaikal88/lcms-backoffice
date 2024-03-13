@@ -75,11 +75,6 @@ export class AppMenuComponent implements OnInit {
                 icon: 'pi pi-fw pi-file',
                 items: [
                     {
-                        label: 'Berhenti',
-                        icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/contributors']
-                    },
-                    {
                         label: 'Perumahan',
                         icon: 'pi pi-fw pi-folder',
                         routerLink: ['/withdrawal/housing-withdrawals']
@@ -87,17 +82,22 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'Pendidikan',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/education-withdrawals']
+                        routerLink: ['/withdrawal/education-withdrawals/inbox/assigned']
                     },
                     {
                         label: 'Haji',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/hajj-withdrawals']
+                        routerLink: ['/withdrawal/hajj-withdrawals/inbox/assigned']
                     },
                     {
                         label: 'Program',
                         icon: 'pi pi-fw pi-folder',
                         routerLink: ['/withdrawal/program-withdrawals/inbox/assigned']
+                    },
+                    {
+                        label: 'Berhenti',
+                        icon: 'pi pi-fw pi-folder',
+                        routerLink: ['/withdrawal/contributors']
                     },
                     {
                         label: 'Tamat Perkhidmatan(Pencarum)',

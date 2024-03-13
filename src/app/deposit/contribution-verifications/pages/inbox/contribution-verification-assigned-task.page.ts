@@ -26,8 +26,6 @@ import {
     templateUrl: './contribution-verification-assigned-task.page.html',
 })
 export class ContributionVerificationAssignedTaskPage implements OnInit, OnDestroy {
-
-    title = 'Contribution Verification Request';
     contributionVerificationAssignedTaskResult$!: Observable<ContributionVerificationTaskSummaryResult>;
     contributionVerificationAssignedCountTask$!: Observable<number>;
     totalRecords = 0;

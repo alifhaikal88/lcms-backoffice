@@ -213,14 +213,13 @@ export class CommonService {
         const url = `${this.ENDPOINT_API}/university-codes/${id}`;
         return this.http.get<UniversityCode>(url);
     }
-
     findUniversityCodeByCode(code: string): Observable<UniversityCode> {
         const url = `${this.ENDPOINT_API}/university-codes/${code}`;
         return this.http.get<UniversityCode>(url);
     }
 
-    findUniversityCodes(filter: string): Observable<UniversityCode[]> {
-        const url = `${this.ENDPOINT_API}/university-codes?filter=${filter}`;
+    lookupUniversityCodes(filter: string): Observable<UniversityCode[]> {
+        const url = `${this.ENDPOINT_API}/university-codes/lookup?filter=${filter}`;
         return this.http.get<UniversityCode[]>(url);
     }
 

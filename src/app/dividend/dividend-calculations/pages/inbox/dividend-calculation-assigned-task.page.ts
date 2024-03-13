@@ -26,8 +26,6 @@ import {
     templateUrl: './dividend-calculation-assigned-task.page.html',
 })
 export class DividendCalculationAssignedTaskPage implements OnInit, OnDestroy {
-
-    title = 'Monthly Closing Request';
     dividendCalculationAssignedTaskResult$!: Observable<DividendCalculationTaskSummaryResult>;
     dividendCalculationAssignedCountTask$!: Observable<number>;
     totalRecords = 0;

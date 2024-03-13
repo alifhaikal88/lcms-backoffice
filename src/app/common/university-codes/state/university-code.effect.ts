@@ -12,9 +12,9 @@ import {
     findUniversityCodeByCodeAction,
     findUniversityCodeByCodeErrorAction,
     findUniversityCodeByCodeSuccessAction,
-    findUniversityCodesAction,
-    findUniversityCodesErrorAction,
-    findUniversityCodesSuccessAction,
+    lookupUniversityCodesAction,
+    lookupUniversityCodesErrorAction,
+    lookupUniversityCodesSuccessAction,
     removeUniversityCodeAction,
     removeUniversityCodeErrorAction,
     removeUniversityCodeSuccessAction,
@@ -57,13 +57,13 @@ export class UniversityCodeEffects {
                     catchError(error => of(findUniversityCodeByCodeErrorAction(error))))),
         ));
 
-    findUniversityCodes$ = createEffect(() =>
+    lookupUniversityCodes$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findUniversityCodesAction),
-            switchMap(action => this.commonService.findUniversityCodes(action.filter)
+            ofType(lookupUniversityCodesAction),
+            switchMap(action => this.commonService.lookupUniversityCodes(action.filter)
                 .pipe(
-                    map((universityCodes) => findUniversityCodesSuccessAction({universityCodes})),
-                    catchError(error => of(findUniversityCodesErrorAction(error))))),
+                    map((choices) => lookupUniversityCodesSuccessAction({choices})),
+                    catchError(error => of(lookupUniversityCodesErrorAction(error))))),
         ));
 
     saveUniversityCode$ = createEffect(() =>

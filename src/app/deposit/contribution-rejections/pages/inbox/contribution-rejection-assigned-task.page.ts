@@ -26,8 +26,6 @@ import {
     templateUrl: './contribution-rejection-assigned-task.page.html',
 })
 export class ContributionRejectionAssignedTaskPage implements OnInit, OnDestroy {
-
-    title = 'Contribution Rejection Request';
     contributionRejectionAssignedTaskResult$!: Observable<ContributionRejectionTaskSummaryResult>;
     contributionRejectionAssignedCountTask$!: Observable<number>;
     totalRecords = 0;

@@ -108,6 +108,7 @@ import {BusinessYearDetailPage} from "@app/common/business-years/pages/business-
         DepartmentLookup,
         BusinessYearAutocomplete,
         BusinessMonthAutocomplete,
+        UniversityCodeAutocomplete,
     ],
     providers: [
         CommonService,

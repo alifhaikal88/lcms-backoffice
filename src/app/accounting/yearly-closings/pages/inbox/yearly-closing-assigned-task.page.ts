@@ -26,8 +26,6 @@ import {
     templateUrl: './yearly-closing-assigned-task.page.html',
 })
 export class YearlyClosingAssignedTaskPage implements OnInit, OnDestroy {
-
-    title = 'Yearly Closing Request';
     yearlyClosingAssignedTaskResult$!: Observable<YearlyClosingTaskSummaryResult>;
     yearlyClosingAssignedCountTask$!: Observable<number>;
     totalRecords = 0;

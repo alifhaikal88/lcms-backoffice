@@ -1,40 +1,34 @@
-import {Component, ElementRef, Input, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
-import {ConfirmationService} from 'primeng/api';
+import {ConfirmationService, SelectItem} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {Router} from '@angular/router';
-import {HajjWithdrawalRecordSummary, HajjWithdrawalRecordSummaryResult} from "@app/shared/models/hajj-withdrawal.model";
+import {HajjWithdrawalRecordSummaryResult} from "@app/shared/models/hajj-withdrawal.model";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
-import {selectHajjWithdrawalRecordResult} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
 import {HajjWithdrawalState} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.state";
+import {
+    selectHajjWithdrawalRecordResult
+} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
 import {findRecordHajjWithdrawalsAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 
 @UntilDestroy()
 @Component({
-    selector: 'lcms-hajj-withdrawal-record-list-page',
-    templateUrl: './hajj-withdrawal-record-list.page.html',
+    selector: 'lcms-hajj-withdrawal-archived-record-page',
+    templateUrl: './hajj-withdrawal-archived-record.page.html',
 })
-export class HajjWithdrawalRecordListPage implements OnInit, OnDestroy {
+export class HajjWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
 
-    @ViewChild('filterRef') filterElm!: ElementRef;
-    title = 'Search';
     hajjWithdrawalRecordResult$!: Observable<HajjWithdrawalRecordSummaryResult>;
     searchForm: FormGroup;
     totalRecords = 0;
-    hasSearch: boolean = false;
-    PAGE_NAME: string = 'UserApplicationRecordListPage';
-    SELECTED_COLUMN = this.PAGE_NAME + '.SelectedColumn';
 
-    _selectedCol: any[] = [];
-    cols = [
-        {field: 'referenceNo', header: 'Reference No', style: {class: 'col-1'}},
-        {field: 'sourceNo', header: '', style: {class: 'col-1'}, format: 'col-1'},
-        {field: 'requestedDate', header: 'Requested Date', style: {class: 'col-1'}, format: 'date'},
-        {field: 'remarks', header: 'Remarks', style: {class: 'col-4'}},
-        {field: 'flowState', header: 'Status', style: {class: 'col-2'}, format: 'flowStatePipe'},
-    ];
+    searchFilter: string = '';
+    dateRange: Date[] = []; // Holds start and end date
+    statusOptions: SelectItem[]; // Dropdown options for status
+    selectedStatus: any; // Selected status
+
 
     constructor(public confirmationService: ConfirmationService,
                 public fb: FormBuilder,
@@ -51,30 +45,13 @@ export class HajjWithdrawalRecordListPage implements OnInit, OnDestroy {
     ngOnInit() {
         this.hajjWithdrawalRecordResult$ = this.store.pipe(select(selectHajjWithdrawalRecordResult));
         this.hajjWithdrawalRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
-
-        this.hasSearch = false;
-        this._selectedCol.push(...this.cols.filter(f => f.field == 'referenceNo'));
-        this._selectedCol.push(...this.cols.filter(f => f.field == 'createdDate'));
-        this._selectedCol.push(...this.cols.filter(f => f.field == 'flowState'));
     }
-
-    @Input() get selectedColumns(): any[] {
-        return this._selectedCol;
-    }
-
-    set selectedColumns(val: any[]) {
-        this._selectedCol = this.cols.filter(col => val.includes(col));
-    }
-
-    updateSelectedColumns($event:any) {
-    }
-
     ngAfterViewInit() {
         this.focusOnInput();
     }
 
-    view(evt:any) {
-        this.router.navigate(['/withdrawal/hajj-withdrawal-records/history', evt.data.referenceNo]);
+    viewRecord(evt:any) {
+        this.router.navigate(['/withdrawal/hajj-withdrawals/records', evt.data.referenceNo]);
     }
 
     search() {
@@ -83,10 +60,8 @@ export class HajjWithdrawalRecordListPage implements OnInit, OnDestroy {
             flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
-
             page: 1,
         }));
-        // this.hasSearch = true;
     }
 
     resetSearchForm() {
@@ -108,26 +83,25 @@ export class HajjWithdrawalRecordListPage implements OnInit, OnDestroy {
     // }
 
     focusOnInput() {
-        this.filterElm.nativeElement.focus();
     }
 
-    trackByFn(index:any, item: HajjWithdrawalRecordSummary) {
-        return item.id;
-    };
-
-    loadData($event: any) {
+    loadArchivedRecords($event: any) {
         // if (this.hasSearch) {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
         this.store.dispatch(findRecordHajjWithdrawalsAction({
-            filter: this.searchForm.value.filter,
+            filter: this.searchForm.controls['filter'].value,
+            flowState: this.searchForm.controls['flowState'].value,
+            fromDate: this.searchForm.controls['fromDate'].value,
+            toDate: this.searchForm.controls['toDate'].value,
             page: page,
-            flowState: this.searchForm.value.flowState,
-            fromDate: this.searchForm.value.fromDate,
-            toDate: this.searchForm.value.toDate
         }));
         // }
+    }
+
+    onGlobalFilter(event: Event) {
+        var filter = (event.target as HTMLInputElement).value;
     }
 
     ngOnDestroy() {

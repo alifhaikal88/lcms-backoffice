@@ -4,15 +4,18 @@ import {
     countAssignedHajjWithdrawalSuccessAction,
     countPooledHajjWithdrawalSuccessAction,
     findAssignedHajjWithdrawalsSuccessAction,
-    findHajjWithdrawalByReferenceNoSuccessAction,
-    findHajjWithdrawalTaskByTaskIdSuccessAction,
     findPagedHajjWithdrawalsSuccessAction,
     findPooledHajjWithdrawalsSuccessAction,
+    findHajjWithdrawalByReferenceNoSuccessAction,
+    findHajjWithdrawalTaskByTaskIdSuccessAction,
     findRecordHajjWithdrawalsSuccessAction,
+    findTodayWithdrawalBudgetSuccessAction, findWithdrawalDocumentChecklistsSuccessAction,
+    findWithdrawalDocumentsSuccessAction,
+    findWithdrawalTransactionsSuccessAction,
     loadHajjWithdrawalAction,
     newHajjWithdrawalTaskAction
 } from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
-import {HajjWithdrawalState, initState} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.state';
+import {initState, HajjWithdrawalState} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.state';
 
 
 const reducer = createReducer(
@@ -46,6 +49,18 @@ const reducer = createReducer(
     }),
     on(findHajjWithdrawalByReferenceNoSuccessAction, (state, result) => {
         return {...state, hajjWithdrawal: result};
+    }),
+    on(findWithdrawalDocumentsSuccessAction, (state, {documents}) => {
+        return {...state, hajjWithdrawalDocuments: documents};
+    }),
+    on(findWithdrawalDocumentChecklistsSuccessAction, (state, {checklists}) => {
+        return {...state, hajjWithdrawalDocumentChecklists: checklists};
+    }),
+    on(findWithdrawalTransactionsSuccessAction, (state, {transactions}) => {
+        return {...state, hajjWithdrawalTransactions: transactions};
+    }),
+    on(findTodayWithdrawalBudgetSuccessAction, (state, result) => {
+        return {...state, hajjWithdrawalBudget: result};
     }),
 );
 

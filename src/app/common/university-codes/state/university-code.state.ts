@@ -8,12 +8,12 @@ import {
 
 export interface UniversityCodeState {
     universityCodeResult: UniversityCodeResult;
-    universityCodes: UniversityCode[];
+    universityCodeChoices: UniversityCode[];
     universityCode: UniversityCode;
 }
 
 export const initState: UniversityCodeState = {
     universityCode: initUniversityCode,
-    universityCodes: initUniversityCodes,
+    universityCodeChoices: initUniversityCodes,
     universityCodeResult: initUniversityCodeResult,
 };

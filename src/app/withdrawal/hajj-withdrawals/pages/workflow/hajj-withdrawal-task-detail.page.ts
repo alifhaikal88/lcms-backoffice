@@ -4,16 +4,18 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
-import {selectHajjWithdrawalTask} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector';
-import {HajjWithdrawalTaskSummary} from '@app/shared/models/hajj-withdrawal.model';
-import {findHajjWithdrawalTaskByTaskIdAction} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
+import {HajjWithdrawalTaskSummary} from "@app/shared/models/hajj-withdrawal.model";
+import {selectHajjWithdrawalTask} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
+import {
+    findHajjWithdrawalTaskByTaskIdAction
+} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 
 @Component({
     selector: 'lcms-hajj-withdrawal-task-detail-page',
     template: `
-        <lcms-hajj-withdrawal-workflow-page
+        <lcms-hajj-withdrawal-task-page
             [hajjWithdrawalTask]="hajjWithdrawalTask$ | async">
-        </lcms-hajj-withdrawal-workflow-page>
+        </lcms-hajj-withdrawal-task-page>
     `
 })
 
@@ -29,7 +31,6 @@ export class HajjWithdrawalTaskDetailPage implements OnInit {
         this.route.params.subscribe((params) => {
             const taskId = params['taskId'];
             console.log(`taskId ${taskId}`);
-
             this.store.dispatch(findHajjWithdrawalTaskByTaskIdAction({taskId: taskId}));
         });
     }

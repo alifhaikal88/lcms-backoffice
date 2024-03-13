@@ -1,7 +1,6 @@
         <p-table #tbl2
          (onLazyLoad)="loadPooledTasks($event)"
          (onRowSelect)="viewTask($event.data.taskId)"
-         [columns]="cols2"
          [lazyLoadOnInit]="false"
          [autoLayout]="true"
          [lazy]="true"

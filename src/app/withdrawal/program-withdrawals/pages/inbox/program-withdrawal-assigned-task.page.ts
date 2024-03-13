@@ -26,8 +26,6 @@ import {
     templateUrl: './program-withdrawal-assigned-task.page.html',
 })
 export class ProgramWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
-
-    title = 'Contribution Verification Request';
     programWithdrawalAssignedTaskResult$!: Observable<ProgramWithdrawalTaskSummaryResult>;
     programWithdrawalAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
