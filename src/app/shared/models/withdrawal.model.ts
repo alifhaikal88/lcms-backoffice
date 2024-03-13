@@ -15,6 +15,8 @@ export interface Withdrawal extends FlowObject {
     militaryId: string;
     entitledAmount: number;
     approvedAmount: number;
+    contributionPortion: number;
+    dividendPortion: number;
     paymentMethod: PaymentMethod;
     withdrawalStatus: WithdrawalStatus;
     withdrawalType: WithdrawalType;
@@ -73,6 +75,8 @@ export const initWithdrawalRecordResult: WithdrawalRecordSummaryResult = {
 };
 
 export const initWithdrawal: Withdrawal = {
+    contributionPortion: 0,
+    dividendPortion: 0,
     withdrawalStatus: undefined,
     withdrawalSource: undefined,
     withdrawalType: undefined,

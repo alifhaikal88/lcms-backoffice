@@ -58,6 +58,8 @@ export const initProgramWithdrawalRecordResult: ProgramWithdrawalRecordSummaryRe
 };
 
 export const initProgramWithdrawal: ProgramWithdrawal = {
+    contributionPortion: 0,
+    dividendPortion: 0,
     withdrawalStatus: undefined,
     withdrawalSource: undefined,
     withdrawalType: undefined,
@@ -66,7 +68,7 @@ export const initProgramWithdrawal: ProgramWithdrawal = {
     uuid: "",
     description: "", account: undefined, program: undefined,
     referenceNo: "",
-    militaryId:"",
+    militaryId: "",
     contributor: null,
     sourceNo: "",
     flowData: initFlowData,

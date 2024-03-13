@@ -148,6 +148,14 @@
                         <p>{{ programWithdrawalTask.document.approvedAmount | number:'1.2-2' }} </p>
                     </div>
                     <div class="field col-12">
+                        <label class="text-gray-500">From Contribution</label>
+                        <p>{{ programWithdrawalTask.document.contributionPortion | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">From Dividend</label>
+                        <p>{{ programWithdrawalTask.document.dividendPortion | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
                         <label class="text-gray-500">Account No</label>
                         <p>{{ programWithdrawalTask.document.account?.accountNo }}</p>
                     </div>
