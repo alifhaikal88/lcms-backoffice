@@ -39,6 +39,12 @@ import {
 } from "@app/shared/models/education-withdrawal.model";
 import {HajjWithdrawalTaskStarter} from "@app/shared/models/hajj-withdrawal-task-starter.model";
 import {EducationWithdrawalTaskStarter} from "@app/shared/models/education-withdrawal-task-starter.model";
+import {
+    HousingWithdrawal, HousingWithdrawalRecordSummary,
+    HousingWithdrawalRecordSummaryResult, HousingWithdrawalResult, HousingWithdrawalTaskSummary,
+    HousingWithdrawalTaskSummaryResult
+} from "@app/shared/models/housing-withdrawal.model";
+import {HousingWithdrawalTaskStarter} from "@app/shared/models/housing-withdrawal-task-starter.model";
 
 @Injectable()
 export class WithdrawalService {
@@ -194,11 +200,6 @@ export class WithdrawalService {
     findPagedProgramWithdrawals(filter: string, page: number): Observable<ProgramWithdrawalResult> {
         const url = `${this.ENDPOINT_API}/program-withdrawals?filter=${filter}&page=${page}`;
         return this.http.get<ProgramWithdrawalResult>(url);
-    }
-
-    findProgramWithdrawalDocuments(withdrawal: ProgramWithdrawal): Observable<ProgramWithdrawalDocument[]> {
-        const url = `${this.ENDPOINT_API}/program-withdrawals/${withdrawal.uuid}/program-withdrawal-documents`;
-        return this.http.get<ProgramWithdrawalDocument[]>(url);
     }
 
     startProgramWithdrawalTask(starter: ProgramWithdrawalTaskStarter): Observable<ApplicationSuccess> {
@@ -440,4 +441,99 @@ export class WithdrawalService {
         return this.http.get<number>(url);
     }
 
+    // =================================================================================================================
+    // HOUSING WITHDRAWAL
+    // =================================================================================================================
+
+    findHousingWithdrawalByReferenceNo(referenceNo: string): Observable<HousingWithdrawal> {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/${referenceNo}`;
+        return this.http.get<HousingWithdrawal>(url);
+    }
+
+    findAssignedHousingWithdrawals(filter: string, page: number): Observable<HousingWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<HousingWithdrawalTaskSummaryResult>(url);
+    }
+
+    findPooledHousingWithdrawals(filter: string, page: number): Observable<HousingWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<HousingWithdrawalTaskSummaryResult>(url);
+    }
+
+    findRecordHousingWithdrawals(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<HousingWithdrawalRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/housing-withdrawals/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<HousingWithdrawalRecordSummaryResult>(url);
+    }
+
+    findHousingWithdrawalTaskByTaskId(taskId: string): Observable<HousingWithdrawalTaskSummary> {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<HousingWithdrawalTaskSummary>(url);
+    }
+
+    findHousingWithdrawalRecordByRecordId(recordId: string): Observable<HousingWithdrawalRecordSummary> {
+        return this.http.get<HousingWithdrawalRecordSummary>(
+            this.ENDPOINT_API + '/housing-withdrawals/view-record/' + recordId
+        );
+    }
+
+    findPagedHousingWithdrawals(filter: string, page: number): Observable<HousingWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals?filter=${filter}&page=${page}`;
+        return this.http.get<HousingWithdrawalResult>(url);
+    }
+
+    startHousingWithdrawalTask(starter: HousingWithdrawalTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/start-task`;
+        return this.http.post<ApplicationSuccess>(url, starter);
+    }
+
+    completeHousingWithdrawalTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseHousingWithdrawalTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/release-task/${taskId}`;
+        return this.http.post(url, null);
+    }
+
+    claimHousingWithdrawalTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/claim-task/${taskId}`;
+        return this.http.post(url, null);
+    }
+
+    removeHousingWithdrawalTask(taskId: string, remover: TaskRemover) {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/remove-task/${taskId}`;
+        return this.http.post(url, remover);
+    }
+
+    updateHousingWithdrawal(withdrawal: HousingWithdrawal): Observable<HousingWithdrawal> {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/${withdrawal.referenceNo}`;
+        return this.http.put<HousingWithdrawal>(url, withdrawal);
+    }
+
+    queryHousingWithdrawalTask(taskId: string, task: TaskQuerier) {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/query/${taskId}`;
+        return this.http.post(url, {
+            queryComment: task.queryComment
+        });
+    }
+
+    countAssignedHousingWithdrawalTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/count-assigned-task`;
+        return this.http.get<number>(url);
+    }
+
+    countPooledHousingWithdrawalTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/count-pooled-task`;
+        return this.http.get<number>(url);
+    }
 }

@@ -126,6 +126,47 @@ import {HajjWithdrawalEditorDialog} from "@app/withdrawal/hajj-withdrawals/compo
 import {EducationWithdrawalEffects} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.effect";
 import {HajjWithdrawalEffects} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.effect";
 import {WithdrawalSource} from "@app/shared/models/withdrawal-source.enum";
+import {HousingWithdrawalEffects} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.effect";
+import {
+    HousingWithdrawalDocumentTable
+} from "@app/withdrawal/housing-withdrawals/components/housing-withdrawal-document.table";
+import {
+    HousingWithdrawalDocumentChecklistTable
+} from "@app/withdrawal/housing-withdrawals/components/housing-withdrawal-document-checklist.table";
+import {
+    HousingWithdrawalInboxPage
+} from "@app/withdrawal/housing-withdrawals/pages/inbox/housing-withdrawal-inbox.page";
+import {
+    HousingWithdrawalWorkflowPage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-workflow.page";
+import {HousingWithdrawalSidebar} from "@app/withdrawal/housing-withdrawals/components/housing-withdrawal.sidebar";
+import {
+    HousingWithdrawalAssignedTaskPage
+} from "@app/withdrawal/housing-withdrawals/pages/inbox/housing-withdrawal-assigned-task.page";
+import {
+    HousingWithdrawalPooledTaskPage
+} from "@app/withdrawal/housing-withdrawals/pages/inbox/housing-withdrawal-pooled-task.page";
+import {
+    HousingWithdrawalArchivedRecordPage
+} from "@app/withdrawal/housing-withdrawals/pages/inbox/housing-withdrawal-archived-record.page";
+import {HousingWithdrawalPage} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal.page";
+import {
+    HousingWithdrawalTaskPage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-task.page";
+import {
+    HousingWithdrawalTaskStarterPage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-task-starter.page";
+import {
+    HousingWithdrawalDraftPage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-draft.page";
+import {
+    HousingWithdrawalTaskDetailPage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-task-detail.page";
+import {
+    HousingWithdrawalEditorDialog
+} from "@app/withdrawal/housing-withdrawals/components/housing-withdrawal-editor.dialog";
+import {WithdrawalReasonSelect} from "@app/withdrawal/withdrawals/components/withdrawal-reason.select";
+import {WithdrawalReasonPipe} from "@app/shared/pipes/withdrawal-reason.pipe";
 
 @NgModule({
     imports: [
@@ -140,7 +181,7 @@ import {WithdrawalSource} from "@app/shared/models/withdrawal-source.enum";
             ProgramWithdrawalEffects,
             HajjWithdrawalEffects,
             EducationWithdrawalEffects,
-
+            HousingWithdrawalEffects,
         ]),
     ],
     declarations: [
@@ -157,6 +198,7 @@ import {WithdrawalSource} from "@app/shared/models/withdrawal-source.enum";
         ProgramListPage,
         // withdrawal
         WithdrawalSourceSelect,
+        WithdrawalReasonSelect,
         // program withdrawal
         ProgramWithdrawalDocumentTable,
         ProgramWithdrawalDocumentChecklistTable,
@@ -175,7 +217,6 @@ import {WithdrawalSource} from "@app/shared/models/withdrawal-source.enum";
         ProgramWithdrawalTaskDetailPage,
         ProgramWithdrawalWorkflowPage,
         ProgramWithdrawalEditorDialog,
-
         // hajj withdrawal
         HajjWithdrawalDocumentTable,
         HajjWithdrawalDocumentChecklistTable,
@@ -192,7 +233,6 @@ import {WithdrawalSource} from "@app/shared/models/withdrawal-source.enum";
         HajjWithdrawalTaskDetailPage,
         HajjWithdrawalWorkflowPage,
         HajjWithdrawalEditorDialog,
-
         // education withdrawal
         EducationWithdrawalDocumentTable,
         EducationWithdrawalDocumentChecklistTable,
@@ -209,10 +249,27 @@ import {WithdrawalSource} from "@app/shared/models/withdrawal-source.enum";
         EducationWithdrawalTaskDetailPage,
         EducationWithdrawalWorkflowPage,
         EducationWithdrawalEditorDialog,
+        // housing withdrawal
+        HousingWithdrawalDocumentTable,
+        HousingWithdrawalDocumentChecklistTable,
+        HousingWithdrawalInboxPage,
+        HousingWithdrawalWorkflowPage,
+        HousingWithdrawalSidebar,
+        HousingWithdrawalAssignedTaskPage,
+        HousingWithdrawalPooledTaskPage,
+        HousingWithdrawalArchivedRecordPage,
+        HousingWithdrawalPage,
+        HousingWithdrawalTaskPage,
+        HousingWithdrawalTaskStarterPage,
+        HousingWithdrawalDraftPage,
+        HousingWithdrawalTaskDetailPage,
+        HousingWithdrawalWorkflowPage,
+        HousingWithdrawalEditorDialog,
     ],
     exports: [],
     providers: [
         WithdrawalSourcePipe,
+        WithdrawalReasonPipe,
         WithdrawalService
     ]
 })

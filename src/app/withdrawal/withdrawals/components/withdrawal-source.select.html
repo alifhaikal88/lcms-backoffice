@@ -1,10 +1,10 @@
 <span class="md-inputfield">
     <p-dropdown (ngModelChange)="writeValue($event)"
-                [ngModel]="option" 
+                [ngModel]="option"
                 [options]="options"
-                [placeholder]="'Select type'"
+                [placeholder]="'Select source'"
                 [showClear]="true"
-                id="dayType">
+                id="source">
     </p-dropdown>
-    <label [hidden]="hideFloatLabel" for="dayType">Type</label>
+    <label [hidden]="hideFloatLabel" for="source">Source</label>
 </span>

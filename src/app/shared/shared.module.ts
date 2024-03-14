@@ -117,6 +117,8 @@ import {ContributorAccountAllocationPipe} from "@app/shared/pipes/contributor-ac
 import {ReferralTypePipe} from "@app/shared/pipes/referral-type.pipe";
 import {PaymentMethodPipe} from "@app/shared/pipes/payment-method.pipe";
 import {PaymentMethodSelect} from "@app/shared/components/payment-method.select";
+import {WithdrawalReasonPipe} from "@app/shared/pipes/withdrawal-reason.pipe";
+import {ClipboardCopyComponent} from "@app/shared/components/clipboard-copy-component";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -237,6 +239,7 @@ const CUSTOM_PIPES: Pipe[] = [
     ContributorRevisionActionPipe,
     BusinessDayTypePipePipe,
     WithdrawalSourcePipe,
+    WithdrawalReasonPipe,
     ReferralTypePipe,
     EventTypePipe,
     ConvertToKilobytePipe,
@@ -247,6 +250,7 @@ const SHARED_COMPONENTS: any[] = [
     YearSelect,
     MonthSelect,
     PaymentMethodSelect,
+    ClipboardCopyComponent,
 ];
 
 @NgModule({

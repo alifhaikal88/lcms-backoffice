@@ -1,0 +1,5 @@
+export enum WithdrawalReason {
+    BELI_DAN_BINA='BELI_DAN_BINA',
+    BELI_DARI_PEMAJU = 'BELI_DARI_PEMAJU',
+    BELI_DARI_INDIVIDU = 'BELI_DARI_INDIVIDU'
+}

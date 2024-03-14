@@ -63,6 +63,27 @@ import {
 import {
     HajjWithdrawalTaskStarterPage
 } from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-task-starter.page";
+import {
+    HousingWithdrawalInboxPage
+} from "@app/withdrawal/housing-withdrawals/pages/inbox/housing-withdrawal-inbox.page";
+import {
+    HousingWithdrawalAssignedTaskPage
+} from "@app/withdrawal/housing-withdrawals/pages/inbox/housing-withdrawal-assigned-task.page";
+import {
+    HousingWithdrawalPooledTaskPage
+} from "@app/withdrawal/housing-withdrawals/pages/inbox/housing-withdrawal-pooled-task.page";
+import {
+    HousingWithdrawalArchivedRecordPage
+} from "@app/withdrawal/housing-withdrawals/pages/inbox/housing-withdrawal-archived-record.page";
+import {
+    HousingWithdrawalWorkflowPage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-workflow.page";
+import {
+    HousingWithdrawalTaskStarterPage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-task-starter.page";
+import {
+    HousingWithdrawalTaskDetailPage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-task-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -214,6 +235,51 @@ import {
                     path: 'task/:taskId',
                     data: {breadcrumb: 'Task Detail'},
                     component: EducationWithdrawalTaskDetailPage,
+                },
+            ]
+        },
+        {
+            path: 'housing-withdrawals/inbox',
+            data: {breadcrumb: 'Housing Withdrawals'},
+            component: HousingWithdrawalInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'My Tasks'},
+                    component: HousingWithdrawalAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Open Tasks'},
+                    component: HousingWithdrawalPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: HousingWithdrawalArchivedRecordPage,
+                },
+            ]
+        },
+        {
+            path: 'housing-withdrawals/workflow',
+            data: {breadcrumb: 'Housing Withdrawals'},
+            component: HousingWithdrawalWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: HousingWithdrawalTaskStarterPage,
+
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: HousingWithdrawalTaskDetailPage,
                 },
             ]
         },

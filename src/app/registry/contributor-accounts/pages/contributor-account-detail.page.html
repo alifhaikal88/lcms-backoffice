@@ -30,7 +30,9 @@
             <div class="formgrid grid">
                 <div class="field col-4">
                     <label class="text-gray-500">Military Id</label>
-                    <p>{{ contributorAccount?.militaryId }}</p>
+                    <p>
+                        <lcms-clipboard-copy [textToCopy]="contributorAccount?.militaryId"></lcms-clipboard-copy>
+                    </p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Start Date</label>
@@ -46,7 +48,10 @@
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">NRIC</label>
-                    <p>{{ contributorAccount?.contributor?.nricNo }}</p>
+                    <p>
+                        <lcms-clipboard-copy
+                            [textToCopy]="contributorAccount?.contributor?.nricNo"></lcms-clipboard-copy>
+                    </p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Service</label>

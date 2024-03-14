@@ -13,6 +13,8 @@ import {WithdrawalChecklistState} from "@app/withdrawal/withdrawal-checklists/st
 import {withdrawalChecklistReducer} from "@app/withdrawal/withdrawal-checklists/state/withdrawal-checklist.reducer";
 import {HajjWithdrawalState} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.state";
 import {hajjWithdrawalReducer} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.reducer";
+import {HousingWithdrawalState} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.state";
+import {housingWithdrawalReducer} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.reducer";
 
 export const FEATURE_NAME = 'withdrawal';
 export const selectWithdrawalModuleState = createFeatureSelector<WithdrawalModuleState>(
@@ -26,6 +28,7 @@ export interface WithdrawalModuleState {
     programWithdrawalState: ProgramWithdrawalState;
     hajjWithdrawalState: HajjWithdrawalState;
     educationWithdrawalState: EducationWithdrawalState;
+    housingWithdrawalState: HousingWithdrawalState;
 }
 
 export const reducers: ActionReducerMap<WithdrawalModuleState> = {
@@ -35,6 +38,7 @@ export const reducers: ActionReducerMap<WithdrawalModuleState> = {
     programWithdrawalState: programWithdrawalReducer,
     hajjWithdrawalState: hajjWithdrawalReducer,
     educationWithdrawalState: educationWithdrawalReducer,
+    housingWithdrawalState: housingWithdrawalReducer,
 };
 
 export interface State extends AppState {

@@ -60,12 +60,12 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'Pengesahan Caruman',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/deposit/contribution-verifications/inbox/assigned']
+                        routerLink: ['/deposit/contribution-verifications/inbox']
                     },
                     {
                         label: 'Penolakan Caruman',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/deposit/contribution-rejections/inbox/assigned']
+                        routerLink: ['/deposit/contribution-rejections/inbox']
                     },
                 ]
             },
@@ -77,22 +77,22 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'Perumahan',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/housing-withdrawals']
+                        routerLink: ['/withdrawal/housing-withdrawals/inbox']
                     },
                     {
                         label: 'Pendidikan',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/education-withdrawals/inbox/assigned']
+                        routerLink: ['/withdrawal/education-withdrawals/inbox']
                     },
                     {
                         label: 'Haji',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/hajj-withdrawals/inbox/assigned']
+                        routerLink: ['/withdrawal/hajj-withdrawals/inbox']
                     },
                     {
                         label: 'Program',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/program-withdrawals/inbox/assigned']
+                        routerLink: ['/withdrawal/program-withdrawals/inbox']
                     },
                     {
                         label: 'Berhenti',
@@ -164,7 +164,7 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'Referral',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/payment/referrals/inbox/assigned']
+                        routerLink: ['/payment/referrals/inbox']
                     },
                     {
                         label: 'Voucher',
@@ -186,7 +186,7 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'Dividend Calculation',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/dividend/dividend-calculations/inbox/assigned']
+                        routerLink: ['/dividend/dividend-calculations/inbox']
                     },
                 ]
             },
@@ -213,17 +213,17 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'Monthly Closing',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/accounting/monthly-closings/inbox/assigned']
+                        routerLink: ['/accounting/monthly-closings/inbox']
                     },
                     {
                         label: 'Yearly Closing',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/accounting/yearly-closings/inbox/assigned']
+                        routerLink: ['/accounting/yearly-closings/inbox']
                     },
                     {
                         label: 'Pelarasan Caruman',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/accounting/contributor-journals/inbox/assigned']
+                        routerLink: ['/accounting/contributor-journals/inbox']
                     },
                 ]
             },
@@ -371,7 +371,7 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'User Applications',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['identity/user-applications/inbox/assigned']
+                        routerLink: ['identity/user-applications/inbox']
                     }
                 ]
             },

@@ -32,7 +32,7 @@
                 <ng-template let-rowData pTemplate="body">
                     <tr>
                         <td class="text-left">
-                            {{ rowData?.accountNo }}
+                            <lcms-clipboard-copy [textToCopy]="rowData?.accountNo"></lcms-clipboard-copy>
                         </td>
                         <td class="text-left">
                             {{ rowData?.contributor?.name }}
