@@ -5,9 +5,8 @@ import {AccountCode} from "@app/shared/models/account-code.model";
 export interface Program extends MetaObject {
     code: string;
     description: string;
-    amountLimit: number;
     accountAge: number;
-    limitAmount:number;
+    entitledAmount:number;
     accountBalance:number;
     accountType: ContributionAccountType;
     accountCode:AccountCode;
@@ -23,8 +22,8 @@ export interface ProgramResult {
 
 export const initProgram: Program = {
     endDate: undefined, startDate: undefined,
-    accountBalance: 0, accountCode: undefined, limitAmount: 0,
-    accountAge: 0, accountType: undefined, amountLimit: 0,
+    accountBalance: 0, accountCode: undefined, entitledAmount: 0,
+    accountAge: 0, accountType: undefined,
     id: null,
     code: "",
     description: ""
