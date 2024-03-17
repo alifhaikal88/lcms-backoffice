@@ -23,7 +23,6 @@ import {
     ProgramWithdrawalTaskSummary,
     ProgramWithdrawalTaskSummaryResult
 } from "@app/shared/models/program-withdrawal.model";
-import {ProgramWithdrawalDocument} from "@app/shared/models/program-withdrawal-document.model";
 import {Program, ProgramResult} from "@app/shared/models/program.model";
 import {ProgramWithdrawalTaskStarter} from "@app/shared/models/program-withdrawal-task-starter.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";

@@ -1,0 +1,70 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="p-card px-3 py-3">
+            <p-steps [model]="routeItems" styleClass="mt-5" [readonly]="false"></p-steps>
+            <div class="steps-content px-3 py-3">
+                <form *ngIf="activeIndex === 0">
+<!--                    <h5>Check Eligibility for Program Withdrawal</h5>-->
+                    <form [formGroup]="eligibilityForm" (ngSubmit)="submitForm()">
+                        <div class="field grid">
+                            <label for="militaryId" class="col-6 mb-2 md:col-2 md:mb-0">MilitaryId</label>
+                            <div class="col-6 md:col-10">
+                                <input autofocus
+                                       formControlName="militaryId"
+                                       id="militaryId" pInputText
+                                       type="text"/>
+                            </div>
+                        </div>
+                        <div class="field grid">
+                            <label for="program" class="col-6 mb-2 md:col-2 md:mb-0">Program</label>
+                            <div class="col-6 md:col-10">
+                                <lcms-program-autocomplete
+                                    id="program"
+                                    formControlName="program"
+                                ></lcms-program-autocomplete>
+                            </div>
+                        </div>
+                    </form>
+                    <button type="submit" pButton label="Check Eligibility" (click)="submitForm()"></button>
+                </form>
+
+                <div *ngIf="activeIndex === 1">
+                    <h3>Eligibility Status</h3>
+                    <div *ngIf="(eligibilityResult$ | async) as eligibilityResult">
+                        <p>Eligibility Status: {{ eligibilityResult.eligible }}</p>
+                        <p-table *ngIf="eligibilityResult.eligibilityCodes && eligibilityResult.eligibilityCodes.length > 0" [value]="eligibilityResult.eligibilityCodes">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Description</th>
+                                    <!-- Add other headings here if needed -->
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-code>
+                                <tr>
+                                    <td>{{ code.code }}</td>
+                                    <td>{{ code.description }}</td>
+                                    <!-- Add other data columns here if needed -->
+                                </tr>
+                            </ng-template>
+                        </p-table>
+
+                        <!-- Optionally, display a message if there are no eligibility codes -->
+                        <p *ngIf="eligibilityResult.eligibilityCodes && eligibilityResult.eligibilityCodes.length === 0">
+                            No Eligibility Codes.
+                        </p>
+                        <a [routerLink]="['/frontdesk/contributor-accounts', eligibilityResult.accountUuid]">
+                            View Account
+                        </a>
+                    </div>
+                    <button (click)="prevStep()" pButton label="Edit"></button>
+                    <button (click)="draftProgramWithdrawal()" pButton label="Draft"></button>
+                    <!-- Optional: if you want to allow editing -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

@@ -266,7 +266,11 @@ import {WithdrawalReasonPipe} from "@app/shared/pipes/withdrawal-reason.pipe";
         HousingWithdrawalWorkflowPage,
         HousingWithdrawalEditorDialog,
     ],
-    exports: [],
+    exports: [
+        ProgramAutocomplete,
+        WithdrawalSourceSelect,
+        WithdrawalReasonSelect,
+    ],
     providers: [
         WithdrawalSourcePipe,
         WithdrawalReasonPipe,

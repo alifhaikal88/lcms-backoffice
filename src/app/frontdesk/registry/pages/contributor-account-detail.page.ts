@@ -1,0 +1,83 @@
+import {ActivatedRoute, Router} from '@angular/router';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {Observable} from 'rxjs';
+import {select, Store} from '@ngrx/store';
+import {Component, OnDestroy, OnInit} from '@angular/core';
+import {ConfirmationService, MenuItem} from 'primeng/api';
+import {FormBuilder, FormGroup} from '@angular/forms';
+import {filter} from 'rxjs/operators';
+import {ContextMenu} from 'primeng/contextmenu';
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {selectContributorAccount} from "@app/frontdesk/registry/store/registry.selector";
+import {findContributorAccountByUuidAction} from "@app/frontdesk/registry/store/registry.action";
+
+@UntilDestroy()
+@Component({
+    selector: 'lcms-contributor-account-detail-page',
+    templateUrl: './contributor-account-detail.page.html',
+})
+export class ContributorAccountDetailPage implements OnInit, OnDestroy {
+    contributorAccount$: Observable<ContributorAccount>;
+    contributorAccount!: ContributorAccount;
+    selectedYear: number = 2024; // todo: default using date-fns
+    editorForm: FormGroup;
+    actionMenuItems!: MenuItem[];
+    printMenuItems!: MenuItem[];
+
+    constructor(
+        private store: Store<any>,
+        public route: ActivatedRoute,
+        public router: Router,
+        private fb: FormBuilder,
+        private confirmationService: ConfirmationService) {
+        this.contributorAccount$ = this.store.pipe(select(selectContributorAccount));
+    }
+
+    ngOnInit(): void {
+        this.initializeActionMenu();
+        this.initializePrintMenu();
+
+        this.route.params.pipe(
+            untilDestroyed(this))
+            .subscribe((params) => {
+                const uuid = params['uuid'];
+                this.store.dispatch(findContributorAccountByUuidAction({uuid: uuid}));
+            });
+
+        this.contributorAccount$.pipe(
+            untilDestroyed(this),
+            filter(account => account.id != null))
+            .subscribe(account => {
+                this.contributorAccount = account;
+                // menu
+                this.initializeActionMenu();
+                this.setupActionMenu();
+            });
+    }
+
+    initializePrintMenu() {
+        this.printMenuItems = [];
+    }
+
+    initializeActionMenu() {
+        this.actionMenuItems = [];
+    }
+
+    setupActionMenu() {
+    }
+
+    onShowMenu(event: MouseEvent, contextMenu: ContextMenu): void {
+        event.stopPropagation();
+        event.preventDefault();
+        if (contextMenu?.model?.length !== 0) {
+            contextMenu.show(event);
+        }
+    }
+
+    back() {
+        this.router.navigate(['frontdesk/contributor-accounts']);
+    }
+
+    ngOnDestroy(): void {
+    }
+}

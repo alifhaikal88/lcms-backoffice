@@ -1,0 +1,35 @@
+import {NgModule} from '@angular/core';
+import {RouterModule} from '@angular/router';
+import {ContributorDetailPage} from "@app/frontdesk/registry/pages/contributor-detail.page";
+import {ContributorAccountDetailPage} from "@app/frontdesk/registry/pages/contributor-account-detail.page";
+import {ContributorListPage} from "@app/frontdesk/registry/pages/contributor-list.page";
+import {ProgramWithdrawalStepPage} from "@app/frontdesk/withdrawals/pages/program-withdrawal.step.page";
+import {ProgramWithdrawalTaskPage} from "@app/frontdesk/withdrawals/pages/program-withdrawal-task.page";
+
+@NgModule({
+    imports: [RouterModule.forChild([
+        {
+            path: 'contributors',
+            component: ContributorListPage,
+        },
+        {
+            path: 'contributors/:uuid',
+            component: ContributorDetailPage,
+        },
+        {
+            path: 'contributor-accounts/:uuid',
+            component: ContributorAccountDetailPage,
+        },
+        {
+            path: 'program-withdrawal-step',
+            component: ProgramWithdrawalStepPage,
+        },
+        {
+            path: 'program-withdrawal-tasks/:taskId',
+            component: ProgramWithdrawalTaskPage,
+        },
+    ])],
+    exports: [RouterModule]
+})
+export class FrontdeskRoutingModule {
+}

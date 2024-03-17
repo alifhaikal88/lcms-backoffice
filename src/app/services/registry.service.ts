@@ -243,7 +243,7 @@ export class RegistryService {
         return this.http.put<ApplicationSuccess>(url, contributor);
     }
 
-    // accounts
+    // contributor accounts
     findContributorAccounts(contributor: Contributor): Observable<ContributorAccount[]> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-accounts`);
         return this.http.get<ContributorAccount[]>(url);

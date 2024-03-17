@@ -1,0 +1,123 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="p-card px-3 py-3">
+            <div class="flex justify-content-between">
+                <div>
+                    <h5> {{ programWithdrawalTask?.referenceNo }}: {{ programWithdrawalTask?.description }} </h5>
+                </div>
+                <div class="flex">
+                    <p-button
+                        icon="pi pi-ellipsis-v"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="onShowMenu($event,actionContextMenu)">
+                    </p-button>
+                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+                </div>
+            </div>
+            <p-divider></p-divider>
+            <div class="formgrid grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Military Id</label>
+                    <p>{{ programWithdrawalTask?.document.militaryId }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Name</label>
+                    <p>{{ programWithdrawalTask?.document.contributor?.name }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Status</label>
+                    <p>{{ programWithdrawalTask?.document.contributor?.contributorStatus }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Service</label>
+                    <p>{{ programWithdrawalTask?.document.contributor?.militaryService }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Source</label>
+                    <p>{{ programWithdrawalTask?.document.withdrawalSource }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Type</label>
+                    <p>{{ programWithdrawalTask?.document.withdrawalType }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Status</label>
+                    <p>{{ programWithdrawalTask?.document.withdrawalStatus }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Program</label>
+                    <p>{{ programWithdrawalTask?.document.program?.code }}
+                        - {{ programWithdrawalTask?.document.program?.description }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Program Date</label>
+                    <p>{{ programWithdrawalTask?.document.program?.startDate | date:'yyyy-MM-dd' }}
+                        - {{ programWithdrawalTask?.document.program?.endDate | date:'yyyy-MM-dd' }}</p>
+                </div>
+            </div>
+            <div class="p-card-footer flex justify-content-end flex-wrap">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="grid flex flex-wrap">
+    <div class="col-9 flex">
+        <div class="p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
+            <p-tabView>
+                <p-tabPanel header="Documents">
+                </p-tabPanel>
+                <p-tabPanel header="Checklist">
+                </p-tabPanel>
+            </p-tabView>
+        </div>
+    </div>
+    <div class="col-3 flex">
+        <div>
+            <div class="p-card flex-column flex-grow-1 flex-shrink-1 flex-auto mt-2 px-3 py-3 lcms-number-card">
+                <div class="formgrid grid">
+                    <div class="field col-12">
+                        <label class="text-gray-500">Entitled</label>
+                        <p>{{ programWithdrawalTask?.document.entitledAmount | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Approved</label>
+                        <p>{{ programWithdrawalTask?.document.approvedAmount | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">From Contribution</label>
+                        <p>{{ programWithdrawalTask?.document.contributionPortion | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">From Dividend</label>
+                        <p>{{ programWithdrawalTask?.document.dividendPortion | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Account No</label>
+                        <p>{{ programWithdrawalTask?.document.account?.accountNo }}</p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Account Status</label>
+                        <p>{{ programWithdrawalTask?.document.account?.accountStatus }}</p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Account Type</label>
+                        <p>{{ programWithdrawalTask?.document.account?.accountType }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="grid">
+    <div class="col-12">
+        <div class="flex justify-content-end py-3">
+            <button pButton pRipple
+                    (click)="completeTask()"
+                    label="Register"
+                    class="lcms-button-workflow mr-2"></button>
+        </div>
+    </div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

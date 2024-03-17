@@ -15,6 +15,22 @@ export class AppMenuComponent implements OnInit {
                 icon: 'pi pi-home',
                 routerLink: ['/dashboard']
             },
+            {
+                label: 'Frontdesk',
+                icon: 'pi pi-id-card',
+                items: [
+                    {
+                        label: 'Contributors',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/frontdesk/contributors']
+                    },
+                    {
+                        label: 'Program Withdrawal',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/frontdesk/program-withdrawal-step']
+                    },
+                ],
+            },
             {separator: true},
             {
                 label: 'Registry',

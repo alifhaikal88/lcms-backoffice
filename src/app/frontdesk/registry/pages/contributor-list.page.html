@@ -1,0 +1,84 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card px-6 py-6">
+            <p-table
+                #dt
+                dataKey="id"
+                [value]="(contributors$|async)?.data || []"
+                [totalRecords]="(contributors$|async)?.totalSize || 0"
+                [paginator]="true"
+                [rows]="10"
+                [lazy]="true"
+                (onLazyLoad)="loadContributors($event)"
+                [globalFilterFields]="['contributorNo']"
+                [rowHover]="true"
+                [showCurrentPageReport]="true"
+                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                <ng-template pTemplate="caption">
+                    <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                        <h5 class="m-0">Contributors</h5>
+                        <span class="block mt-2 md:mt-0 p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                        </span>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-2 text-left">Military Id</th>
+                        <th class="col-1 text-center">Service</th>
+                        <th class="col-2 text-left">Name</th>
+                        <th class="col-2 text-center">Hired</th>
+                        <th class="col-2 text-center">Terminated</th>
+                        <th class="col-1 text-center">Status</th>
+                        <th class="col-2 text-center">Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData>
+                    <tr>
+                        <td class="text-left">
+                            <lcms-clipboard-copy [textToCopy]="rowData?.militaryId"></lcms-clipboard-copy>
+                        </td>
+                        <td class="text-center">
+                            <span [class]="'contributor-badge military-service-' + rowData?.militaryService.toLowerCase()">
+                            {{ rowData?.militaryService | militaryServicePipe}}
+                            </span>
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.name }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.hiredDate | date:'yyyy-MM-dd' }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.terminatedDate | date:'yyyy-MM-dd' }}
+                        </td>
+                        <td class="text-center">
+                            <span [class]="'contributor-badge status-' + rowData?.contributorStatus.toLowerCase()">
+                                {{ rowData?.contributorStatus | contributorStatusPipe}}
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <p-button pRipple
+                                      class="ml-1"
+                                      [pTooltip]="'View'"
+                                      [icon]="'pi pi-eye'"
+                                      (click)="view(rowData)">
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
+

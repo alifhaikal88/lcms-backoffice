@@ -19,6 +19,7 @@ import {DepositModule} from "@app/deposit/deposit.module";
 import {IdentityModule} from "@app/identity/identity.module";
 import {SystemModule} from "@app/system/system.module";
 import {AccountingModule} from "@app/accounting/accounting.module";
+import {FrontdeskModule} from "@app/frontdesk/frontdesk.module";
 
 @NgModule({
     declarations: [
@@ -43,6 +44,7 @@ import {AccountingModule} from "@app/accounting/accounting.module";
         RegistryModule,
         WithdrawalModule,
         DepositModule,
+        FrontdeskModule,
     ],
     providers: [
         {provide: LocationStrategy, useClass: HashLocationStrategy},

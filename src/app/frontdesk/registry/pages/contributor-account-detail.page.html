@@ -1,0 +1,89 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="p-card px-3 py-3">
+            <div class="flex align-items-center justify-content-between">
+                <h5>Contributor Account : {{ contributorAccount?.accountNo }}</h5>
+                <div>
+                    <p-chip label="{{contributorAccount?.accountStatus}}"
+                            styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-chip label="{{contributorAccount?.accountType}}" styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-button
+                        icon="pi pi-print"
+                        styleClass="p-button-rounded p-button-text p-button-md"
+                        (click)="onShowMenu($event,printContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-ellipsis-v"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="onShowMenu($event,actionContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-times"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="back()">
+                    </p-button>
+                    <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
+                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+                </div>
+            </div>
+            <p-divider></p-divider>
+            <div class="formgrid grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Military Id</label>
+                    <p>
+                        <lcms-clipboard-copy [textToCopy]="contributorAccount?.militaryId"></lcms-clipboard-copy>
+                    </p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Start Date</label>
+                    <p>{{ contributorAccount?.startDate }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">End Date</label>
+                    <p>{{ contributorAccount?.endDate }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Name</label>
+                    <p>{{ contributorAccount?.contributor?.name }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">NRIC</label>
+                    <p>
+                        <lcms-clipboard-copy
+                            [textToCopy]="contributorAccount?.contributor?.nricNo"></lcms-clipboard-copy>
+                    </p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Service</label>
+                    <p>{{ contributorAccount?.rankCode?.militaryService }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Position</label>
+                    <p>{{ contributorAccount?.rankCode?.code }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Current Opening Balance</label>
+                    <p>{{ contributorAccount?.currentOpeningBalance | number:'1.2-2' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Current Balance</label>
+                    <p>{{ contributorAccount?.currentBalance | number:'1.2-2' }}</p>
+                </div>
+            </div>
+            <div class="p-card-footer flex justify-content-end flex-wrap">
+            </div>
+        </div>
+
+        <div class="p-card-footer flex justify-content-end flex-wrap">
+        </div>
+    </div>
+
+    <div class="col-12">
+        <p-tabView>
+        </p-tabView>
+    </div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
+

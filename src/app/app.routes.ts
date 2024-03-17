@@ -5,7 +5,8 @@ import {LoginPage} from "@app/auth/login.page";
 import {AuthGuard} from "@app/shared/guards/auth.guard";
 
 const routerOptions: ExtraOptions = {
-    anchorScrolling: 'enabled'
+    anchorScrolling: 'enabled',
+    // enableTracing: true,
 };
 
 const routes: Routes = [
@@ -70,6 +71,11 @@ const routes: Routes = [
                 path: 'maintenance',
                 data: {breadcrumb: 'Maintenance'},
                 loadChildren: () => import('./maintenance/maintenance.module').then(m => m.MaintenanceModule)
+            },
+            {
+                path: 'frontdesk',
+                data: {breadcrumb: 'Frontdesk'},
+                loadChildren: () => import('@app/frontdesk/frontdesk.module').then(m => m.FrontdeskModule)
             },
         ]
     },
