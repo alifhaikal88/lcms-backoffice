@@ -44,6 +44,12 @@ import {
     HousingWithdrawalTaskSummaryResult
 } from "@app/shared/models/housing-withdrawal.model";
 import {HousingWithdrawalTaskStarter} from "@app/shared/models/housing-withdrawal-task-starter.model";
+import {UniversityCode, UniversityCodeResult} from "@app/shared/models/university-code.model";
+import {EligibilityCode, EligibilityCodeResult} from "@app/shared/models/eligibility-code.model";
+import {
+    WithdrawalConfiguration,
+    WithdrawalConfigurationResult
+} from "@app/shared/models/withdrawal-configuration.model";
 
 @Injectable()
 export class WithdrawalService {
@@ -52,6 +58,118 @@ export class WithdrawalService {
 
     constructor(public http: HttpClient) {
     }
+
+
+    // ============================================================================================
+    // ELIGIBILITY CODE
+    // ============================================================================================
+
+    findPagedEligibilityCodes(filter: string, page: number): Observable<EligibilityCodeResult> {
+        const url = `${this.ENDPOINT_API}/eligibility-codes?filter=${filter}&page=${page}`;
+        return this.http.get<EligibilityCodeResult>(url);
+    }
+
+    findEligibilityCodeById(id: number): Observable<EligibilityCode> {
+        const url = `${this.ENDPOINT_API}/eligibility-codes/${id}`;
+        return this.http.get<EligibilityCode>(url);
+    }
+    findEligibilityCodeByCode(code: string): Observable<EligibilityCode> {
+        const url = `${this.ENDPOINT_API}/eligibility-codes/${code}`;
+        return this.http.get<EligibilityCode>(url);
+    }
+
+    lookupEligibilityCodes(filter: string): Observable<EligibilityCode[]> {
+        const url = `${this.ENDPOINT_API}/eligibility-codes/lookup?filter=${filter}`;
+        return this.http.get<EligibilityCode[]>(url);
+    }
+
+    saveEligibilityCode(eligibilityCode: EligibilityCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/eligibility-codes`;
+        return this.http.post<ApplicationSuccess>(url, eligibilityCode);
+    }
+
+    updateEligibilityCode(eligibilityCode: EligibilityCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/eligibility-codes/${eligibilityCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, eligibilityCode);
+    }
+
+    removeEligibilityCode(eligibilityCode: EligibilityCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/eligibility-codes/${eligibilityCode.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // ============================================================================================
+    // UNIVERSITY CODE
+    // ============================================================================================
+
+    findPagedUniversityCodes(filter: string, page: number): Observable<UniversityCodeResult> {
+        const url = `${this.ENDPOINT_API}/university-codes?filter=${filter}&page=${page}`;
+        return this.http.get<UniversityCodeResult>(url);
+    }
+
+    findUniversityCodeById(id: number): Observable<UniversityCode> {
+        const url = `${this.ENDPOINT_API}/university-codes/${id}`;
+        return this.http.get<UniversityCode>(url);
+    }
+    findUniversityCodeByCode(code: string): Observable<UniversityCode> {
+        const url = `${this.ENDPOINT_API}/university-codes/${code}`;
+        return this.http.get<UniversityCode>(url);
+    }
+
+    lookupUniversityCodes(filter: string): Observable<UniversityCode[]> {
+        const url = `${this.ENDPOINT_API}/university-codes/lookup?filter=${filter}`;
+        return this.http.get<UniversityCode[]>(url);
+    }
+
+    saveUniversityCode(universityCode: UniversityCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/university-codes`;
+        return this.http.post<ApplicationSuccess>(url, universityCode);
+    }
+
+    updateUniversityCode(universityCode: UniversityCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/university-codes/${universityCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, universityCode);
+    }
+
+    removeUniversityCode(universityCode: UniversityCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/university-codes/${universityCode.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // ============================================================================================
+    // CONFIGURATION
+    // ============================================================================================
+
+    findPagedWithdrawalConfigurations(filter: string, page: number): Observable<WithdrawalConfigurationResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/withdrawal-configurations?filter=${filter}&page=${page}`);
+        return this.http.get<WithdrawalConfigurationResult>(url);
+    }
+
+    findWithdrawalConfigurations(filter: string): Observable<WithdrawalConfiguration[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/withdrawal-configurations?filter=${filter}`);
+        return this.http.get<WithdrawalConfiguration[]>(url);
+    }
+
+    findWithdrawalConfigurationByKey(key: string): Observable<WithdrawalConfiguration> {
+        const url = `${this.ENDPOINT_API}/withdrawal-configurations/${key}`;
+        return this.http.get<WithdrawalConfiguration>(url);
+    }
+
+    saveWithdrawalConfiguration(configuration: WithdrawalConfiguration): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/withdrawal-configurations`;
+        return this.http.post<ApplicationSuccess>(url, configuration);
+    }
+
+    updateWithdrawalConfiguration(configuration: WithdrawalConfiguration): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/withdrawal-configurations/${configuration.key}`;
+        return this.http.put<ApplicationSuccess>(url, configuration);
+    }
+
+    removeWithdrawalConfiguration(configuration: WithdrawalConfiguration): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/withdrawal-configurations/${configuration.key}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
 
     // ============================================================================================
     // PROGRAM

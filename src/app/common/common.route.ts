@@ -4,7 +4,6 @@ import {CountryCodeListPage} from "@app/common/country-codes/pages/country-code-
 import {StateCodeListPage} from "@app/common/state-codes/pages/state-code-list.page";
 import {DepartmentListPage} from "@app/common/departments/pages/department-list.page";
 import {BankCodeListPage} from "@app/common/bank-codes/pages/bank-code-list.page";
-import {UniversityCodeListPage} from "@app/common/university-codes/pages/university-code-list.page";
 import {AccountCodeListPage} from "@app/common/account-codes/pages/account-code-list.page";
 import {BusinessMonthListPage} from "@app/common/business-months/pages/business-month-list.page";
 import {BusinessYearListPage} from "@app/common/business-years/pages/business-year-list.page";
@@ -31,11 +30,6 @@ import {BusinessYearDetailPage} from "@app/common/business-years/pages/business-
             path: 'account-codes',
             data: {breadcrumb: 'Account Code List'},
             component: AccountCodeListPage
-        },
-        {
-            path: 'university-codes',
-            data: {breadcrumb: 'University Code List'},
-            component: UniversityCodeListPage
         },
         {
             path: 'departments',

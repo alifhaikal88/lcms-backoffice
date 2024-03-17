@@ -4,7 +4,7 @@ import {catchError, map, mergeMap, switchMap} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {toastErrorAction, toastSuccessAction} from '@app/shared/state/toast.action';
-import {CommonService} from '@app/services/common.service';
+import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
     findPagedUniversityCodesAction,
     findPagedUniversityCodesErrorAction,
@@ -24,7 +24,7 @@ import {
     updateUniversityCodeAction,
     updateUniversityCodeErrorAction,
     updateUniversityCodeSuccessAction
-} from '@app/common/university-codes/state/university-code.action';
+} from '@app/withdrawal/university-codes/state/university-code.action';
 import {UniversityCode} from '@app/shared/models/university-code.model';
 import {Router} from "@angular/router";
 
@@ -34,13 +34,13 @@ export class UniversityCodeEffects {
     constructor(private action$: Actions,
                 private store: Store<any>,
                 private router: Router,
-                private commonService: CommonService) {
+                private withdrawalService: WithdrawalService) {
     }
 
     findPagedUniversityCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedUniversityCodesAction),
-            switchMap(action => this.commonService.findPagedUniversityCodes(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPagedUniversityCodes(action.filter, action.page)
                 .pipe(
                     map((result) => findPagedUniversityCodesSuccessAction(result)),
                     catchError(error => of(findPagedUniversityCodesErrorAction(error)))
@@ -51,7 +51,7 @@ export class UniversityCodeEffects {
     findUniversityCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findUniversityCodeByCodeAction),
-            switchMap(action => this.commonService.findUniversityCodeById(action.id)
+            switchMap(action => this.withdrawalService.findUniversityCodeById(action.id)
                 .pipe(
                     map((result) => findUniversityCodeByCodeSuccessAction(result)),
                     catchError(error => of(findUniversityCodeByCodeErrorAction(error))))),
@@ -60,7 +60,7 @@ export class UniversityCodeEffects {
     lookupUniversityCodes$ = createEffect(() =>
         this.action$.pipe(
             ofType(lookupUniversityCodesAction),
-            switchMap(action => this.commonService.lookupUniversityCodes(action.filter)
+            switchMap(action => this.withdrawalService.lookupUniversityCodes(action.filter)
                 .pipe(
                     map((choices) => lookupUniversityCodesSuccessAction({choices})),
                     catchError(error => of(lookupUniversityCodesErrorAction(error))))),
@@ -69,7 +69,7 @@ export class UniversityCodeEffects {
     saveUniversityCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(saveUniversityCodeAction),
-            switchMap((universityCode: UniversityCode) => this.commonService.saveUniversityCode(universityCode)
+            switchMap((universityCode: UniversityCode) => this.withdrawalService.saveUniversityCode(universityCode)
                 .pipe(
                     mergeMap((success) => [
                         saveUniversityCodeSuccessAction(success),
@@ -98,7 +98,7 @@ export class UniversityCodeEffects {
     updateUniversityCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(updateUniversityCodeAction),
-            switchMap((universityCode: UniversityCode) => this.commonService.updateUniversityCode(universityCode)
+            switchMap((universityCode: UniversityCode) => this.withdrawalService.updateUniversityCode(universityCode)
                 .pipe(
                     mergeMap((success) => [
                         updateUniversityCodeSuccessAction(success),
@@ -127,7 +127,7 @@ export class UniversityCodeEffects {
     removeUniversityCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(removeUniversityCodeAction),
-            switchMap((universityCode: UniversityCode) => this.commonService.removeUniversityCode(universityCode)
+            switchMap((universityCode: UniversityCode) => this.withdrawalService.removeUniversityCode(universityCode)
                 .pipe(
                     mergeMap((success) => [
                         removeUniversityCodeSuccessAction(success),

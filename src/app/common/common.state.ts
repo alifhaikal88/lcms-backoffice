@@ -7,8 +7,6 @@ import {departmentReducer} from "@app/common/departments/state/department.reduce
 import {DepartmentState} from "@app/common/departments/state/department.state";
 import {BankCodeState} from "@app/common/bank-codes/state/bank-code.state";
 import {bankCodeReducer} from "@app/common/bank-codes/state/bank-code.reducer";
-import {UniversityCodeState} from "@app/common/university-codes/state/university-code.state";
-import {universityCodeReducer} from "@app/common/university-codes/state/university-code.reducer";
 import {accountCodeReducer} from "@app/common/account-codes/state/account-code.reducer";
 import {AccountCodeState} from "@app/common/account-codes/state/account-code.state";
 import {BusinessMonthState} from "@app/common/business-months/state/business-month.state";
@@ -27,7 +25,6 @@ export interface CommonState {
     stateCodeState: StateCodeState;
     bankCodeState: BankCodeState;
     accountCodeState: AccountCodeState;
-    universityCodeState: UniversityCodeState;
     departmentState: DepartmentState;
     businessYearState: BusinessYearState;
     businessMonthState: BusinessMonthState;
@@ -38,7 +35,6 @@ export const reducers: ActionReducerMap<CommonState> = {
     stateCodeState: stateCodeReducer,
     bankCodeState: bankCodeReducer,
     accountCodeState: accountCodeReducer,
-    universityCodeState: universityCodeReducer,
     departmentState: departmentReducer,
     businessYearState:businessYearReducer,
     businessMonthState:businessMonthReducer,

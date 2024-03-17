@@ -15,6 +15,16 @@ import {HajjWithdrawalState} from "@app/withdrawal/hajj-withdrawals/store/hajj-w
 import {hajjWithdrawalReducer} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.reducer";
 import {HousingWithdrawalState} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.state";
 import {housingWithdrawalReducer} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.reducer";
+import {EligibilityCodeState} from "@app/withdrawal/eligibility-codes/state/eligibility-code.state";
+import {eligibilityCodeReducer} from "@app/withdrawal/eligibility-codes/state/eligibility-code.reducer";
+import {UniversityCodeState} from "@app/withdrawal/university-codes/state/university-code.state";
+import {universityCodeReducer} from "@app/withdrawal/university-codes/state/university-code.reducer";
+import {
+    WithdrawalConfigurationState
+} from "@app/withdrawal/withdrawal-configurations/state/withdrawal-configuration.state";
+import {
+    withdrawalConfigurationReducer
+} from "@app/withdrawal/withdrawal-configurations/state/withdrawal-configuration.reducer";
 
 export const FEATURE_NAME = 'withdrawal';
 export const selectWithdrawalModuleState = createFeatureSelector<WithdrawalModuleState>(
@@ -22,6 +32,9 @@ export const selectWithdrawalModuleState = createFeatureSelector<WithdrawalModul
 );
 
 export interface WithdrawalModuleState {
+    eligibilityCodeState: EligibilityCodeState;
+    universityCodeState: UniversityCodeState;
+    withdrawalConfigurationState: WithdrawalConfigurationState;
     withdrawalBudgetState: WithdrawalBudgetState;
     withdrawalChecklistState: WithdrawalChecklistState;
     programState: ProgramState;
@@ -32,6 +45,9 @@ export interface WithdrawalModuleState {
 }
 
 export const reducers: ActionReducerMap<WithdrawalModuleState> = {
+    eligibilityCodeState: eligibilityCodeReducer,
+    universityCodeState: universityCodeReducer,
+    withdrawalConfigurationState: withdrawalConfigurationReducer,
     withdrawalBudgetState: withdrawalBudgetReducer,
     withdrawalChecklistState: withdrawalChecklistReducer,
     programState: programReducer,

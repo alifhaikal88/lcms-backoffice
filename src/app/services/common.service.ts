@@ -200,44 +200,6 @@ export class CommonService {
         return this.http.delete<ApplicationSuccess>(url);
     }
 
-    // ============================================================================================
-    // UNIVERSITY CODE
-    // ============================================================================================
-
-    findPagedUniversityCodes(filter: string, page: number): Observable<UniversityCodeResult> {
-        const url = `${this.ENDPOINT_API}/university-codes?filter=${filter}&page=${page}`;
-        return this.http.get<UniversityCodeResult>(url);
-    }
-
-    findUniversityCodeById(id: number): Observable<UniversityCode> {
-        const url = `${this.ENDPOINT_API}/university-codes/${id}`;
-        return this.http.get<UniversityCode>(url);
-    }
-    findUniversityCodeByCode(code: string): Observable<UniversityCode> {
-        const url = `${this.ENDPOINT_API}/university-codes/${code}`;
-        return this.http.get<UniversityCode>(url);
-    }
-
-    lookupUniversityCodes(filter: string): Observable<UniversityCode[]> {
-        const url = `${this.ENDPOINT_API}/university-codes/lookup?filter=${filter}`;
-        return this.http.get<UniversityCode[]>(url);
-    }
-
-    saveUniversityCode(universityCode: UniversityCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/university-codes`;
-        return this.http.post<ApplicationSuccess>(url, universityCode);
-    }
-
-    updateUniversityCode(universityCode: UniversityCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/university-codes/${universityCode.id}`;
-        return this.http.put<ApplicationSuccess>(url, universityCode);
-    }
-
-    removeUniversityCode(universityCode: UniversityCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/university-codes/${universityCode.id}`;
-        return this.http.delete<ApplicationSuccess>(url);
-    }
-
 
     // ============================================================================================
     // BUSINESS YEAR

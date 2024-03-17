@@ -217,6 +217,11 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/withdrawal/withdrawal-budgets']
                     },
                     {
+                        label: 'Withdrawal Configuration',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/withdrawal/withdrawal-configurations']
+                    },
+                    {
                         label: 'Business Year',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/common/business-years']
@@ -282,6 +287,11 @@ export class AppMenuComponent implements OnInit {
                         label: 'Program',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/withdrawal/programs']
+                    },
+                    {
+                        label: 'Program',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/withdrawal/eligibility-codes']
                     },
                 ]
             },

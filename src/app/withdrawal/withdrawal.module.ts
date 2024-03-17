@@ -167,6 +167,23 @@ import {
 } from "@app/withdrawal/housing-withdrawals/components/housing-withdrawal-editor.dialog";
 import {WithdrawalReasonSelect} from "@app/withdrawal/withdrawals/components/withdrawal-reason.select";
 import {WithdrawalReasonPipe} from "@app/shared/pipes/withdrawal-reason.pipe";
+import {EligibilityCodeEditorDialog} from "@app/withdrawal/eligibility-codes/components/eligibility-code-editor.dialog";
+import {EligibilityCodeEffects} from "@app/withdrawal/eligibility-codes/state/eligibility-code.effect";
+import {EligibilityCodeListPage} from "@app/withdrawal/eligibility-codes/pages/eligibility-code-list.page";
+import {UniversityCodeEffects} from "@app/withdrawal/university-codes/state/university-code.effect";
+import {UniversityCodeAutocomplete} from "@app/withdrawal/university-codes/components/university-code.autocomplete";
+import {UniversityCodeListPage} from "@app/withdrawal/university-codes/pages/university-code-list.page";
+import {UniversityCodeLookup} from "@app/withdrawal/university-codes/components/university-code.lookup";
+import {UniversityCodeEditorDialog} from "@app/withdrawal/university-codes/components/university-code-editor.dialog";
+import {
+    WithdrawalConfigurationEffects
+} from "@app/withdrawal/withdrawal-configurations/state/withdrawal-configuration.effect";
+import {
+    WithdrawalConfigurationListPage
+} from "@app/withdrawal/withdrawal-configurations/pages/withdrawal-configuration-list.page";
+import {
+    WithdrawalConfigurationEditorDialog
+} from "@app/withdrawal/withdrawal-configurations/components/withdrawal-configuration-editor.dialog";
 
 @NgModule({
     imports: [
@@ -175,6 +192,9 @@ import {WithdrawalReasonPipe} from "@app/shared/pipes/withdrawal-reason.pipe";
         WithdrawalRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
+            EligibilityCodeEffects,
+            UniversityCodeEffects,
+            WithdrawalConfigurationEffects,
             ProgramEffects,
             WithdrawalBudgetEffects,
             WithdrawalChecklistEffects,
@@ -185,6 +205,17 @@ import {WithdrawalReasonPipe} from "@app/shared/pipes/withdrawal-reason.pipe";
         ]),
     ],
     declarations: [
+        // withdrawal configuration
+        WithdrawalConfigurationListPage,
+        WithdrawalConfigurationEditorDialog,
+        // eligibility code
+        EligibilityCodeEditorDialog,
+        EligibilityCodeListPage,
+        // university code
+        UniversityCodeAutocomplete,
+        UniversityCodeListPage,
+        UniversityCodeLookup,
+        UniversityCodeEditorDialog,
         // withdrawal budgets
         WithdrawalBudgetEditorDialog,
         WithdrawalBudgetListPage,

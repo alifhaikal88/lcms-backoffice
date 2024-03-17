@@ -3,8 +3,8 @@ import {
     findPagedUniversityCodesSuccessAction,
     findUniversityCodeByCodeSuccessAction,
     lookupUniversityCodesSuccessAction
-} from '@app/common/university-codes/state/university-code.action';
-import {initState, UniversityCodeState} from '@app/common/university-codes/state/university-code.state';
+} from '@app/withdrawal/university-codes/state/university-code.action';
+import {initState, UniversityCodeState} from '@app/withdrawal/university-codes/state/university-code.state';
 
 
 const reducer = createReducer(

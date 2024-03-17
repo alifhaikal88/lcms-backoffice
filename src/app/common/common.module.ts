@@ -25,11 +25,7 @@ import {BankCodeListPage} from "@app/common/bank-codes/pages/bank-code-list.page
 import {BankCodeEditorDialog} from "@app/common/bank-codes/components/bank-code-editor.dialog";
 import {BankCodeAutocomplete} from "@app/common/bank-codes/components/bank-code.autocomplete";
 import {BankCodeLookup} from "@app/common/bank-codes/components/bank-code.lookup";
-import {UniversityCodeListPage} from "@app/common/university-codes/pages/university-code-list.page";
-import {UniversityCodeEditorDialog} from "@app/common/university-codes/components/university-code-editor.dialog";
-import {UniversityCodeLookup} from "@app/common/university-codes/components/university-code.lookup";
-import {UniversityCodeEffects} from "@app/common/university-codes/state/university-code.effect";
-import {UniversityCodeAutocomplete} from "@app/common/university-codes/components/university-code.autocomplete";
+import {UniversityCodeAutocomplete} from "@app/withdrawal/university-codes/components/university-code.autocomplete";
 import {AccountCodeEffects} from "@app/common/account-codes/state/account-code.effect";
 import {AccountCodeListPage} from "@app/common/account-codes/pages/account-code-list.page";
 import {AccountCodeLookup} from "@app/common/account-codes/components/account-code.lookup";
@@ -53,7 +49,6 @@ import {BusinessYearDetailPage} from "@app/common/business-years/pages/business-
             StateCodeEffects,
             BankCodeEffects,
             AccountCodeEffects,
-            UniversityCodeEffects,
             DepartmentEffects,
             BusinessYearEffects,
             BusinessMonthEffects,
@@ -80,11 +75,6 @@ import {BusinessYearDetailPage} from "@app/common/business-years/pages/business-
         AccountCodeListPage,
         AccountCodeLookup,
         AccountCodeEditorDialog,
-        // university code
-        UniversityCodeAutocomplete,
-        UniversityCodeListPage,
-        UniversityCodeLookup,
-        UniversityCodeEditorDialog,
         // department
         DepartmentAutocomplete,
         DepartmentListPage,
@@ -108,7 +98,6 @@ import {BusinessYearDetailPage} from "@app/common/business-years/pages/business-
         DepartmentLookup,
         BusinessYearAutocomplete,
         BusinessMonthAutocomplete,
-        UniversityCodeAutocomplete,
     ],
     providers: [
         CommonService,

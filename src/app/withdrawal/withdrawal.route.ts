@@ -84,9 +84,26 @@ import {
 import {
     HousingWithdrawalTaskDetailPage
 } from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-task-detail.page";
+import {EligibilityCodeListPage} from "@app/withdrawal/eligibility-codes/pages/eligibility-code-list.page";
+import {UniversityCodeListPage} from "@app/withdrawal/university-codes/pages/university-code-list.page";
+import {
+    WithdrawalConfigurationListPage
+} from "@app/withdrawal/withdrawal-configurations/pages/withdrawal-configuration-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
+        {
+            path: 'eligibility-codes',
+            component: EligibilityCodeListPage,
+        },
+        {
+            path: 'university-codes',
+            component: UniversityCodeListPage,
+        },
+        {
+            path: 'withdrawal-configurations',
+            component: WithdrawalConfigurationListPage,
+        },
         {
             path: 'programs',
             component: ProgramListPage,

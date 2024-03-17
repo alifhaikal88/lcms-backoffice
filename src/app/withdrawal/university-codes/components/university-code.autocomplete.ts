@@ -5,10 +5,10 @@ import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {
     selectUniversityCodeChoices,
-} from '@app/common/university-codes/state/university-code.selector';
+} from '@app/withdrawal/university-codes/state/university-code.selector';
 import {
     lookupUniversityCodesAction
-} from '@app/common/university-codes/state/university-code.action';
+} from '@app/withdrawal/university-codes/state/university-code.action';
 import {UniversityCode} from '@app/shared/models/university-code.model';
 
 export const CONTROL_VALUE_ACCESSOR: any = {
