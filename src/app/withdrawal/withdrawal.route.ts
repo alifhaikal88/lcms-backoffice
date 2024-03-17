@@ -89,6 +89,27 @@ import {UniversityCodeListPage} from "@app/withdrawal/university-codes/pages/uni
 import {
     WithdrawalConfigurationListPage
 } from "@app/withdrawal/withdrawal-configurations/pages/withdrawal-configuration-list.page";
+import {
+    WithdrawalAmendmentInboxPage
+} from "@app/withdrawal/withdrawal-amendments/pages/inbox/withdrawal-amendment-inbox.page";
+import {
+    WithdrawalAmendmentAssignedTaskPage
+} from "@app/withdrawal/withdrawal-amendments/pages/inbox/withdrawal-amendment-assigned-task.page";
+import {
+    WithdrawalAmendmentPooledTaskPage
+} from "@app/withdrawal/withdrawal-amendments/pages/inbox/withdrawal-amendment-pooled-task.page";
+import {
+    WithdrawalAmendmentArchivedRecordPage
+} from "@app/withdrawal/withdrawal-amendments/pages/inbox/withdrawal-amendment-archived-record.page";
+import {
+    WithdrawalAmendmentWorkflowPage
+} from "@app/withdrawal/withdrawal-amendments/pages/workflow/withdrawal-amendment-workflow.page";
+import {
+    WithdrawalAmendmentTaskStarterPage
+} from "@app/withdrawal/withdrawal-amendments/pages/workflow/withdrawal-amendment-task-starter.page";
+import {
+    WithdrawalAmendmentTaskDetailPage
+} from "@app/withdrawal/withdrawal-amendments/pages/workflow/withdrawal-amendment-task-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -297,6 +318,51 @@ import {
                     path: 'task/:taskId',
                     data: {breadcrumb: 'Task Detail'},
                     component: HousingWithdrawalTaskDetailPage,
+                },
+            ]
+        },
+        {
+            path: 'withdrawal-amendments/inbox',
+            data: {breadcrumb: 'Withdrawal Amendments'},
+            component: WithdrawalAmendmentInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'My Tasks'},
+                    component: WithdrawalAmendmentAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Open Tasks'},
+                    component: WithdrawalAmendmentPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: WithdrawalAmendmentArchivedRecordPage,
+                },
+            ]
+        },
+        {
+            path: 'withdrawal-amendments/workflow',
+            data: {breadcrumb: 'Withdrawal Amendments'},
+            component: WithdrawalAmendmentWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: WithdrawalAmendmentTaskStarterPage,
+
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: WithdrawalAmendmentTaskDetailPage,
                 },
             ]
         },

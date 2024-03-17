@@ -9,11 +9,15 @@ import {
     EducationWithdrawalWorkflowPage
 } from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-workflow.page";
 import {EducationWithdrawalPage} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal.page";
-import {EducationWithdrawalDraftPage} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-draft.page";
+import {
+    EducationWithdrawalDraftPage
+} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-draft.page";
 import {
     EducationWithdrawalTaskDetailPage
 } from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-task-detail.page";
-import {EducationWithdrawalEditorDialog} from "@app/withdrawal/education-withdrawals/components/education-withdrawal-editor.dialog";
+import {
+    EducationWithdrawalEditorDialog
+} from "@app/withdrawal/education-withdrawals/components/education-withdrawal-editor.dialog";
 import {WithdrawalRoutingModule} from "@app/withdrawal/withdrawal.route";
 import {ProgramEffects} from "@app/withdrawal/programs/state/program.effect";
 import {ProgramAutocomplete} from "@app/withdrawal/programs/components/program.autocomplete";
@@ -76,16 +80,24 @@ import {WithdrawalChecklistListPage} from "@app/withdrawal/withdrawal-checklists
 import {
     WithdrawalChecklistEditorDialog
 } from "@app/withdrawal/withdrawal-checklists/components/withdrawal-checklist-editor.dialog";
-import {EducationWithdrawalDocumentTable} from "@app/withdrawal/education-withdrawals/components/education-withdrawal-document.table";
+import {
+    EducationWithdrawalDocumentTable
+} from "@app/withdrawal/education-withdrawals/components/education-withdrawal-document.table";
 import {
     EducationWithdrawalDocumentChecklistTable
 } from "@app/withdrawal/education-withdrawals/components/education-withdrawal-document-checklist.table";
-import {EducationWithdrawalInboxPage} from "@app/withdrawal/education-withdrawals/pages/inbox/education-withdrawal-inbox.page";
-import {EducationWithdrawalSidebar} from "@app/withdrawal/education-withdrawals/components/education-withdrawal.sidebar";
+import {
+    EducationWithdrawalInboxPage
+} from "@app/withdrawal/education-withdrawals/pages/inbox/education-withdrawal-inbox.page";
+import {
+    EducationWithdrawalSidebar
+} from "@app/withdrawal/education-withdrawals/components/education-withdrawal.sidebar";
 import {
     EducationWithdrawalArchivedRecordPage
 } from "@app/withdrawal/education-withdrawals/pages/inbox/education-withdrawal-archived-record.page";
-import {EducationWithdrawalTaskPage} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-task.page";
+import {
+    EducationWithdrawalTaskPage
+} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-task.page";
 import {
     EducationWithdrawalTaskStarterPage
 } from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-task-starter.page";
@@ -184,6 +196,51 @@ import {
 import {
     WithdrawalConfigurationEditorDialog
 } from "@app/withdrawal/withdrawal-configurations/components/withdrawal-configuration-editor.dialog";
+import {
+    WithdrawalAmendmentDraftPage
+} from "@app/withdrawal/withdrawal-amendments/pages/workflow/withdrawal-amendment-draft.page";
+import {
+    WithdrawalAmendmentEditorDialog
+} from "@app/withdrawal/withdrawal-amendments/components/withdrawal-amendment-editor.dialog";
+import {
+    WithdrawalAmendmentSidebar
+} from "@app/withdrawal/withdrawal-amendments/components/withdrawal-amendment.sidebar";
+import {
+    WithdrawalAmendmentInboxPage
+} from "@app/withdrawal/withdrawal-amendments/pages/inbox/withdrawal-amendment-inbox.page";
+import {
+    WithdrawalAmendmentWorkflowPage
+} from "@app/withdrawal/withdrawal-amendments/pages/workflow/withdrawal-amendment-workflow.page";
+import {
+    WithdrawalAmendmentAssignedTaskPage
+} from "@app/withdrawal/withdrawal-amendments/pages/inbox/withdrawal-amendment-assigned-task.page";
+import {
+    WithdrawalAmendmentPooledTaskPage
+} from "@app/withdrawal/withdrawal-amendments/pages/inbox/withdrawal-amendment-pooled-task.page";
+import {
+    WithdrawalAmendmentArchivedRecordPage
+} from "@app/withdrawal/withdrawal-amendments/pages/inbox/withdrawal-amendment-archived-record.page";
+import {
+    WithdrawalAmendmentTaskStarterPage
+} from "@app/withdrawal/withdrawal-amendments/pages/workflow/withdrawal-amendment-task-starter.page";
+import {WithdrawalAmendmentPage} from "@app/withdrawal/withdrawal-amendments/pages/workflow/withdrawal-amendment.page";
+import {
+    WithdrawalAmendmentTaskPage
+} from "@app/withdrawal/withdrawal-amendments/pages/workflow/withdrawal-amendment-task.page";
+import {
+    WithdrawalAmendmentTaskDetailPage
+} from "@app/withdrawal/withdrawal-amendments/pages/workflow/withdrawal-amendment-task-detail.page";
+import {
+    WithdrawalAmendmentRegisterPage
+} from "@app/withdrawal/withdrawal-amendments/pages/workflow/withdrawal-amendment-register.page";
+import {
+    WithdrawalAmendmentCheckPage
+} from "@app/withdrawal/withdrawal-amendments/pages/workflow/withdrawal-amendment-check.page";
+import {
+    WithdrawalAmendmentRecordDetailPage
+} from "@app/withdrawal/withdrawal-amendments/pages/archive/withdrawal-amendment-record-detail.page";
+import {WithdrawalEffects} from "@app/withdrawal/withdrawals/state/withdrawal.effect";
+import {WithdrawalLookup} from "@app/withdrawal/withdrawals/components/withdrawal.lookup";
 
 @NgModule({
     imports: [
@@ -198,6 +255,7 @@ import {
             ProgramEffects,
             WithdrawalBudgetEffects,
             WithdrawalChecklistEffects,
+            WithdrawalEffects,
             ProgramWithdrawalEffects,
             HajjWithdrawalEffects,
             EducationWithdrawalEffects,
@@ -221,6 +279,7 @@ import {
         WithdrawalBudgetListPage,
         WithdrawalBudgetDetailPage,
         // withdrawal checklist
+        WithdrawalLookup,
         WithdrawalSourceSelect,
         WithdrawalChecklistListPage,
         WithdrawalChecklistEditorDialog,
@@ -296,6 +355,22 @@ import {
         HousingWithdrawalTaskDetailPage,
         HousingWithdrawalWorkflowPage,
         HousingWithdrawalEditorDialog,
+        // withdrawal amendment
+        WithdrawalAmendmentEditorDialog,
+        WithdrawalAmendmentSidebar,
+        WithdrawalAmendmentInboxPage,
+        WithdrawalAmendmentWorkflowPage,
+        WithdrawalAmendmentAssignedTaskPage,
+        WithdrawalAmendmentPooledTaskPage,
+        WithdrawalAmendmentArchivedRecordPage,
+        WithdrawalAmendmentTaskStarterPage,
+        WithdrawalAmendmentPage,
+        WithdrawalAmendmentTaskPage,
+        WithdrawalAmendmentTaskDetailPage,
+        WithdrawalAmendmentDraftPage,
+        WithdrawalAmendmentRegisterPage,
+        WithdrawalAmendmentCheckPage,
+        WithdrawalAmendmentRecordDetailPage,
     ],
     exports: [
         ProgramAutocomplete,

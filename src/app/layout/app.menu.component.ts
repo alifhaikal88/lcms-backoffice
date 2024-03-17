@@ -91,6 +91,11 @@ export class AppMenuComponent implements OnInit {
                 icon: 'pi pi-fw pi-file',
                 items: [
                     {
+                        label: 'Pelarasan',
+                        icon: 'pi pi-fw pi-folder',
+                        routerLink: ['/withdrawal/withdrawal-amendments/inbox']
+                    },
+                    {
                         label: 'Perumahan',
                         icon: 'pi pi-fw pi-folder',
                         routerLink: ['/withdrawal/housing-withdrawals/inbox']

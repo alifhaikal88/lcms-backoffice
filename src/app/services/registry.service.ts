@@ -129,7 +129,6 @@ export class RegistryService {
         return this.http.delete<ApplicationSuccess>(url);
     }
 
-
     // ============================================================================================
     // RANK CODE
     // ============================================================================================
@@ -168,7 +167,6 @@ export class RegistryService {
         const url = `${this.ENDPOINT_API}/position-codes/${rankCode.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
-
 
     // ============================================================================================
     // CONTRIBUTION CODE
