@@ -2,7 +2,9 @@ import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
-import {startWithdrawalAmendmentTaskAction} from '@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.action';
+import {
+    startWithdrawalAmendmentTaskAction
+} from '@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.action';
 import {WithdrawalAmendmentTaskStarter} from "@app/shared/models/withdrawal-amendment-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 

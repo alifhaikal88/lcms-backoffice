@@ -31,7 +31,9 @@ import {WithdrawalChecklistListPage} from "@app/withdrawal/withdrawal-checklists
 import {
     EducationWithdrawalArchivedRecordPage
 } from "@app/withdrawal/education-withdrawals/pages/inbox/education-withdrawal-archived-record.page";
-import {EducationWithdrawalInboxPage} from "@app/withdrawal/education-withdrawals/pages/inbox/education-withdrawal-inbox.page";
+import {
+    EducationWithdrawalInboxPage
+} from "@app/withdrawal/education-withdrawals/pages/inbox/education-withdrawal-inbox.page";
 import {
     EducationWithdrawalWorkflowPage
 } from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-workflow.page";

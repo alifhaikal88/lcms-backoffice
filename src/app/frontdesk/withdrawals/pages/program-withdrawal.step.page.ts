@@ -1,6 +1,6 @@
 import {ActivatedRoute, Router} from '@angular/router';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {select, Store} from '@ngrx/store';
+import {UntilDestroy} from '@ngneat/until-destroy';
+import {Store} from '@ngrx/store';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
@@ -12,8 +12,6 @@ import {
 import {Observable} from "rxjs";
 import {WithdrawalEligibilityResult} from "@app/shared/models/withdrawal-eligibility-result.model";
 import {selectProgramWithdrawalEligibilityResult} from "@app/frontdesk/withdrawals/store/withdrawal.selector";
-import {HajjWithdrawalTaskStarter} from "@app/shared/models/hajj-withdrawal-task-starter.model";
-import {startHajjWithdrawalTaskAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 import {ProgramWithdrawalTaskStarter} from "@app/shared/models/program-withdrawal-task-starter.model";
 
 @UntilDestroy()

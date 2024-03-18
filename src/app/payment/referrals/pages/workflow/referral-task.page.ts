@@ -9,22 +9,13 @@ import {
     ViewContainerRef
 } from '@angular/core';
 import {FlowState} from '@app/shared/models/flow-state.enum';
-import {
-    ReferralDraftPage
-} from '@app/payment/referrals/pages/workflow/referral-draft.page';
+import {ReferralDraftPage} from '@app/payment/referrals/pages/workflow/referral-draft.page';
 import {Store} from '@ngrx/store';
 import {ReferralTaskSummary} from '@app/shared/models/referral.model';
 import {ReferralState} from '@app/payment/referrals/store/referral.state';
-import {
-    loadReferralAction,
-    resetReferralAction
-} from '@app/payment/referrals/store/referral.action';
-import {
-    ReferralRegisterPage
-} from "@app/payment/referrals/pages/workflow/referral-register.page";
-import {
-    ReferralCheckPage
-} from "@app/payment/referrals/pages/workflow/referral-check.page";
+import {loadReferralAction, resetReferralAction} from '@app/payment/referrals/store/referral.action';
+import {ReferralRegisterPage} from "@app/payment/referrals/pages/workflow/referral-register.page";
+import {ReferralCheckPage} from "@app/payment/referrals/pages/workflow/referral-check.page";
 
 @Component({
     selector: 'lcms-referral-task-page',

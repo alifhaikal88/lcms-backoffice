@@ -10,8 +10,8 @@ export class ContributionChannelCategoryPipe implements PipeTransform {
         }
 
         switch (ContributionChannelCategory[value.toString() as keyof typeof ContributionChannelCategory]) {
-            case ContributionChannelCategory[ContributionChannelCategory.MINDEF] : {
-                return 'MINDEF';
+            case ContributionChannelCategory[ContributionChannelCategory.ATM] : {
+                return 'ATM';
             }
             case ContributionChannelCategory[ContributionChannelCategory.BANK] : {
                 return 'Bank';

@@ -3,12 +3,10 @@ import {environment} from "@app/environments/environment";
 import {HttpClient} from "@angular/common/http";
 import {Observable} from "rxjs";
 import {
-    ProgramWithdrawal, ProgramWithdrawalRecordSummary,
-    ProgramWithdrawalRecordSummaryResult, ProgramWithdrawalResult, ProgramWithdrawalTaskSummary,
+    ProgramWithdrawal,
+    ProgramWithdrawalTaskSummary,
     ProgramWithdrawalTaskSummaryResult
 } from "@app/shared/models/program-withdrawal.model";
-import {FlowState} from "@app/shared/models/flow-state.enum";
-import {formatDate} from "@app/utils";
 import {ProgramWithdrawalTaskStarter} from "@app/shared/models/program-withdrawal-task-starter.model";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
@@ -17,7 +15,7 @@ import {Withdrawal} from "@app/shared/models/withdrawal.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {Contributor, ContributorResult} from "@app/shared/models/contributor.model";
-import {ContributorAccount, ContributorAccountResult} from "@app/shared/models/contributor-account.model";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {WithdrawalEligibilityResult} from "@app/shared/models/withdrawal-eligibility-result.model";
 import {ProgramWithdrawalEligibilityChecker} from "@app/shared/models/program-withdrawal-eligibility-checker.model";
 

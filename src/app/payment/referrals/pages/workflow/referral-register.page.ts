@@ -9,7 +9,8 @@ import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {
-    selectReferral, selectReferralRecipients,
+    selectReferral,
+    selectReferralRecipients,
     selectReferralTransactions,
 } from '@app/payment/referrals/store/referral.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';

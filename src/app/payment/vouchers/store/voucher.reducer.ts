@@ -1,11 +1,8 @@
 import {Action, createReducer, on} from '@ngrx/store';
+import {initState, VoucherState} from "@app/payment/vouchers/store/voucher.state";
 import {
-    VoucherState,
-    initState
-} from "@app/payment/vouchers/store/voucher.state";
-import {
-    findVoucherByUuidSuccessAction,
     findPagedVouchersSuccessAction,
+    findVoucherByUuidSuccessAction,
 } from "@app/payment/vouchers/store/voucher.action";
 
 

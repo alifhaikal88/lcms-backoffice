@@ -12,9 +12,7 @@ import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Store} from '@ngrx/store';
 import {HajjWithdrawalTaskSummary} from '@app/shared/models/hajj-withdrawal.model';
 import {HajjWithdrawalState} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.state";
-import {
-    HajjWithdrawalDraftPage
-} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-draft.page";
+import {HajjWithdrawalDraftPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-draft.page";
 import {
     loadHajjWithdrawalAction,
     resetHajjWithdrawalAction

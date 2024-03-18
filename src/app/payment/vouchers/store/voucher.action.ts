@@ -1,9 +1,6 @@
 // begin:upload
 import {createAction, props} from "@ngrx/store";
-import {
-    Voucher,
-    VoucherResult
-} from "@app/shared/models/voucher.model";
+import {Voucher, VoucherResult} from "@app/shared/models/voucher.model";
 import {ApplicationError} from "@app/shared/models/application-error.model";
 
 export const FIND_PAGED_VOUCHERS = '[Voucher] Find Paged Voucher';

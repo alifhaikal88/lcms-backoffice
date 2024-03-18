@@ -1,14 +1,14 @@
 import {
-    WithdrawalAmendment,
-    WithdrawalAmendmentRecordSummaryResult,
-    WithdrawalAmendmentResult,
-    WithdrawalAmendmentTaskSummary,
-    WithdrawalAmendmentTaskSummaryResult,
     initWithdrawalAmendment,
     initWithdrawalAmendmentRecordResult,
     initWithdrawalAmendmentResult,
     initWithdrawalAmendmentTaskResult,
-    initWithdrawalAmendmentTaskSummary
+    initWithdrawalAmendmentTaskSummary,
+    WithdrawalAmendment,
+    WithdrawalAmendmentRecordSummaryResult,
+    WithdrawalAmendmentResult,
+    WithdrawalAmendmentTaskSummary,
+    WithdrawalAmendmentTaskSummaryResult
 } from '@app/shared/models/withdrawal-amendment.model';
 
 export interface WithdrawalAmendmentState {

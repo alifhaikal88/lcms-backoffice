@@ -1,4 +1,7 @@
 export enum WithdrawalType {
-    CHEQUE = 'CHEQUE',
-    EFT = 'EFT',
+    HAJJ = 'HAJJ',
+    EDUCATION = 'EDUCATION',
+    HOUSING = 'HOUSING',
+    PROGRAM = 'PROGRAM',
+
 }

@@ -1,7 +1,10 @@
 import {createAction, props} from '@ngrx/store';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
-import {WithdrawalConfiguration, WithdrawalConfigurationResult} from '@app/shared/models/withdrawal-configuration.model';
+import {
+    WithdrawalConfiguration,
+    WithdrawalConfigurationResult
+} from '@app/shared/models/withdrawal-configuration.model';
 
 export const FIND_PAGED_WITHDRAWAL_CONFIGURATIONS = '[WithdrawalConfiguration] Find Paged WithdrawalConfiguration';
 export const FIND_PAGED_WITHDRAWAL_CONFIGURATIONS_SUCCESS = '[WithdrawalConfiguration] Find Paged WithdrawalConfiguration Success';

@@ -7,9 +7,7 @@ import {
 import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
-import {
-    selectWithdrawalAmendment,
-} from '@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.selector';
+import {selectWithdrawalAmendment,} from '@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 
 @UntilDestroy()

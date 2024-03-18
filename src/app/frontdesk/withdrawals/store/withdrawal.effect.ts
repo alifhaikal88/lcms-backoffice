@@ -18,8 +18,6 @@ import {
     completeProgramWithdrawalTaskSuccessAction,
     findAssignedProgramWithdrawalsAction,
     findAssignedProgramWithdrawalsSuccessAction,
-    findPagedProgramWithdrawalsAction,
-    findPagedProgramWithdrawalsSuccessAction,
     findPooledProgramWithdrawalsAction,
     findPooledProgramWithdrawalsSuccessAction,
     findProgramWithdrawalByReferenceNoAction,
@@ -31,7 +29,8 @@ import {
     findProgramWithdrawalDocumentsSuccessAction,
     findProgramWithdrawalTaskByTaskIdAction,
     findProgramWithdrawalTaskByTaskIdSuccessAction,
-    pickupProgramWithdrawalDocumentAction, pickupProgramWithdrawalDocumentErrorAction,
+    pickupProgramWithdrawalDocumentAction,
+    pickupProgramWithdrawalDocumentErrorAction,
     pickupProgramWithdrawalDocumentSuccessAction,
     removeProgramWithdrawalTaskAction,
     removeProgramWithdrawalTaskSuccessAction,
@@ -40,7 +39,6 @@ import {
     updateProgramWithdrawalAction,
     updateProgramWithdrawalSuccessAction
 } from "@app/frontdesk/withdrawals/store/withdrawal.action";
-import {pickupWithdrawalDocumentSuccessAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 
 @Injectable()
 export class WithdrawalEffects {

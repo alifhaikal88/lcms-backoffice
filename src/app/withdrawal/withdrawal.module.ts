@@ -137,7 +137,6 @@ import {
 import {HajjWithdrawalEditorDialog} from "@app/withdrawal/hajj-withdrawals/components/hajj-withdrawal-editor.dialog";
 import {EducationWithdrawalEffects} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.effect";
 import {HajjWithdrawalEffects} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.effect";
-import {WithdrawalSource} from "@app/shared/models/withdrawal-source.enum";
 import {HousingWithdrawalEffects} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.effect";
 import {
     HousingWithdrawalDocumentTable
@@ -241,6 +240,7 @@ import {
 } from "@app/withdrawal/withdrawal-amendments/pages/archive/withdrawal-amendment-record-detail.page";
 import {WithdrawalEffects} from "@app/withdrawal/withdrawals/state/withdrawal.effect";
 import {WithdrawalLookup} from "@app/withdrawal/withdrawals/components/withdrawal.lookup";
+import {WithdrawalAmendmentEffects} from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.effect";
 
 @NgModule({
     imports: [
@@ -256,6 +256,7 @@ import {WithdrawalLookup} from "@app/withdrawal/withdrawals/components/withdrawa
             WithdrawalBudgetEffects,
             WithdrawalChecklistEffects,
             WithdrawalEffects,
+            WithdrawalAmendmentEffects,
             ProgramWithdrawalEffects,
             HajjWithdrawalEffects,
             EducationWithdrawalEffects,

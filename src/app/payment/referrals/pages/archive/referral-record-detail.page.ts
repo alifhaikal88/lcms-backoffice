@@ -10,9 +10,7 @@ import {Referral} from "@app/shared/models/referral.model";
 import {AppState} from "@app/core/core.state";
 import {selectReferral} from "@app/payment/referrals/store/referral.selector";
 import {PaymentService} from "@app/services/payment.service";
-import {
-    findReferralByReferenceNoAction
-} from "@app/payment/referrals/store/referral.action";
+import {findReferralByReferenceNoAction} from "@app/payment/referrals/store/referral.action";
 
 @UntilDestroy()
 @Component({

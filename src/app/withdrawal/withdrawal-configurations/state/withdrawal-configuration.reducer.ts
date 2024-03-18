@@ -1,8 +1,7 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
     findPagedWithdrawalConfigurationsSuccessAction,
-    findWithdrawalConfigurationByKeySuccessAction,
-    findWithdrawalConfigurationsSuccessAction
+    findWithdrawalConfigurationByKeySuccessAction
 } from "@app/withdrawal/withdrawal-configurations/state/withdrawal-configuration.action";
 import {
     initState,

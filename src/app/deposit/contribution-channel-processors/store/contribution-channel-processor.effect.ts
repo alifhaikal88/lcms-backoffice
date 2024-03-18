@@ -8,13 +8,13 @@ import {catchError, concatMap, map, switchMap, withLatestFrom} from "rxjs/operat
 import {of} from "rxjs";
 import {
     draftContributionChannelProcessorAction,
-    draftContributionChannelProcessorSuccessAction,
     findContributionChannelProcessorByUuidAction,
     findContributionChannelProcessorByUuidErrorAction,
     findContributionChannelProcessorByUuidSuccessAction,
     findContributionChannelProcessorLogsAction,
     findContributionChannelProcessorLogsErrorAction,
-    findContributionChannelProcessorLogsSuccessAction, findContributionChannelProcessorSummariesAction,
+    findContributionChannelProcessorLogsSuccessAction,
+    findContributionChannelProcessorSummariesAction,
     findContributionChannelProcessorSummariesErrorAction,
     findContributionChannelProcessorSummariesSuccessAction,
     findContributionChannelProcessorTransactionsAction,
@@ -46,7 +46,6 @@ import {
     validateContributionChannelProcessorAction,
     validateContributionChannelProcessorSuccessAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
-import {toastSuccessAction} from "@app/shared/state/toast.action";
 import {TypedAction} from "@ngrx/store/src/models";
 import {
     selectContributionChannelProcessor

@@ -1,6 +1,7 @@
 import {
     ContributionChannelProcessor,
-    ContributionChannelProcessorResult, initContributionChannelProcessor,
+    ContributionChannelProcessorResult,
+    initContributionChannelProcessor,
     initContributionChannelProcessorResult,
     initContributionChannelProcessors
 } from "@app/shared/models/contribution-channel-processor.model";
@@ -15,7 +16,8 @@ import {
 } from "@app/shared/models/contribution-channel-processor-log.model";
 import {Contribution, initContributions} from "@app/shared/models/contribution.model";
 import {
-    ContributionChannelProcessorTransaction, initContributionChannelProcessorTransactions
+    ContributionChannelProcessorTransaction,
+    initContributionChannelProcessorTransactions
 } from "@app/shared/models/contribution-channel-processor-transaction.model";
 import {
     ContributionChannelProcessorSummary,

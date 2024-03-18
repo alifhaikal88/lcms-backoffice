@@ -66,16 +66,16 @@
             <ng-template let-rowData pTemplate="body">
                 <tr [pSelectableRow]="rowData">
                     <td>
-                        {{rowData?.referenceNo}}
+                        {{ rowData?.referenceNo }}
                     </td>
                     <td>
-                        {{rowData?.withdrawalType}
+                        {{ rowData?.withdrawalType }}
                     </td>
                     <td>
-                        {{rowData?.militaryId}}
+                        {{ rowData?.militaryId }}
                     </td>
                     <td>
-                        {{rowData?.description}}
+                        {{ rowData?.description }}
                     </td>
                     <td>
                         <button (click)="doSelect(rowData)" class="ui-button-secondary"

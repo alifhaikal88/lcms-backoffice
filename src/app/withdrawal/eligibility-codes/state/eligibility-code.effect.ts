@@ -6,12 +6,12 @@ import {of} from 'rxjs';
 import {toastErrorAction, toastSuccessAction} from '@app/shared/state/toast.action';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
-    findPagedEligibilityCodesAction,
-    findPagedEligibilityCodesErrorAction,
-    findPagedEligibilityCodesSuccessAction,
     findEligibilityCodeByCodeAction,
     findEligibilityCodeByCodeErrorAction,
     findEligibilityCodeByCodeSuccessAction,
+    findPagedEligibilityCodesAction,
+    findPagedEligibilityCodesErrorAction,
+    findPagedEligibilityCodesSuccessAction,
     lookupEligibilityCodesAction,
     lookupEligibilityCodesErrorAction,
     lookupEligibilityCodesSuccessAction,

@@ -73,7 +73,7 @@ export const initContributionVerification: ContributionVerification = {
     flowData: undefined,
     flowState: undefined,
     id: undefined,
-    channelCategory: ContributionChannelCategory.MINDEF,
+    channelCategory: ContributionChannelCategory.ATM,
     label: "",
     metaState: undefined,
     modifiedDate: undefined,

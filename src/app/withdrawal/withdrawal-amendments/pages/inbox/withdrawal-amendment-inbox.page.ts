@@ -5,7 +5,9 @@ import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {ActivatedRoute, Router} from "@angular/router";
 import {ConfirmationService} from "primeng/api";
 import {WithdrawalService} from "@app/services/withdrawal.service";
-import {startWithdrawalAmendmentTaskAction} from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.action";
+import {
+    startWithdrawalAmendmentTaskAction
+} from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.action";
 import {WithdrawalAmendmentTaskStarter} from "@app/shared/models/withdrawal-amendment-task-starter.model";
 
 @Component({

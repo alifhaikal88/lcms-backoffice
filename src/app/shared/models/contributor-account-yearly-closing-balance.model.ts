@@ -1,5 +1,4 @@
 import {MetaObject} from 'src/app/shared/models/meta-object.model';
-import {BusinessMonth} from "@app/shared/models/business-month.model";
 import {BusinessYear} from "@app/shared/models/business-year.model";
 import {
     ContributorAccountYearlyClosingBalanceType

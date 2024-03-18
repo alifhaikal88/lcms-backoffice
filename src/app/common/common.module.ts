@@ -25,7 +25,6 @@ import {BankCodeListPage} from "@app/common/bank-codes/pages/bank-code-list.page
 import {BankCodeEditorDialog} from "@app/common/bank-codes/components/bank-code-editor.dialog";
 import {BankCodeAutocomplete} from "@app/common/bank-codes/components/bank-code.autocomplete";
 import {BankCodeLookup} from "@app/common/bank-codes/components/bank-code.lookup";
-import {UniversityCodeAutocomplete} from "@app/withdrawal/university-codes/components/university-code.autocomplete";
 import {AccountCodeEffects} from "@app/common/account-codes/state/account-code.effect";
 import {AccountCodeListPage} from "@app/common/account-codes/pages/account-code-list.page";
 import {AccountCodeLookup} from "@app/common/account-codes/components/account-code.lookup";

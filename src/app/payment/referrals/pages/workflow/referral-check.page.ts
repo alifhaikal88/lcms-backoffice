@@ -1,14 +1,16 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {ReferralPage} from '@app/payment/referrals/pages/workflow/referral.page';
 import {
-    completeReferralTaskAction, findReferralRecipientsAction, findReferralRecipientTransactionsSuccessAction,
+    completeReferralTaskAction,
+    findReferralRecipientsAction,
     removeReferralTaskAction
 } from '@app/payment/referrals/store/referral.action';
 import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {
-    selectReferral,selectReferralRecipients,
+    selectReferral,
+    selectReferralRecipients,
     selectReferralTransactions,
 } from '@app/payment/referrals/store/referral.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';

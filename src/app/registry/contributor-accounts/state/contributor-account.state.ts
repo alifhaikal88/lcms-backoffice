@@ -11,11 +11,11 @@ import {
 } from "@app/shared/models/contributor-account-entry.model";
 import {
     ContributorAccountMonthlyClosingBalance,
-    initContributorAccountMonthlyClosingBalance,
     initContributorAccountMonthlyClosingBalances
 } from "@app/shared/models/contributor-account-monthly-closing-balance.model";
 import {
-    ContributorAccountYearlyClosingBalance, initContributorAccountYearlyClosingBalances
+    ContributorAccountYearlyClosingBalance,
+    initContributorAccountYearlyClosingBalances
 } from "@app/shared/models/contributor-account-yearly-closing-balance.model";
 
 export interface ContributorAccountState {

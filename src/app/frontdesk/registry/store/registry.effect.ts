@@ -12,15 +12,13 @@ import {
     findContributorByUuidAction,
     findContributorByUuidErrorAction,
     findContributorByUuidSuccessAction,
-    findPagedContributorAccountsAction,
-    findPagedContributorAccountsErrorAction,
-    findPagedContributorAccountsSuccessAction,
     findPagedContributorsAction,
     findPagedContributorsErrorAction,
     findPagedContributorsSuccessAction
 } from "@app/frontdesk/registry/store/registry.action";
 import {
-    findContributorAccountsAction, findContributorAccountsErrorAction,
+    findContributorAccountsAction,
+    findContributorAccountsErrorAction,
     findContributorAccountsSuccessAction
 } from "@app/registry/contributors/state/contributor.action";
 

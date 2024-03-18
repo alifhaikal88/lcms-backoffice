@@ -6,7 +6,9 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {ConfirmationService} from "primeng/api";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {EducationWithdrawalTaskStarter} from "@app/shared/models/education-withdrawal-task-starter.model";
-import {startEducationWithdrawalTaskAction} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
+import {
+    startEducationWithdrawalTaskAction
+} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
 
 @Component({
     selector:'education-withdrawal-inbox',

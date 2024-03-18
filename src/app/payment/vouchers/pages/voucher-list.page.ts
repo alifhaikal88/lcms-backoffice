@@ -6,16 +6,9 @@ import {Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {ConfirmationService, MenuItem} from 'primeng/api';
-import {
-    Voucher,
-    VoucherResult
-} from "@app/shared/models/voucher.model";
-import {
-    selectVoucherResult
-} from "@app/payment/vouchers/store/voucher.selector";
-import {
-    findPagedVouchersAction
-} from "@app/payment/vouchers/store/voucher.action";
+import {Voucher, VoucherResult} from "@app/shared/models/voucher.model";
+import {selectVoucherResult} from "@app/payment/vouchers/store/voucher.selector";
+import {findPagedVouchersAction} from "@app/payment/vouchers/store/voucher.action";
 
 @UntilDestroy()
 @Component({

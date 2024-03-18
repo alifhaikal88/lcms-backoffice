@@ -4,18 +4,22 @@ import {
     countAssignedEducationWithdrawalSuccessAction,
     countPooledEducationWithdrawalSuccessAction,
     findAssignedEducationWithdrawalsSuccessAction,
-    findPagedEducationWithdrawalsSuccessAction,
-    findPooledEducationWithdrawalsSuccessAction,
     findEducationWithdrawalByReferenceNoSuccessAction,
     findEducationWithdrawalTaskByTaskIdSuccessAction,
+    findPagedEducationWithdrawalsSuccessAction,
+    findPooledEducationWithdrawalsSuccessAction,
     findRecordEducationWithdrawalsSuccessAction,
-    findTodayWithdrawalBudgetSuccessAction, findWithdrawalDocumentChecklistsSuccessAction,
+    findTodayWithdrawalBudgetSuccessAction,
+    findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
     loadEducationWithdrawalAction,
     newEducationWithdrawalTaskAction
 } from '@app/withdrawal/education-withdrawals/store/education-withdrawal.action';
-import {initState, EducationWithdrawalState} from '@app/withdrawal/education-withdrawals/store/education-withdrawal.state';
+import {
+    EducationWithdrawalState,
+    initState
+} from '@app/withdrawal/education-withdrawals/store/education-withdrawal.state';
 
 
 const reducer = createReducer(

@@ -1,20 +1,12 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {catchError, concatMap, map, switchMap, tap, withLatestFrom} from 'rxjs/operators';
+import {catchError, concatMap, map, switchMap, withLatestFrom} from 'rxjs/operators';
 import {select, Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {toastSuccessAction} from '@app/shared/state/toast.action';
 import {
     findWithdrawalByIdAction,
-    findWithdrawalByIdErrorAction,
-    findWithdrawalByIdSuccessAction,
-    findWithdrawalByUuidAction,
-    findWithdrawalByUuidErrorAction,
-    findWithdrawalByUuidSuccessAction,
-    findPagedWithdrawalsAction,
-    findPagedWithdrawalsErrorAction,
-    findPagedWithdrawalsSuccessAction,
     lookupWithdrawalsAction,
     lookupWithdrawalsErrorAction,
     lookupWithdrawalsSuccessAction,

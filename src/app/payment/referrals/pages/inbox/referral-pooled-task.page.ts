@@ -5,10 +5,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
-import {
-    selectReferralPooledCountTask,
-    selectReferralPooledTaskResult
-} from '../../store/referral.selector';
+import {selectReferralPooledCountTask, selectReferralPooledTaskResult} from '../../store/referral.selector';
 import {
     countAssignedProgramWithdrawalAction,
     countPooledProgramWithdrawalAction

@@ -7,7 +7,6 @@ import {environment} from "@app/environments/environment";
 import {Department, DepartmentResult} from "@app/shared/models/department.model";
 import {CountryCode, CountryCodeResult} from "@app/shared/models/country-code.model";
 import {BankCode, BankCodeResult} from "@app/shared/models/bank-code.model";
-import {UniversityCode, UniversityCodeResult} from "@app/shared/models/university-code.model";
 import {AccountCode, AccountCodeResult} from "@app/shared/models/account-code.model";
 import {BusinessMonth, BusinessMonthResult} from "@app/shared/models/business-month.model";
 import {BusinessYear, BusinessYearResult} from "@app/shared/models/business-year.model";

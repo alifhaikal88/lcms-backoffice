@@ -6,9 +6,7 @@ import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
 import {HajjWithdrawalTaskSummary} from "@app/shared/models/hajj-withdrawal.model";
 import {selectHajjWithdrawalTask} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
-import {
-    findHajjWithdrawalTaskByTaskIdAction
-} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
+import {findHajjWithdrawalTaskByTaskIdAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 
 @Component({
     selector: 'lcms-hajj-withdrawal-task-detail-page',

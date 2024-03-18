@@ -67,7 +67,7 @@ export class WithdrawalLookup implements ControlValueAccessor, OnInit, OnChanges
         if (this.withdrawal !== withdrawal) {
             this.withdrawal = withdrawal;
             if (withdrawal) {
-                this.control.setValue(withdrawal.militaryId + ' - ' + withdrawal.militaryId);
+                this.control.setValue(withdrawal.referenceNo + ' - ' + withdrawal.description);
             }
         }
     }

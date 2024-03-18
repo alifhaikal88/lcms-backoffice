@@ -4,9 +4,7 @@ import {Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {HousingWithdrawalTaskStarter} from "@app/shared/models/housing-withdrawal-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {
-    startHousingWithdrawalTaskAction
-} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action";
+import {startHousingWithdrawalTaskAction} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action";
 
 @Component({
     selector: 'lcms-housing-withdrawal-task-starter-page',

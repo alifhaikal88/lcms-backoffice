@@ -4,15 +4,18 @@ import {
     countAssignedWithdrawalAmendmentSuccessAction,
     countPooledWithdrawalAmendmentSuccessAction,
     findAssignedWithdrawalAmendmentsSuccessAction,
-    findWithdrawalAmendmentByReferenceNoSuccessAction,
-    findWithdrawalAmendmentTaskByTaskIdSuccessAction,
     findPagedWithdrawalAmendmentsSuccessAction,
     findPooledWithdrawalAmendmentsSuccessAction,
     findRecordWithdrawalAmendmentsSuccessAction,
+    findWithdrawalAmendmentByReferenceNoSuccessAction,
+    findWithdrawalAmendmentTaskByTaskIdSuccessAction,
     loadWithdrawalAmendmentAction,
     newWithdrawalAmendmentTaskAction
 } from '@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.action';
-import {WithdrawalAmendmentState, initState} from '@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.state';
+import {
+    initState,
+    WithdrawalAmendmentState
+} from '@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.state';
 
 
 const reducer = createReducer(

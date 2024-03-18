@@ -17,7 +17,7 @@ export const initContributionChannel: ContributionChannel = {
     id: null,
     code: "",
     description: "",
-    channelCategory: ContributionChannelCategory.MINDEF,
+    channelCategory: ContributionChannelCategory.ATM,
 };
 
 export const initContributionChannels: ContributionChannel[] = [];

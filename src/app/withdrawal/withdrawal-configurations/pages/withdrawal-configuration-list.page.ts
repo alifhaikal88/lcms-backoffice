@@ -14,7 +14,9 @@ import {
 } from "@app/withdrawal/withdrawal-configurations/state/withdrawal-configuration.selector";
 import {
     findPagedWithdrawalConfigurationsAction,
-    removeWithdrawalConfigurationAction, saveWithdrawalConfigurationAction, updateWithdrawalConfigurationAction
+    removeWithdrawalConfigurationAction,
+    saveWithdrawalConfigurationAction,
+    updateWithdrawalConfigurationAction
 } from "@app/withdrawal/withdrawal-configurations/state/withdrawal-configuration.action";
 
 @Component({

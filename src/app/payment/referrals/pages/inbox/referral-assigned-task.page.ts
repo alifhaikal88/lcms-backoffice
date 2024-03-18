@@ -5,10 +5,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
-import {
-    selectReferralAssignedCountTask,
-    selectReferralAssignedTaskResult,
-} from '../../store/referral.selector';
+import {selectReferralAssignedCountTask, selectReferralAssignedTaskResult,} from '../../store/referral.selector';
 import {LIMIT} from '@app/app.constants';
 import {ReferralTaskSummaryResult} from '@app/shared/models/referral.model';
 import {UntilDestroy} from '@ngneat/until-destroy';

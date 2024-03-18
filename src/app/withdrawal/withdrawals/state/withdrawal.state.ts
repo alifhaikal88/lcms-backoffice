@@ -1,9 +1,9 @@
 import {
-    Withdrawal,
-    WithdrawalResult,
     initWithdrawal,
     initWithdrawalResult,
-    initWithdrawals
+    initWithdrawals,
+    Withdrawal,
+    WithdrawalResult
 } from '@app/shared/models/withdrawal.model';
 
 export interface WithdrawalState {

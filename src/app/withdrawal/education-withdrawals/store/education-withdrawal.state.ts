@@ -1,14 +1,14 @@
 import {
-    initEducationWithdrawal,
-    initEducationWithdrawalRecordResult,
-    initEducationWithdrawalResult,
-    initEducationWithdrawalTaskResult,
-    initEducationWithdrawalTaskSummary,
     EducationWithdrawal,
     EducationWithdrawalRecordSummaryResult,
     EducationWithdrawalResult,
     EducationWithdrawalTaskSummary,
-    EducationWithdrawalTaskSummaryResult
+    EducationWithdrawalTaskSummaryResult,
+    initEducationWithdrawal,
+    initEducationWithdrawalRecordResult,
+    initEducationWithdrawalResult,
+    initEducationWithdrawalTaskResult,
+    initEducationWithdrawalTaskSummary
 } from '@app/shared/models/education-withdrawal.model';
 import {initWithdrawalBudget, WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {initWithdrawalDocuments, WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";

@@ -3,7 +3,7 @@ import {Observable} from 'rxjs';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {Location} from '@angular/common';
 import {AppState} from '@app/core/core.state';
-import {select, Store} from '@ngrx/store';
+import {Store} from '@ngrx/store';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {Router} from '@angular/router';
 import {WithdrawalAmendment, WithdrawalAmendmentTaskSummary} from '@app/shared/models/withdrawal-amendment.model';

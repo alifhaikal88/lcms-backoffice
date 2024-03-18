@@ -6,7 +6,8 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {HajjWithdrawalPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal.page";
 import {
     completeHajjWithdrawalTaskAction,
-    findTodayWithdrawalBudgetAction, findWithdrawalDocumentChecklistsAction,
+    findTodayWithdrawalBudgetAction,
+    findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
     pickupWithdrawalDocumentAction,

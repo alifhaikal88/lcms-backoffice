@@ -7,10 +7,9 @@ import {
 import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
-import {
-    selectWithdrawalAmendment,
-} from '@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.selector';
+import {selectWithdrawalAmendment,} from '@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {WithdrawalType} from "@app/shared/models/withdrawal-type.enum";
 
 @UntilDestroy()
 @Component({
@@ -102,4 +101,22 @@ export class WithdrawalAmendmentDraftPage extends WithdrawalAmendmentPage implem
         });
     }
 
+    getLink() {
+        var withdrawal = this.withdrawalAmendment.withdrawal;
+        switch (withdrawal.withdrawalType) {
+            case WithdrawalType.HAJJ:
+                return `/withdrawal/hajj-withdrawals/record/${withdrawal.uuid}`
+                break;
+            case WithdrawalType.EDUCATION:
+                return `/withdrawal/education-withdrawals/record/${withdrawal.uuid}`
+                break;
+            case WithdrawalType.HOUSING:
+                return `/withdrawal/housing-withdrawals/record/${withdrawal.uuid}`
+                break;
+            case WithdrawalType.PROGRAM:
+                return `/withdrawal/program-withdrawals/record/${withdrawal.uuid}`
+                break;
+        }
+        return '';
+    }
 }

@@ -1,9 +1,9 @@
 import {
+    EligibilityCode,
+    EligibilityCodeResult,
     initEligibilityCode,
     initEligibilityCodeResult,
-    initEligibilityCodes,
-    EligibilityCode,
-    EligibilityCodeResult
+    initEligibilityCodes
 } from '@app/shared/models/eligibility-code.model';
 
 export interface EligibilityCodeState {

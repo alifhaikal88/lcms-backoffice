@@ -5,7 +5,8 @@ import {
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.state";
 import {
     findContributionChannelProcessorByUuidSuccessAction,
-    findContributionChannelProcessorLogsSuccessAction, findContributionChannelProcessorSummariesSuccessAction,
+    findContributionChannelProcessorLogsSuccessAction,
+    findContributionChannelProcessorSummariesSuccessAction,
     findContributionChannelProcessorTransactionsSuccessAction,
     findPagedContributionChannelProcessorsSuccessAction,
     findRecentContributionChannelProcessorsSuccessAction,

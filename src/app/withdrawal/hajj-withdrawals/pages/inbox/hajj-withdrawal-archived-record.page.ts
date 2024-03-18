@@ -8,9 +8,7 @@ import {HajjWithdrawalRecordSummaryResult} from "@app/shared/models/hajj-withdra
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {HajjWithdrawalState} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.state";
-import {
-    selectHajjWithdrawalRecordResult
-} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
+import {selectHajjWithdrawalRecordResult} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
 import {findRecordHajjWithdrawalsAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 
 @UntilDestroy()

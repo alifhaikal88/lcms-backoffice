@@ -1,17 +1,17 @@
 import {Injectable} from "@angular/core";
 import {Actions, createEffect, ofType} from "@ngrx/effects";
 import {Router} from "@angular/router";
-import {select, Store} from "@ngrx/store";
+import {Store} from "@ngrx/store";
 import {PaymentService} from "@app/services/payment.service";
 import {lookupContributorsErrorAction} from "@app/registry/contributors/state/contributor.action";
-import {catchError, concatMap, map, switchMap, withLatestFrom} from "rxjs/operators";
+import {catchError, map, switchMap} from "rxjs/operators";
 import {of} from "rxjs";
 import {
+    findPagedVouchersAction,
+    findPagedVouchersSuccessAction,
     findVoucherByUuidAction,
     findVoucherByUuidErrorAction,
     findVoucherByUuidSuccessAction,
-    findPagedVouchersAction,
-    findPagedVouchersSuccessAction,
 } from "@app/payment/vouchers/store/voucher.action";
 
 @Injectable()

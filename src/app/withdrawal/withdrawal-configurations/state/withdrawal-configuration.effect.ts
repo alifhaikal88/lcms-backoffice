@@ -4,17 +4,16 @@ import {catchError, map, mergeMap, switchMap} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {toastErrorAction, toastSuccessAction} from '@app/shared/state/toast.action';
-import {SystemService} from '@app/services/system.service';
 import {
+    findPagedWithdrawalConfigurationsAction,
+    findPagedWithdrawalConfigurationsErrorAction,
+    findPagedWithdrawalConfigurationsSuccessAction,
     findWithdrawalConfigurationByKeyAction,
     findWithdrawalConfigurationByKeyErrorAction,
     findWithdrawalConfigurationByKeySuccessAction,
     findWithdrawalConfigurationsAction,
     findWithdrawalConfigurationsErrorAction,
     findWithdrawalConfigurationsSuccessAction,
-    findPagedWithdrawalConfigurationsAction,
-    findPagedWithdrawalConfigurationsErrorAction,
-    findPagedWithdrawalConfigurationsSuccessAction,
     removeWithdrawalConfigurationAction,
     removeWithdrawalConfigurationErrorAction,
     removeWithdrawalConfigurationSuccessAction,

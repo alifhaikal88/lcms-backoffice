@@ -1,9 +1,9 @@
 import {
-    WithdrawalConfiguration,
-    WithdrawalConfigurationResult,
     initWithdrawalConfiguration,
     initWithdrawalConfigurationResult,
-    initWithdrawalConfigurations
+    initWithdrawalConfigurations,
+    WithdrawalConfiguration,
+    WithdrawalConfigurationResult
 } from '@app/shared/models/withdrawal-configuration.model';
 
 export interface WithdrawalConfigurationState {

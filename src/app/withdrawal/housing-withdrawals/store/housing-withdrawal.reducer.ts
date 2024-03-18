@@ -4,18 +4,19 @@ import {
     countAssignedHousingWithdrawalSuccessAction,
     countPooledHousingWithdrawalSuccessAction,
     findAssignedHousingWithdrawalsSuccessAction,
-    findPagedHousingWithdrawalsSuccessAction,
-    findPooledHousingWithdrawalsSuccessAction,
     findHousingWithdrawalByReferenceNoSuccessAction,
     findHousingWithdrawalTaskByTaskIdSuccessAction,
+    findPagedHousingWithdrawalsSuccessAction,
+    findPooledHousingWithdrawalsSuccessAction,
     findRecordHousingWithdrawalsSuccessAction,
-    findTodayWithdrawalBudgetSuccessAction, findWithdrawalDocumentChecklistsSuccessAction,
+    findTodayWithdrawalBudgetSuccessAction,
+    findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
     loadHousingWithdrawalAction,
     newHousingWithdrawalTaskAction
 } from '@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action';
-import {initState, HousingWithdrawalState} from '@app/withdrawal/housing-withdrawals/store/housing-withdrawal.state';
+import {HousingWithdrawalState, initState} from '@app/withdrawal/housing-withdrawals/store/housing-withdrawal.state';
 
 
 const reducer = createReducer(

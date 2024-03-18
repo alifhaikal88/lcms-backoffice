@@ -15,21 +15,24 @@ import {WithdrawalEligibilityResult} from "@app/shared/models/withdrawal-eligibi
 import {ProgramWithdrawalEligibilityChecker} from "@app/shared/models/program-withdrawal-eligibility-checker.model";
 import {
     HajjWithdrawal,
-    HajjWithdrawalResult, HajjWithdrawalTaskSummary,
+    HajjWithdrawalResult,
+    HajjWithdrawalTaskSummary,
     HajjWithdrawalTaskSummaryResult
 } from "@app/shared/models/hajj-withdrawal.model";
 import {HajjWithdrawalEligibilityChecker} from "@app/shared/models/hajj-withdrawal-eligibility-checker.model";
 import {HajjWithdrawalTaskStarter} from "@app/shared/models/hajj-withdrawal-task-starter.model";
 import {
     HousingWithdrawal,
-    HousingWithdrawalResult, HousingWithdrawalTaskSummary,
+    HousingWithdrawalResult,
+    HousingWithdrawalTaskSummary,
     HousingWithdrawalTaskSummaryResult
 } from "@app/shared/models/housing-withdrawal.model";
 import {HousingWithdrawalEligibilityChecker} from "@app/shared/models/housing-withdrawal-eligibility-checker.model";
 import {HousingWithdrawalTaskStarter} from "@app/shared/models/housing-withdrawal-task-starter.model";
 import {
     EducationWithdrawal,
-    EducationWithdrawalResult, EducationWithdrawalTaskSummary,
+    EducationWithdrawalResult,
+    EducationWithdrawalTaskSummary,
     EducationWithdrawalTaskSummaryResult
 } from "@app/shared/models/education-withdrawal.model";
 import {EducationWithdrawalEligibilityChecker} from "@app/shared/models/education-withdrawal-eligibility-checker.model";

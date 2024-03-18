@@ -1,4 +1,4 @@
-import {AfterViewInit, ChangeDetectorRef, Component, Input, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select, Store} from '@ngrx/store';
@@ -14,18 +14,19 @@ import {AppState} from "@app/core/core.state";
 import {Location} from "@angular/common";
 import {ActivatedRoute, Router} from "@angular/router";
 import {
-    selectProgramWithdrawal,
     selectProgramWithdrawalDocumentChecklists,
-    selectProgramWithdrawalDocuments, selectProgramWithdrawalTask
+    selectProgramWithdrawalDocuments,
+    selectProgramWithdrawalTask
 } from "@app/frontdesk/withdrawals/store/withdrawal.selector";
 import {
     completeProgramWithdrawalTaskAction,
-    findProgramWithdrawalDocumentChecklistsAction, findProgramWithdrawalDocumentsAction,
+    findProgramWithdrawalDocumentChecklistsAction,
+    findProgramWithdrawalDocumentsAction,
     findProgramWithdrawalTaskByTaskIdAction,
     pickupProgramWithdrawalDocumentAction,
     removeProgramWithdrawalTaskAction
 } from "@app/frontdesk/withdrawals/store/withdrawal.action";
-import {filter, skip} from "rxjs/operators";
+import {filter} from "rxjs/operators";
 
 @UntilDestroy()
 @Component({

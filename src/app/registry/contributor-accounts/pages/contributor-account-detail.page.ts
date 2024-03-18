@@ -17,7 +17,8 @@ import {
     findYearlyContributorAccountEntriesAction
 } from "@app/registry/contributor-accounts/state/contributor-account.action";
 import {
-    selectContributionAccountMonthlyClosingBalances, selectContributionAccountYearlyClosingBalances,
+    selectContributionAccountMonthlyClosingBalances,
+    selectContributionAccountYearlyClosingBalances,
     selectContributorAccount,
     selectCurrentContributorAccountEntries,
     selectYearlyContributorAccountEntries

@@ -7,9 +7,13 @@ import {Router} from '@angular/router';
 import {WithdrawalAmendmentRecordSummaryResult} from "@app/shared/models/withdrawal-amendment.model";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
-import {selectWithdrawalAmendmentRecordResult} from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.selector";
+import {
+    selectWithdrawalAmendmentRecordResult
+} from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.selector";
 import {WithdrawalAmendmentState} from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.state";
-import {findRecordWithdrawalAmendmentsAction} from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.action";
+import {
+    findRecordWithdrawalAmendmentsAction
+} from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.action";
 
 @UntilDestroy()
 @Component({

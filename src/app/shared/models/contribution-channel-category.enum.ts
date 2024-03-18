@@ -1,5 +1,5 @@
 export enum ContributionChannelCategory {
-    MINDEF = 'MINDEF',
+    ATM = 'ATM',
     BANK = 'BANK',
     AGENCY = 'AGENCY'
 }

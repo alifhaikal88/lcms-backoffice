@@ -21,7 +21,8 @@ import {
     HajjWithdrawal,
     HajjWithdrawalResult,
     HajjWithdrawalTaskSummary,
-    HajjWithdrawalTaskSummaryResult, initHajjWithdrawal,
+    HajjWithdrawalTaskSummaryResult,
+    initHajjWithdrawal,
     initHajjWithdrawalResult,
     initHajjWithdrawalTaskResult,
     initHajjWithdrawalTaskSummary
@@ -30,7 +31,8 @@ import {
     HousingWithdrawal,
     HousingWithdrawalResult,
     HousingWithdrawalTaskSummary,
-    HousingWithdrawalTaskSummaryResult, initHousingWithdrawal,
+    HousingWithdrawalTaskSummaryResult,
+    initHousingWithdrawal,
     initHousingWithdrawalResult,
     initHousingWithdrawalTaskResult,
     initHousingWithdrawalTaskSummary
@@ -39,7 +41,8 @@ import {
     EducationWithdrawal,
     EducationWithdrawalResult,
     EducationWithdrawalTaskSummary,
-    EducationWithdrawalTaskSummaryResult, initEducationWithdrawal,
+    EducationWithdrawalTaskSummaryResult,
+    initEducationWithdrawal,
     initEducationWithdrawalResult,
     initEducationWithdrawalTaskResult,
     initEducationWithdrawalTaskSummary

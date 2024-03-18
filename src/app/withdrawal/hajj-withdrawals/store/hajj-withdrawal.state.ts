@@ -1,14 +1,14 @@
 import {
-    initHajjWithdrawal,
-    initHajjWithdrawalRecordResult,
-    initHajjWithdrawalResult,
-    initHajjWithdrawalTaskResult,
-    initHajjWithdrawalTaskSummary,
     HajjWithdrawal,
     HajjWithdrawalRecordSummaryResult,
     HajjWithdrawalResult,
     HajjWithdrawalTaskSummary,
-    HajjWithdrawalTaskSummaryResult
+    HajjWithdrawalTaskSummaryResult,
+    initHajjWithdrawal,
+    initHajjWithdrawalRecordResult,
+    initHajjWithdrawalResult,
+    initHajjWithdrawalTaskResult,
+    initHajjWithdrawalTaskSummary
 } from '@app/shared/models/hajj-withdrawal.model';
 import {initWithdrawalBudget, WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {initWithdrawalDocuments, WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";

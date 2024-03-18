@@ -2,7 +2,9 @@ import {Action, createReducer, on} from '@ngrx/store';
 import {initState, WithdrawalState} from "@app/withdrawal/withdrawals/state/withdrawal.state";
 import {
     findPagedWithdrawalsSuccessAction,
-    findWithdrawalByIdSuccessAction, findWithdrawalByUuidSuccessAction, lookupWithdrawalsSuccessAction
+    findWithdrawalByIdSuccessAction,
+    findWithdrawalByUuidSuccessAction,
+    lookupWithdrawalsSuccessAction
 } from "@app/withdrawal/withdrawals/state/withdrawal.action";
 
 

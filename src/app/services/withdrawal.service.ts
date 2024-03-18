@@ -32,15 +32,21 @@ import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {WithdrawalChecklist, WithdrawalChecklistResult} from "@app/shared/models/withdrawal-checklist.model";
 import {
-    EducationWithdrawal, EducationWithdrawalRecordSummary,
-    EducationWithdrawalRecordSummaryResult, EducationWithdrawalResult, EducationWithdrawalTaskSummary,
+    EducationWithdrawal,
+    EducationWithdrawalRecordSummary,
+    EducationWithdrawalRecordSummaryResult,
+    EducationWithdrawalResult,
+    EducationWithdrawalTaskSummary,
     EducationWithdrawalTaskSummaryResult
 } from "@app/shared/models/education-withdrawal.model";
 import {HajjWithdrawalTaskStarter} from "@app/shared/models/hajj-withdrawal-task-starter.model";
 import {EducationWithdrawalTaskStarter} from "@app/shared/models/education-withdrawal-task-starter.model";
 import {
-    HousingWithdrawal, HousingWithdrawalRecordSummary,
-    HousingWithdrawalRecordSummaryResult, HousingWithdrawalResult, HousingWithdrawalTaskSummary,
+    HousingWithdrawal,
+    HousingWithdrawalRecordSummary,
+    HousingWithdrawalRecordSummaryResult,
+    HousingWithdrawalResult,
+    HousingWithdrawalTaskSummary,
     HousingWithdrawalTaskSummaryResult
 } from "@app/shared/models/housing-withdrawal.model";
 import {HousingWithdrawalTaskStarter} from "@app/shared/models/housing-withdrawal-task-starter.model";
@@ -51,16 +57,11 @@ import {
     WithdrawalConfigurationResult
 } from "@app/shared/models/withdrawal-configuration.model";
 import {
-    ContributorJournal, ContributorJournalRecordSummary,
-    ContributorJournalRecordSummaryResult, ContributorJournalResult, ContributorJournalTaskSummary,
-    ContributorJournalTaskSummaryResult
-} from "@app/shared/models/contributor-journal.model";
-import {ContributorJournalTaskStarter} from "@app/shared/models/contributor-journal-task-starter.model";
-import {ContributorJournalEntry} from "@app/shared/models/contributor-journal-entry.model";
-import {ContributorJournalTransaction} from "@app/shared/models/contributor-journal-transaction.model";
-import {
-    WithdrawalAmendment, WithdrawalAmendmentRecordSummary,
-    WithdrawalAmendmentRecordSummaryResult, WithdrawalAmendmentResult, WithdrawalAmendmentTaskSummary,
+    WithdrawalAmendment,
+    WithdrawalAmendmentRecordSummary,
+    WithdrawalAmendmentRecordSummaryResult,
+    WithdrawalAmendmentResult,
+    WithdrawalAmendmentTaskSummary,
     WithdrawalAmendmentTaskSummaryResult
 } from "@app/shared/models/withdrawal-amendment.model";
 import {WithdrawalAmendmentTaskStarter} from "@app/shared/models/withdrawal-amendment-task-starter.model";

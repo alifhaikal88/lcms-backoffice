@@ -1,10 +1,10 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
-    findPagedEligibilityCodesSuccessAction,
     findEligibilityCodeByCodeSuccessAction,
+    findPagedEligibilityCodesSuccessAction,
     lookupEligibilityCodesSuccessAction
 } from '@app/withdrawal/eligibility-codes/state/eligibility-code.action';
-import {initState, EligibilityCodeState} from '@app/withdrawal/eligibility-codes/state/eligibility-code.state';
+import {EligibilityCodeState, initState} from '@app/withdrawal/eligibility-codes/state/eligibility-code.state';
 
 
 const reducer = createReducer(

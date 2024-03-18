@@ -17,7 +17,8 @@ import {
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";
 import {
     findContributionChannelProcessorByUuidAction,
-    findContributionChannelProcessorLogsAction, findContributionChannelProcessorSummariesAction,
+    findContributionChannelProcessorLogsAction,
+    findContributionChannelProcessorSummariesAction,
     findContributionChannelProcessorTransactionsAction,
     findRejectedContributionsAction,
     flipContributionChannelProcessorAction,
@@ -32,9 +33,6 @@ import {Contribution} from "@app/shared/models/contribution.model";
 import {
     ContributionChannelProcessorTransaction
 } from "@app/shared/models/contribution-channel-processor-transaction.model";
-import {
-    selectContributionVerificationTransactions
-} from "@app/deposit/contribution-verifications/store/contribution-verification.selector";
 import {ContributionChannelProcessorSummary} from "@app/shared/models/contribution-channel-processor-summary.model";
 
 @UntilDestroy()

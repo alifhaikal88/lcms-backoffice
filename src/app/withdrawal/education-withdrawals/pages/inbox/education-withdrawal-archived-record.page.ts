@@ -11,7 +11,9 @@ import {EducationWithdrawalState} from "@app/withdrawal/education-withdrawals/st
 import {
     selectEducationWithdrawalRecordResult
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
-import {findRecordEducationWithdrawalsAction} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
+import {
+    findRecordEducationWithdrawalsAction
+} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
 
 @UntilDestroy()
 @Component({
