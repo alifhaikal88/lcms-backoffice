@@ -3,8 +3,8 @@ import {NG_VALUE_ACCESSOR} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {selectUniversityCodeChoices,} from '@app/withdrawal/university-codes/state/university-code.selector';
-import {lookupUniversityCodesAction} from '@app/withdrawal/university-codes/state/university-code.action';
+import {selectUniversityCodeChoices,} from '@app/withdrawal/university-codes/store/university-code.selector';
+import {lookupUniversityCodesAction} from '@app/withdrawal/university-codes/store/university-code.action';
 import {UniversityCode} from '@app/shared/models/university-code.model';
 
 export const CONTROL_VALUE_ACCESSOR: any = {

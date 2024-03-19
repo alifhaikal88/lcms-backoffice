@@ -8,8 +8,8 @@ import {
     removeStateCodeAction,
     saveStateCodeAction,
     updateStateCodeAction
-} from '@app/common/state-codes/state/state-code.action';
-import {selectStateCodeResult} from '@app/common/state-codes/state/state-code.selector';
+} from '@app/common/state-codes/store/state-code.action';
+import {selectStateCodeResult} from '@app/common/state-codes/store/state-code.selector';
 import {StateCode, StateCodeResult} from '@app/shared/models/state-code.model';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";

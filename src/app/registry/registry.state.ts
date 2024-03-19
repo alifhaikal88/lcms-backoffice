@@ -1,20 +1,20 @@
 import {ActionReducerMap, createFeatureSelector} from '@ngrx/store';
 
 import {AppState} from '@app/core/core.state';
-import {SectionCodeState} from "@app/registry/section-codes/state/section-code.state";
-import {UnitCodeState} from "@app/registry/unit-codes/state/unit-code.state";
-import {RankCodeState} from "@app/registry/rank-codes/state/rank-code.state";
-import {ContributionCodeState} from "@app/registry/contribution-codes/state/contribution-code.state";
-import {ContributorState} from "@app/registry/contributors/state/contributor.state";
-import {ContributorAccountState} from "@app/registry/contributor-accounts/state/contributor-account.state";
+import {SectionCodeState} from "@app/registry/section-codes/store/section-code.state";
+import {UnitCodeState} from "@app/registry/unit-codes/store/unit-code.state";
+import {RankCodeState} from "@app/registry/rank-codes/store/rank-code.state";
+import {ContributionCodeState} from "@app/registry/contribution-codes/store/contribution-code.state";
+import {ContributorState} from "@app/registry/contributors/store/contributor.state";
+import {ContributorAccountState} from "@app/registry/contributor-accounts/store/contributor-account.state";
 import {ContributorRevisionState} from "@app/registry/contributor-revisions/store/contributor-revision.state";
 import {ContributionRevisionState} from "@app/registry/contribution-revisions/store/contribution-revision.state";
-import {sectionCodeReducer} from "@app/registry/section-codes/state/section-code.reducer";
-import {unitCodeReducer} from "@app/registry/unit-codes/state/unit-code.reducer";
-import {contributionCodeReducer} from "@app/registry/contribution-codes/state/contribution-code.reducer";
-import {rankCodeReducer} from "@app/registry/rank-codes/state/rank-code.reducer";
-import {contributorReducer} from "@app/registry/contributors/state/contributor.reducer";
-import {contributorAccountReducer} from "@app/registry/contributor-accounts/state/contributor-account.reducer";
+import {sectionCodeReducer} from "@app/registry/section-codes/store/section-code.reducer";
+import {unitCodeReducer} from "@app/registry/unit-codes/store/unit-code.reducer";
+import {contributionCodeReducer} from "@app/registry/contribution-codes/store/contribution-code.reducer";
+import {rankCodeReducer} from "@app/registry/rank-codes/store/rank-code.reducer";
+import {contributorReducer} from "@app/registry/contributors/store/contributor.reducer";
+import {contributorAccountReducer} from "@app/registry/contributor-accounts/store/contributor-account.reducer";
 import {contributorRevisionReducer} from "@app/registry/contributor-revisions/store/contributor-revision.reducer";
 import {contributionRevisionReducer} from "@app/registry/contribution-revisions/store/contribution-revision.reducer";
 

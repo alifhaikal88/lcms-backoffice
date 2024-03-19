@@ -3,8 +3,8 @@ import {NG_VALUE_ACCESSOR} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {selectModules} from '@app/system/modules/state/module.selector';
-import {findModulesAction} from '@app/system/modules/state/module.action';
+import {selectModules} from '@app/system/modules/store/module.selector';
+import {findModulesAction} from '@app/system/modules/store/module.action';
 import {Module} from '@app/shared/models/module.model';
 
 export const CONTROL_VALUE_ACCESSOR: any = {

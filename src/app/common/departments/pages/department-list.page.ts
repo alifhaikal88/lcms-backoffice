@@ -8,8 +8,8 @@ import {
     removeDepartmentAction,
     saveDepartmentAction,
     updateDepartmentAction
-} from '@app/common/departments/state/department.action';
-import {selectDepartmentResult} from '@app/common/departments/state/department.selector';
+} from '@app/common/departments/store/department.action';
+import {selectDepartmentResult} from '@app/common/departments/store/department.selector';
 import {Department, DepartmentResult} from '@app/shared/models/department.model';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";

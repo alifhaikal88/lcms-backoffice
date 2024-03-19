@@ -1,10 +1,10 @@
 import {ActionReducerMap, createFeatureSelector} from '@ngrx/store';
 
 import {AppState} from '@app/core/core.state';
-import {BusinessDayState} from "@app/maintenance/business-days/state/business-day.state";
-import {businessDayReducer} from "@app/maintenance/business-days/state/business-day.reducer";
-import {EventState} from "@app/maintenance/events/state/event.state";
-import {eventReducer} from "@app/maintenance/events/state/event.reducer";
+import {BusinessDayState} from "@app/maintenance/business-days/store/business-day.state";
+import {businessDayReducer} from "@app/maintenance/business-days/store/business-day.reducer";
+import {EventState} from "@app/maintenance/events/store/event.state";
+import {eventReducer} from "@app/maintenance/events/store/event.reducer";
 
 export const FEATURE_NAME = 'maintenance';
 export const selectMaintenanceModuleState = createFeatureSelector<MaintenanceModuleState>(

@@ -9,12 +9,12 @@ import {FormBuilder, FormGroup} from "@angular/forms";
 import {
     selectWithdrawalBudget,
     selectWithdrawals
-} from "@app/withdrawal/withdrawal-budgets/state/withdrawal-budget.selector";
+} from "@app/withdrawal/withdrawal-budgets/store/withdrawal-budget.selector";
 import {
     findWithdrawalBudgetByUuidAction,
     findWithdrawalsAction,
     updateWithdrawalBudgetAction
-} from "@app/withdrawal/withdrawal-budgets/state/withdrawal-budget.action";
+} from "@app/withdrawal/withdrawal-budgets/store/withdrawal-budget.action";
 import {filter} from "rxjs/operators";
 import {ContextMenu} from "primeng/contextmenu";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";

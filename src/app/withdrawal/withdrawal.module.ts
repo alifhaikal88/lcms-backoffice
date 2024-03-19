@@ -19,7 +19,7 @@ import {
     EducationWithdrawalEditorDialog
 } from "@app/withdrawal/education-withdrawals/components/education-withdrawal-editor.dialog";
 import {WithdrawalRoutingModule} from "@app/withdrawal/withdrawal.route";
-import {ProgramEffects} from "@app/withdrawal/programs/state/program.effect";
+import {ProgramEffects} from "@app/withdrawal/programs/store/program.effect";
 import {ProgramAutocomplete} from "@app/withdrawal/programs/components/program.autocomplete";
 import {ProgramListPage} from "@app/withdrawal/programs/pages/program-list.page";
 import {ProgramWithdrawalSidebar} from "@app/withdrawal/program-withdrawals/components/program-withdrawal.sidebar";
@@ -61,7 +61,7 @@ import {
 import {
     ProgramWithdrawalCheckPage
 } from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-check.page";
-import {WithdrawalBudgetEffects} from "@app/withdrawal/withdrawal-budgets/state/withdrawal-budget.effect";
+import {WithdrawalBudgetEffects} from "@app/withdrawal/withdrawal-budgets/store/withdrawal-budget.effect";
 import {WithdrawalBudgetListPage} from "@app/withdrawal/withdrawal-budgets/pages/withdrawal-budget-list.page";
 import {WithdrawalBudgetDetailPage} from "@app/withdrawal/withdrawal-budgets/pages/withdrawal-budget-detail.page";
 import {
@@ -75,7 +75,7 @@ import {WithdrawalSourceSelect} from "@app/withdrawal/withdrawals/components/wit
 import {
     ProgramWithdrawalDocumentChecklistTable
 } from "@app/withdrawal/program-withdrawals/components/program-withdrawal-document-checklist.table";
-import {WithdrawalChecklistEffects} from "@app/withdrawal/withdrawal-checklists/state/withdrawal-checklist.effect";
+import {WithdrawalChecklistEffects} from "@app/withdrawal/withdrawal-checklists/store/withdrawal-checklist.effect";
 import {WithdrawalChecklistListPage} from "@app/withdrawal/withdrawal-checklists/pages/withdrawal-checklist-list.page";
 import {
     WithdrawalChecklistEditorDialog
@@ -179,16 +179,16 @@ import {
 import {WithdrawalReasonSelect} from "@app/withdrawal/withdrawals/components/withdrawal-reason.select";
 import {WithdrawalReasonPipe} from "@app/shared/pipes/withdrawal-reason.pipe";
 import {EligibilityCodeEditorDialog} from "@app/withdrawal/eligibility-codes/components/eligibility-code-editor.dialog";
-import {EligibilityCodeEffects} from "@app/withdrawal/eligibility-codes/state/eligibility-code.effect";
+import {EligibilityCodeEffects} from "@app/withdrawal/eligibility-codes/store/eligibility-code.effect";
 import {EligibilityCodeListPage} from "@app/withdrawal/eligibility-codes/pages/eligibility-code-list.page";
-import {UniversityCodeEffects} from "@app/withdrawal/university-codes/state/university-code.effect";
+import {UniversityCodeEffects} from "@app/withdrawal/university-codes/store/university-code.effect";
 import {UniversityCodeAutocomplete} from "@app/withdrawal/university-codes/components/university-code.autocomplete";
 import {UniversityCodeListPage} from "@app/withdrawal/university-codes/pages/university-code-list.page";
 import {UniversityCodeLookup} from "@app/withdrawal/university-codes/components/university-code.lookup";
 import {UniversityCodeEditorDialog} from "@app/withdrawal/university-codes/components/university-code-editor.dialog";
 import {
     WithdrawalConfigurationEffects
-} from "@app/withdrawal/withdrawal-configurations/state/withdrawal-configuration.effect";
+} from "@app/withdrawal/withdrawal-configurations/store/withdrawal-configuration.effect";
 import {
     WithdrawalConfigurationListPage
 } from "@app/withdrawal/withdrawal-configurations/pages/withdrawal-configuration-list.page";
@@ -238,7 +238,7 @@ import {
 import {
     WithdrawalAmendmentRecordDetailPage
 } from "@app/withdrawal/withdrawal-amendments/pages/archive/withdrawal-amendment-record-detail.page";
-import {WithdrawalEffects} from "@app/withdrawal/withdrawals/state/withdrawal.effect";
+import {WithdrawalEffects} from "@app/withdrawal/withdrawals/store/withdrawal.effect";
 import {WithdrawalLookup} from "@app/withdrawal/withdrawals/components/withdrawal.lookup";
 import {WithdrawalAmendmentEffects} from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.effect";
 

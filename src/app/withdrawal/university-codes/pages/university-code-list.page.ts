@@ -9,8 +9,8 @@ import {
     removeUniversityCodeAction,
     saveUniversityCodeAction,
     updateUniversityCodeAction
-} from '@app/withdrawal/university-codes/state/university-code.action';
-import {selectUniversityCodeResult} from '@app/withdrawal/university-codes/state/university-code.selector';
+} from '@app/withdrawal/university-codes/store/university-code.action';
+import {selectUniversityCodeResult} from '@app/withdrawal/university-codes/store/university-code.selector';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 

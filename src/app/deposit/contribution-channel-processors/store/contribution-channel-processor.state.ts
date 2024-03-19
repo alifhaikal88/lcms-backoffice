@@ -1,51 +1,53 @@
 import {
     ContributionChannelProcessor,
+    ContributionChannelProcessorRecordSummaryResult,
     ContributionChannelProcessorResult,
+    ContributionChannelProcessorTaskSummary,
+    ContributionChannelProcessorTaskSummaryResult,
     initContributionChannelProcessor,
+    initContributionChannelProcessorRecordResult,
     initContributionChannelProcessorResult,
-    initContributionChannelProcessors
-} from "@app/shared/models/contribution-channel-processor.model";
-import {
-    ContributionChannelProcessorStatus,
-    initContributionChannelProcessorStatus
-} from "@app/shared/models/contribution-channel-processor-status.model";
-import {ContributionChannelProcessorResponse} from "@app/shared/models/contribution-channel-processor-response.model";
-import {
-    ContributionChannelProcessorLog,
-    initContributionChannelProcessorLogs
-} from "@app/shared/models/contribution-channel-processor-log.model";
-import {Contribution, initContributions} from "@app/shared/models/contribution.model";
+    initContributionChannelProcessorTaskResult,
+    initContributionChannelProcessorTaskSummary
+} from '@app/shared/models/contribution-channel-processor.model';
 import {
     ContributionChannelProcessorTransaction,
     initContributionChannelProcessorTransactions
 } from "@app/shared/models/contribution-channel-processor-transaction.model";
+import {Contribution, initContributions} from "@app/shared/models/contribution.model";
 import {
     ContributionChannelProcessorSummary,
     initContributionChannelProcessorSummaries
 } from "@app/shared/models/contribution-channel-processor-summary.model";
+import {
+    ContributionChannelProcessorLog,
+    initContributionChannelProcessorLogs
+} from "@app/shared/models/contribution-channel-processor-log.model";
 
 export interface ContributionChannelProcessorState {
-    contributionChannelProcessorResponse: ContributionChannelProcessorStatus & ContributionChannelProcessorResponse;
-    recentContributionChannelProcessors: ContributionChannelProcessor[];
-    todayContributionChannelProcessors: ContributionChannelProcessor[];
+    contributionChannelProcessorTaskResult: ContributionChannelProcessorTaskSummaryResult;
+    contributionChannelProcessorTask: ContributionChannelProcessorTaskSummary;
+    contributionChannelProcessorRecordResult: ContributionChannelProcessorRecordSummaryResult;
     contributionChannelProcessorResult: ContributionChannelProcessorResult;
     contributionChannelProcessor: ContributionChannelProcessor;
+    contributionChannelProcessorAssignedTaskCount: number;
+    contributionChannelProcessorPooledTaskCount: number;
     rejectedContributions: Contribution[];
     contributionChannelProcessorTransactions: ContributionChannelProcessorTransaction[];
     contributionChannelProcessorSummaries: ContributionChannelProcessorSummary[];
     contributionChannelProcessorLogs: ContributionChannelProcessorLog[];
-    // contributionChannelProcessorContributions: Contribution[];
 }
 
 export const initState: ContributionChannelProcessorState = {
-    contributionChannelProcessorResponse: initContributionChannelProcessorStatus,
-    recentContributionChannelProcessors: initContributionChannelProcessors,
-    todayContributionChannelProcessors: initContributionChannelProcessors,
+    contributionChannelProcessorTaskResult: initContributionChannelProcessorTaskResult,
+    contributionChannelProcessorTask: initContributionChannelProcessorTaskSummary,
+    contributionChannelProcessorRecordResult: initContributionChannelProcessorRecordResult,
     contributionChannelProcessorResult: initContributionChannelProcessorResult,
     contributionChannelProcessor: initContributionChannelProcessor,
+    contributionChannelProcessorAssignedTaskCount: 0,
+    contributionChannelProcessorPooledTaskCount: 0,
     rejectedContributions: initContributions,
     contributionChannelProcessorTransactions: initContributionChannelProcessorTransactions,
     contributionChannelProcessorSummaries: initContributionChannelProcessorSummaries,
     contributionChannelProcessorLogs: initContributionChannelProcessorLogs,
-    // contributionChannelProcessorContributions: contributionsByContributionUploadReducer,
-}
+};

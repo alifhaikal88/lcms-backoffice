@@ -15,9 +15,9 @@ import {ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR} from '@angular/for
 import {Dialog} from 'primeng/dialog';
 import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
-import {selectDepartments} from '@app/common/departments/state/department.selector';
+import {selectDepartments} from '@app/common/departments/store/department.selector';
 import {Department} from '@app/shared/models/department.model';
-import {findPagedDepartmentsAction} from '@app/common/departments/state/department.action';
+import {findPagedDepartmentsAction} from '@app/common/departments/store/department.action';
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,

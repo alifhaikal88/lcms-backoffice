@@ -8,7 +8,7 @@ import {UserApplication} from '@app/shared/models/user-application.model';
 import {selectUserApplication} from '@app/identity/user-applications/store/user-application.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {toastErrorAction} from '@app/shared/state/toast.action';
+import {toastErrorAction} from '@app/shared/store/toast.action';
 import {
     claimUserApplicationTaskAction,
     claimUserApplicationTaskSuccessAction,

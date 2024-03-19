@@ -4,12 +4,12 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {Router} from '@angular/router';
 import {Observable} from 'rxjs';
-import {loginAction} from '@app/core/authentication/state/authentication.action';
+import {loginAction} from '@app/core/authentication/store/authentication.action';
 import {
     selectAuthError,
     selectAuthLoading,
     selectAuthStatus
-} from '@app/core/authentication/state/authentication.selector';
+} from '@app/core/authentication/store/authentication.selector';
 import {AuthenticationService} from '@app/services/authentication.service';
 
 @UntilDestroy()

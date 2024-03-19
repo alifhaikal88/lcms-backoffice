@@ -15,8 +15,8 @@ import {ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR} from '@angular/for
 import {Dialog} from 'primeng/dialog';
 import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
-import {selectContributorChoices} from '@app/registry/contributors/state/contributor.selector';
-import {lookupContributorsAction} from '@app/registry/contributors/state/contributor.action';
+import {selectContributorChoices} from '@app/registry/contributors/store/contributor.selector';
+import {lookupContributorsAction} from '@app/registry/contributors/store/contributor.action';
 import {Contributor} from '@app/shared/models/contributor.model';
 
 export const CONTROL_VALUE_ACCESSOR: any = {

@@ -3,7 +3,7 @@ import {Actions, createEffect, ofType} from "@ngrx/effects";
 import {Router} from "@angular/router";
 import {select, Store} from "@ngrx/store";
 import {PaymentService} from "@app/services/payment.service";
-import {lookupContributorsErrorAction} from "@app/registry/contributors/state/contributor.action";
+import {lookupContributorsErrorAction} from "@app/registry/contributors/store/contributor.action";
 import {catchError, concatMap, map, switchMap, withLatestFrom} from "rxjs/operators";
 import {of} from "rxjs";
 import {
@@ -34,7 +34,7 @@ import {TypedAction} from "@ngrx/store/src/models";
 import {Disbursement} from "@app/shared/models/disbursement.model";
 import {selectDisbursement} from "@app/payment/disbursements/store/disbursement.selector";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
-import {toastErrorAction} from "@app/shared/state/toast.action";
+import {toastErrorAction} from "@app/shared/store/toast.action";
 
 @Injectable()
 export class DisbursementEffects {

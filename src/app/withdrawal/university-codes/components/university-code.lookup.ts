@@ -15,11 +15,11 @@ import {ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR} from '@angular/for
 import {Dialog} from 'primeng/dialog';
 import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
-import {selectUniversityCodeChoices} from '@app/withdrawal/university-codes/state/university-code.selector';
+import {selectUniversityCodeChoices} from '@app/withdrawal/university-codes/store/university-code.selector';
 import {
     findPagedUniversityCodesAction,
     lookupUniversityCodesAction
-} from '@app/withdrawal/university-codes/state/university-code.action';
+} from '@app/withdrawal/university-codes/store/university-code.action';
 import {UniversityCode} from '@app/shared/models/university-code.model';
 
 export const CONTROL_VALUE_ACCESSOR: any = {

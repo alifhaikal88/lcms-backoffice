@@ -84,7 +84,7 @@ import {SplitterModule} from 'primeng/splitter';
 import {TagModule} from 'primeng/tag';
 import {TimelineModule} from 'primeng/timeline';
 import {VirtualScrollerModule} from 'primeng/virtualscroller';
-import {ToastEffects} from '@app/shared/state/toast.effect';
+import {ToastEffects} from '@app/shared/store/toast.effect';
 import {ConfirmationService, MessageService} from 'primeng/api';
 import {SpeedDialModule} from 'primeng/speeddial';
 import {KeyFilterModule} from 'primeng/keyfilter';

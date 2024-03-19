@@ -5,8 +5,8 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {ConfirmationService} from 'primeng/api';
-import {selectUserForm} from '@app/identity/users/state/user.selector';
-import {findUserFormByUsernameAction} from '@app/identity/users/state/user.action';
+import {selectUserForm} from '@app/identity/users/store/user.selector';
+import {findUserFormByUsernameAction} from '@app/identity/users/store/user.action';
 import {filter} from 'rxjs/operators';
 import {UserRegisterer} from "@app/shared/models/user-registerer.model";
 

@@ -7,8 +7,8 @@ import {WithdrawalBudget} from '@app/shared/models/withdrawal-budget.model';
 import {
     findWithdrawalBudgetsAction,
     updateWithdrawalBudgetAction
-} from '@app/withdrawal/withdrawal-budgets/state/withdrawal-budget.action';
-import {selectWithdrawalBudgets} from '@app/withdrawal/withdrawal-budgets/state/withdrawal-budget.selector';
+} from '@app/withdrawal/withdrawal-budgets/store/withdrawal-budget.action';
+import {selectWithdrawalBudgets} from '@app/withdrawal/withdrawal-budgets/store/withdrawal-budget.selector';
 import {FormBuilder, FormGroup} from "@angular/forms";
 
 @Component({

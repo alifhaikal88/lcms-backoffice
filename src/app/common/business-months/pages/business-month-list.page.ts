@@ -8,8 +8,8 @@ import {
     findPagedBusinessMonthsAction,
     removeBusinessMonthAction,
     updateBusinessMonthAction
-} from '@app/common/business-months/state/business-month.action';
-import {selectBusinessMonthResult} from '@app/common/business-months/state/business-month.selector';
+} from '@app/common/business-months/store/business-month.action';
+import {selectBusinessMonthResult} from '@app/common/business-months/store/business-month.selector';
 import {LIMIT_12} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 

@@ -8,7 +8,7 @@ import {ContributorJournal} from '@app/shared/models/contributor-journal.model';
 import {selectContributorJournal} from '@app/accounting/contributor-journals/store/contributor-journal.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {toastErrorAction} from '@app/shared/state/toast.action';
+import {toastErrorAction} from '@app/shared/store/toast.action';
 import {
     addContributorJournalEntryAction,
     addContributorJournalEntryErrorAction,

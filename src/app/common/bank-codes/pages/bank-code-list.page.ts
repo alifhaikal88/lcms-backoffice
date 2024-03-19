@@ -9,8 +9,8 @@ import {
     removeBankCodeAction,
     saveBankCodeAction,
     updateBankCodeAction
-} from '@app/common/bank-codes/state/bank-code.action';
-import {selectBankCodeResult} from '@app/common/bank-codes/state/bank-code.selector';
+} from '@app/common/bank-codes/store/bank-code.action';
+import {selectBankCodeResult} from '@app/common/bank-codes/store/bank-code.selector';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 

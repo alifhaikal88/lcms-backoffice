@@ -16,8 +16,8 @@ import {Dialog} from 'primeng/dialog';
 import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
 import {Group} from "@app/shared/models/group.model";
-import {findPagedGroupsAction} from "@app/identity/groups/state/group.action";
-import {selectGroups} from "@app/identity/groups/state/group.selector";
+import {findPagedGroupsAction} from "@app/identity/groups/store/group.action";
+import {selectGroups} from "@app/identity/groups/store/group.selector";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,

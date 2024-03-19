@@ -8,7 +8,7 @@ import {MonthlyClosing} from '@app/shared/models/monthly-closing.model';
 import {selectMonthlyClosing} from '@app/accounting/monthly-closings/store/monthly-closing.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {toastErrorAction} from '@app/shared/state/toast.action';
+import {toastErrorAction} from '@app/shared/store/toast.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {

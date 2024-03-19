@@ -9,8 +9,8 @@ import {
     findBusinessDayByUuidAction,
     findBusinessDaysAction,
     updateBusinessDayAction
-} from "@app/maintenance/business-days/state/business-day.action";
-import {selectDay, selectDays} from "@app/maintenance/business-days/state/business-day.selector";
+} from "@app/maintenance/business-days/store/business-day.action";
+import {selectDay, selectDays} from "@app/maintenance/business-days/store/business-day.selector";
 import dayGridPlugin from '@fullcalendar/daygrid';
 import {BusinessDayType} from "@app/shared/models/business-day-type.enum";
 

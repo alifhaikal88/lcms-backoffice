@@ -3,7 +3,7 @@ import {Store} from "@ngrx/store";
 import {FormBuilder, FormGroup} from "@angular/forms";
 import {Group} from "@app/shared/models/group.model";
 import {GroupMember} from "@app/shared/models/group-member.model";
-import {addGroupMemberAction, updateGroupMemberAction} from "@app/identity/groups/state/group.action";
+import {addGroupMemberAction, updateGroupMemberAction} from "@app/identity/groups/store/group.action";
 
 @Component({
     selector: 'lcms-group-member-editor-dialog',

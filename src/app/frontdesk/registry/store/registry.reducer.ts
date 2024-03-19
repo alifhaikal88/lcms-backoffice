@@ -6,7 +6,7 @@ import {
     findContributorByUuidSuccessAction,
     findPagedContributorsSuccessAction
 } from "@app/frontdesk/registry/store/registry.action";
-import {findContributorAccountsSuccessAction} from "@app/registry/contributors/state/contributor.action";
+import {findContributorAccountsSuccessAction} from "@app/registry/contributors/store/contributor.action";
 
 
 const reducer = createReducer(

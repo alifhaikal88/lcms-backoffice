@@ -17,8 +17,8 @@ import {select, Store} from '@ngrx/store';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {filter} from 'rxjs/operators';
 import {StaffRegisterer} from "@app/shared/models/staff-registerer.model";
-import {findStaffDetailByUsernameAction} from "@app/identity/staffs/state/staff.action";
-import {selectStaffDetail} from "@app/identity/staffs/state/staff.selector";
+import {findStaffDetailByUsernameAction} from "@app/identity/staffs/store/staff.action";
+import {selectStaffDetail} from "@app/identity/staffs/store/staff.selector";
 
 @UntilDestroy()
 @Component({

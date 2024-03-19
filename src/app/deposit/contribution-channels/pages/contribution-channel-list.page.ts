@@ -5,12 +5,12 @@ import {LIMIT} from '@app/app.constants';
 import {Router} from '@angular/router';
 import {
     findPagedContributionChannelsAction
-} from '@app/deposit/contribution-channels/state/contribution-channel.action';
+} from '@app/deposit/contribution-channels/store/contribution-channel.action';
 import {ContributionChannel, ContributionChannelResult} from '@app/shared/models/contribution-channel.model';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {ConfirmationService, MenuItem} from 'primeng/api';
-import {selectContributionChannelResult} from '@app/deposit/contribution-channels/state/contribution-channel.selector';
+import {selectContributionChannelResult} from '@app/deposit/contribution-channels/store/contribution-channel.selector';
 
 @UntilDestroy()
 @Component({

@@ -10,8 +10,8 @@ import {GrantedModule} from "@app/shared/models/granted-module.model";
 import {
     findGrantedModulesAction,
     updateGrantedModulesAction
-} from "@app/system/grant-modules/state/granted-module.action";
-import {grantedModules} from "@app/system/grant-modules/state/granted-module.selector";
+} from "@app/system/grant-modules/store/granted-module.action";
+import {grantedModules} from "@app/system/grant-modules/store/granted-module.selector";
 
 @UntilDestroy()
 @Component({

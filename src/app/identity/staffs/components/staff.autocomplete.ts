@@ -4,8 +4,8 @@ import {select, Store} from '@ngrx/store';
 import {AutoComplete} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {Staff} from '@app/shared/models/staff.model';
-import {selectStaffs} from '@app/identity/staffs/state/staff.selector';
-import {findStaffsAction} from '@app/identity/staffs/state/staff.action';
+import {selectStaffs} from '@app/identity/staffs/store/staff.selector';
+import {findStaffsAction} from '@app/identity/staffs/store/staff.action';
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,

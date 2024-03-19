@@ -9,12 +9,12 @@ import {GroupMember} from "@app/shared/models/group-member.model";
 import {Group} from "@app/shared/models/group.model";
 import {FormBuilder} from "@angular/forms";
 import {untilDestroyed} from "@ngneat/until-destroy";
-import {selectGroup, selectGroupMembers} from "@app/identity/groups/state/group.selector";
+import {selectGroup, selectGroupMembers} from "@app/identity/groups/store/group.selector";
 import {
     findGroupByIdAction,
     findGroupMembersAction,
     removeGroupMemberAction
-} from "@app/identity/groups/state/group.action";
+} from "@app/identity/groups/store/group.action";
 
 @Component({
     selector: 'lcms-group-detail-page',

@@ -1,16 +1,53 @@
-import {Injectable} from "@angular/core";
-import {Actions, createEffect, ofType} from "@ngrx/effects";
-import {Router} from "@angular/router";
-import {select, Store} from "@ngrx/store";
-import {DepositService} from "@app/services/deposit.service";
-import {lookupContributorsErrorAction} from "@app/registry/contributors/state/contributor.action";
-import {catchError, concatMap, map, switchMap, withLatestFrom} from "rxjs/operators";
-import {of} from "rxjs";
+import {catchError, concatMap, map, switchMap, withLatestFrom} from 'rxjs/operators';
+import {Actions, createEffect, ofType} from '@ngrx/effects';
+import {select, Store} from '@ngrx/store';
+import {Router} from '@angular/router';
+import {AppState} from '@app/core/core.state';
+import {DepositService} from '@app/services/deposit.service';
+import {ContributionChannelProcessor} from '@app/shared/models/contribution-channel-processor.model';
+import {Injectable} from '@angular/core';
+import {of} from 'rxjs';
+import {toastErrorAction} from '@app/shared/store/toast.action';
+import {TypedAction} from '@ngrx/store/src/models';
+import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {
-    draftContributionChannelProcessorAction,
+    selectContributionChannelProcessor
+} from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";
+import {
+    claimContributionChannelProcessorTaskAction,
+    claimContributionChannelProcessorTaskSuccessAction,
+    completeContributionChannelProcessorTaskAction,
+    completeContributionChannelProcessorTaskSuccessAction,
+    countAssignedContributionChannelProcessorAction,
+    countAssignedContributionChannelProcessorSuccessAction,
+    countPooledContributionChannelProcessorAction,
+    countPooledContributionChannelProcessorSuccessAction,
+    findAssignedContributionChannelProcessorsAction,
+    findAssignedContributionChannelProcessorsSuccessAction,
     findContributionChannelProcessorByUuidAction,
     findContributionChannelProcessorByUuidErrorAction,
     findContributionChannelProcessorByUuidSuccessAction,
+    findContributionChannelProcessorRecordByRecordIdAction,
+    findContributionChannelProcessorRecordByRecordIdSuccessAction,
+    findContributionChannelProcessorTaskByTaskIdAction,
+    findContributionChannelProcessorTaskByTaskIdSuccessAction,
+    findPagedContributionChannelProcessorsAction,
+    findPagedContributionChannelProcessorsSuccessAction,
+    findPooledContributionChannelProcessorsAction,
+    findPooledContributionChannelProcessorsSuccessAction,
+    findRecordContributionChannelProcessorsAction,
+    findRecordContributionChannelProcessorsSuccessAction,
+    releaseContributionChannelProcessorTaskAction,
+    releaseContributionChannelProcessorTaskSuccessAction,
+    removeContributionChannelProcessorTaskAction,
+    removeContributionChannelProcessorTaskSuccessAction,
+    startContributionChannelProcessorTaskAction,
+    startContributionChannelProcessorTaskSuccessAction,
+    updateContributionChannelProcessorAction,
+    updateContributionChannelProcessorSuccessAction,
+} from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
+import {
+    draftContributionChannelProcessorAction,
     findContributionChannelProcessorLogsAction,
     findContributionChannelProcessorLogsErrorAction,
     findContributionChannelProcessorLogsSuccessAction,
@@ -20,15 +57,9 @@ import {
     findContributionChannelProcessorTransactionsAction,
     findContributionChannelProcessorTransactionsErrorAction,
     findContributionChannelProcessorTransactionsSuccessAction,
-    findPagedContributionChannelProcessorsAction,
-    findPagedContributionChannelProcessorsSuccessAction,
-    findRecentContributionChannelProcessorsAction,
-    findRecentContributionChannelProcessorsSuccessAction,
     findRejectedContributionsAction,
     findRejectedContributionsErrorAction,
     findRejectedContributionsSuccessAction,
-    findTodayContributionChannelProcessorsAction,
-    findTodayContributionChannelProcessorsSuccessAction,
     flipContributionChannelProcessorAction,
     flipContributionChannelProcessorSuccessAction,
     flushContributionChannelProcessorAction,
@@ -46,68 +77,322 @@ import {
     validateContributionChannelProcessorAction,
     validateContributionChannelProcessorSuccessAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
-import {TypedAction} from "@ngrx/store/src/models";
-import {
-    selectContributionChannelProcessor
-} from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";
-import {ContributionChannelProcessor} from "@app/shared/models/contribution-channel-processor.model";
-import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {
     startContributorJournalTaskSuccessAction
 } from "@app/accounting/contributor-journals/store/contributor-journal.action";
+import {lookupContributorsErrorAction} from "@app/registry/contributors/store/contributor.action";
 
 @Injectable()
 export class ContributionChannelProcessorEffects {
-
     constructor(private action$: Actions,
                 private router: Router,
-                private store: Store<any>,
+                private store: Store<AppState>,
                 private depositService: DepositService) {
     }
-
-    findRecentContributionChannelProcessors$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecentContributionChannelProcessorsAction),
-            switchMap(action => this.depositService.findRecentContributionChannelProcessors()
-                .pipe(
-                    map((processors) => findRecentContributionChannelProcessorsSuccessAction({processors: processors})),
-                    catchError(error => of(lookupContributorsErrorAction(error)))
-                )
-            ),
-        ));
-
-    findTodayContributionChannelProcessors$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findTodayContributionChannelProcessorsAction),
-            switchMap(action => this.depositService.findTodayContributionChannelProcessors()
-                .pipe(
-                    map((processors) => findTodayContributionChannelProcessorsSuccessAction({processors: processors})),
-                    catchError(error => of(lookupContributorsErrorAction(error)))
-                )
-            ),
-        ));
-
-    findPagedContributionChannelProcessors$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findPagedContributionChannelProcessorsAction),
-            switchMap(action => this.depositService.findPagedContributionChannelProcessors(action.filter, action.page)
-                .pipe(
-                    map((result) => findPagedContributionChannelProcessorsSuccessAction(result)),
-                    catchError(error => of(lookupContributorsErrorAction(error)))
-                )
-            ),
-        ));
 
     findContributionChannelProcessorByUuid$ = createEffect(() =>
         this.action$.pipe(
             ofType(findContributionChannelProcessorByUuidAction),
             switchMap(action => this.depositService.findContributionChannelProcessorByUuid(action.uuid)
                 .pipe(
-                    map((processor) => findContributionChannelProcessorByUuidSuccessAction(processor)),
-                    catchError(error => of(findContributionChannelProcessorByUuidErrorAction(error)))
+                    map(result => findContributionChannelProcessorByUuidSuccessAction(result)),
+                    catchError(err => of(
+                        findContributionChannelProcessorByUuidErrorAction(err),
+                        toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                ))));
+
+
+    findAssignedContributionChannelProcessorTasks$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findAssignedContributionChannelProcessorsAction),
+            switchMap(action => this.depositService.findAssignedContributionChannelProcessors(action.filter, action.page)
+                .pipe(
+                    map(result => findAssignedContributionChannelProcessorsSuccessAction(result)),
+                    catchError(err => of(
+                        findContributionChannelProcessorByUuidErrorAction(err),
+                    ))))
+        )
+    );
+
+    findPooledContributionChannelProcessorTasks$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findPooledContributionChannelProcessorsAction),
+            switchMap(action => this.depositService.findPooledContributionChannelProcessors(action.filter, action.page)
+                .pipe(
+                    map(result => findPooledContributionChannelProcessorsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            ))
+    );
+
+    findContributionChannelProcessorTaskByTaskId = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributionChannelProcessorTaskByTaskIdAction),
+            switchMap(action => this.depositService.findContributionChannelProcessorTaskByTaskId(action.taskId)
+                .pipe(
+                    map(task => findContributionChannelProcessorTaskByTaskIdSuccessAction(task)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
+    findContributionChannelProcessorRecordByRecordId = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributionChannelProcessorRecordByRecordIdAction),
+            switchMap(action =>
+                this.depositService.findContributionChannelProcessorRecordByRecordId(action.recordId)
+                    .pipe(
+                        map(record => findContributionChannelProcessorRecordByRecordIdSuccessAction(record)),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        ));
+
+    findRecordContributionChannelProcessors$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findRecordContributionChannelProcessorsAction),
+            switchMap(action =>
+                this.depositService.findRecordContributionChannelProcessors(
+                    action.filter,
+                    action.page,
+                    action.flowState,
+                    action.fromDate,
+                    action.toDate
+                ).pipe(
+                    map(result => findRecordContributionChannelProcessorsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
+    findPagedContributionChannelProcessors$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findPagedContributionChannelProcessorsAction),
+            switchMap(action =>
+                this.depositService.findPagedContributionChannelProcessors(action.filter, action.page)
+                    .pipe(
+                        map(result => findPagedContributionChannelProcessorsSuccessAction(result)),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        ));
+
+
+    startContributionChannelProcessorTask$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(startContributionChannelProcessorTaskAction),
+            switchMap(starter => this.depositService.startContributionChannelProcessorTask(starter)
+                .pipe(
+                    map((success: ApplicationSuccess) => {
+                        this.router.navigate(['deposit/contribution-channel-processors/workflow/task', success.result]);
+                        // this.router.navigate(['deposit/contribution-channel-processors/inbox/assigned', success.result]);
+                        return startContributionChannelProcessorTaskSuccessAction(success);
+                    }),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                ))
+        ));
+
+
+    completeContributionChannelProcessorTask$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(completeContributionChannelProcessorTaskAction),
+            switchMap(action => this.depositService.completeContributionChannelProcessorTask(action.taskId)
+                .pipe(
+                    map((success: ApplicationSuccess) => {
+                        this.router.navigate(['deposit/contribution-channel-processors/inbox/assigned']);
+                        return completeContributionChannelProcessorTaskSuccessAction(success);
+                    }),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
+
+    claimContributionChannelProcessorTask$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(claimContributionChannelProcessorTaskAction),
+            switchMap(action =>
+                this.depositService.claimContributionChannelProcessorTask(action.taskIds)
+                    .pipe(
+                        map((success: ApplicationSuccess) => {
+                            this.router.navigate(['deposit/contribution-channel-processor-tasks/assigned']);
+                            return claimContributionChannelProcessorTaskSuccessAction(success);
+                        }),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        ));
+
+    releaseContributionChannelProcessorTask$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(releaseContributionChannelProcessorTaskAction),
+            switchMap(action =>
+                this.depositService.releaseContributionChannelProcessorTask(action.taskId)
+                    .pipe(
+                        map(success => {
+                            this.router.navigate(['deposit/contribution-channel-processor-tasks/assigned']);
+                            return releaseContributionChannelProcessorTaskSuccessAction(success);
+                        }),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        ));
+
+
+    removeContributionChannelProcessorTask$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(removeContributionChannelProcessorTaskAction),
+            switchMap(action => this.depositService.removeContributionChannelProcessorTask(action.taskId, action.body)
+                .pipe(
+                    map(success => {
+                        this.router.navigate(['deposit/contribution-channel-processor-tasks/assigned']);
+                        return removeContributionChannelProcessorTaskSuccessAction(success);
+                    }),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )),
+        ));
+
+
+    updateContributionChannelProcessor$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(updateContributionChannelProcessorAction),
+            switchMap(action => this.depositService.updateContributionChannelProcessor(action)
+                .pipe(
+                    concatMap((processor: ContributionChannelProcessor) => [
+                        updateContributionChannelProcessorSuccessAction(processor)]),
+                    withLatestFrom(this.store.pipe(select(selectContributionChannelProcessor))),
+                    concatMap(([action, processor]: [TypedAction<any>, ContributionChannelProcessor]) => [
+                        findContributionChannelProcessorByUuidAction({uuid: processor.uuid})
+                    ]),
+                    catchError(err => [toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })]
+                    )
                 )
             ),
         ));
+
+
+    countAssignedContributionChannelProcessorTask = createEffect(() => this.action$.pipe(
+        ofType(countAssignedContributionChannelProcessorAction),
+        switchMap(action =>
+            this.depositService.countAssignedContributionChannelProcessorTask()
+                .pipe(
+                    map(result => countAssignedContributionChannelProcessorSuccessAction({count: result})),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+        )
+    ));
+
+    countPooledContributionChannelProcessorTask = createEffect(() => this.action$.pipe(
+        ofType(countPooledContributionChannelProcessorAction),
+        switchMap(() =>
+            this.depositService.countPooledContributionChannelProcessorTask()
+                .pipe(
+                    map(result => countPooledContributionChannelProcessorSuccessAction({count: result})),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+        )
+    ));
+
+
+    // related
 
     // contributions
     findRejectedContributions$ = createEffect(() =>
@@ -294,4 +579,6 @@ export class ContributionChannelProcessorEffects {
                 findContributionChannelProcessorByUuidAction({uuid: processor.uuid})
             ]),
         ));
+
 }
+

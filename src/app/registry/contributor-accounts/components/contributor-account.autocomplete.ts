@@ -3,8 +3,8 @@ import {NG_VALUE_ACCESSOR} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {selectContributorAccountChoices,} from '@app/registry/contributor-accounts/state/contributor-account.selector';
-import {lookupContributorAccountsAction} from '@app/registry/contributor-accounts/state/contributor-account.action';
+import {selectContributorAccountChoices,} from '@app/registry/contributor-accounts/store/contributor-account.selector';
+import {lookupContributorAccountsAction} from '@app/registry/contributor-accounts/store/contributor-account.action';
 import {ContributorAccount} from '@app/shared/models/contributor-account.model';
 
 export const CONTROL_VALUE_ACCESSOR: any = {

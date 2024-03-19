@@ -9,8 +9,8 @@ import {
     removeContributionCodeAction,
     saveContributionCodeAction,
     updateContributionCodeAction
-} from '@app/registry/contribution-codes/state/contribution-code.action';
-import {selectContributionCodeResult} from '@app/registry/contribution-codes/state/contribution-code.selector';
+} from '@app/registry/contribution-codes/store/contribution-code.action';
+import {selectContributionCodeResult} from '@app/registry/contribution-codes/store/contribution-code.selector';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 

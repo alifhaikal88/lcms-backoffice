@@ -8,7 +8,7 @@ import {HousingWithdrawal} from '@app/shared/models/housing-withdrawal.model';
 import {selectHousingWithdrawal} from '@app/withdrawal/housing-withdrawals/store/housing-withdrawal.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {toastErrorAction} from '@app/shared/state/toast.action';
+import {toastErrorAction} from '@app/shared/store/toast.action';
 import {
     claimHousingWithdrawalTaskAction,
     claimHousingWithdrawalTaskSuccessAction,

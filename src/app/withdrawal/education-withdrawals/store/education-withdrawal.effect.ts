@@ -8,7 +8,7 @@ import {EducationWithdrawal} from '@app/shared/models/education-withdrawal.model
 import {selectEducationWithdrawal} from '@app/withdrawal/education-withdrawals/store/education-withdrawal.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {toastErrorAction} from '@app/shared/state/toast.action';
+import {toastErrorAction} from '@app/shared/store/toast.action';
 import {
     claimEducationWithdrawalTaskAction,
     claimEducationWithdrawalTaskSuccessAction,

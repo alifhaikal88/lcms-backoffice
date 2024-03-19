@@ -3,8 +3,8 @@ import {NG_VALUE_ACCESSOR} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {selectCountryCodes} from '@app/common/country-codes/state/country-code.selector';
-import {findCountryCodesAction} from '@app/common/country-codes/state/country-code.action';
+import {selectCountryCodes} from '@app/common/country-codes/store/country-code.selector';
+import {findCountryCodesAction} from '@app/common/country-codes/store/country-code.action';
 import {CountryCode} from '@app/shared/models/country-code.model';
 
 export const CONTROL_VALUE_ACCESSOR: any = {

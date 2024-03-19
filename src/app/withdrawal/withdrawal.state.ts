@@ -3,32 +3,32 @@ import {ActionReducerMap, createFeatureSelector} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {EducationWithdrawalState} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.state";
 import {educationWithdrawalReducer} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.reducer";
-import {ProgramState} from "@app/withdrawal/programs/state/program.state";
-import {programReducer} from "@app/withdrawal/programs/state/program.reducer";
+import {ProgramState} from "@app/withdrawal/programs/store/program.state";
+import {programReducer} from "@app/withdrawal/programs/store/program.reducer";
 import {programWithdrawalReducer} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.reducer";
 import {ProgramWithdrawalState} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.state";
-import {WithdrawalBudgetState} from "@app/withdrawal/withdrawal-budgets/state/withdrawal-budget.state";
-import {withdrawalBudgetReducer} from "@app/withdrawal/withdrawal-budgets/state/withdrawal-budget.reducer";
-import {WithdrawalChecklistState} from "@app/withdrawal/withdrawal-checklists/state/withdrawal-checklist.state";
-import {withdrawalChecklistReducer} from "@app/withdrawal/withdrawal-checklists/state/withdrawal-checklist.reducer";
+import {WithdrawalBudgetState} from "@app/withdrawal/withdrawal-budgets/store/withdrawal-budget.state";
+import {withdrawalBudgetReducer} from "@app/withdrawal/withdrawal-budgets/store/withdrawal-budget.reducer";
+import {WithdrawalChecklistState} from "@app/withdrawal/withdrawal-checklists/store/withdrawal-checklist.state";
+import {withdrawalChecklistReducer} from "@app/withdrawal/withdrawal-checklists/store/withdrawal-checklist.reducer";
 import {HajjWithdrawalState} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.state";
 import {hajjWithdrawalReducer} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.reducer";
 import {HousingWithdrawalState} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.state";
 import {housingWithdrawalReducer} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.reducer";
-import {EligibilityCodeState} from "@app/withdrawal/eligibility-codes/state/eligibility-code.state";
-import {eligibilityCodeReducer} from "@app/withdrawal/eligibility-codes/state/eligibility-code.reducer";
-import {UniversityCodeState} from "@app/withdrawal/university-codes/state/university-code.state";
-import {universityCodeReducer} from "@app/withdrawal/university-codes/state/university-code.reducer";
+import {EligibilityCodeState} from "@app/withdrawal/eligibility-codes/store/eligibility-code.state";
+import {eligibilityCodeReducer} from "@app/withdrawal/eligibility-codes/store/eligibility-code.reducer";
+import {UniversityCodeState} from "@app/withdrawal/university-codes/store/university-code.state";
+import {universityCodeReducer} from "@app/withdrawal/university-codes/store/university-code.reducer";
 import {
     WithdrawalConfigurationState
-} from "@app/withdrawal/withdrawal-configurations/state/withdrawal-configuration.state";
+} from "@app/withdrawal/withdrawal-configurations/store/withdrawal-configuration.state";
 import {
     withdrawalConfigurationReducer
-} from "@app/withdrawal/withdrawal-configurations/state/withdrawal-configuration.reducer";
+} from "@app/withdrawal/withdrawal-configurations/store/withdrawal-configuration.reducer";
 import {withdrawalAmendmentReducer} from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.reducer";
 import {WithdrawalAmendmentState} from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.state";
-import {withdrawalReducer} from "@app/withdrawal/withdrawals/state/withdrawal.reducer";
-import {WithdrawalState} from "@app/withdrawal/withdrawals/state/withdrawal.state";
+import {withdrawalReducer} from "@app/withdrawal/withdrawals/store/withdrawal.reducer";
+import {WithdrawalState} from "@app/withdrawal/withdrawals/store/withdrawal.state";
 
 export const FEATURE_NAME = 'withdrawal';
 export const selectWithdrawalModuleState = createFeatureSelector<WithdrawalModuleState>(

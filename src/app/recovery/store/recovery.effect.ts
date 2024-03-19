@@ -12,7 +12,7 @@ import {
     resetPasswordSuccessAction
 } from '@app/recovery/store/recovery.action';
 import {catchError, concatMap, switchMap} from 'rxjs/operators';
-import {toastErrorAction, toastSuccessAction} from '@app/shared/state/toast.action';
+import {toastErrorAction, toastSuccessAction} from '@app/shared/store/toast.action';
 import {of} from 'rxjs';
 
 @Injectable()

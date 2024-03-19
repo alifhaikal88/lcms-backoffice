@@ -4,8 +4,8 @@ import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {Program} from "@app/shared/models/program.model";
-import {selectProgramChoices} from "@app/withdrawal/programs/state/program.selector";
-import {lookupProgramsAction} from "@app/withdrawal/programs/state/program.action";
+import {selectProgramChoices} from "@app/withdrawal/programs/store/program.selector";
+import {lookupProgramsAction} from "@app/withdrawal/programs/store/program.action";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,

@@ -54,36 +54,6 @@ export class ContributionRejectionPage implements OnInit, OnDestroy, AfterViewIn
     ngOnInit() {
     }
 
-    queryTask(val: TaskQuerier) {
-        // this.store.dispatch(
-        //     queryContributionRejectionTaskAction({
-        //         taskId: this.ContributionRejectionTask.taskId,
-        //         body: {queryComment: val.queryComment, flowStateCandidate: val.flowStateCandidate}
-        //     })
-        // );
-    }
-
-
-    // handleUploadOtherFile(event: any) {
-    //     let file = event.files[0];
-    //     this.depositService.uploadOtherFile(this.ContributionRejectionTask.referenceNo, file)
-    //         .toPromise()
-    //         .then(value => {
-    //             this.mainForm.patchValue({otherFile: value.filename});
-    //             this.uploader4.clear();
-    //         })
-    //         .catch(err => {
-    //             this.store.dispatch(new ToastErrorOpen({
-    //                 detail: `Upload error`
-    //             }));
-    //         });
-    // }
-
-    // downloadFile(filename: string) {
-    //     this.depositService.downloadAttachementFile(this.ContributionRejectionTask.referenceNo, filename);
-    // }
-
-
     showEditorDialog() {
         this.displayEditorDialog = true;
     }

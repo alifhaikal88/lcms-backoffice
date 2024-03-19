@@ -15,9 +15,9 @@ import {ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR} from '@angular/for
 import {Dialog} from 'primeng/dialog';
 import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
-import {findPagedBankCodesAction, lookupBankCodesAction} from '@app/common/bank-codes/state/bank-code.action';
+import {findPagedBankCodesAction, lookupBankCodesAction} from '@app/common/bank-codes/store/bank-code.action';
 import {BankCode} from '@app/shared/models/bank-code.model';
-import {selectBankCodeChoices} from "@app/common/bank-codes/state/bank-code.selector";
+import {selectBankCodeChoices} from "@app/common/bank-codes/store/bank-code.selector";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,

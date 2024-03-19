@@ -9,8 +9,8 @@ import {
     removeRankCodeAction,
     saveRankCodeAction,
     updateRankCodeAction
-} from '@app/registry/rank-codes/state/rank-code.action';
-import {selectRankCodeResult} from '@app/registry/rank-codes/state/rank-code.selector';
+} from '@app/registry/rank-codes/store/rank-code.action';
+import {selectRankCodeResult} from '@app/registry/rank-codes/store/rank-code.selector';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 

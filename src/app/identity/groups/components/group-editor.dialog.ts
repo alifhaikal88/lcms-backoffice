@@ -16,8 +16,8 @@ import {AppState} from '@app/core/core.state';
 import {select, Store} from '@ngrx/store';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {filter} from 'rxjs/operators';
-import {findGroupByIdAction} from "@app/identity/groups/state/group.action";
-import {selectGroup} from "@app/identity/groups/state/group.selector";
+import {findGroupByIdAction} from "@app/identity/groups/store/group.action";
+import {selectGroup} from "@app/identity/groups/store/group.selector";
 
 @UntilDestroy()
 @Component({

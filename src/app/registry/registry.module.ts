@@ -4,12 +4,12 @@ import {StoreModule} from '@ngrx/store';
 import {EffectsModule} from '@ngrx/effects';
 import {CommonModule} from '@app/common/common.module';
 import {FEATURE_NAME, reducers} from '@app/registry/registry.state';
-import {ContributorEffects} from '@app/registry/contributors/state/contributor.effect';
+import {ContributorEffects} from '@app/registry/contributors/store/contributor.effect';
 import {ContributorListPage} from '@app/registry/contributors/pages/contributor-list.page';
 import {ContributorDetailPage} from '@app/registry/contributors/pages/contributor-detail.page';
 import {RegistryService} from "@app/services/registry.service";
 import {RegistryRoutingModule} from "@app/registry/registry.route";
-import {ContributionCodeEffects} from "@app/registry/contribution-codes/state/contribution-code.effect";
+import {ContributionCodeEffects} from "@app/registry/contribution-codes/store/contribution-code.effect";
 import {ContributionCodeAutocomplete} from "@app/registry/contribution-codes/components/contribution-code.autocomplete";
 import {ContributionCodeListPage} from "@app/registry/contribution-codes/pages/contribution-code-list.page";
 import {ContributionCodeLookup} from "@app/registry/contribution-codes/components/contribution-code.lookup";
@@ -43,9 +43,9 @@ import {
 import {
     ContributorRevisionPooledTaskPage
 } from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-pooled-task.page";
-import {SectionCodeEffects} from "@app/registry/section-codes/state/section-code.effect";
-import {UnitCodeEffects} from "@app/registry/unit-codes/state/unit-code.effect";
-import {RankCodeEffects} from "@app/registry/rank-codes/state/rank-code.effect";
+import {SectionCodeEffects} from "@app/registry/section-codes/store/section-code.effect";
+import {UnitCodeEffects} from "@app/registry/unit-codes/store/unit-code.effect";
+import {RankCodeEffects} from "@app/registry/rank-codes/store/rank-code.effect";
 import {SectionCodeAutocomplete} from "@app/registry/section-codes/components/section-code.autocomplete";
 import {SectionCodeEditorDialog} from "@app/registry/section-codes/components/section-code-editor.dialog";
 import {SectionCodeListPage} from "@app/registry/section-codes/pages/section-code-list.page";
@@ -114,7 +114,7 @@ import {ContributionRevisionEffects} from "@app/registry/contribution-revisions/
 import {
     ContributorAccountAutocomplete
 } from "@app/registry/contributor-accounts/components/contributor-account.autocomplete";
-import {ContributorAccountEffects} from "@app/registry/contributor-accounts/state/contributor-account.effect";
+import {ContributorAccountEffects} from "@app/registry/contributor-accounts/store/contributor-account.effect";
 import {ContributorAccountListPage} from "@app/registry/contributor-accounts/pages/contributor-account-list.page";
 import {ContributorAccountDetailPage} from "@app/registry/contributor-accounts/pages/contributor-account-detail.page";
 import {

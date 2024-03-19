@@ -61,36 +61,6 @@ export class ContributorJournalPage implements OnInit, OnDestroy, AfterViewInit 
     ngOnInit() {
     }
 
-    queryTask(val: TaskQuerier) {
-        // this.store.dispatch(
-        //     queryContributorJournalTaskAction({
-        //         taskId: this.ContributorJournalTask.taskId,
-        //         body: {queryComment: val.queryComment, flowStateCandidate: val.flowStateCandidate}
-        //     })
-        // );
-    }
-
-
-    // handleUploadOtherFile(event: any) {
-    //     let file = event.files[0];
-    //     this.accountingService.uploadOtherFile(this.ContributorJournalTask.referenceNo, file)
-    //         .toPromise()
-    //         .then(value => {
-    //             this.mainForm.patchValue({otherFile: value.filename});
-    //             this.uploader4.clear();
-    //         })
-    //         .catch(err => {
-    //             this.store.dispatch(new ToastErrorOpen({
-    //                 detail: `Upload error`
-    //             }));
-    //         });
-    // }
-
-    // downloadFile(filename: string) {
-    //     this.accountingService.downloadAttachementFile(this.ContributorJournalTask.referenceNo, filename);
-    // }
-
-
     showEditorDialog() {
         this.displayEditorDialog = true;
     }

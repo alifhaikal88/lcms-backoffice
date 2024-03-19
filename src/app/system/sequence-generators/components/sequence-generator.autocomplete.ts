@@ -3,8 +3,8 @@ import {NG_VALUE_ACCESSOR} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {selectSequenceGenerators} from '@app/system/sequence-generators/state/sequence-generator.selector';
-import {findSequenceGeneratorsAction} from '@app/system/sequence-generators/state/sequence-generator.action';
+import {selectSequenceGenerators} from '@app/system/sequence-generators/store/sequence-generator.selector';
+import {findSequenceGeneratorsAction} from '@app/system/sequence-generators/store/sequence-generator.action';
 import {SequenceGenerator} from '@app/shared/models/sequence-generator.model';
 
 export const CONTROL_VALUE_ACCESSOR: any = {

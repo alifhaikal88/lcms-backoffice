@@ -16,8 +16,8 @@ import {Dialog} from 'primeng/dialog';
 import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
 import {Withdrawal} from '@app/shared/models/withdrawal.model';
-import {selectWithdrawalChoices} from "@app/withdrawal/withdrawals/state/withdrawal.selector";
-import {lookupWithdrawalsAction} from "@app/withdrawal/withdrawals/state/withdrawal.action";
+import {selectWithdrawalChoices} from "@app/withdrawal/withdrawals/store/withdrawal.selector";
+import {lookupWithdrawalsAction} from "@app/withdrawal/withdrawals/store/withdrawal.action";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,

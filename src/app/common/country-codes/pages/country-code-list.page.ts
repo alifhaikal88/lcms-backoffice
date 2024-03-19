@@ -9,8 +9,8 @@ import {
     removeCountryCodeAction,
     saveCountryCodeAction,
     updateCountryCodeAction
-} from '@app/common/country-codes/state/country-code.action';
-import {selectCountryCodeResult} from '@app/common/country-codes/state/country-code.selector';
+} from '@app/common/country-codes/store/country-code.action';
+import {selectCountryCodeResult} from '@app/common/country-codes/store/country-code.selector';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 

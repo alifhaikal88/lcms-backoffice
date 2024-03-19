@@ -8,8 +8,8 @@ import {
     removeSequenceGeneratorAction,
     saveSequenceGeneratorAction,
     updateSequenceGeneratorAction
-} from '@app/system/sequence-generators/state/sequence-generator.action';
-import {selectSequenceGeneratorResult} from '@app/system/sequence-generators/state/sequence-generator.selector';
+} from '@app/system/sequence-generators/store/sequence-generator.action';
+import {selectSequenceGeneratorResult} from '@app/system/sequence-generators/store/sequence-generator.selector';
 import {SequenceGenerator, SequenceGeneratorResult} from '@app/shared/models/sequence-generator.model';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";

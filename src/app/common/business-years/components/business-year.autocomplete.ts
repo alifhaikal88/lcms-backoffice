@@ -4,8 +4,8 @@ import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {BusinessYear} from '@app/shared/models/business-year.model';
-import {selectBusinessYearChoices,} from "@app/common/business-years/state/business-year.selector";
-import {lookupBusinessYearsAction} from "@app/common/business-years/state/business-year.action";
+import {selectBusinessYearChoices,} from "@app/common/business-years/store/business-year.selector";
+import {lookupBusinessYearsAction} from "@app/common/business-years/store/business-year.action";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,

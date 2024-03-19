@@ -1,18 +1,18 @@
 import {ActionReducerMap, createFeatureSelector} from '@ngrx/store';
-import {CountryCodeState} from '@app/common/country-codes/state/country-code.state';
-import {StateCodeState} from '@app/common/state-codes/state/state-code.state';
-import {countryCodeReducer} from '@app/common/country-codes/state/country-code.reducer';
-import {stateCodeReducer} from '@app/common/state-codes/state/state-code.reducer';
-import {departmentReducer} from "@app/common/departments/state/department.reducer";
-import {DepartmentState} from "@app/common/departments/state/department.state";
-import {BankCodeState} from "@app/common/bank-codes/state/bank-code.state";
-import {bankCodeReducer} from "@app/common/bank-codes/state/bank-code.reducer";
-import {accountCodeReducer} from "@app/common/account-codes/state/account-code.reducer";
-import {AccountCodeState} from "@app/common/account-codes/state/account-code.state";
-import {BusinessMonthState} from "@app/common/business-months/state/business-month.state";
-import {businessMonthReducer} from "@app/common/business-months/state/business-month.reducer";
-import {BusinessYearState} from "@app/common/business-years/state/business-year.state";
-import {businessYearReducer} from "@app/common/business-years/state/business-year.reducer";
+import {CountryCodeState} from '@app/common/country-codes/store/country-code.state';
+import {StateCodeState} from '@app/common/state-codes/store/state-code.state';
+import {countryCodeReducer} from '@app/common/country-codes/store/country-code.reducer';
+import {stateCodeReducer} from '@app/common/state-codes/store/state-code.reducer';
+import {departmentReducer} from "@app/common/departments/store/department.reducer";
+import {DepartmentState} from "@app/common/departments/store/department.state";
+import {BankCodeState} from "@app/common/bank-codes/store/bank-code.state";
+import {bankCodeReducer} from "@app/common/bank-codes/store/bank-code.reducer";
+import {accountCodeReducer} from "@app/common/account-codes/store/account-code.reducer";
+import {AccountCodeState} from "@app/common/account-codes/store/account-code.state";
+import {BusinessMonthState} from "@app/common/business-months/store/business-month.state";
+import {businessMonthReducer} from "@app/common/business-months/store/business-month.reducer";
+import {BusinessYearState} from "@app/common/business-years/store/business-year.state";
+import {businessYearReducer} from "@app/common/business-years/store/business-year.reducer";
 
 export const FEATURE_NAME = 'common';
 export const selectCommonModuleState = createFeatureSelector<CommonState>(

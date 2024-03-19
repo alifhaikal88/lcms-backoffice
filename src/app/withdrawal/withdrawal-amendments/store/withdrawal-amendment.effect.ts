@@ -8,7 +8,7 @@ import {WithdrawalAmendment} from '@app/shared/models/withdrawal-amendment.model
 import {selectWithdrawalAmendment} from '@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {toastErrorAction} from '@app/shared/state/toast.action';
+import {toastErrorAction} from '@app/shared/store/toast.action';
 import {
     claimWithdrawalAmendmentTaskAction,
     claimWithdrawalAmendmentTaskSuccessAction,

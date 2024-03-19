@@ -10,14 +10,14 @@ import {
     selectContributor,
     selectContributorAccounts,
     selectContributorAudits,
-} from '@app/registry/contributors/state/contributor.selector';
+} from '@app/registry/contributors/store/contributor.selector';
 import {
     findContributionsAction,
     findContributorAccountsAction,
     findContributorAuditsAction,
     findContributorByUuidAction,
     updateContributorAction
-} from '@app/registry/contributors/state/contributor.action';
+} from '@app/registry/contributors/store/contributor.action';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {filter} from 'rxjs/operators';
 import {ContextMenu} from 'primeng/contextmenu';

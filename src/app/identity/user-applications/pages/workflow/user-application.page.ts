@@ -50,36 +50,6 @@ export class UserApplicationPage implements OnInit, OnDestroy, AfterViewInit {
     ngOnInit() {
     }
 
-    queryTask(val: TaskQuerier) {
-        // this.store.dispatch(
-        //     queryUserApplicationTaskAction({
-        //         taskId: this.UserApplicationTask.taskId,
-        //         body: {queryComment: val.queryComment, flowStateCandidate: val.flowStateCandidate}
-        //     })
-        // );
-    }
-
-
-    // handleUploadOtherFile(event: any) {
-    //     let file = event.files[0];
-    //     this.identityService.uploadOtherFile(this.UserApplicationTask.referenceNo, file)
-    //         .toPromise()
-    //         .then(value => {
-    //             this.mainForm.patchValue({otherFile: value.filename});
-    //             this.uploader4.clear();
-    //         })
-    //         .catch(err => {
-    //             this.store.dispatch(new ToastErrorOpen({
-    //                 detail: `Upload error`
-    //             }));
-    //         });
-    // }
-
-    // downloadFile(filename: string) {
-    //     this.identityService.downloadAttachementFile(this.UserApplicationTask.referenceNo, filename);
-    // }
-
-
     showEditorDialog() {
         this.displayEditorDialog = true;
     }

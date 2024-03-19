@@ -11,13 +11,13 @@ import {
 } from "@app/shared/models/withdrawal-configuration.model";
 import {
     selectWithdrawalConfigurationResult
-} from "@app/withdrawal/withdrawal-configurations/state/withdrawal-configuration.selector";
+} from "@app/withdrawal/withdrawal-configurations/store/withdrawal-configuration.selector";
 import {
     findPagedWithdrawalConfigurationsAction,
     removeWithdrawalConfigurationAction,
     saveWithdrawalConfigurationAction,
     updateWithdrawalConfigurationAction
-} from "@app/withdrawal/withdrawal-configurations/state/withdrawal-configuration.action";
+} from "@app/withdrawal/withdrawal-configurations/store/withdrawal-configuration.action";
 
 @Component({
     selector: 'lcms-withdrawal-configuration-list-page',

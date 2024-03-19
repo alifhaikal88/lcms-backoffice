@@ -20,7 +20,7 @@ import {
     findContributorAccountsAction,
     findContributorAccountsErrorAction,
     findContributorAccountsSuccessAction
-} from "@app/registry/contributors/state/contributor.action";
+} from "@app/registry/contributors/store/contributor.action";
 
 @Injectable()
 export class RegistryEffects {

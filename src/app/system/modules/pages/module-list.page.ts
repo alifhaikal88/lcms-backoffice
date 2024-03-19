@@ -8,8 +8,8 @@ import {
     removeModuleAction,
     saveModuleAction,
     updateModuleAction
-} from '@app/system/modules/state/module.action';
-import {selectModuleResult} from '@app/system/modules/state/module.selector';
+} from '@app/system/modules/store/module.action';
+import {selectModuleResult} from '@app/system/modules/store/module.selector';
 import {Module, ModuleResult} from '@app/shared/models/module.model';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";

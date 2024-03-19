@@ -11,12 +11,12 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {ContributorAudit} from "@app/shared/models/contributor-audit.model";
 import {selectContributor, selectContributorAccounts} from "@app/frontdesk/registry/store/registry.selector";
-import {selectContributorAudits} from "@app/registry/contributors/state/contributor.selector";
+import {selectContributorAudits} from "@app/registry/contributors/store/contributor.selector";
 import {findContributorByUuidAction} from "@app/frontdesk/registry/store/registry.action";
 import {
     findContributorAccountsAction,
     findContributorAuditsAction
-} from "@app/registry/contributors/state/contributor.action";
+} from "@app/registry/contributors/store/contributor.action";
 
 @UntilDestroy()
 @Component({

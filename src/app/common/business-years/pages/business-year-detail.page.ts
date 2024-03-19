@@ -7,12 +7,12 @@ import {ConfirmationService, MenuItem} from 'primeng/api';
 import {BusinessYear} from "@app/shared/models/business-year.model";
 import {BusinessMonth} from "@app/shared/models/business-month.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {selectBusinessMonths, selectBusinessYear} from "@app/common/business-years/state/business-year.selector";
+import {selectBusinessMonths, selectBusinessYear} from "@app/common/business-years/store/business-year.selector";
 import {
     findBusinessMonthsAction,
     findBusinessYearByCodeAction,
     updateBusinessYearAction
-} from "@app/common/business-years/state/business-year.action";
+} from "@app/common/business-years/store/business-year.action";
 import {filter} from "rxjs/operators";
 import {ContextMenu} from "primeng/contextmenu";
 

@@ -14,7 +14,7 @@ import {PaymentMethod} from "@app/shared/models/payment-method.enum";
 import {VoucherType} from "@app/shared/models/voucher-type.enum";
 import {Voucher} from "@app/shared/models/voucher.model";
 import {take} from "rxjs/operators";
-import {toastErrorWithSummaryAction} from "@app/shared/state/toast.action";
+import {toastErrorWithSummaryAction} from "@app/shared/store/toast.action";
 
 @UntilDestroy()
 @Component({

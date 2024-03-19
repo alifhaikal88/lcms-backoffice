@@ -15,9 +15,9 @@ import {ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR} from '@angular/for
 import {Dialog} from 'primeng/dialog';
 import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
-import {selectSequenceGenerators} from '@app/system/sequence-generators/state/sequence-generator.selector';
+import {selectSequenceGenerators} from '@app/system/sequence-generators/store/sequence-generator.selector';
 import {SequenceGenerator} from '@app/shared/models/sequence-generator.model';
-import {findPagedSequenceGeneratorsAction} from '@app/system/sequence-generators/state/sequence-generator.action';
+import {findPagedSequenceGeneratorsAction} from '@app/system/sequence-generators/store/sequence-generator.action';
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,

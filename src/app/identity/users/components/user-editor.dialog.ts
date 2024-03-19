@@ -15,9 +15,9 @@ import {User} from '@app/shared/models/user.model';
 import {AppState} from '@app/core/core.state';
 import {select, Store} from '@ngrx/store';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {selectUserForm} from '@app/identity/users/state/user.selector';
+import {selectUserForm} from '@app/identity/users/store/user.selector';
 import {filter} from 'rxjs/operators';
-import {findUserFormByUsernameAction} from '@app/identity/users/state/user.action';
+import {findUserFormByUsernameAction} from '@app/identity/users/store/user.action';
 import {UserRegisterer} from "@app/shared/models/user-registerer.model";
 
 @UntilDestroy()

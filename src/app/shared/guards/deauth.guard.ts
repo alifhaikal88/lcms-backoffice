@@ -2,7 +2,7 @@ import {Injectable} from '@angular/core';
 import {ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot} from '@angular/router';
 import {LocalStorageService} from '@app/services/local-storage.service';
 import {AuthenticationService} from '@app/services/authentication.service';
-import {logoutSuccessAction} from '@app/core/authentication/state/authentication.action';
+import {logoutSuccessAction} from '@app/core/authentication/store/authentication.action';
 import {Store} from '@ngrx/store';
 
 @Injectable({

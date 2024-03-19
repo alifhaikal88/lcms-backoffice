@@ -8,7 +8,7 @@ import {ContributionRevision} from '@app/shared/models/contribution-revision.mod
 import {selectContributionRevision} from '@app/registry/contribution-revisions/store/contribution-revision.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {toastErrorAction} from '@app/shared/state/toast.action';
+import {toastErrorAction} from '@app/shared/store/toast.action';
 import {
     claimContributionRevisionTaskAction,
     claimContributionRevisionTaskSuccessAction,

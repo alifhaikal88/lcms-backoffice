@@ -9,8 +9,8 @@ import {
     removeEligibilityCodeAction,
     saveEligibilityCodeAction,
     updateEligibilityCodeAction
-} from '@app/withdrawal/eligibility-codes/state/eligibility-code.action';
-import {selectEligibilityCodeResult} from '@app/withdrawal/eligibility-codes/state/eligibility-code.selector';
+} from '@app/withdrawal/eligibility-codes/store/eligibility-code.action';
+import {selectEligibilityCodeResult} from '@app/withdrawal/eligibility-codes/store/eligibility-code.selector';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 

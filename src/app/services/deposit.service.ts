@@ -5,10 +5,6 @@ import {environment} from "@app/environments/environment";
 import {Contribution, ContributionResult} from "@app/shared/models/contribution.model";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {ContributionChannel, ContributionChannelResult} from "@app/shared/models/contribution-channel.model";
-import {
-    ContributionChannelProcessor,
-    ContributionChannelProcessorResult
-} from "@app/shared/models/contribution-channel-processor.model";
 import {ContributionChannelProcessorDrafter} from "@app/shared/models/contribution-channel-processor-drafter.model";
 import {ContributionChannelProcessorLog} from "@app/shared/models/contribution-channel-processor-log.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
@@ -40,6 +36,17 @@ import {
     ContributionChannelProcessorTransaction
 } from "@app/shared/models/contribution-channel-processor-transaction.model";
 import {ContributionChannelProcessorSummary} from "@app/shared/models/contribution-channel-processor-summary.model";
+import {
+    ContributionChannelProcessor,
+    ContributionChannelProcessorRecordSummary,
+    ContributionChannelProcessorRecordSummaryResult,
+    ContributionChannelProcessorResult,
+    ContributionChannelProcessorTaskSummary,
+    ContributionChannelProcessorTaskSummaryResult
+} from "@app/shared/models/contribution-channel-processor.model";
+import {
+    ContributionChannelProcessorTaskStarter
+} from "@app/shared/models/contribution-channel-processor-task-starter.model";
 
 @Injectable()
 export class DepositService {
@@ -77,13 +84,118 @@ export class DepositService {
     // CONTRIBUTION CHANNEL PROCESSOR
     // ============================================================================================
 
-    // processorFile(channelType: ChannelTextFileType, file: any): Observable<ContributionChannelProcessorResponse> {
-    //     const formData = new FormData();
-    //     formData.append('file', file);
-    //     formData.append('channelTextFileType', ChannelTextFileType[channelType]);
-    //     const url = `${this.CONTRIBUTION_API}/processor`;
-    //     return this.http.post(url, formData);
+
+    findContributionChannelProcessorByReferenceNo(referenceNo: string): Observable<ContributionChannelProcessor> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/${referenceNo}`;
+        return this.http.get<ContributionChannelProcessor>(url);
+    }
+
+    findAssignedContributionChannelProcessors(filter: string, page: number): Observable<ContributionChannelProcessorTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ContributionChannelProcessorTaskSummaryResult>(url);
+    }
+
+    findPooledContributionChannelProcessors(filter: string, page: number): Observable<ContributionChannelProcessorTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ContributionChannelProcessorTaskSummaryResult>(url);
+    }
+
+    findRecordContributionChannelProcessors(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<ContributionChannelProcessorRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<ContributionChannelProcessorRecordSummaryResult>(url);
+    }
+
+    findContributionChannelProcessorTaskByTaskId(taskId: string): Observable<ContributionChannelProcessorTaskSummary> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<ContributionChannelProcessorTaskSummary>(url);
+    }
+
+    findContributionChannelProcessorRecordByRecordId(recordId: string): Observable<ContributionChannelProcessorRecordSummary> {
+        return this.http.get<ContributionChannelProcessorRecordSummary>(
+            this.ENDPOINT_API + '/contribution-channel-processors/view-record/' + recordId
+        );
+    }
+
+    // findPagedContributionChannelProcessors(filter: string, page: number): Observable<ContributionChannelProcessorResult> {
+    //     const url = `${this.ENDPOINT_API}/contribution-channel-processors/contributionChannelProcessors?filter=${filter}&page=${page}`;
+    //     return this.http.get<ContributionChannelProcessorResult>(url);
     // }
+
+    startContributionChannelProcessorTask(starter: ContributionChannelProcessorTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/start-task`;
+        return this.http.post<ApplicationSuccess>(url, starter);
+    }
+
+    completeContributionChannelProcessorTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseContributionChannelProcessorTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/release-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    claimContributionChannelProcessorTask(taskIds: string[]): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/claim-task`;
+        return this.http.post<ApplicationSuccess>(url, taskIds);
+    }
+
+    removeContributionChannelProcessorTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/remove-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, remover);
+    }
+
+    updateContributionChannelProcessor(revision: ContributionChannelProcessor): Observable<ContributionChannelProcessor> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/${revision.referenceNo}`;
+        return this.http.put<ContributionChannelProcessor>(url, revision);
+    }
+
+    queryContributionChannelProcessorTask(taskId: string, task: TaskQuerier): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/query/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
+    }
+
+    countAssignedContributionChannelProcessorTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/count-assigned-task`;
+        return this.http.get<number>(url);
+    }
+
+    countPooledContributionChannelProcessorTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/count-pooled-task`;
+        return this.http.get<number>(url);
+    }
+
+    //  transaction
+    // findContributionChannelProcessorTransactions(processor: ContributionChannelProcessor): Observable<ContributionChannelProcessorTransaction[]> {
+    //     const url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.referenceNo}/contribution-processor-transactions`;
+    //     return this.http.get<ContributionChannelProcessorTransaction[]>(url);
+    // }
+    //
+    // addContributionChannelProcessorTransaction(processor: ContributionChannelProcessor, transaction: ContributionChannelProcessorTransaction): Observable<ApplicationSuccess> {
+    //     const url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.referenceNo}/contribution-processor-transactions`;
+    //     return this.http.post<ApplicationSuccess>(url, transaction);
+    // }
+    //
+    // updateContributionChannelProcessorTransaction(processor: ContributionChannelProcessor, transaction: ContributionChannelProcessorTransaction): Observable<ApplicationSuccess> {
+    //     const url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.referenceNo}/contribution-processor-transactions/${transaction.id}`;
+    //     return this.http.put<ApplicationSuccess>(url, transaction);
+    // }
+    //
+    // deleteContributionChannelProcessorTransaction(processor: ContributionChannelProcessor, transaction: ContributionChannelProcessorTransaction): Observable<ApplicationSuccess> {
+    //     const url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.referenceNo}/contribution-processor-transactions/${transaction.id}`;
+    //     return this.http.delete<ApplicationSuccess>(url);
+    // }
+    //
 
     findRecentContributionChannelProcessors(): Observable<ContributionChannelProcessor[]> {
         let url = `${this.ENDPOINT_API}/recent/all`;

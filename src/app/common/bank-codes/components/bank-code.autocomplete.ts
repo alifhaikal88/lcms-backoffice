@@ -3,9 +3,9 @@ import {NG_VALUE_ACCESSOR} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {lookupBankCodesAction} from '@app/common/bank-codes/state/bank-code.action';
+import {lookupBankCodesAction} from '@app/common/bank-codes/store/bank-code.action';
 import {BankCode} from '@app/shared/models/bank-code.model';
-import {selectBankCodeChoices} from "@app/common/bank-codes/state/bank-code.selector";
+import {selectBankCodeChoices} from "@app/common/bank-codes/store/bank-code.selector";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,

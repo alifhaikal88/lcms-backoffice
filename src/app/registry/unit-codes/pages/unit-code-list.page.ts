@@ -9,8 +9,8 @@ import {
     removeUnitCodeAction,
     saveUnitCodeAction,
     updateUnitCodeAction
-} from '@app/registry/unit-codes/state/unit-code.action';
-import {selectUnitCodeResult} from '@app/registry/unit-codes/state/unit-code.selector';
+} from '@app/registry/unit-codes/store/unit-code.action';
+import {selectUnitCodeResult} from '@app/registry/unit-codes/store/unit-code.selector';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 

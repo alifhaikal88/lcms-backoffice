@@ -9,8 +9,8 @@ import {
     removeSectionCodeAction,
     saveSectionCodeAction,
     updateSectionCodeAction
-} from '@app/registry/section-codes/state/section-code.action';
-import {selectSectionCodeResult} from '@app/registry/section-codes/state/section-code.selector';
+} from '@app/registry/section-codes/store/section-code.action';
+import {selectSectionCodeResult} from '@app/registry/section-codes/store/section-code.selector';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 

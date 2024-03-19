@@ -3,8 +3,8 @@ import {NG_VALUE_ACCESSOR} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {selectRankCodes} from '@app/registry/rank-codes/state/rank-code.selector';
-import {findRankCodesAction} from '@app/registry/rank-codes/state/rank-code.action';
+import {selectRankCodes} from '@app/registry/rank-codes/store/rank-code.selector';
+import {findRankCodesAction} from '@app/registry/rank-codes/store/rank-code.action';
 import {RankCode} from '@app/shared/models/rank-code.model';
 
 export const CONTROL_VALUE_ACCESSOR: any = {

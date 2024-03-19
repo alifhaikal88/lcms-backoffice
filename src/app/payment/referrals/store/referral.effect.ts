@@ -8,7 +8,7 @@ import {Referral} from '@app/shared/models/referral.model';
 import {selectReferral} from '@app/payment/referrals/store/referral.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {toastErrorAction} from '@app/shared/state/toast.action';
+import {toastErrorAction} from '@app/shared/store/toast.action';
 import {
     addReferralRecipientAction,
     addReferralRecipientErrorAction,

@@ -4,8 +4,8 @@ import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {ContributionChannel} from "@app/shared/models/contribution-channel.model";
-import {selectContributionChannelChoices} from "@app/deposit/contribution-channels/state/contribution-channel.selector";
-import {lookupContributionChannelsAction} from "@app/deposit/contribution-channels/state/contribution-channel.action";
+import {selectContributionChannelChoices} from "@app/deposit/contribution-channels/store/contribution-channel.selector";
+import {lookupContributionChannelsAction} from "@app/deposit/contribution-channels/store/contribution-channel.action";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,

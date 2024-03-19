@@ -8,7 +8,7 @@ import {ConfirmationService} from 'primeng/api';
 
 import {filter} from 'rxjs/operators';
 import {Staff} from '@app/shared/models/staff.model';
-import {selectStaff, selectStaffDetail} from '@app/identity/staffs/state/staff.selector';
+import {selectStaff, selectStaffDetail} from '@app/identity/staffs/store/staff.selector';
 import {
     activateStaffAction,
     deactivateStaffAction,
@@ -16,7 +16,7 @@ import {
     removeStaffAction,
     resetPasswordStaffAction,
     updateStaffAction
-} from '@app/identity/staffs/state/staff.action';
+} from '@app/identity/staffs/store/staff.action';
 import {initStaffDetail, StaffDetail} from "@app/shared/models/staff-detail.model";
 import {PasswordResetter} from "@app/shared/models/password-resetter.model";
 

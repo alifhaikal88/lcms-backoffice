@@ -11,8 +11,8 @@ import {
     registerStaffAction,
     removeStaffAction,
     updateStaffAction
-} from '@app/identity/staffs/state/staff.action';
-import {selectStaffResult} from '@app/identity/staffs/state/staff.selector';
+} from '@app/identity/staffs/store/staff.action';
+import {selectStaffResult} from '@app/identity/staffs/store/staff.selector';
 import {StaffRegisterer} from "@app/shared/models/staff-registerer.model";
 
 @Component({

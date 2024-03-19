@@ -4,13 +4,13 @@ import {Observable} from 'rxjs';
 import {Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {User, UserResult} from '@app/shared/models/user.model';
-import {selectUserResult} from '@app/identity/users/state/user.selector';
+import {selectUserResult} from '@app/identity/users/store/user.selector';
 import {
     findPagedUsersAction,
     registerUserAction,
     removeUserAction,
     updateUserAction
-} from '@app/identity/users/state/user.action';
+} from '@app/identity/users/store/user.action';
 import {LIMIT} from '@app/app.constants';
 import {UserRegisterer} from "@app/shared/models/user-registerer.model";
 

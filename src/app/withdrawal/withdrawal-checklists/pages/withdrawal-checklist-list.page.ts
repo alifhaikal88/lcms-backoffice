@@ -5,14 +5,14 @@ import {LIMIT} from '@app/app.constants';
 import {Router} from '@angular/router';
 import {
     findPagedWithdrawalChecklistsAction
-} from '@app/withdrawal/withdrawal-checklists/state/withdrawal-checklist.action';
+} from '@app/withdrawal/withdrawal-checklists/store/withdrawal-checklist.action';
 import {WithdrawalChecklist, WithdrawalChecklistResult} from '@app/shared/models/withdrawal-checklist.model';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {
     selectWithdrawalChecklistResult
-} from '@app/withdrawal/withdrawal-checklists/state/withdrawal-checklist.selector';
+} from '@app/withdrawal/withdrawal-checklists/store/withdrawal-checklist.selector';
 
 @UntilDestroy()
 @Component({

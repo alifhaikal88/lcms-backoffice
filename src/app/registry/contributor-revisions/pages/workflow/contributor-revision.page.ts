@@ -44,36 +44,6 @@ export class ContributorRevisionPage implements OnInit, OnDestroy, AfterViewInit
     ngOnInit() {
     }
 
-    queryTask(val: TaskQuerier) {
-        // this.store.dispatch(
-        //     queryContributorRevisionTaskAction({
-        //         taskId: this.ContributorRevisionTask.taskId,
-        //         body: {queryComment: val.queryComment, flowStateCandidate: val.flowStateCandidate}
-        //     })
-        // );
-    }
-
-
-    // handleUploadOtherFile(event: any) {
-    //     let file = event.files[0];
-    //     this.registryService.uploadOtherFile(this.ContributorRevisionTask.referenceNo, file)
-    //         .toPromise()
-    //         .then(value => {
-    //             this.mainForm.patchValue({otherFile: value.filename});
-    //             this.uploader4.clear();
-    //         })
-    //         .catch(err => {
-    //             this.store.dispatch(new ToastErrorOpen({
-    //                 detail: `Upload error`
-    //             }));
-    //         });
-    // }
-
-    // downloadFile(filename: string) {
-    //     this.registryService.downloadAttachementFile(this.ContributorRevisionTask.referenceNo, filename);
-    // }
-
-
     showEditorDialog() {
         this.displayEditorDialog = true;
     }

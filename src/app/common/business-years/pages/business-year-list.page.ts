@@ -8,8 +8,8 @@ import {
     findPagedBusinessYearsAction,
     removeBusinessYearAction,
     updateBusinessYearAction
-} from '@app/common/business-years/state/business-year.action';
-import {selectBusinessYearResult} from '@app/common/business-years/state/business-year.selector';
+} from '@app/common/business-years/store/business-year.action';
+import {selectBusinessYearResult} from '@app/common/business-years/store/business-year.selector';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 

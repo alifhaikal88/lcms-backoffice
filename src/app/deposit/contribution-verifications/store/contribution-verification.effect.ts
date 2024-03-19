@@ -7,7 +7,7 @@ import {DepositService} from '@app/services/deposit.service';
 import {ContributionVerification} from '@app/shared/models/contribution-verification.model';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {toastErrorAction} from '@app/shared/state/toast.action';
+import {toastErrorAction} from '@app/shared/store/toast.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {

@@ -3,7 +3,7 @@ import {Actions, createEffect, ofType} from "@ngrx/effects";
 import {Router} from "@angular/router";
 import {Store} from "@ngrx/store";
 import {PaymentService} from "@app/services/payment.service";
-import {lookupContributorsErrorAction} from "@app/registry/contributors/state/contributor.action";
+import {lookupContributorsErrorAction} from "@app/registry/contributors/store/contributor.action";
 import {catchError, map, switchMap} from "rxjs/operators";
 import {of} from "rxjs";
 import {

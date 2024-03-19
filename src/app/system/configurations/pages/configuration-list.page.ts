@@ -8,8 +8,8 @@ import {
     removeConfigurationAction,
     saveConfigurationAction,
     updateConfigurationAction
-} from '@app/system/configurations/state/configuration.action';
-import {selectConfigurationResult} from '@app/system/configurations/state/configuration.selector';
+} from '@app/system/configurations/store/configuration.action';
+import {selectConfigurationResult} from '@app/system/configurations/store/configuration.selector';
 import {Configuration, ConfigurationResult} from '@app/shared/models/configuration.model';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";

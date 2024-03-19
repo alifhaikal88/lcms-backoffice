@@ -3,12 +3,6 @@ import {RouterModule} from '@angular/router';
 import {ContributionListPage} from "@app/deposit/contributions/pages/contribution-list.page";
 import {ContributionChannelListPage} from "@app/deposit/contribution-channels/pages/contribution-channel-list.page";
 import {
-    ContributionChannelProcessorListPage
-} from "@app/deposit/contribution-channel-processors/pages/contribution-channel-processor-list.page";
-import {
-    ContributionChannelProcessorDetailPage
-} from "@app/deposit/contribution-channel-processors/pages/contribution-channel-processor-detail.page";
-import {
     ContributionVerificationWorkflowPage
 } from "@app/deposit/contribution-verifications/pages/workflow/contribution-verification-workflow.page";
 import {
@@ -50,6 +44,27 @@ import {
 import {
     ContributionRejectionTaskDetailPage
 } from "@app/deposit/contribution-rejections/pages/workflow/contribution-rejection-task-detail.page";
+import {
+    ContributionChannelProcessorInboxPage
+} from "@app/deposit/contribution-channel-processors/pages/inbox/contribution-channel-processor-inbox.page";
+import {
+    ContributionChannelProcessorAssignedTaskPage
+} from "@app/deposit/contribution-channel-processors/pages/inbox/contribution-channel-processor-assigned-task.page";
+import {
+    ContributionChannelProcessorPooledTaskPage
+} from "@app/deposit/contribution-channel-processors/pages/inbox/contribution-channel-processor-pooled-task.page";
+import {
+    ContributionChannelProcessorArchivedRecordPage
+} from "@app/deposit/contribution-channel-processors/pages/inbox/contribution-channel-processor-archived-record.page";
+import {
+    ContributionChannelProcessorWorkflowPage
+} from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-workflow.page";
+import {
+    ContributionChannelProcessorTaskStarterPage
+} from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-task-starter.page";
+import {
+    ContributionChannelProcessorTaskDetailPage
+} from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-task-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -59,19 +74,54 @@ import {
             component: ContributionListPage
         },
         {
-            path: 'contribution-channel-processors',
-            data: {breadcrumb: 'Contribution Channel Processor List'},
-            component: ContributionChannelProcessorListPage
-        },
-        {
-            path: 'contribution-channel-processors/:uuid',
-            data: {breadcrumb: 'Contribution Channel Processor Detail'},
-            component: ContributionChannelProcessorDetailPage
-        },
-        {
             path: 'contribution-channels',
             data: {breadcrumb: 'Contribution Channel List'},
             component: ContributionChannelListPage
+        },
+        {
+            path: 'contribution-channel-processors/inbox',
+            data: {breadcrumb: 'Channel Processor'},
+            component: ContributionChannelProcessorInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'My Tasks'},
+                    component: ContributionChannelProcessorAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Open Tasks'},
+                    component: ContributionChannelProcessorPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: ContributionChannelProcessorArchivedRecordPage,
+                },
+            ]
+        },
+        {
+            path: 'contribution-channel-processors/workflow',
+            data: {breadcrumb: 'Channel Processor'},
+            component: ContributionChannelProcessorWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: ContributionChannelProcessorTaskStarterPage,
+
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: ContributionChannelProcessorTaskDetailPage,
+                },
+            ]
         },
         {
             path: 'contribution-verifications/inbox',

@@ -15,14 +15,14 @@ import {
     findContributorAccountYearlyClosingBalancesAction,
     findCurrentContributorAccountEntriesAction,
     findYearlyContributorAccountEntriesAction
-} from "@app/registry/contributor-accounts/state/contributor-account.action";
+} from "@app/registry/contributor-accounts/store/contributor-account.action";
 import {
     selectContributionAccountMonthlyClosingBalances,
     selectContributionAccountYearlyClosingBalances,
     selectContributorAccount,
     selectCurrentContributorAccountEntries,
     selectYearlyContributorAccountEntries
-} from "@app/registry/contributor-accounts/state/contributor-account.selector";
+} from "@app/registry/contributor-accounts/store/contributor-account.selector";
 import {
     ContributorAccountMonthlyClosingBalance
 } from "@app/shared/models/contributor-account-monthly-closing-balance.model";

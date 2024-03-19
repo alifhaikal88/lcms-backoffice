@@ -7,7 +7,7 @@ import {AuthGuard} from '@app/shared/guards/auth.guard';
 import {TOKEN_NAME} from '@app/app.constants';
 import {JwtModule} from '@auth0/angular-jwt';
 import {AuthenticationService} from '@app/services/authentication.service';
-import {AuthenticationEffects} from '@app/core/authentication/state/authentication.effect';
+import {AuthenticationEffects} from '@app/core/authentication/store/authentication.effect';
 import {IdentityService} from '@app/services/identity.service';
 import {HttpClientModule} from '@angular/common/http';
 

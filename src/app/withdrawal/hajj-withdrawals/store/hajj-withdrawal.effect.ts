@@ -8,7 +8,7 @@ import {HajjWithdrawal} from '@app/shared/models/hajj-withdrawal.model';
 import {selectHajjWithdrawal} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {toastErrorAction} from '@app/shared/state/toast.action';
+import {toastErrorAction} from '@app/shared/store/toast.action';
 import {
     claimHajjWithdrawalTaskAction,
     claimHajjWithdrawalTaskSuccessAction,

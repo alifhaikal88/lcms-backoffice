@@ -5,7 +5,7 @@ import {EffectsModule} from '@ngrx/effects';
 import {CommonModule} from '@app/common/common.module';
 import {FEATURE_NAME, reducers} from '@app/deposit/deposit.state';
 import {DepositService} from "@app/services/deposit.service";
-import {ContributionEffects} from "@app/deposit/contributions/state/contribution.effect";
+import {ContributionEffects} from "@app/deposit/contributions/store/contribution.effect";
 import {ContributionListPage} from "@app/deposit/contributions/pages/contribution-list.page";
 import {ContributionEditorDialog} from "@app/deposit/contributions/components/contribution-editor.dialog";
 import {DepositRoutingModule} from "@app/deposit/deposit.route";
@@ -13,22 +13,10 @@ import {ContributionChannelListPage} from "@app/deposit/contribution-channels/pa
 import {
     ContributionChannelEditorDialog
 } from "@app/deposit/contribution-channels/components/contribution-channel-editor.dialog";
-import {ContributionChannelEffects} from "@app/deposit/contribution-channels/state/contribution-channel.effect";
+import {ContributionChannelEffects} from "@app/deposit/contribution-channels/store/contribution-channel.effect";
 import {
     ContributionChannelCategorySelect
 } from "@app/deposit/contribution-channels/components/contribution-channel-category.select";
-import {
-    ContributionChannelProcessorDrafterDialog
-} from "@app/deposit/contribution-channel-processors/components/contribution-channel-processor-drafter.dialog";
-import {
-    ContributionChannelProcessorListPage
-} from "@app/deposit/contribution-channel-processors/pages/contribution-channel-processor-list.page";
-import {
-    ContributionChannelProcessorDetailPage
-} from "@app/deposit/contribution-channel-processors/pages/contribution-channel-processor-detail.page";
-import {
-    ContributionChannelProcessorEffects
-} from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.effect";
 import {
     ContributionChannelAutocomplete
 } from "@app/deposit/contribution-channels/components/contribution-channel.autocomplete";
@@ -115,6 +103,48 @@ import {
 import {
     ContributionRejectionRecordDetailPage
 } from "@app/deposit/contribution-rejections/pages/archive/contributor-rejection-record-detail.page";
+import {
+    ContributionChannelProcessorEditorDialog
+} from "@app/deposit/contribution-channel-processors/components/contribution-channel-processor-editor.dialog";
+import {
+    ContributionChannelProcessorSidebar
+} from "@app/deposit/contribution-channel-processors/components/contribution-channel-processor.sidebar";
+import {
+    ContributionChannelProcessorInboxPage
+} from "@app/deposit/contribution-channel-processors/pages/inbox/contribution-channel-processor-inbox.page";
+import {
+    ContributionChannelProcessorWorkflowPage
+} from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-workflow.page";
+import {
+    ContributionChannelProcessorAssignedTaskPage
+} from "@app/deposit/contribution-channel-processors/pages/inbox/contribution-channel-processor-assigned-task.page";
+import {
+    ContributionChannelProcessorPooledTaskPage
+} from "@app/deposit/contribution-channel-processors/pages/inbox/contribution-channel-processor-pooled-task.page";
+import {
+    ContributionChannelProcessorArchivedRecordPage
+} from "@app/deposit/contribution-channel-processors/pages/inbox/contribution-channel-processor-archived-record.page";
+import {
+    ContributionChannelProcessorTaskStarterPage
+} from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-task-starter.page";
+import {
+    ContributionChannelProcessorPage
+} from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor.page";
+import {
+    ContributionChannelProcessorTaskPage
+} from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-task.page";
+import {
+    ContributionChannelProcessorTaskDetailPage
+} from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-task-detail.page";
+import {
+    ContributionChannelProcessorDraftPage
+} from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-draft.page";
+import {
+    ContributionChannelProcessorRecordDetailPage
+} from "@app/deposit/contribution-channel-processors/pages/archive/contribution-channel-processor-record-detail.page";
+import {
+    ContributionChannelProcessorEffects
+} from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.effect";
 
 @NgModule({
     imports: [
@@ -139,10 +169,20 @@ import {
         ContributionChannelAutocomplete,
         ContributionChannelListPage,
         ContributionChannelEditorDialog,
-        // contribution channel processor
-        ContributionChannelProcessorDrafterDialog,
-        ContributionChannelProcessorListPage,
-        ContributionChannelProcessorDetailPage,
+        // contribution verification
+        ContributionChannelProcessorEditorDialog,
+        ContributionChannelProcessorSidebar,
+        ContributionChannelProcessorInboxPage,
+        ContributionChannelProcessorWorkflowPage,
+        ContributionChannelProcessorAssignedTaskPage,
+        ContributionChannelProcessorPooledTaskPage,
+        ContributionChannelProcessorArchivedRecordPage,
+        ContributionChannelProcessorTaskStarterPage,
+        ContributionChannelProcessorPage,
+        ContributionChannelProcessorTaskPage,
+        ContributionChannelProcessorTaskDetailPage,
+        ContributionChannelProcessorDraftPage,
+        ContributionChannelProcessorRecordDetailPage,
         // contribution verification
         ContributionVerificationEditorDialog,
         ContributionVerificationSidebar,

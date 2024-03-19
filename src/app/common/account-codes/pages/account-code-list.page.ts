@@ -9,8 +9,8 @@ import {
     removeAccountCodeAction,
     saveAccountCodeAction,
     updateAccountCodeAction
-} from '@app/common/account-codes/state/account-code.action';
-import {selectAccountCodeResult} from '@app/common/account-codes/state/account-code.selector';
+} from '@app/common/account-codes/store/account-code.action';
+import {selectAccountCodeResult} from '@app/common/account-codes/store/account-code.selector';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 
