@@ -345,7 +345,7 @@ export const findReferralPaymentRecipientsErrorAction = createAction(
 
 export const addReferralPaymentRecipientAction = createAction(
     ADD_REFERRAL_PAYMENT_RECIPIENT,
-    props<{ referralPayment: ReferralPayment, recipient: ReferralPaymentRecipient }>());
+    props<{ payment: ReferralPayment, recipient: ReferralPaymentRecipient }>());
 
 export const addReferralPaymentRecipientSuccessAction = createAction(
     ADD_REFERRAL_PAYMENT_RECIPIENT_SUCCESS,
@@ -357,7 +357,7 @@ export const addReferralPaymentRecipientErrorAction = createAction(
 
 export const updateReferralPaymentRecipientAction = createAction(
     UPDATE_REFERRAL_PAYMENT_RECIPIENT,
-    props<{ referralPayment: ReferralPayment, recipient: ReferralPaymentRecipient }>());
+    props<{ payment: ReferralPayment, recipient: ReferralPaymentRecipient }>());
 
 export const updateReferralPaymentRecipientSuccessAction = createAction(
     UPDATE_REFERRAL_PAYMENT_RECIPIENT_SUCCESS,
@@ -369,7 +369,7 @@ export const updateReferralPaymentRecipientErrorAction = createAction(
 
 export const deleteReferralPaymentRecipientAction = createAction(
     DELETE_REFERRAL_PAYMENT_RECIPIENT,
-    props<{ referralPayment: ReferralPayment, recipient: ReferralPaymentRecipient }>());
+    props<{ payment: ReferralPayment, recipient: ReferralPaymentRecipient }>());
 
 export const deleteReferralPaymentRecipientSuccessAction = createAction(
     DELETE_REFERRAL_PAYMENT_RECIPIENT_SUCCESS,
@@ -383,7 +383,7 @@ export const deleteReferralPaymentRecipientErrorAction = createAction(
 
 export const findReferralPaymentRecipientTransactionsAction = createAction(
     FIND_REFERRAL_PAYMENT_TRANSACTIONS,
-    props<{ referralPayment: ReferralPayment, recipient: ReferralPaymentRecipient }>());
+    props<{ payment: ReferralPayment, recipient: ReferralPaymentRecipient }>());
 
 export const findReferralPaymentRecipientTransactionsSuccessAction = createAction(
     FIND_REFERRAL_PAYMENT_TRANSACTIONS_SUCCESS,
@@ -395,7 +395,7 @@ export const findReferralPaymentRecipientTransactionsErrorAction = createAction(
 
 export const addReferralPaymentRecipientTransactionAction = createAction(
     ADD_REFERRAL_PAYMENT_TRANSACTION,
-    props<{ referralPayment: ReferralPayment, recipient: ReferralPaymentRecipient, transaction: ReferralPaymentRecipientTransaction }>());
+    props<{ payment: ReferralPayment, recipient: ReferralPaymentRecipient, transaction: ReferralPaymentRecipientTransaction }>());
 
 export const addReferralPaymentRecipientTransactionSuccessAction = createAction(
     ADD_REFERRAL_PAYMENT_TRANSACTION_SUCCESS,
@@ -407,7 +407,7 @@ export const addReferralPaymentRecipientTransactionErrorAction = createAction(
 
 export const updateReferralPaymentRecipientTransactionAction = createAction(
     UPDATE_REFERRAL_PAYMENT_TRANSACTION,
-    props<{ referralPayment: ReferralPayment, recipient: ReferralPaymentRecipient, transaction: ReferralPaymentRecipientTransaction }>());
+    props<{ payment: ReferralPayment, recipient: ReferralPaymentRecipient, transaction: ReferralPaymentRecipientTransaction }>());
 
 export const updateReferralPaymentRecipientTransactionSuccessAction = createAction(
     UPDATE_REFERRAL_PAYMENT_TRANSACTION_SUCCESS,
@@ -419,7 +419,7 @@ export const updateReferralPaymentRecipientTransactionErrorAction = createAction
 
 export const deleteReferralPaymentRecipientTransactionAction = createAction(
     DELETE_REFERRAL_PAYMENT_TRANSACTION,
-    props<{ referralPayment: ReferralPayment, recipient: ReferralPaymentRecipient, transaction: ReferralPaymentRecipientTransaction }>());
+    props<{ payment: ReferralPayment, recipient: ReferralPaymentRecipient, transaction: ReferralPaymentRecipientTransaction }>());
 
 export const deleteReferralPaymentRecipientTransactionSuccessAction = createAction(
     DELETE_REFERRAL_PAYMENT_TRANSACTION_SUCCESS,

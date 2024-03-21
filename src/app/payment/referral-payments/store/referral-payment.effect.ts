@@ -279,7 +279,7 @@ export class ReferralPaymentEffects {
                 this.paymentService.releaseReferralPaymentTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['payment/referralPayment-tasks/assigned']);
+                            this.router.navigate(['payment/referral-payment-tasks/assigned']);
                             return releaseReferralPaymentTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -301,7 +301,7 @@ export class ReferralPaymentEffects {
             switchMap(action => this.paymentService.removeReferralPaymentTask(action.taskId, action.body)
                 .pipe(
                     map(success => {
-                        this.router.navigate(['payment/referralPayment-tasks/assigned']);
+                        this.router.navigate(['payment/referral-payment-tasks/assigned']);
                         return removeReferralPaymentTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -393,7 +393,7 @@ export class ReferralPaymentEffects {
     addReferralPaymentRecipient$ = createEffect(() =>
         this.action$.pipe(
             ofType(addReferralPaymentRecipientAction),
-            switchMap(action => this.paymentService.addReferralPaymentRecipient(action.referralPayment, action.recipient)
+            switchMap(action => this.paymentService.addReferralPaymentRecipient(action.payment, action.recipient)
                 .pipe(
                     map(success => addReferralPaymentRecipientSuccessAction(success)),
                     catchError(error => of(addReferralPaymentRecipientErrorAction(error)))
@@ -408,7 +408,7 @@ export class ReferralPaymentEffects {
     updateReferralPaymentRecipient$ = createEffect(() =>
         this.action$.pipe(
             ofType(updateReferralPaymentRecipientAction),
-            switchMap(action => this.paymentService.updateReferralPaymentRecipient(action.referralPayment, action.recipient)
+            switchMap(action => this.paymentService.updateReferralPaymentRecipient(action.payment, action.recipient)
                 .pipe(
                     map(success => updateReferralPaymentRecipientSuccessAction(success)),
                     catchError(error => of(updateReferralPaymentRecipientErrorAction(error)))
@@ -423,7 +423,7 @@ export class ReferralPaymentEffects {
     deleteReferralPaymentRecipient$ = createEffect(() =>
         this.action$.pipe(
             ofType(deleteReferralPaymentRecipientAction),
-            switchMap(action => this.paymentService.deleteReferralPaymentRecipient(action.referralPayment, action.recipient)
+            switchMap(action => this.paymentService.deleteReferralPaymentRecipient(action.payment, action.recipient)
                 .pipe(
                     map(success => deleteReferralPaymentRecipientSuccessAction(success)),
                     catchError(error => of(deleteReferralPaymentRecipientErrorAction(error)))
@@ -439,7 +439,7 @@ export class ReferralPaymentEffects {
     findReferralPaymentRecipientTransactions$ = createEffect(() =>
         this.action$.pipe(
             ofType(findReferralPaymentRecipientTransactionsAction),
-            switchMap(action => this.paymentService.findReferralPaymentRecipientTransactions(action.referralPayment, action.recipient)
+            switchMap(action => this.paymentService.findReferralPaymentRecipientTransactions(action.payment, action.recipient)
                 .pipe(
                     map((result) => findReferralPaymentRecipientTransactionsSuccessAction({transactions: result})),
                     catchError(error => of(findReferralPaymentRecipientTransactionsErrorAction(error))))),
@@ -449,7 +449,7 @@ export class ReferralPaymentEffects {
     addReferralPaymentRecipientTransaction$ = createEffect(() =>
         this.action$.pipe(
             ofType(addReferralPaymentRecipientTransactionAction),
-            switchMap(action => this.paymentService.addReferralPaymentRecipientTransaction(action.referralPayment, action.recipient, action.transaction)
+            switchMap(action => this.paymentService.addReferralPaymentRecipientTransaction(action.payment, action.recipient, action.transaction)
                 .pipe(
                     map(success => addReferralPaymentRecipientTransactionSuccessAction(success)),
                     catchError(error => of(addReferralPaymentRecipientTransactionErrorAction(error)))
@@ -464,7 +464,7 @@ export class ReferralPaymentEffects {
     updateReferralPaymentRecipientTransaction$ = createEffect(() =>
         this.action$.pipe(
             ofType(updateReferralPaymentRecipientTransactionAction),
-            switchMap(action => this.paymentService.updateReferralPaymentRecipientTransaction(action.referralPayment, action.recipient, action.transaction)
+            switchMap(action => this.paymentService.updateReferralPaymentRecipientTransaction(action.payment, action.recipient, action.transaction)
                 .pipe(
                     map(success => updateReferralPaymentRecipientTransactionSuccessAction(success)),
                     catchError(error => of(updateReferralPaymentRecipientTransactionErrorAction(error)))
@@ -479,7 +479,7 @@ export class ReferralPaymentEffects {
     deleteReferralPaymentRecipientTransaction$ = createEffect(() =>
         this.action$.pipe(
             ofType(deleteReferralPaymentRecipientTransactionAction),
-            switchMap(action => this.paymentService.deleteReferralPaymentRecipientTransaction(action.referralPayment, action.recipient, action.transaction)
+            switchMap(action => this.paymentService.deleteReferralPaymentRecipientTransaction(action.payment, action.recipient, action.transaction)
                 .pipe(
                     map(success => deleteReferralPaymentRecipientTransactionSuccessAction(success)),
                     catchError(error => of(deleteReferralPaymentRecipientTransactionErrorAction(error)))

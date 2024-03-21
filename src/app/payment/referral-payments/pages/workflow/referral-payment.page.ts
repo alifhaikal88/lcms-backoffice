@@ -131,11 +131,11 @@ export class ReferralPaymentPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
     onAddRecipient(recipient: ReferralPaymentRecipient): void {
-        this.store.dispatch(addReferralPaymentRecipientAction({referralPayment: this.referralPayment, recipient: recipient}));
+        this.store.dispatch(addReferralPaymentRecipientAction({payment: this.referralPayment, recipient: recipient}));
     }
 
     onUpdateRecipient(recipient: ReferralPaymentRecipient): void {
-        this.store.dispatch(updateReferralPaymentRecipientAction({referralPayment: this.referralPayment, recipient: recipient}));
+        this.store.dispatch(updateReferralPaymentRecipientAction({payment: this.referralPayment, recipient: recipient}));
     }
 
     onDeleteRecipient(recipient: ReferralPaymentRecipient): void {
@@ -144,7 +144,7 @@ export class ReferralPaymentPage implements OnInit, OnDestroy, AfterViewInit {
             header: 'Delete recipient',
             accept: () => {
                 this.store.dispatch(deleteReferralPaymentRecipientAction({
-                    referralPayment: this.referralPayment,
+                    payment: this.referralPayment,
                     recipient: recipient
                 }));
                 this.hideRecipientEditor();

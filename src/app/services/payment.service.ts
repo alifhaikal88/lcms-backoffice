@@ -26,6 +26,13 @@ import {
     ReferralPaymentRecipientTransaction,
 } from "@app/shared/models/referral-payment-recipient-transaction.model";
 import {Partner, PartnerResult} from "@app/shared/models/partner.model";
+import {
+    PartnerPayment, PartnerPaymentRecordSummary,
+    PartnerPaymentRecordSummaryResult, PartnerPaymentResult, PartnerPaymentTaskSummary,
+    PartnerPaymentTaskSummaryResult
+} from "@app/shared/models/partner-payment.model";
+import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task-starter.model";
+import {PartnerPaymentTransaction} from "@app/shared/models/partner-payment-transaction.model";
 
 @Injectable()
 export class PaymentService {
@@ -67,6 +74,121 @@ export class PaymentService {
     updatePartner(partner: Partner): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/partners/${partner.uuid}`;
         return this.http.put<ApplicationSuccess>(url, partner);
+    }
+
+    // =================================================================================================================
+    // PARTNER PAYMENT
+    // =================================================================================================================
+
+    findPartnerPaymentByReferenceNo(referenceNo: string): Observable<PartnerPayment> {
+        const url = `${this.ENDPOINT_API}/partner-payments/${referenceNo}`;
+        return this.http.get<PartnerPayment>(url);
+    }
+
+    findAssignedPartnerPayments(filter: string, page: number): Observable<PartnerPaymentTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/partner-payments/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<PartnerPaymentTaskSummaryResult>(url);
+    }
+
+    findPooledPartnerPayments(filter: string, page: number): Observable<PartnerPaymentTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/partner-payments/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<PartnerPaymentTaskSummaryResult>(url);
+    }
+
+    findRecordPartnerPayments(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<PartnerPaymentRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/partner-payments/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<PartnerPaymentRecordSummaryResult>(url);
+    }
+
+    findPartnerPaymentTaskByTaskId(taskId: string): Observable<PartnerPaymentTaskSummary> {
+        const url = `${this.ENDPOINT_API}/partner-payments/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<PartnerPaymentTaskSummary>(url);
+    }
+
+    findPartnerPaymentRecordByRecordId(recordId: string): Observable<PartnerPaymentRecordSummary> {
+        return this.http.get<PartnerPaymentRecordSummary>(
+            this.ENDPOINT_API + '/partner-payments/view-record/' + recordId
+        );
+    }
+
+    findPagedPartnerPayments(filter: string, page: number): Observable<PartnerPaymentResult> {
+        const url = `${this.ENDPOINT_API}/partner-payments/partner-payments?filter=${filter}&page=${page}`;
+        return this.http.get<PartnerPaymentResult>(url);
+    }
+
+    startPartnerPaymentTask(drafter: PartnerPaymentTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-payments/start-task`;
+        return this.http.post<ApplicationSuccess>(url, drafter);
+    }
+
+    completePartnerPaymentTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-payments/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releasePartnerPaymentTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-payments/release-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    claimPartnerPaymentTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-payments/claim-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    removePartnerPaymentTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-payments/remove-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, remover);
+    }
+
+    updatePartnerPayment(payment: PartnerPayment): Observable<PartnerPayment> {
+        const url = `${this.ENDPOINT_API}/partner-payments/${payment.uuid}`;
+        return this.http.put<PartnerPayment>(url, payment);
+    }
+
+    queryPartnerPaymentTask(taskId: string, task: TaskQuerier): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-payments/query/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
+    }
+
+    countAssignedPartnerPaymentTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/partner-payments/count-assigned-task`;
+        return this.http.get<number>(url);
+    }
+
+    countPooledPartnerPaymentTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/partner-payments/count-pooled-task`;
+        return this.http.get<number>(url);
+    }
+
+    // transactions
+    findPartnerPaymentTransactions(payment: PartnerPayment): Observable<PartnerPaymentTransaction[]> {
+        const url = `${this.ENDPOINT_API}/partner-payments/${payment.uuid}/partner-payment-transactions`;
+        return this.http.get<PartnerPaymentTransaction[]>(url);
+    }
+
+    addPartnerPaymentTransaction(payment: PartnerPayment, transaction: PartnerPaymentTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-payments/${payment.uuid}/partner-payment-transactions`;
+        return this.http.post<ApplicationSuccess>(url, transaction);
+    }
+
+    updatePartnerPaymentTransaction(payment: PartnerPayment, transaction: PartnerPaymentTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-payments/${payment.uuid}/partner-payment-transactions/${transaction.id}`;
+        return this.http.put<ApplicationSuccess>(url, transaction);
+    }
+
+    deletePartnerPaymentTransaction(payment: PartnerPayment, transaction: PartnerPaymentTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-payments/${payment.uuid}/partner-payment-transactions/${transaction.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
     }
 
     // =================================================================================================================

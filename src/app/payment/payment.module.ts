@@ -41,6 +41,30 @@ import {
 import {ReferralPaymentEditorDialog} from "@app/payment/referral-payments/components/referral-payment-editor.dialog";
 import {ReferralPaymentTypeSelect} from "@app/payment/referral-payments/components/referral-payment-type.select";
 import {ReferralPaymentTypePipe} from "@app/shared/pipes/referral-payment-type.pipe";
+import {PartnerPaymentEffects} from "@app/payment/partner-payments/store/partner-payment.effect";
+import {PartnerPaymentEditorDialog} from "@app/payment/partner-payments/components/partner-payment-editor.dialog";
+import {PartnerPaymentSidebar} from "@app/payment/partner-payments/components/partner-payment.sidebar";
+import {PartnerPaymentInboxPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-inbox.page";
+import {PartnerPaymentWorkflowPage} from "@app/payment/partner-payments/pages/workflow/partner-payment-workflow.page";
+import {
+    PartnerPaymentAssignedTaskPage
+} from "@app/payment/partner-payments/pages/inbox/partner-payment-assigned-task.page";
+import {PartnerPaymentPooledTaskPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-pooled-task.page";
+import {
+    PartnerPaymentArchivedRecordPage
+} from "@app/payment/partner-payments/pages/inbox/partner-payment-archived-record.page";
+import {
+    PartnerPaymentTaskStarterPage
+} from "@app/payment/partner-payments/pages/workflow/partner-payment-task-starter.page";
+import {PartnerPaymentPage} from "@app/payment/partner-payments/pages/workflow/partner-payment.page";
+import {PartnerPaymentTaskPage} from "@app/payment/partner-payments/pages/workflow/partner-payment-task.page";
+import {
+    PartnerPaymentTaskDetailPage
+} from "@app/payment/partner-payments/pages/workflow/partner-payment-task-detail.page";
+import {PartnerPaymentDraftPage} from "@app/payment/partner-payments/pages/workflow/partner-payment-draft.page";
+import {
+    PartnerPaymentRecordDetailPage
+} from "@app/payment/partner-payments/pages/archive/partner-payment-record-detail.page";
 
 @NgModule({
     imports: [
@@ -50,6 +74,7 @@ import {ReferralPaymentTypePipe} from "@app/shared/pipes/referral-payment-type.p
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
             PartnerEffects,
+            PartnerPaymentEffects,
             ReferralPaymentEffects,
             VoucherEffects,
             DisbursementEffects,
@@ -60,7 +85,21 @@ import {ReferralPaymentTypePipe} from "@app/shared/pipes/referral-payment-type.p
         PartnerListPage,
         PartnerDetailPage,
         PartnerLookup,
-        // referral
+        // partner payment
+        PartnerPaymentEditorDialog,
+        PartnerPaymentSidebar,
+        PartnerPaymentInboxPage,
+        PartnerPaymentWorkflowPage,
+        PartnerPaymentAssignedTaskPage,
+        PartnerPaymentPooledTaskPage,
+        PartnerPaymentArchivedRecordPage,
+        PartnerPaymentTaskStarterPage,
+        PartnerPaymentPage,
+        PartnerPaymentTaskPage,
+        PartnerPaymentTaskDetailPage,
+        PartnerPaymentDraftPage,
+        PartnerPaymentRecordDetailPage,
+        // referral payment
         ReferralPaymentRecipientEditorDialog,
         ReferralPaymentEditorDialog,
         ReferralPaymentTypeSelect,

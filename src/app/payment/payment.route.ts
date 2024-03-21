@@ -26,6 +26,21 @@ import {
 import {
     ReferralPaymentTaskDetailPage
 } from "@app/payment/referral-payments/pages/workflow/referral-payment-task-detail.page";
+import {PartnerPaymentInboxPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-inbox.page";
+import {
+    PartnerPaymentAssignedTaskPage
+} from "@app/payment/partner-payments/pages/inbox/partner-payment-assigned-task.page";
+import {PartnerPaymentPooledTaskPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-pooled-task.page";
+import {
+    PartnerPaymentArchivedRecordPage
+} from "@app/payment/partner-payments/pages/inbox/partner-payment-archived-record.page";
+import {PartnerPaymentWorkflowPage} from "@app/payment/partner-payments/pages/workflow/partner-payment-workflow.page";
+import {
+    PartnerPaymentTaskStarterPage
+} from "@app/payment/partner-payments/pages/workflow/partner-payment-task-starter.page";
+import {
+    PartnerPaymentTaskDetailPage
+} from "@app/payment/partner-payments/pages/workflow/partner-payment-task-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -40,8 +55,54 @@ import {
             component: PartnerDetailPage,
         },
         {
-            path: 'referrals/inbox',
-            data: {breadcrumb: 'Referral'},
+            path: 'partner-payments/inbox',
+            data: {breadcrumb: 'Partner Payment'},
+            component: PartnerPaymentInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'My Tasks'},
+                    component: PartnerPaymentAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Open Tasks'},
+                    component: PartnerPaymentPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: PartnerPaymentArchivedRecordPage,
+                },
+            ]
+
+        },
+        {
+            path: 'partner-payments/workflow',
+            data: {breadcrumb: 'Partner Payment'},
+            component: PartnerPaymentWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: PartnerPaymentTaskStarterPage,
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: PartnerPaymentTaskDetailPage,
+                },
+            ]
+
+        },
+        {
+            path: 'referral-payments/inbox',
+            data: {breadcrumb: 'Referral Payment'},
             component: ReferralPaymentInboxPage,
             children: [
                 {
@@ -68,8 +129,8 @@ import {
 
         },
         {
-            path: 'referrals/workflow',
-            data: {breadcrumb: 'Referral'},
+            path: 'referral-payments/workflow',
+            data: {breadcrumb: 'Referral Payment'},
             component: ReferralPaymentWorkflowPage,
             children: [
                 {

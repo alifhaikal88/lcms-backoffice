@@ -188,9 +188,14 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/payment/partners']
                     },
                     {
-                        label: 'Referral',
+                        label: 'Partner Payment',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/payment/referrals/inbox']
+                        routerLink: ['/payment/partner-payments/inbox']
+                    },
+                    {
+                        label: 'Referral Payment',
+                        icon: 'pi pi-fw pi-folder',
+                        routerLink: ['/payment/referral-payments/inbox']
                     },
                     {
                         label: 'Voucher',
