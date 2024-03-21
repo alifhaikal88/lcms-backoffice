@@ -17,6 +17,7 @@ import {
     ContributionChannelProcessorTransaction
 } from "@app/shared/models/contribution-channel-processor-transaction.model";
 import {
+    generateContributionChannelProcessorAction,
     processContributionChannelProcessorAction,
     recalculateContributionChannelProcessorAction,
     updateContributionChannelProcessorAction
@@ -127,6 +128,10 @@ export class ContributionChannelProcessorPage implements OnInit, OnDestroy, Afte
 
     back() {
         this.router.navigate(['deposit/contribution-channel-processors/inbox/assigned']);
+    }
+
+    generate() {
+        this.store.dispatch(generateContributionChannelProcessorAction(this.contributionChannelProcessor));
     }
 
     recalculate() {

@@ -13,26 +13,34 @@ import {DisbursementListPage} from "@app/payment/disbursements/pages/disbursemen
 import {DisbursementDetailPage} from "@app/payment/disbursements/pages/disbursement-detail.page";
 import {DisbursementGeneratorPage} from "@app/payment/disbursements/pages/disbursement-generator.page";
 import {DisbursementEffects} from "@app/payment/disbursements/store/disbursement.effect";
-import {ReferralEditorDialog} from "@app/payment/referrals/components/referral-editor.dialog";
-import {ReferralSidebar} from "@app/payment/referrals/components/referral.sidebar";
-import {ReferralInboxPage} from "@app/payment/referrals/pages/inbox/referral-inbox.page";
-import {ReferralWorkflowPage} from "@app/payment/referrals/pages/workflow/referral-workflow.page";
-import {ReferralAssignedTaskPage} from "@app/payment/referrals/pages/inbox/referral-assigned-task.page";
-import {ReferralPooledTaskPage} from "@app/payment/referrals/pages/inbox/referral-pooled-task.page";
-import {ReferralArchivedRecordPage} from "@app/payment/referrals/pages/inbox/referral-archived-record.page";
-import {ReferralTaskStarterPage} from "@app/payment/referrals/pages/workflow/referral-task-starter.page";
-import {ReferralPage} from "@app/payment/referrals/pages/workflow/referral.page";
-import {ReferralTaskPage} from "@app/payment/referrals/pages/workflow/referral-task.page";
-import {ReferralTaskDetailPage} from "@app/payment/referrals/pages/workflow/referral-task-detail.page";
-import {ReferralDraftPage} from "@app/payment/referrals/pages/workflow/referral-draft.page";
-import {ReferralCheckPage} from "@app/payment/referrals/pages/workflow/referral-check.page";
-import {ReferralRecordDetailPage} from "@app/payment/referrals/pages/archive/referral-record-detail.page";
-import {ReferralTypeSelect} from "@app/payment/referrals/components/referral-type.select";
-import {ReferralRegisterPage} from "@app/payment/referrals/pages/workflow/referral-register.page";
-import {ReferralRecipientEditorDialog} from "@app/payment/referrals/components/referral-recipient-editor.dialog";
-import {ReferralTypePipe} from "@app/shared/pipes/referral-type.pipe";
-import {ReferralEffects} from "@app/payment/referrals/store/referral.effect";
+import {ReferralPaymentInboxPage} from "@app/payment/referral-payments/pages/inbox/referral-payment-inbox.page";
+import {ReferralPaymentWorkflowPage} from "@app/payment/referral-payments/pages/workflow/referral-payment-workflow.page";
+import {ReferralPaymentAssignedTaskPage} from "@app/payment/referral-payments/pages/inbox/referral-payment-assigned-task.page";
+import {ReferralPaymentPooledTaskPage} from "@app/payment/referral-payments/pages/inbox/referral-payment-pooled-task.page";
+import {ReferralPaymentArchivedRecordPage} from "@app/payment/referral-payments/pages/inbox/referral-payment-archived-record.page";
+import {ReferralPaymentTaskStarterPage} from "@app/payment/referral-payments/pages/workflow/referral-payment-task-starter.page";
+import {ReferralPaymentPage} from "@app/payment/referral-payments/pages/workflow/referral-payment.page";
+import {ReferralPaymentTaskPage} from "@app/payment/referral-payments/pages/workflow/referral-payment-task.page";
+import {ReferralPaymentTaskDetailPage} from "@app/payment/referral-payments/pages/workflow/referral-payment-task-detail.page";
+import {ReferralPaymentDraftPage} from "@app/payment/referral-payments/pages/workflow/referral-payment-draft.page";
+import {ReferralPaymentCheckPage} from "@app/payment/referral-payments/pages/workflow/referral-payment-check.page";
+import {ReferralPaymentRecordDetailPage} from "@app/payment/referral-payments/pages/archive/referral-payment-record-detail.page";
 import {PaymentMethodPipe} from "@app/shared/pipes/payment-method.pipe";
+import {PartnerEffects} from "@app/payment/partners/store/partner.effect";
+import {PartnerListPage} from "@app/payment/partners/pages/partner-list.page";
+import {PartnerDetailPage} from "@app/payment/partners/pages/partner-detail.page";
+import {PartnerLookup} from "@app/payment/partners/components/partner.lookup";
+import {ReferralPaymentEffects} from "@app/payment/referral-payments/store/referral-payment.effect";
+import {
+    ReferralPaymentRegisterPage
+} from "@app/payment/referral-payments/pages/workflow/referral-payment-register.page";
+import {ReferralPaymentSidebar} from "@app/payment/referral-payments/components/referral-payment.sidebar";
+import {
+    ReferralPaymentRecipientEditorDialog
+} from "@app/payment/referral-payments/components/referral-payment-recipient-editor.dialog";
+import {ReferralPaymentEditorDialog} from "@app/payment/referral-payments/components/referral-payment-editor.dialog";
+import {ReferralPaymentTypeSelect} from "@app/payment/referral-payments/components/referral-payment-type.select";
+import {ReferralPaymentTypePipe} from "@app/shared/pipes/referral-payment-type.pipe";
 
 @NgModule({
     imports: [
@@ -41,32 +49,35 @@ import {PaymentMethodPipe} from "@app/shared/pipes/payment-method.pipe";
         PaymentRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
-            ReferralEffects,
+            PartnerEffects,
+            ReferralPaymentEffects,
             VoucherEffects,
             DisbursementEffects,
         ]),
     ],
     declarations: [
+        // partners
+        PartnerListPage,
+        PartnerDetailPage,
+        PartnerLookup,
         // referral
-        // dividend calculation
-        ReferralRecipientEditorDialog,
-        ReferralEditorDialog,
-        ReferralTypeSelect,
-        ReferralSidebar,
-        ReferralInboxPage,
-        ReferralWorkflowPage,
-        ReferralAssignedTaskPage,
-        ReferralPooledTaskPage,
-        ReferralArchivedRecordPage,
-        ReferralTaskStarterPage,
-        ReferralPage,
-        ReferralTaskPage,
-        ReferralTaskDetailPage,
-        ReferralDraftPage,
-        ReferralRegisterPage,
-        ReferralCheckPage,
-        ReferralRecordDetailPage,
-
+        ReferralPaymentRecipientEditorDialog,
+        ReferralPaymentEditorDialog,
+        ReferralPaymentTypeSelect,
+        ReferralPaymentSidebar,
+        ReferralPaymentInboxPage,
+        ReferralPaymentWorkflowPage,
+        ReferralPaymentAssignedTaskPage,
+        ReferralPaymentPooledTaskPage,
+        ReferralPaymentArchivedRecordPage,
+        ReferralPaymentTaskStarterPage,
+        ReferralPaymentPage,
+        ReferralPaymentTaskPage,
+        ReferralPaymentTaskDetailPage,
+        ReferralPaymentDraftPage,
+        ReferralPaymentRegisterPage,
+        ReferralPaymentCheckPage,
+        ReferralPaymentRecordDetailPage,
         // voucher
         VoucherListPage,
         VoucherDetailPage,
@@ -78,7 +89,7 @@ import {PaymentMethodPipe} from "@app/shared/pipes/payment-method.pipe";
     exports: [],
     providers: [
         PaymentMethodPipe,
-        ReferralTypePipe,
+        ReferralPaymentTypePipe,
         PaymentService
     ]
 })

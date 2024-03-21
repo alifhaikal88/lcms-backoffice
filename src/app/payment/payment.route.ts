@@ -5,20 +5,44 @@ import {VoucherDetailPage} from "@app/payment/vouchers/pages/voucher-detail.page
 import {DisbursementGeneratorPage} from "@app/payment/disbursements/pages/disbursement-generator.page";
 import {DisbursementDetailPage} from "@app/payment/disbursements/pages/disbursement-detail.page";
 import {DisbursementListPage} from "@app/payment/disbursements/pages/disbursement-list.page";
-import {ReferralInboxPage} from "@app/payment/referrals/pages/inbox/referral-inbox.page";
-import {ReferralAssignedTaskPage} from "@app/payment/referrals/pages/inbox/referral-assigned-task.page";
-import {ReferralPooledTaskPage} from "@app/payment/referrals/pages/inbox/referral-pooled-task.page";
-import {ReferralArchivedRecordPage} from "@app/payment/referrals/pages/inbox/referral-archived-record.page";
-import {ReferralWorkflowPage} from "@app/payment/referrals/pages/workflow/referral-workflow.page";
-import {ReferralTaskStarterPage} from "@app/payment/referrals/pages/workflow/referral-task-starter.page";
-import {ReferralTaskDetailPage} from "@app/payment/referrals/pages/workflow/referral-task-detail.page";
+import {PartnerListPage} from "@app/payment/partners/pages/partner-list.page";
+import {PartnerDetailPage} from "@app/payment/partners/pages/partner-detail.page";
+import {ReferralPaymentInboxPage} from "@app/payment/referral-payments/pages/inbox/referral-payment-inbox.page";
+import {
+    ReferralPaymentAssignedTaskPage
+} from "@app/payment/referral-payments/pages/inbox/referral-payment-assigned-task.page";
+import {
+    ReferralPaymentPooledTaskPage
+} from "@app/payment/referral-payments/pages/inbox/referral-payment-pooled-task.page";
+import {
+    ReferralPaymentArchivedRecordPage
+} from "@app/payment/referral-payments/pages/inbox/referral-payment-archived-record.page";
+import {
+    ReferralPaymentWorkflowPage
+} from "@app/payment/referral-payments/pages/workflow/referral-payment-workflow.page";
+import {
+    ReferralPaymentTaskStarterPage
+} from "@app/payment/referral-payments/pages/workflow/referral-payment-task-starter.page";
+import {
+    ReferralPaymentTaskDetailPage
+} from "@app/payment/referral-payments/pages/workflow/referral-payment-task-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
         {
+            path: 'partners',
+            data: {breadcrumb: 'Partners'},
+            component: PartnerListPage,
+        },
+        {
+            path: 'partners/:uuid',
+            data: {breadcrumb: 'Partner Detail'},
+            component: PartnerDetailPage,
+        },
+        {
             path: 'referrals/inbox',
             data: {breadcrumb: 'Referral'},
-            component: ReferralInboxPage,
+            component: ReferralPaymentInboxPage,
             children: [
                 {
                     path: '',
@@ -28,17 +52,17 @@ import {ReferralTaskDetailPage} from "@app/payment/referrals/pages/workflow/refe
                 {
                     path: 'assigned',
                     data: {breadcrumb: 'My Tasks'},
-                    component: ReferralAssignedTaskPage,
+                    component: ReferralPaymentAssignedTaskPage,
                 },
                 {
                     path: 'pooled',
                     data: {breadcrumb: 'Open Tasks'},
-                    component: ReferralPooledTaskPage,
+                    component: ReferralPaymentPooledTaskPage,
                 },
                 {
                     path: 'archived',
                     data: {breadcrumb: 'Archived Tasks'},
-                    component: ReferralArchivedRecordPage,
+                    component: ReferralPaymentArchivedRecordPage,
                 },
             ]
 
@@ -46,17 +70,17 @@ import {ReferralTaskDetailPage} from "@app/payment/referrals/pages/workflow/refe
         {
             path: 'referrals/workflow',
             data: {breadcrumb: 'Referral'},
-            component: ReferralWorkflowPage,
+            component: ReferralPaymentWorkflowPage,
             children: [
                 {
                     path: 'new',
                     data: {breadcrumb: 'Start Task'},
-                    component: ReferralTaskStarterPage,
+                    component: ReferralPaymentTaskStarterPage,
                 },
                 {
                     path: 'task/:taskId',
                     data: {breadcrumb: 'Task Detail'},
-                    component: ReferralTaskDetailPage,
+                    component: ReferralPaymentTaskDetailPage,
                 },
             ]
 

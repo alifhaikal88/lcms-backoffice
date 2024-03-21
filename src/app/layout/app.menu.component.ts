@@ -71,7 +71,7 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'Penerimaan Caruman',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/deposit/contribution-channel-processors']
+                        routerLink: ['/deposit/contribution-channel-processors/inbox']
                     },
                     {
                         label: 'Pengesahan Caruman',
@@ -183,6 +183,11 @@ export class AppMenuComponent implements OnInit {
                 icon: 'pi pi-fw pi-check-square',
                 items: [
                     {
+                        label: 'Partners',
+                        icon: 'pi pi-fw pi-folder',
+                        routerLink: ['/payment/partners']
+                    },
+                    {
                         label: 'Referral',
                         icon: 'pi pi-fw pi-folder',
                         routerLink: ['/payment/referrals/inbox']
@@ -284,6 +289,11 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/common/account-codes']
                     },
                     {
+                        label: 'Withdrawal Configurations',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/withdrawal/withdrawal-configurations']
+                    },
+                    {
                         label: 'Withdrawal Checklist',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/withdrawal/withdrawal-checklists']
@@ -294,7 +304,7 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/withdrawal/programs']
                     },
                     {
-                        label: 'Program',
+                        label: 'Eligibility Codes',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/withdrawal/eligibility-codes']
                     },
@@ -390,19 +400,14 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['identity/groups']
                     },
                     {
-                        label: 'Staffs',
+                        label: 'User Onboarding',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['identity/staffs']
+                        routerLink: ['identity/user-onboardings/inbox']
                     },
                     {
-                        label: 'Permission',
+                        label: 'User Transfer',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['system/granted-modules']
-                    },
-                    {
-                        label: 'User Applications',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['identity/user-applications/inbox']
+                        routerLink: ['identity/user-transfers/inbox']
                     }
                 ]
             },

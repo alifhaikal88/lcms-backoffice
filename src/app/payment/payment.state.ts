@@ -5,8 +5,10 @@ import {VoucherState} from "@app/payment/vouchers/store/voucher.state";
 import {voucherReducer} from "@app/payment/vouchers/store/voucher.reducer";
 import {disbursementReducer} from "@app/payment/disbursements/store/disbursement.reducer";
 import {DisbursementState} from "@app/payment/disbursements/store/disbursement.state";
-import {ReferralState} from "@app/payment/referrals/store/referral.state";
-import {referralReducer} from "@app/payment/referrals/store/referral.reducer";
+import {ReferralPaymentState} from "@app/payment/referral-payments/store/referral-payment.state";
+import {PartnerState} from "@app/payment/partners/store/partner.state";
+import {partnerReducer} from "@app/payment/partners/store/partner.reducer";
+import {referralPaymentReducer} from "@app/payment/referral-payments/store/referral-payment.reducer";
 
 export const FEATURE_NAME = 'payment';
 export const selectPaymentModuleState = createFeatureSelector<PaymentModuleState>(
@@ -14,13 +16,15 @@ export const selectPaymentModuleState = createFeatureSelector<PaymentModuleState
 );
 
 export interface PaymentModuleState {
-    referralState: ReferralState,
-    disbursementState: DisbursementState
-    voucherState: VoucherState
+    partnerState: PartnerState;
+    referralPaymentState: ReferralPaymentState;
+    disbursementState: DisbursementState;
+    voucherState: VoucherState;
 }
 
 export const reducers: ActionReducerMap<PaymentModuleState> = {
-    referralState: referralReducer,
+    partnerState: partnerReducer,
+    referralPaymentState: referralPaymentReducer,
     disbursementState: disbursementReducer,
     voucherState: voucherReducer,
 };

@@ -21,10 +21,10 @@
                 </ng-template>
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="col-1 text-left">Code</th>
-                        <th class="col-1 text-left">Legacy</th>
-                        <th class="col-4 text-left">Account Code</th>
-                        <th class="col-6 text-left">Description</th>
+                        <th class="col-2 text-left">Code</th>
+                        <th class="col-2 text-left">Type</th>
+                        <th class="col-2 text-left">Account Code</th>
+                        <th class="col-4 text-left">Description</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
                 </ng-template>
@@ -34,7 +34,7 @@
                             {{ rowData?.code }}
                         </td>
                         <td class="text-left">
-                            {{ rowData?.legacyCode }}
+                            {{ rowData?.contributionType }}
                         </td>
                         <td class="text-left">
                             {{ rowData?.accountCode?.code }} - {{ rowData?.accountCode?.description }}

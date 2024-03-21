@@ -114,7 +114,7 @@ import {ContributionRevisionTypePipe} from "@app/shared/pipes/contribution-revis
 import {ConvertToKilobytePipe} from "@app/shared/pipes/convert-to-kilobyte.pipe";
 import {WithdrawalSourcePipe} from "@app/shared/pipes/withdrawal-source.pipe";
 import {ContributorAccountAllocationPipe} from "@app/shared/pipes/contributor-account-allocation.pipe";
-import {ReferralTypePipe} from "@app/shared/pipes/referral-type.pipe";
+import {ReferralPaymentTypePipe} from "@app/shared/pipes/referral-payment-type.pipe";
 import {PaymentMethodPipe} from "@app/shared/pipes/payment-method.pipe";
 import {PaymentMethodSelect} from "@app/shared/components/payment-method.select";
 import {WithdrawalReasonPipe} from "@app/shared/pipes/withdrawal-reason.pipe";
@@ -241,7 +241,7 @@ const CUSTOM_PIPES: Pipe[] = [
     BusinessDayTypePipePipe,
     WithdrawalSourcePipe,
     WithdrawalReasonPipe,
-    ReferralTypePipe,
+    ReferralPaymentTypePipe,
     EventTypePipe,
     ConvertToKilobytePipe,
 ];
