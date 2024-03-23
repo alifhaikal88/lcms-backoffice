@@ -14,6 +14,8 @@ import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {DividendCalculationTaskStarter} from "@app/shared/models/dividend-calculation-task-starter.model";
 import {DividendCalculationOption} from "@app/shared/models/dividend-calculation-option.model";
+import {DividendCalculationCandidate} from "@app/shared/models/dividend-calculation-candidate.model";
+import {DividendCalculationCandidateSummary} from "@app/shared/models/dividend-calculation-candidate-summary.model";
 
 export const FIND_ASSIGNED_DIVIDEND_CALCULATIONS = '[DividendCalculation] Find Assigned DividendCalculations';
 export const FIND_ASSIGNED_DIVIDEND_CALCULATIONS_SUCCESS = '[DividendCalculation] Find Assigned DividendCalculations Success';
@@ -78,6 +80,16 @@ export const NEW_DIVIDEND_CALCULATION_TASK = '[DividendCalculation] New Dividend
 export const RELOAD_DIVIDEND_CALCULATION_PAGE = '[DividendCalculation] Reload DividendCalculation page';
 export const LOAD_DIVIDEND_CALCULATION = '[DividendCalculation] Load DividendCalculation';
 export const RESET_DIVIDEND_CALCULATION = '[DividendCalculation] Reset DividendCalculation';
+
+// candidate
+export const FIND_DIVIDEND_CALCULATION_CANDIDATES = '[DividendCalculation] Find DividendCalculation Candidate';
+export const FIND_DIVIDEND_CALCULATION_CANDIDATES_SUCCESS = '[DividendCalculation] Find DividendCalculation Candidate  Success';
+export const FIND_DIVIDEND_CALCULATION_CANDIDATES_ERROR = '[DividendCalculation] Find DividendCalculation Candidate  Error';
+
+// candidate
+export const FIND_DIVIDEND_CALCULATION_CANDIDATE_SUMMARIES = '[DividendCalculation] Find DividendCalculation Candidate Summary';
+export const FIND_DIVIDEND_CALCULATION_CANDIDATE_SUMMARIES_SUCCESS = '[DividendCalculation] Find DividendCalculation Candidate Summary Success';
+export const FIND_DIVIDEND_CALCULATION_CANDIDATE_SUMMARIES_ERROR = '[DividendCalculation] Find DividendCalculation Candidate Summary Error';
 
 // option
 export const FIND_DIVIDEND_CALCULATION_OPTIONS = '[DividendCalculation] Find DividendCalculation Option';
@@ -314,6 +326,33 @@ export const loadDividendCalculationAction = createAction(
 
 export const resetDividendCalculationAction = createAction(
     RESET_DIVIDEND_CALCULATION);
+
+
+//  candidate
+export const findDividendCalculationCandidatesAction = createAction(
+    FIND_DIVIDEND_CALCULATION_CANDIDATES,
+    props<DividendCalculation>());
+
+export const findDividendCalculationCandidatesSuccessAction = createAction(
+    FIND_DIVIDEND_CALCULATION_CANDIDATES_SUCCESS,
+    props<{ candidates: DividendCalculationCandidate[] }>());
+
+export const findDividendCalculationCandidatesErrorAction = createAction(
+    FIND_DIVIDEND_CALCULATION_CANDIDATES_ERROR,
+    props<ApplicationError>());
+
+//  candidate summaries
+export const findDividendCalculationCandidateSummariesAction = createAction(
+    FIND_DIVIDEND_CALCULATION_CANDIDATE_SUMMARIES,
+    props<DividendCalculation>());
+
+export const findDividendCalculationCandidateSummariesSuccessAction = createAction(
+    FIND_DIVIDEND_CALCULATION_CANDIDATE_SUMMARIES_SUCCESS,
+    props<{ summaries: DividendCalculationCandidateSummary[] }>());
+
+export const findDividendCalculationCandidateSummariesErrorAction = createAction(
+    FIND_DIVIDEND_CALCULATION_CANDIDATE_SUMMARIES_ERROR,
+    props<ApplicationError>());
 
 //  option
 

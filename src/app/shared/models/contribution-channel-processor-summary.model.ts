@@ -1,7 +1,7 @@
 import {MetaObject} from "@app/shared/models/meta-object.model";
 
 export interface ContributionChannelProcessorSummary extends MetaObject {
-    position: string;
+    scheme: string;
     extension: string;
     totalEmployeeAmount: number;
     totalEmployerAmount: number;
@@ -14,7 +14,7 @@ export interface ContributionChannelProcessorSummaryResult {
 }
 
 export const initContributionChannelProcessorSummary: ContributionChannelProcessorSummary = {
-    extension: "", position: "", totalEmployeeAmount: 0, totalEmployerAmount: 0
+    extension: "", scheme: "", totalEmployeeAmount: 0, totalEmployerAmount: 0
 
 };
 

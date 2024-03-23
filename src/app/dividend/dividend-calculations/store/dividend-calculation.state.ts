@@ -14,6 +14,14 @@ import {
     DividendCalculationOption,
     initDividendCalculationOptions
 } from "@app/shared/models/dividend-calculation-option.model";
+import {
+    DividendCalculationCandidate,
+    initDividendCalculationCandidates
+} from "@app/shared/models/dividend-calculation-candidate.model";
+import {
+    DividendCalculationCandidateSummary,
+    initDividendCalculationCandidateSummaries
+} from "@app/shared/models/dividend-calculation-candidate-summary.model";
 
 export interface DividendCalculationState {
     dividendCalculationTaskResult: DividendCalculationTaskSummaryResult;
@@ -23,6 +31,8 @@ export interface DividendCalculationState {
     dividendCalculation: DividendCalculation;
     dividendCalculationAssignedTaskCount: number;
     dividendCalculationPooledTaskCount: number;
+    dividendCalculationCandidates: DividendCalculationCandidate[];
+    dividendCalculationCandidateSummaries: DividendCalculationCandidateSummary[];
     dividendCalculationOptions: DividendCalculationOption[];
 }
 
@@ -34,5 +44,7 @@ export const initState: DividendCalculationState = {
     dividendCalculation: initDividendCalculation,
     dividendCalculationAssignedTaskCount: 0,
     dividendCalculationPooledTaskCount: 0,
-    dividendCalculationOptions:initDividendCalculationOptions,
+    dividendCalculationCandidates: initDividendCalculationCandidates,
+    dividendCalculationCandidateSummaries: initDividendCalculationCandidateSummaries,
+    dividendCalculationOptions: initDividendCalculationOptions,
 };

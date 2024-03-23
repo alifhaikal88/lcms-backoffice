@@ -27,8 +27,12 @@
             <p-divider></p-divider>
             <div class="formgrid grid">
                 <div class="field col-4">
+                    <label class="text-gray-500">Declared Date</label>
+                    <p>{{ dividendCalculationTask.document.declaredDate | date:'yyyy-MM-dd' }}</p>
+                </div>
+                <div class="field col-4">
                     <label class="text-gray-500">Year</label>
-
+                    <p>{{ dividendCalculationTask.document.year.code }}</p>
                 </div>
             </div>
         </div>
@@ -36,6 +40,45 @@
 
     <div class="col-12">
         <p-tabView>
+            <p-tabPanel header="Candidates">
+                <p-table
+                    [value]="(dividendCalculationCandidateSummaries$|async) || []"
+                    dataKey="id">
+                    <ng-template pTemplate="caption">
+                        <div class="flex align-items-center justify-content-between">
+                            <h5>Candidates</h5>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-6 text-left">Scheme</th>
+                            <th class="col-3 text-left">Extension</th>
+                            <th class="col-3 text-right">Count</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body">
+                        <tr>
+                            <td class="text-left">
+                                {{ rowData?.scheme }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.extension }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.totalCount }}
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </p-tabPanel>
+
             <p-tabPanel header="Options">
                 <p-table
                     [value]="(dividendCalculationOptions$|async) || []"

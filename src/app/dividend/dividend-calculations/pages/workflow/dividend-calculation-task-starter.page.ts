@@ -20,6 +20,7 @@ export class DividendCalculationTaskStarterPage implements OnInit {
                 public fb: FormBuilder,
                 public store: Store<AppState>) {
         this.editorForm = this.fb.group({
+            declaredDate: [null, Validators.required],
             year: [null, Validators.required],
         });
 

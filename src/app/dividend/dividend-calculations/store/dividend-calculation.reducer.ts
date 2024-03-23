@@ -5,6 +5,8 @@ import {
     countPooledDividendCalculationSuccessAction,
     findAssignedDividendCalculationsSuccessAction,
     findDividendCalculationByReferenceNoSuccessAction,
+    findDividendCalculationCandidatesSuccessAction,
+    findDividendCalculationCandidateSummariesSuccessAction,
     findDividendCalculationOptionsSuccessAction,
     findDividendCalculationTaskByTaskIdSuccessAction,
     findPagedDividendCalculationsSuccessAction,
@@ -50,6 +52,12 @@ const reducer = createReducer(
     }),
     on(findDividendCalculationByReferenceNoSuccessAction, (state, result) => {
         return {...state, dividendCalculation: result};
+    }),
+    on(findDividendCalculationCandidatesSuccessAction, (state, {candidates}) => {
+        return {...state, dividendCalculationCandidates: candidates};
+    }),
+    on(findDividendCalculationCandidateSummariesSuccessAction, (state, {summaries}) => {
+        return {...state, dividendCalculationCandidateSummaries: summaries};
     }),
     on(findDividendCalculationOptionsSuccessAction, (state, {options}) => {
         return {...state, dividendCalculationOptions: options};

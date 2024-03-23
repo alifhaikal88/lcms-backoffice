@@ -4,15 +4,13 @@ import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
 import {BusinessMonth} from "@app/shared/models/business-month.model";
 import {BusinessYear} from "@app/shared/models/business-year.model";
+import {DividendCalculationStatus} from "@app/shared/models/dividend-calculation-status.enum";
 
 export interface DividendCalculation extends FlowObject {
-    totalBalance:number;
-    totalDeposit:number;
-    totalWithdrawal:number;
-    closingMonth: BusinessMonth;
-    closingYear: BusinessYear;
-    openingMonth: BusinessMonth;
-    openingYear: BusinessYear;
+    totalDividendAmount:number;
+    declaredDate: Date;
+    year: BusinessYear;
+    calculationStatus:DividendCalculationStatus;
 }
 
 export interface DividendCalculationResult {
@@ -69,15 +67,12 @@ export const initDividendCalculationRecordResult: DividendCalculationRecordSumma
 };
 
 export const initDividendCalculation: DividendCalculation = {
+    calculationStatus: undefined,
+    declaredDate: undefined, totalDividendAmount: 0, year: undefined,
     uuid: "",
-    totalBalance: 0, totalDeposit: 0, totalWithdrawal: 0,
-    closingMonth: undefined,
-    closingYear: undefined,
     description: "",
     flowData: undefined,
     flowState: undefined,
-    openingMonth: undefined,
-    openingYear: undefined,
     referenceNo: "",
     sourceNo: ""
 };

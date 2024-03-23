@@ -1,6 +1,7 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {DividendCalculationPage} from '@app/dividend/dividend-calculations/pages/workflow/dividend-calculation.page';
 import {
+    findDividendCalculationCandidateSummariesAction,
     findDividendCalculationOptionsAction
 } from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
 import {ContextMenu} from 'primeng/contextmenu';
@@ -18,6 +19,7 @@ export class DividendCalculationDraftPage extends DividendCalculationPage implem
             console.log(this.dividendCalculation);
             this.dividendCalculation = journal;
             if (this.dividendCalculation && this.dividendCalculation.referenceNo) {
+                this.store.dispatch(findDividendCalculationCandidateSummariesAction(this.dividendCalculation));
                 this.store.dispatch(findDividendCalculationOptionsAction(this.dividendCalculation));
                 this.initializeActionMenu();
                 this.initializePrintMenu();

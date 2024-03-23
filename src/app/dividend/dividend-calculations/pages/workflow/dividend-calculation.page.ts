@@ -16,10 +16,12 @@ import {
 } from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
 import {DividendCalculationOption} from "@app/shared/models/dividend-calculation-option.model";
 import {
-    selectDividendCalculation,
+    selectDividendCalculation, selectDividendCalculationCandidateSummaries,
     selectDividendCalculationOptions
 } from "@app/dividend/dividend-calculations/store/dividend-calculation.selector";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
+import {DividendCalculationCandidate} from "@app/shared/models/dividend-calculation-candidate.model";
+import {DividendCalculationCandidateSummary} from "@app/shared/models/dividend-calculation-candidate-summary.model";
 
 @UntilDestroy()
 @Component({
@@ -32,6 +34,7 @@ export class DividendCalculationPage implements OnInit, OnDestroy, AfterViewInit
     totalAmount = 0;
     dividendCalculation$!: Observable<DividendCalculation>;
     dividendCalculation: DividendCalculation | null;
+    dividendCalculationCandidateSummaries$!: Observable<DividendCalculationCandidateSummary[]>;
     dividendCalculationOptions$!: Observable<DividendCalculationOption[]>;
     displayEditorDialog = false;
     displayAboutDialog = false;
@@ -50,6 +53,7 @@ export class DividendCalculationPage implements OnInit, OnDestroy, AfterViewInit
                 public router: Router) {
         this.dividendCalculation = null;
         this.dividendCalculation$ = this.store.pipe(select(selectDividendCalculation));
+        this.dividendCalculationCandidateSummaries$ = this.store.pipe(select(selectDividendCalculationCandidateSummaries));
         this.dividendCalculationOptions$ = this.store.pipe(select(selectDividendCalculationOptions));
     }
 

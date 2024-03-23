@@ -17,6 +17,10 @@ import {
 } from "@app/shared/models/dividend-calculation.model";
 import {DividendCalculationTaskStarter} from "@app/shared/models/dividend-calculation-task-starter.model";
 import {DividendCalculationOption} from "@app/shared/models/dividend-calculation-option.model";
+import {DividendCalculationCandidate} from "@app/shared/models/dividend-calculation-candidate.model";
+import {
+    DividendCalculationCandidateSummary
+} from "@app/shared/models/dividend-calculation-candidate-summary.model";
 
 @Injectable()
 export class DividendService {
@@ -118,6 +122,18 @@ export class DividendService {
     countPooledDividendCalculationTask(): Observable<number> {
         const url = `${this.ENDPOINT_API}/dividend-calculations/count-pooled-task`;
         return this.http.get<number>(url);
+    }
+
+    // candidates
+    findDividendCalculationCandidates(calculation: DividendCalculation): Observable<DividendCalculationCandidate[]> {
+        const url = `${this.ENDPOINT_API}/dividend-calculations/${calculation.uuid}/dividend-calculation-candidates`;
+        return this.http.get<DividendCalculationCandidate[]>(url);
+    }
+
+    // candidate summary
+    findDividendCalculationCandidateSummaries(calculation: DividendCalculation): Observable<DividendCalculationCandidateSummary[]> {
+        const url = `${this.ENDPOINT_API}/dividend-calculations/${calculation.uuid}/dividend-calculation-candidate-summaries`;
+        return this.http.get<DividendCalculationCandidateSummary[]>(url);
     }
 
     // options

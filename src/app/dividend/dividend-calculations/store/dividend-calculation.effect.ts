@@ -31,6 +31,11 @@ import {
     findDividendCalculationByReferenceNoAction,
     findDividendCalculationByReferenceNoErrorAction,
     findDividendCalculationByReferenceNoSuccessAction,
+    findDividendCalculationCandidatesAction,
+    findDividendCalculationCandidatesErrorAction,
+    findDividendCalculationCandidatesSuccessAction,
+    findDividendCalculationCandidateSummariesAction, findDividendCalculationCandidateSummariesErrorAction,
+    findDividendCalculationCandidateSummariesSuccessAction,
     findDividendCalculationOptionsAction,
     findDividendCalculationOptionsErrorAction,
     findDividendCalculationOptionsSuccessAction,
@@ -365,6 +370,27 @@ export class DividendCalculationEffects {
                 )
         )
     ));
+
+    // candidates
+    findDividendCalculationCandidates$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findDividendCalculationCandidatesAction),
+            switchMap(calculation => this.dividendService.findDividendCalculationCandidates(calculation)
+                .pipe(
+                    map((result) => findDividendCalculationCandidatesSuccessAction({candidates: result})),
+                    catchError(error => of(findDividendCalculationCandidatesErrorAction(error))))),
+        ));
+
+    // candidate summaries
+    findDividendCalculationCandidateSummaries$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findDividendCalculationCandidateSummariesAction),
+            switchMap(calculation => this.dividendService.findDividendCalculationCandidateSummaries(calculation)
+                .pipe(
+                    map((result) => findDividendCalculationCandidateSummariesSuccessAction({summaries: result})),
+                    catchError(error => of(findDividendCalculationCandidateSummariesErrorAction(error))))),
+        ));
+
 
     // options
     findDividendCalculationOptions$ = createEffect(() =>
