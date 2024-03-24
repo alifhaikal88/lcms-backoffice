@@ -91,11 +91,6 @@ export class AppMenuComponent implements OnInit {
                 icon: 'pi pi-fw pi-file',
                 items: [
                     {
-                        label: 'Pelarasan',
-                        icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/withdrawal-amendments/inbox']
-                    },
-                    {
                         label: 'Perumahan',
                         icon: 'pi pi-fw pi-folder',
                         routerLink: ['/withdrawal/housing-withdrawals/inbox']
@@ -118,47 +113,12 @@ export class AppMenuComponent implements OnInit {
                     {
                         label: 'Berhenti',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/contributors']
+                        routerLink: ['/withdrawal/eos-withdrawals/inbox']
                     },
                     {
-                        label: 'Tamat Perkhidmatan(Pencarum)',
+                        label: 'Dormant',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/contributors']
-                    },
-                    {
-                        label: 'Tamat Perkhidmatan(Waris)',
-                        icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/contributors']
-                    },
-                    {
-                        label: 'SAVe',
-                        icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/contributors']
-                    },
-                    {
-                        label: 'Baki SAVe',
-                        icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/contributors']
-                    },
-                    {
-                        label: 'Flexi',
-                        icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/contributors']
-                    },
-                    {
-                        label: 'Baki Flexi',
-                        icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/contributors']
-                    },
-                    {
-                        label: 'DND',
-                        icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/contributors']
-                    },
-                    {
-                        label: '50 Tahun',
-                        icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/contributors']
+                        routerLink: ['/withdrawal/dormant-withdrawals/inbox']
                     },
                     {
                         label: 'Sukarela',
@@ -166,14 +126,14 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/withdrawal/contributors']
                     },
                     {
-                        label: 'Pembatalan',
+                        label: 'Pelarasan',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/contributors']
+                        routerLink: ['/withdrawal/withdrawal-amendments/inbox']
                     },
                     {
-                        label: 'Withdrawal Refund',
+                        label: 'Pembatalan',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/contributors']
+                        routerLink: ['/withdrawal/withdrawal-cancellations/inbox']
                     },
                 ]
             },

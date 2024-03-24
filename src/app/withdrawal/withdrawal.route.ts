@@ -112,6 +112,63 @@ import {
 import {
     WithdrawalAmendmentTaskDetailPage
 } from "@app/withdrawal/withdrawal-amendments/pages/workflow/withdrawal-amendment-task-detail.page";
+import {
+    WithdrawalCancellationInboxPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/inbox/withdrawal-cancellation-inbox.page";
+import {
+    WithdrawalCancellationAssignedTaskPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/inbox/withdrawal-cancellation-assigned-task.page";
+import {
+    WithdrawalCancellationPooledTaskPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/inbox/withdrawal-cancellation-pooled-task.page";
+import {
+    WithdrawalCancellationArchivedRecordPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/inbox/withdrawal-cancellation-archived-record.page";
+import {
+    WithdrawalCancellationWorkflowPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/workflow/withdrawal-cancellation-workflow.page";
+import {
+    WithdrawalCancellationTaskStarterPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/workflow/withdrawal-cancellation-task-starter.page";
+import {
+    WithdrawalCancellationTaskDetailPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/workflow/withdrawal-cancellation-task-detail.page";
+import {EosWithdrawalInboxPage} from "@app/withdrawal/eos-withdrawals/pages/inbox/eos-withdrawal-inbox.page";
+import {
+    EosWithdrawalAssignedTaskPage
+} from "@app/withdrawal/eos-withdrawals/pages/inbox/eos-withdrawal-assigned-task.page";
+import {EosWithdrawalPooledTaskPage} from "@app/withdrawal/eos-withdrawals/pages/inbox/eos-withdrawal-pooled-task.page";
+import {
+    EosWithdrawalArchivedRecordPage
+} from "@app/withdrawal/eos-withdrawals/pages/inbox/eos-withdrawal-archived-record.page";
+import {EosWithdrawalWorkflowPage} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-workflow.page";
+import {
+    EosWithdrawalTaskStarterPage
+} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-task-starter.page";
+import {
+    EosWithdrawalTaskDetailPage
+} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-task-detail.page";
+import {
+    DormantWithdrawalInboxPage
+} from "@app/withdrawal/dormant-withdrawals/pages/inbox/dormant-withdrawal-inbox.page";
+import {
+    DormantWithdrawalAssignedTaskPage
+} from "@app/withdrawal/dormant-withdrawals/pages/inbox/dormant-withdrawal-assigned-task.page";
+import {
+    DormantWithdrawalPooledTaskPage
+} from "@app/withdrawal/dormant-withdrawals/pages/inbox/dormant-withdrawal-pooled-task.page";
+import {
+    DormantWithdrawalArchivedRecordPage
+} from "@app/withdrawal/dormant-withdrawals/pages/inbox/dormant-withdrawal-archived-record.page";
+import {
+    DormantWithdrawalWorkflowPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-workflow.page";
+import {
+    DormantWithdrawalTaskStarterPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-task-starter.page";
+import {
+    DormantWithdrawalTaskDetailPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-task-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -324,6 +381,96 @@ import {
             ]
         },
         {
+            path: 'eos-withdrawals/inbox',
+            data: {breadcrumb: 'Eos Withdrawals'},
+            component: EosWithdrawalInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'My Tasks'},
+                    component: EosWithdrawalAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Open Tasks'},
+                    component: EosWithdrawalPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: EosWithdrawalArchivedRecordPage,
+                },
+            ]
+        },
+        {
+            path: 'eos-withdrawals/workflow',
+            data: {breadcrumb: 'Eos Withdrawals'},
+            component: EosWithdrawalWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: EosWithdrawalTaskStarterPage,
+
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: EosWithdrawalTaskDetailPage,
+                },
+            ]
+        },
+        {
+            path: 'dormant-withdrawals/inbox',
+            data: {breadcrumb: 'Dormant Withdrawals'},
+            component: DormantWithdrawalInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'My Tasks'},
+                    component: DormantWithdrawalAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Open Tasks'},
+                    component: DormantWithdrawalPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: DormantWithdrawalArchivedRecordPage,
+                },
+            ]
+        },
+        {
+            path: 'dormant-withdrawals/workflow',
+            data: {breadcrumb: 'Dormant Withdrawals'},
+            component: DormantWithdrawalWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: DormantWithdrawalTaskStarterPage,
+
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: DormantWithdrawalTaskDetailPage,
+                },
+            ]
+        },
+        {
             path: 'withdrawal-amendments/inbox',
             data: {breadcrumb: 'Withdrawal Amendments'},
             component: WithdrawalAmendmentInboxPage,
@@ -365,6 +512,51 @@ import {
                     path: 'task/:taskId',
                     data: {breadcrumb: 'Task Detail'},
                     component: WithdrawalAmendmentTaskDetailPage,
+                },
+            ]
+        },
+        {
+            path: 'withdrawal-cancellations/inbox',
+            data: {breadcrumb: 'Withdrawal Cancellations'},
+            component: WithdrawalCancellationInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'My Tasks'},
+                    component: WithdrawalCancellationAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Open Tasks'},
+                    component: WithdrawalCancellationPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: WithdrawalCancellationArchivedRecordPage,
+                },
+            ]
+        },
+        {
+            path: 'withdrawal-cancellations/workflow',
+            data: {breadcrumb: 'Withdrawal Cancellations'},
+            component: WithdrawalCancellationWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: WithdrawalCancellationTaskStarterPage,
+
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: WithdrawalCancellationTaskDetailPage,
                 },
             ]
         },

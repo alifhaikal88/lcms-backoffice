@@ -1,0 +1,48 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card p-fluid">
+            <h5>Draft a Dormant Withdrawal</h5>
+            <form [formGroup]="editorForm">
+                <div class="field grid col-12">
+                    <label for="militaryId" class="col-6 mb-2 md:col-2 md:mb-0">MilitaryId</label>
+                    <div class="col-6 md:col-10">
+                        <input autofocus
+                               formControlName="militaryId"
+                               id="militaryId" pInputText
+                               type="text"/>
+                    </div>
+                </div>
+                <div class="field grid col-12">
+                    <label for="withdrawalSource" class="col-6 mb-2 md:col-2 md:mb-0">Source</label>
+                    <div class="col-6 md:col-10">
+                        <lcms-withdrawal-source-select
+                            id="withdrawalSource"
+                            formControlName="withdrawalSource"
+                        ></lcms-withdrawal-source-select>
+                    </div>
+                </div>
+                <div class="field grid col-6">
+                    <label for="terminationDate" class="col-6 mb-2 md:col-2 md:mb-0">From</label>
+                    <div class="col-6 md:col-10">
+                        <p-calendar
+                            [showIcon]="true"
+                            inputId="icon"
+                            id="terminationDate"
+                            formControlName="terminationDate"></p-calendar>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="p-card-footer flex justify-content-end flex-wrap">
+            <button (click)="doDraft()"
+                    class="p-button"
+                    icon="pi pi-check"
+                    label="Draft"
+                    pButton
+                    pRipple></button>
+        </div>
+    </div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

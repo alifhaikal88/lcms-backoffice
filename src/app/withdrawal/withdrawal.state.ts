@@ -29,6 +29,16 @@ import {withdrawalAmendmentReducer} from "@app/withdrawal/withdrawal-amendments/
 import {WithdrawalAmendmentState} from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.state";
 import {withdrawalReducer} from "@app/withdrawal/withdrawals/store/withdrawal.reducer";
 import {WithdrawalState} from "@app/withdrawal/withdrawals/store/withdrawal.state";
+import {
+    withdrawalCancellationReducer
+} from "@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.reducer";
+import {
+    WithdrawalCancellationState
+} from "@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.state";
+import {EosWithdrawalState} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.state";
+import {eosWithdrawalReducer} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.reducer";
+import {DormantWithdrawalState} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.state";
+import {dormantWithdrawalReducer} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.reducer";
 
 export const FEATURE_NAME = 'withdrawal';
 export const selectWithdrawalModuleState = createFeatureSelector<WithdrawalModuleState>(
@@ -47,7 +57,10 @@ export interface WithdrawalModuleState {
     hajjWithdrawalState: HajjWithdrawalState;
     educationWithdrawalState: EducationWithdrawalState;
     housingWithdrawalState: HousingWithdrawalState;
+    eosWithdrawalState: EosWithdrawalState;
+    dormantWithdrawalState: DormantWithdrawalState;
     withdrawalAmendmentState: WithdrawalAmendmentState;
+    withdrawalCancellationState: WithdrawalCancellationState;
 }
 
 export const reducers: ActionReducerMap<WithdrawalModuleState> = {
@@ -62,7 +75,10 @@ export const reducers: ActionReducerMap<WithdrawalModuleState> = {
     hajjWithdrawalState: hajjWithdrawalReducer,
     educationWithdrawalState: educationWithdrawalReducer,
     housingWithdrawalState: housingWithdrawalReducer,
+    eosWithdrawalState: eosWithdrawalReducer,
+    dormantWithdrawalState: dormantWithdrawalReducer,
     withdrawalAmendmentState: withdrawalAmendmentReducer,
+    withdrawalCancellationState: withdrawalCancellationReducer,
 };
 
 export interface State extends AppState {

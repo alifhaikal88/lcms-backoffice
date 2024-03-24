@@ -241,6 +241,118 @@ import {
 import {WithdrawalEffects} from "@app/withdrawal/withdrawals/store/withdrawal.effect";
 import {WithdrawalLookup} from "@app/withdrawal/withdrawals/components/withdrawal.lookup";
 import {WithdrawalAmendmentEffects} from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.effect";
+import {
+    WithdrawalCancellationEffects
+} from "@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.effect";
+import {
+    WithdrawalCancellationEditorDialog
+} from "@app/withdrawal/withdrawal-cancellations/components/withdrawal-cancellation-editor.dialog";
+import {
+    WithdrawalCancellationSidebar
+} from "@app/withdrawal/withdrawal-cancellations/components/withdrawal-cancellation.sidebar";
+import {
+    WithdrawalCancellationInboxPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/inbox/withdrawal-cancellation-inbox.page";
+import {
+    WithdrawalCancellationWorkflowPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/workflow/withdrawal-cancellation-workflow.page";
+import {
+    WithdrawalCancellationAssignedTaskPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/inbox/withdrawal-cancellation-assigned-task.page";
+import {
+    WithdrawalCancellationPooledTaskPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/inbox/withdrawal-cancellation-pooled-task.page";
+import {
+    WithdrawalCancellationArchivedRecordPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/inbox/withdrawal-cancellation-archived-record.page";
+import {
+    WithdrawalCancellationTaskStarterPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/workflow/withdrawal-cancellation-task-starter.page";
+import {
+    WithdrawalCancellationPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/workflow/withdrawal-cancellation.page";
+import {
+    WithdrawalCancellationTaskPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/workflow/withdrawal-cancellation-task.page";
+import {
+    WithdrawalCancellationTaskDetailPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/workflow/withdrawal-cancellation-task-detail.page";
+import {
+    WithdrawalCancellationDraftPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/workflow/withdrawal-cancellation-draft.page";
+import {
+    WithdrawalCancellationRegisterPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/workflow/withdrawal-cancellation-register.page";
+import {
+    WithdrawalCancellationCheckPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/workflow/withdrawal-cancellation-check.page";
+import {
+    WithdrawalCancellationRecordDetailPage
+} from "@app/withdrawal/withdrawal-cancellations/pages/archive/withdrawal-cancellation-record-detail.page";
+import {EosWithdrawalDocumentTable} from "@app/withdrawal/eos-withdrawals/components/eos-withdrawal-document.table";
+import {
+    EosWithdrawalDocumentChecklistTable
+} from "@app/withdrawal/eos-withdrawals/components/eos-withdrawal-document-checklist.table";
+import {EosWithdrawalInboxPage} from "@app/withdrawal/eos-withdrawals/pages/inbox/eos-withdrawal-inbox.page";
+import {EosWithdrawalWorkflowPage} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-workflow.page";
+import {EosWithdrawalSidebar} from "@app/withdrawal/eos-withdrawals/components/eos-withdrawal.sidebar";
+import {
+    EosWithdrawalAssignedTaskPage
+} from "@app/withdrawal/eos-withdrawals/pages/inbox/eos-withdrawal-assigned-task.page";
+import {EosWithdrawalPooledTaskPage} from "@app/withdrawal/eos-withdrawals/pages/inbox/eos-withdrawal-pooled-task.page";
+import {
+    EosWithdrawalArchivedRecordPage
+} from "@app/withdrawal/eos-withdrawals/pages/inbox/eos-withdrawal-archived-record.page";
+import {EosWithdrawalPage} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal.page";
+import {EosWithdrawalTaskPage} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-task.page";
+import {
+    EosWithdrawalTaskStarterPage
+} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-task-starter.page";
+import {EosWithdrawalDraftPage} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-draft.page";
+import {
+    EosWithdrawalTaskDetailPage
+} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-task-detail.page";
+import {EosWithdrawalEditorDialog} from "@app/withdrawal/eos-withdrawals/components/eos-withdrawal-editor.dialog";
+import {EosWithdrawalEffects} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.effect";
+import {DormantWithdrawalEffects} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.effect";
+import {
+    DormantWithdrawalDocumentTable
+} from "@app/withdrawal/dormant-withdrawals/components/dormant-withdrawal-document.table";
+import {
+    DormantWithdrawalDocumentChecklistTable
+} from "@app/withdrawal/dormant-withdrawals/components/dormant-withdrawal-document-checklist.table";
+import {
+    DormantWithdrawalInboxPage
+} from "@app/withdrawal/dormant-withdrawals/pages/inbox/dormant-withdrawal-inbox.page";
+import {
+    DormantWithdrawalWorkflowPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-workflow.page";
+import {DormantWithdrawalSidebar} from "@app/withdrawal/dormant-withdrawals/components/dormant-withdrawal.sidebar";
+import {
+    DormantWithdrawalAssignedTaskPage
+} from "@app/withdrawal/dormant-withdrawals/pages/inbox/dormant-withdrawal-assigned-task.page";
+import {
+    DormantWithdrawalPooledTaskPage
+} from "@app/withdrawal/dormant-withdrawals/pages/inbox/dormant-withdrawal-pooled-task.page";
+import {
+    DormantWithdrawalArchivedRecordPage
+} from "@app/withdrawal/dormant-withdrawals/pages/inbox/dormant-withdrawal-archived-record.page";
+import {DormantWithdrawalPage} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal.page";
+import {
+    DormantWithdrawalTaskPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-task.page";
+import {
+    DormantWithdrawalTaskStarterPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-task-starter.page";
+import {
+    DormantWithdrawalDraftPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-draft.page";
+import {
+    DormantWithdrawalTaskDetailPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-task-detail.page";
+import {
+    DormantWithdrawalEditorDialog
+} from "@app/withdrawal/dormant-withdrawals/components/dormant-withdrawal-editor.dialog";
 
 @NgModule({
     imports: [
@@ -256,11 +368,14 @@ import {WithdrawalAmendmentEffects} from "@app/withdrawal/withdrawal-amendments/
             WithdrawalBudgetEffects,
             WithdrawalChecklistEffects,
             WithdrawalEffects,
-            WithdrawalAmendmentEffects,
             ProgramWithdrawalEffects,
             HajjWithdrawalEffects,
             EducationWithdrawalEffects,
             HousingWithdrawalEffects,
+            EosWithdrawalEffects,
+            DormantWithdrawalEffects,
+            WithdrawalAmendmentEffects,
+            WithdrawalCancellationEffects,
         ]),
     ],
     declarations: [
@@ -356,6 +471,38 @@ import {WithdrawalAmendmentEffects} from "@app/withdrawal/withdrawal-amendments/
         HousingWithdrawalTaskDetailPage,
         HousingWithdrawalWorkflowPage,
         HousingWithdrawalEditorDialog,
+        // eos withdrawal
+        EosWithdrawalDocumentTable,
+        EosWithdrawalDocumentChecklistTable,
+        EosWithdrawalInboxPage,
+        EosWithdrawalWorkflowPage,
+        EosWithdrawalSidebar,
+        EosWithdrawalAssignedTaskPage,
+        EosWithdrawalPooledTaskPage,
+        EosWithdrawalArchivedRecordPage,
+        EosWithdrawalPage,
+        EosWithdrawalTaskPage,
+        EosWithdrawalTaskStarterPage,
+        EosWithdrawalDraftPage,
+        EosWithdrawalTaskDetailPage,
+        EosWithdrawalWorkflowPage,
+        EosWithdrawalEditorDialog,
+        // dormant withdrawal
+        DormantWithdrawalDocumentTable,
+        DormantWithdrawalDocumentChecklistTable,
+        DormantWithdrawalInboxPage,
+        DormantWithdrawalWorkflowPage,
+        DormantWithdrawalSidebar,
+        DormantWithdrawalAssignedTaskPage,
+        DormantWithdrawalPooledTaskPage,
+        DormantWithdrawalArchivedRecordPage,
+        DormantWithdrawalPage,
+        DormantWithdrawalTaskPage,
+        DormantWithdrawalTaskStarterPage,
+        DormantWithdrawalDraftPage,
+        DormantWithdrawalTaskDetailPage,
+        DormantWithdrawalWorkflowPage,
+        DormantWithdrawalEditorDialog,
         // withdrawal amendment
         WithdrawalAmendmentEditorDialog,
         WithdrawalAmendmentSidebar,
@@ -372,6 +519,22 @@ import {WithdrawalAmendmentEffects} from "@app/withdrawal/withdrawal-amendments/
         WithdrawalAmendmentRegisterPage,
         WithdrawalAmendmentCheckPage,
         WithdrawalAmendmentRecordDetailPage,
+        // withdrawal cancellation
+        WithdrawalCancellationEditorDialog,
+        WithdrawalCancellationSidebar,
+        WithdrawalCancellationInboxPage,
+        WithdrawalCancellationWorkflowPage,
+        WithdrawalCancellationAssignedTaskPage,
+        WithdrawalCancellationPooledTaskPage,
+        WithdrawalCancellationArchivedRecordPage,
+        WithdrawalCancellationTaskStarterPage,
+        WithdrawalCancellationPage,
+        WithdrawalCancellationTaskPage,
+        WithdrawalCancellationTaskDetailPage,
+        WithdrawalCancellationDraftPage,
+        WithdrawalCancellationRegisterPage,
+        WithdrawalCancellationCheckPage,
+        WithdrawalCancellationRecordDetailPage,
     ],
     exports: [
         ProgramAutocomplete,

@@ -3,5 +3,6 @@ export enum WithdrawalType {
     EDUCATION = 'EDUCATION',
     HOUSING = 'HOUSING',
     PROGRAM = 'PROGRAM',
-
+    EOS = 'EOS',
+    DORMANT = 'DORMANT',
 }
