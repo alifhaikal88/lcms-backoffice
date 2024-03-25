@@ -2,10 +2,11 @@ import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {DividendCalculationPage} from '@app/dividend/dividend-calculations/pages/workflow/dividend-calculation.page';
 import {
     findDividendCalculationCandidateSummariesAction,
-    findDividendCalculationOptionsAction
+    findDividendCalculationOptionsAction, runDividendCalculationOptionAction, updateDividendCalculationAction
 } from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
 import {ContextMenu} from 'primeng/contextmenu';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {DividendCalculationOption} from "@app/shared/models/dividend-calculation-option.model";
 
 @UntilDestroy()
 @Component({
@@ -15,9 +16,9 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 export class DividendCalculationDraftPage extends DividendCalculationPage implements OnInit, AfterViewInit {
 
     override ngOnInit() {
-        this.dividendCalculation$.pipe(untilDestroyed(this)).subscribe(journal => {
+        this.dividendCalculation$.pipe(untilDestroyed(this)).subscribe(calculation => {
             console.log(this.dividendCalculation);
-            this.dividendCalculation = journal;
+            this.dividendCalculation = calculation;
             if (this.dividendCalculation && this.dividendCalculation.referenceNo) {
                 this.store.dispatch(findDividendCalculationCandidateSummariesAction(this.dividendCalculation));
                 this.store.dispatch(findDividendCalculationOptionsAction(this.dividendCalculation));
@@ -70,6 +71,24 @@ export class DividendCalculationDraftPage extends DividendCalculationPage implem
         if (contextMenu?.model?.length !== 0) {
             contextMenu?.show(event);
         }
+    }
+
+
+
+
+
+    runOption(option: DividendCalculationOption) {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(runDividendCalculationOptionAction({
+                    calculation: this.dividendCalculation,
+                    option: option
+                }));
+            }
+        });
     }
 
     downloadOrder() {

@@ -10,9 +10,10 @@ import {DividendCalculation, DividendCalculationTaskSummary} from '@app/shared/m
 import {DividendService} from '@app/services/dividend.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {
-    completeDividendCalculationTaskAction,
+    addDividendCalculationOptionAction,
+    completeDividendCalculationTaskAction, deleteDividendCalculationOptionAction,
     removeDividendCalculationTaskAction,
-    updateDividendCalculationAction,
+    updateDividendCalculationAction, updateDividendCalculationOptionAction,
 } from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
 import {DividendCalculationOption} from "@app/shared/models/dividend-calculation-option.model";
 import {
@@ -22,6 +23,11 @@ import {
 import {TaskRemover} from "@app/shared/models/task-remover.model";
 import {DividendCalculationCandidate} from "@app/shared/models/dividend-calculation-candidate.model";
 import {DividendCalculationCandidateSummary} from "@app/shared/models/dividend-calculation-candidate-summary.model";
+import {ContributorJournalEntry} from "@app/shared/models/contributor-journal-entry.model";
+import {
+    addContributorJournalEntryAction, deleteContributorJournalEntryAction,
+    updateContributorJournalEntryAction
+} from "@app/accounting/contributor-journals/store/contributor-journal.action";
 
 @UntilDestroy()
 @Component({
@@ -36,7 +42,9 @@ export class DividendCalculationPage implements OnInit, OnDestroy, AfterViewInit
     dividendCalculation: DividendCalculation | null;
     dividendCalculationCandidateSummaries$!: Observable<DividendCalculationCandidateSummary[]>;
     dividendCalculationOptions$!: Observable<DividendCalculationOption[]>;
+    selectedOption: DividendCalculationOption | null = null;
     displayEditorDialog = false;
+    displayOptionEditorDialog = false;
     displayAboutDialog = false;
     displayRemoveDialog = false;
     displayQueryDialog = false;
@@ -69,13 +77,13 @@ export class DividendCalculationPage implements OnInit, OnDestroy, AfterViewInit
     }
 
 
-    onUpdate(journal: DividendCalculation) {
+    onUpdate(calculation: DividendCalculation) {
         this.confirmationService.confirm({
             message: 'Are sure you want to perform this action?',
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(updateDividendCalculationAction(journal));
+                this.store.dispatch(updateDividendCalculationAction(calculation));
             }
         });
     }
@@ -103,6 +111,48 @@ export class DividendCalculationPage implements OnInit, OnDestroy, AfterViewInit
     hideQueryDialog() {
         this.displayQueryDialog = false;
     }
+
+
+    addOption() {
+        this.selectedOption = null;
+        this.showOptionEditor();
+    }
+
+    editOption(option: DividendCalculationOption) {
+        this.selectedOption = option;
+        this.showOptionEditor();
+    }
+
+    showOptionEditor(): void {
+        this.displayOptionEditorDialog = true;
+    }
+
+    hideOptionEditor(): void {
+        this.displayOptionEditorDialog = false;
+    }
+
+    onAddOption(option: DividendCalculationOption): void {
+        this.store.dispatch(addDividendCalculationOptionAction({calculation: this.dividendCalculation, option: option}));
+    }
+
+    onUpdateOption(option: DividendCalculationOption): void {
+        this.store.dispatch(updateDividendCalculationOptionAction({calculation: this.dividendCalculation, option: option}));
+    }
+
+    onDeleteOption(option: DividendCalculationOption): void {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Delete option',
+            accept: () => {
+                this.store.dispatch(deleteDividendCalculationOptionAction({
+                    calculation: this.dividendCalculation,
+                    option
+                }));
+                this.hideOptionEditor();
+            }
+        });
+    }
+
 
     goBack() {
         this.location.back();

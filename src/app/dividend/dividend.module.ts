@@ -46,6 +46,9 @@ import {
 import {
     DividendCalculationRecordDetailPage
 } from "@app/dividend/dividend-calculations/pages/archive/dividend-calculation-record-detail.page";
+import {
+    DividendCalculationOptionEditorDialog
+} from "@app/dividend/dividend-calculations/components/dividend-calculation-option-editor.dialog";
 
 @NgModule({
     imports: [
@@ -60,6 +63,7 @@ import {
     ],
     declarations: [
         // dividend calculation
+        DividendCalculationOptionEditorDialog,
         DividendCalculationEditorDialog,
         DividendCalculationSidebar,
         DividendCalculationInboxPage,

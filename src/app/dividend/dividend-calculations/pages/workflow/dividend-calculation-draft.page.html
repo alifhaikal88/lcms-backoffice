@@ -86,16 +86,17 @@
                     <ng-template pTemplate="caption">
                         <div class="flex align-items-center justify-content-between">
                             <h5>Options</h5>
-                            <!--                            <button (click)="addEntry()"-->
-                            <!--                                    icon="pi pi-plus"-->
-                            <!--                                    label="Add"-->
-                            <!--                                    pButton pRipple></button>-->
+                            <button (click)="addOption()"
+                                    icon="pi pi-plus"
+                                    label="Add"
+                                    pButton pRipple></button>
                         </div>
                     </ng-template>
                     <ng-template pTemplate="header">
                         <tr>
                             <th class="col-3 text-left">Rate</th>
-                            <th class="col-3 text-right">Amount</th>
+                            <th class="col-3 text-right">Dividend Amount</th>
+                            <th class="col-3 text-right">Last Run</th>
                             <th class="col-2 text-center">Action</th>
                         </tr>
                     </ng-template>
@@ -105,9 +106,25 @@
                                 {{ rowData?.dividendRate | number:'1.2-2' }}
                             </td>
                             <td class="text-right">
-                                {{ rowData?.totalAmount  | number:'1.2-2' }}
+                                {{ rowData?.totalDividendAmount  | number:'1.2-2' }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.simulatedDate  | date:'yyyy-MM-dd hh:mm:ss' }}
                             </td>
                             <td class="text-center">
+                                <p-button pRipple
+                                          class="ml-1"
+                                          [pTooltip]="'View'"
+                                          [icon]="'pi pi-play'"
+                                          (click)="runOption(rowData)">
+                                </p-button>
+                                <p-button pRipple
+                                          class="ml-1"
+                                          [pTooltip]="'Report'"
+                                          [icon]="'pi pi-chart-line'"
+                                          (click)="runOption(rowData)">
+                                </p-button>
+
                             </td>
                         </tr>
                     </ng-template>
@@ -152,6 +169,17 @@
     [dividendCalculation]="dividendCalculation"
     (update)="onUpdate($event)">
 </lcms-dividend-calculation-editor-dialog>
+
+<lcms-dividend-calculation-option-editor-dialog
+    (onAdd)="onAddOption($event)"
+    (onUpdate)="onUpdateOption($event)"
+    (onDelete)="onDeleteOption($event)"
+    (hideDialog)="hideOptionEditor()"
+    [dividendCalculation]="dividendCalculationTask.document"
+    [dividendCalculationOption]="selectedOption"
+    [showDialog]="displayOptionEditorDialog">
+</lcms-dividend-calculation-option-editor-dialog>
+
 
 <p-toast></p-toast>
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

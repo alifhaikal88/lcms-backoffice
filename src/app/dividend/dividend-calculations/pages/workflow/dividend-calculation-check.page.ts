@@ -16,9 +16,9 @@ export class DividendCalculationCheckPage extends DividendCalculationPage implem
         this.dividendCalculation$ = this.store.pipe(select(selectDividendCalculation));
         // this.dividendCalculationTransactions$ = this.store.pipe(select(selectDividendCalculationTransactions));
 
-        this.dividendCalculation$.pipe(untilDestroyed(this)).subscribe(journal => {
+        this.dividendCalculation$.pipe(untilDestroyed(this)).subscribe(calculation => {
             console.log(this.dividendCalculation);
-            this.dividendCalculation = journal;
+            this.dividendCalculation = calculation;
             if (this.dividendCalculation && this.dividendCalculation.referenceNo) {
                 // this.store.dispatch(findDividendCalculationTransactionsAction(this.dividendCalculation));
                 this.initializeActionMenu();

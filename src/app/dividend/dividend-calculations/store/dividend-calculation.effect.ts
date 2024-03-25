@@ -34,7 +34,8 @@ import {
     findDividendCalculationCandidatesAction,
     findDividendCalculationCandidatesErrorAction,
     findDividendCalculationCandidatesSuccessAction,
-    findDividendCalculationCandidateSummariesAction, findDividendCalculationCandidateSummariesErrorAction,
+    findDividendCalculationCandidateSummariesAction,
+    findDividendCalculationCandidateSummariesErrorAction,
     findDividendCalculationCandidateSummariesSuccessAction,
     findDividendCalculationOptionsAction,
     findDividendCalculationOptionsErrorAction,
@@ -53,6 +54,8 @@ import {
     releaseDividendCalculationTaskSuccessAction,
     removeDividendCalculationTaskAction,
     removeDividendCalculationTaskSuccessAction,
+    runDividendCalculationOptionAction, runDividendCalculationOptionErrorAction,
+    runDividendCalculationOptionSuccessAction,
     startDividendCalculationTaskAction,
     startDividendCalculationTaskSuccessAction,
     updateDividendCalculationAction,
@@ -445,6 +448,22 @@ export class DividendCalculationEffects {
             withLatestFrom(this.store.pipe(select(selectDividendCalculation))),
             concatMap(([action, calculation]: [TypedAction<any>, DividendCalculation]) => [
                 findDividendCalculationByReferenceNoAction({referenceNo: calculation.referenceNo})
+            ])
+        ));
+
+    runDividendCalculationOption$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(runDividendCalculationOptionAction),
+            switchMap(action => this.dividendService.runDividendCalculationOption(action.calculation, action.option)
+                .pipe(
+                    map(success => runDividendCalculationOptionSuccessAction(success)),
+                    catchError(error => of(runDividendCalculationOptionErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectDividendCalculation))),
+            concatMap(([action, calculation]: [TypedAction<any>, DividendCalculation]) => [
+                findDividendCalculationByReferenceNoAction({referenceNo: calculation.referenceNo}),
+                findDividendCalculationOptionsAction(calculation)
             ])
         ));
 
