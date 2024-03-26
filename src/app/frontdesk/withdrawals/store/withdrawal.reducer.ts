@@ -36,13 +36,25 @@ import {
     findProgramWithdrawalDocumentChecklistsSuccessAction,
     findProgramWithdrawalDocumentsSuccessAction,
     findProgramWithdrawalTaskByTaskIdSuccessAction,
+    lookupWithdrawalTrackerByWithdrawalNoSuccessAction,
+    lookupWithdrawalTrackersByMilitaryIdSuccessAction,
 } from "@app/frontdesk/withdrawals/store/withdrawal.action";
 import {initWithdrawalEligibilityResult} from "@app/shared/models/withdrawal-eligibility-result.model";
 import {initState, WithdrawalState} from "@app/frontdesk/withdrawals/store/withdrawal.state";
 
 
+function lookupWithdrawalTrackerByMilitaryIdSuccessAction() {
+
+}
+
 const reducer = createReducer(
     initState,
+    on(lookupWithdrawalTrackerByWithdrawalNoSuccessAction, (state, tracker) => {
+        return {...state, withdrawalTracker: tracker};
+    }),
+    on(lookupWithdrawalTrackersByMilitaryIdSuccessAction, (state, {trackers}) => {
+        return {...state, withdrawalTrackers: trackers};
+    }),
     on(checkProgramWithdrawalEligibilityAction, (state, checker) => {
         return {...state, programWithdrawalEligibilityResult: initWithdrawalEligibilityResult};
     }),

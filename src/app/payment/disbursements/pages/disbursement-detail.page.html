@@ -63,8 +63,7 @@
                                 <th style="width: 3rem"></th>
                                 <th class="col-1 text-left">Voucher No</th>
                                 <th class="col-2 text-left">Identity No</th>
-                                <th class="col-2 text-left">Name</th>
-                                <th class="col-1 text-center">Payment Method</th>
+                                <th class="col-3 text-left">Name</th>
                                 <th class="col-2 text-center">Type</th>
                                 <th class="col-2 text-center">Status</th>
                                 <th class="col-2 text-center">Action</th>
@@ -87,10 +86,14 @@
                                     {{ rowData?.voucher?.name }}
                                 </td>
                                 <td class="text-center">
-                                    {{ rowData?.voucher?.voucherType }}
+                                    <span [class]="'voucher-badge type-' + rowData?.voucher.voucherType.toLowerCase()">
+                                    {{ rowData?.voucher?.voucherType}}
+                                    </span>
                                 </td>
                                 <td class="text-center">
-                                    {{ rowData?.voucher?.voucherStatus }}
+                                    <span [class]="'voucher-badge status-' + rowData?.voucher.voucherStatus.toLowerCase()">
+                                    {{ rowData?.voucher?.voucherStatus}}
+                                    </span>
                                 </td>
                                 <td class="text-center">
                                 </td>
@@ -102,7 +105,7 @@
                                     <div class="formgrid grid">
                                         <div class="field col-6">
                                             <label class="text-gray-500">Total Amount</label>
-                                            <p>{{ rowData?.voucher?.totalAmount }}</p>
+                                            <p>{{ rowData?.voucher?.totalAmount | number: '1.2-2'}}</p>
                                         </div>
                                         <div class="field col-6">
                                             <label class="text-gray-500">Identity No</label>

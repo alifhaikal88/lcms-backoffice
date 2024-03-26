@@ -25,6 +25,11 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/frontdesk/contributors']
                     },
                     {
+                        label: 'Withdrawal Trackers',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/frontdesk/withdrawal-trackers']
+                    },
+                    {
                         label: 'Program Withdrawal',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/frontdesk/program-withdrawal-step']

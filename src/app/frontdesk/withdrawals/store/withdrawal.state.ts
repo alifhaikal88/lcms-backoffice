@@ -47,8 +47,15 @@ import {
     initEducationWithdrawalTaskResult,
     initEducationWithdrawalTaskSummary
 } from "@app/shared/models/education-withdrawal.model";
+import {
+    initWithdrawalTracker,
+    initWithdrawalTrackers,
+    WithdrawalTracker
+} from "@app/shared/models/withdrawal-tracker.model";
 
 export interface WithdrawalState {
+    withdrawalTracker: WithdrawalTracker;
+    withdrawalTrackers: WithdrawalTracker[];
     programWithdrawalEligibilityResult: WithdrawalEligibilityResult;
     programWithdrawalTaskResult: ProgramWithdrawalTaskSummaryResult;
     programWithdrawalTask: ProgramWithdrawalTaskSummary;
@@ -80,6 +87,8 @@ export interface WithdrawalState {
 }
 
 export const initState: WithdrawalState = {
+    withdrawalTracker:initWithdrawalTracker,
+    withdrawalTrackers:initWithdrawalTrackers,
     programWithdrawalEligibilityResult: initWithdrawalEligibilityResult,
     programWithdrawalTaskResult: initProgramWithdrawalTaskResult,
     programWithdrawalTask: initProgramWithdrawalTaskSummary,

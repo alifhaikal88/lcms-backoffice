@@ -2,6 +2,8 @@ import {createSelector} from '@ngrx/store';
 import {selectFrontdeskModuleState} from "@app/frontdesk/frontdesk.state";
 
 export const selectWithdrawalState = createSelector(selectFrontdeskModuleState, state => state.withdrawalState);
+export const selectWithdrawalTracker = createSelector(selectWithdrawalState, state => state.withdrawalTracker);
+export const selectWithdrawalTrackers = createSelector(selectWithdrawalState, state => state.withdrawalTrackers);
 export const selectProgramWithdrawalEligibilityResult = createSelector(selectWithdrawalState, state => state.programWithdrawalEligibilityResult);
 export const selectProgramWithdrawalResult = createSelector(selectWithdrawalState, state => state.programWithdrawalResult);
 export const selectProgramWithdrawal = createSelector(selectWithdrawalState, state => state.programWithdrawal);

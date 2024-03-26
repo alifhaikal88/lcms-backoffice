@@ -18,6 +18,7 @@ import {Contributor, ContributorResult} from "@app/shared/models/contributor.mod
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {WithdrawalEligibilityResult} from "@app/shared/models/withdrawal-eligibility-result.model";
 import {ProgramWithdrawalEligibilityChecker} from "@app/shared/models/program-withdrawal-eligibility-checker.model";
+import {WithdrawalTracker} from "@app/shared/models/withdrawal-tracker.model";
 
 @Injectable()
 export class FrontdeskService {
@@ -41,7 +42,7 @@ export class FrontdeskService {
         return this.http.get<Contributor>(url);
     }
 
-    findContributorAccounts(contributor:Contributor): Observable<ContributorAccount[]> {
+    findContributorAccounts(contributor: Contributor): Observable<ContributorAccount[]> {
         const url = encodeURI(`${this.ENDPOINT_API}/${contributor.uuid}/contributors`);
         return this.http.get<ContributorAccount[]>(url);
     }
@@ -52,8 +53,23 @@ export class FrontdeskService {
     }
 
     // =================================================================================================================
-    //  WITHDRAWAL DOCUMENTS
+    //  WITHDRAWAL TRACKER
     // =================================================================================================================
+
+    lookupWithdrawalTrackerByWithdrawalNo(withdrawalNo: string): Observable<WithdrawalTracker> {
+        const url = `${this.ENDPOINT_API}/withdrawal-trackers/lookup-by-withdrawal-no?withdrawalNo=${withdrawalNo}`;
+        return this.http.get<WithdrawalTracker>(url);
+    }
+
+    lookupWithdrawalTrackersByMilitaryId(militaryId: string): Observable<WithdrawalTracker[]> {
+        const url = `${this.ENDPOINT_API}/withdrawal-trackers/lookup-by-military-id?militaryId=${militaryId}`;
+        return this.http.get<WithdrawalTracker[]>(url);
+    }
+
+    // =================================================================================================================
+    //  WITHDRAWAL
+    // =================================================================================================================
+
     findWithdrawalDocuments(withdrawal: Withdrawal): Observable<WithdrawalDocument[]> {
         const url = `${this.ENDPOINT_API}/withdrawals/${withdrawal.uuid}/withdrawal-documents`;
         return this.http.get<WithdrawalDocument[]>(url);

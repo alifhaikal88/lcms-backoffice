@@ -1,5 +1,5 @@
 export enum VoucherType {
     WITHDRAWAL = 'WITHDRAWAL',               // 0
-    DIVIDEN = 'DIVIDEND',                 // 1
-    FUND = 'FUND',                    // 2
+    PAYMENT = 'PAYMENT',                    // 2
+    DIVIDEND = 'DIVIDEND',                 // 1
 }

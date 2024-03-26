@@ -29,6 +29,9 @@ import {
     findProgramWithdrawalDocumentsSuccessAction,
     findProgramWithdrawalTaskByTaskIdAction,
     findProgramWithdrawalTaskByTaskIdSuccessAction,
+    lookupWithdrawalTrackerByWithdrawalNoErrorAction,
+    lookupWithdrawalTrackerByWithdrawalNoAction,
+    lookupWithdrawalTrackerByWithdrawalNoSuccessAction,
     pickupProgramWithdrawalDocumentAction,
     pickupProgramWithdrawalDocumentErrorAction,
     pickupProgramWithdrawalDocumentSuccessAction,
@@ -37,7 +40,10 @@ import {
     startProgramWithdrawalTaskAction,
     startProgramWithdrawalTaskSuccessAction,
     updateProgramWithdrawalAction,
-    updateProgramWithdrawalSuccessAction
+    updateProgramWithdrawalSuccessAction,
+    lookupWithdrawalTrackersByMilitaryIdAction,
+    lookupWithdrawalTrackersByMilitaryIdSuccessAction,
+    lookupWithdrawalTrackersByMilitaryIdErrorAction
 } from "@app/frontdesk/withdrawals/store/withdrawal.action";
 
 @Injectable()
@@ -48,6 +54,47 @@ export class WithdrawalEffects {
                 private frontdeskService: FrontdeskService) {
     }
 
+    // withdrawal tracker
+    lookupWithdrawalByWithdrawalNo$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(lookupWithdrawalTrackerByWithdrawalNoAction),
+            switchMap(action => this.frontdeskService.lookupWithdrawalTrackerByWithdrawalNo(action.withdrawalNo)
+                .pipe(
+                    map(result => lookupWithdrawalTrackerByWithdrawalNoSuccessAction(result)),
+                    catchError(err => of(
+                        lookupWithdrawalTrackerByWithdrawalNoErrorAction(err),
+                        toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                ))));
+
+
+    lookupWithdrawalByMilitaryId$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(lookupWithdrawalTrackersByMilitaryIdAction),
+            switchMap(action => this.frontdeskService.lookupWithdrawalTrackersByMilitaryId(action.militaryId)
+                .pipe(
+                    map(result => lookupWithdrawalTrackersByMilitaryIdSuccessAction({trackers:result})),
+                    catchError(err => of(
+                        lookupWithdrawalTrackersByMilitaryIdErrorAction(err),
+                        toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                ))));
+
+
+
+    // program withdrawa
     findProgramWithdrawalByReferenceNo$ = createEffect(() =>
         this.action$.pipe(
             ofType(findProgramWithdrawalByReferenceNoAction),
