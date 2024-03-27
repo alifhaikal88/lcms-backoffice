@@ -13,6 +13,7 @@ import {WithdrawalStatus} from "@app/shared/models/withdrawal-status.enum";
 import {MetaObject} from "@app/shared/models/meta-object.model";
 
 export interface WithdrawalTracker extends MetaObject {
+    uuid: string;
     militaryId: string;
     withdrawalNo: string;
     voucherNo:string;
@@ -21,7 +22,8 @@ export interface WithdrawalTracker extends MetaObject {
     requestedDate:Date;
     processingDate:Date;
     approvedDate:Date;
-
+    submittedDate:Date;
+    paidDate:Date;
 }
 
 export interface WithdrawalTrackerResult {
@@ -30,6 +32,8 @@ export interface WithdrawalTrackerResult {
 }
 
 export const initWithdrawalTracker: WithdrawalTracker = {
+    paidDate: undefined, submittedDate: undefined,
+    uuid: "",
     approvedDate: undefined,
     batchNo: "",
     disbursementNo: "",
