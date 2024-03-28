@@ -368,6 +368,7 @@ import {
 import {
     WithdrawalEscalationConfigurationEditorDialog
 } from "@app/withdrawal/withdrawal-escalation-configurations/components/withdrawal-escalation-configuration-editor.dialog";
+import {EosCodeAutocomplete} from "@app/withdrawal/eos-codes/components/eos-code.autocomplete";
 
 @NgModule({
     imports: [
@@ -381,6 +382,7 @@ import {
             EscalationCodeEffects,
             UniversityCodeEffects,
             WithdrawalConfigurationEffects,
+            WithdrawalChecklistEffects,
             WithdrawalEscalationConfigurationEffects,
             ProgramEffects,
             WithdrawalBudgetEffects,
@@ -397,9 +399,19 @@ import {
         ]),
     ],
     declarations: [
+        // withdrawal
+        WithdrawalLookup,
+        WithdrawalSourceSelect,
         // withdrawal configuration
         WithdrawalConfigurationListPage,
         WithdrawalConfigurationEditorDialog,
+        // withdrawal checklist
+        WithdrawalChecklistListPage,
+        WithdrawalChecklistEditorDialog,
+        // withdrawal budgets
+        WithdrawalBudgetEditorDialog,
+        WithdrawalBudgetListPage,
+        WithdrawalBudgetDetailPage,
         // withdrawal escalation configuration
         WithdrawalEscalationConfigurationListPage,
         WithdrawalEscalationConfigurationEditorDialog,
@@ -407,6 +419,7 @@ import {
         EligibilityCodeEditorDialog,
         EligibilityCodeListPage,
         // eos code
+        EosCodeAutocomplete,
         EosCodeEditorDialog,
         EosCodeListPage,
         // escalation code
@@ -417,15 +430,6 @@ import {
         UniversityCodeListPage,
         UniversityCodeLookup,
         UniversityCodeEditorDialog,
-        // withdrawal budgets
-        WithdrawalBudgetEditorDialog,
-        WithdrawalBudgetListPage,
-        WithdrawalBudgetDetailPage,
-        // withdrawal checklist
-        WithdrawalLookup,
-        WithdrawalSourceSelect,
-        WithdrawalChecklistListPage,
-        WithdrawalChecklistEditorDialog,
         // program
         ProgramAutocomplete,
         ProgramListPage,

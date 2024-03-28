@@ -8,8 +8,9 @@
     </ng-template>
     <ng-template pTemplate="header">
         <tr>
-            <th class="col-8 text-left">Name</th>
-            <th class="col-2 text-right">Attached</th>
+            <th class="col-6 text-left">Name</th>
+            <th class="col-2 text-center">Requirement</th>
+            <th class="col-2 text-center">Attached</th>
             <th class="col-2 text-center">Action</th>
         </tr>
     </ng-template>
@@ -19,10 +20,11 @@
                 {{ rowData?.title }}
             </td>
             <td class="text-center">
-                <i *ngIf="rowData?.attached; else notAttached" class="pi pi-check" style="color:green"></i>
-                <ng-template #notAttached>
-                    <i class="pi pi-times" style="color:red"></i>
-                </ng-template>
+                {{ rowData?.checklistRequirement }}
+            </td>
+            <td class="text-center">
+                <i *ngIf="rowData?.attached" class="pi pi-check" style="color:green"></i>
+                <i *ngIf="!rowData?.attached" class="pi pi-times" style="color:red"></i>
             </td>
             <td class="text-center">
             </td>

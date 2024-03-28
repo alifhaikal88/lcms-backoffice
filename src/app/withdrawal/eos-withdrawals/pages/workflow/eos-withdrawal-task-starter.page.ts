@@ -23,6 +23,7 @@ export class EosWithdrawalTaskStarterPage implements OnInit {
             militaryId: [null, Validators.required],
             withdrawalSource: [null, Validators.required],
             terminationDate: [null, Validators.required],
+            eosCode: [null, Validators.required],
         });
 
     }

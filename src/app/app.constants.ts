@@ -2,6 +2,7 @@ export const TOKEN_AUTH_USERNAME = 'ltat-lcms-backoffice-client';
 export const TOKEN_AUTH_PASSWORD = 'ep898uPazVh7Pcv7';
 
 export const AUTH_STAFF = 'lcms-platform-auth-staff';
+export const AUTH_MODULES = 'lcms-platform-auth-modules';
 export const TOKEN_NAME = 'lcms-platform-token';
 export const LIMIT = 10;
 export const LIMIT_12 = 12;

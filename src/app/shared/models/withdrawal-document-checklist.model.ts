@@ -1,9 +1,11 @@
 import {MetaObject} from '@app/shared/models/meta-object.model';
+import {WithdrawalChecklistRequirement} from "@app/shared/models/withdrawal-checklist-requirement.enum";
 
 export interface WithdrawalDocumentChecklist extends MetaObject {
     title: string;
     description: string;
     attached: boolean;
+    checklistRequirement:WithdrawalChecklistRequirement;
 }
 
 export interface WithdrawalDocumentChecklistResult {
@@ -13,6 +15,7 @@ export interface WithdrawalDocumentChecklistResult {
 }
 
 export const initWithdrawalDocumentChecklist: WithdrawalDocumentChecklist = {
+    checklistRequirement: undefined,
     attached: false, description: "", title: ""
 };
 

@@ -1,7 +1,7 @@
 <div class="grid">
     <div class="col-12">
         <div class="card px-6 py-6">
-        <!-- todo: toolbar -->
+            <!-- todo: toolbar -->
             <p-table
                 #dt
                 dataKey="id"
@@ -20,19 +20,17 @@
                         <h5 class="m-0">WithdrawalChecklists</h5>
                         <span class="block mt-2 md:mt-0 p-input-icon-left">
                             <i class="pi pi-search"></i>
-                            <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                            <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."
+                                   class="w-full sm:w-auto"/>
                         </span>
                     </div>
                 </ng-template>
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="col-1 text-left">Code</th>
-                        <th class="col-3 text-left">Description</th>
-                        <th class="col-1 text-center">Start</th>
-                        <th class="col-1 text-center">End</th>
-                        <th class="col-2 text-center">Account</th>
-                        <th class="col-1 text-center">Limit</th>
-                        <th class="col-1 text-right">Account Age</th>
+                        <th class="col-5 text-left">Title</th>
+                        <th class="col-2 text-center">Type</th>
+                        <th class="col-2 text-center">Requirement</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
                 </ng-template>
@@ -42,22 +40,13 @@
                             {{ rowData?.code }}
                         </td>
                         <td class="text-left">
-                            {{ rowData?.description }}
-                        </td>
-                        <td class="text-left">
-                            {{ rowData?.startDate | date:'yyyy-MM-dd' }}
-                        </td>
-                        <td class="text-left">
-                            {{ rowData?.endDate | date:'yyyy-MM-dd' }}
+                            {{ rowData?.title }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.accountCode.code }} - {{rowData?.accountCode.description}}
+                            {{ rowData?.withdrawalType }}
                         </td>
-                        <td class="text-right">
-                            {{ rowData?.limitAmount | number:'1.2-2'}}
-                        </td>
-                        <td class="text-right">
-                            {{ rowData?.accountAge | number:'1.0-2'}}
+                        <td class="text-center">
+                            {{ rowData?.checklistRequirement }}
                         </td>
                         <td class="text-center">
                             <p-button pRipple

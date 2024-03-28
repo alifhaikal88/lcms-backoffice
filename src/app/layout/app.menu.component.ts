@@ -1,37 +1,48 @@
-import {Component, OnInit} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {IdentityService} from "@app/services/identity.service";
+import {AuthorizedModule} from "@app/shared/models/authorized-module.model";
+import {AUTH_MODULES} from "@app/app.constants";
 
 @Component({
     selector: 'lcms-menu',
     templateUrl: './app.menu.component.html'
 })
-export class AppMenuComponent implements OnInit {
+export class AppMenuComponent implements OnInit, AfterViewInit {
 
     model: any[] = [];
+
+    constructor(private cdr: ChangeDetectorRef, private identityService: IdentityService) {
+    }
 
     ngOnInit() {
         this.model = [
             {
                 label: 'Dashboards',
                 icon: 'pi pi-home',
+                code: 'DSB',
                 routerLink: ['/dashboard']
             },
             {
                 label: 'Frontdesk',
                 icon: 'pi pi-id-card',
+                code: 'FDK',
                 items: [
                     {
                         label: 'Contributors',
                         icon: 'pi pi-fw pi-list',
+                        code: 'FDK:FDK_CL',
                         routerLink: ['/frontdesk/contributors']
                     },
                     {
                         label: 'Withdrawal Trackers',
                         icon: 'pi pi-fw pi-list',
+                        code: 'FDK:FDK_WT',
                         routerLink: ['/frontdesk/withdrawal-trackers']
                     },
                     {
                         label: 'Program Withdrawal',
                         icon: 'pi pi-fw pi-list',
+                        code: 'FDK:FDK_CL',
                         routerLink: ['/frontdesk/program-withdrawal-step']
                     },
                 ],
@@ -200,6 +211,11 @@ export class AppMenuComponent implements OnInit {
                         label: 'Withdrawal Configuration',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/withdrawal/withdrawal-configurations']
+                    },
+                    {
+                        label: 'Withdrawal Checklist',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/withdrawal/withdrawal-checklists']
                     },
                     {
                         label: 'Business Year',
@@ -398,4 +414,19 @@ export class AppMenuComponent implements OnInit {
             },
         ];
     }
+
+    checkPermission(model: any, modules: AuthorizedModule[]) {
+        // model.visible = modules.some(x => x.code === model.code);
+        // model.items?.forEach(item => this.checkPermission(item, modules));
+    }
+
+    ngAfterViewInit(): void {
+        this.identityService.authorizedModules().subscribe(modules => {
+            console.log(modules);
+            localStorage.setItem(AUTH_MODULES, JSON.stringify(modules));
+            this.model.forEach(item => this.checkPermission(item, modules));
+            this.cdr.detectChanges();
+        });
+    }
 }
+
