@@ -20,8 +20,7 @@ export class HajjWithdrawalTaskStarterPage implements OnInit {
         this.editorForm = this.fb.group({
             militaryId: [null, Validators.required],
             withdrawalSource: [null, Validators.required],
-            fromDate: [null, Validators.required],
-            toDate: [null, Validators.required],
+            verifiedDate: [null, Validators.required],
         });
 
     }

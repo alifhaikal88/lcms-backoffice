@@ -85,6 +85,12 @@ import {
 } from "@app/shared/models/eos-withdrawal.model";
 import {EosWithdrawalTaskStarter} from "@app/shared/models/eos-withdrawal-task-starter.model";
 import {DormantWithdrawalTaskStarter} from "@app/shared/models/dormant-withdrawal-task-starter.model";
+import {EosCode, EosCodeResult} from "@app/shared/models/eos-code.model";
+import {EscalationCode, EscalationCodeResult} from "@app/shared/models/escalation-code.model";
+import {
+    WithdrawalEscalationConfiguration,
+    WithdrawalEscalationConfigurationResult
+} from "@app/shared/models/withdrawal-escalation-configuration.model";
 
 @Injectable()
 export class WithdrawalService {
@@ -130,6 +136,84 @@ export class WithdrawalService {
 
     removeEligibilityCode(eligibilityCode: EligibilityCode): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/eligibility-codes/${eligibilityCode.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // ============================================================================================
+    // EOS CODE
+    // ============================================================================================
+
+    findPagedEosCodes(filter: string, page: number): Observable<EosCodeResult> {
+        const url = `${this.ENDPOINT_API}/eos-codes?filter=${filter}&page=${page}`;
+        return this.http.get<EosCodeResult>(url);
+    }
+
+    findEosCodeById(id: number): Observable<EosCode> {
+        const url = `${this.ENDPOINT_API}/eos-codes/${id}`;
+        return this.http.get<EosCode>(url);
+    }
+
+    findEosCodeByCode(code: string): Observable<EosCode> {
+        const url = `${this.ENDPOINT_API}/eos-codes/${code}`;
+        return this.http.get<EosCode>(url);
+    }
+
+    lookupEosCodes(filter: string): Observable<EosCode[]> {
+        const url = `${this.ENDPOINT_API}/eos-codes/lookup?filter=${filter}`;
+        return this.http.get<EosCode[]>(url);
+    }
+
+    saveEosCode(eosCode: EosCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/eos-codes`;
+        return this.http.post<ApplicationSuccess>(url, eosCode);
+    }
+
+    updateEosCode(eosCode: EosCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/eos-codes/${eosCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, eosCode);
+    }
+
+    removeEosCode(eosCode: EosCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/eos-codes/${eosCode.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // ============================================================================================
+    // ESCALATION CODE
+    // ============================================================================================
+
+    findPagedEscalationCodes(filter: string, page: number): Observable<EscalationCodeResult> {
+        const url = `${this.ENDPOINT_API}/escalation-codes?filter=${filter}&page=${page}`;
+        return this.http.get<EscalationCodeResult>(url);
+    }
+
+    findEscalationCodeById(id: number): Observable<EscalationCode> {
+        const url = `${this.ENDPOINT_API}/escalation-codes/${id}`;
+        return this.http.get<EscalationCode>(url);
+    }
+
+    findEscalationCodeByCode(code: string): Observable<EscalationCode> {
+        const url = `${this.ENDPOINT_API}/escalation-codes/${code}`;
+        return this.http.get<EscalationCode>(url);
+    }
+
+    lookupEscalationCodes(filter: string): Observable<EscalationCode[]> {
+        const url = `${this.ENDPOINT_API}/escalation-codes/lookup?filter=${filter}`;
+        return this.http.get<EscalationCode[]>(url);
+    }
+
+    saveEscalationCode(escalationCode: EscalationCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/escalation-codes`;
+        return this.http.post<ApplicationSuccess>(url, escalationCode);
+    }
+
+    updateEscalationCode(escalationCode: EscalationCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/escalation-codes/${escalationCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, escalationCode);
+    }
+
+    removeEscalationCode(escalationCode: EscalationCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/escalation-codes/${escalationCode.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 
@@ -203,6 +287,40 @@ export class WithdrawalService {
 
     removeWithdrawalConfiguration(configuration: WithdrawalConfiguration): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/withdrawal-configurations/${configuration.key}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // ============================================================================================
+    // WITHDRAWAL ESCALATION CONFIGURATION
+    // ============================================================================================
+
+    findPagedWithdrawalEscalationConfigurations(filter: string, page: number): Observable<WithdrawalEscalationConfigurationResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/withdrawal-escalation-configurations?filter=${filter}&page=${page}`);
+        return this.http.get<WithdrawalEscalationConfigurationResult>(url);
+    }
+
+    findWithdrawalEscalationConfigurations(filter: string): Observable<WithdrawalEscalationConfiguration[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/withdrawal-escalation-configurations?filter=${filter}`);
+        return this.http.get<WithdrawalEscalationConfiguration[]>(url);
+    }
+
+    findWithdrawalEscalationConfigurationByKey(key: string): Observable<WithdrawalEscalationConfiguration> {
+        const url = `${this.ENDPOINT_API}/withdrawal-escalation-configurations/${key}`;
+        return this.http.get<WithdrawalEscalationConfiguration>(url);
+    }
+
+    saveWithdrawalEscalationConfiguration(configuration: WithdrawalEscalationConfiguration): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/withdrawal-escalation-configurations`;
+        return this.http.post<ApplicationSuccess>(url, configuration);
+    }
+
+    updateWithdrawalEscalationConfiguration(configuration: WithdrawalEscalationConfiguration): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/withdrawal-escalation-configurations/${configuration.id}`;
+        return this.http.put<ApplicationSuccess>(url, configuration);
+    }
+
+    removeWithdrawalEscalationConfiguration(configuration: WithdrawalEscalationConfiguration): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/withdrawal-escalation-configurations/${configuration.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 

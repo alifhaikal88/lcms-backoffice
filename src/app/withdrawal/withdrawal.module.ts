@@ -353,6 +353,21 @@ import {
 import {
     DormantWithdrawalEditorDialog
 } from "@app/withdrawal/dormant-withdrawals/components/dormant-withdrawal-editor.dialog";
+import {EosCodeEditorDialog} from "@app/withdrawal/eos-codes/components/eos-code-editor.dialog";
+import {EosCodeListPage} from "@app/withdrawal/eos-codes/pages/eos-code-list.page";
+import {EosCodeEffects} from "@app/withdrawal/eos-codes/store/eos-code.effect";
+import {EscalationCodeEffects} from "@app/withdrawal/escalation-codes/store/escalation-code.effect";
+import {EscalationCodeEditorDialog} from "@app/withdrawal/escalation-codes/components/escalation-code-editor.dialog";
+import {EscalationCodeListPage} from "@app/withdrawal/escalation-codes/pages/escalation-code-list.page";
+import {
+    WithdrawalEscalationConfigurationEffects
+} from "@app/withdrawal/withdrawal-escalation-configurations/store/withdrawal-escalation-configuration.effect";
+import {
+    WithdrawalEscalationConfigurationListPage
+} from "@app/withdrawal/withdrawal-escalation-configurations/pages/withdrawal-escalation-configuration-list.page";
+import {
+    WithdrawalEscalationConfigurationEditorDialog
+} from "@app/withdrawal/withdrawal-escalation-configurations/components/withdrawal-escalation-configuration-editor.dialog";
 
 @NgModule({
     imports: [
@@ -362,8 +377,11 @@ import {
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
             EligibilityCodeEffects,
+            EosCodeEffects,
+            EscalationCodeEffects,
             UniversityCodeEffects,
             WithdrawalConfigurationEffects,
+            WithdrawalEscalationConfigurationEffects,
             ProgramEffects,
             WithdrawalBudgetEffects,
             WithdrawalChecklistEffects,
@@ -382,9 +400,18 @@ import {
         // withdrawal configuration
         WithdrawalConfigurationListPage,
         WithdrawalConfigurationEditorDialog,
+        // withdrawal escalation configuration
+        WithdrawalEscalationConfigurationListPage,
+        WithdrawalEscalationConfigurationEditorDialog,
         // eligibility code
         EligibilityCodeEditorDialog,
         EligibilityCodeListPage,
+        // eos code
+        EosCodeEditorDialog,
+        EosCodeListPage,
+        // escalation code
+        EscalationCodeEditorDialog,
+        EscalationCodeListPage,
         // university code
         UniversityCodeAutocomplete,
         UniversityCodeListPage,

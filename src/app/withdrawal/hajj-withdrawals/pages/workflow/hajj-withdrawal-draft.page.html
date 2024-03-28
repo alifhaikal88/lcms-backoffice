@@ -55,9 +55,8 @@
                     <p>{{ hajjWithdrawalTask.document.withdrawalStatus }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Hajj Date</label>
-                    <p>{{ hajjWithdrawalTask.document.fromDate | date:'yyyy-MM-dd' }}
-                        - {{ hajjWithdrawalTask.document.toDate | date:'yyyy-MM-dd' }}</p>
+                    <label class="text-gray-500">Hajj Verified Date</label>
+                    <p>{{ hajjWithdrawalTask.document.verifiedDate | date:'yyyy-MM-dd' }}</p>
                 </div>
             </div>
             <div class="p-card-footer flex justify-content-end flex-wrap">

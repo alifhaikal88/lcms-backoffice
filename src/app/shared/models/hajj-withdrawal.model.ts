@@ -5,8 +5,7 @@ import {initFlowData} from "@app/shared/models/flow-data.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 
 export interface HajjWithdrawal extends Withdrawal {
-    fromDate: Date | null;
-    toDate: Date | null;
+    verifiedDate: Date | null;
 }
 
 export interface HajjWithdrawalResult {
@@ -36,8 +35,7 @@ export interface HajjWithdrawalRecordSummaryResult {
 }
 
 export interface HajjWithdrawalTaskSummary extends Task {
-    fromDate: Date;
-    toDate: Date;
+    verifiedDate: Date;
     document: HajjWithdrawal;
 }
 
@@ -68,13 +66,12 @@ export const initHajjWithdrawal: HajjWithdrawal = {
     entitledAmount: 0,
     militaryId: "",
     paymentMethod: undefined,
-    toDate: undefined,
     withdrawalSource: undefined,
     withdrawalStatus: undefined,
     withdrawalType: undefined,
     uuid: "",
     description: "",
-    fromDate: null,
+    verifiedDate: null,
     referenceNo: "",
     sourceNo: "",
     flowData: initFlowData,
@@ -85,7 +82,7 @@ export const initHajjWithdrawal: HajjWithdrawal = {
 export const initHajjWithdrawals: HajjWithdrawal[] = [];
 
 export const initHajjWithdrawalTaskSummary: HajjWithdrawalTaskSummary = {
-    fromDate: undefined, toDate: undefined,
+    verifiedDate: undefined,
     uuid: "",
     candidate: "",
     createdDate: undefined,

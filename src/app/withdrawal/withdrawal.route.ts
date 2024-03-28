@@ -169,6 +169,11 @@ import {
 import {
     DormantWithdrawalTaskDetailPage
 } from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-task-detail.page";
+import {EosCodeListPage} from "@app/withdrawal/eos-codes/pages/eos-code-list.page";
+import {EscalationCodeListPage} from "@app/withdrawal/escalation-codes/pages/escalation-code-list.page";
+import {
+    WithdrawalEscalationConfigurationListPage
+} from "@app/withdrawal/withdrawal-escalation-configurations/pages/withdrawal-escalation-configuration-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -177,12 +182,24 @@ import {
             component: EligibilityCodeListPage,
         },
         {
+            path: 'eos-codes',
+            component: EosCodeListPage,
+        },
+        {
+            path: 'escalation-codes',
+            component: EscalationCodeListPage,
+        },
+        {
             path: 'university-codes',
             component: UniversityCodeListPage,
         },
         {
             path: 'withdrawal-configurations',
             component: WithdrawalConfigurationListPage,
+        },
+        {
+            path: 'withdrawal-escalation-configurations',
+            component: WithdrawalEscalationConfigurationListPage,
         },
         {
             path: 'programs',

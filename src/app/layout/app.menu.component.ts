@@ -259,6 +259,11 @@ export class AppMenuComponent implements OnInit {
                         routerLink: ['/common/account-codes']
                     },
                     {
+                        label: 'Withdrawal Escalation Configurations',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/withdrawal/withdrawal-escalation-configurations']
+                    },
+                    {
                         label: 'Withdrawal Configurations',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/withdrawal/withdrawal-configurations']
@@ -272,6 +277,16 @@ export class AppMenuComponent implements OnInit {
                         label: 'Program',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/withdrawal/programs']
+                    },
+                    {
+                        label: 'EOS Codes',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/withdrawal/eos-codes']
+                    },
+                    {
+                        label: 'Escalation Codes',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/withdrawal/escalation-codes']
                     },
                     {
                         label: 'Eligibility Codes',

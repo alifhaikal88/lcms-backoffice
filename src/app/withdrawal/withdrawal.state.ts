@@ -39,6 +39,16 @@ import {EosWithdrawalState} from "@app/withdrawal/eos-withdrawals/store/eos-with
 import {eosWithdrawalReducer} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.reducer";
 import {DormantWithdrawalState} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.state";
 import {dormantWithdrawalReducer} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.reducer";
+import {EosCodeState} from "@app/withdrawal/eos-codes/store/eos-code.state";
+import {eosCodeReducer} from "@app/withdrawal/eos-codes/store/eos-code.reducer";
+import {EscalationCodeState} from "@app/withdrawal/escalation-codes/store/escalation-code.state";
+import {escalationCodeReducer} from "@app/withdrawal/escalation-codes/store/escalation-code.reducer";
+import {
+    WithdrawalEscalationConfigurationState
+} from "@app/withdrawal/withdrawal-escalation-configurations/store/withdrawal-escalation-configuration.state";
+import {
+    withdrawalEscalationConfigurationReducer
+} from "@app/withdrawal/withdrawal-escalation-configurations/store/withdrawal-escalation-configuration.reducer";
 
 export const FEATURE_NAME = 'withdrawal';
 export const selectWithdrawalModuleState = createFeatureSelector<WithdrawalModuleState>(
@@ -46,9 +56,12 @@ export const selectWithdrawalModuleState = createFeatureSelector<WithdrawalModul
 );
 
 export interface WithdrawalModuleState {
+    eosCodeState: EosCodeState;
+    escalationCodeState: EscalationCodeState;
     eligibilityCodeState: EligibilityCodeState;
     universityCodeState: UniversityCodeState;
     withdrawalConfigurationState: WithdrawalConfigurationState;
+    withdrawalEscalationConfigurationState: WithdrawalEscalationConfigurationState;
     withdrawalBudgetState: WithdrawalBudgetState;
     withdrawalChecklistState: WithdrawalChecklistState;
     programState: ProgramState;
@@ -64,9 +77,12 @@ export interface WithdrawalModuleState {
 }
 
 export const reducers: ActionReducerMap<WithdrawalModuleState> = {
+    eosCodeState: eosCodeReducer,
+    escalationCodeState: escalationCodeReducer,
     eligibilityCodeState: eligibilityCodeReducer,
     universityCodeState: universityCodeReducer,
     withdrawalConfigurationState: withdrawalConfigurationReducer,
+    withdrawalEscalationConfigurationState: withdrawalEscalationConfigurationReducer,
     withdrawalBudgetState: withdrawalBudgetReducer,
     withdrawalChecklistState: withdrawalChecklistReducer,
     programState: programReducer,
