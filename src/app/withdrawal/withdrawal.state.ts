@@ -49,6 +49,14 @@ import {
 import {
     withdrawalEscalationConfigurationReducer
 } from "@app/withdrawal/withdrawal-escalation-configurations/store/withdrawal-escalation-configuration.reducer";
+import {FiftyWithdrawalState} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.state";
+import {VoluntaryWithdrawalState} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.state";
+import {DeathWithdrawalState} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.state";
+import {DisabilityWithdrawalState} from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.state";
+import {fiftyWithdrawalReducer} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.reducer";
+import {voluntaryWithdrawalReducer} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.reducer";
+import {deathWithdrawalReducer} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.reducer";
+import {disabilityWithdrawalReducer} from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.reducer";
 
 export const FEATURE_NAME = 'withdrawal';
 export const selectWithdrawalModuleState = createFeatureSelector<WithdrawalModuleState>(
@@ -72,6 +80,10 @@ export interface WithdrawalModuleState {
     housingWithdrawalState: HousingWithdrawalState;
     eosWithdrawalState: EosWithdrawalState;
     dormantWithdrawalState: DormantWithdrawalState;
+    fiftyWithdrawalState: FiftyWithdrawalState;
+    voluntaryWithdrawalState: VoluntaryWithdrawalState;
+    deathWithdrawalState: DeathWithdrawalState;
+    disabilityWithdrawalState: DisabilityWithdrawalState;
     withdrawalAmendmentState: WithdrawalAmendmentState;
     withdrawalCancellationState: WithdrawalCancellationState;
 }
@@ -93,6 +105,10 @@ export const reducers: ActionReducerMap<WithdrawalModuleState> = {
     housingWithdrawalState: housingWithdrawalReducer,
     eosWithdrawalState: eosWithdrawalReducer,
     dormantWithdrawalState: dormantWithdrawalReducer,
+    fiftyWithdrawalState: fiftyWithdrawalReducer,
+    voluntaryWithdrawalState: voluntaryWithdrawalReducer,
+    deathWithdrawalState: deathWithdrawalReducer,
+    disabilityWithdrawalState: disabilityWithdrawalReducer,
     withdrawalAmendmentState: withdrawalAmendmentReducer,
     withdrawalCancellationState: withdrawalCancellationReducer,
 };

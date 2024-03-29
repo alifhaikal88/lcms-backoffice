@@ -1,0 +1,139 @@
+import {AfterViewInit, ChangeDetectorRef, Component, Input, OnDestroy, OnInit} from '@angular/core';
+import {Observable} from 'rxjs';
+import {ConfirmationService, MenuItem} from 'primeng/api';
+import {Location} from '@angular/common';
+import {AppState} from '@app/core/core.state';
+import {select, Store} from '@ngrx/store';
+import {FormBuilder, FormGroup} from '@angular/forms';
+import {Router} from '@angular/router';
+import {DeathWithdrawal, DeathWithdrawalTaskSummary} from '@app/shared/models/death-withdrawal.model';
+import {WithdrawalService} from '@app/services/withdrawal.service';
+import {UntilDestroy} from '@ngneat/until-destroy';
+import {TaskQuerier} from '@app/shared/models/task-querier.model';
+import {updateDeathWithdrawalAction} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
+import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
+import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
+import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {
+    selectDeathWithdrawalDocumentChecklists,
+    selectDeathWithdrawalDocuments,
+    selectDeathWithdrawalTransactions
+} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
+import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+
+@UntilDestroy()
+@Component({
+    selector: 'lcms-death-withdrawal-page',
+    template: ''
+})
+export class DeathWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
+    @Input() deathWithdrawalTask!: DeathWithdrawalTaskSummary;
+    mainForm: FormGroup;
+    totalAmount = 0;
+    deathWithdrawal$!: Observable<DeathWithdrawal>;
+    deathWithdrawal: DeathWithdrawal | null;
+    deathWithdrawalBudget$: Observable<WithdrawalBudget>;
+    deathWithdrawalDocuments$: Observable<WithdrawalDocument[]>;
+    deathWithdrawalDocumentChecklists$: Observable<WithdrawalDocumentChecklist[]>;
+    deathWithdrawalTransactions$: Observable<WithdrawalTransaction[]>;
+    displayEditorDialog = false;
+    displayEntryEditorDialog = false;
+    displayAboutDialog = false;
+    displayRemoveDialog = false;
+    displayQueryDialog = false;
+    actionMenuItems: MenuItem[] = [];
+    printMenuItems: MenuItem[] = [];
+    states: any[] = [];
+
+    constructor(public confirmationService: ConfirmationService,
+                public withdrawalService: WithdrawalService,
+                public fb: FormBuilder,
+                public store: Store<AppState>,
+                public cdr: ChangeDetectorRef,
+                public location: Location,
+                public router: Router) {
+        this.deathWithdrawal = null;
+        this.deathWithdrawalDocuments$ = this.store.pipe(select(selectDeathWithdrawalDocuments));
+        this.deathWithdrawalDocumentChecklists$ = this.store.pipe(select(selectDeathWithdrawalDocumentChecklists));
+        this.deathWithdrawalTransactions$ = this.store.pipe(select(selectDeathWithdrawalTransactions));
+        this.states = [
+            {status: 'DRAFT', current: true},
+            {status: 'VERIFY', current: false},
+            {status: 'CHECK', current: false},
+            {status: 'APPROVE', current: false}
+        ];
+    }
+
+    ngOnInit() {
+    }
+
+    queryTask(val: TaskQuerier) {
+        // this.store.dispatch(
+        //     queryDeathWithdrawalTaskAction({
+        //         taskId: this.DeathWithdrawalTask.taskId,
+        //         body: {queryComment: val.queryComment, flowStateCandidate: val.flowStateCandidate}
+        //     })
+        // );
+    }
+
+
+    showEditorDialog() {
+        this.displayEditorDialog = true;
+    }
+
+    hideEditorDialog() {
+        this.displayEditorDialog = false;
+    }
+
+
+    onUpdate(verification: DeathWithdrawal) {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(updateDeathWithdrawalAction(verification));
+            }
+        });
+    }
+
+
+    showAboutDialog() {
+        this.displayAboutDialog = true;
+    }
+
+    hideAboutDialog() {
+        this.displayAboutDialog = false;
+    }
+
+    showRemoveDialog() {
+        this.displayRemoveDialog = true;
+    }
+
+    hideRemoveDialog() {
+        this.displayRemoveDialog = false;
+    }
+
+    showQueryDialog() {
+        this.displayQueryDialog = true;
+    }
+
+    hideQueryDialog() {
+        this.displayQueryDialog = false;
+    }
+
+    goBack() {
+        this.location.back();
+    }
+
+    back() {
+        this.router.navigate(['withdrawal/death-withdrawals/inbox/assigned']);
+    }
+
+    ngAfterViewInit() {
+    }
+
+    ngOnDestroy() {
+    }
+}
+

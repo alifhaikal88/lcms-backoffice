@@ -91,6 +91,32 @@ import {
     WithdrawalEscalationConfiguration,
     WithdrawalEscalationConfigurationResult
 } from "@app/shared/models/withdrawal-escalation-configuration.model";
+import {
+    DisabilityWithdrawal,
+    DisabilityWithdrawalRecordSummary,
+    DisabilityWithdrawalRecordSummaryResult, DisabilityWithdrawalResult,
+    DisabilityWithdrawalTaskSummary,
+    DisabilityWithdrawalTaskSummaryResult
+} from "@app/shared/models/disability-withdrawal.model";
+import {
+    FiftyWithdrawal, FiftyWithdrawalRecordSummary,
+    FiftyWithdrawalRecordSummaryResult, FiftyWithdrawalResult, FiftyWithdrawalTaskSummary,
+    FiftyWithdrawalTaskSummaryResult
+} from "@app/shared/models/fifty-withdrawal.model";
+import {FiftyWithdrawalTaskStarter} from "@app/shared/models/fifty-withdrawal-task-starter.model";
+import {
+    VoluntaryWithdrawal, VoluntaryWithdrawalRecordSummary,
+    VoluntaryWithdrawalRecordSummaryResult, VoluntaryWithdrawalResult, VoluntaryWithdrawalTaskSummary,
+    VoluntaryWithdrawalTaskSummaryResult
+} from "@app/shared/models/voluntary-withdrawal.model";
+import {VoluntaryWithdrawalTaskStarter} from "@app/shared/models/voluntary-withdrawal-task-starter.model";
+import {
+    DeathWithdrawal, DeathWithdrawalRecordSummary,
+    DeathWithdrawalRecordSummaryResult, DeathWithdrawalResult, DeathWithdrawalTaskSummary,
+    DeathWithdrawalTaskSummaryResult
+} from "@app/shared/models/death-withdrawal.model";
+import {DeathWithdrawalTaskStarter} from "@app/shared/models/death-withdrawal-task-starter.model";
+import {DisabilityWithdrawalTaskStarter} from "@app/shared/models/disability-withdrawal-task-starter.model";
 
 @Injectable()
 export class WithdrawalService {
@@ -1010,6 +1036,390 @@ export class WithdrawalService {
 
     countPooledDormantWithdrawalTask(): Observable<number> {
         const url = `${this.ENDPOINT_API}/dormant-withdrawals/count-pooled-task`;
+        return this.http.get<number>(url);
+    }
+
+    // =================================================================================================================
+    // FIFTY WITHDRAWAL
+    // =================================================================================================================
+
+    findFiftyWithdrawalByReferenceNo(referenceNo: string): Observable<FiftyWithdrawal> {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/${referenceNo}`;
+        return this.http.get<FiftyWithdrawal>(url);
+    }
+
+    findAssignedFiftyWithdrawals(filter: string, page: number): Observable<FiftyWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<FiftyWithdrawalTaskSummaryResult>(url);
+    }
+
+    findPooledFiftyWithdrawals(filter: string, page: number): Observable<FiftyWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<FiftyWithdrawalTaskSummaryResult>(url);
+    }
+
+    findRecordFiftyWithdrawals(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<FiftyWithdrawalRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/fifty-withdrawals/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<FiftyWithdrawalRecordSummaryResult>(url);
+    }
+
+    findFiftyWithdrawalTaskByTaskId(taskId: string): Observable<FiftyWithdrawalTaskSummary> {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<FiftyWithdrawalTaskSummary>(url);
+    }
+
+    findFiftyWithdrawalRecordByRecordId(recordId: string): Observable<FiftyWithdrawalRecordSummary> {
+        return this.http.get<FiftyWithdrawalRecordSummary>(
+            this.ENDPOINT_API + '/fifty-withdrawals/view-record/' + recordId
+        );
+    }
+
+    findPagedFiftyWithdrawals(filter: string, page: number): Observable<FiftyWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals?filter=${filter}&page=${page}`;
+        return this.http.get<FiftyWithdrawalResult>(url);
+    }
+
+    startFiftyWithdrawalTask(starter: FiftyWithdrawalTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/start-task`;
+        return this.http.post<ApplicationSuccess>(url, starter);
+    }
+
+    completeFiftyWithdrawalTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseFiftyWithdrawalTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/release-task/${taskId}`;
+        return this.http.post(url, null);
+    }
+
+    claimFiftyWithdrawalTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/claim-task/${taskId}`;
+        return this.http.post(url, null);
+    }
+
+    removeFiftyWithdrawalTask(taskId: string, remover: TaskRemover) {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/remove-task/${taskId}`;
+        return this.http.post(url, remover);
+    }
+
+    updateFiftyWithdrawal(withdrawal: FiftyWithdrawal): Observable<FiftyWithdrawal> {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/${withdrawal.referenceNo}`;
+        return this.http.put<FiftyWithdrawal>(url, withdrawal);
+    }
+
+    queryFiftyWithdrawalTask(taskId: string, task: TaskQuerier) {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/query/${taskId}`;
+        return this.http.post(url, {
+            queryComment: task.queryComment
+        });
+    }
+
+    countAssignedFiftyWithdrawalTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/count-assigned-task`;
+        return this.http.get<number>(url);
+    }
+
+    countPooledFiftyWithdrawalTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/count-pooled-task`;
+        return this.http.get<number>(url);
+    }
+
+    // =================================================================================================================
+    // VOLUNTARY WITHDRAWAL
+    // =================================================================================================================
+
+    findVoluntaryWithdrawalByReferenceNo(referenceNo: string): Observable<VoluntaryWithdrawal> {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/${referenceNo}`;
+        return this.http.get<VoluntaryWithdrawal>(url);
+    }
+
+    findAssignedVoluntaryWithdrawals(filter: string, page: number): Observable<VoluntaryWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<VoluntaryWithdrawalTaskSummaryResult>(url);
+    }
+
+    findPooledVoluntaryWithdrawals(filter: string, page: number): Observable<VoluntaryWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<VoluntaryWithdrawalTaskSummaryResult>(url);
+    }
+
+    findRecordVoluntaryWithdrawals(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<VoluntaryWithdrawalRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/voluntary-withdrawals/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<VoluntaryWithdrawalRecordSummaryResult>(url);
+    }
+
+    findVoluntaryWithdrawalTaskByTaskId(taskId: string): Observable<VoluntaryWithdrawalTaskSummary> {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<VoluntaryWithdrawalTaskSummary>(url);
+    }
+
+    findVoluntaryWithdrawalRecordByRecordId(recordId: string): Observable<VoluntaryWithdrawalRecordSummary> {
+        return this.http.get<VoluntaryWithdrawalRecordSummary>(
+            this.ENDPOINT_API + '/voluntary-withdrawals/view-record/' + recordId
+        );
+    }
+
+    findPagedVoluntaryWithdrawals(filter: string, page: number): Observable<VoluntaryWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals?filter=${filter}&page=${page}`;
+        return this.http.get<VoluntaryWithdrawalResult>(url);
+    }
+
+    startVoluntaryWithdrawalTask(starter: VoluntaryWithdrawalTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/start-task`;
+        return this.http.post<ApplicationSuccess>(url, starter);
+    }
+
+    completeVoluntaryWithdrawalTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseVoluntaryWithdrawalTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/release-task/${taskId}`;
+        return this.http.post(url, null);
+    }
+
+    claimVoluntaryWithdrawalTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/claim-task/${taskId}`;
+        return this.http.post(url, null);
+    }
+
+    removeVoluntaryWithdrawalTask(taskId: string, remover: TaskRemover) {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/remove-task/${taskId}`;
+        return this.http.post(url, remover);
+    }
+
+    updateVoluntaryWithdrawal(withdrawal: VoluntaryWithdrawal): Observable<VoluntaryWithdrawal> {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/${withdrawal.referenceNo}`;
+        return this.http.put<VoluntaryWithdrawal>(url, withdrawal);
+    }
+
+    queryVoluntaryWithdrawalTask(taskId: string, task: TaskQuerier) {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/query/${taskId}`;
+        return this.http.post(url, {
+            queryComment: task.queryComment
+        });
+    }
+
+    countAssignedVoluntaryWithdrawalTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/count-assigned-task`;
+        return this.http.get<number>(url);
+    }
+
+    countPooledVoluntaryWithdrawalTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/count-pooled-task`;
+        return this.http.get<number>(url);
+    }
+
+    // =================================================================================================================
+    // DEATH WITHDRAWAL
+    // =================================================================================================================
+
+    findDeathWithdrawalByReferenceNo(referenceNo: string): Observable<DeathWithdrawal> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/${referenceNo}`;
+        return this.http.get<DeathWithdrawal>(url);
+    }
+
+    findAssignedDeathWithdrawals(filter: string, page: number): Observable<DeathWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<DeathWithdrawalTaskSummaryResult>(url);
+    }
+
+    findPooledDeathWithdrawals(filter: string, page: number): Observable<DeathWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<DeathWithdrawalTaskSummaryResult>(url);
+    }
+
+    findRecordDeathWithdrawals(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<DeathWithdrawalRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/death-withdrawals/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<DeathWithdrawalRecordSummaryResult>(url);
+    }
+
+    findDeathWithdrawalTaskByTaskId(taskId: string): Observable<DeathWithdrawalTaskSummary> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<DeathWithdrawalTaskSummary>(url);
+    }
+
+    findDeathWithdrawalRecordByRecordId(recordId: string): Observable<DeathWithdrawalRecordSummary> {
+        return this.http.get<DeathWithdrawalRecordSummary>(
+            this.ENDPOINT_API + '/death-withdrawals/view-record/' + recordId
+        );
+    }
+
+    findPagedDeathWithdrawals(filter: string, page: number): Observable<DeathWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals?filter=${filter}&page=${page}`;
+        return this.http.get<DeathWithdrawalResult>(url);
+    }
+
+    startDeathWithdrawalTask(starter: DeathWithdrawalTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/start-task`;
+        return this.http.post<ApplicationSuccess>(url, starter);
+    }
+
+    completeDeathWithdrawalTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseDeathWithdrawalTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/release-task/${taskId}`;
+        return this.http.post(url, null);
+    }
+
+    claimDeathWithdrawalTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/claim-task/${taskId}`;
+        return this.http.post(url, null);
+    }
+
+    removeDeathWithdrawalTask(taskId: string, remover: TaskRemover) {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/remove-task/${taskId}`;
+        return this.http.post(url, remover);
+    }
+
+    updateDeathWithdrawal(withdrawal: DeathWithdrawal): Observable<DeathWithdrawal> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/${withdrawal.referenceNo}`;
+        return this.http.put<DeathWithdrawal>(url, withdrawal);
+    }
+
+    queryDeathWithdrawalTask(taskId: string, task: TaskQuerier) {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/query/${taskId}`;
+        return this.http.post(url, {
+            queryComment: task.queryComment
+        });
+    }
+
+    countAssignedDeathWithdrawalTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/count-assigned-task`;
+        return this.http.get<number>(url);
+    }
+
+    countPooledDeathWithdrawalTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/count-pooled-task`;
+        return this.http.get<number>(url);
+    }
+
+    // =================================================================================================================
+    // DISABILITY WITHDRAWAL
+    // =================================================================================================================
+
+    findDisabilityWithdrawalByReferenceNo(referenceNo: string): Observable<DisabilityWithdrawal> {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/${referenceNo}`;
+        return this.http.get<DisabilityWithdrawal>(url);
+    }
+
+    findAssignedDisabilityWithdrawals(filter: string, page: number): Observable<DisabilityWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<DisabilityWithdrawalTaskSummaryResult>(url);
+    }
+
+    findPooledDisabilityWithdrawals(filter: string, page: number): Observable<DisabilityWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<DisabilityWithdrawalTaskSummaryResult>(url);
+    }
+
+    findRecordDisabilityWithdrawals(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<DisabilityWithdrawalRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/disability-withdrawals/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<DisabilityWithdrawalRecordSummaryResult>(url);
+    }
+
+    findDisabilityWithdrawalTaskByTaskId(taskId: string): Observable<DisabilityWithdrawalTaskSummary> {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<DisabilityWithdrawalTaskSummary>(url);
+    }
+
+    findDisabilityWithdrawalRecordByRecordId(recordId: string): Observable<DisabilityWithdrawalRecordSummary> {
+        return this.http.get<DisabilityWithdrawalRecordSummary>(
+            this.ENDPOINT_API + '/disability-withdrawals/view-record/' + recordId
+        );
+    }
+
+    findPagedDisabilityWithdrawals(filter: string, page: number): Observable<DisabilityWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals?filter=${filter}&page=${page}`;
+        return this.http.get<DisabilityWithdrawalResult>(url);
+    }
+
+    startDisabilityWithdrawalTask(starter: DisabilityWithdrawalTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/start-task`;
+        return this.http.post<ApplicationSuccess>(url, starter);
+    }
+
+    completeDisabilityWithdrawalTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseDisabilityWithdrawalTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/release-task/${taskId}`;
+        return this.http.post(url, null);
+    }
+
+    claimDisabilityWithdrawalTask(taskId: string) {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/claim-task/${taskId}`;
+        return this.http.post(url, null);
+    }
+
+    removeDisabilityWithdrawalTask(taskId: string, remover: TaskRemover) {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/remove-task/${taskId}`;
+        return this.http.post(url, remover);
+    }
+
+    updateDisabilityWithdrawal(withdrawal: DisabilityWithdrawal): Observable<DisabilityWithdrawal> {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/${withdrawal.referenceNo}`;
+        return this.http.put<DisabilityWithdrawal>(url, withdrawal);
+    }
+
+    queryDisabilityWithdrawalTask(taskId: string, task: TaskQuerier) {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/query/${taskId}`;
+        return this.http.post(url, {
+            queryComment: task.queryComment
+        });
+    }
+
+    countAssignedDisabilityWithdrawalTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/count-assigned-task`;
+        return this.http.get<number>(url);
+    }
+
+    countPooledDisabilityWithdrawalTask(): Observable<number> {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/count-pooled-task`;
         return this.http.get<number>(url);
     }
 

@@ -1,0 +1,206 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="p-card px-3 py-3">
+            <div class="flex justify-content-between">
+                <div>
+                    <h5> {{ voluntaryWithdrawalTask?.referenceNo }}: {{ voluntaryWithdrawalTask?.description }} </h5>
+                </div>
+                <div class="flex">
+                    <div class="badge-container">
+                        <ng-container *ngFor="let state of states; let i = index; let last = last;">
+                            <div class="badge-item">
+                                <p-badge [value]="state.status"
+                                         [ngClass]="{'state-badge-on': state.current, 'state-badge-off': !state.current}"></p-badge>
+                            </div>
+                            <!-- Display the arrow icon for all items except the last one -->
+                            <i *ngIf="!last" class="pi pi-chevron-right arrow-icon"></i>
+                        </ng-container>
+                    </div>
+                    <p-button
+                        icon="pi pi-ellipsis-v"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="onShowMenu($event,actionContextMenu)">
+                    </p-button>
+                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+                </div>
+            </div>
+            <p-divider></p-divider>
+            <div class="formgrid grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Military Id</label>
+                    <p>
+                        <lcms-clipboard-copy [textToCopy]="voluntaryWithdrawalTask.document.militaryId "></lcms-clipboard-copy>
+                    </p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Name</label>
+                    <p>{{ voluntaryWithdrawalTask.document.contributor?.name }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Status</label>
+                    <p>{{ voluntaryWithdrawalTask.document.contributor?.contributorStatus }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Service</label>
+                    <p>{{ voluntaryWithdrawalTask.document.contributor?.militaryService }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Source</label>
+                    <p>{{ voluntaryWithdrawalTask.document.withdrawalSource }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Type</label>
+                    <p>{{ voluntaryWithdrawalTask.document.withdrawalType }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Status</label>
+                    <p>{{ voluntaryWithdrawalTask.document.withdrawalStatus }}</p>
+                </div>
+            </div>
+            <div class="p-card-footer flex justify-content-end flex-wrap">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="grid flex flex-wrap">
+    <div class="col-9 flex">
+        <div class="p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
+            <p-tabView>
+                <p-tabPanel header="Documents">
+                    <lcms-voluntary-withdrawal-document-table
+                        [voluntaryWithdrawal]="this.voluntaryWithdrawal"
+                        [withdrawalDocuments]="voluntaryWithdrawalDocuments$|async">
+                    </lcms-voluntary-withdrawal-document-table>
+                </p-tabPanel>
+                <p-tabPanel header="Checklist">
+                    <lcms-voluntary-withdrawal-document-checklist-table
+                        [voluntaryWithdrawal]="this.voluntaryWithdrawal"
+                        [withdrawalDocumentChecklists]="voluntaryWithdrawalDocumentChecklists$|async">
+                    </lcms-voluntary-withdrawal-document-checklist-table>
+                </p-tabPanel>
+                <p-tabPanel header="SPBL Journal">
+                    <p-table
+                        [value]="(voluntaryWithdrawalTransactions$|async) || []"
+                        dataKey="id">
+                        <ng-template pTemplate="caption">
+                            <div class="flex align-items-center justify-content-between">
+                                <h5>Journal Entries</h5>
+                            </div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="col-8 text-left">Code</th>
+                                <th class="col-2 text-right">Debit</th>
+                                <th class="col-2 text-right">Credit</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template let-rowData pTemplate="body">
+                            <tr>
+                                <td class="text-left">
+                                    {{ rowData?.accountCode?.code }} {{ rowData?.accountCode?.description }}
+                                </td>
+                                <td class="text-right">
+                                    {{ rowData?.debit | number:'1.2-2' }}
+                                </td>
+                                <td class="text-right">
+                                    {{ rowData?.credit | number:'1.2-2' }}
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <div class="p-d-flex p-ai-center p-jc-between">
+                                No data.
+                            </div>
+                        </ng-template>
+                    </p-table>
+
+                </p-tabPanel>
+            </p-tabView>
+        </div>
+    </div>
+    <div class="col-3 flex">
+        <div>
+            <div class="p-card flex-column flex-grow-1 flex-shrink-1 flex-auto px-3 py-3 lcms-budget-card">
+                <h6 class="text-white">{{ (voluntaryWithdrawalBudget$|async)?.code }}</h6>
+                <div class="formgrid grid">
+                    <div class="field col-12">
+                        <label class="text-gray-500">Daily Budget</label>
+                        <p>{{ (voluntaryWithdrawalBudget$|async)?.budgetedAmount | number:'1.2-2' }}</p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Accumulated </label>
+                        <p>{{ (voluntaryWithdrawalBudget$|async)?.accumulatedAmount | number:'1.2-2' }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-card flex-column flex-grow-1 flex-shrink-1 flex-auto mt-2 px-3 py-3 lcms-number-card">
+                <div class="formgrid grid">
+                    <div class="field col-12">
+                        <label class="text-gray-500">Entitled</label>
+                        <p>{{ voluntaryWithdrawalTask.document.entitledAmount | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Approved</label>
+                        <p>{{ voluntaryWithdrawalTask.document.approvedAmount | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">From Contribution</label>
+                        <p>{{ voluntaryWithdrawalTask.document.contributionPortion | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">From Dividend</label>
+                        <p>{{ voluntaryWithdrawalTask.document.dividendPortion | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Account No</label>
+                        <p>{{ voluntaryWithdrawalTask.document.account?.accountNo }}</p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Account Status</label>
+                        <p>{{ voluntaryWithdrawalTask.document.account?.accountStatus }}</p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Account Type</label>
+                        <p>{{ voluntaryWithdrawalTask.document.account?.accountType }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="grid">
+    <div class="col-12">
+        <div class="flex justify-content-end py-3">
+            <button pButton pRipple
+                    (click)="goBack()"
+                    label="Back"
+                    class="lcms-button-back mr-2"></button>
+            <button pButton pRipple
+                    (click)="rejectTask()"
+                    label="Reject"
+                    class="lcms-button-reject mr-2"></button>
+            <button pButton pRipple
+                    (click)="completeTask()"
+                    label="Register"
+                    class="lcms-button-workflow mr-2"></button>
+        </div>
+    </div>
+</div>
+
+<lcms-about-dialog
+    (onClose)="hideAboutDialog()"
+    [display]="displayAboutDialog"
+    [flowData]="voluntaryWithdrawal.flowData">
+</lcms-about-dialog>
+
+<lcms-voluntary-withdrawal-editor-dialog
+    (hideDialog)="hideEditorDialog()"
+    [showDialog]="displayEditorDialog"
+    [voluntaryWithdrawal]="voluntaryWithdrawal"
+    (update)="onUpdate($event)">
+</lcms-voluntary-withdrawal-editor-dialog>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

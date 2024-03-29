@@ -21,7 +21,6 @@ export class AppTopbarComponent implements OnInit, OnDestroy{
     ngOnInit() {
         this.subscription = this.loaderService.isLoading.subscribe((value) => {
             this.loading = value;
-            console.log(value);
         });
     }
     onMenuButtonClick() {

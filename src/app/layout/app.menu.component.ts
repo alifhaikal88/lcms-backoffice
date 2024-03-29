@@ -137,9 +137,24 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         routerLink: ['/withdrawal/dormant-withdrawals/inbox']
                     },
                     {
+                        label: '50 Year',
+                        icon: 'pi pi-fw pi-folder',
+                        routerLink: ['/withdrawal/fifty-withdrawals/inbox']
+                    },
+                    {
                         label: 'Sukarela',
                         icon: 'pi pi-fw pi-folder',
-                        routerLink: ['/withdrawal/contributors']
+                        routerLink: ['/withdrawal/voluntary-withdrawals/inbox']
+                    },
+                    {
+                        label: 'Death',
+                        icon: 'pi pi-fw pi-folder',
+                        routerLink: ['/withdrawal/death-withdrawals/inbox']
+                    },
+                    {
+                        label: 'Disability',
+                        icon: 'pi pi-fw pi-folder',
+                        routerLink: ['/withdrawal/disability-withdrawals/inbox']
                     },
                     {
                         label: 'Pelarasan',

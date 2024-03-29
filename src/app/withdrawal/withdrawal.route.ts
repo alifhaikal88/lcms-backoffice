@@ -174,6 +174,86 @@ import {EscalationCodeListPage} from "@app/withdrawal/escalation-codes/pages/esc
 import {
     WithdrawalEscalationConfigurationListPage
 } from "@app/withdrawal/withdrawal-escalation-configurations/pages/withdrawal-escalation-configuration-list.page";
+import {FiftyWithdrawalInboxPage} from "@app/withdrawal/fifty-withdrawals/pages/inbox/fifty-withdrawal-inbox.page";
+import {
+    FiftyWithdrawalAssignedTaskPage
+} from "@app/withdrawal/fifty-withdrawals/pages/inbox/fifty-withdrawal-assigned-task.page";
+import {
+    FiftyWithdrawalPooledTaskPage
+} from "@app/withdrawal/fifty-withdrawals/pages/inbox/fifty-withdrawal-pooled-task.page";
+import {
+    FiftyWithdrawalArchivedRecordPage
+} from "@app/withdrawal/fifty-withdrawals/pages/inbox/fifty-withdrawal-archived-record.page";
+import {
+    FiftyWithdrawalWorkflowPage
+} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-workflow.page";
+import {
+    FiftyWithdrawalTaskStarterPage
+} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-task-starter.page";
+import {
+    FiftyWithdrawalTaskDetailPage
+} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-task-detail.page";
+import {
+    VoluntaryWithdrawalInboxPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/inbox/voluntary-withdrawal-inbox.page";
+import {
+    VoluntaryWithdrawalAssignedTaskPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/inbox/voluntary-withdrawal-assigned-task.page";
+import {
+    VoluntaryWithdrawalPooledTaskPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/inbox/voluntary-withdrawal-pooled-task.page";
+import {
+    VoluntaryWithdrawalArchivedRecordPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/inbox/voluntary-withdrawal-archived-record.page";
+import {
+    VoluntaryWithdrawalWorkflowPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-workflow.page";
+import {
+    VoluntaryWithdrawalTaskStarterPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-task-starter.page";
+import {
+    VoluntaryWithdrawalTaskDetailPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-task-detail.page";
+import {DeathWithdrawalInboxPage} from "@app/withdrawal/death-withdrawals/pages/inbox/death-withdrawal-inbox.page";
+import {
+    DeathWithdrawalAssignedTaskPage
+} from "@app/withdrawal/death-withdrawals/pages/inbox/death-withdrawal-assigned-task.page";
+import {
+    DeathWithdrawalPooledTaskPage
+} from "@app/withdrawal/death-withdrawals/pages/inbox/death-withdrawal-pooled-task.page";
+import {
+    DeathWithdrawalArchivedRecordPage
+} from "@app/withdrawal/death-withdrawals/pages/inbox/death-withdrawal-archived-record.page";
+import {
+    DeathWithdrawalWorkflowPage
+} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-workflow.page";
+import {
+    DeathWithdrawalTaskStarterPage
+} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-task-starter.page";
+import {
+    DeathWithdrawalTaskDetailPage
+} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-task-detail.page";
+import {
+    DisabilityWithdrawalInboxPage
+} from "@app/withdrawal/disability-withdrawals/pages/inbox/disability-withdrawal-inbox.page";
+import {
+    DisabilityWithdrawalAssignedTaskPage
+} from "@app/withdrawal/disability-withdrawals/pages/inbox/disability-withdrawal-assigned-task.page";
+import {
+    DisabilityWithdrawalPooledTaskPage
+} from "@app/withdrawal/disability-withdrawals/pages/inbox/disability-withdrawal-pooled-task.page";
+import {
+    DisabilityWithdrawalArchivedRecordPage
+} from "@app/withdrawal/disability-withdrawals/pages/inbox/disability-withdrawal-archived-record.page";
+import {
+    DisabilityWithdrawalWorkflowPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-workflow.page";
+import {
+    DisabilityWithdrawalTaskStarterPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-task-starter.page";
+import {
+    DisabilityWithdrawalTaskDetailPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-task-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -484,6 +564,186 @@ import {
                     path: 'task/:taskId',
                     data: {breadcrumb: 'Task Detail'},
                     component: DormantWithdrawalTaskDetailPage,
+                },
+            ]
+        },
+        {
+            path: 'fifty-withdrawals/inbox',
+            data: {breadcrumb: 'Fifty Withdrawals'},
+            component: FiftyWithdrawalInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'My Tasks'},
+                    component: FiftyWithdrawalAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Open Tasks'},
+                    component: FiftyWithdrawalPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: FiftyWithdrawalArchivedRecordPage,
+                },
+            ]
+        },
+        {
+            path: 'fifty-withdrawals/workflow',
+            data: {breadcrumb: 'Fifty Withdrawals'},
+            component: FiftyWithdrawalWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: FiftyWithdrawalTaskStarterPage,
+
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: FiftyWithdrawalTaskDetailPage,
+                },
+            ]
+        },
+        {
+            path: 'voluntary-withdrawals/inbox',
+            data: {breadcrumb: 'Voluntary Withdrawals'},
+            component: VoluntaryWithdrawalInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'My Tasks'},
+                    component: VoluntaryWithdrawalAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Open Tasks'},
+                    component: VoluntaryWithdrawalPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: VoluntaryWithdrawalArchivedRecordPage,
+                },
+            ]
+        },
+        {
+            path: 'voluntary-withdrawals/workflow',
+            data: {breadcrumb: 'Voluntary Withdrawals'},
+            component: VoluntaryWithdrawalWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: VoluntaryWithdrawalTaskStarterPage,
+
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: VoluntaryWithdrawalTaskDetailPage,
+                },
+            ]
+        },
+        {
+            path: 'death-withdrawals/inbox',
+            data: {breadcrumb: 'Death Withdrawals'},
+            component: DeathWithdrawalInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'My Tasks'},
+                    component: DeathWithdrawalAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Open Tasks'},
+                    component: DeathWithdrawalPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: DeathWithdrawalArchivedRecordPage,
+                },
+            ]
+        },
+        {
+            path: 'death-withdrawals/workflow',
+            data: {breadcrumb: 'Death Withdrawals'},
+            component: DeathWithdrawalWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: DeathWithdrawalTaskStarterPage,
+
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: DeathWithdrawalTaskDetailPage,
+                },
+            ]
+        },
+        {
+            path: 'disability-withdrawals/inbox',
+            data: {breadcrumb: 'Disability Withdrawals'},
+            component: DisabilityWithdrawalInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'My Tasks'},
+                    component: DisabilityWithdrawalAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Open Tasks'},
+                    component: DisabilityWithdrawalPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: DisabilityWithdrawalArchivedRecordPage,
+                },
+            ]
+        },
+        {
+            path: 'disability-withdrawals/workflow',
+            data: {breadcrumb: 'Disability Withdrawals'},
+            component: DisabilityWithdrawalWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: DisabilityWithdrawalTaskStarterPage,
+
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: DisabilityWithdrawalTaskDetailPage,
                 },
             ]
         },

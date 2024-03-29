@@ -369,6 +369,152 @@ import {
     WithdrawalEscalationConfigurationEditorDialog
 } from "@app/withdrawal/withdrawal-escalation-configurations/components/withdrawal-escalation-configuration-editor.dialog";
 import {EosCodeAutocomplete} from "@app/withdrawal/eos-codes/components/eos-code.autocomplete";
+import {FiftyWithdrawalEffects} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.effect";
+import {DeathWithdrawalEffects} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.effect";
+import {VoluntaryWithdrawalEffects} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.effect";
+import {DisabilityWithdrawalEffects} from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.effect";
+import {
+    FiftyWithdrawalDocumentTable
+} from "@app/withdrawal/fifty-withdrawals/components/fifty-withdrawal-document.table";
+import {
+    FiftyWithdrawalDocumentChecklistTable
+} from "@app/withdrawal/fifty-withdrawals/components/fifty-withdrawal-document-checklist.table";
+import {FiftyWithdrawalInboxPage} from "@app/withdrawal/fifty-withdrawals/pages/inbox/fifty-withdrawal-inbox.page";
+import {
+    FiftyWithdrawalWorkflowPage
+} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-workflow.page";
+import {FiftyWithdrawalSidebar} from "@app/withdrawal/fifty-withdrawals/components/fifty-withdrawal.sidebar";
+import {
+    FiftyWithdrawalAssignedTaskPage
+} from "@app/withdrawal/fifty-withdrawals/pages/inbox/fifty-withdrawal-assigned-task.page";
+import {
+    FiftyWithdrawalPooledTaskPage
+} from "@app/withdrawal/fifty-withdrawals/pages/inbox/fifty-withdrawal-pooled-task.page";
+import {
+    FiftyWithdrawalArchivedRecordPage
+} from "@app/withdrawal/fifty-withdrawals/pages/inbox/fifty-withdrawal-archived-record.page";
+import {FiftyWithdrawalPage} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal.page";
+import {FiftyWithdrawalTaskPage} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-task.page";
+import {
+    FiftyWithdrawalTaskStarterPage
+} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-task-starter.page";
+import {FiftyWithdrawalDraftPage} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-draft.page";
+import {
+    FiftyWithdrawalTaskDetailPage
+} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-task-detail.page";
+import {FiftyWithdrawalEditorDialog} from "@app/withdrawal/fifty-withdrawals/components/fifty-withdrawal-editor.dialog";
+import {
+    VoluntaryWithdrawalDocumentTable
+} from "@app/withdrawal/voluntary-withdrawals/components/voluntary-withdrawal-document.table";
+import {
+    VoluntaryWithdrawalDocumentChecklistTable
+} from "@app/withdrawal/voluntary-withdrawals/components/voluntary-withdrawal-document-checklist.table";
+import {
+    VoluntaryWithdrawalInboxPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/inbox/voluntary-withdrawal-inbox.page";
+import {
+    VoluntaryWithdrawalWorkflowPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-workflow.page";
+import {
+    VoluntaryWithdrawalSidebar
+} from "@app/withdrawal/voluntary-withdrawals/components/voluntary-withdrawal.sidebar";
+import {
+    VoluntaryWithdrawalAssignedTaskPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/inbox/voluntary-withdrawal-assigned-task.page";
+import {
+    VoluntaryWithdrawalPooledTaskPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/inbox/voluntary-withdrawal-pooled-task.page";
+import {
+    VoluntaryWithdrawalArchivedRecordPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/inbox/voluntary-withdrawal-archived-record.page";
+import {VoluntaryWithdrawalPage} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal.page";
+import {
+    VoluntaryWithdrawalTaskPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-task.page";
+import {
+    VoluntaryWithdrawalTaskStarterPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-task-starter.page";
+import {
+    VoluntaryWithdrawalDraftPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-draft.page";
+import {
+    VoluntaryWithdrawalTaskDetailPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-task-detail.page";
+import {
+    VoluntaryWithdrawalEditorDialog
+} from "@app/withdrawal/voluntary-withdrawals/components/voluntary-withdrawal-editor.dialog";
+import {
+    DeathWithdrawalDocumentTable
+} from "@app/withdrawal/death-withdrawals/components/death-withdrawal-document.table";
+import {
+    DeathWithdrawalDocumentChecklistTable
+} from "@app/withdrawal/death-withdrawals/components/death-withdrawal-document-checklist.table";
+import {DeathWithdrawalInboxPage} from "@app/withdrawal/death-withdrawals/pages/inbox/death-withdrawal-inbox.page";
+import {
+    DeathWithdrawalWorkflowPage
+} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-workflow.page";
+import {DeathWithdrawalSidebar} from "@app/withdrawal/death-withdrawals/components/death-withdrawal.sidebar";
+import {
+    DeathWithdrawalAssignedTaskPage
+} from "@app/withdrawal/death-withdrawals/pages/inbox/death-withdrawal-assigned-task.page";
+import {
+    DeathWithdrawalPooledTaskPage
+} from "@app/withdrawal/death-withdrawals/pages/inbox/death-withdrawal-pooled-task.page";
+import {
+    DeathWithdrawalArchivedRecordPage
+} from "@app/withdrawal/death-withdrawals/pages/inbox/death-withdrawal-archived-record.page";
+import {DeathWithdrawalPage} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal.page";
+import {DeathWithdrawalTaskPage} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-task.page";
+import {
+    DeathWithdrawalTaskStarterPage
+} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-task-starter.page";
+import {DeathWithdrawalDraftPage} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-draft.page";
+import {
+    DeathWithdrawalTaskDetailPage
+} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-task-detail.page";
+import {DeathWithdrawalEditorDialog} from "@app/withdrawal/death-withdrawals/components/death-withdrawal-editor.dialog";
+import {
+    DisabilityWithdrawalDocumentTable
+} from "@app/withdrawal/disability-withdrawals/components/disability-withdrawal-document.table";
+import {
+    DisabilityWithdrawalDocumentChecklistTable
+} from "@app/withdrawal/disability-withdrawals/components/disability-withdrawal-document-checklist.table";
+import {
+    DisabilityWithdrawalInboxPage
+} from "@app/withdrawal/disability-withdrawals/pages/inbox/disability-withdrawal-inbox.page";
+import {
+    DisabilityWithdrawalWorkflowPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-workflow.page";
+import {
+    DisabilityWithdrawalSidebar
+} from "@app/withdrawal/disability-withdrawals/components/disability-withdrawal.sidebar";
+import {
+    DisabilityWithdrawalAssignedTaskPage
+} from "@app/withdrawal/disability-withdrawals/pages/inbox/disability-withdrawal-assigned-task.page";
+import {
+    DisabilityWithdrawalPooledTaskPage
+} from "@app/withdrawal/disability-withdrawals/pages/inbox/disability-withdrawal-pooled-task.page";
+import {
+    DisabilityWithdrawalArchivedRecordPage
+} from "@app/withdrawal/disability-withdrawals/pages/inbox/disability-withdrawal-archived-record.page";
+import {
+    DisabilityWithdrawalPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal.page";
+import {
+    DisabilityWithdrawalTaskPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-task.page";
+import {
+    DisabilityWithdrawalTaskStarterPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-task-starter.page";
+import {
+    DisabilityWithdrawalDraftPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-draft.page";
+import {
+    DisabilityWithdrawalTaskDetailPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-task-detail.page";
+import {
+    DisabilityWithdrawalEditorDialog
+} from "@app/withdrawal/disability-withdrawals/components/disability-withdrawal-editor.dialog";
 
 @NgModule({
     imports: [
@@ -394,6 +540,10 @@ import {EosCodeAutocomplete} from "@app/withdrawal/eos-codes/components/eos-code
             HousingWithdrawalEffects,
             EosWithdrawalEffects,
             DormantWithdrawalEffects,
+            FiftyWithdrawalEffects,
+            VoluntaryWithdrawalEffects,
+            DeathWithdrawalEffects,
+            DisabilityWithdrawalEffects,
             WithdrawalAmendmentEffects,
             WithdrawalCancellationEffects,
         ]),
@@ -534,6 +684,70 @@ import {EosCodeAutocomplete} from "@app/withdrawal/eos-codes/components/eos-code
         DormantWithdrawalTaskDetailPage,
         DormantWithdrawalWorkflowPage,
         DormantWithdrawalEditorDialog,
+        // fifty withdrawal
+        FiftyWithdrawalDocumentTable,
+        FiftyWithdrawalDocumentChecklistTable,
+        FiftyWithdrawalInboxPage,
+        FiftyWithdrawalWorkflowPage,
+        FiftyWithdrawalSidebar,
+        FiftyWithdrawalAssignedTaskPage,
+        FiftyWithdrawalPooledTaskPage,
+        FiftyWithdrawalArchivedRecordPage,
+        FiftyWithdrawalPage,
+        FiftyWithdrawalTaskPage,
+        FiftyWithdrawalTaskStarterPage,
+        FiftyWithdrawalDraftPage,
+        FiftyWithdrawalTaskDetailPage,
+        FiftyWithdrawalWorkflowPage,
+        FiftyWithdrawalEditorDialog,
+        // voluntary withdrawal
+        VoluntaryWithdrawalDocumentTable,
+        VoluntaryWithdrawalDocumentChecklistTable,
+        VoluntaryWithdrawalInboxPage,
+        VoluntaryWithdrawalWorkflowPage,
+        VoluntaryWithdrawalSidebar,
+        VoluntaryWithdrawalAssignedTaskPage,
+        VoluntaryWithdrawalPooledTaskPage,
+        VoluntaryWithdrawalArchivedRecordPage,
+        VoluntaryWithdrawalPage,
+        VoluntaryWithdrawalTaskPage,
+        VoluntaryWithdrawalTaskStarterPage,
+        VoluntaryWithdrawalDraftPage,
+        VoluntaryWithdrawalTaskDetailPage,
+        VoluntaryWithdrawalWorkflowPage,
+        VoluntaryWithdrawalEditorDialog,
+        // death withdrawal
+        DeathWithdrawalDocumentTable,
+        DeathWithdrawalDocumentChecklistTable,
+        DeathWithdrawalInboxPage,
+        DeathWithdrawalWorkflowPage,
+        DeathWithdrawalSidebar,
+        DeathWithdrawalAssignedTaskPage,
+        DeathWithdrawalPooledTaskPage,
+        DeathWithdrawalArchivedRecordPage,
+        DeathWithdrawalPage,
+        DeathWithdrawalTaskPage,
+        DeathWithdrawalTaskStarterPage,
+        DeathWithdrawalDraftPage,
+        DeathWithdrawalTaskDetailPage,
+        DeathWithdrawalWorkflowPage,
+        DeathWithdrawalEditorDialog,
+        // disability withdrawal
+        DisabilityWithdrawalDocumentTable,
+        DisabilityWithdrawalDocumentChecklistTable,
+        DisabilityWithdrawalInboxPage,
+        DisabilityWithdrawalWorkflowPage,
+        DisabilityWithdrawalSidebar,
+        DisabilityWithdrawalAssignedTaskPage,
+        DisabilityWithdrawalPooledTaskPage,
+        DisabilityWithdrawalArchivedRecordPage,
+        DisabilityWithdrawalPage,
+        DisabilityWithdrawalTaskPage,
+        DisabilityWithdrawalTaskStarterPage,
+        DisabilityWithdrawalDraftPage,
+        DisabilityWithdrawalTaskDetailPage,
+        DisabilityWithdrawalWorkflowPage,
+        DisabilityWithdrawalEditorDialog,
         // withdrawal amendment
         WithdrawalAmendmentEditorDialog,
         WithdrawalAmendmentSidebar,
