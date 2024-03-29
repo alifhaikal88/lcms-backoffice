@@ -20,6 +20,7 @@ import {IdentityModule} from "@app/identity/identity.module";
 import {SystemModule} from "@app/system/system.module";
 import {AccountingModule} from "@app/accounting/accounting.module";
 import {FrontdeskModule} from "@app/frontdesk/frontdesk.module";
+import {LoaderService} from "@app/services/loader.service";
 
 @NgModule({
     declarations: [
@@ -47,6 +48,7 @@ import {FrontdeskModule} from "@app/frontdesk/frontdesk.module";
         FrontdeskModule,
     ],
     providers: [
+        LoaderService,
         {provide: LocationStrategy, useClass: HashLocationStrategy},
         {provide: HTTP_INTERCEPTORS, useClass: JwtHttpInterceptor, multi: true},
         {provide: HTTP_INTERCEPTORS, useClass: LoaderInterceptor, multi: true},

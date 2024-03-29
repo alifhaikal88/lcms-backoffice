@@ -1,0 +1,18 @@
+@import "../../../assets/lcms/styles/colors.scss";
+
+.loader-hidden {
+    visibility: hidden;
+}
+
+.loader-overlay {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    opacity: 1;
+    z-index: 500000;
+}
+
+:host ::ng-deep .ui-progressbar {
+    background-color: $lcms-light-blue-500;
+}

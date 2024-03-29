@@ -1,18 +1,29 @@
-import {Component, ElementRef, ViewChild} from '@angular/core';
+import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {LayoutService} from 'src/app/layout/service/app.layout.service';
 import {AppSidebarComponent} from './app.sidebar.component';
+import {Subscription} from "rxjs";
+import {LoaderService} from "@app/services/loader.service";
 
 @Component({
     selector: 'lcms-topbar',
     templateUrl: './app.topbar.component.html',
 })
-export class AppTopbarComponent {
+export class AppTopbarComponent implements OnInit, OnDestroy{
+    loading: boolean = false;
+    private subscription: Subscription;
     @ViewChild("menubutton") menuButton!: ElementRef;
 
     @ViewChild(AppSidebarComponent) appSidebar!: AppSidebarComponent;
 
-    constructor(public layoutService: LayoutService, public el: ElementRef) {}
+    constructor(public layoutService: LayoutService, public loaderService: LoaderService, public el: ElementRef) {
+    }
 
+    ngOnInit() {
+        this.subscription = this.loaderService.isLoading.subscribe((value) => {
+            this.loading = value;
+            console.log(value);
+        });
+    }
     onMenuButtonClick() {
         this.layoutService.onMenuToggle();
     }
@@ -40,5 +51,9 @@ export class AppTopbarComponent {
                 ? 'dark'
                 : 'white';
         return logo;
+    }
+
+    ngOnDestroy() {
+        this.subscription.unsubscribe();
     }
 }

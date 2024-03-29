@@ -120,6 +120,7 @@ import {PaymentMethodSelect} from "@app/shared/components/payment-method.select"
 import {WithdrawalReasonPipe} from "@app/shared/pipes/withdrawal-reason.pipe";
 import {ClipboardCopyComponent} from "@app/shared/components/clipboard-copy-component";
 import {NavigateLinkComponent} from "@app/shared/components/navigate-link.component";
+import {LoaderComponent} from "@app/shared/components/loader.component";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -253,6 +254,7 @@ const SHARED_COMPONENTS: any[] = [
     PaymentMethodSelect,
     ClipboardCopyComponent,
     NavigateLinkComponent,
+    LoaderComponent,
 ];
 
 @NgModule({
