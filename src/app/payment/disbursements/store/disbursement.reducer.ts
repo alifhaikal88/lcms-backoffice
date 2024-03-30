@@ -3,7 +3,7 @@ import {DisbursementState, initState} from "@app/payment/disbursements/store/dis
 import {
     findDisbursementByUuidSuccessAction,
     findDisbursementItemsSuccessAction,
-    findPagedDisbursementsSuccessAction,
+    findPagedDisbursementsSuccessAction, findSequenceGeneratorsAction, findSequenceGeneratorsSuccessAction,
     findUndisbursedVouchersSuccessAction,
 } from "@app/payment/disbursements/store/disbursement.action";
 
@@ -21,6 +21,9 @@ const reducer = createReducer(
     }),
     on(findUndisbursedVouchersSuccessAction, (state, {vouchers}) => {
         return {...state, undisbursedVouchers: vouchers};
+    }),
+    on(findSequenceGeneratorsSuccessAction, (state, {generators}) => {
+        return {...state, sequenceGenerators: generators};
     }),
 );
 

@@ -6,3 +6,4 @@ export const selectDisbursementResult = createSelector(selectDisbursementState, 
 export const selectDisbursement = createSelector(selectDisbursementState, state => state.disbursement);
 export const selectDisbursementItems = createSelector(selectDisbursementState, state => state.disbursementItems);
 export const selectUndisbursedVouchers = createSelector(selectDisbursementState, state => state.undisbursedVouchers);
+export const selectSequenceGenerators = createSelector(selectDisbursementState, state => state.sequenceGenerators);

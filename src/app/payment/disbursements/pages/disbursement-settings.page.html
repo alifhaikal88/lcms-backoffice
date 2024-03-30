@@ -1,0 +1,51 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="p-card px-3 py-3">
+
+            <form [formGroup]="updateForm">
+                <ng-container *ngFor="let sequenceGenerator of (sequenceGenerators$|async); let i=index">
+                    <h4 class="ml1">{{ sequenceGenerator.description }}</h4>
+                    <label>Prefix</label>
+                    <span class="md-inputfield">
+    <input
+        pInputText
+        type="text"
+        [formControlName]="replaceAll(sequenceGenerator.code,'.','_') + '_prefix'"/>
+    </span>
+                    <label>Current Value</label>
+                    <span class="md-inputfield">
+    <input
+        pInputText
+        type="number"
+        [formControlName]="replaceAll(sequenceGenerator.code,'.','_') + '_currentValue'"/>
+    <input
+        pInputText
+        type="number"
+        [formControlName]="replaceAll(sequenceGenerator.code,'.','_') + '_incrementValue'"/>
+    </span>
+                    <label>Sequence Format</label>
+                    <span class="md-inputfield">
+    <input
+        pInputText
+        type="text"
+        [formControlName]="replaceAll(sequenceGenerator.code,'.','_') + '_sequenceFormat'"/>
+    </span>
+                </ng-container>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="grid">
+    <div class="col-12">
+        <div class="flex justify-content-end py-3">
+            <button pButton pRipple
+                    (click)="update()"
+                    label="Update"
+                    class="lcms-button-reject mr-2"></button>
+        </div>
+    </div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

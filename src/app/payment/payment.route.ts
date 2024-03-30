@@ -41,6 +41,7 @@ import {
 import {
     PartnerPaymentTaskDetailPage
 } from "@app/payment/partner-payments/pages/workflow/partner-payment-task-detail.page";
+import {DisbursementSettingsPage} from "@app/payment/disbursements/pages/disbursement-settings.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -160,6 +161,11 @@ import {
             path: 'disbursements/generator',
             data: {breadcrumb: 'Disbursement Generator'},
             component: DisbursementGeneratorPage
+        },
+        {
+            path: 'disbursements/settings',
+            data: {breadcrumb: 'Disbursement Settings'},
+            component: DisbursementSettingsPage
         },
         {
             path: 'disbursements',

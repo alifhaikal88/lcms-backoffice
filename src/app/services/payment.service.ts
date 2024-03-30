@@ -35,6 +35,7 @@ import {
 } from "@app/shared/models/partner-payment.model";
 import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task-starter.model";
 import {PartnerPaymentTransaction} from "@app/shared/models/partner-payment-transaction.model";
+import {SequenceGenerator} from "@app/shared/models/sequence-generator.model";
 
 @Injectable()
 export class PaymentService {
@@ -473,15 +474,15 @@ export class PaymentService {
     //     );
     // }
 
-    //
-    // findSequenceGenerators(): Observable<SequenceGenerator[]> {
-    //     const url = `${this.ENDPOINT_API}/disbursements/settings/sequence-generators`;
-    //     return this.http.get<SequenceGenerator[]>(url);
-    // }
-    //
-    // updateSequenceGenerators(generators: SequenceGenerator[]): Observable<ApplicationSuccess> {
-    //     const url = `${this.ENDPOINT_API}/disbursements/settings/sequence-generators`;
-    //     return this.http.post<ApplicationSuccess>(url, generators);
-    // }
+
+    findSequenceGenerators(): Observable<SequenceGenerator[]> {
+        const url = `${this.ENDPOINT_API}/disbursements/settings/sequence-generators`;
+        return this.http.get<SequenceGenerator[]>(url);
+    }
+
+    updateSequenceGenerators(generators: SequenceGenerator[]): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/disbursements/settings/sequence-generators`;
+        return this.http.post<ApplicationSuccess>(url, generators);
+    }
 }
 

@@ -198,6 +198,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         icon: 'pi pi-fw pi-folder',
                         routerLink: ['/payment/disbursements']
                     },
+                    {
+                        label: 'Settings',
+                        icon: 'pi pi-fw pi-folder',
+                        routerLink: ['/payment/disbursements/settings']
+                    },
                 ]
             },
             {separator: true},

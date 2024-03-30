@@ -79,6 +79,7 @@ import {PartnerPaymentDraftPage} from "@app/payment/partner-payments/pages/workf
 import {
     PartnerPaymentRecordDetailPage
 } from "@app/payment/partner-payments/pages/archive/partner-payment-record-detail.page";
+import {DisbursementSettingsPage} from "@app/payment/disbursements/pages/disbursement-settings.page";
 
 @NgModule({
     imports: [
@@ -138,6 +139,7 @@ import {
         DisbursementGeneratorPage,
         DisbursementListPage,
         DisbursementDetailPage,
+        DisbursementSettingsPage,
     ],
     exports: [],
     providers: [

@@ -21,6 +21,9 @@ import {
     findDisbursementItemsSuccessAction,
     findPagedDisbursementsAction,
     findPagedDisbursementsSuccessAction,
+    findSequenceGeneratorsAction,
+    findSequenceGeneratorsErrorAction,
+    findSequenceGeneratorsSuccessAction,
     findUndisbursedVouchersAction,
     findUndisbursedVouchersErrorAction,
     findUndisbursedVouchersSuccessAction,
@@ -31,6 +34,9 @@ import {
     updateDisbursementItemAction,
     updateDisbursementItemErrorAction,
     updateDisbursementItemSuccessAction,
+    updateSequenceGeneratorsAction,
+    updateSequenceGeneratorsErrorAction,
+    updateSequenceGeneratorsSuccessAction,
 } from "@app/payment/disbursements/store/disbursement.action";
 import {TypedAction} from "@ngrx/store/src/models";
 import {Disbursement} from "@app/shared/models/disbursement.model";
@@ -187,4 +193,27 @@ export class DisbursementEffects {
                 findDisbursementByUuidAction({uuid: disbursement.uuid})
             ])
         ));
+
+
+
+    findSequenceGenerators$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findSequenceGeneratorsAction),
+            switchMap(disbursement => this.paymentService.findSequenceGenerators()
+                .pipe(
+                    map((result) => findSequenceGeneratorsSuccessAction({generators: result})),
+                    catchError(error => of(findSequenceGeneratorsErrorAction(error))))),
+        ));
+
+    updateSequenceGenerators$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(updateSequenceGeneratorsAction),
+            switchMap(action => this.paymentService.updateSequenceGenerators(action.generators)
+                .pipe(
+                    map(success => updateSequenceGeneratorsSuccessAction(success)),
+                    catchError(error => of(updateSequenceGeneratorsErrorAction(error)))
+                )
+            ),
+        ));
+
 }

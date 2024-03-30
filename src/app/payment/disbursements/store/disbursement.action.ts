@@ -8,6 +8,7 @@ import {DisbursementItem} from "@app/shared/models/disbursement-item.model";
 import {VoucherType} from "@app/shared/models/voucher-type.enum";
 import {Voucher} from "@app/shared/models/voucher.model";
 import {DisbursementGenerator} from "@app/shared/models/disbursement-generator.model";
+import {SequenceGenerator} from "@app/shared/models/sequence-generator.model";
 
 export const FIND_PAGED_DISBURSEMENTS = '[Disbursement] Find Paged Disbursement';
 export const FIND_PAGED_DISBURSEMENTS_SUCCESS = '[Disbursement] Find Paged Disbursement Success';
@@ -44,14 +45,21 @@ export const PROCESS_DISBURSEMENT = '[Disbursement] Process Disbursement';
 export const PROCESS_DISBURSEMENT_SUCCESS = '[Disbursement] Process disbursement success';
 export const PROCESS_DISBURSEMENT_ERROR = '[Disbursement] Process disbursement error';
 
-
-
 export const DOWNLOAD_EFT_TEXT_FILE = '[Disbursement] Download eft text file';
 export const DOWNLOAD_EFT_TEXT_FILE_SUCCESS = '[Disbursement] Download eft text file success';
 export const DOWNLOAD_EFT_TEXT_FILE_ERROR = '[Disbursement] Download eft text file success';
 export const PROCESS_EFT = '[Disbursement] Process eft';
 export const PROCESS_EFT_SUCCESS = '[Disbursement] Process eft success';
 export const PROCESS_EFT_ERROR = '[Disbursement] Process eft success';
+
+// sequence generator
+// settings
+export const FIND_SEQUENCE_GENERATORS = '[Disbursement] Find sequence generators';
+export const FIND_SEQUENCE_GENERATORS_SUCCESS = '[Disbursement] Find  sequence generators success';
+export const FIND_SEQUENCE_GENERATORS_ERROR = '[Voucher] Find  sequence generators error';
+export const UPDATE_SEQUENCE_GENERATORS = '[Disbursement] Update sequence generators';
+export const UPDATE_SEQUENCE_GENERATORS_SUCCESS = '[Disbursement] Update sequence generators success';
+export const UPDATE_SEQUENCE_GENERATORS_ERROR = '[Disbursement]  Update sequence generators error';
 
 export const findPagedDisbursementsAction = createAction(
     FIND_PAGED_DISBURSEMENTS,
@@ -176,4 +184,29 @@ export const processDisbursementsSuccessAction = createAction(
 
 export const processDisbursementsErrorAction = createAction(
     PROCESS_DISBURSEMENT_ERROR,
+    props<ApplicationError>());
+
+
+// sequence generators
+export const findSequenceGeneratorsAction = createAction(
+    FIND_SEQUENCE_GENERATORS);
+
+export const findSequenceGeneratorsSuccessAction = createAction(
+    FIND_SEQUENCE_GENERATORS_SUCCESS,
+    props<{ generators: SequenceGenerator[] }>());
+
+export const findSequenceGeneratorsErrorAction = createAction(
+    FIND_SEQUENCE_GENERATORS_ERROR,
+    props<ApplicationError>());
+
+export const updateSequenceGeneratorsAction = createAction(
+    UPDATE_SEQUENCE_GENERATORS,
+    props<{ generators: SequenceGenerator[] }>());
+
+export const updateSequenceGeneratorsSuccessAction = createAction(
+    UPDATE_SEQUENCE_GENERATORS_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const updateSequenceGeneratorsErrorAction = createAction(
+    UPDATE_SEQUENCE_GENERATORS_ERROR,
     props<ApplicationError>());
