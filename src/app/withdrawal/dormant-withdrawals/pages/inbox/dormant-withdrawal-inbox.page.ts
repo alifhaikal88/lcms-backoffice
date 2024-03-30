@@ -6,9 +6,7 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {ConfirmationService} from "primeng/api";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {DormantWithdrawalTaskStarter} from "@app/shared/models/dormant-withdrawal-task-starter.model";
-import {
-    startDormantWithdrawalTaskAction
-} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
+import {startDormantWithdrawalTaskAction} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
 
 @Component({
     selector:'dormant-withdrawal-inbox',

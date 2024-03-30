@@ -1,7 +1,8 @@
 import {
     initPartnerPayment,
     initPartnerPaymentRecordResult,
-    initPartnerPaymentResult, initPartnerPayments,
+    initPartnerPaymentResult,
+    initPartnerPayments,
     initPartnerPaymentTaskResult,
     initPartnerPaymentTaskSummary,
     PartnerPayment,

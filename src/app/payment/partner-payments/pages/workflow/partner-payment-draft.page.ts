@@ -1,7 +1,8 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {PartnerPaymentPage} from '@app/payment/partner-payments/pages/workflow/partner-payment.page';
 import {
-    completePartnerPaymentTaskAction, findPartnerPaymentTransactionsAction,
+    completePartnerPaymentTaskAction,
+    findPartnerPaymentTransactionsAction,
     removePartnerPaymentTaskAction
 } from '@app/payment/partner-payments/store/partner-payment.action';
 import {TaskRemover} from '@app/shared/models/task-remover.model';

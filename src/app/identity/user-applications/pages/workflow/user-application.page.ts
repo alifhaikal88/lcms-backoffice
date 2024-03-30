@@ -9,7 +9,6 @@ import {Router} from '@angular/router';
 import {UserApplication, UserApplicationTaskSummary} from '@app/shared/models/user-application.model';
 import {IdentityService} from '@app/services/identity.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
-import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {updateUserApplicationAction,} from '@app/identity/user-applications/store/user-application.action';
 
 @UntilDestroy()

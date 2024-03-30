@@ -6,9 +6,7 @@ import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
 import {DeathWithdrawalTaskSummary} from "@app/shared/models/death-withdrawal.model";
 import {selectDeathWithdrawalTask} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
-import {
-    findDeathWithdrawalTaskByTaskIdAction
-} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
+import {findDeathWithdrawalTaskByTaskIdAction} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
 
 @Component({
     selector: 'lcms-death-withdrawal-task-detail-page',

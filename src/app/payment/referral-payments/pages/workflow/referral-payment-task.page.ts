@@ -13,8 +13,13 @@ import {ReferralPaymentDraftPage} from '@app/payment/referral-payments/pages/wor
 import {Store} from '@ngrx/store';
 import {ReferralPaymentTaskSummary} from '@app/shared/models/referral-payment.model';
 import {ReferralPaymentState} from '@app/payment/referral-payments/store/referral-payment.state';
-import {loadReferralPaymentAction, resetReferralPaymentAction} from '@app/payment/referral-payments/store/referral-payment.action';
-import {ReferralPaymentRegisterPage} from "@app/payment/referral-payments/pages/workflow/referral-payment-register.page";
+import {
+    loadReferralPaymentAction,
+    resetReferralPaymentAction
+} from '@app/payment/referral-payments/store/referral-payment.action';
+import {
+    ReferralPaymentRegisterPage
+} from "@app/payment/referral-payments/pages/workflow/referral-payment-register.page";
 import {ReferralPaymentCheckPage} from "@app/payment/referral-payments/pages/workflow/referral-payment-check.page";
 
 @Component({

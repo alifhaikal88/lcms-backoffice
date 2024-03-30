@@ -6,9 +6,7 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {ConfirmationService} from "primeng/api";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {EosWithdrawalTaskStarter} from "@app/shared/models/eos-withdrawal-task-starter.model";
-import {
-    startEosWithdrawalTaskAction
-} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
+import {startEosWithdrawalTaskAction} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
 
 @Component({
     selector:'eos-withdrawal-inbox',

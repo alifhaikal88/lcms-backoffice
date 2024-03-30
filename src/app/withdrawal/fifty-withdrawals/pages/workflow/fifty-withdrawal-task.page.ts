@@ -12,9 +12,7 @@ import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Store} from '@ngrx/store';
 import {FiftyWithdrawalTaskSummary} from '@app/shared/models/fifty-withdrawal.model';
 import {FiftyWithdrawalState} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.state";
-import {
-    FiftyWithdrawalDraftPage
-} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-draft.page";
+import {FiftyWithdrawalDraftPage} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-draft.page";
 import {
     loadFiftyWithdrawalAction,
     resetFiftyWithdrawalAction

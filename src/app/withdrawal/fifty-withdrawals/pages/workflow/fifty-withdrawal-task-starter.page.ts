@@ -4,9 +4,7 @@ import {Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {FiftyWithdrawalTaskStarter} from "@app/shared/models/fifty-withdrawal-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {
-    startFiftyWithdrawalTaskAction
-} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
+import {startFiftyWithdrawalTaskAction} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
 
 @Component({
     selector: 'lcms-fifty-withdrawal-task-starter-page',

@@ -5,7 +5,9 @@ import {Observable} from 'rxjs';
 import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
 import {DisabilityWithdrawalTaskSummary} from "@app/shared/models/disability-withdrawal.model";
-import {selectDisabilityWithdrawalTask} from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.selector";
+import {
+    selectDisabilityWithdrawalTask
+} from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.selector";
 import {
     findDisabilityWithdrawalTaskByTaskIdAction
 } from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.action";

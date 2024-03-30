@@ -1,11 +1,10 @@
 import {ActivatedRoute, Router} from '@angular/router';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {UntilDestroy} from '@ngneat/until-destroy';
 import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {filter} from 'rxjs/operators';
 import {ContextMenu} from 'primeng/contextmenu';
 import {ContributionChannelProcessorLog} from "@app/shared/models/contribution-channel-processor-log.model";
 import {Contribution} from "@app/shared/models/contribution.model";
@@ -15,9 +14,11 @@ import {
 import {ContributionChannelProcessorSummary} from "@app/shared/models/contribution-channel-processor-summary.model";
 import {ContributionChannelProcessor} from "@app/shared/models/contribution-channel-processor.model";
 import {
-    selectContributionChannelProcessor, selectContributionChannelProcessorLogs,
+    selectContributionChannelProcessor,
+    selectContributionChannelProcessorLogs,
     selectContributionChannelProcessorSummaries,
-    selectContributionChannelProcessorTransactions, selectRejectedContributions
+    selectContributionChannelProcessorTransactions,
+    selectRejectedContributions
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";
 
 @UntilDestroy()

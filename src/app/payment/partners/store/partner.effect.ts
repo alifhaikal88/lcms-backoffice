@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {catchError, concatMap, map, switchMap, tap, withLatestFrom} from 'rxjs/operators';
+import {catchError, concatMap, map, switchMap, withLatestFrom} from 'rxjs/operators';
 import {select, Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {PaymentService} from '@app/services/payment.service';

@@ -11,7 +11,8 @@ import {Disbursement} from "@app/shared/models/disbursement.model";
 import {selectDisbursement, selectDisbursementItems} from "@app/payment/disbursements/store/disbursement.selector";
 import {
     findDisbursementByUuidAction,
-    findDisbursementItemsAction
+    findDisbursementItemsAction,
+    processDisbursementAction
 } from "@app/payment/disbursements/store/disbursement.action";
 import {DisbursementItem} from "@app/shared/models/disbursement-item.model";
 
@@ -94,8 +95,24 @@ export class DisbursementDetailPage implements OnInit, OnDestroy {
         }
     }
 
-    back() {
+    goBack() {
         this.router.navigate(['payment/disbursements']);
+    }
+
+    cancel() {
+
+    }
+
+    process() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(processDisbursementAction(this.disbursement));
+            }
+        });
+
     }
 
     ngOnDestroy(): void {

@@ -16,10 +16,7 @@ import {
     loadDormantWithdrawalAction,
     newDormantWithdrawalTaskAction
 } from '@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action';
-import {
-    DormantWithdrawalState,
-    initState
-} from '@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.state';
+import {DormantWithdrawalState, initState} from '@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.state';
 
 
 const reducer = createReducer(

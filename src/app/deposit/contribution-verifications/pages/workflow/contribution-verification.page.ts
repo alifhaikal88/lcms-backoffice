@@ -12,7 +12,6 @@ import {
 } from '@app/shared/models/contribution-verification.model';
 import {DepositService} from '@app/services/deposit.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
-import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ContributionVerificationTransaction} from "@app/shared/models/contribution-verification-transaction.model";
 import {
     selectContributionVerificationTransactions

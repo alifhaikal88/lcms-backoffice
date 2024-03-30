@@ -9,7 +9,6 @@ import {Router} from '@angular/router';
 import {ContributorRevision, ContributorRevisionTaskSummary} from '@app/shared/models/contributor-revision.model';
 import {RegistryService} from '@app/services/registry.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
-import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {updateContributorRevisionAction,} from '@app/registry/contributor-revisions/store/contributor-revision.action';
 
 @UntilDestroy()

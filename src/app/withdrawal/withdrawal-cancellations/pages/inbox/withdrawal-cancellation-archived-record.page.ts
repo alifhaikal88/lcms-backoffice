@@ -10,7 +10,9 @@ import {LIMIT} from "@app/app.constants";
 import {
     selectWithdrawalCancellationRecordResult
 } from "@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.selector";
-import {WithdrawalCancellationState} from "@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.state";
+import {
+    WithdrawalCancellationState
+} from "@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.state";
 import {
     findRecordWithdrawalCancellationsAction
 } from "@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.action";

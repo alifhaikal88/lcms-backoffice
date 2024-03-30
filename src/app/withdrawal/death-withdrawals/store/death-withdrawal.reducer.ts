@@ -16,10 +16,7 @@ import {
     loadDeathWithdrawalAction,
     newDeathWithdrawalTaskAction
 } from '@app/withdrawal/death-withdrawals/store/death-withdrawal.action';
-import {
-    DeathWithdrawalState,
-    initState
-} from '@app/withdrawal/death-withdrawals/store/death-withdrawal.state';
+import {DeathWithdrawalState, initState} from '@app/withdrawal/death-withdrawals/store/death-withdrawal.state';
 
 
 const reducer = createReducer(

@@ -1,7 +1,7 @@
 export enum VoucherStatus {
     PREPARED = 'PREPARED',
-    DISBURSED = 'DISBURSED',
+    GENERATED = 'GENERATED',
+    PAID = 'PAID',
     REPLACED = 'REPLACED',
-    REVERTED = 'REVERTED',
     CANCELLED = 'CANCELLED',
 }

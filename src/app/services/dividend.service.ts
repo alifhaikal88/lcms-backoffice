@@ -18,9 +18,7 @@ import {
 import {DividendCalculationTaskStarter} from "@app/shared/models/dividend-calculation-task-starter.model";
 import {DividendCalculationOption} from "@app/shared/models/dividend-calculation-option.model";
 import {DividendCalculationCandidate} from "@app/shared/models/dividend-calculation-candidate.model";
-import {
-    DividendCalculationCandidateSummary
-} from "@app/shared/models/dividend-calculation-candidate-summary.model";
+import {DividendCalculationCandidateSummary} from "@app/shared/models/dividend-calculation-candidate-summary.model";
 
 @Injectable()
 export class DividendService {

@@ -14,7 +14,9 @@ import {
 } from '@app/withdrawal/withdrawal-cancellations/pages/workflow/withdrawal-cancellation-draft.page';
 import {Store} from '@ngrx/store';
 import {WithdrawalCancellationTaskSummary} from '@app/shared/models/withdrawal-cancellation.model';
-import {WithdrawalCancellationState} from '@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.state';
+import {
+    WithdrawalCancellationState
+} from '@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.state';
 import {
     loadWithdrawalCancellationAction,
     resetWithdrawalCancellationAction

@@ -12,7 +12,6 @@ import {
 } from '@app/shared/models/contribution-channel-processor.model';
 import {DepositService} from '@app/services/deposit.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
-import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
     ContributionChannelProcessorTransaction
 } from "@app/shared/models/contribution-channel-processor-transaction.model";

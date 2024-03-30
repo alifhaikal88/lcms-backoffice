@@ -16,10 +16,7 @@ import {
     loadFiftyWithdrawalAction,
     newFiftyWithdrawalTaskAction
 } from '@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action';
-import {
-    FiftyWithdrawalState,
-    initState
-} from '@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.state';
+import {FiftyWithdrawalState, initState} from '@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.state';
 
 
 const reducer = createReducer(

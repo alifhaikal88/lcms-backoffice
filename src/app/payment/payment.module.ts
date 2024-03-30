@@ -14,17 +14,31 @@ import {DisbursementDetailPage} from "@app/payment/disbursements/pages/disbursem
 import {DisbursementGeneratorPage} from "@app/payment/disbursements/pages/disbursement-generator.page";
 import {DisbursementEffects} from "@app/payment/disbursements/store/disbursement.effect";
 import {ReferralPaymentInboxPage} from "@app/payment/referral-payments/pages/inbox/referral-payment-inbox.page";
-import {ReferralPaymentWorkflowPage} from "@app/payment/referral-payments/pages/workflow/referral-payment-workflow.page";
-import {ReferralPaymentAssignedTaskPage} from "@app/payment/referral-payments/pages/inbox/referral-payment-assigned-task.page";
-import {ReferralPaymentPooledTaskPage} from "@app/payment/referral-payments/pages/inbox/referral-payment-pooled-task.page";
-import {ReferralPaymentArchivedRecordPage} from "@app/payment/referral-payments/pages/inbox/referral-payment-archived-record.page";
-import {ReferralPaymentTaskStarterPage} from "@app/payment/referral-payments/pages/workflow/referral-payment-task-starter.page";
+import {
+    ReferralPaymentWorkflowPage
+} from "@app/payment/referral-payments/pages/workflow/referral-payment-workflow.page";
+import {
+    ReferralPaymentAssignedTaskPage
+} from "@app/payment/referral-payments/pages/inbox/referral-payment-assigned-task.page";
+import {
+    ReferralPaymentPooledTaskPage
+} from "@app/payment/referral-payments/pages/inbox/referral-payment-pooled-task.page";
+import {
+    ReferralPaymentArchivedRecordPage
+} from "@app/payment/referral-payments/pages/inbox/referral-payment-archived-record.page";
+import {
+    ReferralPaymentTaskStarterPage
+} from "@app/payment/referral-payments/pages/workflow/referral-payment-task-starter.page";
 import {ReferralPaymentPage} from "@app/payment/referral-payments/pages/workflow/referral-payment.page";
 import {ReferralPaymentTaskPage} from "@app/payment/referral-payments/pages/workflow/referral-payment-task.page";
-import {ReferralPaymentTaskDetailPage} from "@app/payment/referral-payments/pages/workflow/referral-payment-task-detail.page";
+import {
+    ReferralPaymentTaskDetailPage
+} from "@app/payment/referral-payments/pages/workflow/referral-payment-task-detail.page";
 import {ReferralPaymentDraftPage} from "@app/payment/referral-payments/pages/workflow/referral-payment-draft.page";
 import {ReferralPaymentCheckPage} from "@app/payment/referral-payments/pages/workflow/referral-payment-check.page";
-import {ReferralPaymentRecordDetailPage} from "@app/payment/referral-payments/pages/archive/referral-payment-record-detail.page";
+import {
+    ReferralPaymentRecordDetailPage
+} from "@app/payment/referral-payments/pages/archive/referral-payment-record-detail.page";
 import {PaymentMethodPipe} from "@app/shared/pipes/payment-method.pipe";
 import {PartnerEffects} from "@app/payment/partners/store/partner.effect";
 import {PartnerListPage} from "@app/payment/partners/pages/partner-list.page";

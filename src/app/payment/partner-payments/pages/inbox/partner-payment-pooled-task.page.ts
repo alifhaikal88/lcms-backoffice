@@ -5,7 +5,10 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
-import {selectPartnerPaymentPooledCountTask, selectPartnerPaymentPooledTaskResult} from '../../store/partner-payment.selector';
+import {
+    selectPartnerPaymentPooledCountTask,
+    selectPartnerPaymentPooledTaskResult
+} from '../../store/partner-payment.selector';
 import {
     countAssignedProgramWithdrawalAction,
     countPooledProgramWithdrawalAction

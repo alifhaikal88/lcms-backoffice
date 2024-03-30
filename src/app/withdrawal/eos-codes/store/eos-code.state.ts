@@ -1,10 +1,4 @@
-import {
-    EosCode,
-    EosCodeResult,
-    initEosCode,
-    initEosCodeResult,
-    initEosCodes
-} from '@app/shared/models/eos-code.model';
+import {EosCode, EosCodeResult, initEosCode, initEosCodeResult, initEosCodes} from '@app/shared/models/eos-code.model';
 
 export interface EosCodeState {
     eosCodeResult: EosCodeResult;

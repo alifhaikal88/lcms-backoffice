@@ -2,7 +2,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {Store} from '@ngrx/store';
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {ConfirmationService, MenuItem} from 'primeng/api';
+import {ConfirmationService} from 'primeng/api';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Observable} from "rxjs";
 import {WithdrawalTracker} from "@app/shared/models/withdrawal-tracker.model";
@@ -51,7 +51,7 @@ export class WithdrawalTrackerPage implements OnInit, OnDestroy {
                     {state: 'Processing', date: this.withdrawalTracker.processingDate},
                     {state: 'Approved', date: this.withdrawalTracker.approvedDate},
                     {state: 'Submitted', date: this.withdrawalTracker.submittedDate},
-                    {state: 'Paid', date: this.withdrawalTracker.submittedDate},
+                    {state: 'Paid', date: this.withdrawalTracker.paidDate},
                 ]
             });
 

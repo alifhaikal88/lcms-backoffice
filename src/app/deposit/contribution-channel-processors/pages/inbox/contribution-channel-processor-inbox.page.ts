@@ -5,7 +5,9 @@ import {DepositModuleState} from "@app/deposit/deposit.state";
 import {ActivatedRoute, Router} from "@angular/router";
 import {ConfirmationService} from "primeng/api";
 import {DepositService} from "@app/services/deposit.service";
-import {ContributionChannelProcessorTaskStarter} from "@app/shared/models/contribution-channel-processor-task-starter.model";
+import {
+    ContributionChannelProcessorTaskStarter
+} from "@app/shared/models/contribution-channel-processor-task-starter.model";
 import {
     startContributionChannelProcessorTaskAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";

@@ -1,5 +1,3 @@
-import {UniversityCode} from "@app/shared/models/university-code.model";
-
 export interface DormantWithdrawalTaskStarter {
     militaryId: string;
 }

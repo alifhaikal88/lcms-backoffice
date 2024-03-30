@@ -10,9 +10,7 @@ import {PartnerPayment, PartnerPaymentTaskSummary} from '@app/shared/models/part
 import {PaymentService} from '@app/services/payment.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
-import {
-    updatePartnerPaymentAction,
-} from '@app/payment/partner-payments/store/partner-payment.action';
+import {updatePartnerPaymentAction,} from '@app/payment/partner-payments/store/partner-payment.action';
 import {PartnerPaymentTransaction} from "@app/shared/models/partner-payment-transaction.model";
 import {selectPartnerPaymentTransactions} from "@app/payment/partner-payments/store/partner-payment.selector";
 

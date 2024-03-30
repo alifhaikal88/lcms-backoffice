@@ -1,5 +1,7 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
-import {WithdrawalCancellationPage} from '@app/withdrawal/withdrawal-cancellations/pages/workflow/withdrawal-cancellation.page';
+import {
+    WithdrawalCancellationPage
+} from '@app/withdrawal/withdrawal-cancellations/pages/workflow/withdrawal-cancellation.page';
 import {
     completeWithdrawalCancellationTaskAction,
     removeWithdrawalCancellationTaskAction
@@ -7,7 +9,9 @@ import {
 import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
-import {selectWithdrawalCancellation,} from '@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.selector';
+import {
+    selectWithdrawalCancellation,
+} from '@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {WithdrawalType} from "@app/shared/models/withdrawal-type.enum";
 

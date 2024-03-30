@@ -9,7 +9,6 @@ import {Router} from '@angular/router';
 import {ContributorJournal, ContributorJournalTaskSummary} from '@app/shared/models/contributor-journal.model';
 import {AccountingService} from '@app/services/accounting.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
-import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
     addContributorJournalEntryAction,
     deleteContributorJournalEntryAction,

@@ -1,10 +1,5 @@
-import {
-    Partner,
-    PartnerResult,
-    initPartner,
-    initPartnerResult,
-    initPartners
-} from '@app/shared/models/partner.model';
+import {initPartner, initPartnerResult, initPartners, Partner, PartnerResult} from '@app/shared/models/partner.model';
+
 export interface PartnerState {
     partnerResult: PartnerResult;
     partner: Partner;

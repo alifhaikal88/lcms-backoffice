@@ -4,7 +4,9 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
-import {selectWithdrawalCancellationTask} from '@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.selector';
+import {
+    selectWithdrawalCancellationTask
+} from '@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.selector';
 import {WithdrawalCancellationTaskSummary} from '@app/shared/models/withdrawal-cancellation.model';
 import {
     findWithdrawalCancellationTaskByTaskIdAction

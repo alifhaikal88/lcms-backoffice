@@ -8,12 +8,8 @@ import {EosWithdrawalRecordSummaryResult} from "@app/shared/models/eos-withdrawa
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {EosWithdrawalState} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.state";
-import {
-    selectEosWithdrawalRecordResult
-} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.selector";
-import {
-    findRecordEosWithdrawalsAction
-} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
+import {selectEosWithdrawalRecordResult} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.selector";
+import {findRecordEosWithdrawalsAction} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
 
 @UntilDestroy()
 @Component({

@@ -5,13 +5,10 @@ import {DisbursementStatus} from "@app/shared/models/disbursement-status.enum";
 export interface Disbursement extends MetaObject {
     uuid: string;
     batchNo: string;
-    generated?: boolean;
     generatedDate?: Date;
-    disbursed?: boolean;
     disbursedDate?: Date;
     totalAmount: number;
     totalRecord: number;
-    // disbursedBy?: User;
     paymentMethod: PaymentMethod;
     disbursementStatus: DisbursementStatus
 }
@@ -30,9 +27,7 @@ export const initDisbursement: Disbursement = {
     disbursementStatus: undefined,
     batchNo: "", uuid: "",
     id: null,
-    generated: false,
     generatedDate: null,
-    disbursed: false,
     disbursedDate: null,
     totalAmount: 0,
     paymentMethod: PaymentMethod.EFT

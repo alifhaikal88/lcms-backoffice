@@ -6,9 +6,7 @@ import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
 import {FiftyWithdrawalTaskSummary} from "@app/shared/models/fifty-withdrawal.model";
 import {selectFiftyWithdrawalTask} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.selector";
-import {
-    findFiftyWithdrawalTaskByTaskIdAction
-} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
+import {findFiftyWithdrawalTaskByTaskIdAction} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
 
 @Component({
     selector: 'lcms-fifty-withdrawal-task-detail-page',

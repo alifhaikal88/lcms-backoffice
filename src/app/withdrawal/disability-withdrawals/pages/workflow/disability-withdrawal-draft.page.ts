@@ -3,7 +3,9 @@ import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {DisabilityWithdrawalPage} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal.page";
+import {
+    DisabilityWithdrawalPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal.page";
 import {
     completeDisabilityWithdrawalTaskAction,
     findTodayWithdrawalBudgetAction,

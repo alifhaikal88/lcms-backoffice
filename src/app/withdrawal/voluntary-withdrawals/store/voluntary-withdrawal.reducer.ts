@@ -4,12 +4,12 @@ import {
     countAssignedVoluntaryWithdrawalSuccessAction,
     countPooledVoluntaryWithdrawalSuccessAction,
     findAssignedVoluntaryWithdrawalsSuccessAction,
-    findVoluntaryWithdrawalByReferenceNoSuccessAction,
-    findVoluntaryWithdrawalTaskByTaskIdSuccessAction,
     findPagedVoluntaryWithdrawalsSuccessAction,
     findPooledVoluntaryWithdrawalsSuccessAction,
     findRecordVoluntaryWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetSuccessAction,
+    findVoluntaryWithdrawalByReferenceNoSuccessAction,
+    findVoluntaryWithdrawalTaskByTaskIdSuccessAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
@@ -17,8 +17,8 @@ import {
     newVoluntaryWithdrawalTaskAction
 } from '@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action';
 import {
-    VoluntaryWithdrawalState,
-    initState
+    initState,
+    VoluntaryWithdrawalState
 } from '@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.state';
 
 

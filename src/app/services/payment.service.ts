@@ -8,27 +8,29 @@ import {PaymentMethod} from "@app/shared/models/payment-method.enum";
 import {Disbursement, DisbursementResult} from "@app/shared/models/disbursement.model";
 import {formatDate} from "@app/utils";
 import {DisbursementItem, DisbursementItemResult} from "@app/shared/models/disbursement-item.model";
-import {map} from "rxjs/operators";
 import {VoucherType} from "@app/shared/models/voucher-type.enum";
 import {DisbursementGenerator} from "@app/shared/models/disbursement-generator.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
 import {TaskQuerier} from "@app/shared/models/task-querier.model";
 import {
-    ReferralPayment, ReferralPaymentRecordSummary,
-    ReferralPaymentRecordSummaryResult, ReferralPaymentResult,
+    ReferralPayment,
+    ReferralPaymentRecordSummary,
+    ReferralPaymentRecordSummaryResult,
+    ReferralPaymentResult,
     ReferralPaymentTaskSummary,
     ReferralPaymentTaskSummaryResult,
 } from "@app/shared/models/referral-payment.model";
 import {ReferralPaymentTaskStarter} from "@app/shared/models/referral-payment-task-starter.model";
 import {ReferralPaymentRecipient} from "@app/shared/models/referral-payment-recipient.model";
-import {
-    ReferralPaymentRecipientTransaction,
-} from "@app/shared/models/referral-payment-recipient-transaction.model";
+import {ReferralPaymentRecipientTransaction,} from "@app/shared/models/referral-payment-recipient-transaction.model";
 import {Partner, PartnerResult} from "@app/shared/models/partner.model";
 import {
-    PartnerPayment, PartnerPaymentRecordSummary,
-    PartnerPaymentRecordSummaryResult, PartnerPaymentResult, PartnerPaymentTaskSummary,
+    PartnerPayment,
+    PartnerPaymentRecordSummary,
+    PartnerPaymentRecordSummaryResult,
+    PartnerPaymentResult,
+    PartnerPaymentTaskSummary,
     PartnerPaymentTaskSummaryResult
 } from "@app/shared/models/partner-payment.model";
 import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task-starter.model";
@@ -446,25 +448,30 @@ export class PaymentService {
         return this.http.post<ApplicationSuccess>(url, generator);
     }
 
-    generateDisbursementItemNextDisbursementNo(disbursement: Disbursement, item: DisbursementItem): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/disbursements/${disbursement.uuid}/disbursement-items/${item.id}/generate-next-disbursement-no`;
+    processDisbursement(disbursement: Disbursement): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/disbursements/${disbursement.uuid}/process`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
 
-    downloadEftTextFile(uuid: string, encrypted: boolean): Observable<any> {
-        const url = `${this.ENDPOINT_API}/disbursements/${uuid}/download?encrypted=${encrypted}`;
-        return this.http.get(url, {
-            observe: 'response',
-            responseType: 'blob'
-        }).pipe(
-            map(res => {
-                return {
-                    filename: res.headers.get('File-Name'),
-                    blob: new Blob([res.body])
-                };
-            })
-        );
-    }
+    // generateDisbursementItemNextDisbursementNo(disbursement: Disbursement, item: DisbursementItem): Observable<ApplicationSuccess> {
+    //     const url = `${this.ENDPOINT_API}/disbursements/${disbursement.uuid}/disbursement-items/${item.id}/generate-next-disbursement-no`;
+    //     return this.http.post<ApplicationSuccess>(url, null);
+    // }
+    //
+    // downloadEftTextFile(uuid: string, encrypted: boolean): Observable<any> {
+    //     const url = `${this.ENDPOINT_API}/disbursements/${uuid}/download?encrypted=${encrypted}`;
+    //     return this.http.get(url, {
+    //         observe: 'response',
+    //         responseType: 'blob'
+    //     }).pipe(
+    //         map(res => {
+    //             return {
+    //                 filename: res.headers.get('File-Name'),
+    //                 blob: new Blob([res.body])
+    //             };
+    //         })
+    //     );
+    // }
 
     //
     // findSequenceGenerators(): Observable<SequenceGenerator[]> {

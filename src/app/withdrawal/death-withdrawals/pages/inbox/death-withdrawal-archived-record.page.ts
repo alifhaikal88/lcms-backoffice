@@ -8,12 +8,8 @@ import {DeathWithdrawalRecordSummaryResult} from "@app/shared/models/death-withd
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {DeathWithdrawalState} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.state";
-import {
-    selectDeathWithdrawalRecordResult
-} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
-import {
-    findRecordDeathWithdrawalsAction
-} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
+import {selectDeathWithdrawalRecordResult} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
+import {findRecordDeathWithdrawalsAction} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
 
 @UntilDestroy()
 @Component({

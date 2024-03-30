@@ -4,9 +4,7 @@ import {Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {EosWithdrawalTaskStarter} from "@app/shared/models/eos-withdrawal-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {
-    startEosWithdrawalTaskAction
-} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
+import {startEosWithdrawalTaskAction} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
 
 @Component({
     selector: 'lcms-eos-withdrawal-task-starter-page',

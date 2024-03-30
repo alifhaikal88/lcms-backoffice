@@ -37,9 +37,6 @@
                     <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
                         <h5 class="m-0">Undisbursed Vouchers</h5>
                         <span class="block mt-2 md:mt-0 p-input-icon-left">
-                            <i class="pi pi-search"></i>
-                            <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."
-                                   class="w-full sm:w-auto"/>
                         </span>
                     </div>
                 </ng-template>
@@ -50,11 +47,10 @@
                         </th>
                         <th class="col-1 text-left">Voucher No</th>
                         <th class="col-2 text-left">Identity No</th>
-                        <th class="col-2 text-left">Name</th>
+                        <th class="col-4 text-left">Name</th>
                         <th class="col-1 text-center">Payment Method</th>
                         <th class="col-2 text-center">Type</th>
                         <th class="col-2 text-center">Status</th>
-                        <th class="col-2 text-center">Action</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowData>
@@ -79,8 +75,6 @@
                         </td>
                         <td class="text-center">
                             {{ rowData?.voucherStatus }}
-                        </td>
-                        <td class="text-center">
                         </td>
                     </tr>
                 </ng-template>

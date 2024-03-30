@@ -15,9 +15,11 @@ import {
     removeContributionChannelProcessorTaskAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
 import {
-    selectContributionChannelProcessor, selectContributionChannelProcessorLogs,
+    selectContributionChannelProcessor,
+    selectContributionChannelProcessorLogs,
     selectContributionChannelProcessorSummaries,
-    selectContributionChannelProcessorTransactions, selectRejectedContributions,
+    selectContributionChannelProcessorTransactions,
+    selectRejectedContributions,
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";
 
 @UntilDestroy()

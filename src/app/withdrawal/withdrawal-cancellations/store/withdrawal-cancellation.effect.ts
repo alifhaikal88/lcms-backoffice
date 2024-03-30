@@ -5,7 +5,9 @@ import {Router} from '@angular/router';
 import {AppState} from '@app/core/core.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {WithdrawalCancellation} from '@app/shared/models/withdrawal-cancellation.model';
-import {selectWithdrawalCancellation} from '@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.selector';
+import {
+    selectWithdrawalCancellation
+} from '@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/store/toast.action';

@@ -40,6 +40,12 @@ export const GENERATE_DISBURSEMENT = '[Disbursement] Generate Disbursement';
 export const GENERATE_DISBURSEMENT_SUCCESS = '[Disbursement] Generate disbursement success';
 export const GENERATE_DISBURSEMENT_ERROR = '[Disbursement] Generate disbursement error';
 
+export const PROCESS_DISBURSEMENT = '[Disbursement] Process Disbursement';
+export const PROCESS_DISBURSEMENT_SUCCESS = '[Disbursement] Process disbursement success';
+export const PROCESS_DISBURSEMENT_ERROR = '[Disbursement] Process disbursement error';
+
+
+
 export const DOWNLOAD_EFT_TEXT_FILE = '[Disbursement] Download eft text file';
 export const DOWNLOAD_EFT_TEXT_FILE_SUCCESS = '[Disbursement] Download eft text file success';
 export const DOWNLOAD_EFT_TEXT_FILE_ERROR = '[Disbursement] Download eft text file success';
@@ -158,4 +164,16 @@ export const generateDisbursementsSuccessAction = createAction(
 
 export const generateDisbursementsErrorAction = createAction(
     GENERATE_DISBURSEMENT_ERROR,
+    props<ApplicationError>());
+
+export const processDisbursementAction = createAction(
+    PROCESS_DISBURSEMENT,
+    props<Disbursement>());
+
+export const processDisbursementsSuccessAction = createAction(
+    PROCESS_DISBURSEMENT_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const processDisbursementsErrorAction = createAction(
+    PROCESS_DISBURSEMENT_ERROR,
     props<ApplicationError>());

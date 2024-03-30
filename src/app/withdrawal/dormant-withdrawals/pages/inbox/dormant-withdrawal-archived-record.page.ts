@@ -11,9 +11,7 @@ import {DormantWithdrawalState} from "@app/withdrawal/dormant-withdrawals/store/
 import {
     selectDormantWithdrawalRecordResult
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.selector";
-import {
-    findRecordDormantWithdrawalsAction
-} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
+import {findRecordDormantWithdrawalsAction} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
 
 @UntilDestroy()
 @Component({

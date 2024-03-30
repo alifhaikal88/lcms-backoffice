@@ -6,9 +6,7 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {ConfirmationService} from "primeng/api";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {DeathWithdrawalTaskStarter} from "@app/shared/models/death-withdrawal-task-starter.model";
-import {
-    startDeathWithdrawalTaskAction
-} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
+import {startDeathWithdrawalTaskAction} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
 
 @Component({
     selector:'death-withdrawal-inbox',

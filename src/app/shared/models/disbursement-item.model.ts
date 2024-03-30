@@ -1,6 +1,6 @@
 import {MetaObject} from "@app/shared/models/meta-object.model";
-import {DisbursementStatus} from "@app/shared/models/disbursement-status.enum";
 import {Voucher} from "@app/shared/models/voucher.model";
+import {DisbursementItemStatus} from "@app/shared/models/disbursement-item-status.enum";
 
 export interface DisbursementItem extends MetaObject {
     uuid: string;
@@ -9,10 +9,8 @@ export interface DisbursementItem extends MetaObject {
     reconciledDate: Date;
     voucherNo?: string;
     description: string;
-    smsDate?: Date;
-    emailDate?: Date;
     totalAmount?: number;
-    disbursementStatus: DisbursementStatus;
+    itemStatus: DisbursementItemStatus;
     voucher: Voucher;
 }
 
@@ -22,10 +20,10 @@ export interface DisbursementItemResult {
 }
 
 export const initDisbursementItem: DisbursementItem = {
+    itemStatus: undefined,
     description: "",
     disbursementDate: undefined,
     disbursementNo: "",
-    disbursementStatus: undefined,
     reconciledDate: undefined,
     uuid: "",
     voucher: undefined

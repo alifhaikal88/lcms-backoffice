@@ -1,14 +1,14 @@
 import {
-    VoluntaryWithdrawal,
-    VoluntaryWithdrawalRecordSummaryResult,
-    VoluntaryWithdrawalResult,
-    VoluntaryWithdrawalTaskSummary,
-    VoluntaryWithdrawalTaskSummaryResult,
     initVoluntaryWithdrawal,
     initVoluntaryWithdrawalRecordResult,
     initVoluntaryWithdrawalResult,
     initVoluntaryWithdrawalTaskResult,
-    initVoluntaryWithdrawalTaskSummary
+    initVoluntaryWithdrawalTaskSummary,
+    VoluntaryWithdrawal,
+    VoluntaryWithdrawalRecordSummaryResult,
+    VoluntaryWithdrawalResult,
+    VoluntaryWithdrawalTaskSummary,
+    VoluntaryWithdrawalTaskSummaryResult
 } from '@app/shared/models/voluntary-withdrawal.model';
 import {initWithdrawalBudget, WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {initWithdrawalDocuments, WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";

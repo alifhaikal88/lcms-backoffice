@@ -12,9 +12,7 @@ import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Store} from '@ngrx/store';
 import {DeathWithdrawalTaskSummary} from '@app/shared/models/death-withdrawal.model';
 import {DeathWithdrawalState} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.state";
-import {
-    DeathWithdrawalDraftPage
-} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-draft.page";
+import {DeathWithdrawalDraftPage} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-draft.page";
 import {
     loadDeathWithdrawalAction,
     resetDeathWithdrawalAction

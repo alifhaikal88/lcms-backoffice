@@ -1,4 +1,10 @@
-import {initWithdrawalChecklist, initWithdrawalChecklistResult, initWithdrawalChecklists, WithdrawalChecklist, WithdrawalChecklistResult} from '@app/shared/models/withdrawal-checklist.model';
+import {
+    initWithdrawalChecklist,
+    initWithdrawalChecklistResult,
+    initWithdrawalChecklists,
+    WithdrawalChecklist,
+    WithdrawalChecklistResult
+} from '@app/shared/models/withdrawal-checklist.model';
 
 export interface WithdrawalChecklistState {
     withdrawalChecklistResult: WithdrawalChecklistResult;

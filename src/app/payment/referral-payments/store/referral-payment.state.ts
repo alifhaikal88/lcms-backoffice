@@ -10,7 +10,10 @@ import {
     ReferralPaymentTaskSummary,
     ReferralPaymentTaskSummaryResult
 } from '@app/shared/models/referral-payment.model';
-import {initReferralPaymentRecipients, ReferralPaymentRecipient} from "@app/shared/models/referral-payment-recipient.model";
+import {
+    initReferralPaymentRecipients,
+    ReferralPaymentRecipient
+} from "@app/shared/models/referral-payment-recipient.model";
 import {
     initReferralPaymentRecipientTransactions,
     ReferralPaymentRecipientTransaction

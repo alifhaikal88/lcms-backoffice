@@ -4,9 +4,7 @@ import {Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {DeathWithdrawalTaskStarter} from "@app/shared/models/death-withdrawal-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {
-    startDeathWithdrawalTaskAction
-} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
+import {startDeathWithdrawalTaskAction} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
 
 @Component({
     selector: 'lcms-death-withdrawal-task-starter-page',

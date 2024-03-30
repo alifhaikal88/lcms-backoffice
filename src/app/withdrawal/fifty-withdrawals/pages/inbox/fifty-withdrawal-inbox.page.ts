@@ -6,9 +6,7 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {ConfirmationService} from "primeng/api";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {FiftyWithdrawalTaskStarter} from "@app/shared/models/fifty-withdrawal-task-starter.model";
-import {
-    startFiftyWithdrawalTaskAction
-} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
+import {startFiftyWithdrawalTaskAction} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
 
 @Component({
     selector:'fifty-withdrawal-inbox',

@@ -9,7 +9,6 @@ import {Router} from '@angular/router';
 import {ContributionRejection, ContributionRejectionTaskSummary} from '@app/shared/models/contribution-rejection.model';
 import {DepositService} from '@app/services/deposit.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
-import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ContributionRejectionTransaction} from "@app/shared/models/contribution-rejection-transaction.model";
 import {
     selectContributionRejectionTransactions

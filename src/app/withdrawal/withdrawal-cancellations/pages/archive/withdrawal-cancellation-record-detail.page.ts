@@ -8,7 +8,9 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {WithdrawalCancellation} from "@app/shared/models/withdrawal-cancellation.model";
 import {AppState} from "@app/core/core.state";
-import {selectWithdrawalCancellation} from "@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.selector";
+import {
+    selectWithdrawalCancellation
+} from "@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.selector";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {
     findWithdrawalCancellationByReferenceNoAction

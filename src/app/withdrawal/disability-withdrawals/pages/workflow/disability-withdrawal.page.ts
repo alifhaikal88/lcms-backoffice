@@ -10,7 +10,9 @@ import {DisabilityWithdrawal, DisabilityWithdrawalTaskSummary} from '@app/shared
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
-import {updateDisabilityWithdrawalAction} from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.action";
+import {
+    updateDisabilityWithdrawalAction
+} from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.action";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";

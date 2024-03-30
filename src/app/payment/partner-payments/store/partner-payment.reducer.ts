@@ -5,12 +5,13 @@ import {
     countPooledPartnerPaymentSuccessAction,
     findAssignedPartnerPaymentsSuccessAction,
     findPagedPartnerPaymentsSuccessAction,
-    findPooledPartnerPaymentsSuccessAction,
-    findRecordPartnerPaymentsSuccessAction,
     findPartnerPaymentByReferenceNoSuccessAction,
     findPartnerPaymentTaskByTaskIdSuccessAction,
+    findPartnerPaymentTransactionsSuccessAction,
+    findPooledPartnerPaymentsSuccessAction,
+    findRecordPartnerPaymentsSuccessAction,
     loadPartnerPaymentAction,
-    newPartnerPaymentTaskAction, findPartnerPaymentTransactionsSuccessAction
+    newPartnerPaymentTaskAction
 } from '@app/payment/partner-payments/store/partner-payment.action';
 import {initState, PartnerPaymentState} from '@app/payment/partner-payments/store/partner-payment.state';
 

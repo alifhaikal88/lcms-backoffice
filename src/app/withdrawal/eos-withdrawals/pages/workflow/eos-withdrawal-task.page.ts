@@ -12,9 +12,7 @@ import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Store} from '@ngrx/store';
 import {EosWithdrawalTaskSummary} from '@app/shared/models/eos-withdrawal.model';
 import {EosWithdrawalState} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.state";
-import {
-    EosWithdrawalDraftPage
-} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-draft.page";
+import {EosWithdrawalDraftPage} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-draft.page";
 import {
     loadEosWithdrawalAction,
     resetEosWithdrawalAction

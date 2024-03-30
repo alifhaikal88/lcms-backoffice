@@ -6,9 +6,7 @@ import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
 import {EosWithdrawalTaskSummary} from "@app/shared/models/eos-withdrawal.model";
 import {selectEosWithdrawalTask} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.selector";
-import {
-    findEosWithdrawalTaskByTaskIdAction
-} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
+import {findEosWithdrawalTaskByTaskIdAction} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
 
 @Component({
     selector: 'lcms-eos-withdrawal-task-detail-page',

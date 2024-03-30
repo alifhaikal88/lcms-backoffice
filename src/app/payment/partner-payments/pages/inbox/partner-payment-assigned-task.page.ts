@@ -5,7 +5,10 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
-import {selectPartnerPaymentAssignedCountTask, selectPartnerPaymentAssignedTaskResult,} from '../../store/partner-payment.selector';
+import {
+    selectPartnerPaymentAssignedCountTask,
+    selectPartnerPaymentAssignedTaskResult,
+} from '../../store/partner-payment.selector';
 import {LIMIT} from '@app/app.constants';
 import {PartnerPaymentTaskSummaryResult} from '@app/shared/models/partner-payment.model';
 import {UntilDestroy} from '@ngneat/until-destroy';

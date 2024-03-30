@@ -3,7 +3,8 @@ import {initState, PartnerState} from "@app/payment/partners/store/partner.state
 import {
     findPagedPartnersSuccessAction,
     findPartnerByIdSuccessAction,
-    findPartnerByUuidSuccessAction, lookupPartnersSuccessAction
+    findPartnerByUuidSuccessAction,
+    lookupPartnersSuccessAction
 } from "@app/payment/partners/store/partner.action";
 
 

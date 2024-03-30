@@ -11,23 +11,20 @@ import {DividendService} from '@app/services/dividend.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {
     addDividendCalculationOptionAction,
-    completeDividendCalculationTaskAction, deleteDividendCalculationOptionAction,
+    completeDividendCalculationTaskAction,
+    deleteDividendCalculationOptionAction,
     removeDividendCalculationTaskAction,
-    updateDividendCalculationAction, updateDividendCalculationOptionAction,
+    updateDividendCalculationAction,
+    updateDividendCalculationOptionAction,
 } from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
 import {DividendCalculationOption} from "@app/shared/models/dividend-calculation-option.model";
 import {
-    selectDividendCalculation, selectDividendCalculationCandidateSummaries,
+    selectDividendCalculation,
+    selectDividendCalculationCandidateSummaries,
     selectDividendCalculationOptions
 } from "@app/dividend/dividend-calculations/store/dividend-calculation.selector";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
-import {DividendCalculationCandidate} from "@app/shared/models/dividend-calculation-candidate.model";
 import {DividendCalculationCandidateSummary} from "@app/shared/models/dividend-calculation-candidate-summary.model";
-import {ContributorJournalEntry} from "@app/shared/models/contributor-journal-entry.model";
-import {
-    addContributorJournalEntryAction, deleteContributorJournalEntryAction,
-    updateContributorJournalEntryAction
-} from "@app/accounting/contributor-journals/store/contributor-journal.action";
 
 @UntilDestroy()
 @Component({

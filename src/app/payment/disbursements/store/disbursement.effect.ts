@@ -26,6 +26,8 @@ import {
     findUndisbursedVouchersSuccessAction,
     generateDisbursementAction,
     generateDisbursementsSuccessAction,
+    processDisbursementAction,
+    processDisbursementsSuccessAction,
     updateDisbursementItemAction,
     updateDisbursementItemErrorAction,
     updateDisbursementItemSuccessAction,
@@ -145,7 +147,7 @@ export class DisbursementEffects {
 
 
     // business
-    generateDisbursementTask$ = createEffect(() =>
+    generateDisbursement$ = createEffect(() =>
         this.action$.pipe(
             ofType(generateDisbursementAction),
             switchMap(generator => this.paymentService.generateDisbursement(generator)
@@ -163,5 +165,26 @@ export class DisbursementEffects {
                         }
                     })))
                 ))
+        ));
+
+    processDisbursement$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(processDisbursementAction),
+            switchMap(disbursement => this.paymentService.processDisbursement(disbursement)
+                .pipe(
+                    map((success: ApplicationSuccess) => processDisbursementsSuccessAction(success)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )),
+            withLatestFrom(this.store.pipe(select(selectDisbursement))),
+            concatMap(([, disbursement]: [TypedAction<any>, Disbursement]) => [
+                findDisbursementByUuidAction({uuid: disbursement.uuid})
+            ])
         ));
 }

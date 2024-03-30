@@ -13,7 +13,10 @@ import {PartnerPaymentDraftPage} from '@app/payment/partner-payments/pages/workf
 import {Store} from '@ngrx/store';
 import {PartnerPaymentTaskSummary} from '@app/shared/models/partner-payment.model';
 import {PartnerPaymentState} from '@app/payment/partner-payments/store/partner-payment.state';
-import {loadPartnerPaymentAction, resetPartnerPaymentAction} from '@app/payment/partner-payments/store/partner-payment.action';
+import {
+    loadPartnerPaymentAction,
+    resetPartnerPaymentAction
+} from '@app/payment/partner-payments/store/partner-payment.action';
 
 @Component({
     selector: 'lcms-partner-payment-task-page',

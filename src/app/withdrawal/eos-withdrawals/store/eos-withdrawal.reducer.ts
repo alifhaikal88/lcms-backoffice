@@ -16,10 +16,7 @@ import {
     loadEosWithdrawalAction,
     newEosWithdrawalTaskAction
 } from '@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action';
-import {
-    EosWithdrawalState,
-    initState
-} from '@app/withdrawal/eos-withdrawals/store/eos-withdrawal.state';
+import {EosWithdrawalState, initState} from '@app/withdrawal/eos-withdrawals/store/eos-withdrawal.state';
 
 
 const reducer = createReducer(

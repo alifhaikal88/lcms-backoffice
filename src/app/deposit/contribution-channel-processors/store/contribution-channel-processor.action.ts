@@ -12,8 +12,12 @@ import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
-import {ContributionChannelProcessorTaskStarter} from "@app/shared/models/contribution-channel-processor-task-starter.model";
-import {ContributionChannelProcessorTransaction} from "@app/shared/models/contribution-channel-processor-transaction.model";
+import {
+    ContributionChannelProcessorTaskStarter
+} from "@app/shared/models/contribution-channel-processor-task-starter.model";
+import {
+    ContributionChannelProcessorTransaction
+} from "@app/shared/models/contribution-channel-processor-transaction.model";
 import {Contribution} from "@app/shared/models/contribution.model";
 import {ContributionChannelProcessorSummary} from "@app/shared/models/contribution-channel-processor-summary.model";
 import {ContributionChannelProcessorLog} from "@app/shared/models/contribution-channel-processor-log.model";

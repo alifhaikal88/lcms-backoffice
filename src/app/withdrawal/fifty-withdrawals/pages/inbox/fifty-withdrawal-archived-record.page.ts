@@ -8,12 +8,8 @@ import {FiftyWithdrawalRecordSummaryResult} from "@app/shared/models/fifty-withd
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {FiftyWithdrawalState} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.state";
-import {
-    selectFiftyWithdrawalRecordResult
-} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.selector";
-import {
-    findRecordFiftyWithdrawalsAction
-} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
+import {selectFiftyWithdrawalRecordResult} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.selector";
+import {findRecordFiftyWithdrawalsAction} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
 
 @UntilDestroy()
 @Component({

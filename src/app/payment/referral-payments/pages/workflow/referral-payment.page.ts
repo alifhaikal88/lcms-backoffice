@@ -17,7 +17,10 @@ import {
     updateReferralPaymentRecipientAction
 } from '@app/payment/referral-payments/store/referral-payment.action';
 import {ReferralPaymentRecipient} from '@app/shared/models/referral-payment-recipient.model';
-import {selectReferralPaymentRecipients, selectReferralPaymentTransactions} from "@app/payment/referral-payments/store/referral-payment.selector";
+import {
+    selectReferralPaymentRecipients,
+    selectReferralPaymentTransactions
+} from "@app/payment/referral-payments/store/referral-payment.selector";
 import {ReferralPaymentRecipientTransaction} from "@app/shared/models/referral-payment-recipient-transaction.model";
 
 @UntilDestroy()

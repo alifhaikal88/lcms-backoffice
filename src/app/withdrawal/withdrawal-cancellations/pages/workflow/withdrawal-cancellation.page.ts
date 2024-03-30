@@ -6,7 +6,10 @@ import {AppState} from '@app/core/core.state';
 import {Store} from '@ngrx/store';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {Router} from '@angular/router';
-import {WithdrawalCancellation, WithdrawalCancellationTaskSummary} from '@app/shared/models/withdrawal-cancellation.model';
+import {
+    WithdrawalCancellation,
+    WithdrawalCancellationTaskSummary
+} from '@app/shared/models/withdrawal-cancellation.model';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';

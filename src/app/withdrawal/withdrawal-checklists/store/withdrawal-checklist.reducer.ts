@@ -4,7 +4,10 @@ import {
     findWithdrawalChecklistByIdSuccessAction,
     lookupWithdrawalChecklistsSuccessAction
 } from "@app/withdrawal/withdrawal-checklists/store/withdrawal-checklist.action";
-import {initState, WithdrawalChecklistState} from "@app/withdrawal/withdrawal-checklists/store/withdrawal-checklist.state";
+import {
+    initState,
+    WithdrawalChecklistState
+} from "@app/withdrawal/withdrawal-checklists/store/withdrawal-checklist.state";
 
 
 const reducer = createReducer(
