@@ -13,7 +13,7 @@ export interface Voucher extends MetaObject {
     sourceNo: string;
     sourceId: number;
     description: string;
-    totalAmount: number;
+    amount: number;
     cancelComment: string;
     removeComment: string;
     voucherDate: Date;
@@ -85,7 +85,7 @@ export const initVoucher: Voucher = {
     removeComment: "",
     sourceId: 0,
     sourceNo: "",
-    totalAmount: 0,
+    amount: 0,
     uuid: "",
     voucherDate: undefined,
     voucherNo: "",

@@ -26,6 +26,7 @@ import {
 import {Group, GroupResult} from "@app/shared/models/group.model";
 import {GroupMember} from "@app/shared/models/group-member.model";
 import {AuthorizedModule} from "@app/shared/models/authorized-module.model";
+import {AuthenticatedUser} from "@app/shared/models/authenticated-user.model";
 
 @Injectable()
 export class IdentityService {
@@ -40,6 +41,11 @@ export class IdentityService {
     getAuthenticatedStaff(): AuthenticatedStaff {
         let item: string | null = localStorage.getItem(AUTH_STAFF);
         return JSON.parse(`${item}`);
+    }
+
+    authenticatedUser(): Observable<AuthenticatedUser> {
+        const url = `${this.ENDPOINT_API}/authenticated-user`;
+        return this.http.get<AuthenticatedUser>(url);
     }
 
     authenticatedStaff(): Observable<AuthenticatedStaff> {

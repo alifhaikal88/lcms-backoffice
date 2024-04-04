@@ -42,6 +42,7 @@ import {
     PartnerPaymentTaskDetailPage
 } from "@app/payment/partner-payments/pages/workflow/partner-payment-task-detail.page";
 import {DisbursementSettingsPage} from "@app/payment/disbursements/pages/disbursement-settings.page";
+import {PartnerPaymentReportPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-report.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -80,8 +81,12 @@ import {DisbursementSettingsPage} from "@app/payment/disbursements/pages/disburs
                     data: {breadcrumb: 'Archived Tasks'},
                     component: PartnerPaymentArchivedRecordPage,
                 },
+                {
+                    path: 'report',
+                    data: {breadcrumb: 'Reports'},
+                    component: PartnerPaymentReportPage,
+                },
             ]
-
         },
         {
             path: 'partner-payments/workflow',
@@ -125,6 +130,11 @@ import {DisbursementSettingsPage} from "@app/payment/disbursements/pages/disburs
                     path: 'archived',
                     data: {breadcrumb: 'Archived Tasks'},
                     component: ReferralPaymentArchivedRecordPage,
+                },
+                {
+                    path: 'report',
+                    data: {breadcrumb: 'Reports'},
+                    component: PartnerPaymentReportPage,
                 },
             ]
 

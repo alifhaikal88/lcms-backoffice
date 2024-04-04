@@ -1,0 +1,76 @@
+<div class="px-3 py-3">
+    <div class="flex flex-column md:flex-row gap-2">
+        <div class="w-full md:w-6 xl:w-6 xl:p-6">
+            <ul>
+                <a (click)="selectReport(r.name)"
+                   *ngFor="let r of reports; let i =index"
+                   [ngClass]="selectedReport?.name === r.name ? 'selected-link':''"
+                   class="report-link block mb1">{{i + 1}}. {{r.title}}</a>
+            </ul>
+        </div>
+        <div class="md:w-6 xl:w-6 xl:p-6">
+            <p-card>
+                <h4 class="m0 mb1">{{selectedReport ? 'Select criteria' : 'Select report'}}</h4>
+                <h4 class="m0 mb1">{{selectedReport?.title }}</h4>
+                <ng-container [formGroup]="reportForm">
+                    <div class="ui-fluid">
+                        <div *ngFor="let param of selectedReport?.params">
+                            <div *ngIf="param == 'P_MONTH'" class="ui-g-12">
+                                <div class="ui-g-3">Bulan</div>
+                                <div class="ui-g-9">
+                                    <cng-month-select formControlName="P_MONTH"></cng-month-select>
+                                </div>
+                            </div>
+                            <div *ngIf="param == 'P_YEAR'" class="ui-g-12">
+                                <div class="ui-g-3">Tahun</div>
+                                <div class="ui-g-9">
+                                    <cng-year-select formControlName="P_YEAR"></cng-year-select>
+                                </div>
+                            </div>
+                            <div *ngIf="param == 'P_FROM_DATE'" class="ui-g-12">
+                                <div class="ui-g-3">Tarikh Dari</div>
+                                <div class="ui-g-9">
+                                    <p-calendar
+                                        dateFormat="ddmmyy"
+                                        [showButtonBar]="true"
+                                        [showIcon]="true"
+                                        [showOnFocus]="false"
+                                        formControlName="P_FROM_DATE"
+                                        id="startDate"></p-calendar>
+                                </div>
+                            </div>
+                            <div *ngIf="param == 'P_TO_DATE'" class="ui-g-12">
+                                <div class="ui-g-3">Tarikh Hingga</div>
+                                <div class="ui-g-9">
+                                    <p-calendar
+                                        dateFormat="ddmmyy"
+                                        [monthNavigator]="true"
+                                        [showButtonBar]="true"
+                                        [showIcon]="true"
+                                        [showOnFocus]="false"
+                                        formControlName="P_TO_DATE"
+                                        id="endDate"></p-calendar>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+                <p-footer>
+                    <div *ngIf="selectedReport">
+                        <input (click)="generateReport(selectedReport)"
+                               [disabled]="(isReportDownloading$ | async)"
+                               [value]="(isReportDownloading$ | async) ? 'Sedang dijana...' : 'Jana Laporan'"
+                               pButton
+                               type="button">
+                        <input (click)="resetForm()"
+                               [disabled]="(isReportDownloading$ | async)"
+                               [value]="'Reset'"
+                               class="ml1"
+                               pButton
+                               type="button">
+                    </div>
+                </p-footer>
+            </p-card>
+        </div>
+    </div>
+</div>

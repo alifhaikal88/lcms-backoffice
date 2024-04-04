@@ -80,6 +80,7 @@ import {
     PartnerPaymentRecordDetailPage
 } from "@app/payment/partner-payments/pages/archive/partner-payment-record-detail.page";
 import {DisbursementSettingsPage} from "@app/payment/disbursements/pages/disbursement-settings.page";
+import {PartnerPaymentReportPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-report.page";
 
 @NgModule({
     imports: [
@@ -114,6 +115,7 @@ import {DisbursementSettingsPage} from "@app/payment/disbursements/pages/disburs
         PartnerPaymentTaskDetailPage,
         PartnerPaymentDraftPage,
         PartnerPaymentRecordDetailPage,
+        PartnerPaymentReportPage,
         // referral payment
         ReferralPaymentRecipientEditorDialog,
         ReferralPaymentEditorDialog,

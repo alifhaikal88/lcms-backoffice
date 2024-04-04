@@ -89,7 +89,7 @@ export class DisbursementGeneratorPage implements OnInit {
     }
 
     calculateTotalPayable() {
-        this.totalAmount = this.vouchers.reduce((total, curr) => total += curr.totalAmount, 0);
+        this.totalAmount = this.vouchers.reduce((total, curr) => total += curr.amount, 0);
     }
 
 
