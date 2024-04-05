@@ -21,6 +21,13 @@ export interface ContributorAccount extends MetaObject {
     // transient
     currentOpeningBalance: number;
     currentBalance: number;
+
+    // preeligibilities
+    hajjWithdrawalPreeligibility:boolean;
+    educationWithdrawalPreeligibility:boolean;
+    housingWithdrawalPreeligibility:boolean;
+    fiftyWithdrawalPreeligibility:boolean;
+    voluntaryWithdrawalPreeligibility:boolean;
 }
 
 export interface ContributorAccountResult {
@@ -32,6 +39,11 @@ export interface ContributorAccountResult {
 export const initContributorAccounts: ContributorAccount[] = [];
 
 export const initContributorAccount: ContributorAccount = {
+    educationWithdrawalPreeligibility: false,
+    fiftyWithdrawalPreeligibility: false,
+    hajjWithdrawalPreeligibility: false,
+    housingWithdrawalPreeligibility: false,
+    voluntaryWithdrawalPreeligibility: false,
     dormantDate: undefined,
     currentBalance: 0,
     currentOpeningBalance: 0,
