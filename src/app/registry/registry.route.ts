@@ -56,6 +56,7 @@ import {
 import {
     ContributorAccountDormantListPage
 } from "@app/registry/contributor-accounts/pages/contributor-account-dormant-list.page";
+import {DormantCodeListPage} from "@app/registry/dormant-codes/pages/dormant-code-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -73,6 +74,11 @@ import {
                 path: 'rank-codes',
                 data: {breadcrumb: 'Rank Code List'},
                 component: RankCodeListPage
+            },
+            {
+                path: 'dormant-codes',
+                data: {breadcrumb: 'Dormant Code List'},
+                component: DormantCodeListPage
             },
             {
                 path: 'contribution-codes',

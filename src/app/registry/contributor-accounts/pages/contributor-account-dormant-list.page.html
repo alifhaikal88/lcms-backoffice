@@ -21,11 +21,12 @@
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="col-2 text-left">Account No</th>
-                        <th class="col-2 text-left">Name</th>
-                        <th class="col-2 text-center">Type</th>
+                        <th class="col-3 text-left">Name</th>
+                        <th class="col-1 text-center">Type</th>
                         <th class="col-1 text-center">Start Date</th>
+                        <th class="col-1 text-center">Dormant Date</th>
                         <th class="col-1 text-center">End Date</th>
-                        <th class="col-2 text-center">Status</th>
+                        <th class="col-1 text-center">Status</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
                 </ng-template>
@@ -42,6 +43,9 @@
                         </td>
                         <td class="text-center">
                             {{ rowData?.startDate }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.dormantDate }}
                         </td>
                         <td class="text-center">
                             {{ rowData?.endDate }}

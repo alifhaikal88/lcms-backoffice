@@ -5,11 +5,15 @@ import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
 import {Contributor} from "@app/shared/models/contributor.model";
 import {ContributorRevisionType} from "@app/shared/models/contributor-revision-type.enum";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {DormantCode} from "@app/shared/models/dormant-code.model";
 
 export interface ContributorRevision extends FlowObject {
     militaryId: string;
     revisionType: ContributorRevisionType;
+    dormantCode: DormantCode;
     contributor: Contributor | null;
+    account: ContributorAccount | null;
 }
 
 export interface ContributorRevisionResult {
@@ -41,7 +45,7 @@ export interface ContributorRevisionRecordSummaryResult {
 export interface ContributorRevisionTaskSummary extends Task {
     document: ContributorRevision;
     description: string;
-    revisionType:ContributorRevisionType;
+    revisionType: ContributorRevisionType;
     militaryId: string;
 }
 
@@ -63,6 +67,7 @@ export const initContributorRevisionRecordResult: ContributorRevisionRecordSumma
 };
 
 export const initContributorRevision: ContributorRevision = {
+    account: undefined, dormantCode: undefined,
     militaryId: "", contributor: undefined, revisionType: undefined,
     uuid: "",
     cancelComment: "",

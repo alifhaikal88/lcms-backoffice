@@ -132,6 +132,10 @@ import {
 import {
     ContributorAccountPredormantListPage
 } from "@app/registry/contributor-accounts/pages/contributor-account-predormant-list.page";
+import {DormantCodeEffects} from "@app/registry/dormant-codes/store/dormant-code.effect";
+import {DormantCodeAutocomplete} from "@app/registry/dormant-codes/components/dormant-code.autocomplete";
+import {DormantCodeListPage} from "@app/registry/dormant-codes/pages/dormant-code-list.page";
+import {DormantCodeEditorDialog} from "@app/registry/dormant-codes/components/dormant-code-editor.dialog";
 
 @NgModule({
     imports: [
@@ -143,6 +147,7 @@ import {
             SectionCodeEffects,
             UnitCodeEffects,
             RankCodeEffects,
+            DormantCodeEffects,
             ContributionCodeEffects,
             ContributorEffects,
             ContributorAccountEffects,
@@ -159,10 +164,14 @@ import {
         UnitCodeAutocomplete,
         UnitCodeListPage,
         UnitCodeEditorDialog,
-        // position
+        // rank
         RankCodeAutocomplete,
         RankCodeListPage,
         RankCodeEditorDialog,
+        // dormant
+        DormantCodeAutocomplete,
+        DormantCodeListPage,
+        DormantCodeEditorDialog,
         // contributor code
         ContributionCodeAutocomplete,
         ContributionCodeListPage,
@@ -217,6 +226,7 @@ import {
     exports: [
         ContributorLookup,
         ContributionCodeAutocomplete,
+        DormantCodeAutocomplete,
         ContributorAccountAutocomplete,
     ],
     providers: [

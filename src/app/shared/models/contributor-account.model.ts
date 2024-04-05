@@ -12,6 +12,7 @@ export interface ContributorAccount extends MetaObject {
     accountType: ContributorAccountType;
     accountStatus: ContributorAccountStatus;
     startDate: Date | null;
+    dormantDate: Date | null;
     endDate: Date | null;
     contributor: Contributor | null;
     rankCode: RankCode;
@@ -31,6 +32,7 @@ export interface ContributorAccountResult {
 export const initContributorAccounts: ContributorAccount[] = [];
 
 export const initContributorAccount: ContributorAccount = {
+    dormantDate: undefined,
     currentBalance: 0,
     currentOpeningBalance: 0,
     rankCode: undefined,

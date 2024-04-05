@@ -33,7 +33,19 @@
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Description</label>
+                    <p>{{ contributorRevisionTask.militaryId }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Description</label>
                     <p>{{ contributorRevisionTask.document.revisionType }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Account No</label>
+                    <p>{{ contributorRevisionTask.document.account.accountNo }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Name</label>
+                    <p>{{ contributorRevisionTask.document.contributor.name }}</p>
                 </div>
             </div>
             <div class="p-card-footer flex justify-content-end flex-wrap">

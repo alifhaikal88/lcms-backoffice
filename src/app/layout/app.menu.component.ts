@@ -285,11 +285,6 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         routerLink: ['/maintenance/days']
                     },
                     {
-                        label: 'Dormant Accounts',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['/registry/contributors']
-                    },
-                    {
                         label: 'Contribution Channel',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/deposit/contribution-channels']
@@ -303,6 +298,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         label: 'Account Codes',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/common/account-codes']
+                    },
+                    {
+                        label: 'Dormant Codes',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/registry/dormant-codes']
                     },
                     {
                         label: 'Withdrawal Escalation Configurations',

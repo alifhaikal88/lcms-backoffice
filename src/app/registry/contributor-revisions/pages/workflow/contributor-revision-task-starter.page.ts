@@ -23,6 +23,7 @@ export class ContributorRevisionTaskStarterPage implements OnInit {
         this.editorForm = this.fb.group({
             militaryId: [null, Validators.required],
             revisionType: [null, Validators.required],
+            dormantCode: [null, Validators.required],
         });
 
     }

@@ -41,6 +41,7 @@ import {
 import {
     ContributorAccountYearlyClosingBalance
 } from "@app/shared/models/contributor-account-yearly-closing-balance.model";
+import {DormantCode, DormantCodeResult} from "@app/shared/models/dormant-code.model";
 
 @Injectable()
 export class RegistryService {
@@ -133,37 +134,77 @@ export class RegistryService {
     // ============================================================================================
 
     findPagedRankCodes(filter: string, page: number): Observable<RankCodeResult> {
-        const url = `${this.ENDPOINT_API}/position-codes?filter=${filter}&page=${page}`;
+        const url = `${this.ENDPOINT_API}/rank-codes?filter=${filter}&page=${page}`;
         return this.http.get<RankCodeResult>(url);
     }
 
     findRankCodeById(id: number): Observable<RankCode> {
-        const url = `${this.ENDPOINT_API}/position-codes/${id}`;
+        const url = `${this.ENDPOINT_API}/rank-codes/${id}`;
         return this.http.get<RankCode>(url);
     }
 
     findRankCodeByCode(code: string): Observable<RankCode> {
-        const url = `${this.ENDPOINT_API}/position-codes/${code}`;
+        const url = `${this.ENDPOINT_API}/rank-codes/${code}`;
         return this.http.get<RankCode>(url);
     }
 
     findRankCodes(filter: string): Observable<RankCode[]> {
-        const url = `${this.ENDPOINT_API}/position-codes?filter=${filter}`;
+        const url = `${this.ENDPOINT_API}/rank-codes?filter=${filter}`;
         return this.http.get<RankCode[]>(url);
     }
 
     saveRankCode(rankCode: RankCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/position-codes`;
+        const url = `${this.ENDPOINT_API}/rank-codes`;
         return this.http.post<ApplicationSuccess>(url, rankCode);
     }
 
     updateRankCode(rankCode: RankCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/position-codes/${rankCode.id}`;
+        const url = `${this.ENDPOINT_API}/rank-codes/${rankCode.id}`;
         return this.http.put<ApplicationSuccess>(url, rankCode);
     }
 
     removeRankCode(rankCode: RankCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/position-codes/${rankCode.id}`;
+        const url = `${this.ENDPOINT_API}/rank-codes/${rankCode.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // ============================================================================================
+    // DORMANT CODE
+    // ============================================================================================
+
+    findPagedDormantCodes(filter: string, page: number): Observable<DormantCodeResult> {
+        const url = `${this.ENDPOINT_API}/dormant-codes?filter=${filter}&page=${page}`;
+        return this.http.get<DormantCodeResult>(url);
+    }
+
+    lookupDormantCodes(filter: string): Observable<DormantCode[]> {
+        const url = `${this.ENDPOINT_API}/dormant-codes/lookup?filter=${filter}`;
+        return this.http.get<DormantCode[]>(url);
+    }
+
+    findDormantCodeById(id: number): Observable<DormantCode> {
+        const url = `${this.ENDPOINT_API}/dormant-codes/${id}`;
+        return this.http.get<DormantCode>(url);
+    }
+
+    findDormantCodeByCode(code: string): Observable<DormantCode> {
+        const url = `${this.ENDPOINT_API}/dormant-codes/${code}`;
+        return this.http.get<DormantCode>(url);
+    }
+
+
+    saveDormantCode(dormantCode: DormantCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/dormant-codes`;
+        return this.http.post<ApplicationSuccess>(url, dormantCode);
+    }
+
+    updateDormantCode(dormantCode: DormantCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/dormant-codes/${dormantCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, dormantCode);
+    }
+
+    removeDormantCode(dormantCode: DormantCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/dormant-codes/${dormantCode.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 
