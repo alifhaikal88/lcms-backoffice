@@ -2,7 +2,7 @@ import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {PartnerPaymentPage} from '@app/payment/partner-payments/pages/workflow/partner-payment.page';
 import {
     completePartnerPaymentTaskAction,
-    findPartnerPaymentTransactionsAction,
+    findPartnerPaymentTransactionsAction, findPartnerPaymentWithdrawalsAction,
     removePartnerPaymentTaskAction
 } from '@app/payment/partner-payments/store/partner-payment.action';
 import {TaskRemover} from '@app/shared/models/task-remover.model';
@@ -10,7 +10,7 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {
     selectPartnerPayment,
-    selectPartnerPaymentTransactions,
+    selectPartnerPaymentTransactions, selectPartnerPaymentWithdrawals,
 } from '@app/payment/partner-payments/store/partner-payment.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 
@@ -23,12 +23,14 @@ export class PartnerPaymentDraftPage extends PartnerPaymentPage implements OnIni
 
     override ngOnInit() {
         this.partnerPayment$ = this.store.pipe(select(selectPartnerPayment));
+        this.partnerPaymentWithdrawals$ = this.store.pipe(select(selectPartnerPaymentWithdrawals));
         this.partnerPaymentTransactions$ = this.store.pipe(select(selectPartnerPaymentTransactions));
 
         this.partnerPayment$.pipe(untilDestroyed(this)).subscribe(journal => {
             console.log(this.partnerPayment);
             this.partnerPayment = journal;
             if (this.partnerPayment && this.partnerPayment.referenceNo) {
+                this.store.dispatch(findPartnerPaymentWithdrawalsAction(this.partnerPayment));
                 this.store.dispatch(findPartnerPaymentTransactionsAction(this.partnerPayment));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
@@ -102,7 +104,10 @@ export class PartnerPaymentDraftPage extends PartnerPaymentPage implements OnIni
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(removePartnerPaymentTaskAction({taskId: this.partnerPaymentTask.taskId, body: val}));
+                this.store.dispatch(removePartnerPaymentTaskAction({
+                    taskId: this.partnerPaymentTask.taskId,
+                    body: val
+                }));
             }
         });
     }

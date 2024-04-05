@@ -36,11 +36,14 @@ import {
     findPartnerPaymentTransactionsAction,
     findPartnerPaymentTransactionsErrorAction,
     findPartnerPaymentTransactionsSuccessAction,
+    findPartnerPaymentWithdrawalsAction, findPartnerPaymentWithdrawalsErrorAction,
+    findPartnerPaymentWithdrawalsSuccessAction,
     findPooledPartnerPaymentsAction,
     findPooledPartnerPaymentsSuccessAction,
     findRecordPartnerPaymentsAction,
     findRecordPartnerPaymentsSuccessAction,
-    findUndisbursedAtm101WithdrawalsAction, findUndisbursedAtm101WithdrawalsErrorAction,
+    findUndisbursedAtm101WithdrawalsAction,
+    findUndisbursedAtm101WithdrawalsErrorAction,
     findUndisbursedAtm101WithdrawalsSuccessAction,
     findUndisbursedKwdsWithdrawalsAction,
     findUndisbursedKwdsWithdrawalsErrorAction,
@@ -208,7 +211,7 @@ export class PartnerPaymentEffects {
             switchMap(starter => this.paymentService.startPartnerPaymentTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['payment/partnerPayments/workflow/task', success.result]);
+                        this.router.navigate(['payment/partner-payments/workflow/task', success.result]);
                         return startPartnerPaymentTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -229,7 +232,7 @@ export class PartnerPaymentEffects {
             switchMap(action => this.paymentService.completePartnerPaymentTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['payment/partnerPayments/inbox/assigned']);
+                        this.router.navigate(['payment/partner-payments/inbox/assigned']);
                         return completePartnerPaymentTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -252,7 +255,7 @@ export class PartnerPaymentEffects {
                 this.paymentService.claimPartnerPaymentTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['payment/partnerPayments/inbox/assigned']);
+                            this.router.navigate(['payment/partner-payments/inbox/assigned']);
                             return claimPartnerPaymentTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -274,7 +277,7 @@ export class PartnerPaymentEffects {
                 this.paymentService.releasePartnerPaymentTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['payment/partnerPayment-tasks/assigned']);
+                            this.router.navigate(['payment/partner-payment-tasks/assigned']);
                             return releasePartnerPaymentTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -296,7 +299,7 @@ export class PartnerPaymentEffects {
             switchMap(action => this.paymentService.removePartnerPaymentTask(action.taskId, action.body)
                 .pipe(
                     map(success => {
-                        this.router.navigate(['payment/partnerPayment-tasks/assigned']);
+                        this.router.navigate(['payment/partner-payment-tasks/assigned']);
                         return removePartnerPaymentTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -371,6 +374,17 @@ export class PartnerPaymentEffects {
                 )
         )
     ));
+
+
+    // withdrawals
+    findPartnerPaymentWithdrawals$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findPartnerPaymentWithdrawalsAction),
+            switchMap(payment => this.paymentService.findPartnerPaymentWithdrawals(payment)
+                .pipe(
+                    map((result) => findPartnerPaymentWithdrawalsSuccessAction({withdrawals: result})),
+                    catchError(error => of(findPartnerPaymentWithdrawalsErrorAction(error))))),
+        ));
 
 
     // transactions

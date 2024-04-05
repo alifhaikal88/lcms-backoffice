@@ -49,7 +49,7 @@ export class PartnerPaymentArchivedRecordPage implements OnInit, OnDestroy {
     }
 
     viewRecord(evt:any) {
-        this.router.navigate(['/payment/partnerPayments/records', evt.data.referenceNo]);
+        this.router.navigate(['/payment/partner-payments/records', evt.data.referenceNo]);
     }
 
     search() {

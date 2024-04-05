@@ -36,6 +36,7 @@ import {
 import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task-starter.model";
 import {PartnerPaymentTransaction} from "@app/shared/models/partner-payment-transaction.model";
 import {SequenceGenerator} from "@app/shared/models/sequence-generator.model";
+import {PartnerPaymentWithdrawal} from "@app/shared/models/partner-payment-withdrawal.model";
 
 @Injectable()
 export class PaymentService {
@@ -171,6 +172,12 @@ export class PaymentService {
     countPooledPartnerPaymentTask(): Observable<number> {
         const url = `${this.ENDPOINT_API}/partner-payments/count-pooled-task`;
         return this.http.get<number>(url);
+    }
+
+    // withdrawals
+    findPartnerPaymentWithdrawals(payment: PartnerPayment): Observable<PartnerPaymentWithdrawal[]> {
+        const url = `${this.ENDPOINT_API}/partner-payments/${payment.uuid}/partner-payment-withdrawals`;
+        return this.http.get<PartnerPaymentWithdrawal[]>(url);
     }
 
     // transactions

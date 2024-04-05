@@ -44,6 +44,52 @@
 
     <div class="col-12">
         <p-tabView>
+            <p-tabPanel header="Withdrawals">
+                <p-table
+                    [value]="(partnerPaymentWithdrawals$|async) || []"
+                    dataKey="id">
+                    <ng-template pTemplate="caption">
+                        <div class="flex align-items-center justify-content-between">
+                            <h5>Withdrawals</h5>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-2 text-left">Reference No</th>
+                            <th class="col-2 text-left">Military Id</th>
+                            <th class="col-4 text-left">Name</th>
+                            <th class="col-2 text-center">Type</th>
+                            <th class="col-2 text-right">Amount</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body">
+                        <tr>
+                            <td class="text-left">
+                                {{ rowData?.withdrawal?.referenceNo }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.withdrawal?.militaryId }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.withdrawal?.contributor?.name }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.withdrawal?.withdrawalType }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.withdrawal?.approvedAmount | number:'1.2-2' }}
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </p-tabPanel>
             <p-tabPanel header="SPBL Journal">
                 <p-table
                     #dt

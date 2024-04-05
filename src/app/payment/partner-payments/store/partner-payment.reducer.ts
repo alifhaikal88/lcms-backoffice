@@ -7,10 +7,10 @@ import {
     findPagedPartnerPaymentsSuccessAction,
     findPartnerPaymentByReferenceNoSuccessAction,
     findPartnerPaymentTaskByTaskIdSuccessAction,
-    findPartnerPaymentTransactionsSuccessAction,
+    findPartnerPaymentTransactionsSuccessAction, findPartnerPaymentWithdrawalsSuccessAction,
     findPooledPartnerPaymentsSuccessAction,
-    findRecordPartnerPaymentsSuccessAction, findUndisbursedAtm101WithdrawalsSuccessAction,
-    findUndisbursedKwdsWithdrawalsErrorAction,
+    findRecordPartnerPaymentsSuccessAction,
+    findUndisbursedAtm101WithdrawalsSuccessAction,
     findUndisbursedKwdsWithdrawalsSuccessAction,
     loadPartnerPaymentAction,
     newPartnerPaymentTaskAction
@@ -50,14 +50,17 @@ const reducer = createReducer(
     on(findPartnerPaymentByReferenceNoSuccessAction, (state, result) => {
         return {...state, partnerPayment: result};
     }),
+    on(findPartnerPaymentWithdrawalsSuccessAction, (state, {withdrawals}) => {
+        return {...state, partnerPaymentWithdrawals: withdrawals};
+    }),
     on(findPartnerPaymentTransactionsSuccessAction, (state, {transactions}) => {
         return {...state, partnerPaymentTransactions: transactions};
     }),
     on(findUndisbursedKwdsWithdrawalsSuccessAction, (state, {withdrawals}) => {
-        return {...state, undisbursedKwdsWithdrawals: withdrawals};
+        return {...state, undisbursedWithdrawals: withdrawals};
     }),
     on(findUndisbursedAtm101WithdrawalsSuccessAction, (state, {withdrawals}) => {
-        return {...state, undisbursedAtm101Withdrawals: withdrawals};
+        return {...state, undisbursedWithdrawals: withdrawals};
     }),
 );
 

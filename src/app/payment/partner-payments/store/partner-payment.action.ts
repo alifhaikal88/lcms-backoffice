@@ -15,6 +15,7 @@ import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task-starter.model";
 import {PartnerPaymentTransaction} from "@app/shared/models/partner-payment-transaction.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
+import {PartnerPaymentWithdrawal} from "@app/shared/models/partner-payment-withdrawal.model";
 
 export const FIND_ASSIGNED_PARTNER_PAYMENTS = '[PartnerPayment] Find Assigned PartnerPayments';
 export const FIND_ASSIGNED_PARTNER_PAYMENTS_SUCCESS = '[PartnerPayment] Find Assigned PartnerPayments Success';
@@ -79,6 +80,11 @@ export const NEW_PARTNER_PAYMENT_TASK = '[PartnerPayment] New PartnerPayment';
 export const RELOAD_PARTNER_PAYMENT_PAGE = '[PartnerPayment] Reload PartnerPayment page';
 export const LOAD_PARTNER_PAYMENT = '[PartnerPayment] Load PartnerPayment';
 export const RESET_PARTNER_PAYMENT = '[PartnerPayment] Reset PartnerPayment';
+
+// withdrawal
+export const FIND_PARTNER_PAYMENT_WITHDRAWALS = '[PartnerPayment] Find PartnerPayment Withdrawal';
+export const FIND_PARTNER_PAYMENT_WITHDRAWALS_SUCCESS = '[PartnerPayment] Find PartnerPayment Withdrawal  Success';
+export const FIND_PARTNER_PAYMENT_WITHDRAWALS_ERROR = '[PartnerPayment] Find PartnerPayment Withdrawal  Error';
 
 // transaction
 export const FIND_PARTNER_PAYMENT_TRANSACTIONS = '[PartnerPayment] Find PartnerPayment Transaction';
@@ -326,6 +332,20 @@ export const resetPartnerPaymentAction = createAction(
     RESET_PARTNER_PAYMENT);
 
 
+//  withdrawal
+
+export const findPartnerPaymentWithdrawalsAction = createAction(
+    FIND_PARTNER_PAYMENT_WITHDRAWALS,
+    props<PartnerPayment>());
+
+export const findPartnerPaymentWithdrawalsSuccessAction = createAction(
+    FIND_PARTNER_PAYMENT_WITHDRAWALS_SUCCESS,
+    props<{ withdrawals: PartnerPaymentWithdrawal[] }>());
+
+export const findPartnerPaymentWithdrawalsErrorAction = createAction(
+    FIND_PARTNER_PAYMENT_WITHDRAWALS_ERROR,
+    props<ApplicationError>());
+
 //  transaction
 
 export const findPartnerPaymentTransactionsAction = createAction(
@@ -375,6 +395,7 @@ export const deletePartnerPaymentTransactionSuccessAction = createAction(
 export const deletePartnerPaymentTransactionErrorAction = createAction(
     DELETE_PARTNER_PAYMENT_TRANSACTION_ERROR,
     props<ApplicationError>());
+
 
 // undisbursed kwds,atm101
 export const findUndisbursedKwdsWithdrawalsAction = createAction(

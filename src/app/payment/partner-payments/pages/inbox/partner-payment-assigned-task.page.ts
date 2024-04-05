@@ -52,11 +52,11 @@ export class PartnerPaymentAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     createTask() {
-        this.router.navigate(['payment/partnerPayments/workflow/new']);
+        this.router.navigate(['payment/partner-payments/workflow/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['payment/partnerPayments/workflow/task', taskId]);
+        this.router.navigate(['payment/partner-payments/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {

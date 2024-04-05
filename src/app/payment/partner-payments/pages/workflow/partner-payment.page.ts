@@ -13,6 +13,7 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {updatePartnerPaymentAction,} from '@app/payment/partner-payments/store/partner-payment.action';
 import {PartnerPaymentTransaction} from "@app/shared/models/partner-payment-transaction.model";
 import {selectPartnerPaymentTransactions} from "@app/payment/partner-payments/store/partner-payment.selector";
+import {PartnerPaymentWithdrawal} from "@app/shared/models/partner-payment-withdrawal.model";
 
 @UntilDestroy()
 @Component({
@@ -25,6 +26,7 @@ export class PartnerPaymentPage implements OnInit, OnDestroy, AfterViewInit {
     totalAmount = 0;
     partnerPayment$!: Observable<PartnerPayment>;
     partnerPayment: PartnerPayment | null;
+    partnerPaymentWithdrawals$!: Observable<PartnerPaymentWithdrawal[]>;
     partnerPaymentTransactions$!: Observable<PartnerPaymentTransaction[]>;
     displayEditorDialog = false;
     displayRecipientEditorDialog = false;

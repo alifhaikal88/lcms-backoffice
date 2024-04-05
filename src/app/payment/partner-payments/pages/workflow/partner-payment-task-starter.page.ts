@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
-import {Store} from '@ngrx/store';
+import {select, Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {
     findUndisbursedAtm101WithdrawalsAction, findUndisbursedKwdsWithdrawalsAction,
@@ -10,6 +10,13 @@ import {
 import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {PartnerPaymentType} from "@app/shared/models/partner-payment-type.enum";
+import {Observable} from "rxjs";
+import {Withdrawal} from "@app/shared/models/withdrawal.model";
+import {
+    selectUndisbursedWithdrawals
+} from "@app/payment/partner-payments/store/partner-payment.selector";
+import {Voucher} from "@app/shared/models/voucher.model";
+import {take} from "rxjs/operators";
 
 @Component({
     selector: 'lcms-partner-payment-task-starter-page',
@@ -17,12 +24,15 @@ import {PartnerPaymentType} from "@app/shared/models/partner-payment-type.enum";
 })
 
 export class PartnerPaymentTaskStarterPage implements OnInit {
-
     editorForm: FormGroup;
+    undisbursedWithdrawals$: Observable<Withdrawal[]>;
+    withdrawals: Withdrawal[] = [];
+    totalAmount: number = 0;
 
     constructor(public route: ActivatedRoute,
                 public fb: FormBuilder,
                 public store: Store<AppState>) {
+        this.undisbursedWithdrawals$ = this.store.pipe(select(selectUndisbursedWithdrawals))
         this.editorForm = this.fb.group({
             cappedAmount: [100000.00, Validators.required],
             paymentType: [null, Validators.required],
@@ -37,6 +47,7 @@ export class PartnerPaymentTaskStarterPage implements OnInit {
 
     onPaymentTypeChange() {
         this.editorForm.get('paymentType').valueChanges.subscribe(selectedValue => {
+            console.log(selectedValue);
             switch (selectedValue) {
                 case PartnerPaymentType.KWDS:
                     this.store.dispatch(findUndisbursedKwdsWithdrawalsAction({cappedAmount: 100000.00}));
@@ -52,9 +63,41 @@ export class PartnerPaymentTaskStarterPage implements OnInit {
         });
     }
 
+
+    onRowSelect(withdrawal: Withdrawal) {
+        // setTimeout(() => {
+        if (!this.withdrawals.includes(withdrawal)) {
+            this.undisbursedWithdrawals$.pipe(take(1)).subscribe(v => {
+                const filteredVouchers = v.filter(v => v.referenceNo === withdrawal.referenceNo);
+                this.withdrawals = this.withdrawals.concat(filteredVouchers);
+                this.calculateTotalPayable();
+            });
+        }
+        // }, 0);
+    }
+
+    onRowUnselect(withdrawal: Withdrawal) {
+        // setTimeout(() => {
+        if (this.withdrawals.includes(withdrawal)) {
+            this.withdrawals = this.withdrawals.filter(vr => vr.referenceNo !== withdrawal.referenceNo);
+            this.calculateTotalPayable();
+        }
+        // }, 0);
+    }
+
+    private clearSelection() {
+        this.withdrawals = [];
+    }
+
+    calculateTotalPayable() {
+        // todoL only kwds or atm101
+        this.totalAmount = this.withdrawals.reduce((total, curr) => total += curr.approvedAmount, 0);
+    }
+
     doDraft() {
         const value: PartnerPaymentTaskStarter = {
-            ...this.editorForm.value
+            ...this.editorForm.value,
+            withdrawals: this.withdrawals
         };
         this.store.dispatch(startPartnerPaymentTaskAction(value));
     }
