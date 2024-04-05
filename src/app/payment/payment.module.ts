@@ -81,6 +81,8 @@ import {
 } from "@app/payment/partner-payments/pages/archive/partner-payment-record-detail.page";
 import {DisbursementSettingsPage} from "@app/payment/disbursements/pages/disbursement-settings.page";
 import {PartnerPaymentReportPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-report.page";
+import {PartnerPaymentTypePipe} from "@app/shared/pipes/partner-payment-type.pipe";
+import {PartnerPaymentTypeSelect} from "@app/payment/partner-payments/components/partner-payment-type.select";
 
 @NgModule({
     imports: [
@@ -103,6 +105,7 @@ import {PartnerPaymentReportPage} from "@app/payment/partner-payments/pages/inbo
         PartnerLookup,
         // partner payment
         PartnerPaymentEditorDialog,
+        PartnerPaymentTypeSelect,
         PartnerPaymentSidebar,
         PartnerPaymentInboxPage,
         PartnerPaymentWorkflowPage,
@@ -146,6 +149,7 @@ import {PartnerPaymentReportPage} from "@app/payment/partner-payments/pages/inbo
     exports: [],
     providers: [
         PaymentMethodPipe,
+        PartnerPaymentTypePipe,
         ReferralPaymentTypePipe,
         PaymentService
     ]

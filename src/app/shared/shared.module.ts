@@ -121,6 +121,7 @@ import {WithdrawalReasonPipe} from "@app/shared/pipes/withdrawal-reason.pipe";
 import {ClipboardCopyComponent} from "@app/shared/components/clipboard-copy-component";
 import {NavigateLinkComponent} from "@app/shared/components/navigate-link.component";
 import {LoaderComponent} from "@app/shared/components/loader.component";
+import {PartnerPaymentTypePipe} from "@app/shared/pipes/partner-payment-type.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -242,6 +243,7 @@ const CUSTOM_PIPES: Pipe[] = [
     BusinessDayTypePipePipe,
     WithdrawalSourcePipe,
     WithdrawalReasonPipe,
+    PartnerPaymentTypePipe,
     ReferralPaymentTypePipe,
     EventTypePipe,
     ConvertToKilobytePipe,

@@ -13,12 +13,6 @@ export class ReferralPaymentTypePipe implements PipeTransform {
             case ReferralPaymentType[ReferralPaymentType.DIVIDEND] : {
                 return 'Dividend';
             }
-            case ReferralPaymentType[ReferralPaymentType.KWDS] : {
-                return 'KWDS';
-            }
-            case ReferralPaymentType[ReferralPaymentType.GOVERNMENT] : {
-                return 'Hutang Kerajaan';
-            }
             default: {
 
                 return value;

@@ -3,6 +3,8 @@ import {selectRegistryModuleState} from '@app/registry/registry.state';
 
 export const selectContributorAccountState = createSelector(selectRegistryModuleState, state => state.contributorAccountState);
 export const selectContributorAccountResult = createSelector(selectContributorAccountState, state => state.contributorAccountResult);
+export const selectPredormantContributorAccounts = createSelector(selectContributorAccountState, state => state.predormantContributorAccounts);
+export const selectDormantContributorAccounts = createSelector(selectContributorAccountState, state => state.dormantContributorAccounts);
 export const selectContributorAccounts = createSelector(selectContributorAccountState, state => state.contributorAccounts);
 export const selectContributorAccountChoices = createSelector(selectContributorAccountState, state => state.contributorAccountChoices);
 export const selectContributorAccount = createSelector(selectContributorAccountState, state => state.contributorAccount);

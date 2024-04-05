@@ -126,6 +126,12 @@ import {ContributorRevisionActionPipe} from "@app/shared/pipes/contributor-revis
 import {
     ContributorAccountEntryTable
 } from "@app/registry/contributor-accounts/components/contributor-account-entry.table";
+import {
+    ContributorAccountDormantListPage
+} from "@app/registry/contributor-accounts/pages/contributor-account-dormant-list.page";
+import {
+    ContributorAccountPredormantListPage
+} from "@app/registry/contributor-accounts/pages/contributor-account-predormant-list.page";
 
 @NgModule({
     imports: [
@@ -166,6 +172,8 @@ import {
         ContributorLookup,
         ContributorListPage,
         ContributorDetailPage,
+        ContributorAccountPredormantListPage,
+        ContributorAccountDormantListPage,
         // contributor account
         ContributorAccountEntryTable,
         ContributorAccountAutocomplete,

@@ -40,6 +40,11 @@ import {
     findPooledPartnerPaymentsSuccessAction,
     findRecordPartnerPaymentsAction,
     findRecordPartnerPaymentsSuccessAction,
+    findUndisbursedAtm101WithdrawalsAction, findUndisbursedAtm101WithdrawalsErrorAction,
+    findUndisbursedAtm101WithdrawalsSuccessAction,
+    findUndisbursedKwdsWithdrawalsAction,
+    findUndisbursedKwdsWithdrawalsErrorAction,
+    findUndisbursedKwdsWithdrawalsSuccessAction,
     releasePartnerPaymentTaskAction,
     releasePartnerPaymentTaskSuccessAction,
     removePartnerPaymentTaskAction,
@@ -56,13 +61,15 @@ import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {selectPartnerPayment} from "@app/payment/partner-payments/store/partner-payment.selector";
 import {PartnerPayment} from "@app/shared/models/partner-payment.model";
+import {WithdrawalService} from "@app/services/withdrawal.service";
 
 @Injectable()
 export class PartnerPaymentEffects {
     constructor(private action$: Actions,
                 private router: Router,
                 private store: Store<AppState>,
-                private paymentService: PaymentService) {
+                private paymentService: PaymentService,
+                private withdrawalService: WithdrawalService) {
     }
 
     findPartnerPaymentByReferenceNo$ = createEffect(() =>
@@ -421,4 +428,26 @@ export class PartnerPaymentEffects {
                 findPartnerPaymentByReferenceNoAction({referenceNo: partnerPayment.referenceNo})
             ])
         ));
+
+
+    // undisbursed kwds, atm101
+    findUndisbursedKwdsWithdrawals$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findUndisbursedKwdsWithdrawalsAction),
+            switchMap(action => this.withdrawalService.findUndisbursedKwdsWithdrawals(action.cappedAmount)
+                .pipe(
+                    map((result) => findUndisbursedKwdsWithdrawalsSuccessAction({withdrawals: result})),
+                    catchError(error => of(findUndisbursedKwdsWithdrawalsErrorAction(error))))),
+        ));
+
+    findUndisbursedAtm101Withdrawals$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findUndisbursedAtm101WithdrawalsAction),
+            switchMap(action => this.withdrawalService.findUndisbursedAtm101Withdrawals(action.cappedAmount)
+                .pipe(
+                    map((result) => findUndisbursedAtm101WithdrawalsSuccessAction({withdrawals: result})),
+                    catchError(error => of(findUndisbursedAtm101WithdrawalsErrorAction(error))))),
+        ));
+
+
 }

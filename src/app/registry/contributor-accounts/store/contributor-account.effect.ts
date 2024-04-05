@@ -17,9 +17,14 @@ import {
     findCurrentContributorAccountEntriesAction,
     findCurrentContributorAccountEntriesErrorAction,
     findCurrentContributorAccountEntriesSuccessAction,
+    findDormantContributorAccountsAction, findDormantContributorAccountsErrorAction,
+    findDormantContributorAccountsSuccessAction,
     findPagedContributorAccountsAction,
     findPagedContributorAccountsErrorAction,
     findPagedContributorAccountsSuccessAction,
+    findPredormantContributorAccountsAction,
+    findPredormantContributorAccountsErrorAction,
+    findPredormantContributorAccountsSuccessAction,
     findYearlyContributorAccountEntriesAction,
     findYearlyContributorAccountEntriesErrorAction,
     findYearlyContributorAccountEntriesSuccessAction,
@@ -45,6 +50,28 @@ export class ContributorAccountEffects {
                 .pipe(
                     map((result) => findPagedContributorAccountsSuccessAction(result)),
                     catchError(error => of(findPagedContributorAccountsErrorAction(error)))
+                )
+            )
+        ));
+
+    findPredormantContributorAccount$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findPredormantContributorAccountsAction),
+            switchMap(action => this.registryService.findPredormantContributorAccounts()
+                .pipe(
+                    map((result) => findPredormantContributorAccountsSuccessAction({accounts: result})),
+                    catchError(error => of(findPredormantContributorAccountsErrorAction(error)))
+                )
+            )
+        ));
+
+    findDormantContributorAccount$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findDormantContributorAccountsAction),
+            switchMap(action => this.registryService.findDormantContributorAccounts()
+                .pipe(
+                    map((result) => findDormantContributorAccountsSuccessAction({accounts: result})),
+                    catchError(error => of(findDormantContributorAccountsErrorAction(error)))
                 )
             )
         ));

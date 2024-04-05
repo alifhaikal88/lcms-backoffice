@@ -50,6 +50,12 @@ import {
 } from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-workflow.page";
 import {ContributorAccountListPage} from "@app/registry/contributor-accounts/pages/contributor-account-list.page";
 import {ContributorAccountDetailPage} from "@app/registry/contributor-accounts/pages/contributor-account-detail.page";
+import {
+    ContributorAccountPredormantListPage
+} from "@app/registry/contributor-accounts/pages/contributor-account-predormant-list.page";
+import {
+    ContributorAccountDormantListPage
+} from "@app/registry/contributor-accounts/pages/contributor-account-dormant-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -87,6 +93,16 @@ import {ContributorAccountDetailPage} from "@app/registry/contributor-accounts/p
                 path: 'contributor-accounts',
                 data: {breadcrumb: 'Contributor Accounts List'},
                 component: ContributorAccountListPage
+            },
+            {
+                path: 'predormant-contributor-accounts',
+                data: {breadcrumb: 'Predormant Contributor Accounts List'},
+                component: ContributorAccountPredormantListPage
+            },
+            {
+                path: 'dormant-contributor-accounts',
+                data: {breadcrumb: 'Dormant Contributor Accounts List'},
+                component: ContributorAccountDormantListPage
             },
             {
                 path: 'contributor-accounts/:uuid',

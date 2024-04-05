@@ -14,6 +14,7 @@ import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task-starter.model";
 import {PartnerPaymentTransaction} from "@app/shared/models/partner-payment-transaction.model";
+import {Withdrawal} from "@app/shared/models/withdrawal.model";
 
 export const FIND_ASSIGNED_PARTNER_PAYMENTS = '[PartnerPayment] Find Assigned PartnerPayments';
 export const FIND_ASSIGNED_PARTNER_PAYMENTS_SUCCESS = '[PartnerPayment] Find Assigned PartnerPayments Success';
@@ -92,6 +93,15 @@ export const UPDATE_PARTNER_PAYMENT_TRANSACTION_ERROR = '[PartnerPayment] Update
 export const DELETE_PARTNER_PAYMENT_TRANSACTION = '[PartnerPayment] Delete PartnerPayment Transaction';
 export const DELETE_PARTNER_PAYMENT_TRANSACTION_SUCCESS = '[PartnerPayment] Delete PartnerPayment Transaction  Success';
 export const DELETE_PARTNER_PAYMENT_TRANSACTION_ERROR = '[PartnerPayment] Delete PartnerPayment Transaction  Error';
+
+// undisbursed
+export const FIND_UNDISBURSED_KWDS_WITHDRAWALS = '[PartnerPayment] Find undisbursed KWDS withdrawals';
+export const FIND_UNDISBURSED_KWDS_WITHDRAWALS_SUCCESS = '[PartnerPayment] Find KWDS withdrawals success';
+export const FIND_UNDISBURSED_KWDS_WITHDRAWALS_ERROR = '[PartnerPayment] Find undisbursed KWDS withdrawals error';
+export const FIND_UNDISBURSED_ATM101_WITHDRAWALS = '[PartnerPayment] Find undisbursed ATM101 withdrawals';
+export const FIND_UNDISBURSED_ATM101_WITHDRAWALS_SUCCESS = '[PartnerPayment] Find ATM101 withdrawals success';
+export const FIND_UNDISBURSED_ATM101_WITHDRAWALS_ERROR = '[PartnerPayment] Find undisbursed ATM101 withdrawals error';
+
 
 export const findPartnerPaymentByReferenceNoAction = createAction(
     FIND_PARTNER_PAYMENT_BY_REFERENCE_NO,
@@ -366,3 +376,27 @@ export const deletePartnerPaymentTransactionErrorAction = createAction(
     DELETE_PARTNER_PAYMENT_TRANSACTION_ERROR,
     props<ApplicationError>());
 
+// undisbursed kwds,atm101
+export const findUndisbursedKwdsWithdrawalsAction = createAction(
+    FIND_UNDISBURSED_KWDS_WITHDRAWALS,
+    props<{ cappedAmount: number }>());
+
+export const findUndisbursedKwdsWithdrawalsSuccessAction = createAction(
+    FIND_UNDISBURSED_KWDS_WITHDRAWALS_SUCCESS,
+    props<{ withdrawals: Withdrawal[] }>());
+
+export const findUndisbursedKwdsWithdrawalsErrorAction = createAction(
+    FIND_UNDISBURSED_KWDS_WITHDRAWALS_ERROR,
+    props<ApplicationError>());
+
+export const findUndisbursedAtm101WithdrawalsAction = createAction(
+    FIND_UNDISBURSED_ATM101_WITHDRAWALS,
+    props<{ cappedAmount: number }>());
+
+export const findUndisbursedAtm101WithdrawalsSuccessAction = createAction(
+    FIND_UNDISBURSED_ATM101_WITHDRAWALS_SUCCESS,
+    props<{ withdrawals: Withdrawal[] }>());
+
+export const findUndisbursedAtm101WithdrawalsErrorAction = createAction(
+    FIND_UNDISBURSED_ATM101_WITHDRAWALS_ERROR,
+    props<ApplicationError>());

@@ -63,6 +63,16 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         routerLink: ['/registry/contributor-accounts']
                     },
                     {
+                        label: 'Predormant Contributor Accounts',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/registry/predormant-contributor-accounts']
+                    },
+                    {
+                        label: 'Dormant Contributor Accounts',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/registry/dormant-contributor-accounts']
+                    },
+                    {
                         label: 'Kemaskini Pencarum',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributor-revisions/inbox']

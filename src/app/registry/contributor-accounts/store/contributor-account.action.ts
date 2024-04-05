@@ -12,6 +12,16 @@ import {
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Find Paged Contributor Accounts';
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Find Paged Contributor Accounts Success';
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS_ERROR = '[ContributorAccount] Find Paged Contributor Accounts Error';
+
+export const FIND_PREDORMANT_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Find Predormant Contributor Accounts';
+export const FIND_PREDORMANT_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Find Predormant Contributor Accounts Success';
+export const FIND_PREDORMANT_CONTRIBUTOR_ACCOUNTS_ERROR = '[ContributorAccount] Find Predormant  Contributor Accounts Error';
+
+export const FIND_DORMANT_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Find Dormant Contributor Accounts';
+export const FIND_DORMANT_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Find Dormant Contributor Accounts Success';
+export const FIND_DORMANT_CONTRIBUTOR_ACCOUNTS_ERROR = '[ContributorAccount] Find Dormant Contributor Accounts Error';
+
+
 export const LOOKUP_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Lookup Contributor Accounts';
 export const LOOKUP_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Lookup Contributor Accounts Success';
 export const LOOKUP_CONTRIBUTOR_ACCOUNTS_ERROR = '[ContributorAccount] Lookup Contributor Accounts Error';
@@ -51,6 +61,28 @@ export const findPagedContributorAccountsSuccessAction = createAction(
 
 export const findPagedContributorAccountsErrorAction = createAction(
     FIND_PAGED_CONTRIBUTOR_ACCOUNTS_ERROR,
+    props<ApplicationError>());
+
+export const findPredormantContributorAccountsAction = createAction(
+    FIND_PREDORMANT_CONTRIBUTOR_ACCOUNTS);
+
+export const findPredormantContributorAccountsSuccessAction = createAction(
+    FIND_PREDORMANT_CONTRIBUTOR_ACCOUNTS_SUCCESS,
+    props<{ accounts: ContributorAccount[] }>());
+
+export const findPredormantContributorAccountsErrorAction = createAction(
+    FIND_PREDORMANT_CONTRIBUTOR_ACCOUNTS_ERROR,
+    props<ApplicationError>());
+
+export const findDormantContributorAccountsAction = createAction(
+    FIND_DORMANT_CONTRIBUTOR_ACCOUNTS);
+
+export const findDormantContributorAccountsSuccessAction = createAction(
+    FIND_DORMANT_CONTRIBUTOR_ACCOUNTS_SUCCESS,
+    props<{ accounts: ContributorAccount[] }>());
+
+export const findDormantContributorAccountsErrorAction = createAction(
+    FIND_DORMANT_CONTRIBUTOR_ACCOUNTS_ERROR,
     props<ApplicationError>());
 
 export const lookupContributorAccountsAction = createAction(

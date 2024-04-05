@@ -21,6 +21,8 @@ import {
 export interface ContributorAccountState {
     contributorAccountResult: ContributorAccountResult;
     contributorAccounts: ContributorAccount[];
+    predormantContributorAccounts: ContributorAccount[];
+    dormantContributorAccounts: ContributorAccount[];
     contributorAccountChoices: ContributorAccount[];
     contributorAccount: ContributorAccount;
     currentContributorAccountEntries: ContributorAccountEntry[];
@@ -32,6 +34,8 @@ export interface ContributorAccountState {
 export const initState: ContributorAccountState = {
     contributorAccount: initContributorAccount,
     contributorAccounts: initContributorAccounts,
+    predormantContributorAccounts: initContributorAccounts,
+    dormantContributorAccounts: initContributorAccounts,
     contributorAccountChoices: initContributorAccounts,
     contributorAccountResult: initContributorAccountResult,
     currentContributorAccountEntries: initContributorAccountEntries,

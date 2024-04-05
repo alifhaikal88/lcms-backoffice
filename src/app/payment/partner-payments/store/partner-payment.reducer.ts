@@ -9,7 +9,9 @@ import {
     findPartnerPaymentTaskByTaskIdSuccessAction,
     findPartnerPaymentTransactionsSuccessAction,
     findPooledPartnerPaymentsSuccessAction,
-    findRecordPartnerPaymentsSuccessAction,
+    findRecordPartnerPaymentsSuccessAction, findUndisbursedAtm101WithdrawalsSuccessAction,
+    findUndisbursedKwdsWithdrawalsErrorAction,
+    findUndisbursedKwdsWithdrawalsSuccessAction,
     loadPartnerPaymentAction,
     newPartnerPaymentTaskAction
 } from '@app/payment/partner-payments/store/partner-payment.action';
@@ -50,6 +52,12 @@ const reducer = createReducer(
     }),
     on(findPartnerPaymentTransactionsSuccessAction, (state, {transactions}) => {
         return {...state, partnerPaymentTransactions: transactions};
+    }),
+    on(findUndisbursedKwdsWithdrawalsSuccessAction, (state, {withdrawals}) => {
+        return {...state, undisbursedKwdsWithdrawals: withdrawals};
+    }),
+    on(findUndisbursedAtm101WithdrawalsSuccessAction, (state, {withdrawals}) => {
+        return {...state, undisbursedAtm101Withdrawals: withdrawals};
     }),
 );
 

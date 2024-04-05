@@ -15,6 +15,7 @@ import {
     initPartnerPaymentTransactions,
     PartnerPaymentTransaction
 } from "@app/shared/models/partner-payment-transaction.model";
+import {initWithdrawal, initWithdrawals, Withdrawal} from "@app/shared/models/withdrawal.model";
 
 export interface PartnerPaymentState {
     partnerPaymentTaskResult: PartnerPaymentTaskSummaryResult;
@@ -26,6 +27,8 @@ export interface PartnerPaymentState {
     partnerPaymentPooledTaskCount: number;
     partnerPayments: PartnerPayment[],
     partnerPaymentTransactions: PartnerPaymentTransaction[];
+    undisbursedKwdsWithdrawals: Withdrawal[];
+    undisbursedAtm101Withdrawals: Withdrawal[];
 }
 
 export const initState: PartnerPaymentState = {
@@ -38,4 +41,6 @@ export const initState: PartnerPaymentState = {
     partnerPaymentPooledTaskCount: 0,
     partnerPayments: initPartnerPayments,
     partnerPaymentTransactions: initPartnerPaymentTransactions,
+    undisbursedKwdsWithdrawals: initWithdrawals,
+    undisbursedAtm101Withdrawals: initWithdrawals,
 };

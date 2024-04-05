@@ -134,6 +134,9 @@ import {
 } from "@app/shared/models/death-withdrawal.model";
 import {DeathWithdrawalTaskStarter} from "@app/shared/models/death-withdrawal-task-starter.model";
 import {DisabilityWithdrawalTaskStarter} from "@app/shared/models/disability-withdrawal-task-starter.model";
+import {PaymentMethod} from "@app/shared/models/payment-method.enum";
+import {VoucherType} from "@app/shared/models/voucher-type.enum";
+import {Voucher} from "@app/shared/models/voucher.model";
 
 @Injectable()
 export class WithdrawalService {
@@ -473,12 +476,24 @@ export class WithdrawalService {
         return this.http.get<WithdrawalTransaction[]>(url);
     }
 
+    findUndisbursedKwdsWithdrawals(cappedAmount:number): Observable<Withdrawal[]> {
+        let url = `${this.ENDPOINT_API}/withdrawals/undisbursed-kwds?cappedAmount=${cappedAmount}`;
+        return this.http.get<Withdrawal[]>(url);
+    }
+    findUndisbursedAtm101Withdrawals(cappedAmount:number): Observable<Withdrawal[]> {
+        let url = `${this.ENDPOINT_API}/withdrawals/undisbursed-atm101?cappedAmount=${cappedAmount}`;
+        return this.http.get<Withdrawal[]>(url);
+    }
+
     // business
 
     pickupWithdrawalDocuments(withdrawal: Withdrawal): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/withdrawals/${withdrawal.uuid}/withdrawal-documents/pickup`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
+
+
+
 
     // =================================================================================================================
     // PROGRAM WITHDRAWAL

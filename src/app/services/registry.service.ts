@@ -289,6 +289,16 @@ export class RegistryService {
         return this.http.get<ContributorAccountResult>(url);
     }
 
+    findPredormantContributorAccounts(): Observable<ContributorAccount[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/pre-dormant`);
+        return this.http.get<ContributorAccount[]>(url);
+    }
+
+    findDormantContributorAccounts(): Observable<ContributorAccount[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/dormant`);
+        return this.http.get<ContributorAccount[]>(url);
+    }
+
     lookupContributorAccounts(filter: string): Observable<ContributorAccount[]> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/lookup?filter=${filter}`);
         return this.http.get<ContributorAccount[]>(url);

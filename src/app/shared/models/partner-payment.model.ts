@@ -4,10 +4,12 @@ import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
 import {Partner} from "@app/shared/models/partner.model";
+import {PartnerPaymentType} from "@app/shared/models/partner-payment-type.enum";
 
 export interface PartnerPayment extends FlowObject {
-    totalAmount:number;
+    totalAmount: number;
     partner: Partner;
+    paymentType: PartnerPaymentType;
 }
 
 export interface PartnerPaymentResult {
@@ -40,7 +42,7 @@ export interface PartnerPaymentTaskSummary extends Task {
     document: PartnerPayment;
     referenceNo: string;
     description: string;
-    partner:Partner;
+    partner: Partner;
     totalAmount: number;
 }
 
@@ -62,6 +64,7 @@ export const initPartnerPaymentRecordResult: PartnerPaymentRecordSummaryResult =
 };
 
 export const initPartnerPayment: PartnerPayment = {
+    paymentType: undefined,
     partner: undefined,
     totalAmount: 0,
     uuid: "",
