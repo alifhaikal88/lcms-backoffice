@@ -40,6 +40,8 @@ import {
     findDividendCalculationOptionsAction,
     findDividendCalculationOptionsErrorAction,
     findDividendCalculationOptionsSuccessAction,
+    findDividendCalculationPayoutSummariesAction, findDividendCalculationPayoutSummariesErrorAction,
+    findDividendCalculationPayoutSummariesSuccessAction,
     findDividendCalculationRecordByRecordIdAction,
     findDividendCalculationRecordByRecordIdSuccessAction,
     findDividendCalculationTaskByTaskIdAction,
@@ -393,6 +395,16 @@ export class DividendCalculationEffects {
                 .pipe(
                     map((result) => findDividendCalculationCandidateSummariesSuccessAction({summaries: result})),
                     catchError(error => of(findDividendCalculationCandidateSummariesErrorAction(error))))),
+        ));
+
+    // payout summaries
+    findDividendCalculationPayoutSummaries$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findDividendCalculationPayoutSummariesAction),
+            switchMap(calculation => this.dividendService.findDividendCalculationPayoutSummaries(calculation)
+                .pipe(
+                    map((result) => findDividendCalculationPayoutSummariesSuccessAction({summaries: result})),
+                    catchError(error => of(findDividendCalculationPayoutSummariesErrorAction(error))))),
         ));
 
 

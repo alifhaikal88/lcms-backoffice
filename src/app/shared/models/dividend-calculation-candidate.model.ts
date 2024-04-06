@@ -1,8 +1,12 @@
 import {MetaObject} from '@app/shared/models/meta-object.model';
+import {DividendCalculationPayoutType} from "@app/shared/models/dividend-calculation-payout-type.enum";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 
 export interface DividendCalculationCandidate extends MetaObject {
-    averageMinimumBalance:number
+    averageMinimumBalance: number
     totalDividendAmount: number;
+    account: ContributorAccount;
+    payoutType: DividendCalculationPayoutType;
 }
 
 export interface DividendCalculationCandidateResult {
@@ -12,6 +16,8 @@ export interface DividendCalculationCandidateResult {
 }
 
 export const initDividendCalculationCandidate: DividendCalculationCandidate = {
+    account: undefined,
+    payoutType: undefined,
     averageMinimumBalance: 0, totalDividendAmount: 0
 };
 

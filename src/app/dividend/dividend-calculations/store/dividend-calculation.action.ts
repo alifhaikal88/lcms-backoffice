@@ -16,6 +16,7 @@ import {DividendCalculationTaskStarter} from "@app/shared/models/dividend-calcul
 import {DividendCalculationOption} from "@app/shared/models/dividend-calculation-option.model";
 import {DividendCalculationCandidate} from "@app/shared/models/dividend-calculation-candidate.model";
 import {DividendCalculationCandidateSummary} from "@app/shared/models/dividend-calculation-candidate-summary.model";
+import {DividendCalculationPayoutSummary} from "@app/shared/models/dividend-calculation-payout-summary.model";
 
 export const FIND_ASSIGNED_DIVIDEND_CALCULATIONS = '[DividendCalculation] Find Assigned DividendCalculations';
 export const FIND_ASSIGNED_DIVIDEND_CALCULATIONS_SUCCESS = '[DividendCalculation] Find Assigned DividendCalculations Success';
@@ -90,6 +91,11 @@ export const FIND_DIVIDEND_CALCULATION_CANDIDATES_ERROR = '[DividendCalculation]
 export const FIND_DIVIDEND_CALCULATION_CANDIDATE_SUMMARIES = '[DividendCalculation] Find DividendCalculation Candidate Summary';
 export const FIND_DIVIDEND_CALCULATION_CANDIDATE_SUMMARIES_SUCCESS = '[DividendCalculation] Find DividendCalculation Candidate Summary Success';
 export const FIND_DIVIDEND_CALCULATION_CANDIDATE_SUMMARIES_ERROR = '[DividendCalculation] Find DividendCalculation Candidate Summary Error';
+
+// payout
+export const FIND_DIVIDEND_CALCULATION_PAYOUT_SUMMARIES = '[DividendCalculation] Find DividendCalculation Payout Summary';
+export const FIND_DIVIDEND_CALCULATION_PAYOUT_SUMMARIES_SUCCESS = '[DividendCalculation] Find DividendCalculation Payout Summary Success';
+export const FIND_DIVIDEND_CALCULATION_PAYOUT_SUMMARIES_ERROR = '[DividendCalculation] Find DividendCalculation Payout Summary Error';
 
 // option
 export const FIND_DIVIDEND_CALCULATION_OPTIONS = '[DividendCalculation] Find DividendCalculation Option';
@@ -355,6 +361,19 @@ export const findDividendCalculationCandidateSummariesSuccessAction = createActi
 
 export const findDividendCalculationCandidateSummariesErrorAction = createAction(
     FIND_DIVIDEND_CALCULATION_CANDIDATE_SUMMARIES_ERROR,
+    props<ApplicationError>());
+
+//  payout summaries
+export const findDividendCalculationPayoutSummariesAction = createAction(
+    FIND_DIVIDEND_CALCULATION_PAYOUT_SUMMARIES,
+    props<DividendCalculation>());
+
+export const findDividendCalculationPayoutSummariesSuccessAction = createAction(
+    FIND_DIVIDEND_CALCULATION_PAYOUT_SUMMARIES_SUCCESS,
+    props<{ summaries: DividendCalculationPayoutSummary[] }>());
+
+export const findDividendCalculationPayoutSummariesErrorAction = createAction(
+    FIND_DIVIDEND_CALCULATION_PAYOUT_SUMMARIES_ERROR,
     props<ApplicationError>());
 
 //  option

@@ -51,9 +51,10 @@
                     </ng-template>
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="col-6 text-left">Scheme</th>
+                            <th class="col-4 text-left">Scheme</th>
                             <th class="col-3 text-left">Extension</th>
                             <th class="col-3 text-right">Count</th>
+                            <th class="col-2 text-center">Action</th>
                         </tr>
                     </ng-template>
                     <ng-template let-rowData pTemplate="body">
@@ -67,6 +68,13 @@
                             <td class="text-right">
                                 {{ rowData?.totalCount }}
                             </td>
+                            <td class="text-center">
+                                <p-button pRipple
+                                          class="ml-1"
+                                          [pTooltip]="'Report'"
+                                          [icon]="'pi pi-chart-line'">
+                                </p-button>
+                            </td>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="summary">
@@ -78,7 +86,49 @@
                     </ng-template>
                 </p-table>
             </p-tabPanel>
+            <p-tabPanel header="Payouts">
+                <p-table
+                    [value]="(dividendCalculationPayoutSummaries$|async) || []"
+                    dataKey="id">
+                    <ng-template pTemplate="caption">
+                        <div class="flex align-items-center justify-content-between">
+                            <h5>Candidates</h5>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-7 text-left">Payout Type</th>
+                            <th class="col-3 text-right">Count</th>
+                            <th class="col-2 text-center">Action</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body">
+                        <tr>
+                            <td class="text-left">
+                                {{ rowData?.payoutType }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.totalCount }}
+                            </td>
+                            <td class="text-center">
+                                <p-button pRipple
+                                          class="ml-1"
+                                          [pTooltip]="'Report'"
+                                          [icon]="'pi pi-chart-line'">
+                                </p-button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
 
+            </p-tabPanel>
             <p-tabPanel header="Options">
                 <p-table
                     [value]="(dividendCalculationOptions$|async) || []"
@@ -96,7 +146,7 @@
                         <tr>
                             <th class="col-3 text-left">Rate</th>
                             <th class="col-3 text-right">Dividend Amount</th>
-                            <th class="col-3 text-right">Last Run</th>
+                            <th class="col-3 text-center">Last Run</th>
                             <th class="col-2 text-center">Action</th>
                         </tr>
                     </ng-template>
@@ -108,7 +158,7 @@
                             <td class="text-right">
                                 {{ rowData?.totalDividendAmount  | number:'1.2-2' }}
                             </td>
-                            <td class="text-right">
+                            <td class="text-center">
                                 {{ rowData?.simulatedDate  | date:'yyyy-MM-dd hh:mm:ss' }}
                             </td>
                             <td class="text-center">

@@ -19,6 +19,7 @@ import {DividendCalculationTaskStarter} from "@app/shared/models/dividend-calcul
 import {DividendCalculationOption} from "@app/shared/models/dividend-calculation-option.model";
 import {DividendCalculationCandidate} from "@app/shared/models/dividend-calculation-candidate.model";
 import {DividendCalculationCandidateSummary} from "@app/shared/models/dividend-calculation-candidate-summary.model";
+import {DividendCalculationPayoutSummary} from "@app/shared/models/dividend-calculation-payout-summary.model";
 
 @Injectable()
 export class DividendService {
@@ -132,6 +133,12 @@ export class DividendService {
     findDividendCalculationCandidateSummaries(calculation: DividendCalculation): Observable<DividendCalculationCandidateSummary[]> {
         const url = `${this.ENDPOINT_API}/dividend-calculations/${calculation.uuid}/dividend-calculation-candidate-summaries`;
         return this.http.get<DividendCalculationCandidateSummary[]>(url);
+    }
+
+    // payout summary
+    findDividendCalculationPayoutSummaries(calculation: DividendCalculation): Observable<DividendCalculationPayoutSummary[]> {
+        const url = `${this.ENDPOINT_API}/dividend-calculations/${calculation.uuid}/dividend-calculation-payout-summaries`;
+        return this.http.get<DividendCalculationPayoutSummary[]>(url);
     }
 
     // options

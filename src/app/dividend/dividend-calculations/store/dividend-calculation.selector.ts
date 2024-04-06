@@ -13,4 +13,5 @@ export const selectDividendCalculationTask = createSelector(selectDividendCalcul
 export const selectDividendCalculationRecordResult = createSelector(selectDividendCalculationState, state => state.dividendCalculationRecordResult);
 export const selectDividendCalculationCandidates = createSelector(selectDividendCalculationState, state => state.dividendCalculationCandidates);
 export const selectDividendCalculationCandidateSummaries = createSelector(selectDividendCalculationState, state => state.dividendCalculationCandidateSummaries);
+export const selectDividendCalculationPayoutSummaries = createSelector(selectDividendCalculationState, state => state.dividendCalculationPayoutSummaries);
 export const selectDividendCalculationOptions = createSelector(selectDividendCalculationState, state => state.dividendCalculationOptions);
