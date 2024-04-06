@@ -10,11 +10,11 @@ export interface Contribution extends MetaObject {
     year: number;
     employeeAmount:number;
     employerAmount:number;
+    employeeContributionCode: ContributionCode | null;
+    employerContributionCode: ContributionCode | null;
     contributionDate: Date | null;
     channel: ContributionChannel;
     contributor: Contributor | null;
-    employeeContributionCode: ContributionCode | null;
-    employerContributionCode: ContributionCode | null;
 }
 
 export interface ContributionResult {
