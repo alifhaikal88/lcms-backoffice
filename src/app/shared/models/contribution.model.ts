@@ -1,6 +1,7 @@
 import {MetaObject} from 'src/app/shared/models/meta-object.model';
 import {ContributionChannel} from "@app/shared/models/contribution-channel.model";
 import {Contributor} from "@app/shared/models/contributor.model";
+import {ContributionCode} from "@app/shared/models/contribution-code.model";
 
 export interface Contribution extends MetaObject {
     batchNo: string;
@@ -12,6 +13,8 @@ export interface Contribution extends MetaObject {
     contributionDate: Date | null;
     channel: ContributionChannel;
     contributor: Contributor | null;
+    employeeContributionCode: ContributionCode | null;
+    employerContributionCode: ContributionCode | null;
 }
 
 export interface ContributionResult {
@@ -23,6 +26,7 @@ export interface ContributionResult {
 export const initContributions: Contribution[] = [];
 
 export const initContribution: Contribution = {
+    employeeContributionCode: undefined, employerContributionCode: undefined,
     id: undefined,
     label: "",
     militaryId: "",
@@ -36,7 +40,7 @@ export const initContribution: Contribution = {
     employeeAmount: 0,
     employerAmount: 0,
     metaState: undefined,
-    modifiedDate: undefined,
+    modifiedDate: undefined
 };
 
 export const initContributionResult: ContributionResult = {
