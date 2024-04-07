@@ -38,7 +38,6 @@ export class DashboardPageSelect implements ControlValueAccessor, OnInit, OnDest
             untilDestroyed(this),
             select(selectDashboardPageChoices))
             .subscribe((pages: DashboardPage[]) => {
-                console.log(pages);
                 for (const page of pages) {
                     this.options.push({
                         value: page,

@@ -29,7 +29,7 @@ import {MsdDashboardUnit3Page} from "@app/dashboard/pages/msd-dashboard-unit3.pa
                     component: MsdDashboardUnit2Page
                 },
                 {
-                    path: 'msd-dashboard-unit3',
+                    path: 'msd-unit3',
                     data: {breadcrumb: 'MSD Unit3'},
                     component: MsdDashboardUnit3Page
                 },

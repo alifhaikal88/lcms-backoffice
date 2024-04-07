@@ -3,7 +3,7 @@ import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {AuthenticatedStaff} from '../shared/models/authenticated-staff.model';
 import {User, UserResult} from '../shared/models/user.model';
-import {AUTH_STAFF} from '../app.constants';
+import {AUTH_STAFF, AUTH_USER} from '../app.constants';
 import {ApplicationSuccess} from '../shared/models/application-success.model';
 import {Staff, StaffResult} from "../shared/models/staff.model";
 import {StaffRegisterer} from "../shared/models/staff-registerer.model";
@@ -38,6 +38,10 @@ export class IdentityService {
     constructor(private http: HttpClient) {
     }
 
+    getAuthenticatedUser(): AuthenticatedUser {
+        let item: string | null = localStorage.getItem(AUTH_USER);
+        return JSON.parse(`${item}`);
+    }
     getAuthenticatedStaff(): AuthenticatedStaff {
         let item: string | null = localStorage.getItem(AUTH_STAFF);
         return JSON.parse(`${item}`);

@@ -1,4 +1,3 @@
-import {Injectable} from '@angular/core';
 import {JwtHelperService} from '@auth0/angular-jwt';
 import {HttpBackend, HttpClient, HttpHeaders} from '@angular/common/http';
 import {LoginRequest} from '../core/authentication/models/login-request.model';
@@ -7,6 +6,7 @@ import {ApplicationSuccess} from '../shared/models/application-success.model';
 import {AUTH_STAFF, TOKEN_AUTH_PASSWORD, TOKEN_AUTH_USERNAME, TOKEN_NAME} from '../app.constants';
 import {environment} from "@app/environments/environment";
 import {AuthResult} from "@app/shared/models/auth-result.model";
+import {Injectable} from "@angular/core";
 
 @Injectable()
 export class AuthenticationService {

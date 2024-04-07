@@ -2,7 +2,9 @@ import {AfterViewInit, ChangeDetectorRef, Component, OnInit} from '@angular/core
 import {IdentityService} from "@app/services/identity.service";
 import {AuthorizedModule} from "@app/shared/models/authorized-module.model";
 import {AUTH_MODULES} from "@app/app.constants";
+import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 
+@UntilDestroy()
 @Component({
     selector: 'lcms-menu',
     templateUrl: './app.menu.component.html'
@@ -451,12 +453,14 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
     }
 
     ngAfterViewInit(): void {
-        this.identityService.authorizedModules().subscribe(modules => {
-            console.log(modules);
-            localStorage.setItem(AUTH_MODULES, JSON.stringify(modules));
-            this.model.forEach(item => this.checkPermission(item, modules));
-            this.cdr.detectChanges();
-        });
+        this.identityService.authorizedModules().pipe(
+            untilDestroyed(this))
+            .subscribe(modules => {
+                    localStorage.setItem(AUTH_MODULES, JSON.stringify(modules));
+                    this.model.forEach(item => this.checkPermission(item, modules));
+                    this.cdr.detectChanges();
+                }
+            );
     }
 }
 

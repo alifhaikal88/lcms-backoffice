@@ -1,4 +1,4 @@
-import {catchError, exhaustMap, map, tap} from 'rxjs/operators';
+import {audit, catchError, exhaustMap, map, tap} from 'rxjs/operators';
 import {Injectable} from '@angular/core';
 import {Router} from '@angular/router';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
@@ -13,10 +13,12 @@ import {
     logoutSuccessAction
 } from '@app/core/authentication/store/authentication.action';
 import {IdentityService} from '@app/services/identity.service';
-import {AUTH_STAFF, TOKEN_NAME} from '@app/app.constants';
+import {AUTH_STAFF, AUTH_USER, TOKEN_NAME} from '@app/app.constants';
 import {JwtHelperService} from '@auth0/angular-jwt';
 import {AuthResult} from "@app/shared/models/auth-result.model";
+import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 
+@UntilDestroy()
 @Injectable()
 export class AuthenticationEffects {
     redirectUrl: string = "";
@@ -49,6 +51,7 @@ export class AuthenticationEffects {
                 tap(action => {
                     this.parseRoles(action.token);
                     this.setSession(action.token);
+                    this.populateAuthenticatedUser();
                     this.populateAuthenticatedStaff();
                     this.navigateLoginSuccess();
                 }),
@@ -99,7 +102,17 @@ export class AuthenticationEffects {
         {dispatch: false}
     );
 
+    populateAuthenticatedUser(): void {
+        console.log('populateAuthenticatedUser');
+        this.identityService.authenticatedUser().subscribe(
+            user => {
+                localStorage.setItem(AUTH_USER, JSON.stringify(user));
+            }
+        );
+    }
+
     populateAuthenticatedStaff(): void {
+        console.log('populateAuthenticatedStaff');
         this.identityService.authenticatedStaff().subscribe(
             staff => {
                 localStorage.setItem(AUTH_STAFF, JSON.stringify(staff));
@@ -107,12 +120,17 @@ export class AuthenticationEffects {
         );
     }
 
-
     navigateLoginSuccess(): void {
         if (this.redirectUrl) {
             this.router.navigateByUrl(this.redirectUrl);
         } else {
-            this.router.navigate(['/dashboard']);
+            // todo: why do we need to call service 2nd time?
+            this.identityService.authenticatedUser().pipe(
+                untilDestroyed(this))
+                .subscribe(authUser => {
+                        this.router.navigate([authUser.profile.defaultDashboardUri]);
+                    }
+                );
         }
     }
 
@@ -146,10 +164,9 @@ export class AuthenticationEffects {
         return result.access_token;
     }
 
-    private setSession(token:string) {
+    private setSession(token: string) {
         // const expiresAt = moment.unix(payload.exp);
         localStorage.setItem(TOKEN_NAME, token);
         // localStorage.setItem('expires_at', JSON.stringify(expiresAt.valueOf()));
     }
-
 }
