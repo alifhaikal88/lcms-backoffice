@@ -17,6 +17,7 @@ import {AUTH_STAFF, AUTH_USER, TOKEN_NAME} from '@app/app.constants';
 import {JwtHelperService} from '@auth0/angular-jwt';
 import {AuthResult} from "@app/shared/models/auth-result.model";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
+import {LayoutService} from "@app/layout/service/app.layout.service";
 
 @UntilDestroy()
 @Injectable()
@@ -26,6 +27,7 @@ export class AuthenticationEffects {
     constructor(private action$: Actions,
                 private router: Router,
                 private jwtHelper: JwtHelperService,
+                private layoutService: LayoutService,
                 private authenticationService: AuthenticationService,
                 private identityService: IdentityService) {
     }
@@ -129,8 +131,34 @@ export class AuthenticationEffects {
                 untilDestroyed(this))
                 .subscribe(authUser => {
                         this.router.navigate([authUser.profile.defaultDashboardUri]);
+
+                        // layout
+                        var colorScheme;
+                        switch (authUser.profile.colorScheme) {
+                            case "dark":
+                                colorScheme = "dark";
+                                break;
+                            case "dim":
+                                colorScheme = "dim";
+                                break;
+                            case "light":
+                                colorScheme = "light";
+                                break;
+                        }
+                        this.layoutService.config.update((config) => ({
+                            ...config,
+                            colorScheme: colorScheme,
+                        }));
+                        this.layoutService.config.update((config) => ({
+                            ...config,
+                            scale: authUser.profile.scale,
+                        }));
+
+
                     }
                 );
+
+            // lauoutService
         }
     }
 
