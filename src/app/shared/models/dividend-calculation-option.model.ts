@@ -4,6 +4,7 @@ export interface DividendCalculationOption extends MetaObject {
     dividendRate: number;
     totalDividendAmount: number;
     simulatedDate: Date;
+    selected: boolean;
 }
 
 export interface DividendCalculationOptionResult {
@@ -13,6 +14,7 @@ export interface DividendCalculationOptionResult {
 }
 
 export const initDividendCalculationOption: DividendCalculationOption = {
+    selected: false,
     simulatedDate: undefined,
     dividendRate: 0, totalDividendAmount: 0
 };

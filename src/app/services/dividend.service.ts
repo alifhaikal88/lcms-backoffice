@@ -167,6 +167,11 @@ export class DividendService {
         return this.http.post<ApplicationSuccess>(url, null);
     }
 
+    selectDividendCalculationOption(calculation: DividendCalculation, option: DividendCalculationOption): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/dividend-calculations/${calculation.uuid}/dividend-calculation-options/${option.id}/select`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
 
     // business
 }

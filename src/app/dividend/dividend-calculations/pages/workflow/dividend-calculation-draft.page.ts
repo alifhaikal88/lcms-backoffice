@@ -3,7 +3,7 @@ import {DividendCalculationPage} from '@app/dividend/dividend-calculations/pages
 import {
     findDividendCalculationCandidateSummariesAction,
     findDividendCalculationOptionsAction, findDividendCalculationPayoutSummariesAction,
-    runDividendCalculationOptionAction
+    runDividendCalculationOptionAction, selectDividendCalculationOptionAction
 } from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
 import {ContextMenu} from 'primeng/contextmenu';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
@@ -75,10 +75,6 @@ export class DividendCalculationDraftPage extends DividendCalculationPage implem
         }
     }
 
-
-
-
-
     runOption(option: DividendCalculationOption) {
         this.confirmationService.confirm({
             message: 'Are sure you want to perform this action?',
@@ -86,6 +82,20 @@ export class DividendCalculationDraftPage extends DividendCalculationPage implem
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
                 this.store.dispatch(runDividendCalculationOptionAction({
+                    calculation: this.dividendCalculation,
+                    option: option
+                }));
+            }
+        });
+    }
+
+    selectOption(option: DividendCalculationOption) {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(selectDividendCalculationOptionAction({
                     calculation: this.dividendCalculation,
                     option: option
                 }));

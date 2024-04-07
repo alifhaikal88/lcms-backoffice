@@ -5,12 +5,14 @@ import {Record} from '@app/shared/models/record.model';
 import {BusinessMonth} from "@app/shared/models/business-month.model";
 import {BusinessYear} from "@app/shared/models/business-year.model";
 import {DividendCalculationStatus} from "@app/shared/models/dividend-calculation-status.enum";
+import {DividendCalculationOption} from "@app/shared/models/dividend-calculation-option.model";
 
 export interface DividendCalculation extends FlowObject {
-    totalDividendAmount:number;
+    totalDividendAmount: number;
     declaredDate: Date;
     year: BusinessYear;
-    calculationStatus:DividendCalculationStatus;
+    calculationStatus: DividendCalculationStatus;
+    selectedOption: DividendCalculationOption;
 }
 
 export interface DividendCalculationResult {
@@ -67,6 +69,7 @@ export const initDividendCalculationRecordResult: DividendCalculationRecordSumma
 };
 
 export const initDividendCalculation: DividendCalculation = {
+    selectedOption: undefined,
     calculationStatus: undefined,
     declaredDate: undefined, totalDividendAmount: 0, year: undefined,
     uuid: "",

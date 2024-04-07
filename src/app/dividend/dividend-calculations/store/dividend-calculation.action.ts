@@ -113,6 +113,10 @@ export const DELETE_DIVIDEND_CALCULATION_OPTION_ERROR = '[DividendCalculation] D
 export const RUN_DIVIDEND_CALCULATION_OPTION = '[DividendCalculation] Run DividendCalculation Option';
 export const RUN_DIVIDEND_CALCULATION_OPTION_SUCCESS = '[DividendCalculation] Run DividendCalculation Option  Success';
 export const RUN_DIVIDEND_CALCULATION_OPTION_ERROR = '[DividendCalculation] Run DividendCalculation Option  Error';
+export const SELECT_DIVIDEND_CALCULATION_OPTION = '[DividendCalculation] Select DividendCalculation Option';
+export const SELECT_DIVIDEND_CALCULATION_OPTION_SUCCESS = '[DividendCalculation] Select DividendCalculation Option  Success';
+export const SELECT_DIVIDEND_CALCULATION_OPTION_ERROR = '[DividendCalculation] Select DividendCalculation Option  Error';
+
 
 export const findDividendCalculationByReferenceNoAction = createAction(
     FIND_DIVIDEND_CALCULATION_BY_REFERENCE_NO,
@@ -436,5 +440,16 @@ export const runDividendCalculationOptionSuccessAction = createAction(
 
 export const runDividendCalculationOptionErrorAction = createAction(
     RUN_DIVIDEND_CALCULATION_OPTION_ERROR,
+    props<ApplicationError>());
+export const selectDividendCalculationOptionAction = createAction(
+    SELECT_DIVIDEND_CALCULATION_OPTION,
+    props<{ calculation: DividendCalculation, option: DividendCalculationOption }>());
+
+export const selectDividendCalculationOptionSuccessAction = createAction(
+    SELECT_DIVIDEND_CALCULATION_OPTION_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const selectDividendCalculationOptionErrorAction = createAction(
+    SELECT_DIVIDEND_CALCULATION_OPTION_ERROR,
     props<ApplicationError>());
 

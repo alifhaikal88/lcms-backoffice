@@ -40,7 +40,8 @@ import {
     findDividendCalculationOptionsAction,
     findDividendCalculationOptionsErrorAction,
     findDividendCalculationOptionsSuccessAction,
-    findDividendCalculationPayoutSummariesAction, findDividendCalculationPayoutSummariesErrorAction,
+    findDividendCalculationPayoutSummariesAction,
+    findDividendCalculationPayoutSummariesErrorAction,
     findDividendCalculationPayoutSummariesSuccessAction,
     findDividendCalculationRecordByRecordIdAction,
     findDividendCalculationRecordByRecordIdSuccessAction,
@@ -59,6 +60,8 @@ import {
     runDividendCalculationOptionAction,
     runDividendCalculationOptionErrorAction,
     runDividendCalculationOptionSuccessAction,
+    selectDividendCalculationOptionAction, selectDividendCalculationOptionErrorAction,
+    selectDividendCalculationOptionSuccessAction,
     startDividendCalculationTaskAction,
     startDividendCalculationTaskSuccessAction,
     updateDividendCalculationAction,
@@ -471,6 +474,22 @@ export class DividendCalculationEffects {
                 .pipe(
                     map(success => runDividendCalculationOptionSuccessAction(success)),
                     catchError(error => of(runDividendCalculationOptionErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectDividendCalculation))),
+            concatMap(([action, calculation]: [TypedAction<any>, DividendCalculation]) => [
+                findDividendCalculationByReferenceNoAction({referenceNo: calculation.referenceNo}),
+                findDividendCalculationOptionsAction(calculation)
+            ])
+        ));
+
+    selectDividendCalculationOption$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(selectDividendCalculationOptionAction),
+            switchMap(action => this.dividendService.selectDividendCalculationOption(action.calculation, action.option)
+                .pipe(
+                    map(success => selectDividendCalculationOptionSuccessAction(success)),
+                    catchError(error => of(selectDividendCalculationOptionErrorAction(error)))
                 )
             ),
             withLatestFrom(this.store.pipe(select(selectDividendCalculation))),

@@ -34,6 +34,10 @@
                     <label class="text-gray-500">Year</label>
                     <p>{{ dividendCalculationTask.document.year.code }}</p>
                 </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Selected Option</label>
+                    <p>{{ dividendCalculationTask.document.selectedOption?.dividendRate }}</p>
+                </div>
             </div>
         </div>
     </div>
@@ -144,9 +148,10 @@
                     </ng-template>
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="col-3 text-left">Rate</th>
+                            <th class="col-2 text-left">Rate</th>
                             <th class="col-3 text-right">Dividend Amount</th>
                             <th class="col-3 text-center">Last Run</th>
+                            <th class="col-1 text-center">Selected</th>
                             <th class="col-2 text-center">Action</th>
                         </tr>
                     </ng-template>
@@ -162,11 +167,21 @@
                                 {{ rowData?.simulatedDate  | date:'yyyy-MM-dd hh:mm:ss' }}
                             </td>
                             <td class="text-center">
+                                <i *ngIf="rowData?.selected" class="pi pi-check"></i>
+                                <i *ngIf="!rowData?.selected" class="pi pi-times"></i>
+                            </td>
+                            <td class="text-center">
                                 <p-button pRipple
                                           class="ml-1"
                                           [pTooltip]="'View'"
                                           [icon]="'pi pi-play'"
                                           (click)="runOption(rowData)">
+                                </p-button>
+                                <p-button pRipple
+                                          class="ml-1"
+                                          [pTooltip]="'Select'"
+                                          [icon]="'pi pi-send'"
+                                          (click)="selectOption(rowData)">
                                 </p-button>
                                 <p-button pRipple
                                           class="ml-1"
