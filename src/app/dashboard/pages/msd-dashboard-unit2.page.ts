@@ -2,17 +2,17 @@ import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
-import {Dashboard} from "@app/shared/models/dashboard-model";
+import {DashboardMetric} from "@app/shared/models/dashboard-model";
 import {DashboardService} from "@app/services/dashboard.service";
 import {DummyTask} from "@app/shared/models/dummy-task.model";
 import {DummyService} from "@app/services/dummy.service";
 
 @Component({
-    selector: 'lcms-dashboard-page',
-    templateUrl: './dashboard.page.html'
+    selector: 'lcms-msd-dashboard-unit2',
+    templateUrl: './msd-dashboard-unit2.page.html'
 })
-export class DashboardPage implements OnInit {
-    dashboard: Dashboard;
+export class MsdDashboardUnit2Page implements OnInit {
+    dashboard: DashboardMetric;
     display = false;
     metrics: any[] = [];
     tasks: DummyTask[] = [];

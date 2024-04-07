@@ -1,0 +1,10 @@
+<span class="md-inputfield">
+    <p-dropdown (ngModelChange)="writeValue($event)"
+                [ngModel]="option"
+                [options]="options"
+                [placeholder]="'Select Dashboard'"
+                [showClear]="false"
+                id="dashboardPage">
+    </p-dropdown>
+    <label [hidden]="hideFloatLabel" for="dashboardPage">Dashboard</label>
+</span>

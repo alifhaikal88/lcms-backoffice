@@ -2,12 +2,22 @@ import {NgModule} from '@angular/core';
 import {SharedModule} from '@app/shared/shared.module';
 import {StoreModule} from '@ngrx/store';
 import {EffectsModule} from '@ngrx/effects';
-import {FEATURE_NAME, reducers} from '@app/registry/registry.state';
+import {FEATURE_NAME, reducers} from '@app/dashboard/dashboard.state';
 import {DashboardService} from "@app/services/dashboard.service";
 import {DashboardRoutingModule} from "@app/dashboard/dashboard.route";
 import {CommonModule} from "@app/common/common.module";
-import {DashboardPage} from "@app/dashboard/pages/dashboard.page";
+import {DashboardViewPage} from "@app/dashboard/pages/dashboard-view.page";
 import {DummyService} from "@app/services/dummy.service";
+import {MsdDashboardPage} from "@app/dashboard/pages/msd-dashboard.page";
+import {MsdDashboardUnit1Page} from "@app/dashboard/pages/msd-dashboard-unit1.page";
+import {MsdDashboardUnit2Page} from "@app/dashboard/pages/msd-dashboard-unit2.page";
+import {MsdDashboardUnit3Page} from "@app/dashboard/pages/msd-dashboard-unit3.page";
+import {DashboardPageLookup} from "@app/dashboard/dashboard-pages/components/dashboard-page.lookup";
+import {DashboardPageAutocomplete} from "@app/dashboard/dashboard-pages/components/dashboard-page.autocomplete";
+import {DashboardPageListPage} from "@app/dashboard/dashboard-pages/pages/dashboard-page-list.page";
+import {DashboardPageEffects} from "@app/dashboard/dashboard-pages/store/dashboard-page.effect";
+import {DashboardPageEditorDialog} from "@app/dashboard/dashboard-pages/components/dashboard-page-editor.dialog";
+import {DashboardPageSelect} from "@app/dashboard/dashboard-pages/components/dashboard-page.select";
 
 @NgModule({
     imports: [
@@ -15,10 +25,22 @@ import {DummyService} from "@app/services/dummy.service";
         CommonModule,
         DashboardRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
-        EffectsModule.forFeature([]),
+        EffectsModule.forFeature([
+            DashboardPageEffects,
+        ]),
     ],
     declarations: [
-        DashboardPage,
+        DashboardPageLookup,
+        DashboardPageAutocomplete,
+        DashboardPageSelect,
+        DashboardPageEditorDialog,
+        DashboardPageListPage,
+        DashboardViewPage,
+        MsdDashboardPage,
+        MsdDashboardUnit1Page,
+        MsdDashboardUnit2Page,
+        MsdDashboardUnit3Page,
+
     ],
     exports: [],
     providers: [

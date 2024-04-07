@@ -1,8 +1,11 @@
 import {Observable} from 'rxjs';
 import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {Dashboard} from '../shared/models/dashboard-model';
+import {DashboardMetric} from '../shared/models/dashboard-model';
 import {environment} from "@app/environments/environment";
+import {Department, DepartmentResult} from "@app/shared/models/department.model";
+import {ApplicationSuccess} from "@app/shared/models/application-success.model";
+import {DashboardPage, DashboardPageResult} from "@app/shared/models/dashboard-page.model";
 
 @Injectable()
 export class DashboardService {
@@ -12,9 +15,45 @@ export class DashboardService {
     constructor(public http: HttpClient) {
     }
 
-    getDashboard(): Observable<Dashboard> {
+    // ============================================================================================
+    // DASHBOARD PAGE
+    // ============================================================================================
+
+    findPagedDashboardPages(filter: string, page: number): Observable<DashboardPageResult> {
+        const url = `${this.ENDPOINT_API}/dashboard-pages?filter=${filter}&page=${page}`;
+        return this.http.get<DashboardPageResult>(url);
+    }
+
+    lookupDashboardPages(filter: string): Observable<DashboardPage[]> {
+        const url = `${this.ENDPOINT_API}/dashboard-pages/lookup?filter=${filter}`;
+        return this.http.get<DashboardPage[]>(url);
+    }
+
+    findDashboardPageByCode(code: string): Observable<DashboardPage> {
+        const url = `${this.ENDPOINT_API}/dashboard-pages/${code}`;
+        return this.http.get<DashboardPage>(url);
+    }
+
+    saveDashboardPage(dashboardPage: DashboardPage): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/dashboard-pages`;
+        return this.http.post<ApplicationSuccess>(url, dashboardPage);
+    }
+
+    updateDashboardPage(dashboardPage: DashboardPage): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/dashboard-pages/${dashboardPage.id}`;
+        return this.http.put<ApplicationSuccess>(url, dashboardPage);
+    }
+
+    removeDashboardPage(dashboardPage: DashboardPage): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/dashboard-pages/${dashboardPage.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+
+
+    getDashboard(): Observable<DashboardMetric> {
         console.log('getDashboard');
         const url = `${this.ENDPOINT_API}/dashboard`;
-        return this.http.get<Dashboard>(url);
+        return this.http.get<DashboardMetric>(url);
     }
 }
