@@ -1,0 +1,141 @@
+import {
+    Component,
+    ElementRef,
+    EventEmitter,
+    forwardRef,
+    Input,
+    OnChanges,
+    OnDestroy,
+    OnInit,
+    Output,
+    SimpleChanges,
+    ViewChild,
+} from '@angular/core';
+import {ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR} from '@angular/forms';
+import {Dialog} from 'primeng/dialog';
+import {Observable} from 'rxjs';
+import {select, Store} from '@ngrx/store';
+import {DashboardPage} from '@app/shared/models/dashboard-page.model';
+import {findPagedDashboardPagesAction} from '@app/dashboard/dashboard-pages/store/dashboard-page.action';
+import {selectDashboardPageChoices} from "@app/dashboard/dashboard-pages/store/dashboard-page.selector";
+
+export const CONTROL_VALUE_ACCESSOR: any = {
+    provide: NG_VALUE_ACCESSOR,
+    useExisting: forwardRef(() => DashboardPageLookup),
+    multi: true
+}
+@Component({
+    selector: 'lcms-dashboard-page-lookup',
+    templateUrl: './dashboard-page.lookup.html',
+    providers: [CONTROL_VALUE_ACCESSOR]
+})
+
+export class DashboardPageLookup implements ControlValueAccessor, OnInit, OnChanges, OnDestroy {
+    @Input() visible: boolean = false;
+    @Input() readonly: boolean = false;
+    @Output() select: EventEmitter<DashboardPage> = new EventEmitter<DashboardPage>();
+    @ViewChild('dlg', {static: true}) dialog!: Dialog;
+    @ViewChild('filterRef', {static: true}) filterEl!: ElementRef;
+    @ViewChild('fld', {static: true}) inputField!: ElementRef;
+
+    dashboardPages$: Observable<DashboardPage[]>;
+    control: FormControl = new FormControl();
+    filterCtl: FormControl = new FormControl('');
+    dashboardPage!: DashboardPage;
+    cols: any[] = [
+        {field: 'code', header: 'Code', style: {width: '40%'}},
+        {field: 'description', header: 'Description', style: {width: '40%'}},
+        {field: 'action', header: '', style: {width: '4em', 'text-align': 'center'}}
+    ];
+
+    constructor(private store: Store<any>) {
+        this.dashboardPages$ = this.store.pipe(select(selectDashboardPageChoices));
+    }
+
+    ngOnChanges(changes: SimpleChanges) {
+    }
+
+    ngOnInit() {
+        this.store.dispatch(findPagedDashboardPagesAction({
+            filter: this.filterCtl.value,
+            page: 1,
+        }));
+        this.focusOnInput();
+    }
+
+    writeValue(dashboardPage: DashboardPage): void {
+        if (dashboardPage === null) {
+            //this.dashboardPage = null;
+            this.control.reset();
+        }
+
+        if (this.dashboardPage !== dashboardPage) {
+            this.dashboardPage = dashboardPage;
+            // this.onChange(dashboardPage);
+            if (dashboardPage) {
+                this.control.setValue(dashboardPage.code + ' - ' + dashboardPage.description);
+            }
+        }
+    }
+
+    registerOnChange(fn: any): void {
+        // this.onChange = (val: DashboardPage) => {};
+    }
+
+    registerOnTouched(fn: any): void {
+    }
+
+    setDisabledState(isDisabled: boolean): void {
+    }
+
+    doSelect(dashboardPage: DashboardPage) {
+        this.select.emit(dashboardPage);
+        this.writeValue(dashboardPage);
+        this.hideDialog();
+    }
+
+    showDialog = () => {
+        this.visible = true;
+    };
+
+    hideDialog = () => {
+        this.visible = false;
+    };
+
+    onShowDialog() {
+        setTimeout(() => {
+            this.focusOnInput();
+        }, 500);
+    }
+
+    search() {
+        this.store.dispatch(findPagedDashboardPagesAction({
+            filter: this.filterCtl.value,
+            page: 1,
+        }));
+        this.focusOnInput();
+    }
+
+    reset() {
+        this.filterCtl.reset('');
+        this.focusOnInput();
+    }
+
+    loadData($event: any) {
+        const limit = 10;
+        const offset = +$event.first;
+        const page = (offset / limit) + 1;
+        this.store.dispatch(findPagedDashboardPagesAction({
+            filter: this.filterCtl.value,
+            page,
+        }));
+    }
+
+    ngOnDestroy(): void {
+        this.select.unsubscribe();
+    }
+
+    private focusOnInput() {
+        this.filterEl.nativeElement.focus();
+    }
+}
