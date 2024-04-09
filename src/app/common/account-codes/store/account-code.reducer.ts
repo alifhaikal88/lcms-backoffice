@@ -1,8 +1,7 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
     findAccountCodeByCodeSuccessAction,
-    findAccountCodesSuccessAction,
-    findPagedAccountCodesSuccessAction
+    findPagedAccountCodesSuccessAction, lookupAccountCodesSuccessAction
 } from '@app/common/account-codes/store/account-code.action';
 import {AccountCodeState, initState} from '@app/common/account-codes/store/account-code.state';
 
@@ -15,8 +14,8 @@ const reducer = createReducer(
     on(findAccountCodeByCodeSuccessAction, (state, accountCode) => {
         return {...state, accountCode};
     }),
-    on(findAccountCodesSuccessAction, (state, {accountCodes}) => {
-        return {...state, accountCodes};
+    on(lookupAccountCodesSuccessAction, (state, {choices}) => {
+        return {...state, accountCodeChoices:choices};
     }),
 );
 

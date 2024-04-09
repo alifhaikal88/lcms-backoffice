@@ -11,7 +11,7 @@ import {
     UrlSegment
 } from '@angular/router';
 import {AuthenticationService} from '@app/services/authentication.service';
-import {logoutSuccessAction} from '@app/core/authentication/store/authentication.action';
+import {logoutAction, logoutSuccessAction} from '@app/core/authentication/store/authentication.action';
 import {Store} from '@ngrx/store';
 
 @Injectable({
@@ -57,7 +57,7 @@ export class AuthGuard implements CanActivate, CanActivateChild, CanLoad {
                 return false;
             }
         } else {
-            this.store.dispatch(logoutSuccessAction());
+            this.store.dispatch(logoutAction());
             return false;
         }
     }

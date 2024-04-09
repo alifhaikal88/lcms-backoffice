@@ -3,9 +3,9 @@ import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {DashboardMetric} from '../shared/models/dashboard-model';
 import {environment} from "@app/environments/environment";
-import {Department, DepartmentResult} from "@app/shared/models/department.model";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {DashboardPage, DashboardPageResult} from "@app/shared/models/dashboard-page.model";
+import {FrontdeskDashboardMetric} from "@app/shared/models/frontdesk-dashboard-model";
 
 @Injectable()
 export class DashboardService {
@@ -13,6 +13,15 @@ export class DashboardService {
     private ENDPOINT_API = `${environment.endpoint}/api/dashboard`;
 
     constructor(public http: HttpClient) {
+    }
+
+    // ============================================================================================
+    // FRONTDESK
+    // ============================================================================================
+
+    findFrondeskDashboardMetrics(): Observable<FrontdeskDashboardMetric[]> {
+        const url = `${this.ENDPOINT_API}/frontdesk-dashboard-metrics`;
+        return this.http.get<FrontdeskDashboardMetric[]>(url);
     }
 
     // ============================================================================================

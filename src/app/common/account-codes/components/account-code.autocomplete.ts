@@ -3,9 +3,9 @@ import {NG_VALUE_ACCESSOR} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {selectAccountCodes} from '@app/common/account-codes/store/account-code.selector';
-import {findAccountCodesAction} from '@app/common/account-codes/store/account-code.action';
+import {selectAccountCodeChoices} from '@app/common/account-codes/store/account-code.selector';
 import {AccountCode} from '@app/shared/models/account-code.model';
+import {lookupAccountCodesAction} from "@app/common/account-codes/store/account-code.action";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
@@ -34,14 +34,14 @@ export class AccountCodeAutocomplete implements OnInit, OnDestroy {
     ngOnInit() {
         this.store.pipe(
             untilDestroyed(this),
-            select(selectAccountCodes))
+            select(selectAccountCodeChoices))
             .subscribe((AccountCodes: AccountCode[]) => {
                 this.options = AccountCodes;
             });
     }
 
     search(evt: AutoCompleteCompleteEvent) {
-        this.store.dispatch(findAccountCodesAction({filter: evt.query}));
+        this.store.dispatch(lookupAccountCodesAction({filter: evt.query}));
     }
 
     registerOnChange(fn: any): void {

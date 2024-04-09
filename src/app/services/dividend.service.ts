@@ -20,6 +20,10 @@ import {DividendCalculationOption} from "@app/shared/models/dividend-calculation
 import {DividendCalculationCandidate} from "@app/shared/models/dividend-calculation-candidate.model";
 import {DividendCalculationCandidateSummary} from "@app/shared/models/dividend-calculation-candidate-summary.model";
 import {DividendCalculationPayoutSummary} from "@app/shared/models/dividend-calculation-payout-summary.model";
+import {
+    ContributorAccountCandidate,
+    ContributorAccountCandidateResult
+} from "@app/shared/models/contributor-account-candidate.model";
 
 @Injectable()
 export class DividendService {
@@ -27,6 +31,16 @@ export class DividendService {
     private ENDPOINT_API = `${environment.endpoint}/api/dividend`;
 
     constructor(public http: HttpClient) {
+    }
+
+
+    // =================================================================================================================
+    // CONTRIBUTOR ACCOUNT CANDIDATE
+    // =================================================================================================================
+
+    findPagedContributorAccountCandidates(year: number, page: number): Observable<ContributorAccountCandidateResult> {
+        const url = `${this.ENDPOINT_API}/dividend-calculations/candidates?year=${year}&page=${page}`;
+        return this.http.get<ContributorAccountCandidateResult>(url);
     }
 
     // =================================================================================================================

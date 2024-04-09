@@ -5,6 +5,9 @@ import {MsdDashboardPage} from "@app/dashboard/pages/msd-dashboard.page";
 import {MsdDashboardUnit1Page} from "@app/dashboard/pages/msd-dashboard-unit1.page";
 import {MsdDashboardUnit2Page} from "@app/dashboard/pages/msd-dashboard-unit2.page";
 import {MsdDashboardUnit3Page} from "@app/dashboard/pages/msd-dashboard-unit3.page";
+import {FdDashboardPage} from "@app/dashboard/pages/fd-dashboard.page";
+import {ItmdDashboardPage} from "@app/dashboard/pages/itmd-dashboard.page";
+import {FrontdeskDashboardPage} from "@app/dashboard/pages/frontdesk-dashboard.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -32,6 +35,21 @@ import {MsdDashboardUnit3Page} from "@app/dashboard/pages/msd-dashboard-unit3.pa
                     path: 'msd-unit3',
                     data: {breadcrumb: 'MSD Unit3'},
                     component: MsdDashboardUnit3Page
+                },
+                {
+                    path: 'fd',
+                    data: {breadcrumb: 'FD'},
+                    component: FdDashboardPage
+                },
+                {
+                    path: 'itmd',
+                    data: {breadcrumb: 'ITMD'},
+                    component: ItmdDashboardPage
+                },
+                {
+                    path: 'frontdesk',
+                    data: {breadcrumb: 'Frontdesk'},
+                    component: FrontdeskDashboardPage
                 },
             ]
         },

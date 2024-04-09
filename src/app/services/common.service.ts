@@ -169,6 +169,12 @@ export class CommonService {
         return this.http.get<AccountCodeResult>(url);
     }
 
+    lookupAccountCodes(filter: string): Observable<AccountCode[]> {
+        const url = `${this.ENDPOINT_API}/account-codes/lookup?filter=${filter}`;
+        return this.http.get<AccountCode[]>(url);
+    }
+
+
     findAccountCodeById(id: number): Observable<AccountCode> {
         const url = `${this.ENDPOINT_API}/account-codes/${id}`;
         return this.http.get<AccountCode>(url);
@@ -179,10 +185,6 @@ export class CommonService {
         return this.http.get<AccountCode>(url);
     }
 
-    findAccountCodes(filter: string): Observable<AccountCode[]> {
-        const url = `${this.ENDPOINT_API}/account-codes?filter=${filter}`;
-        return this.http.get<AccountCode[]>(url);
-    }
 
     saveAccountCode(accountCode: AccountCode): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/account-codes`;

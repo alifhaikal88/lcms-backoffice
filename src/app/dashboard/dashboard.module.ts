@@ -18,6 +18,9 @@ import {DashboardPageListPage} from "@app/dashboard/dashboard-pages/pages/dashbo
 import {DashboardPageEffects} from "@app/dashboard/dashboard-pages/store/dashboard-page.effect";
 import {DashboardPageEditorDialog} from "@app/dashboard/dashboard-pages/components/dashboard-page-editor.dialog";
 import {DashboardPageSelect} from "@app/dashboard/dashboard-pages/components/dashboard-page.select";
+import {FdDashboardPage} from "@app/dashboard/pages/fd-dashboard.page";
+import {ItmdDashboardPage} from "@app/dashboard/pages/itmd-dashboard.page";
+import {FrontdeskDashboardPage} from "@app/dashboard/pages/frontdesk-dashboard.page";
 
 @NgModule({
     imports: [
@@ -40,6 +43,9 @@ import {DashboardPageSelect} from "@app/dashboard/dashboard-pages/components/das
         MsdDashboardUnit1Page,
         MsdDashboardUnit2Page,
         MsdDashboardUnit3Page,
+        FdDashboardPage,
+        ItmdDashboardPage,
+        FrontdeskDashboardPage,
 
     ],
     exports: [],

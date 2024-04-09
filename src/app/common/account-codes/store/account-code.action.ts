@@ -6,9 +6,9 @@ import {AccountCode, AccountCodeResult} from '@app/shared/models/account-code.mo
 export const FIND_PAGED_ACCOUNT_CODES = '[AccountCode] Find Paged Account Codes';
 export const FIND_PAGED_ACCOUNT_CODES_SUCCESS = '[AccountCode] Find Paged Account Codes Success';
 export const FIND_PAGED_ACCOUNT_CODES_ERROR = '[AccountCode] Find Paged Account Codes Error';
-export const FIND_ACCOUNT_CODES = '[AccountCode] Find Account Codes';
-export const FIND_ACCOUNT_CODES_SUCCESS = '[AccountCode] Find Account Codes Success';
-export const FIND_ACCOUNT_CODES_ERROR = '[AccountCode] Find Account Codes Error';
+export const LOOKUP_ACCOUNT_CODES = '[AccountCode] Lookup Account Codes';
+export const LOOKUP_ACCOUNT_CODES_SUCCESS = '[AccountCode] Lookup Account Codes Success';
+export const LOOKUP_ACCOUNT_CODES_ERROR = '[AccountCode] Lookup Account Codes Error';
 export const FIND_ACCOUNT_CODE_BY_CODE = '[AccountCode] Find Account Code By Code';
 export const FIND_ACCOUNT_CODE_BY_CODE_SUCCESS = '[AccountCode] Find Account Code By Code Success';
 export const FIND_ACCOUNT_CODE_BY_CODE_ERROR = '[AccountCode] Find Account Code By Code Error';
@@ -36,16 +36,16 @@ export const findPagedAccountCodesErrorAction = createAction(
     props<ApplicationError>());
 
 
-export const findAccountCodesAction = createAction(
-    FIND_ACCOUNT_CODES,
+export const lookupAccountCodesAction = createAction(
+    LOOKUP_ACCOUNT_CODES,
     props<{ filter: string }>());
 
-export const findAccountCodesSuccessAction = createAction(
-    FIND_ACCOUNT_CODES_SUCCESS,
-    props<{ accountCodes: AccountCode[] }>());
+export const lookupAccountCodesSuccessAction = createAction(
+    LOOKUP_ACCOUNT_CODES_SUCCESS,
+    props<{ choices: AccountCode[] }>());
 
-export const findAccountCodesErrorAction = createAction(
-    FIND_ACCOUNT_CODES_ERROR,
+export const lookupAccountCodesErrorAction = createAction(
+    LOOKUP_ACCOUNT_CODES_ERROR,
     props<ApplicationError>());
 
 export const findAccountCodeByCodeAction = createAction(

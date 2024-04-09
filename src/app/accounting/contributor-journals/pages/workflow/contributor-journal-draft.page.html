@@ -63,8 +63,8 @@
                     </ng-template>
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="col-3 text-left">Contributor</th>
-                            <th class="col-3 text-left">Code</th>
+                            <th class="col-3 text-left">Account</th>
+                            <th class="col-3 text-left">Contribution Code</th>
                             <th class="col-2 text-right">Employee</th>
                             <th class="col-2 text-right">Employer</th>
                             <th class="col-2 text-center">Action</th>
@@ -76,9 +76,11 @@
                                 {{ rowData?.account?.accountNo }} {{ rowData?.account?.contributor?.name }}
                             </td>
                             <td class="text-left">
-                                <span pTooltip="{{rowData?.contributionCode?.description}}" tooltipPosition="bottom">
-                                    {{ rowData?.contributionCode?.code }}
-                                </span>
+                                {{ rowData?.contributionCode?.code }} -
+                                {{ rowData?.contributionCode?.description }}
+                                <!--                                <span pTooltip="{{rowData?.contributionCode?.description}}" tooltipPosition="bottom">-->
+<!--                                    {{ rowData?.contributionCode?.code }}-->
+<!--                                </span>-->
                             </td>
                             <td class="text-right">
                                 {{ rowData?.employeeAmount | number:'1.2-2' }}
@@ -107,12 +109,15 @@
             </p-tabPanel>
             <p-tabPanel header="SPBL Journal">
                 <p-table
-                    #dt
                     [value]="(contributorJournalTransactions$|async) || []"
                     dataKey="id">
                     <ng-template pTemplate="caption">
                         <div class="flex align-items-center justify-content-between">
                             <h5>Journal Entries</h5>
+                            <button (click)="addTransaction()"
+                                    icon="pi pi-plus"
+                                    label="Add"
+                                    pButton pRipple></button>
                         </div>
                     </ng-template>
                     <ng-template pTemplate="header">
@@ -186,3 +191,13 @@
     [contributorJournalEntry]="selectedEntry"
     [showDialog]="displayEntryEditorDialog">
 </lcms-contributor-journal-entry-editor-dialog>
+
+<lcms-contributor-journal-transaction-editor-dialog
+    (onAdd)="onAddTransaction($event)"
+    (onUpdate)="onUpdateTransaction($event)"
+    (onDelete)="onDeleteTransaction($event)"
+    (hideDialog)="hideTransactionEditor()"
+    [contributorJournal]="contributorJournalTask.document"
+    [contributorJournalTransaction]="selectedTransaction"
+    [showDialog]="displayTransactionEditorDialog">
+</lcms-contributor-journal-transaction-editor-dialog>

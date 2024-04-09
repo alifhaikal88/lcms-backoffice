@@ -49,6 +49,12 @@ import {
 import {
     DividendCalculationOptionEditorDialog
 } from "@app/dividend/dividend-calculations/components/dividend-calculation-option-editor.dialog";
+import {
+    ContributorAccountCandidateEffects
+} from "@app/dividend/contributor-account-candidates/store/contributor-account-candidate.effect";
+import {
+    ContributorAccountCandidateListPage
+} from "@app/dividend/contributor-account-candidates/pages/contributor-account-candidate-list.page";
 
 @NgModule({
     imports: [
@@ -58,10 +64,13 @@ import {
         DividendRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
+            ContributorAccountCandidateEffects,
             DividendCalculationEffects,
         ]),
     ],
     declarations: [
+        // contributor account candidate
+        ContributorAccountCandidateListPage,
         // dividend calculation
         DividendCalculationOptionEditorDialog,
         DividendCalculationEditorDialog,

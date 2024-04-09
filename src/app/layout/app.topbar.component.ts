@@ -3,19 +3,24 @@ import {LayoutService} from 'src/app/layout/service/app.layout.service';
 import {AppSidebarComponent} from './app.sidebar.component';
 import {Subscription} from "rxjs";
 import {LoaderService} from "@app/services/loader.service";
+import {AuthenticationService} from "@app/services/authentication.service";
+import {Store} from "@ngrx/store";
+import {logoutAction} from "@app/core/authentication/store/authentication.action";
 
 @Component({
     selector: 'lcms-topbar',
     templateUrl: './app.topbar.component.html',
 })
-export class AppTopbarComponent implements OnInit, OnDestroy{
+export class AppTopbarComponent implements OnInit, OnDestroy {
     loading: boolean = false;
     private subscription: Subscription;
     @ViewChild("menubutton") menuButton!: ElementRef;
 
     @ViewChild(AppSidebarComponent) appSidebar!: AppSidebarComponent;
 
-    constructor(public layoutService: LayoutService, public loaderService: LoaderService, public el: ElementRef) {
+    constructor(public layoutService: LayoutService, public loaderService: LoaderService,
+                public store: Store<any>,
+                public el: ElementRef) {
     }
 
     ngOnInit() {
@@ -23,6 +28,7 @@ export class AppTopbarComponent implements OnInit, OnDestroy{
             this.loading = value;
         });
     }
+
     onMenuButtonClick() {
         this.layoutService.onMenuToggle();
     }
@@ -50,6 +56,10 @@ export class AppTopbarComponent implements OnInit, OnDestroy{
                 ? 'dark'
                 : 'white';
         return logo;
+    }
+
+    logout() {
+        this.store.dispatch(logoutAction());
     }
 
     ngOnDestroy() {

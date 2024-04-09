@@ -15,9 +15,9 @@ import {ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR} from '@angular/for
 import {Dialog} from 'primeng/dialog';
 import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
-import {selectAccountCodes} from '@app/common/account-codes/store/account-code.selector';
-import {findPagedAccountCodesAction} from '@app/common/account-codes/store/account-code.action';
 import {AccountCode} from '@app/shared/models/account-code.model';
+import {selectAccountCodeChoices} from "@app/common/account-codes/store/account-code.selector";
+import {lookupAccountCodesAction} from "@app/common/account-codes/store/account-code.action";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
@@ -33,7 +33,7 @@ export const CONTROL_VALUE_ACCESSOR: any = {
 
 export class AccountCodeLookup implements ControlValueAccessor, OnInit, OnChanges, OnDestroy {
     @Input() visible: boolean = false;
-    @Input() readonly:boolean = false;
+    @Input() readonly: boolean = false;
     @Output() select: EventEmitter<AccountCode> = new EventEmitter<AccountCode>();
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @ViewChild('filterRef', {static: true}) filterEl!: ElementRef;
@@ -50,16 +50,15 @@ export class AccountCodeLookup implements ControlValueAccessor, OnInit, OnChange
     ];
 
     constructor(private store: Store<any>) {
-        this.accountCodes$ = this.store.pipe(select(selectAccountCodes));
+        this.accountCodes$ = this.store.pipe(select(selectAccountCodeChoices));
     }
 
     ngOnChanges(changes: SimpleChanges) {
     }
 
     ngOnInit() {
-        this.store.dispatch(findPagedAccountCodesAction({
+        this.store.dispatch(lookupAccountCodesAction({
             filter: this.filterCtl.value,
-            page: 1,
         }));
         this.focusOnInput();
     }
@@ -110,9 +109,8 @@ export class AccountCodeLookup implements ControlValueAccessor, OnInit, OnChange
     }
 
     search() {
-        this.store.dispatch(findPagedAccountCodesAction({
+        this.store.dispatch(lookupAccountCodesAction({
             filter: this.filterCtl.value,
-            page: 1,
         }));
         this.focusOnInput();
     }
@@ -126,9 +124,8 @@ export class AccountCodeLookup implements ControlValueAccessor, OnInit, OnChange
         const limit = 10;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findPagedAccountCodesAction({
+        this.store.dispatch(lookupAccountCodesAction({
             filter: this.filterCtl.value,
-            page,
         }));
     }
 

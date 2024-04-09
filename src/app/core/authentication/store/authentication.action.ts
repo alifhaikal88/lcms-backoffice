@@ -25,11 +25,12 @@ export const loginErrorAction = createAction(
     props<ApplicationError>());
 
 export const logoutAction = createAction(
-    LOGOUT,
-    props<ApplicationSuccess>());
+    LOGOUT);
 
 export const logoutSuccessAction = createAction(
-    LOGOUT_SUCCESS);
+    LOGOUT_SUCCESS,
+    props<ApplicationSuccess>());
+
 
 export const logoutErrorAction = createAction(
     LOGOUT_ERROR,

@@ -10,10 +10,10 @@ import {ContributorJournal, ContributorJournalTaskSummary} from '@app/shared/mod
 import {AccountingService} from '@app/services/accounting.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {
-    addContributorJournalEntryAction,
-    deleteContributorJournalEntryAction,
+    addContributorJournalEntryAction, addContributorJournalTransactionAction,
+    deleteContributorJournalEntryAction, deleteContributorJournalTransactionAction,
     updateContributorJournalAction,
-    updateContributorJournalEntryAction
+    updateContributorJournalEntryAction, updateContributorJournalTransactionAction
 } from '@app/accounting/contributor-journals/store/contributor-journal.action';
 import {ContributorJournalEntry} from '@app/shared/models/contributor-journal-entry.model';
 import {
@@ -37,10 +37,12 @@ export class ContributorJournalPage implements OnInit, OnDestroy, AfterViewInit 
     contributorJournalTransactions$!: Observable<ContributorJournalTransaction[]>;
     displayEditorDialog = false;
     displayEntryEditorDialog = false;
+    displayTransactionEditorDialog = false;
     displayAboutDialog = false;
     displayRemoveDialog = false;
     displayQueryDialog = false;
     selectedEntry: ContributorJournalEntry | null = null;
+    selectedTransaction: ContributorJournalTransaction | null = null;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
     states: any[] = [];
@@ -141,6 +143,46 @@ export class ContributorJournalPage implements OnInit, OnDestroy, AfterViewInit 
                     entry
                 }));
                 this.hideEntryEditor();
+            }
+        });
+    }
+
+    addTransaction() {
+        this.selectedTransaction = null;
+        this.showTransactionEditor();
+    }
+
+    editTransaction(transaction: ContributorJournalTransaction) {
+        this.selectedTransaction = transaction;
+        this.showTransactionEditor();
+    }
+
+    showTransactionEditor(): void {
+        this.displayTransactionEditorDialog = true;
+    }
+
+    hideTransactionEditor(): void {
+        this.displayTransactionEditorDialog = false;
+    }
+
+    onAddTransaction(transaction: ContributorJournalTransaction): void {
+        this.store.dispatch(addContributorJournalTransactionAction({journal: this.contributorJournal, transaction: transaction}));
+    }
+
+    onUpdateTransaction(transaction: ContributorJournalTransaction): void {
+        this.store.dispatch(updateContributorJournalTransactionAction({journal: this.contributorJournal, transaction: transaction}));
+    }
+
+    onDeleteTransaction(transaction: ContributorJournalTransaction): void {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Delete transaction',
+            accept: () => {
+                this.store.dispatch(deleteContributorJournalTransactionAction({
+                    journal: this.contributorJournal,
+                    transaction
+                }));
+                this.hideTransactionEditor();
             }
         });
     }

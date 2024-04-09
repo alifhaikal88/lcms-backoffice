@@ -9,9 +9,9 @@ import {
     findAccountCodeByCodeAction,
     findAccountCodeByCodeErrorAction,
     findAccountCodeByCodeSuccessAction,
-    findAccountCodesAction,
-    findAccountCodesErrorAction,
-    findAccountCodesSuccessAction,
+    lookupAccountCodesAction,
+    lookupAccountCodesErrorAction,
+    lookupAccountCodesSuccessAction,
     findPagedAccountCodesAction,
     findPagedAccountCodesErrorAction,
     findPagedAccountCodesSuccessAction,
@@ -57,13 +57,13 @@ export class AccountCodeEffects {
                     catchError(error => of(findAccountCodeByCodeErrorAction(error))))),
         ));
 
-    findAccountCodes$ = createEffect(() =>
+    lookupAccountCodes$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findAccountCodesAction),
-            switchMap(action => this.commonService.findAccountCodes(action.filter)
+            ofType(lookupAccountCodesAction),
+            switchMap(action => this.commonService.lookupAccountCodes(action.filter)
                 .pipe(
-                    map((accountCodes) => findAccountCodesSuccessAction({accountCodes})),
-                    catchError(error => of(findAccountCodesErrorAction(error))))),
+                    map((choices) => lookupAccountCodesSuccessAction({choices})),
+                    catchError(error => of(lookupAccountCodesErrorAction(error))))),
         ));
 
     saveAccountCode$ = createEffect(() =>

@@ -76,7 +76,7 @@ export class AuthenticationEffects {
             ofType(logoutAction),
             exhaustMap(action => this.authenticationService.logout()
                 .pipe(
-                    map(success => logoutSuccessAction()),
+                    map(success => logoutSuccessAction(success)),
                     catchError(error => of(logoutErrorAction(error)))
                 )
             ),

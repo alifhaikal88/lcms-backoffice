@@ -8,12 +8,12 @@ import {
 
 export interface AccountCodeState {
     accountCodeResult: AccountCodeResult;
-    accountCodes: AccountCode[];
+    accountCodeChoices: AccountCode[];
     accountCode: AccountCode;
 }
 
 export const initState: AccountCodeState = {
     accountCode: initAccountCode,
-    accountCodes: initAccountCodes,
+    accountCodeChoices: initAccountCodes,
     accountCodeResult: initAccountCodeResult,
 };

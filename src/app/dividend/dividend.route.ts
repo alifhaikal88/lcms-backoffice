@@ -21,9 +21,17 @@ import {
 import {
     DividendCalculationTaskDetailPage
 } from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-task-detail.page";
+import {
+    ContributorAccountCandidateListPage
+} from "@app/dividend/contributor-account-candidates/pages/contributor-account-candidate-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
+            {
+                path: 'contributor-account-candidates',
+                data: {breadcrumb: 'Dividend Candidates'},
+                component: ContributorAccountCandidateListPage,
+            },
             {
                 path: 'dividend-calculations/inbox',
                 data: {breadcrumb: 'Dividend Calculation'},

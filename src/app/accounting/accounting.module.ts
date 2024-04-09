@@ -115,6 +115,9 @@ import {
 import {MonthlyClosingCheckPage} from "@app/accounting/monthly-closings/pages/workflow/monthly-closing-check.page";
 import {YearlyClosingRegisterPage} from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-register.page";
 import {YearlyClosingCheckPage} from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-check.page";
+import {
+    ContributorJournalTransactionEditorDialog
+} from "@app/accounting/contributor-journals/components/contributor-journal-transaction-editor.dialog";
 
 @NgModule({
     imports: [
@@ -135,6 +138,7 @@ import {YearlyClosingCheckPage} from "@app/accounting/yearly-closings/pages/work
         ContributorJournalCategorySelect,
         ContributorJournalEditorDialog,
         ContributorJournalEntryEditorDialog,
+        ContributorJournalTransactionEditorDialog,
         ContributorJournalSidebar,
         ContributorJournalInboxPage,
         ContributorJournalWorkflowPage,
