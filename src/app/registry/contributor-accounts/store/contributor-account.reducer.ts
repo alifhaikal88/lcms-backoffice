@@ -3,8 +3,9 @@ import {
     findContributorAccountByUuidSuccessAction,
     findContributorAccountMonthlyClosingBalancesSuccessAction,
     findContributorAccountYearlyClosingBalancesSuccessAction,
-    findCurrentContributorAccountEntriesSuccessAction, findDormantContributorAccountsSuccessAction,
-    findPagedContributorAccountsSuccessAction, findPredormantContributorAccountsSuccessAction,
+    findCurrentContributorAccountEntriesSuccessAction,
+    findPagedContributorAccountsSuccessAction,
+    findPagedDormantContributorAccountsSuccessAction, findPagedPredormantContributorAccountsSuccessAction,
     findYearlyContributorAccountEntriesSuccessAction,
     lookupContributorAccountsSuccessAction
 } from '@app/registry/contributor-accounts/store/contributor-account.action';
@@ -16,11 +17,11 @@ const reducer = createReducer(
     on(findPagedContributorAccountsSuccessAction, (state, result) => {
         return {...state, contributorAccountResult: result};
     }),
-    on(findPredormantContributorAccountsSuccessAction, (state, {accounts}) => {
-        return {...state, predormantContributorAccounts: accounts};
+    on(findPagedPredormantContributorAccountsSuccessAction, (state, result) => {
+        return {...state, predormantContributorAccountResult: result};
     }),
-    on(findDormantContributorAccountsSuccessAction, (state, {accounts}) => {
-        return {...state, dormantContributorAccounts: accounts};
+    on(findPagedDormantContributorAccountsSuccessAction, (state, result) => {
+        return {...state, dormantContributorAccountResult: result};
     }),
     on(findContributorAccountByUuidSuccessAction, (state, contributorAccount) => {
         return {...state, contributorAccount: contributorAccount};

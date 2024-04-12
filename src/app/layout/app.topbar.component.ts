@@ -1,4 +1,4 @@
-import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {LayoutService} from 'src/app/layout/service/app.layout.service';
 import {AppSidebarComponent} from './app.sidebar.component';
 import {interval, Observable, Subject, Subscription, takeUntil} from "rxjs";
@@ -17,7 +17,7 @@ import {
     selector: 'lcms-topbar',
     templateUrl: './app.topbar.component.html',
 })
-export class AppTopbarComponent implements OnInit, OnDestroy {
+export class AppTopbarComponent implements OnInit, AfterViewInit, OnDestroy {
     loading: boolean = false;
     notificationSubscription$ = new Subject<void>();
     subscription: Subscription;
@@ -26,22 +26,28 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
     @ViewChild(AppSidebarComponent) appSidebar!: AppSidebarComponent;
 
     constructor(public layoutService: LayoutService,
-                public loaderService: LoaderService,
-                public store: Store<any>,
-                public el: ElementRef) {
+                private loaderService: LoaderService,
+                private cdr: ChangeDetectorRef,
+                private store: Store<any>,
+                private el: ElementRef) {
         this.latestApplicationNotifications$ = this.store.pipe(select(selectLatestApplicationNotifications));
     }
 
     ngOnInit() {
-        this.subscription = this.loaderService.isLoading.subscribe((value) => {
-            this.loading = value;
-        });
-
-        // Set up the interval to dispatch the action every 1 minute
+        // Set up the interval to dispatch
+        // the action every 1 minute
         interval(60000).pipe(
             takeUntil(this.notificationSubscription$)
         ).subscribe(() => {
             this.store.dispatch(findLatestApplicationNotificationsAction());
+        });
+    }
+
+    ngAfterViewInit() {
+        this.subscription = this.loaderService.isLoading.subscribe((value) => {
+            this.loading = value;
+            // Manually trigger change detection
+            this.cdr.detectChanges();
         });
     }
 

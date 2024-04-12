@@ -3,8 +3,8 @@
         <div class="p-card px-3 py-3">
             <p-table #dt
                      dataKey="id"
-                     [value]="(contributorAccounts$|async) || []"
-                     [totalRecords]="(contributorAccounts$|async)?.length || 0"
+                     [value]="(contributorAccounts$|async)?.data || []"
+                     [totalRecords]="(contributorAccounts$|async)?.totalSize || 0"
                      [paginator]="true"
                      [rows]="10"
                      [lazy]="true"
@@ -65,7 +65,7 @@
                 <ng-template pTemplate="summary">
                     <div class="p-d-flex p-ai-center p-jc-between">
                         In total there are
-                        {{ (contributorAccounts$|async)?.length }}
+                        {{ (contributorAccounts$|async)?.totalSize }}
                         contributor accounts.
                     </div>
                 </ng-template>

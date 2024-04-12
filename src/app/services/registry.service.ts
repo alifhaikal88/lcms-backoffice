@@ -330,14 +330,14 @@ export class RegistryService {
         return this.http.get<ContributorAccountResult>(url);
     }
 
-    findPredormantContributorAccounts(): Observable<ContributorAccount[]> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/pre-dormant`);
-        return this.http.get<ContributorAccount[]>(url);
+    findPagedPredormantContributorAccounts(filter: string, page: number): Observable<ContributorAccountResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/predormant?filter=${filter}&page=${page}`);
+        return this.http.get<ContributorAccountResult>(url);
     }
 
-    findDormantContributorAccounts(): Observable<ContributorAccount[]> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/dormant`);
-        return this.http.get<ContributorAccount[]>(url);
+    findPagedDormantContributorAccounts(filter: string, page: number): Observable<ContributorAccountResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/dormant?filter=${filter}&page=${page}`);
+        return this.http.get<ContributorAccountResult>(url);
     }
 
     lookupContributorAccounts(filter: string): Observable<ContributorAccount[]> {

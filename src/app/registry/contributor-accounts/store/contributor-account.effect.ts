@@ -17,14 +17,15 @@ import {
     findCurrentContributorAccountEntriesAction,
     findCurrentContributorAccountEntriesErrorAction,
     findCurrentContributorAccountEntriesSuccessAction,
-    findDormantContributorAccountsAction, findDormantContributorAccountsErrorAction,
-    findDormantContributorAccountsSuccessAction,
+    findPagedDormantContributorAccountsAction,
+    findPagedDormantContributorAccountsErrorAction,
+    findPagedDormantContributorAccountsSuccessAction,
     findPagedContributorAccountsAction,
     findPagedContributorAccountsErrorAction,
     findPagedContributorAccountsSuccessAction,
-    findPredormantContributorAccountsAction,
-    findPredormantContributorAccountsErrorAction,
-    findPredormantContributorAccountsSuccessAction,
+    findPagedPredormantContributorAccountsAction,
+    findPagedPredormantContributorAccountsErrorAction,
+    findPagedPredormantContributorAccountsSuccessAction,
     findYearlyContributorAccountEntriesAction,
     findYearlyContributorAccountEntriesErrorAction,
     findYearlyContributorAccountEntriesSuccessAction,
@@ -54,24 +55,24 @@ export class ContributorAccountEffects {
             )
         ));
 
-    findPredormantContributorAccount$ = createEffect(() =>
+    findPagedPredormantContributorAccount$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findPredormantContributorAccountsAction),
-            switchMap(action => this.registryService.findPredormantContributorAccounts()
+            ofType(findPagedPredormantContributorAccountsAction),
+            switchMap(action => this.registryService.findPagedPredormantContributorAccounts(action.filter, action.page)
                 .pipe(
-                    map((result) => findPredormantContributorAccountsSuccessAction({accounts: result})),
-                    catchError(error => of(findPredormantContributorAccountsErrorAction(error)))
+                    map((result) => findPagedPredormantContributorAccountsSuccessAction(result)),
+                    catchError(error => of(findPagedPredormantContributorAccountsErrorAction(error)))
                 )
             )
         ));
 
-    findDormantContributorAccount$ = createEffect(() =>
+    findPagedDormantContributorAccount$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findDormantContributorAccountsAction),
-            switchMap(action => this.registryService.findDormantContributorAccounts()
+            ofType(findPagedDormantContributorAccountsAction),
+            switchMap(action => this.registryService.findPagedDormantContributorAccounts(action.filter, action.page)
                 .pipe(
-                    map((result) => findDormantContributorAccountsSuccessAction({accounts: result})),
-                    catchError(error => of(findDormantContributorAccountsErrorAction(error)))
+                    map((result) => findPagedDormantContributorAccountsSuccessAction(result)),
+                    catchError(error => of(findPagedDormantContributorAccountsErrorAction(error)))
                 )
             )
         ));

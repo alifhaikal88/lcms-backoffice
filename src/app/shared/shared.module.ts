@@ -122,6 +122,7 @@ import {ClipboardCopyComponent} from "@app/shared/components/clipboard-copy-comp
 import {NavigateLinkComponent} from "@app/shared/components/navigate-link.component";
 import {LoaderComponent} from "@app/shared/components/loader.component";
 import {PartnerPaymentTypePipe} from "@app/shared/pipes/partner-payment-type.pipe";
+import {ContributorAccountTypePipe} from "@app/shared/pipes/contributor-account-type.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -233,6 +234,7 @@ const CUSTOM_PIPES: Pipe[] = [
     ContributorStatusPipe,
     MilitaryServicePipe,
     ContributorAccountStatusPipe,
+    ContributorAccountTypePipe,
     ContributorAccountAllocationPipe,
     ContributionStatusPipe,
     ContributorJournalCategoryPipe,

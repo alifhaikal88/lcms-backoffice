@@ -5,12 +5,10 @@ import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
 import {ContributorAccount, ContributorAccountResult} from '@app/shared/models/contributor-account.model';
 import {
-    findPagedContributorAccountsAction,
-    findPredormantContributorAccountsAction,
+    findPagedPredormantContributorAccountsAction,
 } from '@app/registry/contributor-accounts/store/contributor-account.action';
 import {
-    selectContributorAccountResult,
-    selectPredormantContributorAccounts
+    selectPredormantContributorAccountResult,
 } from '@app/registry/contributor-accounts/store/contributor-account.selector';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
@@ -20,7 +18,7 @@ import {FormBuilder, FormGroup} from "@angular/forms";
     templateUrl: './contributor-account-predormant-list.page.html'
 })
 export class ContributorAccountPredormantListPage implements OnInit {
-    contributorAccounts$: Observable<ContributorAccount[]>;
+    contributorAccounts$: Observable<ContributorAccountResult>;
     selected: ContributorAccount | null = null;
     searchForm: FormGroup;
 
@@ -29,7 +27,7 @@ export class ContributorAccountPredormantListPage implements OnInit {
         private fb: FormBuilder,
         private confirmationService: ConfirmationService,
         private router: Router) {
-        this.contributorAccounts$ = this.store.pipe(select(selectPredormantContributorAccounts));
+        this.contributorAccounts$ = this.store.pipe(select(selectPredormantContributorAccountResult));
 
         this.searchForm = this.fb.group({
             filter: [''],
@@ -40,11 +38,14 @@ export class ContributorAccountPredormantListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPredormantContributorAccountsAction());
+        this.store.dispatch(findPagedPredormantContributorAccountsAction({
+            filter: this.searchForm.controls['filter'].value,
+            page: 1
+        }));
     }
 
     reset() {
-        this.store.dispatch(findPredormantContributorAccountsAction());
+        this.store.dispatch(findPagedPredormantContributorAccountsAction({filter: '', page: 1}));
         this.searchForm.controls['filter'].setValue('');
     }
 
@@ -52,7 +53,10 @@ export class ContributorAccountPredormantListPage implements OnInit {
         const limit = LIMIT;
         const offset = +$event.first;
         const computedPage = (offset / limit) + 1;
-        this.store.dispatch(findPredormantContributorAccountsAction());
+        this.store.dispatch(findPagedPredormantContributorAccountsAction({
+            filter: this.searchForm.controls['filter'].value,
+            page: computedPage,
+        }));
     }
 
     view(contributorAccount: ContributorAccount) {
