@@ -1,11 +1,17 @@
 import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {LayoutService} from 'src/app/layout/service/app.layout.service';
 import {AppSidebarComponent} from './app.sidebar.component';
-import {Subscription} from "rxjs";
+import {interval, Observable, Subject, Subscription, takeUntil} from "rxjs";
 import {LoaderService} from "@app/services/loader.service";
-import {AuthenticationService} from "@app/services/authentication.service";
-import {Store} from "@ngrx/store";
+import {select, Store} from "@ngrx/store";
 import {logoutAction} from "@app/core/authentication/store/authentication.action";
+import {ApplicationNotification} from "@app/shared/models/application-notification.model";
+import {
+    selectLatestApplicationNotifications
+} from "@app/dashboard/application-notifications/store/application-notification.selector";
+import {
+    findLatestApplicationNotificationsAction
+} from "@app/dashboard/application-notifications/store/application-notification.action";
 
 @Component({
     selector: 'lcms-topbar',
@@ -13,19 +19,29 @@ import {logoutAction} from "@app/core/authentication/store/authentication.action
 })
 export class AppTopbarComponent implements OnInit, OnDestroy {
     loading: boolean = false;
-    private subscription: Subscription;
+    notificationSubscription$ = new Subject<void>();
+    subscription: Subscription;
+    latestApplicationNotifications$: Observable<ApplicationNotification[]>
     @ViewChild("menubutton") menuButton!: ElementRef;
-
     @ViewChild(AppSidebarComponent) appSidebar!: AppSidebarComponent;
 
-    constructor(public layoutService: LayoutService, public loaderService: LoaderService,
+    constructor(public layoutService: LayoutService,
+                public loaderService: LoaderService,
                 public store: Store<any>,
                 public el: ElementRef) {
+        this.latestApplicationNotifications$ = this.store.pipe(select(selectLatestApplicationNotifications));
     }
 
     ngOnInit() {
         this.subscription = this.loaderService.isLoading.subscribe((value) => {
             this.loading = value;
+        });
+
+        // Set up the interval to dispatch the action every 1 minute
+        interval(60000).pipe(
+            takeUntil(this.notificationSubscription$)
+        ).subscribe(() => {
+            this.store.dispatch(findLatestApplicationNotificationsAction());
         });
     }
 
@@ -33,13 +49,13 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
         this.layoutService.onMenuToggle();
     }
 
-    onProfileButtonClick() {
-        this.layoutService.showRightMenu();
-    }
-
-    onSearchClick() {
-        this.layoutService.toggleSearchBar();
-    }
+    // onProfileButtonClick() {
+    //     this.layoutService.showRightMenu();
+    // }
+    //
+    // onSearchClick() {
+    //     this.layoutService.toggleSearchBar();
+    // }
 
     onRightMenuClick() {
         this.layoutService.showRightMenu();
@@ -64,5 +80,7 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
 
     ngOnDestroy() {
         this.subscription.unsubscribe();
+        this.notificationSubscription$.next();
+        this.notificationSubscription$.complete();
     }
 }

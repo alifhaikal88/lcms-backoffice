@@ -21,6 +21,9 @@ import {DashboardPageSelect} from "@app/dashboard/dashboard-pages/components/das
 import {FdDashboardPage} from "@app/dashboard/pages/fd-dashboard.page";
 import {ItmdDashboardPage} from "@app/dashboard/pages/itmd-dashboard.page";
 import {FrontdeskDashboardPage} from "@app/dashboard/pages/frontdesk-dashboard.page";
+import {
+    ApplicationNotificationEffects
+} from "@app/dashboard/application-notifications/store/application-notification.effect";
 
 @NgModule({
     imports: [
@@ -30,6 +33,7 @@ import {FrontdeskDashboardPage} from "@app/dashboard/pages/frontdesk-dashboard.p
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
             DashboardPageEffects,
+            ApplicationNotificationEffects,
         ]),
     ],
     declarations: [

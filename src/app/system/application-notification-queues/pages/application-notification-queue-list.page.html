@@ -22,7 +22,9 @@
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="col-2 text-left">Recipient</th>
-                        <th class="col-8 text-left">Name</th>
+                        <th class="col-4 text-left">Message</th>
+                        <th class="col-2 text-center">Type</th>
+                        <th class="col-2 text-center">Status</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
                 </ng-template>
@@ -32,7 +34,13 @@
                             {{ rowData?.recipient }}
                         </td>
                         <td class="text-left">
+                            {{ rowData?.message }}
+                        </td>
+                        <td class="text-center">
                             {{ rowData?.recipientType }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.queueStatus }}
                         </td>
                         <td class="text-center">
                             <p-button (click)="update(rowData)"

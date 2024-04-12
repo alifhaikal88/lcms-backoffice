@@ -21,6 +21,7 @@ import {SystemModule} from "@app/system/system.module";
 import {AccountingModule} from "@app/accounting/accounting.module";
 import {FrontdeskModule} from "@app/frontdesk/frontdesk.module";
 import {LoaderService} from "@app/services/loader.service";
+import {DashboardModule} from "@app/dashboard/dashboard.module";
 
 @NgModule({
     declarations: [
@@ -46,6 +47,7 @@ import {LoaderService} from "@app/services/loader.service";
         WithdrawalModule,
         DepositModule,
         FrontdeskModule,
+        DashboardModule,
     ],
     providers: [
         LoaderService,

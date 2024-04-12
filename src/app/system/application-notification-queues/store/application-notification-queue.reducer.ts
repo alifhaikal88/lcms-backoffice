@@ -12,10 +12,10 @@ import {
 const reducer = createReducer(
     initState,
     on(findPagedApplicationNotificationQueuesSuccessAction, (state, result) => {
-        return {...state, configurationResult: result};
+        return {...state, applicationNotificationQueueResult: result};
     }),
-    on(findApplicationNotificationQueueByUuidSuccessAction, (state, configuration) => {
-        return {...state, configuration};
+    on(findApplicationNotificationQueueByUuidSuccessAction, (state, queue) => {
+        return {...state, applicationNotificationQueue: queue};
     }),
 );
 

@@ -1,8 +1,10 @@
 import {MetaObject} from 'src/app/shared/models/meta-object.model';
+import {ApplicationNotificationType} from "@app/shared/models/application-notification-type.enum";
 
 export interface ApplicationNotification extends MetaObject {
     uuid: string;
     message: string;
+    notificationType: ApplicationNotificationType;
 }
 
 export interface ApplicationNotificationResult {
@@ -12,6 +14,7 @@ export interface ApplicationNotificationResult {
 }
 
 export const initApplicationNotification: ApplicationNotification = {
+    notificationType: undefined,
     message: "", uuid: ""
 };
 
