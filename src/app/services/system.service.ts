@@ -9,6 +9,15 @@ import {SequenceGenerator, SequenceGeneratorResult} from "@app/shared/models/seq
 import {GrantedModule} from "@app/shared/models/granted-module.model";
 import {Principal} from "@app/shared/models/principal.model";
 import {Module, ModuleResult} from "@app/shared/models/module.model";
+import {EmailNotificationQueue, EmailNotificationQueueResult} from "@app/shared/models/email-notification-queue.model";
+import {
+    ApplicationNotificationQueue,
+    ApplicationNotificationQueueResult
+} from "@app/shared/models/application-notification-queue.model";
+import {
+    ApplicationNotification,
+    ApplicationNotificationResult
+} from "@app/shared/models/application-notification.model";
 
 @Injectable()
 export class SystemService {
@@ -38,12 +47,12 @@ export class SystemService {
         return this.http.get<SequenceGenerator>(url);
     }
 
-    saveSequenceGenerator(sequence: SequenceGenerator):Observable<ApplicationSuccess> {
+    saveSequenceGenerator(sequence: SequenceGenerator): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/sequence-generators`;
         return this.http.post<ApplicationSuccess>(url, sequence);
     }
 
-    updateSequenceGenerator(sequence: SequenceGenerator):Observable<ApplicationSuccess> {
+    updateSequenceGenerator(sequence: SequenceGenerator): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/sequence-generators/${sequence.code}`;
         return this.http.put<ApplicationSuccess>(url, sequence);
     }
@@ -121,11 +130,44 @@ export class SystemService {
     }
 
     // ============================================================================================
-    // EMAIL QUEUE
+    // EMAIL NOTIFICATION QUEUE
     // ============================================================================================
 
-    findPagedEmailQueues(filter: string, page: number): Observable<EmailQueueResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/email-queues?filter=${filter}&page=${page}`);
-        return this.http.get<EmailQueueResult>(url);
+    findEmailNotificationQueueByUuid(uuid: string): Observable<EmailNotificationQueue> {
+        const url = encodeURI(`${this.ENDPOINT_API}/email-notification-queues/${uuid}`);
+        return this.http.get<EmailNotificationQueue>(url);
+    }
+
+    findPagedEmailNotificationQueues(filter: string, page: number): Observable<EmailNotificationQueueResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/email-notification-queues?filter=${filter}&page=${page}`);
+        return this.http.get<EmailNotificationQueueResult>(url);
+    }
+
+    // ============================================================================================
+    // APPLICATION NOTIFICATION QUEUE
+    // ============================================================================================
+
+    findApplicationNotificationQueueByUuid(uuid: string): Observable<ApplicationNotificationQueue> {
+        const url = encodeURI(`${this.ENDPOINT_API}/application-notification-queues/${uuid}`);
+        return this.http.get<ApplicationNotificationQueue>(url);
+    }
+
+    findPagedApplicationNotificationQueues(filter: string, page: number): Observable<ApplicationNotificationQueueResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/application-notification-queues?filter=${filter}&page=${page}`);
+        return this.http.get<ApplicationNotificationQueueResult>(url);
+    }
+
+    // ============================================================================================
+    // APPLICATION NOTIFICATION
+    // ============================================================================================
+
+    findLatestApplicationNotifications(): Observable<ApplicationNotification[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/application-notifications/latest`);
+        return this.http.get<ApplicationNotification[]>(url);
+    }
+
+    findPagedApplicationNotifications(filter: string, page: number): Observable<ApplicationNotificationResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/application-notifications?filter=${filter}&page=${page}`);
+        return this.http.get<ApplicationNotificationResult>(url);
     }
 }

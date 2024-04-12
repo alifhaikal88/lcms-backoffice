@@ -131,9 +131,6 @@ export const RESOLVE_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR = '[ContributionChanne
 export const SCRUB_CONTRIBUTION_CHANNEL_PROCESSOR = '[ContributionChannelProcessor] Scrub Channel Contribution Upload';
 export const SCRUB_CONTRIBUTION_CHANNEL_PROCESSOR_SUCCESS = '[ContributionChannelProcessor] Scrub Channel Contribution Upload Success';
 export const SCRUB_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR = '[ContributionChannelProcessor] Scrub Channel Contribution Upload Error';
-export const FLUSH_CONTRIBUTION_CHANNEL_PROCESSOR = '[ContributionChannelProcessor] Flush Channel Contribution Upload';
-export const FLUSH_CONTRIBUTION_CHANNEL_PROCESSOR_SUCCESS = '[ContributionChannelProcessor] Flush Channel Contribution Upload Success';
-export const FLUSH_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR = '[ContributionChannelProcessor] Flush Channel Contribution Upload Error';
 export const PROCESS_CONTRIBUTION_CHANNEL_PROCESSOR = '[ContributionChannelProcessor] Process Channel Contribution Upload';
 export const PROCESS_CONTRIBUTION_CHANNEL_PROCESSOR_SUCCESS = '[ContributionChannelProcessor] Process Channel Contribution Upload Success';
 export const PROCESS_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR = '[ContributionChannelProcessor] Process Channel Contribution Upload Error';
@@ -500,18 +497,6 @@ export const scrubContributionChannelProcessorSuccessAction = createAction(
 
 export const scrubContributionChannelProcessorsErrorAction = createAction(
     SCRUB_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR,
-    props<ApplicationError>());
-
-export const flushContributionChannelProcessorAction = createAction(
-    FLUSH_CONTRIBUTION_CHANNEL_PROCESSOR,
-    props<ContributionChannelProcessor>());
-
-export const flushContributionChannelProcessorSuccessAction = createAction(
-    FLUSH_CONTRIBUTION_CHANNEL_PROCESSOR_SUCCESS,
-    props<ApplicationSuccess>());
-
-export const flushContributionChannelProcessorsErrorAction = createAction(
-    FLUSH_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR,
     props<ApplicationError>());
 
 export const processContributionChannelProcessorAction = createAction(

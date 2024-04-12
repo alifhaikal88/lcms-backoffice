@@ -420,6 +420,16 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/common/country-codes']
                     },
+                    {
+                        label: 'Email Notification Queue',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/system/email-notification-queues']
+                    },
+                    {
+                        label: 'Application Notification Queue',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/system/application-notification-queues']
+                    },
                 ]
             },
             {separator: true},

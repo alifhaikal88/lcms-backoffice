@@ -18,7 +18,7 @@ import {
 import {
     generateContributionChannelProcessorAction,
     processContributionChannelProcessorAction,
-    recalculateContributionChannelProcessorAction,
+    recalculateContributionChannelProcessorAction, scrubContributionChannelProcessorAction,
     updateContributionChannelProcessorAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
 import {
@@ -139,6 +139,10 @@ export class ContributionChannelProcessorPage implements OnInit, OnDestroy, Afte
 
     process() {
         this.store.dispatch(processContributionChannelProcessorAction(this.contributionChannelProcessor));
+    }
+
+    scrub() {
+        this.store.dispatch(scrubContributionChannelProcessorAction(this.contributionChannelProcessor));
     }
 
     ngAfterViewInit() {

@@ -20,6 +20,24 @@ import {
 import {GrantedModuleEffects} from "@app/system/grant-modules/store/granted-module.effect";
 import {GrantedModuleListPage} from "@app/system/grant-modules/pages/granted-module-list.page";
 import {IdentityModule} from "@app/identity/identity.module";
+import {
+    EmailNotificationQueueEffects
+} from "@app/system/email-notification-queues/store/email-notification-queue.effect";
+import {
+    EmailNotificationQueueEditorDialog
+} from "@app/system/email-notification-queues/components/email-notification-queue-editor.dialog";
+import {
+    EmailNotificationQueueListPage
+} from "@app/system/email-notification-queues/pages/email-notification-queue-list.page";
+import {
+    ApplicationNotificationQueueEffects
+} from "@app/system/application-notification-queues/store/application-notification-queue.effect";
+import {
+    ApplicationNotificationQueueEditorDialog
+} from "@app/system/application-notification-queues/components/application-notification-queue-editor.dialog";
+import {
+    ApplicationNotificationQueueListPage
+} from "@app/system/application-notification-queues/pages/application-notification-queue-list.page";
 
 @NgModule({
     imports: [
@@ -33,6 +51,8 @@ import {IdentityModule} from "@app/identity/identity.module";
             ConfigurationEffects,
             SequenceGeneratorEffects,
             GrantedModuleEffects,
+            EmailNotificationQueueEffects,
+            ApplicationNotificationQueueEffects,
         ]),
     ],
     declarations: [
@@ -43,6 +63,10 @@ import {IdentityModule} from "@app/identity/identity.module";
         SequenceGeneratorListPage,
         SequenceGeneratorEditorDialog,
         GrantedModuleListPage,
+        EmailNotificationQueueEditorDialog,
+        EmailNotificationQueueListPage,
+        ApplicationNotificationQueueEditorDialog,
+        ApplicationNotificationQueueListPage,
     ],
     exports: [],
     providers: [

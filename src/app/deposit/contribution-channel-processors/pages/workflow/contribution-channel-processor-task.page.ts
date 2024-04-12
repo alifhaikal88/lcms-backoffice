@@ -56,6 +56,9 @@ export class ContributionChannelProcessorTaskPage implements OnDestroy, OnChange
                 // this.store.dispatch(loadContributionChannelProcessorAction(this.ContributionChannelProcessorTask.document));
             }
         } else {
+            if (this.componentRef) {
+                this.componentRef.destroy();
+            }
             console.log(this.contributionChannelProcessorTask?.flowState)
              if (this.contributionChannelProcessorTask?.flowState === FlowState.DRAFTED) {
                  console.log(this.contributionChannelProcessorTask);

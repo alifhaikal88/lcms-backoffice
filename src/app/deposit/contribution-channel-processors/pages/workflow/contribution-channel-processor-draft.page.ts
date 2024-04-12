@@ -91,6 +91,11 @@ export class ContributionChannelProcessorDraftPage extends ContributionChannelPr
                 label: 'Process',
                 command: (e) => this.process()
             },
+            {
+                id: 'scrub',
+                label: 'Scrub',
+                command: (e) => this.scrub()
+            },
         ];
     }
 
