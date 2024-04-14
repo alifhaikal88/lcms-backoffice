@@ -38,7 +38,9 @@
                             {{ rowData?.contributor?.name }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.accountType }}
+                            <span [class]="'contributor-account-badge type-' + rowData?.accountType.toLowerCase()">
+                                {{ rowData?.accountType | contributorAccountTypePipe}}
+                            </span>
                         </td>
                         <td class="text-center">
                             {{ rowData?.startDate }}

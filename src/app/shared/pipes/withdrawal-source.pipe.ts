@@ -10,7 +10,7 @@ export class WithdrawalSourcePipe implements PipeTransform {
         }
 
         switch (WithdrawalSource[value.toString() as keyof typeof WithdrawalSource]) {
-            case WithdrawalSource[WithdrawalSource.MY_WIRA] : {
+            case WithdrawalSource[WithdrawalSource.MYWIRA] : {
                 return 'MyWIRA';
             }
             case WithdrawalSource[WithdrawalSource.MAIL] : {

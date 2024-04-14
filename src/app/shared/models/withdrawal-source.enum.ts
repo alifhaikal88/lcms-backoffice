@@ -1,5 +1,5 @@
 export enum WithdrawalSource {
-    MY_WIRA = 'MY_WIRA',
+    MYWIRA = 'MYWIRA',
     MAIL = 'MAIL',
     WALK_IN = 'WALK_IN',
 }
