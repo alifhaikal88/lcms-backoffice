@@ -1,0 +1,87 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="p-card px-3 py-3">
+            <div class="steps-content px-3 py-3">
+                <form [formGroup]="withdrawalForm">
+                    <div class="field grid">
+                        <label for="withdrawalNo" class="col-6 mb-2 md:col-2 md:mb-0">Withdrawal No</label>
+                        <div class="col-6 md:col-10">
+                            <input autofocus
+                                   formControlName="withdrawalNo"
+                                   id="withdrawalNo" pInputText
+                                   type="text"/>
+                        </div>
+                    </div>
+                </form>
+                <button type="submit" pButton label="Search" (click)="searchWithdrawal()"></button>
+            </div>
+            <ng-container *ngIf="withdrawalTracker.uuid">
+                <div>
+                    <p-divider/>
+                    <h5>Result</h5>
+                    <div class="formgrid grid">
+                        <div class="field col-4">
+                            <label class="text-gray-500">Withdrawal No</label>
+                            <p>{{ withdrawalTracker?.withdrawalNo }}</p>
+                        </div>
+                        <div class="field col-4">
+                            <label class="text-gray-500">Withdrawal No</label>
+                            <p>{{ withdrawalTracker?.withdrawalNo }}</p>
+                        </div>
+                        <div class="field col-4">
+                            <label class="text-gray-500">Voucher No</label>
+                            <p>{{ withdrawalTracker?.voucherNo }}</p>
+                        </div>
+                        <div class="field col-4">
+                            <label class="text-gray-500">Batch No</label>
+                            <p>{{ withdrawalTracker?.batchNo }}</p>
+                        </div>
+                        <div class="field col-4">
+                            <label class="text-gray-500">Disbursement No</label>
+                            <p>{{ withdrawalTracker?.disbursementNo }}</p>
+                        </div>
+                    </div>
+
+                    <p-timeline [value]="withdrawalEvents">
+                        <ng-template pTemplate="content" let-event>
+                            <small class="p-text-secondary">{{ event.date | date:'yyyy-MM-dd hh:mm:ss' }}</small>
+                        </ng-template>
+                        <ng-template pTemplate="opposite" let-event>
+                            {{ event.state }}
+                        </ng-template>
+                    </p-timeline>
+
+                </div>
+            </ng-container>
+
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="p-card px-3 py-3">
+            <div class="steps-content px-3 py-3">
+                <form [formGroup]="withdrawalsForm">
+                    <div class="field grid">
+                        <label for="militaryId" class="col-6 mb-2 md:col-2 md:mb-0">Military Id</label>
+                        <div class="col-6 md:col-10">
+                            <input autofocus
+                                   formControlName="militaryId"
+                                   id="militaryId" pInputText
+                                   type="text"/>
+                        </div>
+                    </div>
+                </form>
+                <button type="submit" pButton label="Search" (click)="searchWithdrawals()"></button>
+            </div>
+
+            <ng-container *ngIf="(withdrawalTrackers$|async).length > 0">
+                <div>
+                    {{ withdrawalTrackers$|async|json }}
+                </div>
+            </ng-container>
+
+        </div>
+    </div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

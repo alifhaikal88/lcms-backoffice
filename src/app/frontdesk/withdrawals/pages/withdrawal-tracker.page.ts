@@ -16,7 +16,7 @@ import {filter} from "rxjs/operators";
 @UntilDestroy()
 @Component({
     selector: 'lcms-withdrawal-tracker-page',
-    templateUrl: './withdrawal.tracker.page.html',
+    templateUrl: './withdrawal-tracker.page.html',
 })
 export class WithdrawalTrackerPage implements OnInit, OnDestroy {
     withdrawalForm: FormGroup;

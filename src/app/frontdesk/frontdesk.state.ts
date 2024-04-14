@@ -17,7 +17,7 @@ export interface FrontdeskModuleState {
 }
 
 export const reducers: ActionReducerMap<FrontdeskModuleState> = {
-    registryState:registryReducer,
+    registryState: registryReducer,
     withdrawalState: withdrawalReducer,
 };
 

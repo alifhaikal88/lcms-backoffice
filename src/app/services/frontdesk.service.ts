@@ -19,6 +19,7 @@ import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {WithdrawalEligibilityResult} from "@app/shared/models/withdrawal-eligibility-result.model";
 import {ProgramWithdrawalEligibilityChecker} from "@app/shared/models/program-withdrawal-eligibility-checker.model";
 import {WithdrawalTracker} from "@app/shared/models/withdrawal-tracker.model";
+import {ContributionRevisionTracker} from "@app/shared/models/contribution-revision-tracker.model";
 
 @Injectable()
 export class FrontdeskService {
@@ -51,6 +52,21 @@ export class FrontdeskService {
         const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${uuid}`);
         return this.http.get<ContributorAccount>(url);
     }
+
+    // =================================================================================================================
+    //  CONTRIBUTION REVISION TRACKER
+    // =================================================================================================================
+
+    lookupContributionRevisionTrackerByContributionRevisionNo(contributionRevisionNo: string): Observable<ContributionRevisionTracker> {
+        const url = `${this.ENDPOINT_API}/contribution-revision-trackers/lookup-by-revision-no?revisionNo=${contributionRevisionNo}`;
+        return this.http.get<ContributionRevisionTracker>(url);
+    }
+
+    lookupContributionRevisionTrackersByMilitaryId(militaryId: string): Observable<ContributionRevisionTracker[]> {
+        const url = `${this.ENDPOINT_API}/contribution-revision-trackers/lookup-by-military-id?militaryId=${militaryId}`;
+        return this.http.get<ContributionRevisionTracker[]>(url);
+    }
+
 
     // =================================================================================================================
     //  WITHDRAWAL TRACKER

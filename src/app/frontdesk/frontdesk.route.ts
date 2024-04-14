@@ -5,7 +5,7 @@ import {ContributorAccountDetailPage} from "@app/frontdesk/registry/pages/contri
 import {ContributorListPage} from "@app/frontdesk/registry/pages/contributor-list.page";
 import {ProgramWithdrawalStepPage} from "@app/frontdesk/withdrawals/pages/program-withdrawal.step.page";
 import {ProgramWithdrawalTaskPage} from "@app/frontdesk/withdrawals/pages/program-withdrawal-task.page";
-import {WithdrawalTrackerPage} from "@app/frontdesk/withdrawals/pages/withdrawal.tracker.page";
+import {WithdrawalTrackerPage} from "@app/frontdesk/withdrawals/pages/withdrawal-tracker.page";
 
 @NgModule({
     imports: [RouterModule.forChild([

@@ -2,6 +2,7 @@ import {createAction, props} from '@ngrx/store';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ContributorAccount, ContributorAccountResult} from '@app/shared/models/contributor-account.model';
 import {Contributor, ContributorResult} from "@app/shared/models/contributor.model";
+import {ContributionRevisionTracker} from "@app/shared/models/contribution-revision-tracker.model";
 
 // contributor
 export const FIND_PAGED_CONTRIBUTORS = '[Registry] Find Paged Contributors';
@@ -22,6 +23,19 @@ export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS_ERROR = '[Registry] Find Paged Cont
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID = '[Registry] Find Contributor Account By Code';
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_SUCCESS = '[Registry] Find Contributor Account By Code Success';
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_ERROR = '[Registry] Find Contributor Account By Code Error';
+
+// tracker
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_CONTRIBUTION_REVISION_NO = '[ContributionRevision]Lookup ContributionRevision Tracker';
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_CONTRIBUTION_REVISION_NO_SUCCESS = '[ContributionRevision]Lookup ContributionRevision Tracker Success';
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_CONTRIBUTION_REVISION_NO_ERROR = '[ContributionRevision]Lookup ContributionRevision Tracker Error';
+
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID = '[ContributionRevision]Lookup ContributionRevision Trackers bY military id';
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID_SUCCESS = '[ContributionRevision]Lookup ContributionRevision Trackers bY military idSuccess';
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID_ERROR = '[ContributionRevision]Lookup ContributionRevision Trackers  bY military idError';
+
+
+
+
 
 // contributor
 
@@ -87,3 +101,33 @@ export const findContributorAccountByUuidSuccessAction = createAction(
 export const findContributorAccountByUuidErrorAction = createAction(
     FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_ERROR,
     props<ApplicationError>());
+
+
+// tracker
+
+export const lookupContributionRevisionTrackerByContributionRevisionNoAction = createAction(
+    LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_CONTRIBUTION_REVISION_NO,
+    props<{ revisionNo: string }>());
+
+
+export const lookupContributionRevisionTrackerByContributionRevisionNoSuccessAction = createAction(
+    LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_CONTRIBUTION_REVISION_NO_SUCCESS,
+    props<ContributionRevisionTracker>());
+
+export const lookupContributionRevisionTrackerByContributionRevisionNoErrorAction = createAction(
+    LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_CONTRIBUTION_REVISION_NO_ERROR,
+    props<ApplicationError>());
+
+export const lookupContributionRevisionTrackersByMilitaryIdAction = createAction(
+    LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID,
+    props<{ militaryId: string }>());
+
+
+export const lookupContributionRevisionTrackersByMilitaryIdSuccessAction = createAction(
+    LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID_SUCCESS,
+    props<{ trackers: ContributionRevisionTracker[] }>());
+
+export const lookupContributionRevisionTrackersByMilitaryIdErrorAction = createAction(
+    LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID_ERROR,
+    props<ApplicationError>());
+

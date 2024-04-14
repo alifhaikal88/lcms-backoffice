@@ -7,3 +7,5 @@ export const selectContributor = createSelector(selectRegistryState, state => st
 export const selectContributorAccountResult = createSelector(selectRegistryState, state => state.contributorAccountResult);
 export const selectContributorAccounts = createSelector(selectRegistryState, state => state.contributorAccounts);
 export const selectContributorAccount = createSelector(selectRegistryState, state => state.contributorAccount);
+export const selectContributionRevisionTracker = createSelector(selectRegistryState, state => state.contributionRevisionTracker);
+export const selectContributionRevisionTrackers = createSelector(selectRegistryState, state => state.contributionRevisionTrackers);

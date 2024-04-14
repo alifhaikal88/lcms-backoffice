@@ -4,7 +4,9 @@ import {
     findContributorAccountByUuidSuccessAction,
     findContributorByIdSuccessAction,
     findContributorByUuidSuccessAction,
-    findPagedContributorsSuccessAction
+    findPagedContributorsSuccessAction,
+    lookupContributionRevisionTrackerByContributionRevisionNoSuccessAction,
+    lookupContributionRevisionTrackersByMilitaryIdSuccessAction
 } from "@app/frontdesk/registry/store/registry.action";
 import {findContributorAccountsSuccessAction} from "@app/registry/contributors/store/contributor.action";
 
@@ -25,6 +27,12 @@ const reducer = createReducer(
     }),
     on(findContributorAccountByUuidSuccessAction, (state, contributorAccount) => {
         return {...state, contributorAccount: contributorAccount};
+    }),
+    on(lookupContributionRevisionTrackerByContributionRevisionNoSuccessAction, (state, tracker) => {
+        return {...state, contributionRevisionTracker: tracker};
+    }),
+    on(lookupContributionRevisionTrackersByMilitaryIdSuccessAction, (state, {trackers}) => {
+        return {...state, contributionRevisionTrackers: trackers};
     }),
 );
 

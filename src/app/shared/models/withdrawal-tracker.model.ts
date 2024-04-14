@@ -1,17 +1,18 @@
 import {MetaObject} from "@app/shared/models/meta-object.model";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 
 export interface WithdrawalTracker extends MetaObject {
     uuid: string;
-    militaryId: string;
     withdrawalNo: string;
-    voucherNo:string;
-    batchNo:string;
-    disbursementNo:string;
-    requestedDate:Date;
-    processingDate:Date;
-    approvedDate:Date;
-    submittedDate:Date;
-    paidDate:Date;
+    voucherNo: string;
+    batchNo: string;
+    disbursementNo: string;
+    requestedDate: Date;
+    processingDate: Date;
+    approvedDate: Date;
+    submittedDate: Date;
+    paidDate: Date;
+    account: ContributorAccount;
 }
 
 export interface WithdrawalTrackerResult {
@@ -20,12 +21,12 @@ export interface WithdrawalTrackerResult {
 }
 
 export const initWithdrawalTracker: WithdrawalTracker = {
+    account: undefined,
     paidDate: undefined, submittedDate: undefined,
     uuid: "",
     approvedDate: undefined,
     batchNo: "",
     disbursementNo: "",
-    militaryId: "",
     processingDate: undefined,
     requestedDate: undefined,
     voucherNo: "",

@@ -14,13 +14,20 @@ import {
     findContributorByUuidSuccessAction,
     findPagedContributorsAction,
     findPagedContributorsErrorAction,
-    findPagedContributorsSuccessAction
+    findPagedContributorsSuccessAction,
+    lookupContributionRevisionTrackerByContributionRevisionNoAction,
+    lookupContributionRevisionTrackerByContributionRevisionNoErrorAction,
+    lookupContributionRevisionTrackerByContributionRevisionNoSuccessAction,
+    lookupContributionRevisionTrackersByMilitaryIdAction,
+    lookupContributionRevisionTrackersByMilitaryIdErrorAction,
+    lookupContributionRevisionTrackersByMilitaryIdSuccessAction
 } from "@app/frontdesk/registry/store/registry.action";
 import {
     findContributorAccountsAction,
     findContributorAccountsErrorAction,
     findContributorAccountsSuccessAction
 } from "@app/registry/contributors/store/contributor.action";
+import {toastErrorAction} from "@app/shared/store/toast.action";
 
 @Injectable()
 export class RegistryEffects {
@@ -75,4 +82,44 @@ export class RegistryEffects {
                     catchError(error => of(findContributorAccountByUuidErrorAction(error))))),
         ));
 
+
+    // tracker
+
+    // contribution revision tracker
+    lookupContributionRevisionByContributionRevisionNo$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(lookupContributionRevisionTrackerByContributionRevisionNoAction),
+            switchMap(action => this.frontdeskService.lookupContributionRevisionTrackerByContributionRevisionNo(action.revisionNo)
+                .pipe(
+                    map(result => lookupContributionRevisionTrackerByContributionRevisionNoSuccessAction(result)),
+                    catchError(err => of(
+                        lookupContributionRevisionTrackerByContributionRevisionNoErrorAction(err),
+                        toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                ))));
+
+
+    lookupContributionRevisionByMilitaryId$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(lookupContributionRevisionTrackersByMilitaryIdAction),
+            switchMap(action => this.frontdeskService.lookupContributionRevisionTrackersByMilitaryId(action.militaryId)
+                .pipe(
+                    map(result => lookupContributionRevisionTrackersByMilitaryIdSuccessAction({trackers: result})),
+                    catchError(err => of(
+                        lookupContributionRevisionTrackersByMilitaryIdErrorAction(err),
+                        toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                ))));
 }
