@@ -7,13 +7,19 @@ import {toastErrorAction, toastSuccessAction} from '@app/shared/store/toast.acti
 import {Router} from "@angular/router";
 import {DashboardService} from "@app/services/dashboard.service";
 import {
+    dismissLatestApplicationNotificationsAction,
+    dismissLatestApplicationNotificationsErrorAction,
+    dismissLatestApplicationNotificationsSuccessAction,
     findLatestApplicationNotificationsAction,
     findLatestApplicationNotificationsErrorAction,
-    findLatestApplicationNotificationsSuccessAction
+    findLatestApplicationNotificationsSuccessAction,
+    findPagedApplicationNotificationsAction,
+    findPagedApplicationNotificationsErrorAction,
+    findPagedApplicationNotificationsSuccessAction
 } from "@app/dashboard/application-notifications/store/application-notification.action";
 
 @Injectable()
-export class    ApplicationNotificationEffects {
+export class ApplicationNotificationEffects {
 
     constructor(private action$: Actions,
                 private store: Store<any>,
@@ -21,16 +27,17 @@ export class    ApplicationNotificationEffects {
                 private dashboardService: DashboardService) {
     }
 
-    // findPagedApplicationNotification$ = createEffect(() =>
-    //     this.action$.pipe(
-    //         ofType(findPagedApplicationNotificationsAction),
-    //         switchMap(action => this.dashboardService.findPagedApplicationNotifications(action.filter, action.page)
-    //             .pipe(
-    //                 map((result) => findPagedApplicationNotificationsSuccessAction(result)),
-    //                 catchError(error => of(findPagedApplicationNotificationsErrorAction(error)))
-    //             )
-    //         )
-    //     ));
+    findPagedApplicationNotification$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findPagedApplicationNotificationsAction),
+            switchMap(action => this.dashboardService.findPagedApplicationNotifications(action.filter, action.page)
+                .pipe(
+                    map((result) => findPagedApplicationNotificationsSuccessAction(result)),
+                    catchError(error => of(findPagedApplicationNotificationsErrorAction(error)))
+                )
+            )
+        )
+    );
 
     findLatestApplicationNotification$ = createEffect(() =>
         this.action$.pipe(
@@ -41,5 +48,17 @@ export class    ApplicationNotificationEffects {
                     catchError(error => of(findLatestApplicationNotificationsErrorAction(error)))
                 )
             )
-        ));
+        )
+    );
+    dismissLatestApplicationNotification$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(dismissLatestApplicationNotificationsAction),
+            switchMap(action => this.dashboardService.dismissLatestApplicationNotifications()
+                .pipe(
+                    map((success) => dismissLatestApplicationNotificationsSuccessAction(success)),
+                    catchError(error => of(dismissLatestApplicationNotificationsErrorAction(error)))
+                )
+            )
+        )
+    );
 }

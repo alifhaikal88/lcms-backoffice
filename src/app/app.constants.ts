@@ -10,3 +10,6 @@ export const LIMIT_12 = 12;
 export const LIMIT_50 = 50;
 export const TODAY = new Date();
 
+export const REFRESH_RATE = 60000;
+
+

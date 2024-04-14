@@ -1,0 +1,66 @@
+<div class="p-grid">
+    <div class="col-12">
+        <div class="p-card px-3 py-3">
+            <p-table #dt
+                     dataKey="id"
+                     [value]="(applicationNotifications$|async)?.data || []"
+                     [totalRecords]="(applicationNotifications$|async)?.totalSize || 0"
+                     [paginator]="true"
+                     [rows]="10"
+                     [lazy]="true"
+                     (onLazyLoad)="loadApplicationNotifications($event)"
+                     [globalFilterFields]="['code', 'description']"
+                     [rowHover]="true"
+                     [showCurrentPageReport]="true"
+                     [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                <ng-template pTemplate="caption">
+                    <div class="flex align-items-center justify-content-between">
+                        <h5 class="m-0">Notifications</h5>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-2 text-left">Posted</th>
+                        <th class="col-7 text-left">Message</th>
+                        <th class="col-1 text-center">Read</th>
+                        <th class="col-2 text-center">Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body">
+                    <tr>
+                        <td class="text-left">
+                            {{ rowData?.postedDate | date:'yyyy-MM-dd hh:mm:ss' }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.message }}
+                        </td>
+                        <td class="text-center">
+                            <i *ngIf="rowData?.read" class="pi pi-check"></i>
+                            <i *ngIf="!rowData?.read" class="pi pi-times"></i>
+                        </td>
+                        <td class="text-center">
+<!--                            <p-button (click)="onDelete(rowData)"-->
+<!--                                      [icon]="'pi pi-trash'"-->
+<!--                                      [pTooltip]="'Delete'"-->
+<!--                                      class="ml-1"-->
+<!--                                      pRipple>-->
+<!--                            </p-button>-->
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        In total there are
+                        {{ (applicationNotifications$|async)?.totalSize }}
+                        ApplicationNotifications.
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

@@ -6,7 +6,10 @@ import {environment} from "@app/environments/environment";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {DashboardPage, DashboardPageResult} from "@app/shared/models/dashboard-page.model";
 import {FrontdeskDashboardMetric} from "@app/shared/models/frontdesk-dashboard-model";
-import {ApplicationNotification} from "@app/shared/models/application-notification.model";
+import {
+    ApplicationNotification,
+    ApplicationNotificationResult
+} from "@app/shared/models/application-notification.model";
 
 @Injectable()
 export class DashboardService {
@@ -70,4 +73,13 @@ export class DashboardService {
         return this.http.get<ApplicationNotification[]>(url);
     }
 
+    dismissLatestApplicationNotifications(): Observable<ApplicationSuccess> {
+        const url = encodeURI(`${this.ENDPOINT_API}/application-notifications/dismiss-latest`);
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    findPagedApplicationNotifications(filter: string, page: number): Observable<ApplicationNotificationResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/application-notifications?filter=${filter}&page=${page}`);
+        return this.http.get<ApplicationNotificationResult>(url);
+    }
 }

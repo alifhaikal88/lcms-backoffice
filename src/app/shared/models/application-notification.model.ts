@@ -5,6 +5,7 @@ export interface ApplicationNotification extends MetaObject {
     uuid: string;
     message: string;
     notificationType: ApplicationNotificationType;
+    postedDate:Date;
 }
 
 export interface ApplicationNotificationResult {
@@ -14,6 +15,7 @@ export interface ApplicationNotificationResult {
 }
 
 export const initApplicationNotification: ApplicationNotification = {
+    postedDate: undefined,
     notificationType: undefined,
     message: "", uuid: ""
 };

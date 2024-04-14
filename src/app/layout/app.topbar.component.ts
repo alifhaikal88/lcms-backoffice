@@ -10,8 +10,12 @@ import {
     selectLatestApplicationNotifications
 } from "@app/dashboard/application-notifications/store/application-notification.selector";
 import {
+    dismissLatestApplicationNotificationsAction,
     findLatestApplicationNotificationsAction
 } from "@app/dashboard/application-notifications/store/application-notification.action";
+import {Router} from "@angular/router";
+import {REFRESH_RATE} from "@app/app.constants";
+
 
 @Component({
     selector: 'lcms-topbar',
@@ -28,6 +32,7 @@ export class AppTopbarComponent implements OnInit, AfterViewInit, OnDestroy {
     constructor(public layoutService: LayoutService,
                 private loaderService: LoaderService,
                 private cdr: ChangeDetectorRef,
+                private router: Router,
                 private store: Store<any>,
                 private el: ElementRef) {
         this.latestApplicationNotifications$ = this.store.pipe(select(selectLatestApplicationNotifications));
@@ -36,7 +41,7 @@ export class AppTopbarComponent implements OnInit, AfterViewInit, OnDestroy {
     ngOnInit() {
         // Set up the interval to dispatch
         // the action every 1 minute
-        interval(60000).pipe(
+        interval(REFRESH_RATE).pipe(
             takeUntil(this.notificationSubscription$)
         ).subscribe(() => {
             this.store.dispatch(findLatestApplicationNotificationsAction());
@@ -78,6 +83,15 @@ export class AppTopbarComponent implements OnInit, AfterViewInit, OnDestroy {
                 ? 'dark'
                 : 'white';
         return logo;
+    }
+
+    seeNotifications() {
+        this.router.navigate(['/dashboard/application-notifications']);
+    }
+
+    dismissNotifications() {
+        this.store.dispatch(dismissLatestApplicationNotificationsAction());
+        this.store.dispatch(findLatestApplicationNotificationsAction());
     }
 
     logout() {

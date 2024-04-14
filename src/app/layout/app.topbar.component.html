@@ -41,6 +41,20 @@
                             </span>
                             </a>
                         </ng-container>
+                        <a pRipple
+                           (click)="seeNotifications()"
+                           class="flex p-2 border-round align-items-center hover:surface-hover transition-colors transition-duration-150 cursor-pointer">
+                            <span class="flex flex-column">
+                                <span class="font-semibold">See All</span>
+                            </span>
+                        </a>
+                        <a pRipple
+                           (click)="dismissNotifications()"
+                           class="flex p-2 border-round align-items-center hover:surface-hover transition-colors transition-duration-150 cursor-pointer">
+                            <span class="flex flex-column">
+                                <span class="font-semibold">Dismiss All</span>
+                            </span>
+                        </a>
                     </li>
                 </ul>
             </li>

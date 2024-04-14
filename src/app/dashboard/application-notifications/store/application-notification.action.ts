@@ -4,6 +4,7 @@ import {
     ApplicationNotification,
     ApplicationNotificationResult
 } from "@app/shared/models/application-notification.model";
+import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 
 export const FIND_PAGED_APPLICATION_NOTIFICATIONS = '[ApplicationNotification] Find Paged Application Notifications';
 export const FIND_PAGED_APPLICATION_NOTIFICATIONS_SUCCESS = '[ApplicationNotification] Find Paged Application Notifications Success';
@@ -11,6 +12,9 @@ export const FIND_PAGED_APPLICATION_NOTIFICATIONS_ERROR = '[ApplicationNotificat
 export const FIND_LATEST_APPLICATION_NOTIFICATIONS = '[ApplicationNotification] Find Latest Application Notifications';
 export const FIND_LATEST_APPLICATION_NOTIFICATIONS_SUCCESS = '[ApplicationNotification] Find Latest Application Notifications Success';
 export const FIND_LATEST_APPLICATION_NOTIFICATIONS_ERROR = '[ApplicationNotification] Find Latest Application Notifications Error';
+export const DISMISS_LATEST_APPLICATION_NOTIFICATIONS = '[ApplicationNotification] Dismiss Latest Application Notifications';
+export const DISMISS_LATEST_APPLICATION_NOTIFICATIONS_SUCCESS = '[ApplicationNotification] Dismiss Latest Application Notifications Success';
+export const DISMISS_LATEST_APPLICATION_NOTIFICATIONS_ERROR = '[ApplicationNotification] Dismiss Latest Application Notifications Error';
 
 
 export const findPagedApplicationNotificationsAction = createAction(
@@ -33,5 +37,15 @@ export const findLatestApplicationNotificationsSuccessAction = createAction(
 
 export const findLatestApplicationNotificationsErrorAction = createAction(
     FIND_LATEST_APPLICATION_NOTIFICATIONS_ERROR,
+    props<ApplicationError>());
+export const dismissLatestApplicationNotificationsAction = createAction(
+    DISMISS_LATEST_APPLICATION_NOTIFICATIONS);
+
+export const dismissLatestApplicationNotificationsSuccessAction = createAction(
+    DISMISS_LATEST_APPLICATION_NOTIFICATIONS_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const dismissLatestApplicationNotificationsErrorAction = createAction(
+    DISMISS_LATEST_APPLICATION_NOTIFICATIONS_ERROR,
     props<ApplicationError>());
 

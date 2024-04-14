@@ -24,6 +24,9 @@ import {FrontdeskDashboardPage} from "@app/dashboard/pages/frontdesk-dashboard.p
 import {
     ApplicationNotificationEffects
 } from "@app/dashboard/application-notifications/store/application-notification.effect";
+import {
+    ApplicationNotificationListPage
+} from "@app/dashboard/application-notifications/pages/application-notification-list.page";
 
 @NgModule({
     imports: [
@@ -37,6 +40,7 @@ import {
         ]),
     ],
     declarations: [
+        ApplicationNotificationListPage,
         DashboardPageLookup,
         DashboardPageAutocomplete,
         DashboardPageSelect,

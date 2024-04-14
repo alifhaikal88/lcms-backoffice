@@ -8,9 +8,17 @@ import {MsdDashboardUnit3Page} from "@app/dashboard/pages/msd-dashboard-unit3.pa
 import {FdDashboardPage} from "@app/dashboard/pages/fd-dashboard.page";
 import {ItmdDashboardPage} from "@app/dashboard/pages/itmd-dashboard.page";
 import {FrontdeskDashboardPage} from "@app/dashboard/pages/frontdesk-dashboard.page";
+import {
+    ApplicationNotificationListPage
+} from "@app/dashboard/application-notifications/pages/application-notification-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
+        {
+            path: 'application-notifications',
+            data: {breadcrumb: 'Application Notification'},
+            component: ApplicationNotificationListPage,
+        },
         {
             path: 'view',
             data: {breadcrumb: 'Dashboard'},
