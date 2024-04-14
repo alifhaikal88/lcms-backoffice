@@ -36,6 +36,12 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         routerLink: ['/frontdesk/contributors']
                     },
                     {
+                        label: 'Revision Trackers',
+                        icon: 'pi pi-fw pi-list',
+                        code: 'FDK:FDK_CL',
+                        routerLink: ['/frontdesk/contributor-revision-trackers']
+                    },
+                    {
                         label: 'Withdrawal Trackers',
                         icon: 'pi pi-fw pi-list',
                         code: 'FDK:FDK_WT',
