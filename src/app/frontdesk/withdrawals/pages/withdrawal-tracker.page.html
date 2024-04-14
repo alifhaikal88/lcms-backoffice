@@ -16,8 +16,8 @@
                 <button type="submit" pButton label="Search" (click)="searchWithdrawal()"></button>
             </div>
             <ng-container *ngIf="withdrawalTracker.uuid">
-                <div>
-                    <p-divider/>
+                <p-divider/>
+                <div class="px-3 py-3">
                     <h5>Result</h5>
                     <div class="formgrid grid">
                         <div class="field col-4">
@@ -42,7 +42,7 @@
                         </div>
                     </div>
 
-                    <p-timeline [value]="withdrawalEvents">
+                    <p-timeline [value]="withdrawalEvents" [layout]="'vertical'">
                         <ng-template pTemplate="content" let-event>
                             <small class="p-text-secondary">{{ event.date | date:'yyyy-MM-dd hh:mm:ss' }}</small>
                         </ng-template>
@@ -74,8 +74,60 @@
             </div>
 
             <ng-container *ngIf="(withdrawalTrackers$|async).length > 0">
-                <div>
-                    {{ withdrawalTrackers$|async|json }}
+                <p-divider/>
+                <div class="px-3 py-3">
+                    <p-table
+                        dataKey="id"
+                        [value]="(withdrawalTrackers$|async) || []"
+                        [totalRecords]="(withdrawalTrackers$|async)?.length || 0"
+                        [paginator]="false"
+                        [lazy]="false"
+                        [globalFilterFields]="['withdrawalNo']"
+                        [rowHover]="true"
+                        [showCurrentPageReport]="false">
+                        <ng-template pTemplate="caption">
+                            <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                                <h5 class="m-0">Withdrawals</h5>
+                            </div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="col-2 text-left">Withdrawal No</th>
+                                <th class="col-2 text-center">Type</th>
+                                <th class="col-2 text-left">Military Id</th>
+                                <th class="col-4 text-left">Name</th>
+                                <th class="col-2 text-center">Status</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-rowData>
+                            <tr>
+                                <td class="text-left">
+                                    <lcms-clipboard-copy [textToCopy]="rowData?.withdrawalNo"></lcms-clipboard-copy>
+                                </td>
+                                <td class="text-center">
+                                    <span [class]="'withdrawal-badge type-' + rowData?.withdrawalType.toLowerCase()">
+                                        {{ rowData?.withdrawalType}}
+                                    </span>
+                                </td>
+                                <td class="text-left">
+                                    <lcms-clipboard-copy [textToCopy]="rowData?.account?.militaryId"></lcms-clipboard-copy>
+                                </td>
+                                <td class="text-left">
+                                    {{ rowData?.account?.contributor?.name }}
+                                </td>
+                                <td class="text-center">
+                                    <span [class]="'withdrawal-tracker-badge status-' + rowData?.trackerStatus.toLowerCase()">
+                                        {{ rowData?.trackerStatus}}
+                                    </span>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <div class="p-d-flex p-ai-center p-jc-between">
+                                No data.
+                            </div>
+                        </ng-template>
+                    </p-table>
                 </div>
             </ng-container>
 

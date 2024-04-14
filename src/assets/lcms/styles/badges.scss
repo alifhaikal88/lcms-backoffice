@@ -13,42 +13,52 @@
         background: var(--green-200);
         color: var(--green-800);
     }
+
     &.status-requested {
         background: var(--green-200);
         color: var(--green-800);
     }
+
     &.status-registered {
         background: var(--green-200);
         color: var(--green-800);
     }
+
     &.status-verified {
         background: var(--green-200);
         color: var(--green-800);
     }
+
     &.status-checked {
         background: var(--green-200);
         color: var(--green-800);
     }
+
     &.status-approved {
         background: var(--green-200);
         color: var(--green-800);
     }
+
     &.status-cancelled {
         background: var(--green-200);
         color: var(--green-800);
     }
+
     &.status-rejected {
         background: var(--green-200);
         color: var(--green-800);
     }
+
     &.status-removed {
         background: var(--green-200);
         color: var(--green-800);
     }
+
     &.status-completed {
         background: var(--green-200);
         color: var(--green-800);
     }
+
     &.status-queried {
         background: var(--green-200);
         color: var(--green-800);
@@ -63,33 +73,43 @@
     &.status-drafted {
         color: var(--green-500);
     }
+
     &.status-requested {
         color: var(--green-500);
     }
+
     &.status-registered {
         color: var(--green-500);
     }
+
     &.status-verified {
         color: var(--green-500);
     }
+
     &.status-checked {
         color: var(--green-500);
     }
+
     &.status-approved {
         color: var(--green-500);
     }
+
     &.status-cancelled {
         color: var(--green-500);
     }
+
     &.status-rejected {
         color: var(--green-500);
     }
+
     &.status-removed {
         color: var(--green-500);
     }
+
     &.status-completed {
         color: var(--green-500);
     }
+
     &.status-queried {
         color: var(--green-500);
     }
@@ -180,44 +200,54 @@
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.type-voluntary {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     // status
     &.status-opened {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.status-suspended {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.status-stopped {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.status-dormant {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.status-gazetted {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.status-closed {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     // allocation
     &.allocation-fund_0 {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.allocation-fund_1 {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.allocation-fund_2 {
         background: var(--yellow-200);
         color: var(--yellow-800);
@@ -233,35 +263,45 @@
     &.type-compulsory {
         color: var(--yellow-500);
     }
+
     &.type-compulsory {
         color: var(--yellow-500);
     }
+
     // status
     &.status-opened {
         color: var(--yellow-500);
     }
+
     &.status-suspended {
         color: var(--yellow-500);
     }
+
     &.status-stopped {
         color: var(--yellow-500);
     }
+
     &.status-dormant {
         color: var(--yellow-500);
     }
+
     &.status-gazetted {
         color: var(--yellow-500);
     }
+
     &.status-closed {
         color: var(--yellow-500);
     }
+
     // allocation
     &.allocation-fund_0 {
         color: var(--yellow-500);
     }
+
     &.allocation-fund_1 {
         color: var(--yellow-500);
     }
+
     &.allocation-fund_2 {
         color: var(--yellow-500);
     }
@@ -294,30 +334,37 @@
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.status-quarantined {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.status-cancelled {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.status-adjusted {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.status-checked {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.status-verified {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.status-suspended {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.status-refunded {
         background: var(--yellow-200);
         color: var(--yellow-800);
@@ -350,28 +397,143 @@
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.type-payment {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.type-dividend {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     // status
     &.status-prepared {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.status-disbursed {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.status-replaced {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }
+
     &.status-cancelled {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+}
+
+
+// **************************************8*********************************************************
+// WITHDRAWAL
+// **************************************8*********************************************************
+
+.withdrawal-badge {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    // type
+    &.type-hajj {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.type-housing {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.type-education {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.type-dormant {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.type-program {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.type-fifty {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.type-voluntary {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.type-eos {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.type-death {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.type-disability {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+}
+
+// **************************************8*********************************************************
+// WITHDRAWAL
+// **************************************8*********************************************************
+
+.withdrawal-tracker-badge {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    // type
+    &.status-requested {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.status-processing {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.status-approved {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.status-submitted {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.status-paid {
+        background: var(--yellow-200);
+        color: var(--yellow-800);
+    }
+
+    &.status-rejected {
         background: var(--yellow-200);
         color: var(--yellow-800);
     }

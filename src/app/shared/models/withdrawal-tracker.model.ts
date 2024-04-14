@@ -1,5 +1,6 @@
 import {MetaObject} from "@app/shared/models/meta-object.model";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {WithdrawalTrackerStatus} from "@app/shared/models/withdrawal-tracker-status.enum";
 
 export interface WithdrawalTracker extends MetaObject {
     uuid: string;
@@ -12,6 +13,7 @@ export interface WithdrawalTracker extends MetaObject {
     approvedDate: Date;
     submittedDate: Date;
     paidDate: Date;
+    trackerStatus:WithdrawalTrackerStatus;
     account: ContributorAccount;
 }
 
@@ -21,6 +23,7 @@ export interface WithdrawalTrackerResult {
 }
 
 export const initWithdrawalTracker: WithdrawalTracker = {
+    trackerStatus: undefined,
     account: undefined,
     paidDate: undefined, submittedDate: undefined,
     uuid: "",
