@@ -39,8 +39,8 @@
                         <th class="col-2 text-left">Military Id</th>
                         <th class="col-1 text-center">Service</th>
                         <th class="col-2 text-left">Name</th>
-                        <th class="col-2 text-center">Hired</th>
-                        <th class="col-2 text-center">Terminated</th>
+                        <th class="col-2 text-center">Start Service</th>
+                        <th class="col-2 text-center">End Service</th>
                         <th class="col-1 text-center">Status</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
@@ -59,10 +59,10 @@
                             {{ rowData?.name }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.hiredDate | date:'yyyy-MM-dd' }}
+                            {{ rowData?.startServiceDate | date:'yyyy-MM-dd' }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.terminatedDate | date:'yyyy-MM-dd' }}
+                            {{ rowData?.endServiceDate | date:'yyyy-MM-dd' }}
                         </td>
                         <td class="text-center">
                             <span [class]="'contributor-badge status-' + rowData?.contributorStatus.toLowerCase()">

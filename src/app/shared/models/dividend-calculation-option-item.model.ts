@@ -4,6 +4,7 @@ import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 
 export interface DividendCalculationOptionItem extends MetaObject {
     dividendAmount: number;
+    bonusAmount: number;
     averageBalance: number;
     year: BusinessYear;
     account: ContributorAccount;
@@ -16,6 +17,7 @@ export interface DividendCalculationOptionItemResult {
 }
 
 export const initDividendCalculationOptionItem: DividendCalculationOptionItem = {
+    bonusAmount: 0,
     account: undefined, averageBalance: 0, dividendAmount: 0, year: undefined
 };
 

@@ -22,8 +22,8 @@ export interface Contributor extends MetaObject {
     personalAddress2: string;
     personalAddress3: string;
     birthDate: Date | null;
-    hiredDate: Date | null;
-    terminatedDate: Date | null;
+    startServiceDate: Date | null;
+    endServiceDate: Date | null;
     contributorStatus: ContributorStatus;
     militaryService: MilitaryService;
     gender: Gender;
@@ -61,8 +61,8 @@ export const initContributor: Contributor = {
     modifiedDate: undefined,
     nricNo: "",
     birthDate: null,
-    hiredDate: null,
-    terminatedDate: null,
+    startServiceDate: null,
+    endServiceDate: null,
     militaryService: MilitaryService.TLDM,
     contributorStatus: ContributorStatus.INACTIVE,
     gender: Gender.MALE,

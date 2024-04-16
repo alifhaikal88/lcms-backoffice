@@ -26,6 +26,7 @@ export class DividendCalculationOptionEditorDialog implements OnInit, OnDestroy 
     constructor(public fb: FormBuilder) {
         this.editorForm = this.fb.group({
             dividendRate: [null, Validators.required],
+            bonusRate: [null, Validators.required],
         });
     }
 

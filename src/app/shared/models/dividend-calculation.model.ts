@@ -9,6 +9,7 @@ import {DividendCalculationOption} from "@app/shared/models/dividend-calculation
 
 export interface DividendCalculation extends FlowObject {
     totalDividendAmount: number;
+    totalBonusAmount: number;
     declaredDate: Date;
     year: BusinessYear;
     calculationStatus: DividendCalculationStatus;
@@ -69,6 +70,7 @@ export const initDividendCalculationRecordResult: DividendCalculationRecordSumma
 };
 
 export const initDividendCalculation: DividendCalculation = {
+    totalBonusAmount: 0,
     selectedOption: undefined,
     calculationStatus: undefined,
     declaredDate: undefined, totalDividendAmount: 0, year: undefined,

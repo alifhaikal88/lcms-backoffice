@@ -18,7 +18,8 @@
                         <h5 class="m-0">Contributors</h5>
                         <span class="block mt-2 md:mt-0 p-input-icon-left">
                             <i class="pi pi-search"></i>
-                            <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                            <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."
+                                   class="w-full sm:w-auto"/>
                         </span>
                     </div>
                 </ng-template>
@@ -27,8 +28,8 @@
                         <th class="col-2 text-left">Military Id</th>
                         <th class="col-1 text-center">Service</th>
                         <th class="col-2 text-left">Name</th>
-                        <th class="col-2 text-center">Hired</th>
-                        <th class="col-2 text-center">Terminated</th>
+                        <th class="col-2 text-center">Start Service</th>
+                        <th class="col-2 text-center">End Service</th>
                         <th class="col-1 text-center">Status</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
@@ -39,22 +40,23 @@
                             <lcms-clipboard-copy [textToCopy]="rowData?.militaryId"></lcms-clipboard-copy>
                         </td>
                         <td class="text-center">
-                            <span [class]="'contributor-badge military-service-' + rowData?.militaryService.toLowerCase()">
-                            {{ rowData?.militaryService | militaryServicePipe}}
+                            <span
+                                [class]="'contributor-badge military-service-' + rowData?.militaryService.toLowerCase()">
+                            {{ rowData?.militaryService | militaryServicePipe }}
                             </span>
                         </td>
                         <td class="text-left">
                             {{ rowData?.name }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.hiredDate | date:'yyyy-MM-dd' }}
+                            {{ rowData?.startServiceDate | date:'yyyy-MM-dd' }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.terminatedDate | date:'yyyy-MM-dd' }}
+                            {{ rowData?.endServiceDate | date:'yyyy-MM-dd' }}
                         </td>
                         <td class="text-center">
                             <span [class]="'contributor-badge status-' + rowData?.contributorStatus.toLowerCase()">
-                                {{ rowData?.contributorStatus | contributorStatusPipe}}
+                                {{ rowData?.contributorStatus | contributorStatusPipe }}
                             </span>
                         </td>
                         <td class="text-center">

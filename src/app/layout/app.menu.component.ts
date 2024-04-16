@@ -13,7 +13,8 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
 
     model: any[] = [];
 
-    constructor(private cdr: ChangeDetectorRef, private identityService: IdentityService) {
+    constructor(private cdr: ChangeDetectorRef,
+                private identityService: IdentityService,) {
     }
 
     ngOnInit() {
@@ -468,6 +469,7 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
         ];
     }
 
+
     checkPermission(model: any, modules: AuthorizedModule[]) {
         // model.visible = modules.some(x => x.code === model.code);
         // model.items?.forEach(item => this.checkPermission(item, modules));
@@ -482,6 +484,21 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                     this.cdr.detectChanges();
                 }
             );
+
+        // profile
+        // Fetch user details and update the model
+        this.identityService.authenticatedUser().subscribe(authUser => {
+            if (authUser && authUser.profile && authUser.profile.defaultDashboardUri) {
+                // Update the routerLink for the Dashboards menu item
+                const dashboardMenuItem = this.model.find(item => item.code === 'DSB');
+                if (dashboardMenuItem) {
+                    dashboardMenuItem.routerLink = [authUser.profile.defaultDashboardUri];
+                    this.cdr.detectChanges(); // Ensure the view updates with new data
+                }
+            }
+        });
+
+
     }
 }
 

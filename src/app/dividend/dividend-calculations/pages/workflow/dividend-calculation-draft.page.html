@@ -148,9 +148,11 @@
                     </ng-template>
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="col-2 text-left">Rate</th>
-                            <th class="col-3 text-right">Dividend Amount</th>
-                            <th class="col-3 text-center">Last Run</th>
+                            <th class="col-1 text-left">Dividend %</th>
+                            <th class="col-1 text-left">Bonus %</th>
+                            <th class="col-2 text-right">Dividend Amount</th>
+                            <th class="col-2 text-right">Bonus Amount</th>
+                            <th class="col-2 text-center">Last Run</th>
                             <th class="col-1 text-center">Selected</th>
                             <th class="col-2 text-center">Action</th>
                         </tr>
@@ -160,8 +162,14 @@
                             <td class="text-left">
                                 {{ rowData?.dividendRate | number:'1.2-2' }}
                             </td>
+                            <td class="text-left">
+                                {{ rowData?.bonusRate | number:'1.2-2' }}
+                            </td>
                             <td class="text-right">
                                 {{ rowData?.totalDividendAmount  | number:'1.2-2' }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.totalBonusAmount  | number:'1.2-2' }}
                             </td>
                             <td class="text-center">
                                 {{ rowData?.simulatedDate  | date:'yyyy-MM-dd hh:mm:ss' }}
@@ -173,7 +181,7 @@
                             <td class="text-center">
                                 <p-button pRipple
                                           class="ml-1"
-                                          [pTooltip]="'View'"
+                                          [pTooltip]="'Run'"
                                           [icon]="'pi pi-play'"
                                           (click)="runOption(rowData)">
                                 </p-button>
