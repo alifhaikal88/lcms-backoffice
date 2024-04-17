@@ -27,6 +27,7 @@ import {
 import {
     ApplicationNotificationListPage
 } from "@app/dashboard/application-notifications/pages/application-notification-list.page";
+import {MyUserProfilePage} from "@app/dashboard/users/pages/my-user-profile.page.";
 
 @NgModule({
     imports: [
@@ -40,6 +41,7 @@ import {
         ]),
     ],
     declarations: [
+        MyUserProfilePage,
         ApplicationNotificationListPage,
         DashboardPageLookup,
         DashboardPageAutocomplete,

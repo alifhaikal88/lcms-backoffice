@@ -10,6 +10,7 @@ import {
     ApplicationNotification,
     ApplicationNotificationResult
 } from "@app/shared/models/application-notification.model";
+import {UserProfile} from "@app/shared/models/user-profile.model";
 
 @Injectable()
 export class DashboardService {
@@ -26,6 +27,20 @@ export class DashboardService {
     findFrondeskDashboardMetrics(): Observable<FrontdeskDashboardMetric[]> {
         const url = `${this.ENDPOINT_API}/frontdesk-dashboard-metrics`;
         return this.http.get<FrontdeskDashboardMetric[]>(url);
+    }
+
+    // ============================================================================================
+    // USER PROFLE
+    // ============================================================================================
+
+    findMyUserProfile(): Observable<UserProfile> {
+        const url = `${this.ENDPOINT_API}/user-profiles/mine`;
+        return this.http.get<UserProfile>(url);
+    }
+
+    updateMyUserProfile(profile: UserProfile): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/user-profiles/mine`;
+        return this.http.put<ApplicationSuccess>(url, profile);
     }
 
     // ============================================================================================

@@ -11,9 +11,15 @@ import {FrontdeskDashboardPage} from "@app/dashboard/pages/frontdesk-dashboard.p
 import {
     ApplicationNotificationListPage
 } from "@app/dashboard/application-notifications/pages/application-notification-list.page";
+import {MyUserProfilePage} from "@app/dashboard/users/pages/my-user-profile.page.";
 
 @NgModule({
     imports: [RouterModule.forChild([
+        {
+            path: 'my-user-profile',
+            data: {breadcrumb: 'My Profile'},
+            component: MyUserProfilePage,
+        },
         {
             path: 'application-notifications',
             data: {breadcrumb: 'Application Notification'},

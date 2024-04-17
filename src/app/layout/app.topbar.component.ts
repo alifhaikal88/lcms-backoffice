@@ -94,6 +94,10 @@ export class AppTopbarComponent implements OnInit, AfterViewInit, OnDestroy {
         this.store.dispatch(findLatestApplicationNotificationsAction());
     }
 
+    profile() {
+        this.router.navigate(['dashboard/my-user-profile']);
+    }
+
     logout() {
         this.store.dispatch(logoutAction());
     }

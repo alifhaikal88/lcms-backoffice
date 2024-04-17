@@ -9,6 +9,8 @@ import {
 import {
     applicationNotificationReducer
 } from "@app/dashboard/application-notifications/store/application-notification.reducer";
+import {UserState} from "@app/dashboard/users/store/user.state";
+import {userReducer} from "@app/dashboard/users/store/user.reducer";
 
 export const FEATURE_NAME = 'dashboard';
 export const selectDashboardModuleState = createFeatureSelector<DashboardModuleState>(
@@ -18,11 +20,13 @@ export const selectDashboardModuleState = createFeatureSelector<DashboardModuleS
 export interface DashboardModuleState {
     dashboardPageState: DashboardPageState;
     applicationNotificationState: ApplicationNotificationState;
+    userState: UserState;
 }
 
 export const reducers: ActionReducerMap<DashboardModuleState> = {
     dashboardPageState: dashboardPageReducer,
     applicationNotificationState: applicationNotificationReducer,
+    userState: userReducer,
 };
 
 export interface State extends AppState {
