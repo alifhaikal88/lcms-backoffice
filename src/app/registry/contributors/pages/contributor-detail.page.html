@@ -38,6 +38,26 @@
                     <p>{{ contributor?.name }}</p>
                 </div>
                 <div class="field col-4">
+                    <label class="text-gray-500">NRIC</label>
+                    <p>{{ contributor?.nricNo }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">BirthDate</label>
+                    <p>{{ contributor?.birthDate | date:'yyyy-mm-dd' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Start Service</label>
+                    <p>{{ contributor?.startServiceDate | date:'yyyy-mm-dd' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">End Service</label>
+                    <p>{{ contributor?.endServiceDate | date:'yyyy-mm-dd' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Current Military Id</label>
+                    <p>{{ contributor?.militaryId }}</p>
+                </div>
+                <div class="field col-4">
                     <label class="text-gray-500">Service</label>
                     <p>{{ contributor?.militaryService | militaryServicePipe }}</p>
                 </div>
@@ -95,7 +115,9 @@
                                 {{ rowData?.rankCode?.description }}
                             </td>
                             <td class="text-center">
-                                {{ rowData?.accountStatus }}
+                                <span [class]="'contributor-account-badge status-' + rowData?.accountStatus.toLowerCase()">
+                                    {{ rowData?.accountStatus}}
+                                </span>
                             </td>
                             <td class="text-center">
                                 <p-button pRipple
@@ -235,29 +257,47 @@
 
             </p-tabPanel>
             <p-tabPanel header="Beneficiaries"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
-            <p-tabPanel header="Extra 1"></p-tabPanel>
+            <p-tabPanel header="Additional Infos">
+                <div class="formgrid grid">
+                    <div class="field col-4">
+                        <label class="text-gray-500">Name</label>
+                        <p>{{ contributor?.name }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">NRIC</label>
+                        <p>{{ contributor?.nricNo }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">BirthDate</label>
+                        <p>{{ contributor?.birthDate | date:'yyyy-mm-dd' }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Start Service</label>
+                        <p>{{ contributor?.startServiceDate | date:'yyyy-mm-dd' }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">End Service</label>
+                        <p>{{ contributor?.endServiceDate | date:'yyyy-mm-dd' }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Current Military Id</label>
+                        <p>{{ contributor?.militaryId }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Service</label>
+                        <p>{{ contributor?.militaryService | militaryServicePipe }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Gender</label>
+                        <p>{{ contributor?.gender | genderPipe }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Religion</label>
+                        <p>{{ contributor?.religion | religionPipe }}</p>
+                    </div>
+                </div>
+
+            </p-tabPanel>
         </p-tabView>
     </div>
 </div>

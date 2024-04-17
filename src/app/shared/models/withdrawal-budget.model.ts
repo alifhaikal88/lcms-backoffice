@@ -7,6 +7,8 @@ export interface WithdrawalBudget extends MetaObject {
     budgetDate: Date;
     budgetedAmount: number;
     accumulatedAmount: number;
+    balanceAmount: number;
+    thresholdAmount: number;
 }
 
 export interface WithdrawalBudgetResult {
@@ -16,6 +18,8 @@ export interface WithdrawalBudgetResult {
 }
 
 export const initWithdrawalBudget: WithdrawalBudget = {
+    balanceAmount: 0,
+    thresholdAmount: 0,
     uuid: "",
     accumulatedAmount: 0, budgetDate: undefined, budgetedAmount: 0, code: "", description: ""
 };

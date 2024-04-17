@@ -1,7 +1,7 @@
 <div class="p-grid">
     <div class="col-12">
         <div class="p-card px-3 py-3">
-            <p-table #dt
+            <p-table
                      dataKey="id"
                      [value]="(withdrawalBudgets$|async) || []"
                      [totalRecords]="(withdrawalBudgets$|async)?.length || 0"
@@ -14,19 +14,21 @@
                      [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
                 <ng-template pTemplate="caption">
                     <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
-                        <h5 class="m-0">Business Year</h5>
+                        <h5 class="m-0">Withdrawal Budget</h5>
                         <span class="block mt-2 md:mt-0 p-input-icon-left">
                             <i class="pi pi-search"></i>
-                            <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                            <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."
+                                   class="w-full sm:w-auto"/>
                         </span>
                     </div>
                 </ng-template>
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="col-2 text-left">Code</th>
-                        <th class="col-4 text-left">Description</th>
-                        <th class="col-2 text-left">Budgeted Amount</th>
-                        <th class="col-2 text-left">Accumulated Amount</th>
+                        <th class="col-2 text-right">Budgeted Amount</th>
+                        <th class="col-2 text-right">Accumulated Amount</th>
+                        <th class="col-2 text-right">Balance Amount</th>
+                        <th class="col-2 text-right">Threshold Amount</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
                 </ng-template>
@@ -35,14 +37,17 @@
                         <td class="text-left">
                             {{ rowData?.code }}
                         </td>
-                        <td class="text-left">
-                            {{ rowData?.description }}
+                        <td class="text-right">
+                            {{ rowData?.budgetedAmount | number: '1.1-2' }}
                         </td>
                         <td class="text-right">
-                            {{ rowData?.budgetedAmount }}
+                            {{ rowData?.accumulatedAmount  | number: '1.1-2' }}
                         </td>
                         <td class="text-right">
-                            {{ rowData?.accumulatedAmount }}
+                            {{ rowData?.balanceAmount  | number: '1.1-2' }}
+                        </td>
+                        <td class="text-right">
+                            {{ rowData?.thresholdAmount | number: '1.1-2' }}
                         </td>
                         <td class="text-center">
                             <p-button (click)="view(rowData)"

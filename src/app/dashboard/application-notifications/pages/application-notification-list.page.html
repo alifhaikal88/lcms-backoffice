@@ -39,12 +39,12 @@
                             <i *ngIf="!rowData?.read" class="pi pi-times"></i>
                         </td>
                         <td class="text-center">
-<!--                            <p-button (click)="onDelete(rowData)"-->
-<!--                                      [icon]="'pi pi-trash'"-->
-<!--                                      [pTooltip]="'Delete'"-->
-<!--                                      class="ml-1"-->
-<!--                                      pRipple>-->
-<!--                            </p-button>-->
+                            <p-button (click)="onDismiss(rowData)"
+                                      [icon]="'pi pi-check-circle'"
+                                      [pTooltip]="'Dismiss'"
+                                      class="ml-1"
+                                      pRipple>
+                            </p-button>
                         </td>
                     </tr>
                 </ng-template>

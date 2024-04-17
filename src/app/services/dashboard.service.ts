@@ -78,6 +78,11 @@ export class DashboardService {
         return this.http.post<ApplicationSuccess>(url, null);
     }
 
+    dismissApplicationNotification(notification: ApplicationNotification): Observable<ApplicationSuccess> {
+        const url = encodeURI(`${this.ENDPOINT_API}/application-notifications/${notification.uuid}/dismiss`);
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
     findPagedApplicationNotifications(filter: string, page: number): Observable<ApplicationNotificationResult> {
         const url = encodeURI(`${this.ENDPOINT_API}/application-notifications?filter=${filter}&page=${page}`);
         return this.http.get<ApplicationNotificationResult>(url);

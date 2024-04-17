@@ -15,6 +15,9 @@ export const FIND_LATEST_APPLICATION_NOTIFICATIONS_ERROR = '[ApplicationNotifica
 export const DISMISS_LATEST_APPLICATION_NOTIFICATIONS = '[ApplicationNotification] Dismiss Latest Application Notifications';
 export const DISMISS_LATEST_APPLICATION_NOTIFICATIONS_SUCCESS = '[ApplicationNotification] Dismiss Latest Application Notifications Success';
 export const DISMISS_LATEST_APPLICATION_NOTIFICATIONS_ERROR = '[ApplicationNotification] Dismiss Latest Application Notifications Error';
+export const DISMISS_APPLICATION_NOTIFICATION = '[ApplicationNotification] Dismiss Application Notification';
+export const DISMISS_APPLICATION_NOTIFICATION_SUCCESS = '[ApplicationNotification] Dismiss Application Notification Success';
+export const DISMISS_APPLICATION_NOTIFICATION_ERROR = '[ApplicationNotification] Dismiss Application Notification Error';
 
 
 export const findPagedApplicationNotificationsAction = createAction(
@@ -38,6 +41,7 @@ export const findLatestApplicationNotificationsSuccessAction = createAction(
 export const findLatestApplicationNotificationsErrorAction = createAction(
     FIND_LATEST_APPLICATION_NOTIFICATIONS_ERROR,
     props<ApplicationError>());
+
 export const dismissLatestApplicationNotificationsAction = createAction(
     DISMISS_LATEST_APPLICATION_NOTIFICATIONS);
 
@@ -47,5 +51,17 @@ export const dismissLatestApplicationNotificationsSuccessAction = createAction(
 
 export const dismissLatestApplicationNotificationsErrorAction = createAction(
     DISMISS_LATEST_APPLICATION_NOTIFICATIONS_ERROR,
+    props<ApplicationError>());
+
+export const dismissApplicationNotificationAction = createAction(
+    DISMISS_APPLICATION_NOTIFICATION,
+    props<ApplicationNotification>());
+
+export const dismissApplicationNotificationSuccessAction = createAction(
+    DISMISS_APPLICATION_NOTIFICATION_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const dismissApplicationNotificationErrorAction = createAction(
+    DISMISS_APPLICATION_NOTIFICATION_ERROR,
     props<ApplicationError>());
 

@@ -259,42 +259,52 @@ import {
     imports: [RouterModule.forChild([
         {
             path: 'eligibility-codes',
+            data: {breadcrumb: 'Eligibility Codes'},
             component: EligibilityCodeListPage,
         },
         {
             path: 'eos-codes',
+            data: {breadcrumb: 'EOS Codes'},
             component: EosCodeListPage,
         },
         {
             path: 'escalation-codes',
+            data: {breadcrumb: 'Escalation Codes'},
             component: EscalationCodeListPage,
         },
         {
             path: 'university-codes',
+            data: {breadcrumb: 'University Codes'},
             component: UniversityCodeListPage,
         },
         {
             path: 'withdrawal-configurations',
+            data: {breadcrumb: 'Withdrawal Configs'},
             component: WithdrawalConfigurationListPage,
         },
         {
             path: 'withdrawal-escalation-configurations',
+            data: {breadcrumb: 'Withdrawal Escalation Configs'},
             component: WithdrawalEscalationConfigurationListPage,
         },
         {
             path: 'programs',
+            data: {breadcrumb: 'Programs'},
             component: ProgramListPage,
         },
         {
             path: 'withdrawal-checklists',
+            data: {breadcrumb: 'Withdrawal Checklist'},
             component: WithdrawalChecklistListPage,
         },
         {
             path: 'withdrawal-budgets',
+            data: {breadcrumb: 'Withdrawal Budgets'},
             component: WithdrawalBudgetListPage,
         },
         {
             path: 'withdrawal-budgets/:uuid',
+            data: {breadcrumb: 'Withdrawal Budget'},
             component: WithdrawalBudgetDetailPage,
         },
         {

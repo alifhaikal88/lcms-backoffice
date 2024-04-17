@@ -13,6 +13,7 @@ import {
     selectApplicationNotificationResult
 } from "@app/dashboard/application-notifications/store/application-notification.selector";
 import {
+    dismissApplicationNotificationAction,
     findPagedApplicationNotificationsAction
 } from "@app/dashboard/application-notifications/store/application-notification.action";
 
@@ -23,7 +24,6 @@ import {
 export class ApplicationNotificationListPage implements OnInit {
     applicationNotifications$: Observable<ApplicationNotificationResult>;
     selected!: ApplicationNotification;
-    display: boolean = false;
     searchForm: FormGroup;
 
     constructor(
@@ -63,11 +63,7 @@ export class ApplicationNotificationListPage implements OnInit {
         }));
     }
 
-    show(): void {
-        this.display = true;
-    }
-
-    hide(): void {
-        this.display = false;
+    onDismiss(notification: ApplicationNotification) {
+        this.store.dispatch(dismissApplicationNotificationAction(notification));
     }
 }

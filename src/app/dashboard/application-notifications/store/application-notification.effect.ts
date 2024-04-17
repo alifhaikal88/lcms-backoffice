@@ -1,12 +1,14 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {catchError, map, mergeMap, switchMap} from 'rxjs/operators';
+import {catchError, concatMap, map, mergeMap, switchMap} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {of} from 'rxjs';
-import {toastErrorAction, toastSuccessAction} from '@app/shared/store/toast.action';
 import {Router} from "@angular/router";
 import {DashboardService} from "@app/services/dashboard.service";
 import {
+    dismissApplicationNotificationAction,
+    dismissApplicationNotificationErrorAction,
+    dismissApplicationNotificationSuccessAction,
     dismissLatestApplicationNotificationsAction,
     dismissLatestApplicationNotificationsErrorAction,
     dismissLatestApplicationNotificationsSuccessAction,
@@ -50,6 +52,7 @@ export class ApplicationNotificationEffects {
             )
         )
     );
+
     dismissLatestApplicationNotification$ = createEffect(() =>
         this.action$.pipe(
             ofType(dismissLatestApplicationNotificationsAction),
@@ -57,6 +60,21 @@ export class ApplicationNotificationEffects {
                 .pipe(
                     map((success) => dismissLatestApplicationNotificationsSuccessAction(success)),
                     catchError(error => of(dismissLatestApplicationNotificationsErrorAction(error)))
+                )
+            )
+        )
+    );
+
+    dismissApplicationNotification$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(dismissApplicationNotificationAction),
+            switchMap(notification => this.dashboardService.dismissApplicationNotification(notification)
+                .pipe(
+                    concatMap((success) => [
+                        dismissApplicationNotificationSuccessAction(success),
+                        findPagedApplicationNotificationsAction({filter: '', page: 1}) // todo
+                    ]),
+                    catchError(error => of(dismissApplicationNotificationErrorAction(error)))
                 )
             )
         )
