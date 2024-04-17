@@ -15,9 +15,8 @@ import {
     findPagedContributorsAction,
     findPagedContributorsErrorAction,
     findPagedContributorsSuccessAction,
-    lookupContributionRevisionTrackerByContributionRevisionNoAction,
-    lookupContributionRevisionTrackerByContributionRevisionNoErrorAction,
-    lookupContributionRevisionTrackerByContributionRevisionNoSuccessAction,
+    lookupContributionRevisionTrackerByRevisionNoAction, lookupContributionRevisionTrackerByRevisionNoErrorAction,
+    lookupContributionRevisionTrackerByRevisionNoSuccessAction,
     lookupContributionRevisionTrackersByMilitaryIdAction,
     lookupContributionRevisionTrackersByMilitaryIdErrorAction,
     lookupContributionRevisionTrackersByMilitaryIdSuccessAction
@@ -86,14 +85,14 @@ export class RegistryEffects {
     // tracker
 
     // contribution revision tracker
-    lookupContributionRevisionByContributionRevisionNo$ = createEffect(() =>
+    lookupContributionRevisionByRevisionNo$ = createEffect(() =>
         this.action$.pipe(
-            ofType(lookupContributionRevisionTrackerByContributionRevisionNoAction),
-            switchMap(action => this.frontdeskService.lookupContributionRevisionTrackerByContributionRevisionNo(action.revisionNo)
+            ofType(lookupContributionRevisionTrackerByRevisionNoAction),
+            switchMap(action => this.frontdeskService.lookupContributionRevisionTrackerByRevisionNo(action.revisionNo)
                 .pipe(
-                    map(result => lookupContributionRevisionTrackerByContributionRevisionNoSuccessAction(result)),
+                    map(result => lookupContributionRevisionTrackerByRevisionNoSuccessAction(result)),
                     catchError(err => of(
-                        lookupContributionRevisionTrackerByContributionRevisionNoErrorAction(err),
+                        lookupContributionRevisionTrackerByRevisionNoErrorAction(err),
                         toastErrorAction({
                             payload: {
                                 life: 5000,

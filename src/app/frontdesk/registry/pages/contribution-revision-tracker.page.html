@@ -2,47 +2,31 @@
     <div class="col-12">
         <div class="p-card px-3 py-3">
             <div class="steps-content px-3 py-3">
-                <form [formGroup]="withdrawalForm">
+                <form [formGroup]="revisionForm">
                     <div class="field grid">
-                        <label for="withdrawalNo" class="col-6 mb-2 md:col-2 md:mb-0">Withdrawal No</label>
+                        <label for="revisionNo" class="col-6 mb-2 md:col-2 md:mb-0">Revision No</label>
                         <div class="col-6 md:col-10">
                             <input autofocus
-                                   formControlName="withdrawalNo"
-                                   id="withdrawalNo" pInputText
+                                   formControlName="revisionNo"
+                                   id="revisionNo" pInputText
                                    type="text"/>
                         </div>
                     </div>
                 </form>
-                <button type="submit" pButton label="Search" (click)="searchWithdrawal()"></button>
+                <button type="submit" pButton label="Search" (click)="searchContributionRevision()"></button>
             </div>
-            <ng-container *ngIf="withdrawalTracker.uuid">
+            <ng-container *ngIf="contributionRevisionTracker.uuid">
                 <div>
                     <p-divider/>
                     <h5>Result</h5>
                     <div class="formgrid grid">
                         <div class="field col-4">
-                            <label class="text-gray-500">Withdrawal No</label>
-                            <p>{{ withdrawalTracker?.withdrawalNo }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Withdrawal No</label>
-                            <p>{{ withdrawalTracker?.withdrawalNo }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Voucher No</label>
-                            <p>{{ withdrawalTracker?.voucherNo }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Batch No</label>
-                            <p>{{ withdrawalTracker?.batchNo }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Disbursement No</label>
-                            <p>{{ withdrawalTracker?.disbursementNo }}</p>
+                            <label class="text-gray-500">Revision No</label>
+                            <p>{{ contributionRevisionTracker?.revisionNo }}</p>
                         </div>
                     </div>
 
-                    <p-timeline [value]="withdrawalEvents">
+                    <p-timeline [value]="contributionRevisionEvents">
                         <ng-template pTemplate="content" let-event>
                             <small class="p-text-secondary">{{ event.date | date:'yyyy-MM-dd hh:mm:ss' }}</small>
                         </ng-template>
@@ -59,7 +43,7 @@
     <div class="col-12">
         <div class="p-card px-3 py-3">
             <div class="steps-content px-3 py-3">
-                <form [formGroup]="withdrawalsForm">
+                <form [formGroup]="contributorForm">
                     <div class="field grid">
                         <label for="militaryId" class="col-6 mb-2 md:col-2 md:mb-0">Military Id</label>
                         <div class="col-6 md:col-10">
@@ -70,12 +54,12 @@
                         </div>
                     </div>
                 </form>
-                <button type="submit" pButton label="Search" (click)="searchWithdrawals()"></button>
+                <button type="submit" pButton label="Search" (click)="searchContributionRevisions()"></button>
             </div>
 
-            <ng-container *ngIf="(withdrawalTrackers$|async).length > 0">
+            <ng-container *ngIf="(contributionRevisionTrackers$|async).length > 0">
                 <div>
-                    {{ withdrawalTrackers$|async|json }}
+                    {{ contributionRevisionTrackers$|async|json }}
                 </div>
             </ng-container>
 

@@ -40,7 +40,7 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         label: 'Revision Trackers',
                         icon: 'pi pi-fw pi-list',
                         code: 'FDK:FDK_CL',
-                        routerLink: ['/frontdesk/contributor-revision-trackers']
+                        routerLink: ['/frontdesk/contribution-revision-trackers']
                     },
                     {
                         label: 'Withdrawal Trackers',

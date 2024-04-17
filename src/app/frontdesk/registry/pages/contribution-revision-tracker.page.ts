@@ -5,53 +5,53 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ConfirmationService} from 'primeng/api';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Observable} from "rxjs";
-import {WithdrawalTracker} from "@app/shared/models/withdrawal-tracker.model";
-import {selectWithdrawalTracker, selectWithdrawalTrackers} from "@app/frontdesk/withdrawals/store/withdrawal.selector";
-import {
-    lookupWithdrawalTrackerByWithdrawalNoAction,
-    lookupWithdrawalTrackersByMilitaryIdAction
-} from "@app/frontdesk/withdrawals/store/withdrawal.action";
 import {filter} from "rxjs/operators";
+import {ContributionRevisionTracker} from "@app/shared/models/contribution-revision-tracker.model";
+import {
+    selectContributionRevisionTracker,
+    selectContributionRevisionTrackers
+} from "@app/frontdesk/registry/store/registry.selector";
+import {
+    lookupContributionRevisionTrackerByRevisionNoAction,
+    lookupContributionRevisionTrackersByMilitaryIdAction
+} from "@app/frontdesk/registry/store/registry.action";
 
 @UntilDestroy()
 @Component({
-    selector: 'lcms-withdrawal-tracker-page',
+    selector: 'lcms-contribution-revision-tracker-page',
     templateUrl: './contribution-revision-tracker.page.html',
 })
 export class ContributionRevisionTrackerPage implements OnInit, OnDestroy {
-    withdrawalForm: FormGroup;
-    withdrawalsForm: FormGroup;
-    withdrawalTracker$: Observable<WithdrawalTracker>;
-    withdrawalTracker: WithdrawalTracker;
-    withdrawalTrackers$: Observable<WithdrawalTracker[]>;
-    withdrawalEvents = [];
+    revisionForm: FormGroup;
+    contributorForm: FormGroup;
+    contributionRevisionTracker$: Observable<ContributionRevisionTracker>;
+    contributionRevisionTracker: ContributionRevisionTracker;
+    contributionRevisionTrackers$: Observable<ContributionRevisionTracker[]>;
+    contributionRevisionEvents = [];
 
     constructor(
         private store: Store<any>,
         public route: ActivatedRoute,
         public router: Router,
-        private fb: FormBuilder,
-        private confirmationService: ConfirmationService) {
-        this.withdrawalTracker$ = this.store.select(selectWithdrawalTracker);
-        this.withdrawalTrackers$ = this.store.select(selectWithdrawalTrackers);
-        this.withdrawalForm = this.fb.group({
-            withdrawalNo: [null, Validators.required],
+        private fb: FormBuilder) {
+        this.contributionRevisionTracker$ = this.store.select(selectContributionRevisionTracker);
+        this.contributionRevisionTrackers$ = this.store.select(selectContributionRevisionTrackers);
+        this.revisionForm = this.fb.group({
+            revisionNo: [null, Validators.required],
         });
-        this.withdrawalsForm = this.fb.group({
+        this.contributorForm = this.fb.group({
             militaryId: [null, Validators.required],
         });
 
-        this.withdrawalTracker$.pipe(
+        this.contributionRevisionTracker$.pipe(
             untilDestroyed(this),
             filter(tracker => tracker.uuid != null))
             .subscribe(tracker => {
-                this.withdrawalTracker = tracker;
-                this.withdrawalEvents = [
-                    {state: 'Requested', date: this.withdrawalTracker.requestedDate},
-                    {state: 'Processing', date: this.withdrawalTracker.processingDate},
-                    {state: 'Approved', date: this.withdrawalTracker.approvedDate},
-                    {state: 'Submitted', date: this.withdrawalTracker.submittedDate},
-                    {state: 'Paid', date: this.withdrawalTracker.paidDate},
+                this.contributionRevisionTracker = tracker;
+                this.contributionRevisionEvents = [
+                    {state: 'Requested', date: this.contributionRevisionTracker.requestedDate},
+                    {state: 'Processing', date: this.contributionRevisionTracker.processingDate},
+                    {state: 'Approved', date: this.contributionRevisionTracker.approvedDate},
                 ]
             });
 
@@ -60,15 +60,15 @@ export class ContributionRevisionTrackerPage implements OnInit, OnDestroy {
     ngOnInit(): void {
     }
 
-    searchWithdrawal() {
-        if (this.withdrawalForm.valid) {
-            this.store.dispatch(lookupWithdrawalTrackerByWithdrawalNoAction({withdrawalNo: this.withdrawalForm.controls['withdrawalNo'].value}));
+    searchContributionRevision() {
+        if (this.revisionForm.valid) {
+            this.store.dispatch(lookupContributionRevisionTrackerByRevisionNoAction({revisionNo: this.revisionForm.controls['revisionNo'].value}));
         }
     }
 
-    searchWithdrawals() {
-        if (this.withdrawalsForm.valid) {
-            this.store.dispatch(lookupWithdrawalTrackersByMilitaryIdAction({militaryId: this.withdrawalsForm.controls['militaryId'].value}));
+    searchContributionRevisions() {
+        if (this.contributorForm.valid) {
+            this.store.dispatch(lookupContributionRevisionTrackersByMilitaryIdAction({militaryId: this.contributorForm.controls['militaryId'].value}));
         }
     }
 

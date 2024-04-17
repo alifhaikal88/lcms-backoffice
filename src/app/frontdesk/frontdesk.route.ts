@@ -6,6 +6,7 @@ import {ContributorListPage} from "@app/frontdesk/registry/pages/contributor-lis
 import {ProgramWithdrawalStepPage} from "@app/frontdesk/withdrawals/pages/program-withdrawal.step.page";
 import {ProgramWithdrawalTaskPage} from "@app/frontdesk/withdrawals/pages/program-withdrawal-task.page";
 import {WithdrawalTrackerPage} from "@app/frontdesk/withdrawals/pages/withdrawal-tracker.page";
+import {ContributionRevisionTrackerPage} from "@app/frontdesk/registry/pages/contribution-revision-tracker.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -20,6 +21,10 @@ import {WithdrawalTrackerPage} from "@app/frontdesk/withdrawals/pages/withdrawal
         {
             path: 'contributor-accounts/:uuid',
             component: ContributorAccountDetailPage,
+        },
+        {
+            path: 'contribution-revision-trackers',
+            component: ContributionRevisionTrackerPage,
         },
         {
             path: 'program-withdrawal-step',

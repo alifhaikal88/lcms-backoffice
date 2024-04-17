@@ -25,9 +25,9 @@ export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_SUCCESS = '[Registry] Find Contrib
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_ERROR = '[Registry] Find Contributor Account By Code Error';
 
 // tracker
-export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_CONTRIBUTION_REVISION_NO = '[ContributionRevision]Lookup ContributionRevision Tracker';
-export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_CONTRIBUTION_REVISION_NO_SUCCESS = '[ContributionRevision]Lookup ContributionRevision Tracker Success';
-export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_CONTRIBUTION_REVISION_NO_ERROR = '[ContributionRevision]Lookup ContributionRevision Tracker Error';
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_REVISION_NO = '[ContributionRevision]Lookup ContributionRevision Tracker';
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_REVISION_NO_SUCCESS = '[ContributionRevision]Lookup ContributionRevision Tracker Success';
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_REVISION_NO_ERROR = '[ContributionRevision]Lookup ContributionRevision Tracker Error';
 
 export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID = '[ContributionRevision]Lookup ContributionRevision Trackers bY military id';
 export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID_SUCCESS = '[ContributionRevision]Lookup ContributionRevision Trackers bY military idSuccess';
@@ -105,17 +105,17 @@ export const findContributorAccountByUuidErrorAction = createAction(
 
 // tracker
 
-export const lookupContributionRevisionTrackerByContributionRevisionNoAction = createAction(
-    LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_CONTRIBUTION_REVISION_NO,
+export const lookupContributionRevisionTrackerByRevisionNoAction = createAction(
+    LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_REVISION_NO,
     props<{ revisionNo: string }>());
 
 
-export const lookupContributionRevisionTrackerByContributionRevisionNoSuccessAction = createAction(
-    LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_CONTRIBUTION_REVISION_NO_SUCCESS,
+export const lookupContributionRevisionTrackerByRevisionNoSuccessAction = createAction(
+    LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_REVISION_NO_SUCCESS,
     props<ContributionRevisionTracker>());
 
-export const lookupContributionRevisionTrackerByContributionRevisionNoErrorAction = createAction(
-    LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_CONTRIBUTION_REVISION_NO_ERROR,
+export const lookupContributionRevisionTrackerByRevisionNoErrorAction = createAction(
+    LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_REVISION_NO_ERROR,
     props<ApplicationError>());
 
 export const lookupContributionRevisionTrackersByMilitaryIdAction = createAction(

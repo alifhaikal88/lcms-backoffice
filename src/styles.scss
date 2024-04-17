@@ -47,7 +47,7 @@ $gutter: 1rem; //for primeflex grid system
 
 .lcms-button-workflow {
     background-color: $lcms-dark-blue;
-    color: white; // assuming you want white text, adjust as needed
+    color: $lcms-light-blue-100;
 }
 
 .lcms-button-back {

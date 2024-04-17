@@ -34,7 +34,6 @@ export class ContributorListPage implements OnInit {
     }
 
     ngOnInit(): void {
-        console.log('right here');
         this.menuItems = [
             {label: 'Remove', icon: 'pi pi-fw pi-ban', command: () => this.doSomething()},
             {label: 'Delete', icon: 'pi pi-fw pi-trash', command: () => this.doSomething()},

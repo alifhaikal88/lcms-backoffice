@@ -57,7 +57,7 @@ export class FrontdeskService {
     //  CONTRIBUTION REVISION TRACKER
     // =================================================================================================================
 
-    lookupContributionRevisionTrackerByContributionRevisionNo(contributionRevisionNo: string): Observable<ContributionRevisionTracker> {
+    lookupContributionRevisionTrackerByRevisionNo(contributionRevisionNo: string): Observable<ContributionRevisionTracker> {
         const url = `${this.ENDPOINT_API}/contribution-revision-trackers/lookup-by-revision-no?revisionNo=${contributionRevisionNo}`;
         return this.http.get<ContributionRevisionTracker>(url);
     }
