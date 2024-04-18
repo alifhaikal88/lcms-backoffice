@@ -516,6 +516,12 @@ import {
     DisabilityWithdrawalEditorDialog
 } from "@app/withdrawal/disability-withdrawals/components/disability-withdrawal-editor.dialog";
 import {HajjWithdrawalReportPage} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-report.page";
+import {
+    RetirementRegulationEditorDialog
+} from "@app/withdrawal/retirement-regulations/components/retirement-regulation-editor.dialog";
+import {
+    RetirementRegulationListPage
+} from "@app/withdrawal/retirement-regulations/pages/retirement-regulation-list.page";
 
 @NgModule({
     imports: [
@@ -569,6 +575,9 @@ import {HajjWithdrawalReportPage} from "@app/withdrawal/hajj-withdrawals/pages/i
         // eligibility code
         EligibilityCodeEditorDialog,
         EligibilityCodeListPage,
+        // retirement regulation
+        RetirementRegulationEditorDialog,
+        RetirementRegulationListPage,
         // eos code
         EosCodeAutocomplete,
         EosCodeEditorDialog,

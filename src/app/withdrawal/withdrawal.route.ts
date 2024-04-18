@@ -255,6 +255,9 @@ import {
     DisabilityWithdrawalTaskDetailPage
 } from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-task-detail.page";
 import {HajjWithdrawalReportPage} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-report.page";
+import {
+    RetirementRegulationListPage
+} from "@app/withdrawal/retirement-regulations/pages/retirement-regulation-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -262,6 +265,11 @@ import {HajjWithdrawalReportPage} from "@app/withdrawal/hajj-withdrawals/pages/i
             path: 'eligibility-codes',
             data: {breadcrumb: 'Eligibility Codes'},
             component: EligibilityCodeListPage,
+        },
+        {
+            path: 'retirement-regulations',
+            data: {breadcrumb: 'Retirement Regulation'},
+            component: RetirementRegulationListPage,
         },
         {
             path: 'eos-codes',

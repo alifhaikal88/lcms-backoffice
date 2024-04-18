@@ -138,6 +138,7 @@ import {PaymentMethod} from "@app/shared/models/payment-method.enum";
 import {VoucherType} from "@app/shared/models/voucher-type.enum";
 import {Voucher} from "@app/shared/models/voucher.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
+import {RetirementRegulation, RetirementRegulationResult} from "@app/shared/models/retirement-regulation.model";
 
 @Injectable()
 export class WithdrawalService {
@@ -183,6 +184,45 @@ export class WithdrawalService {
 
     removeEligibilityCode(eligibilityCode: EligibilityCode): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/eligibility-codes/${eligibilityCode.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // ============================================================================================
+    // ELIGIBILITY CODE
+    // ============================================================================================
+
+    findPagedRetirementRegulations(filter: string, page: number): Observable<RetirementRegulationResult> {
+        const url = `${this.ENDPOINT_API}/retirement-regulations?filter=${filter}&page=${page}`;
+        return this.http.get<RetirementRegulationResult>(url);
+    }
+
+    findRetirementRegulationById(id: number): Observable<RetirementRegulation> {
+        const url = `${this.ENDPOINT_API}/retirement-regulations/${id}`;
+        return this.http.get<RetirementRegulation>(url);
+    }
+
+    findRetirementRegulationByCode(code: string): Observable<RetirementRegulation> {
+        const url = `${this.ENDPOINT_API}/retirement-regulations/${code}`;
+        return this.http.get<RetirementRegulation>(url);
+    }
+
+    lookupRetirementRegulations(filter: string): Observable<RetirementRegulation[]> {
+        const url = `${this.ENDPOINT_API}/retirement-regulations/lookup?filter=${filter}`;
+        return this.http.get<RetirementRegulation[]>(url);
+    }
+
+    saveRetirementRegulation(retirementRegulation: RetirementRegulation): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/retirement-regulations`;
+        return this.http.post<ApplicationSuccess>(url, retirementRegulation);
+    }
+
+    updateRetirementRegulation(retirementRegulation: RetirementRegulation): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/retirement-regulations/${retirementRegulation.id}`;
+        return this.http.put<ApplicationSuccess>(url, retirementRegulation);
+    }
+
+    removeRetirementRegulation(retirementRegulation: RetirementRegulation): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/retirement-regulations/${retirementRegulation.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 
