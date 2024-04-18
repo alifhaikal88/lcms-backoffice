@@ -1,4 +1,6 @@
 import {MetaObject} from 'src/app/shared/models/meta-object.model';
+import {StateCode} from "@app/shared/models/state-code.model";
+import {Relation} from "@app/shared/models/relation.enum";
 
 export interface ContributorBeneficiary extends MetaObject {
     name: string;
@@ -9,6 +11,9 @@ export interface ContributorBeneficiary extends MetaObject {
     address1: string;
     address2: string;
     address3: string;
+    postcode: string;
+    stateCode: StateCode;
+    relatin: Relation;
 }
 
 export interface ContributorBeneficiaryResult {
@@ -20,6 +25,8 @@ export interface ContributorBeneficiaryResult {
 export const initContributorBeneficiaries: ContributorBeneficiary[] = [];
 
 export const initContributorBeneficiary: ContributorBeneficiary = {
+    relatin: undefined,
+    postcode: "", stateCode: undefined,
     address1: "",
     address2: "",
     address3: "",

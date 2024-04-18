@@ -123,6 +123,7 @@ import {NavigateLinkComponent} from "@app/shared/components/navigate-link.compon
 import {LoaderComponent} from "@app/shared/components/loader.component";
 import {PartnerPaymentTypePipe} from "@app/shared/pipes/partner-payment-type.pipe";
 import {ContributorAccountTypePipe} from "@app/shared/pipes/contributor-account-type.pipe";
+import {MilitaryForcePipe} from "@app/shared/pipes/military-force.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -232,6 +233,7 @@ const CUSTOM_PIPES: Pipe[] = [
     NationalityPipe,
     PaymentMethodPipe,
     ContributorStatusPipe,
+    MilitaryForcePipe,
     MilitaryServicePipe,
     ContributorAccountStatusPipe,
     ContributorAccountTypePipe,

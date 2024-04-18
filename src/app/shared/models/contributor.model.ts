@@ -4,6 +4,8 @@ import {Religion} from "@app/shared/models/religion.enum";
 import {Gender} from "@app/shared/models/gender.enum";
 import {MilitaryService} from "@app/shared/models/military-service.enum";
 import {MilitaryForce} from "@app/shared/models/military-force.enum";
+import {Race} from "@app/shared/models/race.enum";
+import {Marital} from "@app/shared/models/marital.enum";
 
 export interface Contributor extends MetaObject {
     uuid: string;
@@ -29,6 +31,8 @@ export interface Contributor extends MetaObject {
     militaryForce: MilitaryForce;
     militaryService: MilitaryService;
     gender: Gender;
+    marital: Marital;
+    race: Race;
     religion: Religion;
 }
 
@@ -41,6 +45,8 @@ export interface ContributorResult {
 export const initContributors: Contributor[] = [];
 
 export const initContributor: Contributor = {
+    marital: undefined,
+    race: undefined,
     militaryForce: undefined,
     officialAddress1: "",
     officialAddress2: "",
