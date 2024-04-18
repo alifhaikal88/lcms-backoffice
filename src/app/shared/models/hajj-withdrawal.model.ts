@@ -35,6 +35,8 @@ export interface HajjWithdrawalRecordSummaryResult {
 }
 
 export interface HajjWithdrawalTaskSummary extends Task {
+    militaryId: string;
+    name: string;
     verifiedDate: Date;
     document: HajjWithdrawal;
 }
@@ -82,6 +84,7 @@ export const initHajjWithdrawal: HajjWithdrawal = {
 export const initHajjWithdrawals: HajjWithdrawal[] = [];
 
 export const initHajjWithdrawalTaskSummary: HajjWithdrawalTaskSummary = {
+    militaryId: "", name: "",
     verifiedDate: undefined,
     uuid: "",
     candidate: "",

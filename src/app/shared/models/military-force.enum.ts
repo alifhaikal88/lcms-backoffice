@@ -1,0 +1,4 @@
+export enum MilitaryForce {
+    REGULAR_FORCES = 'REGULAR_FORCES',
+    VOLUNTEER_FORCES = 'VOLUNTEER_FORCES',
+}

@@ -11,7 +11,6 @@ import {filter, Subscription} from 'rxjs';
 export class ContributionChannelProcessorSidebar implements OnDestroy {
     items: MenuItem[] = [];
     badgeValues: any;
-    //mailSubscription: Subscription;
     routeSubscription: Subscription;
     url: string = '';
 
@@ -27,7 +26,6 @@ export class ContributionChannelProcessorSidebar implements OnDestroy {
             { label: 'Archived', icon: 'pi pi-book', routerLink: '/deposit/contribution-channel-processors/inbox/archived' },
             { label: 'Reports', icon: 'pi pi-print' , routerLink: '/deposit/contribution-channel-processors/inbox/report' },
         ];
-        //this.mailSubscription = this.mailService.mails$.subscribe(data => this.getBadgeValues(data));
         this.routeSubscription = this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((params: any) => {
             this.url = params.url;
         });

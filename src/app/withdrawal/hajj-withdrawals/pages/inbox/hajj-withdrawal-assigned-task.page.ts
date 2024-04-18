@@ -11,12 +11,10 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
-    countAssignedHajjWithdrawalAction,
-    countPooledHajjWithdrawalAction,
+    countHajjWithdrawalTaskAction,
     findAssignedHajjWithdrawalsAction
 } from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 import {
-    selectHajjWithdrawalAssignedCountTask,
     selectHajjWithdrawalAssignedTaskResult
 } from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
 
@@ -27,7 +25,6 @@ import {
 })
 export class HajjWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     hajjWithdrawalAssignedTaskResult$!: Observable<HajjWithdrawalTaskSummaryResult>;
-    hajjWithdrawalAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,7 +43,6 @@ export class HajjWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.hajjWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectHajjWithdrawalAssignedTaskResult));
-        this.hajjWithdrawalAssignedCountTask$ = this.store.pipe(select(selectHajjWithdrawalAssignedCountTask));
         this.store.dispatch(findAssignedHajjWithdrawalsAction({filter: '', page: 1}));
         // this.store.dispatch(countAssignedHajjWithdrawalAction());
     }
@@ -63,8 +59,7 @@ export class HajjWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
         this.withdrawalService.completeHajjWithdrawalTask(taskId)
             .pipe(take(1))
             .subscribe(() => {
-                this.store.dispatch(countAssignedHajjWithdrawalAction());
-                this.store.dispatch(countPooledHajjWithdrawalAction());
+                this.store.dispatch(countHajjWithdrawalTaskAction());
             });
     }
 

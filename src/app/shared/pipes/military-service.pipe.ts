@@ -19,6 +19,15 @@ export class MilitaryServicePipe implements PipeTransform {
             case MilitaryService[MilitaryService.TUDM] : {
                 return 'TUDM';
             }
+            case MilitaryService[MilitaryService.ASKAR_WATANIAH] : {
+                return 'WATANIAH';
+            }
+            case MilitaryService[MilitaryService.SIMPANAN_SUKARELA_TUDM] : {
+                return 'SUKARELA TUDM';
+            }
+            case MilitaryService[MilitaryService.SIMPANAN_SUKARELA_TLDM] : {
+                return 'SUKARELA TLDM';
+            }
             default: {
 
                 return value;

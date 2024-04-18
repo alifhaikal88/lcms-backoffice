@@ -10,12 +10,10 @@ import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {HajjWithdrawalTaskSummaryResult} from "@app/shared/models/hajj-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {
-    selectHajjWithdrawalPooledCountTask,
-    selectHajjWithdrawalPooledTaskResult
+    selectHajjWithdrawalPooledTaskResult, selectHajjWithdrawalTaskCount
 } from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
 import {
-    countAssignedHajjWithdrawalAction,
-    countPooledHajjWithdrawalAction,
+    countHajjWithdrawalTaskAction,
     findPooledHajjWithdrawalsAction
 } from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 import {LIMIT} from "@app/app.constants";
@@ -27,7 +25,6 @@ import {LIMIT} from "@app/app.constants";
 })
 export class HajjWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     hajjWithdrawalPooledTaskResult$!: Observable<HajjWithdrawalTaskSummaryResult>;
-    hajjWithdrawalPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,9 +43,7 @@ export class HajjWithdrawalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.hajjWithdrawalPooledTaskResult$ = this.store.pipe(select(selectHajjWithdrawalPooledTaskResult));
-        this.hajjWithdrawalPooledCountTask$ = this.store.pipe(select(selectHajjWithdrawalPooledCountTask));
         this.store.dispatch(findPooledHajjWithdrawalsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledHajjWithdrawalAction());
     }
 
     claimTask(taskId: string) {
@@ -56,8 +51,7 @@ export class HajjWithdrawalPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countAssignedHajjWithdrawalAction());
-                this.store.dispatch(countPooledHajjWithdrawalAction());
+                this.store.dispatch(countHajjWithdrawalTaskAction());
             });
     }
 
@@ -66,8 +60,7 @@ export class HajjWithdrawalPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countAssignedHajjWithdrawalAction());
-                this.store.dispatch(countPooledHajjWithdrawalAction());
+                this.store.dispatch(countHajjWithdrawalTaskAction());
             });
     }
 

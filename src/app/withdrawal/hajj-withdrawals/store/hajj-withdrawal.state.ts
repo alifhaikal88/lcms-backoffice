@@ -17,15 +17,15 @@ import {
     initWithdrawalDocumentChecklists,
     WithdrawalDocumentChecklist
 } from "@app/shared/models/withdrawal-document-checklist.model";
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface HajjWithdrawalState {
+    hajjWithdrawalTaskCount: TaskCount;
     hajjWithdrawalTaskResult: HajjWithdrawalTaskSummaryResult;
     hajjWithdrawalTask: HajjWithdrawalTaskSummary;
     hajjWithdrawalRecordResult: HajjWithdrawalRecordSummaryResult;
     hajjWithdrawalResult: HajjWithdrawalResult;
     hajjWithdrawal: HajjWithdrawal;
-    hajjWithdrawalAssignedTaskCount: number;
-    hajjWithdrawalPooledTaskCount: number;
     hajjWithdrawalDocuments: WithdrawalDocument[];
     hajjWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     hajjWithdrawalTransactions: WithdrawalTransaction[];
@@ -33,13 +33,12 @@ export interface HajjWithdrawalState {
 }
 
 export const initState: HajjWithdrawalState = {
+    hajjWithdrawalTaskCount: initTaskCount,
     hajjWithdrawalTaskResult: initHajjWithdrawalTaskResult,
     hajjWithdrawalTask: initHajjWithdrawalTaskSummary,
     hajjWithdrawalRecordResult: initHajjWithdrawalRecordResult,
     hajjWithdrawalResult: initHajjWithdrawalResult,
     hajjWithdrawal: initHajjWithdrawal,
-    hajjWithdrawalAssignedTaskCount: 0,
-    hajjWithdrawalPooledTaskCount: 0,
     hajjWithdrawalDocuments: initWithdrawalDocuments,
     hajjWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     hajjWithdrawalTransactions: initWithdrawalTransactions,

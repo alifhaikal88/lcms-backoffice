@@ -14,10 +14,9 @@ import {
     claimHajjWithdrawalTaskSuccessAction,
     completeHajjWithdrawalTaskAction,
     completeHajjWithdrawalTaskSuccessAction,
-    countAssignedHajjWithdrawalAction,
-    countAssignedHajjWithdrawalSuccessAction,
-    countPooledHajjWithdrawalAction,
-    countPooledHajjWithdrawalSuccessAction,
+    countHajjWithdrawalTaskAction,
+    countHajjWithdrawalTaskSuccessAction, findArchivedHajjWithdrawalsAction,
+    findArchivedHajjWithdrawalsSuccessAction,
     findAssignedHajjWithdrawalsAction,
     findAssignedHajjWithdrawalsSuccessAction,
     findHajjWithdrawalByReferenceNoAction,
@@ -31,8 +30,6 @@ import {
     findPagedHajjWithdrawalsSuccessAction,
     findPooledHajjWithdrawalsAction,
     findPooledHajjWithdrawalsSuccessAction,
-    findRecordHajjWithdrawalsAction,
-    findRecordHajjWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetAction,
     findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsAction,
@@ -86,7 +83,7 @@ export class HajjWithdrawalEffects {
     findAssignedHajjWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedHajjWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findAssignedHajjWithdrawals(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findAssignedHajjWithdrawalTasks(action.filter, action.page)
                 .pipe(
                     map(result => findAssignedHajjWithdrawalsSuccessAction(result)),
                     catchError(err => of(
@@ -98,7 +95,7 @@ export class HajjWithdrawalEffects {
     findPooledHajjWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledHajjWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findPooledHajjWithdrawals(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPooledHajjWithdrawalTasks(action.filter, action.page)
                 .pipe(
                     map(result => findPooledHajjWithdrawalsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -131,6 +128,31 @@ export class HajjWithdrawalEffects {
             )
         ));
 
+    findArchivedHajjWithdrawalRecords$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedHajjWithdrawalsAction),
+            switchMap(action =>
+                this.withdrawalService.findArchivedHajjWithdrawalRecords(
+                    action.filter,
+                    action.page,
+                    action.flowState,
+                    action.fromDate,
+                    action.toDate
+                ).pipe(
+                    map(result => findArchivedHajjWithdrawalsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
+
     findHajjWithdrawalRecordByRecordId = createEffect(() =>
         this.action$.pipe(
             ofType(findHajjWithdrawalRecordByRecordIdAction),
@@ -147,30 +169,6 @@ export class HajjWithdrawalEffects {
                             }
                         })))
                     )
-            )
-        ));
-
-    findRecordHajjWithdrawals$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordHajjWithdrawalsAction),
-            switchMap(action =>
-                this.withdrawalService.findRecordHajjWithdrawals(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordHajjWithdrawalsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
             )
         ));
 
@@ -324,44 +322,28 @@ export class HajjWithdrawalEffects {
                     )
                 )
             ),
-        ));
-
-
-    countAssignedHajjWithdrawalTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedHajjWithdrawalAction),
-        switchMap(action =>
-            this.withdrawalService.countAssignedHajjWithdrawalTask()
-                .pipe(
-                    map(result => countAssignedHajjWithdrawalSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
         )
-    ));
+    );
 
-    countPooledHajjWithdrawalTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledHajjWithdrawalAction),
-        switchMap(action =>
-            this.withdrawalService.countPooledHajjWithdrawalTask()
-                .pipe(
-                    map(result => countPooledHajjWithdrawalSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
+    countHajjWithdrawalTask = createEffect(() => this.action$.pipe(
+            ofType(countHajjWithdrawalTaskAction),
+            switchMap(action =>
+                this.withdrawalService.countHajjWithdrawalTask()
+                    .pipe(
+                        map(result => countHajjWithdrawalTaskSuccessAction(result),
+                            catchError(err => of(toastErrorAction({
+                                payload: {
+                                    life: 5000,
+                                    severity: 'error',
+                                    summary: 'Fail',
+                                    detail: err.error.message
+                                }
+                            })))
+                        )
+                    )
+            )
         )
-    ));
+    );
 
     // related
     // transactions

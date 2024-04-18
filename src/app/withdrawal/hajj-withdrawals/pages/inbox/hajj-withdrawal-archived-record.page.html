@@ -1,6 +1,6 @@
 <p-table #tbl
          (onLazyLoad)="loadArchivedRecords($event)"
-         [lazyLoadOnInit]="false"
+         [lazyLoadOnInit]="true"
          [lazy]="true"
          [paginator]="true"
          [rows]="30"
@@ -14,16 +14,16 @@
                      <div class="field">
                          <span class="block p-input-icon-left">
                              <i class="pi pi-search"></i>
-                             <input pInputText type="text" placeholder="Search..."/>
+                             <input pInputText type="text"
+                                    placeholder="Search..."
+                             formControlName="filter"/>
                          </span>
                      </div>
                      <div class="field">
-                     <!-- Date range selection -->
-                         <p-calendar [(ngModel)]="dateRange" selectionMode="range" inputId="range" [showIcon]="true"></p-calendar>
+                         <p-calendar [showIcon]="true" formControlName="fromDate"></p-calendar>
                      </div>
                      <div class="field">
-                     <!-- Status selection -->
-                         <p-dropdown [options]="statusOptions" [(ngModel)]="selectedStatus" placeholder="Select status"></p-dropdown>
+                         <p-calendar [showIcon]="true" formControlName="toDate"></p-calendar>
                      </div>
                      <!-- Search Button -->
                  <p-button label="Search" icon="pi pi-search"></p-button>
@@ -33,21 +33,27 @@
     </ng-template>
     <ng-template let-columns pTemplate="header">
         <tr>
-            <th class="col-1 text-left">Ref No</th>
-            <th class="col-1 text-center">Period</th>
-            <th class="col-1 text-center">Category</th>
-            <th class="col-6 text-left">Description</th>
+            <th class="col-2 text-left">Ref No</th>
+            <th class="col-1 text-left">Military Id</th>
+            <th class="col-3 text-left">Name</th>
+            <th class="col-2 text-center">Date</th>
             <th class="col-1 text-center">Status</th>
             <th class="col-2 text-center">Action</th>
-         </tr>
+        </tr>
     </ng-template>
     <ng-template let-rowData pTemplate="body">
         <tr>
             <td class="text-left">
-                {{rowData?.month | number:'2.0-0'}}/{{rowData?.year}}
+                {{ rowData?.referenceNo }}
             </td>
             <td class="text-left">
-                {{rowData?.description}}
+                {{ rowData?.militaryId }}
+            </td>
+            <td class="text-left">
+                {{ rowData?.name }}
+            </td>
+            <td class="text-center">
+                {{ rowData?.verifiedDate | date:'yyyy-MM-dd' }}
             </td>
             <td class="text-center">
                 <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">

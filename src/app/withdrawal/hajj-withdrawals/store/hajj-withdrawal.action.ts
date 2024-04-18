@@ -17,6 +17,7 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_HAJJ_WITHDRAWALS = '[HajjWithdrawal] Find Assigned HajjWithdrawals';
 export const FIND_ASSIGNED_HAJJ_WITHDRAWALS_SUCCESS = '[HajjWithdrawal] Find Assigned HajjWithdrawals Success';
@@ -32,12 +33,9 @@ export const FIND_ARCHIVED_HAJJ_WITHDRAWALS = '[HajjWithdrawal] Find Archived Ha
 export const FIND_ARCHIVED_HAJJ_WITHDRAWALS_SUCCESS = '[HajjWithdrawal] Find Archived HajjWithdrawals Success';
 export const FIND_ARCHIVED_HAJJ_WITHDRAWALS_ERROR = '[HajjWithdrawal] Find Archived HajjWithdrawals Error';
 
-export const COUNT_ASSIGNED_HAJJ_WITHDRAWAL = '[HajjWithdrawal] Count Assigned HajjWithdrawals';
-export const COUNT_ASSIGNED_HAJJ_WITHDRAWAL_SUCCESS = '[HajjWithdrawal] Count Assigned HajjWithdrawals Success';
-export const COUNT_ASSIGNED_HAJJ_WITHDRAWAL_ERROR = '[HajjWithdrawal] Count Assigned HajjWithdrawals Error';
-export const COUNT_POOLED_HAJJ_WITHDRAWAL = '[HajjWithdrawal] Count Pooled HajjWithdrawals';
-export const COUNT_POOLED_HAJJ_WITHDRAWAL_SUCCESS = '[HajjWithdrawal] Count Pooled HajjWithdrawals Success';
-export const COUNT_POOLED_HAJJ_WITHDRAWAL_ERROR = '[HajjWithdrawal] Count Pooled HajjWithdrawals Error';
+export const COUNT_HAJJ_WITHDRAWAL_TASK = '[HajjWithdrawal] Count HajjWithdrawal Task';
+export const COUNT_HAJJ_WITHDRAWAL_TASK_SUCCESS = '[HajjWithdrawal] Count HajjWithdrawal Task Success';
+export const COUNT_HAJJ_WITHDRAWAL_TASK_ERROR = '[HajjWithdrawal] Count HajjWithdrawal Task Error';
 
 export const FIND_HAJJ_WITHDRAWAL_TASK_BY_TASK_ID = '[HajjWithdrawal] Find HajjWithdrawal Task By Task Id';
 export const FIND_HAJJ_WITHDRAWAL_TASK_BY_TASK_ID_SUCCESS = '[HajjWithdrawal] Find HajjWithdrawal Task By Task Id Success';
@@ -75,7 +73,6 @@ export const UPDATE_HAJJ_WITHDRAWAL_ERROR = '[HajjWithdrawal] Update HajjWithdra
 export const QUERY_HAJJ_WITHDRAWAL_TASK = '[HajjWithdrawal] Query HajjWithdrawal task';
 export const QUERY_HAJJ_WITHDRAWAL_TASK_SUCCESS = '[HajjWithdrawal] Query HajjWithdrawal task success';
 export const QUERY_HAJJ_WITHDRAWAL_TASK_ERROR = '[HajjWithdrawal] Query HajjWithdrawal task error';
-export const NEW_HAJJ_WITHDRAWAL_TASK = '[HajjWithdrawal] New HajjWithdrawal';
 export const RELOAD_HAJJ_WITHDRAWAL_PAGE = '[HajjWithdrawal] Reload HajjWithdrawal page';
 export const LOAD_HAJJ_WITHDRAWAL = '[HajjWithdrawal] Load HajjWithdrawal';
 export const RESET_HAJJ_WITHDRAWAL = '[HajjWithdrawal] Reset HajjWithdrawal';
@@ -117,22 +114,22 @@ export const findHajjWithdrawalByReferenceNoErrorAction = createAction(
     FIND_HAJJ_WITHDRAWAL_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordHajjWithdrawalsAction = createAction(
-    FIND_RECORD_HAJJ_WITHDRAWALS,
+export const findArchivedHajjWithdrawalsAction = createAction(
+    FIND_ARCHIVED_HAJJ_WITHDRAWALS,
     props<{
         filter: string,
         page: number,
-        flowState: FlowState,
         fromDate: Date,
-        toDate: Date
+        toDate: Date,
+        flowState: FlowState,
     }>());
 
-export const findRecordHajjWithdrawalsSuccessAction = createAction(
-    FIND_RECORD_HAJJ_WITHDRAWALS_SUCCESS,
+export const findArchivedHajjWithdrawalsSuccessAction = createAction(
+    FIND_ARCHIVED_HAJJ_WITHDRAWALS_SUCCESS,
     props<HajjWithdrawalRecordSummaryResult>());
 
-export const findRecordHajjWithdrawalsErrorAction = createAction(
-    FIND_RECORD_HAJJ_WITHDRAWALS_ERROR,
+export const findArchivedHajjWithdrawalsErrorAction = createAction(
+    FIND_ARCHIVED_HAJJ_WITHDRAWALS_ERROR,
     props<ApplicationError>());
 
 export const findAssignedHajjWithdrawalsAction = createAction(
@@ -159,38 +156,15 @@ export const findPooledHajjWithdrawalsErrorAction = createAction(
     FIND_POOLED_HAJJ_WITHDRAWALS_ERROR,
     props<ApplicationError>());
 
-export const findArchivedHajjWithdrawalsAction = createAction(
-    FIND_ARCHIVED_HAJJ_WITHDRAWALS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+export const countHajjWithdrawalTaskAction = createAction(
+    COUNT_HAJJ_WITHDRAWAL_TASK);
 
-export const findArchivedHajjWithdrawalsSuccessAction = createAction(
-    FIND_ARCHIVED_HAJJ_WITHDRAWALS_SUCCESS,
-    props<HajjWithdrawalRecordSummaryResult>());
+export const countHajjWithdrawalTaskSuccessAction = createAction(
+    COUNT_HAJJ_WITHDRAWAL_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const findArchivedHajjWithdrawalsErrorAction = createAction(
-    FIND_ARCHIVED_HAJJ_WITHDRAWALS_ERROR,
-    props<ApplicationError>());
-
-export const countAssignedHajjWithdrawalAction = createAction(
-    COUNT_ASSIGNED_HAJJ_WITHDRAWAL);
-
-export const countAssignedHajjWithdrawalSuccessAction = createAction(
-    COUNT_ASSIGNED_HAJJ_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
-
-export const countAssignedHajjWithdrawalErrorAction = createAction(
-    COUNT_ASSIGNED_HAJJ_WITHDRAWAL_ERROR,
-    props<ApplicationError>());
-
-export const countPooledHajjWithdrawalAction = createAction(
-    COUNT_POOLED_HAJJ_WITHDRAWAL);
-
-export const countPooledHajjWithdrawalSuccessAction = createAction(
-    COUNT_POOLED_HAJJ_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledHajjWithdrawalErrorAction = createAction(
-    COUNT_POOLED_HAJJ_WITHDRAWAL_ERROR,
+export const countHajjWithdrawalTaskErrorAction = createAction(
+    COUNT_HAJJ_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
 
 export const findPagedHajjWithdrawalsAction = createAction(
@@ -312,9 +286,6 @@ export const QueryHajjWithdrawalTaskSuccessAction = createAction(
 export const queryHajjWithdrawalTaskErrorAction = createAction(
     QUERY_HAJJ_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
-
-export const newHajjWithdrawalTaskAction = createAction(
-    NEW_HAJJ_WITHDRAWAL_TASK);
 
 export const reloadHajjWithdrawalPageAction = createAction(
     RELOAD_HAJJ_WITHDRAWAL_PAGE);

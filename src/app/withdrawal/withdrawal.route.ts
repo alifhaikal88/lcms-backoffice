@@ -254,6 +254,7 @@ import {
 import {
     DisabilityWithdrawalTaskDetailPage
 } from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-task-detail.page";
+import {HajjWithdrawalReportPage} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-report.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -376,6 +377,11 @@ import {
                     path: 'archived',
                     data: {breadcrumb: 'Archived Tasks'},
                     component: HajjWithdrawalArchivedRecordPage,
+                },
+                {
+                    path: 'report',
+                    data: {breadcrumb: 'Report'},
+                    component: HajjWithdrawalReportPage,
                 },
             ]
         },

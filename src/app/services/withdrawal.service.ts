@@ -137,6 +137,7 @@ import {DisabilityWithdrawalTaskStarter} from "@app/shared/models/disability-wit
 import {PaymentMethod} from "@app/shared/models/payment-method.enum";
 import {VoucherType} from "@app/shared/models/voucher-type.enum";
 import {Voucher} from "@app/shared/models/voucher.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 @Injectable()
 export class WithdrawalService {
@@ -476,11 +477,12 @@ export class WithdrawalService {
         return this.http.get<WithdrawalTransaction[]>(url);
     }
 
-    findUndisbursedKwdsWithdrawals(cappedAmount:number): Observable<Withdrawal[]> {
+    findUndisbursedKwdsWithdrawals(cappedAmount: number): Observable<Withdrawal[]> {
         let url = `${this.ENDPOINT_API}/withdrawals/undisbursed-kwds?cappedAmount=${cappedAmount}`;
         return this.http.get<Withdrawal[]>(url);
     }
-    findUndisbursedAtm101Withdrawals(cappedAmount:number): Observable<Withdrawal[]> {
+
+    findUndisbursedAtm101Withdrawals(cappedAmount: number): Observable<Withdrawal[]> {
         let url = `${this.ENDPOINT_API}/withdrawals/undisbursed-atm101?cappedAmount=${cappedAmount}`;
         return this.http.get<Withdrawal[]>(url);
     }
@@ -491,8 +493,6 @@ export class WithdrawalService {
         const url = `${this.ENDPOINT_API}/withdrawals/${withdrawal.uuid}/withdrawal-documents/pickup`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
-
-
 
 
     // =================================================================================================================
@@ -600,23 +600,23 @@ export class WithdrawalService {
         return this.http.get<HajjWithdrawal>(url);
     }
 
-    findAssignedHajjWithdrawals(filter: string, page: number): Observable<HajjWithdrawalTaskSummaryResult> {
+    findAssignedHajjWithdrawalTasks(filter: string, page: number): Observable<HajjWithdrawalTaskSummaryResult> {
         const url = `${this.ENDPOINT_API}/hajj-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
         return this.http.get<HajjWithdrawalTaskSummaryResult>(url);
     }
 
-    findPooledHajjWithdrawals(filter: string, page: number): Observable<HajjWithdrawalTaskSummaryResult> {
+    findPooledHajjWithdrawalTasks(filter: string, page: number): Observable<HajjWithdrawalTaskSummaryResult> {
         const url = `${this.ENDPOINT_API}/hajj-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
         return this.http.get<HajjWithdrawalTaskSummaryResult>(url);
     }
 
-    findRecordHajjWithdrawals(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<HajjWithdrawalRecordSummaryResult> {
+    findArchivedHajjWithdrawalRecords(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<HajjWithdrawalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/hajj-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
-            url += `&state=${flowState}`;
+            url += `&flowState=${flowState}`;
         } else {
-            url += `&state=`;
+            url += `&flowState=`;
         }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
@@ -677,14 +677,9 @@ export class WithdrawalService {
         });
     }
 
-    countAssignedHajjWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/hajj-withdrawals/count-assigned-task`;
-        return this.http.get<number>(url);
-    }
-
-    countPooledHajjWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/hajj-withdrawals/count-pooled-task`;
-        return this.http.get<number>(url);
+    countHajjWithdrawalTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/hajj-withdrawals/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
     // =================================================================================================================

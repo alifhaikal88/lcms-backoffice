@@ -1,7 +1,7 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
-import {ConfirmationService, SelectItem} from 'primeng/api';
+import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {Router} from '@angular/router';
 import {HajjWithdrawalRecordSummaryResult} from "@app/shared/models/hajj-withdrawal.model";
@@ -9,7 +9,10 @@ import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {HajjWithdrawalState} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.state";
 import {selectHajjWithdrawalRecordResult} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
-import {findRecordHajjWithdrawalsAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
+import {
+    findArchivedHajjWithdrawalsAction,
+} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -17,15 +20,11 @@ import {findRecordHajjWithdrawalsAction} from "@app/withdrawal/hajj-withdrawals/
     templateUrl: './hajj-withdrawal-archived-record.page.html',
 })
 export class HajjWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
-
     hajjWithdrawalRecordResult$!: Observable<HajjWithdrawalRecordSummaryResult>;
     searchForm: FormGroup;
     totalRecords = 0;
-
     searchFilter: string = '';
     dateRange: Date[] = []; // Holds start and end date
-    statusOptions: SelectItem[]; // Dropdown options for status
-    selectedStatus: any; // Selected status
 
 
     constructor(public confirmationService: ConfirmationService,
@@ -34,7 +33,7 @@ export class HajjWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
                 public router: Router) {
         this.searchForm = this.fb.group({
             filter: [''],
-            flowState: [null],
+            flowState: [FlowState.COMPLETED],
             fromDate: [new Date(new Date().getFullYear(), 0)],
             toDate: [new Date()],
         });
@@ -44,28 +43,29 @@ export class HajjWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
         this.hajjWithdrawalRecordResult$ = this.store.pipe(select(selectHajjWithdrawalRecordResult));
         this.hajjWithdrawalRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
     }
+
     ngAfterViewInit() {
         this.focusOnInput();
     }
 
-    viewRecord(evt:any) {
-        this.router.navigate(['/withdrawal/hajj-withdrawals/records', evt.data.referenceNo]);
+    viewRecord(evt: any) {
+        this.router.navigate(['/withdrawal/hajj-withdrawals/records', evt.data.uuid]);
     }
 
     search() {
-        this.store.dispatch(findRecordHajjWithdrawalsAction({
+        this.store.dispatch(findArchivedHajjWithdrawalsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
 
-    resetSearchForm() {
+    reset() {
         this.searchForm.reset({
             filter: '',
-            flowState: ' ',
+            flowState: FlowState.COMPLETED,
             fromDate: new Date(new Date().getFullYear(), 0),
             toDate: new Date()
         });
@@ -73,12 +73,6 @@ export class HajjWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
         // this.hasSearch = false;
         this.search();
     }
-
-    // private focusOnInput() {
-    //     setTimeout(() => {
-    //         this.filterElm.nativeElement.focus();
-    //     }, 0);
-    // }
 
     focusOnInput() {
     }
@@ -88,7 +82,7 @@ export class HajjWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordHajjWithdrawalsAction({
+        this.store.dispatch(findArchivedHajjWithdrawalsAction({
             filter: this.searchForm.controls['filter'].value,
             flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,

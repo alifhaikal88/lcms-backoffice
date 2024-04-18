@@ -515,6 +515,7 @@ import {
 import {
     DisabilityWithdrawalEditorDialog
 } from "@app/withdrawal/disability-withdrawals/components/disability-withdrawal-editor.dialog";
+import {HajjWithdrawalReportPage} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-report.page";
 
 @NgModule({
     imports: [
@@ -613,6 +614,7 @@ import {
         HajjWithdrawalAssignedTaskPage,
         HajjWithdrawalPooledTaskPage,
         HajjWithdrawalArchivedRecordPage,
+        HajjWithdrawalReportPage,
         HajjWithdrawalPage,
         HajjWithdrawalTaskPage,
         HajjWithdrawalTaskStarterPage,

@@ -1,20 +1,17 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initHajjWithdrawalTaskSummary,} from '@app/shared/models/hajj-withdrawal.model';
 import {
-    countAssignedHajjWithdrawalSuccessAction,
-    countPooledHajjWithdrawalSuccessAction,
+    countHajjWithdrawalTaskSuccessAction, findArchivedHajjWithdrawalsSuccessAction,
     findAssignedHajjWithdrawalsSuccessAction,
     findHajjWithdrawalByReferenceNoSuccessAction,
     findHajjWithdrawalTaskByTaskIdSuccessAction,
     findPagedHajjWithdrawalsSuccessAction,
     findPooledHajjWithdrawalsSuccessAction,
-    findRecordHajjWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
     loadHajjWithdrawalAction,
-    newHajjWithdrawalTaskAction
 } from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
 import {HajjWithdrawalState, initState} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.state';
 
@@ -30,23 +27,17 @@ const reducer = createReducer(
     on(findPooledHajjWithdrawalsSuccessAction, (state, result) => {
         return {...state, hajjWithdrawalTaskResult: result};
     }),
-    on(countAssignedHajjWithdrawalSuccessAction, (state, {count}) => {
-        return {...state, hajjWithdrawalAssignedTaskCount: count};
+    on(findArchivedHajjWithdrawalsSuccessAction, (state, result) => {
+        return {...state, hajjWithdrawalRecordResult: result};
     }),
-    on(countPooledHajjWithdrawalSuccessAction, (state, {count}) => {
-        return {...state, hajjWithdrawalPooledTaskCount: count};
+    on(countHajjWithdrawalTaskSuccessAction, (state, count) => {
+        return {...state, hajjWithdrawalTaskCount: count};
     }),
     on(findHajjWithdrawalTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, hajjWithdrawalTask: result};
     }),
     on(loadHajjWithdrawalAction, (state, result) => {
         return {...state, hajjWithdrawal: result};
-    }),
-    on(newHajjWithdrawalTaskAction, (state, result) => {
-        return {...state, hajjWithdrawalTask: initHajjWithdrawalTaskSummary};
-    }),
-    on(findRecordHajjWithdrawalsSuccessAction, (state, result) => {
-        return {...state, hajjWithdrawalRecordResult: result};
     }),
     on(findHajjWithdrawalByReferenceNoSuccessAction, (state, result) => {
         return {...state, hajjWithdrawal: result};
