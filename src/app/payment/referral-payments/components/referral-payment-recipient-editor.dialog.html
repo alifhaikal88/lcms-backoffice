@@ -67,6 +67,20 @@
                            id="address3"
                            type="text"/>
                 </div>
+                <div class="field col-6">
+                    <label for="postcode">Postcode</label>
+                    <input autofocus pInputText required
+                           formControlName="postcode"
+                           id="postcode"
+                           type="text"/>
+                </div>
+                <div class="field col-6">
+                    <label for="stateCode">StateCode</label>
+                    <lcms-state-code-autocomplete
+                        id="stateCode"
+                        formControlName="stateCode"
+                    ></lcms-state-code-autocomplete>
+                </div>
                 <div class="field col-6"></div>
                 <div class="field col-6">
                     <label for="amount">Amount</label>

@@ -58,12 +58,24 @@
                     <p>{{ contributor?.militaryId }}</p>
                 </div>
                 <div class="field col-4">
+                    <label class="text-gray-500">Force</label>
+                    <p>{{ contributor?.militaryForce | militaryForcePipe }}</p>
+                </div>
+                <div class="field col-4">
                     <label class="text-gray-500">Service</label>
                     <p>{{ contributor?.militaryService | militaryServicePipe }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Gender</label>
                     <p>{{ contributor?.gender | genderPipe }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Marital</label>
+                    <p>{{ contributor?.marital | maritalPipe }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Race</label>
+                    <p>{{ contributor?.race | racePipe }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Religion</label>

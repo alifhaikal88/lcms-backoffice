@@ -34,6 +34,8 @@ export class ReferralPaymentRecipientEditorDialog implements OnInit, OnDestroy {
             address1: [null, Validators.required],
             address2: [null, Validators.required],
             address3: [null, Validators.required],
+            postcode: [null, Validators.required],
+            stateCode: [null, Validators.required],
             phone: [null, Validators.required],
             mobile: [null, Validators.required],
             email: [null, Validators.required],

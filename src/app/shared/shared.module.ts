@@ -124,6 +124,8 @@ import {LoaderComponent} from "@app/shared/components/loader.component";
 import {PartnerPaymentTypePipe} from "@app/shared/pipes/partner-payment-type.pipe";
 import {ContributorAccountTypePipe} from "@app/shared/pipes/contributor-account-type.pipe";
 import {MilitaryForcePipe} from "@app/shared/pipes/military-force.pipe";
+import {RacePipe} from "@app/shared/pipes/race.pipe";
+import {MaritalPipe} from "@app/shared/pipes/marital.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -230,6 +232,8 @@ const CUSTOM_PIPES: Pipe[] = [
     UuidTruncatePipe,
     GenderPipe,
     ReligionPipe,
+    RacePipe,
+    MaritalPipe,
     NationalityPipe,
     PaymentMethodPipe,
     ContributorStatusPipe,
