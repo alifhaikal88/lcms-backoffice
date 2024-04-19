@@ -6,18 +6,17 @@ import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {
-    selectContributionRevisionPooledCountTask,
     selectContributionRevisionPooledTaskResult
-} from '../../store/contribution-revision.selector';
-import {LIMIT} from '../../../../app.constants';
-import {ContributionRevisionTaskSummaryResult} from '../../../../shared/models/contribution-revision.model';
+} from '@app/registry/contribution-revisions/store/contribution-revision.selector';
+import {LIMIT} from '@app/app.constants';
+import {ContributionRevisionTaskSummaryResult} from '@app/shared/models/contribution-revision.model';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {
-    countPooledContributionRevisionAction,
+    countContributionRevisionTaskAction,
     findPooledContributionRevisionsAction
 } from '../../store/contribution-revision.action';
-import {RegistryModuleState} from "../../../registry.state";
-import {RegistryService} from "../../../../services/registry.service";
+import {RegistryModuleState} from "@app/registry/registry.state";
+import {RegistryService} from "@app/services/registry.service";
 
 @UntilDestroy()
 @Component({
@@ -45,17 +44,15 @@ export class ContributionRevisionPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.contributionRevisionPooledTaskResult$ = this.store.pipe(select(selectContributionRevisionPooledTaskResult));
-        this.contributionRevisionPooledCountTask$ = this.store.pipe(select(selectContributionRevisionPooledCountTask));
         this.store.dispatch(findPooledContributionRevisionsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledContributionRevisionAction());
     }
 
     createTask() {
-        this.router.navigate(['ContributionRevision/ContributionRevision-tasks/pooled/new']);
+        this.router.navigate(['ContributionRevision/contribution-revision-tasks/pooled/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['ContributionRevision/ContributionRevision-tasks/pooled', taskId]);
+        this.router.navigate(['ContributionRevision/contribution-revision-tasks/pooled', taskId]);
     }
 
     completeTask(taskId: string) {
@@ -63,8 +60,7 @@ export class ContributionRevisionPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countPooledContributionRevisionAction());
-                this.store.dispatch(countPooledContributionRevisionAction());
+                this.store.dispatch(countContributionRevisionTaskAction());
             });
     }
 

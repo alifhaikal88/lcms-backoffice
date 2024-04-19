@@ -16,6 +16,7 @@ import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task
 import {PartnerPaymentTransaction} from "@app/shared/models/partner-payment-transaction.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 import {PartnerPaymentWithdrawal} from "@app/shared/models/partner-payment-withdrawal.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_PARTNER_PAYMENTS = '[PartnerPayment] Find Assigned PartnerPayments';
 export const FIND_ASSIGNED_PARTNER_PAYMENTS_SUCCESS = '[PartnerPayment] Find Assigned PartnerPayments Success';
@@ -23,21 +24,12 @@ export const FIND_ASSIGNED_PARTNER_PAYMENTS_ERROR = '[PartnerPayment] Find Assig
 export const FIND_POOLED_PARTNER_PAYMENTS = '[PartnerPayment] Find Pooled PartnerPayments';
 export const FIND_POOLED_PARTNER_PAYMENTS_SUCCESS = '[PartnerPayment] Find Pooled PartnerPayments Success';
 export const FIND_POOLED_PARTNER_PAYMENTS_ERROR = '[PartnerPayment] Find Pooled PartnerPayments Error';
-
-export const FIND_RECORD_PARTNER_PAYMENTS = '[PartnerPayment] Find Archived PartnerPayments';
-export const FIND_RECORD_PARTNER_PAYMENTS_SUCCESS = '[PartnerPayment] Find Archived PartnerPayments Success';
-export const FIND_RECORD_PARTNER_PAYMENTS_ERROR = '[PartnerPayment] Find Archived PartnerPayments Error';
-
 export const FIND_ARCHIVED_PARTNER_PAYMENTS = '[PartnerPayment] Find Archived PartnerPayments';
 export const FIND_ARCHIVED_PARTNER_PAYMENTS_SUCCESS = '[PartnerPayment] Find Archived PartnerPayments Success';
 export const FIND_ARCHIVED_PARTNER_PAYMENTS_ERROR = '[PartnerPayment] Find Archived PartnerPayments Error';
-
-export const COUNT_ASSIGNED_PARTNER_PAYMENT = '[PartnerPayment] Count Assigned PartnerPayments';
-export const COUNT_ASSIGNED_PARTNER_PAYMENT_SUCCESS = '[PartnerPayment] Count Assigned PartnerPayments Success';
-export const COUNT_ASSIGNED_PARTNER_PAYMENT_ERROR = '[PartnerPayment] Count Assigned PartnerPayments Error';
-export const COUNT_POOLED_PARTNER_PAYMENT = '[PartnerPayment] Count Pooled PartnerPayments';
-export const COUNT_POOLED_PARTNER_PAYMENT_SUCCESS = '[PartnerPayment] Count Pooled PartnerPayments Success';
-export const COUNT_POOLED_PARTNER_PAYMENT_ERROR = '[PartnerPayment] Count Pooled PartnerPayments Error';
+export const COUNT_PARTNER_PAYMENT_TASK = '[PartnerPayment] Count  PartnerPayments Task';
+export const COUNT_PARTNER_PAYMENT_TASK_SUCCESS = '[PartnerPayment] Count  PartnerPayments Task Success';
+export const COUNT_PARTNER_PAYMENT_TASK_ERROR = '[PartnerPayment] Count  PartnerPayments Task Error';
 
 export const FIND_PARTNER_PAYMENT_TASK_BY_TASK_ID = '[PartnerPayment] Find PartnerPayment Task By Task Id';
 export const FIND_PARTNER_PAYMENT_TASK_BY_TASK_ID_SUCCESS = '[PartnerPayment] Find PartnerPayment Task By Task Id Success';
@@ -76,8 +68,6 @@ export const UPDATE_PARTNER_PAYMENT_ERROR = '[PartnerPayment] Update PartnerPaym
 export const QUERY_PARTNER_PAYMENT_TASK = '[PartnerPayment] Query PartnerPayment task';
 export const QUERY_PARTNER_PAYMENT_TASK_SUCCESS = '[PartnerPayment] Query PartnerPayment task success';
 export const QUERY_PARTNER_PAYMENT_TASK_ERROR = '[PartnerPayment] Query PartnerPayment task error';
-export const NEW_PARTNER_PAYMENT_TASK = '[PartnerPayment] New PartnerPayment';
-export const RELOAD_PARTNER_PAYMENT_PAGE = '[PartnerPayment] Reload PartnerPayment page';
 export const LOAD_PARTNER_PAYMENT = '[PartnerPayment] Load PartnerPayment';
 export const RESET_PARTNER_PAYMENT = '[PartnerPayment] Reset PartnerPayment';
 
@@ -122,24 +112,6 @@ export const findPartnerPaymentByReferenceNoErrorAction = createAction(
     FIND_PARTNER_PAYMENT_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordPartnerPaymentsAction = createAction(
-    FIND_RECORD_PARTNER_PAYMENTS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordPartnerPaymentsSuccessAction = createAction(
-    FIND_RECORD_PARTNER_PAYMENTS_SUCCESS,
-    props<PartnerPaymentRecordSummaryResult>());
-
-export const findRecordPartnerPaymentsErrorAction = createAction(
-    FIND_RECORD_PARTNER_PAYMENTS_ERROR,
-    props<ApplicationError>());
-
 export const findAssignedPartnerPaymentsAction = createAction(
     FIND_ASSIGNED_PARTNER_PAYMENTS,
     props<{ filter?: string, page?: number }>());
@@ -166,7 +138,7 @@ export const findPooledPartnerPaymentsErrorAction = createAction(
 
 export const findArchivedPartnerPaymentsAction = createAction(
     FIND_ARCHIVED_PARTNER_PAYMENTS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
 
 export const findArchivedPartnerPaymentsSuccessAction = createAction(
     FIND_ARCHIVED_PARTNER_PAYMENTS_SUCCESS,
@@ -176,27 +148,18 @@ export const findArchivedPartnerPaymentsErrorAction = createAction(
     FIND_ARCHIVED_PARTNER_PAYMENTS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedPartnerPaymentAction = createAction(
-    COUNT_ASSIGNED_PARTNER_PAYMENT);
+export const countPartnerPaymentTaskAction = createAction(
+    COUNT_PARTNER_PAYMENT_TASK);
 
-export const countAssignedPartnerPaymentSuccessAction = createAction(
-    COUNT_ASSIGNED_PARTNER_PAYMENT_SUCCESS,
-    props<{ count: number }>());
+export const countPartnerPaymentTaskSuccessAction = createAction(
+    COUNT_PARTNER_PAYMENT_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedPartnerPaymentErrorAction = createAction(
-    COUNT_ASSIGNED_PARTNER_PAYMENT_ERROR,
+export const countPartnerPaymentTaskErrorAction = createAction(
+    COUNT_PARTNER_PAYMENT_TASK_ERROR,
     props<ApplicationError>());
 
-export const countPooledPartnerPaymentAction = createAction(
-    COUNT_POOLED_PARTNER_PAYMENT);
 
-export const countPooledPartnerPaymentSuccessAction = createAction(
-    COUNT_POOLED_PARTNER_PAYMENT_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledPartnerPaymentErrorAction = createAction(
-    COUNT_POOLED_PARTNER_PAYMENT_ERROR,
-    props<ApplicationError>());
 
 export const findPagedPartnerPaymentsAction = createAction(
     FIND_PAGED_PARTNER_PAYMENTS,
@@ -317,12 +280,6 @@ export const QueryPartnerPaymentTaskSuccessAction = createAction(
 export const queryPartnerPaymentTaskErrorAction = createAction(
     QUERY_PARTNER_PAYMENT_TASK_ERROR,
     props<ApplicationError>());
-
-export const newPartnerPaymentTaskAction = createAction(
-    NEW_PARTNER_PAYMENT_TASK);
-
-export const reloadPartnerPaymentPageAction = createAction(
-    RELOAD_PARTNER_PAYMENT_PAGE);
 
 export const loadPartnerPaymentAction = createAction(
     LOAD_PARTNER_PAYMENT,

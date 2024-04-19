@@ -1,14 +1,13 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initContributorRevisionTaskSummary,} from '@app/shared/models/contributor-revision.model';
 import {
-    countAssignedContributorRevisionSuccessAction,
-    countPooledContributorRevisionSuccessAction,
+    countContributorRevisionTaskSuccessAction,
+    findArchivedContributorRevisionsSuccessAction,
     findAssignedContributorRevisionsSuccessAction,
     findContributorRevisionByReferenceNoSuccessAction,
     findContributorRevisionTaskByTaskIdSuccessAction,
     findPagedContributorRevisionsSuccessAction,
     findPooledContributorRevisionsSuccessAction,
-    findRecordContributorRevisionsSuccessAction,
     loadContributorRevisionAction,
     newContributorRevisionTaskAction
 } from '@app/registry/contributor-revisions/store/contributor-revision.action';
@@ -29,11 +28,11 @@ const reducer = createReducer(
     on(findPooledContributorRevisionsSuccessAction, (state, result) => {
         return {...state, contributorRevisionTaskResult: result};
     }),
-    on(countAssignedContributorRevisionSuccessAction, (state, {count}) => {
-        return {...state, contributorRevisionAssignedTaskCount: count};
+    on(findArchivedContributorRevisionsSuccessAction, (state, result) => {
+        return {...state, contributorRevisionRecordResult: result};
     }),
-    on(countPooledContributorRevisionSuccessAction, (state, {count}) => {
-        return {...state, contributorRevisionPooledTaskCount: count};
+    on(countContributorRevisionTaskSuccessAction, (state, count) => {
+        return {...state, contributorRevisionAssignedTaskCount: count};
     }),
     on(findContributorRevisionTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, contributorRevisionTask: result};
@@ -43,9 +42,6 @@ const reducer = createReducer(
     }),
     on(newContributorRevisionTaskAction, (state, result) => {
         return {...state, contributorRevisionTask: initContributorRevisionTaskSummary};
-    }),
-    on(findRecordContributorRevisionsSuccessAction, (state, result) => {
-        return {...state, contributorRevisionRecordResult: result};
     }),
     on(findContributorRevisionByReferenceNoSuccessAction, (state, result) => {
         return {...state, contributorRevision: result};

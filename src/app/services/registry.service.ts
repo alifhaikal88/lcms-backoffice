@@ -392,7 +392,7 @@ export class RegistryService {
         return this.http.get<ContributorRevisionTaskSummaryResult>(url);
     }
 
-    findRecordContributorRevisions(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<ContributorRevisionRecordSummaryResult> {
+    findArchivedContributorRevisions(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ContributorRevisionRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contributor-revisions/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -483,7 +483,7 @@ export class RegistryService {
         return this.http.get<ContributionRevisionTaskSummaryResult>(url);
     }
 
-    findRecordContributionRevisions(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<ContributionRevisionRecordSummaryResult> {
+    findArchivedContributionRevisions(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ContributionRevisionRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contribution-revisions/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {

@@ -20,15 +20,15 @@ import {
     initPartnerPaymentWithdrawals,
     PartnerPaymentWithdrawal
 } from "@app/shared/models/partner-payment-withdrawal.model";
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface PartnerPaymentState {
+    partnerPaymentTaskCount: TaskCount;
     partnerPaymentTaskResult: PartnerPaymentTaskSummaryResult;
     partnerPaymentTask: PartnerPaymentTaskSummary;
     partnerPaymentRecordResult: PartnerPaymentRecordSummaryResult;
     partnerPaymentResult: PartnerPaymentResult;
     partnerPayment: PartnerPayment;
-    partnerPaymentAssignedTaskCount: number;
-    partnerPaymentPooledTaskCount: number;
     partnerPayments: PartnerPayment[],
     partnerPaymentWithdrawals: PartnerPaymentWithdrawal[];
     partnerPaymentTransactions: PartnerPaymentTransaction[];
@@ -36,13 +36,12 @@ export interface PartnerPaymentState {
 }
 
 export const initState: PartnerPaymentState = {
+    partnerPaymentTaskCount: initTaskCount,
     partnerPaymentTaskResult: initPartnerPaymentTaskResult,
     partnerPaymentTask: initPartnerPaymentTaskSummary,
     partnerPaymentRecordResult: initPartnerPaymentRecordResult,
     partnerPaymentResult: initPartnerPaymentResult,
     partnerPayment: initPartnerPayment,
-    partnerPaymentAssignedTaskCount: 0,
-    partnerPaymentPooledTaskCount: 0,
     partnerPayments: initPartnerPayments,
     partnerPaymentWithdrawals: initPartnerPaymentWithdrawals,
     partnerPaymentTransactions: initPartnerPaymentTransactions,

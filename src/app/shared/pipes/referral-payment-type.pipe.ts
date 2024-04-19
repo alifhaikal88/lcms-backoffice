@@ -10,8 +10,11 @@ export class ReferralPaymentTypePipe implements PipeTransform {
         }
 
         switch (ReferralPaymentType[value.toString() as keyof typeof ReferralPaymentType]) {
-            case ReferralPaymentType[ReferralPaymentType.DIVIDEND] : {
-                return 'Dividend';
+            case ReferralPaymentType[ReferralPaymentType.DND] : {
+                return 'DND';
+            }
+            case ReferralPaymentType[ReferralPaymentType.REFUND] : {
+                return 'REFUND';
             }
             default: {
 

@@ -9,7 +9,9 @@ import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {selectContributionRevisionRecordResult} from "../../store/contribution-revision.selector";
 import {ContributionRevisionState} from "../../store/contribution-revision.state";
-import {findRecordContributionRevisionsAction} from "../../store/contribution-revision.action";
+import {
+    findArchivedContributionRevisionsAction
+} from "@app/registry/contribution-revisions/store/contribution-revision.action";
 
 @UntilDestroy()
 @Component({
@@ -53,11 +55,11 @@ export class ContributionRevisionArchivedRecordPage implements OnInit, OnDestroy
     }
 
     search() {
-        this.store.dispatch(findRecordContributionRevisionsAction({
+        this.store.dispatch(findArchivedContributionRevisionsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
@@ -88,11 +90,11 @@ export class ContributionRevisionArchivedRecordPage implements OnInit, OnDestroy
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordContributionRevisionsAction({
+        this.store.dispatch(findArchivedContributionRevisionsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
         // }

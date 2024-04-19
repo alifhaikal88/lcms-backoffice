@@ -13,6 +13,7 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {ContributorRevisionTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_CONTRIBUTOR_REVISIONS = '[ContributorRevision] Find Assigned ContributorRevisions';
 export const FIND_ASSIGNED_CONTRIBUTOR_REVISIONS_SUCCESS = '[ContributorRevision] Find Assigned ContributorRevisions Success';
@@ -20,21 +21,12 @@ export const FIND_ASSIGNED_CONTRIBUTOR_REVISIONS_ERROR = '[ContributorRevision] 
 export const FIND_POOLED_CONTRIBUTOR_REVISIONS = '[ContributorRevision] Find Pooled ContributorRevisions';
 export const FIND_POOLED_CONTRIBUTOR_REVISIONS_SUCCESS = '[ContributorRevision] Find Pooled ContributorRevisions Success';
 export const FIND_POOLED_CONTRIBUTOR_REVISIONS_ERROR = '[ContributorRevision] Find Pooled ContributorRevisions Error';
-
-export const FIND_RECORD_CONTRIBUTOR_REVISIONS = '[ContributorRevision] Find Archived ContributorRevisions';
-export const FIND_RECORD_CONTRIBUTOR_REVISIONS_SUCCESS = '[ContributorRevision] Find Archived ContributorRevisions Success';
-export const FIND_RECORD_CONTRIBUTOR_REVISIONS_ERROR = '[ContributorRevision] Find Archived ContributorRevisions Error';
-
 export const FIND_ARCHIVED_CONTRIBUTOR_REVISIONS = '[ContributorRevision] Find Archived ContributorRevisions';
 export const FIND_ARCHIVED_CONTRIBUTOR_REVISIONS_SUCCESS = '[ContributorRevision] Find Archived ContributorRevisions Success';
 export const FIND_ARCHIVED_CONTRIBUTOR_REVISIONS_ERROR = '[ContributorRevision] Find Archived ContributorRevisions Error';
-
-export const COUNT_ASSIGNED_CONTRIBUTOR_REVISION = '[ContributorRevision] Count Assigned ContributorRevisions';
-export const COUNT_ASSIGNED_CONTRIBUTOR_REVISION_SUCCESS = '[ContributorRevision] Count Assigned ContributorRevisions Success';
-export const COUNT_ASSIGNED_CONTRIBUTOR_REVISION_ERROR = '[ContributorRevision] Count Assigned ContributorRevisions Error';
-export const COUNT_POOLED_CONTRIBUTOR_REVISION = '[ContributorRevision] Count Pooled ContributorRevisions';
-export const COUNT_POOLED_CONTRIBUTOR_REVISION_SUCCESS = '[ContributorRevision] Count Pooled ContributorRevisions Success';
-export const COUNT_POOLED_CONTRIBUTOR_REVISION_ERROR = '[ContributorRevision] Count Pooled ContributorRevisions Error';
+export const COUNT_CONTRIBUTOR_REVISION_TASK = '[ContributorRevision] Count Assigned ContributorRevisions Task';
+export const COUNT_CONTRIBUTOR_REVISION_TASK_SUCCESS = '[ContributorRevision] Count Assigned ContributorRevisions Task Success';
+export const COUNT_CONTRIBUTOR_REVISION_TASK_ERROR = '[ContributorRevision] Count Assigned ContributorRevisions Task Error';
 
 export const FIND_CONTRIBUTOR_REVISION_TASK_BY_TASK_ID = '[ContributorRevision] Find ContributorRevision Task By Task Id';
 export const FIND_CONTRIBUTOR_REVISION_TASK_BY_TASK_ID_SUCCESS = '[ContributorRevision] Find ContributorRevision Task By Task Id Success';
@@ -93,24 +85,6 @@ export const findContributorRevisionByReferenceNoErrorAction = createAction(
     FIND_CONTRIBUTOR_REVISION_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordContributorRevisionsAction = createAction(
-    FIND_RECORD_CONTRIBUTOR_REVISIONS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordContributorRevisionsSuccessAction = createAction(
-    FIND_RECORD_CONTRIBUTOR_REVISIONS_SUCCESS,
-    props<ContributorRevisionRecordSummaryResult>());
-
-export const findRecordContributorRevisionsErrorAction = createAction(
-    FIND_RECORD_CONTRIBUTOR_REVISIONS_ERROR,
-    props<ApplicationError>());
-
 export const findAssignedContributorRevisionsAction = createAction(
     FIND_ASSIGNED_CONTRIBUTOR_REVISIONS,
     props<{ filter?: string, page?: number }>());
@@ -137,7 +111,13 @@ export const findPooledContributorRevisionsErrorAction = createAction(
 
 export const findArchivedContributorRevisionsAction = createAction(
     FIND_ARCHIVED_CONTRIBUTOR_REVISIONS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{
+        filter: string,
+        fromDate: Date,
+        toDate: Date,
+        flowState: FlowState,
+        page: number
+    }>());
 
 export const findArchivedContributorRevisionsSuccessAction = createAction(
     FIND_ARCHIVED_CONTRIBUTOR_REVISIONS_SUCCESS,
@@ -147,26 +127,15 @@ export const findArchivedContributorRevisionsErrorAction = createAction(
     FIND_ARCHIVED_CONTRIBUTOR_REVISIONS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedContributorRevisionAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTOR_REVISION);
+export const countContributorRevisionTaskAction = createAction(
+    COUNT_CONTRIBUTOR_REVISION_TASK);
 
-export const countAssignedContributorRevisionSuccessAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTOR_REVISION_SUCCESS,
-    props<{ count: number }>());
+export const countContributorRevisionTaskSuccessAction = createAction(
+    COUNT_CONTRIBUTOR_REVISION_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedContributorRevisionErrorAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTOR_REVISION_ERROR,
-    props<ApplicationError>());
-
-export const countPooledContributorRevisionAction = createAction(
-    COUNT_POOLED_CONTRIBUTOR_REVISION);
-
-export const countPooledContributorRevisionSuccessAction = createAction(
-    COUNT_POOLED_CONTRIBUTOR_REVISION_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledContributorRevisionErrorAction = createAction(
-    COUNT_POOLED_CONTRIBUTOR_REVISION_ERROR,
+export const countContributorRevisionTaskErrorAction = createAction(
+    COUNT_CONTRIBUTOR_REVISION_TASK_ERROR,
     props<ApplicationError>());
 
 export const findPagedContributorRevisionsAction = createAction(

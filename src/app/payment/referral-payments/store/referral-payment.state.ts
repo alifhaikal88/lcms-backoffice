@@ -18,27 +18,26 @@ import {
     initReferralPaymentRecipientTransactions,
     ReferralPaymentRecipientTransaction
 } from "@app/shared/models/referral-payment-recipient-transaction.model";
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface ReferralPaymentState {
+    referralPaymentTaskCount: TaskCount;
     referralPaymentTaskResult: ReferralPaymentTaskSummaryResult;
     referralPaymentTask: ReferralPaymentTaskSummary;
     referralPaymentRecordResult: ReferralPaymentRecordSummaryResult;
     referralPaymentResult: ReferralPaymentResult;
     referralPayment: ReferralPayment;
-    referralPaymentAssignedTaskCount: number;
-    referralPaymentPooledTaskCount: number;
     referralPaymentRecipients: ReferralPaymentRecipient[];
     referralPaymentRecipientTransactions: ReferralPaymentRecipientTransaction[];
 }
 
 export const initState: ReferralPaymentState = {
+    referralPaymentTaskCount: initTaskCount,
     referralPaymentTaskResult: initReferralPaymentTaskResult,
     referralPaymentTask: initReferralPaymentTaskSummary,
     referralPaymentRecordResult: initReferralPaymentRecordResult,
     referralPaymentResult: initReferralPaymentResult,
     referralPayment: initReferralPayment,
-    referralPaymentAssignedTaskCount: 0,
-    referralPaymentPooledTaskCount: 0,
     referralPaymentRecipients: initReferralPaymentRecipients,
     referralPaymentRecipientTransactions: initReferralPaymentRecipientTransactions,
 };

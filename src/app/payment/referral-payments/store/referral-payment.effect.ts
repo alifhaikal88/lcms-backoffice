@@ -17,25 +17,21 @@ import {
     claimReferralPaymentTaskAction,
     claimReferralPaymentTaskSuccessAction,
     completeReferralPaymentTaskAction,
-    completeReferralPaymentTaskSuccessAction,
-    countAssignedReferralPaymentAction,
-    countAssignedReferralPaymentSuccessAction,
-    countPooledReferralPaymentAction,
-    countPooledReferralPaymentSuccessAction,
+    completeReferralPaymentTaskSuccessAction, countReferralPaymentTaskAction, countReferralPaymentTaskSuccessAction,
     deleteReferralPaymentRecipientAction,
     deleteReferralPaymentRecipientErrorAction,
     deleteReferralPaymentRecipientSuccessAction,
     deleteReferralPaymentRecipientTransactionAction,
     deleteReferralPaymentRecipientTransactionErrorAction,
     deleteReferralPaymentRecipientTransactionSuccessAction,
+    findArchivedReferralPaymentsAction,
+    findArchivedReferralPaymentsSuccessAction,
     findAssignedReferralPaymentsAction,
     findAssignedReferralPaymentsSuccessAction,
     findPagedReferralPaymentsAction,
     findPagedReferralPaymentsSuccessAction,
     findPooledReferralPaymentsAction,
     findPooledReferralPaymentsSuccessAction,
-    findRecordReferralPaymentsAction,
-    findRecordReferralPaymentsSuccessAction,
     findReferralPaymentByReferenceNoAction,
     findReferralPaymentByReferenceNoErrorAction,
     findReferralPaymentByReferenceNoSuccessAction,
@@ -126,6 +122,31 @@ export class ReferralPaymentEffects {
             ))
     );
 
+    findArchivedReferralPayments$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedReferralPaymentsAction),
+            switchMap(action =>
+                this.paymentService.findArchivedReferralPayments(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page
+                ).pipe(
+                    map(result => findArchivedReferralPaymentsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
+
     findReferralPaymentTaskByTaskId = createEffect(() =>
         this.action$.pipe(
             ofType(findReferralPaymentTaskByTaskIdAction),
@@ -163,30 +184,6 @@ export class ReferralPaymentEffects {
             )
         ));
 
-    findRecordReferralPayments$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordReferralPaymentsAction),
-            switchMap(action =>
-                this.paymentService.findRecordReferralPayments(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordReferralPaymentsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-            )
-        ));
-
     findPagedReferralPayments$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedReferralPaymentsAction),
@@ -213,7 +210,7 @@ export class ReferralPaymentEffects {
             switchMap(starter => this.paymentService.startReferralPaymentTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['payment/referralPayments/workflow/task', success.result]);
+                        this.router.navigate(['payment/referral-payments/workflow/task', success.result]);
                         return startReferralPaymentTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -234,7 +231,7 @@ export class ReferralPaymentEffects {
             switchMap(action => this.paymentService.completeReferralPaymentTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['payment/referralPayments/inbox/assigned']);
+                        this.router.navigate(['payment/referral-payments/inbox/assigned']);
                         return completeReferralPaymentTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -257,7 +254,7 @@ export class ReferralPaymentEffects {
                 this.paymentService.claimReferralPaymentTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['payment/referralPayments/inbox/assigned']);
+                            this.router.navigate(['payment/referral-payments/inbox/assigned']);
                             return claimReferralPaymentTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -340,24 +337,24 @@ export class ReferralPaymentEffects {
             ),
         ));
 
-    // countAssignedReferralPaymentTask = createEffect(() => this.action$.pipe(
-    //         ofType(countAssignedReferralPaymentAction),
-    //         switchMap(action =>
-    //             this.paymentService.countAssignedReferralPaymentTask()
-    //                 .pipe(
-    //                     map(result => countAssignedReferralPaymentSuccessAction({count: result})),
-    //                     catchError(err => of(toastErrorAction({
-    //                         payload: {
-    //                             life: 5000,
-    //                             severity: 'error',
-    //                             summary: 'Fail',
-    //                             detail: err.error.message
-    //                         }
-    //                     })))
-    //                 )
-    //         )
-    //     )
-    // );
+    countReferralPaymentTask = createEffect(() => this.action$.pipe(
+            ofType(countReferralPaymentTaskAction),
+            switchMap(action =>
+                this.paymentService.countReferralPaymentTask()
+                    .pipe(
+                        map(result => countReferralPaymentTaskSuccessAction(result)),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        )
+    );
 
 
     // recipients

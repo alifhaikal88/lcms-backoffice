@@ -8,8 +8,8 @@ import {ReferralPaymentRecordSummaryResult} from "@app/shared/models/referral-pa
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {selectReferralPaymentRecordResult} from "../../store/referral-payment.selector";
-import {findRecordReferralPaymentsAction} from "../../store/referral-payment.action";
 import {ReferralPaymentState} from "@app/payment/referral-payments/store/referral-payment.state";
+import {findArchivedReferralPaymentsAction} from "@app/payment/referral-payments/store/referral-payment.action";
 
 @UntilDestroy()
 @Component({
@@ -49,15 +49,15 @@ export class ReferralPaymentArchivedRecordPage implements OnInit, OnDestroy {
     }
 
     viewRecord(evt:any) {
-        this.router.navigate(['/payment/referralPayments/records', evt.data.referenceNo]);
+        this.router.navigate(['/payment/referral-payments/records', evt.data.referenceNo]);
     }
 
     search() {
-        this.store.dispatch(findRecordReferralPaymentsAction({
+        this.store.dispatch(findArchivedReferralPaymentsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
@@ -65,9 +65,9 @@ export class ReferralPaymentArchivedRecordPage implements OnInit, OnDestroy {
     resetSearchForm() {
         this.searchForm.reset({
             filter: '',
-            flowState: ' ',
             fromDate: new Date(new Date().getFullYear(), 0),
-            toDate: new Date()
+            toDate: new Date(),
+            flowState: ' ',
         });
         this.focusOnInput();
         // this.hasSearch = false;
@@ -88,11 +88,11 @@ export class ReferralPaymentArchivedRecordPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordReferralPaymentsAction({
+        this.store.dispatch(findArchivedReferralPaymentsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
         // }

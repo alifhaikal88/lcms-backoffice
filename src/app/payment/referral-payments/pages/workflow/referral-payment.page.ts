@@ -160,7 +160,7 @@ export class ReferralPaymentPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
     back() {
-        this.router.navigate(['payment/referralPayments/inbox/assigned']);
+        this.router.navigate(['payment/referral-payments/inbox/assigned']);
     }
 
     ngAfterViewInit() {

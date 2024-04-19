@@ -6,7 +6,6 @@ import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {
-    selectPartnerPaymentPooledCountTask,
     selectPartnerPaymentPooledTaskResult
 } from '../../store/partner-payment.selector';
 import {UntilDestroy} from "@ngneat/until-destroy";
@@ -15,7 +14,7 @@ import {PaymentModuleState} from "@app/payment/payment.state";
 import {PaymentService} from "@app/services/payment.service";
 import {LIMIT} from "@app/app.constants";
 import {
-    countPooledPartnerPaymentAction,
+    countPartnerPaymentTaskAction,
     findPooledPartnerPaymentsAction
 } from "@app/payment/partner-payments/store/partner-payment.action";
 
@@ -45,17 +44,11 @@ export class PartnerPaymentPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.partnerPaymentPooledTaskResult$ = this.store.pipe(select(selectPartnerPaymentPooledTaskResult));
-        this.partnerPaymentPooledCountTask$ = this.store.pipe(select(selectPartnerPaymentPooledCountTask));
         this.store.dispatch(findPooledPartnerPaymentsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledPartnerPaymentAction());
-    }
-
-    createTask() {
-        this.router.navigate(['PartnerPayment/Partner-Payment-tasks/pooled/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['PartnerPayment/Partner-Payment-tasks/pooled', taskId]);
+        this.router.navigate(['/payment/partner-payment-tasks/pooled', taskId]);
     }
 
     claimTask(taskId: string) {
@@ -63,7 +56,7 @@ export class PartnerPaymentPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                // this.store.dispatch(countAssignedProgramWithdrawalAction());
+                this.store.dispatch(countPartnerPaymentTaskAction());
             });
     }
 
@@ -72,7 +65,7 @@ export class PartnerPaymentPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                // this.store.dispatch(countPooledPartnerPaymentAction());
+                this.store.dispatch(countPartnerPaymentTaskAction());
             });
     }
 

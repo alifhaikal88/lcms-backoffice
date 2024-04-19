@@ -6,7 +6,6 @@ import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {
-    selectPartnerPaymentAssignedCountTask,
     selectPartnerPaymentAssignedTaskResult,
 } from '../../store/partner-payment.selector';
 import {LIMIT} from '@app/app.constants';
@@ -15,8 +14,7 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {PaymentModuleState} from '@app/payment/payment.state';
 import {PaymentService} from '@app/services/payment.service';
 import {
-    countAssignedPartnerPaymentAction,
-    countPooledPartnerPaymentAction,
+    countPartnerPaymentTaskAction,
     findAssignedPartnerPaymentsAction
 } from '../../store/partner-payment.action';
 
@@ -27,7 +25,6 @@ import {
 })
 export class PartnerPaymentAssignedTaskPage implements OnInit, OnDestroy {
     partnerPaymentAssignedTaskResult$!: Observable<PartnerPaymentTaskSummaryResult>;
-    partnerPaymentAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,9 +43,7 @@ export class PartnerPaymentAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.partnerPaymentAssignedTaskResult$ = this.store.pipe(select(selectPartnerPaymentAssignedTaskResult));
-        this.partnerPaymentAssignedCountTask$ = this.store.pipe(select(selectPartnerPaymentAssignedCountTask));
         this.store.dispatch(findAssignedPartnerPaymentsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedPartnerPaymentAction());
     }
 
     createTask() {
@@ -63,8 +58,7 @@ export class PartnerPaymentAssignedTaskPage implements OnInit, OnDestroy {
         this.paymentService.completePartnerPaymentTask(taskId)
             .pipe(take(1))
             .subscribe(() => {
-                this.store.dispatch(countAssignedPartnerPaymentAction());
-                this.store.dispatch(countPooledPartnerPaymentAction());
+                this.store.dispatch(countPartnerPaymentTaskAction());
             });
     }
 

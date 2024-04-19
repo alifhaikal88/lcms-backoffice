@@ -6,7 +6,6 @@ import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {
-    selectReferralPaymentPooledCountTask,
     selectReferralPaymentPooledTaskResult
 } from '../../store/referral-payment.selector';
 import {UntilDestroy} from "@ngneat/until-destroy";
@@ -15,7 +14,7 @@ import {PaymentModuleState} from "@app/payment/payment.state";
 import {PaymentService} from "@app/services/payment.service";
 import {LIMIT} from "@app/app.constants";
 import {
-    countPooledReferralPaymentAction,
+    countReferralPaymentTaskAction,
     findPooledReferralPaymentsAction
 } from "@app/payment/referral-payments/store/referral-payment.action";
 
@@ -26,7 +25,6 @@ import {
 })
 export class ReferralPaymentPooledTaskPage implements OnInit, OnDestroy {
     referralPaymentPooledTaskResult$!: Observable<ReferralPaymentTaskSummaryResult>;
-    referralPaymentPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -45,17 +43,11 @@ export class ReferralPaymentPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.referralPaymentPooledTaskResult$ = this.store.pipe(select(selectReferralPaymentPooledTaskResult));
-        this.referralPaymentPooledCountTask$ = this.store.pipe(select(selectReferralPaymentPooledCountTask));
         this.store.dispatch(findPooledReferralPaymentsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledReferralPaymentAction());
-    }
-
-    createTask() {
-        this.router.navigate(['ReferralPayment/Referral-Payment-tasks/pooled/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['ReferralPayment/Referral-Payment-tasks/pooled', taskId]);
+        this.router.navigate(['payment/referral-payment-tasks/pooled', taskId]);
     }
 
     claimTask(taskId: string) {
@@ -63,7 +55,7 @@ export class ReferralPaymentPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                // this.store.dispatch(countReferralPaymentTaskAction());
+                this.store.dispatch(countReferralPaymentTaskAction());
             });
     }
 
@@ -72,7 +64,7 @@ export class ReferralPaymentPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                // this.store.dispatch(countPooledReferralPaymentAction());
+                this.store.dispatch(countReferralPaymentTaskAction());
             });
     }
 

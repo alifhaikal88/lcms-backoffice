@@ -6,7 +6,6 @@ import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {
-    selectContributorRevisionAssignedCountTask,
     selectContributorRevisionAssignedTaskResult,
 } from '../../store/contributor-revision.selector';
 import {LIMIT} from '@app/app.constants';
@@ -15,8 +14,7 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {RegistryModuleState} from '@app/registry/registry.state';
 import {RegistryService} from '@app/services/registry.service';
 import {
-    countAssignedContributorRevisionAction,
-    countPooledContributorRevisionAction,
+     countContributorRevisionTaskAction,
     findAssignedContributorRevisionsAction
 } from '../../store/contributor-revision.action';
 
@@ -27,7 +25,6 @@ import {
 })
 export class ContributorRevisionAssignedTaskPage implements OnInit, OnDestroy {
     contributorRevisionAssignedTaskResult$!: Observable<ContributorRevisionTaskSummaryResult>;
-    contributorRevisionAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,9 +43,7 @@ export class ContributorRevisionAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.contributorRevisionAssignedTaskResult$ = this.store.pipe(select(selectContributorRevisionAssignedTaskResult));
-        this.contributorRevisionAssignedCountTask$ = this.store.pipe(select(selectContributorRevisionAssignedCountTask));
         this.store.dispatch(findAssignedContributorRevisionsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedContributorRevisionAction());
     }
 
     createTask() {
@@ -63,8 +58,7 @@ export class ContributorRevisionAssignedTaskPage implements OnInit, OnDestroy {
         this.registryService.completeContributorRevisionTask(taskId)
             .pipe(take(1))
             .subscribe(() => {
-                this.store.dispatch(countAssignedContributorRevisionAction());
-                this.store.dispatch(countPooledContributorRevisionAction());
+                this.store.dispatch(countContributorRevisionTaskAction());
             });
     }
 

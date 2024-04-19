@@ -14,14 +14,13 @@ import {
     claimPartnerPaymentTaskAction,
     claimPartnerPaymentTaskSuccessAction,
     completePartnerPaymentTaskAction,
-    completePartnerPaymentTaskSuccessAction,
-    countAssignedPartnerPaymentAction,
-    countAssignedPartnerPaymentSuccessAction,
-    countPooledPartnerPaymentAction,
-    countPooledPartnerPaymentSuccessAction,
+    completePartnerPaymentTaskSuccessAction, countPartnerPaymentTaskAction,
+    countPartnerPaymentTaskSuccessAction,
     deletePartnerPaymentTransactionAction,
     deletePartnerPaymentTransactionErrorAction,
     deletePartnerPaymentTransactionSuccessAction,
+    findArchivedPartnerPaymentsAction,
+    findArchivedPartnerPaymentsSuccessAction,
     findAssignedPartnerPaymentsAction,
     findAssignedPartnerPaymentsSuccessAction,
     findPagedPartnerPaymentsAction,
@@ -36,12 +35,11 @@ import {
     findPartnerPaymentTransactionsAction,
     findPartnerPaymentTransactionsErrorAction,
     findPartnerPaymentTransactionsSuccessAction,
-    findPartnerPaymentWithdrawalsAction, findPartnerPaymentWithdrawalsErrorAction,
+    findPartnerPaymentWithdrawalsAction,
+    findPartnerPaymentWithdrawalsErrorAction,
     findPartnerPaymentWithdrawalsSuccessAction,
     findPooledPartnerPaymentsAction,
     findPooledPartnerPaymentsSuccessAction,
-    findRecordPartnerPaymentsAction,
-    findRecordPartnerPaymentsSuccessAction,
     findUndisbursedAtm101WithdrawalsAction,
     findUndisbursedAtm101WithdrawalsErrorAction,
     findUndisbursedAtm101WithdrawalsSuccessAction,
@@ -124,6 +122,31 @@ export class PartnerPaymentEffects {
             ))
     );
 
+
+    findArchivedPartnerPayments$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedPartnerPaymentsAction),
+            switchMap(action =>
+                this.paymentService.findArchivedPartnerPayments(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page
+                ).pipe(
+                    map(result => findArchivedPartnerPaymentsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
     findPartnerPaymentTaskByTaskId = createEffect(() =>
         this.action$.pipe(
             ofType(findPartnerPaymentTaskByTaskIdAction),
@@ -158,30 +181,6 @@ export class PartnerPaymentEffects {
                             }
                         })))
                     )
-            )
-        ));
-
-    findRecordPartnerPayments$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordPartnerPaymentsAction),
-            switchMap(action =>
-                this.paymentService.findRecordPartnerPayments(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordPartnerPaymentsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
             )
         ));
 
@@ -338,25 +337,25 @@ export class PartnerPaymentEffects {
             ),
         ));
 
-    //
-    // countAssignedPartnerPaymentTask = createEffect(() => this.action$.pipe(
-    //     ofType(countAssignedPartnerPaymentAction),
-    //     switchMap(action =>
-    //         this.paymentService.countAssignedPartnerPaymentTask()
-    //             .pipe(
-    //                 map(result => countAssignedPartnerPaymentSuccessAction({count: result})),
-    //                 catchError(err => of(toastErrorAction({
-    //                     payload: {
-    //                         life: 5000,
-    //                         severity: 'error',
-    //                         summary: 'Fail',
-    //                         detail: err.error.message
-    //                     }
-    //                 })))
-    //             )
-    //     )
-    // ));
-    //
+
+    countPartnerPaymentTask = createEffect(() => this.action$.pipe(
+        ofType(countPartnerPaymentTaskAction),
+        switchMap(action =>
+            this.paymentService.countPartnerPaymentTask()
+                .pipe(
+                    map(result => countPartnerPaymentTaskSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+        )
+    ));
+
 
     // withdrawals
     findPartnerPaymentWithdrawals$ = createEffect(() =>

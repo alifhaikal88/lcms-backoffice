@@ -70,7 +70,7 @@ export const initReferralPayment: ReferralPayment = {
     flowData: undefined,
     flowState: undefined,
     id: undefined,
-    paymentType: ReferralPaymentType.DIVIDEND,
+    paymentType: undefined,
     label: "",
     metaState: undefined,
     modifiedDate: undefined,

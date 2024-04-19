@@ -6,7 +6,6 @@ import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {
-    selectReferralPaymentAssignedCountTask,
     selectReferralPaymentAssignedTaskResult,
 } from '../../store/referral-payment.selector';
 import {LIMIT} from '@app/app.constants';
@@ -15,8 +14,7 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {PaymentModuleState} from '@app/payment/payment.state';
 import {PaymentService} from '@app/services/payment.service';
 import {
-    countAssignedReferralPaymentAction,
-    countPooledReferralPaymentAction,
+    countReferralPaymentTaskAction,
     findAssignedReferralPaymentsAction
 } from '../../store/referral-payment.action';
 
@@ -27,7 +25,6 @@ import {
 })
 export class ReferralPaymentAssignedTaskPage implements OnInit, OnDestroy {
     referralPaymentAssignedTaskResult$!: Observable<ReferralPaymentTaskSummaryResult>;
-    referralPaymentAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,25 +43,22 @@ export class ReferralPaymentAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.referralPaymentAssignedTaskResult$ = this.store.pipe(select(selectReferralPaymentAssignedTaskResult));
-        this.referralPaymentAssignedCountTask$ = this.store.pipe(select(selectReferralPaymentAssignedCountTask));
         this.store.dispatch(findAssignedReferralPaymentsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedReferralPaymentAction());
     }
 
     createTask() {
-        this.router.navigate(['payment/referralPayments/workflow/new']);
+        this.router.navigate(['payment/referral-payments/workflow/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['payment/referralPayments/workflow/task', taskId]);
+        this.router.navigate(['payment/referral-payments/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {
         this.paymentService.completeReferralPaymentTask(taskId)
             .pipe(take(1))
             .subscribe(() => {
-                this.store.dispatch(countAssignedReferralPaymentAction());
-                this.store.dispatch(countPooledReferralPaymentAction());
+                this.store.dispatch(countReferralPaymentTaskAction());
             });
     }
 

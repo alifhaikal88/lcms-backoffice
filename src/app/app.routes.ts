@@ -6,7 +6,7 @@ import {AuthGuard} from "@app/shared/guards/auth.guard";
 
 const routerOptions: ExtraOptions = {
     anchorScrolling: 'enabled',
-    // enableTracing: true,
+    enableTracing: true,
 };
 
 const routes: Routes = [

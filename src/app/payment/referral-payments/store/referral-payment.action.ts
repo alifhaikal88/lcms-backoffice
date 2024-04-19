@@ -15,6 +15,7 @@ import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {ReferralPaymentTaskStarter} from "@app/shared/models/referral-payment-task-starter.model";
 import {ReferralPaymentRecipient} from "@app/shared/models/referral-payment-recipient.model";
 import {ReferralPaymentRecipientTransaction} from "@app/shared/models/referral-payment-recipient-transaction.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_REFERRAL_PAYMENTS = '[ReferralPayment] Find Assigned ReferralPayments';
 export const FIND_ASSIGNED_REFERRAL_PAYMENTS_SUCCESS = '[ReferralPayment] Find Assigned ReferralPayments Success';
@@ -22,21 +23,12 @@ export const FIND_ASSIGNED_REFERRAL_PAYMENTS_ERROR = '[ReferralPayment] Find Ass
 export const FIND_POOLED_REFERRAL_PAYMENTS = '[ReferralPayment] Find Pooled ReferralPayments';
 export const FIND_POOLED_REFERRAL_PAYMENTS_SUCCESS = '[ReferralPayment] Find Pooled ReferralPayments Success';
 export const FIND_POOLED_REFERRAL_PAYMENTS_ERROR = '[ReferralPayment] Find Pooled ReferralPayments Error';
-
-export const FIND_RECORD_REFERRAL_PAYMENTS = '[ReferralPayment] Find Archived ReferralPayments';
-export const FIND_RECORD_REFERRAL_PAYMENTS_SUCCESS = '[ReferralPayment] Find Archived ReferralPayments Success';
-export const FIND_RECORD_REFERRAL_PAYMENTS_ERROR = '[ReferralPayment] Find Archived ReferralPayments Error';
-
 export const FIND_ARCHIVED_REFERRAL_PAYMENTS = '[ReferralPayment] Find Archived ReferralPayments';
 export const FIND_ARCHIVED_REFERRAL_PAYMENTS_SUCCESS = '[ReferralPayment] Find Archived ReferralPayments Success';
 export const FIND_ARCHIVED_REFERRAL_PAYMENTS_ERROR = '[ReferralPayment] Find Archived ReferralPayments Error';
-
-export const COUNT_ASSIGNED_REFERRAL_PAYMENT = '[ReferralPayment] Count Assigned ReferralPayments';
-export const COUNT_ASSIGNED_REFERRAL_PAYMENT_SUCCESS = '[ReferralPayment] Count Assigned ReferralPayments Success';
-export const COUNT_ASSIGNED_REFERRAL_PAYMENT_ERROR = '[ReferralPayment] Count Assigned ReferralPayments Error';
-export const COUNT_POOLED_REFERRAL_PAYMENT = '[ReferralPayment] Count Pooled ReferralPayments';
-export const COUNT_POOLED_REFERRAL_PAYMENT_SUCCESS = '[ReferralPayment] Count Pooled ReferralPayments Success';
-export const COUNT_POOLED_REFERRAL_PAYMENT_ERROR = '[ReferralPayment] Count Pooled ReferralPayments Error';
+export const COUNT_REFERRAL_PAYMENT_TASK = '[ReferralPayment] Count  ReferralPayments Task';
+export const COUNT_REFERRAL_PAYMENT_TASK_SUCCESS = '[ReferralPayment] Count  ReferralPayments TaskSuccess';
+export const COUNT_REFERRAL_PAYMENT_TASK_ERROR = '[ReferralPayment] Count  ReferralPayments TaskError';
 
 export const FIND_REFERRAL_PAYMENT_TASK_BY_TASK_ID = '[ReferralPayment] Find ReferralPayment Task By Task Id';
 export const FIND_REFERRAL_PAYMENT_TASK_BY_TASK_ID_SUCCESS = '[ReferralPayment] Find ReferralPayment Task By Task Id Success';
@@ -75,7 +67,6 @@ export const UPDATE_REFERRAL_PAYMENT_ERROR = '[ReferralPayment] Update ReferralP
 export const QUERY_REFERRAL_PAYMENT_TASK = '[ReferralPayment] Query ReferralPayment task';
 export const QUERY_REFERRAL_PAYMENT_TASK_SUCCESS = '[ReferralPayment] Query ReferralPayment task success';
 export const QUERY_REFERRAL_PAYMENT_TASK_ERROR = '[ReferralPayment] Query ReferralPayment task error';
-export const NEW_REFERRAL_PAYMENT_TASK = '[ReferralPayment] New ReferralPayment';
 export const RELOAD_REFERRAL_PAYMENT_PAGE = '[ReferralPayment] Reload ReferralPayment page';
 export const LOAD_REFERRAL_PAYMENT = '[ReferralPayment] Load ReferralPayment';
 export const RESET_REFERRAL_PAYMENT = '[ReferralPayment] Reset ReferralPayment';
@@ -120,24 +111,6 @@ export const findReferralPaymentByReferenceNoErrorAction = createAction(
     FIND_REFERRAL_PAYMENT_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordReferralPaymentsAction = createAction(
-    FIND_RECORD_REFERRAL_PAYMENTS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordReferralPaymentsSuccessAction = createAction(
-    FIND_RECORD_REFERRAL_PAYMENTS_SUCCESS,
-    props<ReferralPaymentRecordSummaryResult>());
-
-export const findRecordReferralPaymentsErrorAction = createAction(
-    FIND_RECORD_REFERRAL_PAYMENTS_ERROR,
-    props<ApplicationError>());
-
 export const findAssignedReferralPaymentsAction = createAction(
     FIND_ASSIGNED_REFERRAL_PAYMENTS,
     props<{ filter?: string, page?: number }>());
@@ -164,7 +137,7 @@ export const findPooledReferralPaymentsErrorAction = createAction(
 
 export const findArchivedReferralPaymentsAction = createAction(
     FIND_ARCHIVED_REFERRAL_PAYMENTS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
 
 export const findArchivedReferralPaymentsSuccessAction = createAction(
     FIND_ARCHIVED_REFERRAL_PAYMENTS_SUCCESS,
@@ -174,26 +147,15 @@ export const findArchivedReferralPaymentsErrorAction = createAction(
     FIND_ARCHIVED_REFERRAL_PAYMENTS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedReferralPaymentAction = createAction(
-    COUNT_ASSIGNED_REFERRAL_PAYMENT);
+export const countReferralPaymentTaskAction = createAction(
+    COUNT_REFERRAL_PAYMENT_TASK);
 
-export const countAssignedReferralPaymentSuccessAction = createAction(
-    COUNT_ASSIGNED_REFERRAL_PAYMENT_SUCCESS,
-    props<{ count: number }>());
+export const countReferralPaymentTaskSuccessAction = createAction(
+    COUNT_REFERRAL_PAYMENT_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedReferralPaymentErrorAction = createAction(
-    COUNT_ASSIGNED_REFERRAL_PAYMENT_ERROR,
-    props<ApplicationError>());
-
-export const countPooledReferralPaymentAction = createAction(
-    COUNT_POOLED_REFERRAL_PAYMENT);
-
-export const countPooledReferralPaymentSuccessAction = createAction(
-    COUNT_POOLED_REFERRAL_PAYMENT_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledReferralPaymentErrorAction = createAction(
-    COUNT_POOLED_REFERRAL_PAYMENT_ERROR,
+export const countReferralPaymentErrorAction = createAction(
+    COUNT_REFERRAL_PAYMENT_TASK_ERROR,
     props<ApplicationError>());
 
 export const findPagedReferralPaymentsAction = createAction(
@@ -316,9 +278,6 @@ export const queryReferralPaymentTaskErrorAction = createAction(
     QUERY_REFERRAL_PAYMENT_TASK_ERROR,
     props<ApplicationError>());
 
-export const newReferralPaymentTaskAction = createAction(
-    NEW_REFERRAL_PAYMENT_TASK);
-
 export const reloadReferralPaymentPageAction = createAction(
     RELOAD_REFERRAL_PAYMENT_PAGE);
 
@@ -395,7 +354,11 @@ export const findReferralPaymentRecipientTransactionsErrorAction = createAction(
 
 export const addReferralPaymentRecipientTransactionAction = createAction(
     ADD_REFERRAL_PAYMENT_TRANSACTION,
-    props<{ payment: ReferralPayment, recipient: ReferralPaymentRecipient, transaction: ReferralPaymentRecipientTransaction }>());
+    props<{
+        payment: ReferralPayment,
+        recipient: ReferralPaymentRecipient,
+        transaction: ReferralPaymentRecipientTransaction
+    }>());
 
 export const addReferralPaymentRecipientTransactionSuccessAction = createAction(
     ADD_REFERRAL_PAYMENT_TRANSACTION_SUCCESS,
@@ -407,7 +370,11 @@ export const addReferralPaymentRecipientTransactionErrorAction = createAction(
 
 export const updateReferralPaymentRecipientTransactionAction = createAction(
     UPDATE_REFERRAL_PAYMENT_TRANSACTION,
-    props<{ payment: ReferralPayment, recipient: ReferralPaymentRecipient, transaction: ReferralPaymentRecipientTransaction }>());
+    props<{
+        payment: ReferralPayment,
+        recipient: ReferralPaymentRecipient,
+        transaction: ReferralPaymentRecipientTransaction
+    }>());
 
 export const updateReferralPaymentRecipientTransactionSuccessAction = createAction(
     UPDATE_REFERRAL_PAYMENT_TRANSACTION_SUCCESS,
@@ -419,7 +386,11 @@ export const updateReferralPaymentRecipientTransactionErrorAction = createAction
 
 export const deleteReferralPaymentRecipientTransactionAction = createAction(
     DELETE_REFERRAL_PAYMENT_TRANSACTION,
-    props<{ payment: ReferralPayment, recipient: ReferralPaymentRecipient, transaction: ReferralPaymentRecipientTransaction }>());
+    props<{
+        payment: ReferralPayment,
+        recipient: ReferralPaymentRecipient,
+        transaction: ReferralPaymentRecipientTransaction
+    }>());
 
 export const deleteReferralPaymentRecipientTransactionSuccessAction = createAction(
     DELETE_REFERRAL_PAYMENT_TRANSACTION_SUCCESS,

@@ -1,3 +1,4 @@
 export enum ReferralPaymentType {
-    DIVIDEND = 'DIVIDEND',
+    DND = 'DND',
+    REFUND = 'REFUND',
 }

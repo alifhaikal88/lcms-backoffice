@@ -13,6 +13,10 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {ContributionRevisionTaskStarter} from "@app/shared/models/contribution-revision-task-starter.model";
+import {
+    COUNT_CONTRIBUTOR_REVISION_TASK, COUNT_CONTRIBUTOR_REVISION_TASK_ERROR,
+    COUNT_CONTRIBUTOR_REVISION_TASK_SUCCESS
+} from "@app/registry/contributor-revisions/store/contributor-revision.action";
 
 export const FIND_ASSIGNED_CONTRIBUTION_REVISIONS = '[ContributionRevision] Find Assigned ContributionRevisions';
 export const FIND_ASSIGNED_CONTRIBUTION_REVISIONS_SUCCESS = '[ContributionRevision] Find Assigned ContributionRevisions Success';
@@ -20,21 +24,12 @@ export const FIND_ASSIGNED_CONTRIBUTION_REVISIONS_ERROR = '[ContributionRevision
 export const FIND_POOLED_CONTRIBUTION_REVISIONS = '[ContributionRevision] Find Pooled ContributionRevisions';
 export const FIND_POOLED_CONTRIBUTION_REVISIONS_SUCCESS = '[ContributionRevision] Find Pooled ContributionRevisions Success';
 export const FIND_POOLED_CONTRIBUTION_REVISIONS_ERROR = '[ContributionRevision] Find Pooled ContributionRevisions Error';
-
-export const FIND_RECORD_CONTRIBUTION_REVISIONS = '[ContributionRevision] Find Archived ContributionRevisions';
-export const FIND_RECORD_CONTRIBUTION_REVISIONS_SUCCESS = '[ContributionRevision] Find Archived ContributionRevisions Success';
-export const FIND_RECORD_CONTRIBUTION_REVISIONS_ERROR = '[ContributionRevision] Find Archived ContributionRevisions Error';
-
 export const FIND_ARCHIVED_CONTRIBUTION_REVISIONS = '[ContributionRevision] Find Archived ContributionRevisions';
 export const FIND_ARCHIVED_CONTRIBUTION_REVISIONS_SUCCESS = '[ContributionRevision] Find Archived ContributionRevisions Success';
 export const FIND_ARCHIVED_CONTRIBUTION_REVISIONS_ERROR = '[ContributionRevision] Find Archived ContributionRevisions Error';
-
-export const COUNT_ASSIGNED_CONTRIBUTION_REVISION = '[ContributionRevision] Count Assigned ContributionRevisions';
-export const COUNT_ASSIGNED_CONTRIBUTION_REVISION_SUCCESS = '[ContributionRevision] Count Assigned ContributionRevisions Success';
-export const COUNT_ASSIGNED_CONTRIBUTION_REVISION_ERROR = '[ContributionRevision] Count Assigned ContributionRevisions Error';
-export const COUNT_POOLED_CONTRIBUTION_REVISION = '[ContributionRevision] Count Pooled ContributionRevisions';
-export const COUNT_POOLED_CONTRIBUTION_REVISION_SUCCESS = '[ContributionRevision] Count Pooled ContributionRevisions Success';
-export const COUNT_POOLED_CONTRIBUTION_REVISION_ERROR = '[ContributionRevision] Count Pooled ContributionRevisions Error';
+export const COUNT_CONTRIBUTION_REVISION_TASK = '[ContributionRevision] Count Assigned ContributionRevisions Task';
+export const COUNT_CONTRIBUTION_REVISION_TASK_SUCCESS = '[ContributionRevision] Count Assigned ContributionRevisions Task Success';
+export const COUNT_CONTRIBUTION_REVISION_TASK_ERROR = '[ContributionRevision] Count Assigned ContributionRevisions Task Error';
 
 export const FIND_CONTRIBUTION_REVISION_TASK_BY_TASK_ID = '[ContributionRevision] Find ContributionRevision Task By Task Id';
 export const FIND_CONTRIBUTION_REVISION_TASK_BY_TASK_ID_SUCCESS = '[ContributionRevision] Find ContributionRevision Task By Task Id Success';
@@ -73,7 +68,6 @@ export const UPDATE_CONTRIBUTION_REVISION_ERROR = '[ContributionRevision] Update
 export const QUERY_CONTRIBUTION_REVISION_TASK = '[ContributionRevision] Query ContributionRevision task';
 export const QUERY_CONTRIBUTION_REVISION_TASK_SUCCESS = '[ContributionRevision] Query ContributionRevision task success';
 export const QUERY_CONTRIBUTION_REVISION_TASK_ERROR = '[ContributionRevision] Query ContributionRevision task error';
-export const NEW_CONTRIBUTION_REVISION_TASK = '[ContributionRevision] New ContributionRevision';
 export const RELOAD_CONTRIBUTION_REVISION_PAGE = '[ContributionRevision] Reload ContributionRevision page';
 export const LOAD_CONTRIBUTION_REVISION = '[ContributionRevision] Load ContributionRevision';
 export const RESET_CONTRIBUTION_REVISION = '[ContributionRevision] Reset ContributionRevision';
@@ -91,24 +85,6 @@ export const findContributionRevisionByReferenceNoSuccessAction = createAction(
 
 export const findContributionRevisionByReferenceNoErrorAction = createAction(
     FIND_CONTRIBUTION_REVISION_BY_REFERENCE_NO_ERROR,
-    props<ApplicationError>());
-
-export const findRecordContributionRevisionsAction = createAction(
-    FIND_RECORD_CONTRIBUTION_REVISIONS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordContributionRevisionsSuccessAction = createAction(
-    FIND_RECORD_CONTRIBUTION_REVISIONS_SUCCESS,
-    props<ContributionRevisionRecordSummaryResult>());
-
-export const findRecordContributionRevisionsErrorAction = createAction(
-    FIND_RECORD_CONTRIBUTION_REVISIONS_ERROR,
     props<ApplicationError>());
 
 export const findAssignedContributionRevisionsAction = createAction(
@@ -137,7 +113,7 @@ export const findPooledContributionRevisionsErrorAction = createAction(
 
 export const findArchivedContributionRevisionsAction = createAction(
     FIND_ARCHIVED_CONTRIBUTION_REVISIONS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
 
 export const findArchivedContributionRevisionsSuccessAction = createAction(
     FIND_ARCHIVED_CONTRIBUTION_REVISIONS_SUCCESS,
@@ -147,27 +123,17 @@ export const findArchivedContributionRevisionsErrorAction = createAction(
     FIND_ARCHIVED_CONTRIBUTION_REVISIONS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedContributionRevisionAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTION_REVISION);
+export const countContributionRevisionTaskAction = createAction(
+    COUNT_CONTRIBUTION_REVISION_TASK);
 
-export const countAssignedContributionRevisionSuccessAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTION_REVISION_SUCCESS,
+export const countContributionRevisionTaskSuccessAction = createAction(
+    COUNT_CONTRIBUTION_REVISION_TASK_SUCCESS,
     props<{ count: number }>());
 
-export const countAssignedContributionRevisionErrorAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTION_REVISION_ERROR,
+export const countContributionRevisionTaskErrorAction = createAction(
+    COUNT_CONTRIBUTION_REVISION_TASK_ERROR,
     props<ApplicationError>());
 
-export const countPooledContributionRevisionAction = createAction(
-    COUNT_POOLED_CONTRIBUTION_REVISION);
-
-export const countPooledContributionRevisionSuccessAction = createAction(
-    COUNT_POOLED_CONTRIBUTION_REVISION_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledContributionRevisionErrorAction = createAction(
-    COUNT_POOLED_CONTRIBUTION_REVISION_ERROR,
-    props<ApplicationError>());
 
 export const findPagedContributionRevisionsAction = createAction(
     FIND_PAGED_CONTRIBUTION_REVISIONS,
@@ -288,9 +254,6 @@ export const QueryContributionRevisionTaskSuccessAction = createAction(
 export const queryContributionRevisionTaskErrorAction = createAction(
     QUERY_CONTRIBUTION_REVISION_TASK_ERROR,
     props<ApplicationError>());
-
-export const newContributionRevisionTaskAction = createAction(
-    NEW_CONTRIBUTION_REVISION_TASK);
 
 export const reloadContributionRevisionPageAction = createAction(
     RELOAD_CONTRIBUTION_REVISION_PAGE);

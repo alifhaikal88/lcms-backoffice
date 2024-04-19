@@ -14,10 +14,8 @@ import {
     claimContributionRevisionTaskSuccessAction,
     completeContributionRevisionTaskAction,
     completeContributionRevisionTaskSuccessAction,
-    countAssignedContributionRevisionAction,
-    countAssignedContributionRevisionSuccessAction,
-    countPooledContributionRevisionAction,
-    countPooledContributionRevisionSuccessAction,
+    findArchivedContributionRevisionsAction,
+    findArchivedContributionRevisionsSuccessAction,
     findAssignedContributionRevisionsAction,
     findAssignedContributionRevisionsSuccessAction,
     findContributionRevisionByReferenceNoAction,
@@ -31,8 +29,6 @@ import {
     findPagedContributionRevisionsSuccessAction,
     findPooledContributionRevisionsAction,
     findPooledContributionRevisionsSuccessAction,
-    findRecordContributionRevisionsAction,
-    findRecordContributionRevisionsSuccessAction,
     releaseContributionRevisionTaskAction,
     releaseContributionRevisionTaskSuccessAction,
     removeContributionRevisionTaskAction,
@@ -138,18 +134,18 @@ export class ContributionRevisionEffects {
             )
         ));
 
-    findRecordContributionRevisions$ = createEffect(() =>
+    findArchivedContributionRevisions$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findRecordContributionRevisionsAction),
+            ofType(findArchivedContributionRevisionsAction),
             switchMap(action =>
-                this.registryService.findRecordContributionRevisions(
+                this.registryService.findArchivedContributionRevisions(
                     action.filter,
-                    action.page,
-                    action.flowState,
                     action.fromDate,
-                    action.toDate
+                    action.toDate,
+                    action.flowState,
+                    action.page,
                 ).pipe(
-                    map(result => findRecordContributionRevisionsSuccessAction(result)),
+                    map(result => findArchivedContributionRevisionsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
                         payload: {
                             life: 5000,

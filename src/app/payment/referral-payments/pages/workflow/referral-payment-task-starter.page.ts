@@ -20,7 +20,6 @@ export class ReferralPaymentTaskStarterPage implements OnInit {
                 public store: Store<AppState>) {
         this.editorForm = this.fb.group({
             paymentType: [null, Validators.required],
-            partner : [null, Validators.required],
         });
 
     }

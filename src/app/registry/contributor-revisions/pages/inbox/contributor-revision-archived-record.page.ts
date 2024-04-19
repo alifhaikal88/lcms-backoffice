@@ -9,7 +9,9 @@ import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {selectContributorRevisionRecordResult} from "../../store/contributor-revision.selector";
 import {ContributorRevisionState} from "../../store/contributor-revision.state";
-import {findRecordContributorRevisionsAction} from "../../store/contributor-revision.action";
+import {
+    findArchivedContributorRevisionsAction
+} from "@app/registry/contributor-revisions/store/contributor-revision.action";
 
 @UntilDestroy()
 @Component({
@@ -44,20 +46,21 @@ export class ContributorRevisionArchivedRecordPage implements OnInit, OnDestroy 
         this.contributorRevisionRecordResult$ = this.store.pipe(select(selectContributorRevisionRecordResult));
         this.contributorRevisionRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
     }
+
     ngAfterViewInit() {
         this.focusOnInput();
     }
 
-    viewRecord(evt:any) {
+    viewRecord(evt: any) {
         this.router.navigate(['/registry/contributor-revisions/records', evt.data.referenceNo]);
     }
 
     search() {
-        this.store.dispatch(findRecordContributorRevisionsAction({
+        this.store.dispatch(findArchivedContributorRevisionsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
@@ -88,11 +91,11 @@ export class ContributorRevisionArchivedRecordPage implements OnInit, OnDestroy 
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordContributorRevisionsAction({
+        this.store.dispatch(findArchivedContributorRevisionsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
         // }

@@ -14,11 +14,10 @@ import {
     claimContributorRevisionTaskAction,
     claimContributorRevisionTaskSuccessAction,
     completeContributorRevisionTaskAction,
-    completeContributorRevisionTaskSuccessAction,
-    countAssignedContributorRevisionAction,
-    countAssignedContributorRevisionSuccessAction,
-    countPooledContributorRevisionAction,
-    countPooledContributorRevisionSuccessAction,
+    completeContributorRevisionTaskSuccessAction, countContributorRevisionTaskAction,
+    countContributorRevisionTaskSuccessAction,
+    findArchivedContributorRevisionsAction,
+    findArchivedContributorRevisionsSuccessAction,
     findAssignedContributorRevisionsAction,
     findAssignedContributorRevisionsSuccessAction,
     findContributorRevisionByReferenceNoAction,
@@ -32,8 +31,6 @@ import {
     findPagedContributorRevisionsSuccessAction,
     findPooledContributorRevisionsAction,
     findPooledContributorRevisionsSuccessAction,
-    findRecordContributorRevisionsAction,
-    findRecordContributorRevisionsSuccessAction,
     releaseContributorRevisionTaskAction,
     releaseContributorRevisionTaskSuccessAction,
     removeContributorRevisionTaskAction,
@@ -138,18 +135,18 @@ export class ContributorRevisionEffects {
             )
         ));
 
-    findRecordContributorRevisions$ = createEffect(() =>
+    findArchivedContributorRevisions$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findRecordContributorRevisionsAction),
+            ofType(findArchivedContributorRevisionsAction),
             switchMap(action =>
-                this.registryService.findRecordContributorRevisions(
+                this.registryService.findArchivedContributorRevisions(
                     action.filter,
-                    action.page,
-                    action.flowState,
                     action.fromDate,
-                    action.toDate
+                    action.toDate,
+                    action.flowState,
+                    action.page,
                 ).pipe(
-                    map(result => findRecordContributorRevisionsSuccessAction(result)),
+                    map(result => findArchivedContributorRevisionsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
                         payload: {
                             life: 5000,
@@ -311,25 +308,27 @@ export class ContributorRevisionEffects {
                     )
                 )
             ),
-        ));
+        )
+    );
 
 
-    // countAssignedContributorRevisionTask = createEffect(() => this.action$.pipe(
-    //     ofType(countAssignedContributorRevisionAction),
-    //     switchMap(action =>
-    //         this.registryService.countAssignedContributorRevisionTask()
-    //             .pipe(
-    //                 map(result => countAssignedContributorRevisionSuccessAction({count: result})),
-    //                 catchError(err => of(toastErrorAction({
-    //                     payload: {
-    //                         life: 5000,
-    //                         severity: 'error',
-    //                         summary: 'Fail',
-    //                         detail: err.error.message
-    //                     }
-    //                 })))
-    //             )
-    //     )
-    // ));
+    countContributorRevisionTask = createEffect(() => this.action$.pipe(
+            ofType(countContributorRevisionTaskAction),
+            switchMap(action =>
+                this.registryService.countContributorRevisionTask()
+                    .pipe(
+                        map(result => countContributorRevisionTaskSuccessAction(result)),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        )
+    );
 
 }

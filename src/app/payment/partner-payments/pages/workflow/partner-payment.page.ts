@@ -110,7 +110,7 @@ export class PartnerPaymentPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
     back() {
-        this.router.navigate(['payment/partnerPayments/inbox/assigned']);
+        this.router.navigate(['payment/partner-payments/inbox/assigned']);
     }
 
     ngAfterViewInit() {

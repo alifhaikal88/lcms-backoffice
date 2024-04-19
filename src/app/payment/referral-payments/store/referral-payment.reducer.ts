@@ -1,18 +1,16 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initReferralPaymentTaskSummary,} from '@app/shared/models/referral-payment.model';
 import {
-    countAssignedReferralPaymentSuccessAction,
-    countPooledReferralPaymentSuccessAction,
+    countReferralPaymentTaskSuccessAction,
+    findArchivedReferralPaymentsSuccessAction,
     findAssignedReferralPaymentsSuccessAction,
     findPagedReferralPaymentsSuccessAction,
     findPooledReferralPaymentsSuccessAction,
-    findRecordReferralPaymentsSuccessAction,
     findReferralPaymentByReferenceNoSuccessAction,
     findReferralPaymentRecipientsSuccessAction,
     findReferralPaymentRecipientTransactionsSuccessAction,
     findReferralPaymentTaskByTaskIdSuccessAction,
     loadReferralPaymentAction,
-    newReferralPaymentTaskAction
 } from '@app/payment/referral-payments/store/referral-payment.action';
 import {initState, ReferralPaymentState} from '@app/payment/referral-payments/store/referral-payment.state';
 
@@ -28,23 +26,17 @@ const reducer = createReducer(
     on(findPooledReferralPaymentsSuccessAction, (state, result) => {
         return {...state, referralPaymentTaskResult: result};
     }),
-    on(countAssignedReferralPaymentSuccessAction, (state, {count}) => {
-        return {...state, referralPaymentAssignedTaskCount: count};
+    on(findArchivedReferralPaymentsSuccessAction, (state, result) => {
+        return {...state, referralPaymentRecordResult: result};
     }),
-    on(countPooledReferralPaymentSuccessAction, (state, {count}) => {
-        return {...state, referralPaymentPooledTaskCount: count};
+    on(countReferralPaymentTaskSuccessAction, (state, count) => {
+        return {...state, referralPaymentTaskCount: count};
     }),
     on(findReferralPaymentTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, referralPaymentTask: result};
     }),
     on(loadReferralPaymentAction, (state, result) => {
         return {...state, referralPayment: result};
-    }),
-    on(newReferralPaymentTaskAction, (state, result) => {
-        return {...state, referralPaymentTask: initReferralPaymentTaskSummary};
-    }),
-    on(findRecordReferralPaymentsSuccessAction, (state, result) => {
-        return {...state, referralPaymentRecordResult: result};
     }),
     on(findReferralPaymentByReferenceNoSuccessAction, (state, result) => {
         return {...state, referralPayment: result};

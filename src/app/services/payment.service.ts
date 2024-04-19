@@ -100,7 +100,7 @@ export class PaymentService {
         return this.http.get<PartnerPaymentTaskSummaryResult>(url);
     }
 
-    findRecordPartnerPayments(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<PartnerPaymentRecordSummaryResult> {
+    findArchivedPartnerPayments(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<PartnerPaymentRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/partner-payments/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -216,7 +216,7 @@ export class PaymentService {
         return this.http.get<ReferralPaymentTaskSummaryResult>(url);
     }
 
-    findRecordReferralPayments(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<ReferralPaymentRecordSummaryResult> {
+    findArchivedReferralPayments(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ReferralPaymentRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/referral-payments/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {

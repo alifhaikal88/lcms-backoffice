@@ -1,21 +1,20 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initContributionRevisionTaskSummary,} from '@app/shared/models/contribution-revision.model';
 import {
-    countAssignedContributionRevisionSuccessAction,
-    countPooledContributionRevisionSuccessAction,
+    findArchivedContributionRevisionsSuccessAction,
     findAssignedContributionRevisionsSuccessAction,
     findContributionRevisionByReferenceNoSuccessAction,
     findContributionRevisionTaskByTaskIdSuccessAction,
     findPagedContributionRevisionsSuccessAction,
     findPooledContributionRevisionsSuccessAction,
-    findRecordContributionRevisionsSuccessAction,
     loadContributionRevisionAction,
-    newContributionRevisionTaskAction
 } from '@app/registry/contribution-revisions/store/contribution-revision.action';
 import {
     ContributionRevisionState,
     initState
 } from '@app/registry/contribution-revisions/store/contribution-revision.state';
+import {
+    countContributorRevisionTaskSuccessAction
+} from "@app/registry/contributor-revisions/store/contributor-revision.action";
 
 
 const reducer = createReducer(
@@ -29,23 +28,17 @@ const reducer = createReducer(
     on(findPooledContributionRevisionsSuccessAction, (state, result) => {
         return {...state, contributionRevisionTaskResult: result};
     }),
-    on(countAssignedContributionRevisionSuccessAction, (state, {count}) => {
-        return {...state, contributionRevisionAssignedTaskCount: count};
+    on(findArchivedContributionRevisionsSuccessAction, (state, result) => {
+        return {...state, contributionRevisionRecordResult: result};
     }),
-    on(countPooledContributionRevisionSuccessAction, (state, {count}) => {
-        return {...state, contributionRevisionPooledTaskCount: count};
+    on(countContributorRevisionTaskSuccessAction, (state, count) => {
+        return {...state, contributionRevisionAssignedTaskCount: count};
     }),
     on(findContributionRevisionTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, contributionRevisionTask: result};
     }),
     on(loadContributionRevisionAction, (state, result) => {
         return {...state, contributionRevision: result};
-    }),
-    on(newContributionRevisionTaskAction, (state, result) => {
-        return {...state, contributionRevisionTask: initContributionRevisionTaskSummary};
-    }),
-    on(findRecordContributionRevisionsSuccessAction, (state, result) => {
-        return {...state, contributionRevisionRecordResult: result};
     }),
     on(findContributionRevisionByReferenceNoSuccessAction, (state, result) => {
         return {...state, contributionRevision: result};
