@@ -12,9 +12,9 @@ import {
     findStateCodeByCodeAction,
     findStateCodeByCodeErrorAction,
     findStateCodeByCodeSuccessAction,
-    findStateCodesAction,
-    findStateCodesErrorAction,
-    findStateCodesSuccessAction,
+    lookupStateCodesAction,
+    lookupStateCodesErrorAction,
+    lookupStateCodesSuccessAction,
     removeStateCodeAction,
     removeStateCodeErrorAction,
     removeStateCodeSuccessAction,
@@ -57,13 +57,13 @@ export class StateCodeEffects {
                     catchError(error => of(findStateCodeByCodeErrorAction(error))))),
         ));
 
-    findStateCodes$ = createEffect(() =>
+    lookupStateCodes$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findStateCodesAction),
-            switchMap(action => this.commonService.findStateCodes(action.filter)
+            ofType(lookupStateCodesAction),
+            switchMap(action => this.commonService.lookupStateCodes(action.filter)
                 .pipe(
-                    map((stateCodes) => findStateCodesSuccessAction({stateCodes})),
-                    catchError(error => of(findStateCodesErrorAction(error))))),
+                    map((choice) => lookupStateCodesSuccessAction({choices:choice})),
+                    catchError(error => of(lookupStateCodesErrorAction(error))))),
         ));
 
     saveStateCode$ = createEffect(() =>

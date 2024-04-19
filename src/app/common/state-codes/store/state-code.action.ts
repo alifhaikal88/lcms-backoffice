@@ -6,9 +6,9 @@ import {StateCode, StateCodeResult} from '@app/shared/models/state-code.model';
 export const FIND_PAGED_STATE_CODES = '[StateCode] Find Paged State Codes';
 export const FIND_PAGED_STATE_CODES_SUCCESS = '[StateCode] Find Paged State Codes Success';
 export const FIND_PAGED_STATE_CODES_ERROR = '[StateCode] Find Paged State Codes Error';
-export const FIND_STATE_CODES = '[StateCode] Find State Codes';
-export const FIND_STATE_CODES_SUCCESS = '[StateCode] Find State Codes Success';
-export const FIND_STATE_CODES_ERROR = '[StateCode] Find State Codes Error';
+export const LOOKUP_STATE_CODES = '[StateCode] Lookup State Codes';
+export const LOOKUP_STATE_CODES_SUCCESS = '[StateCode] Lookup State Codes Success';
+export const LOOKUP_STATE_CODES_ERROR = '[StateCode] Lookup State Codes Error';
 export const FIND_STATE_CODE_BY_CODE = '[StateCode] Find State Code By Code';
 export const FIND_STATE_CODE_BY_CODE_SUCCESS = '[StateCode] Find State Code By Code Success';
 export const FIND_STATE_CODE_BY_CODE_ERROR = '[StateCode] Find State Code By Code Error';
@@ -36,16 +36,16 @@ export const findPagedStateCodesErrorAction = createAction(
     props<ApplicationError>());
 
 
-export const findStateCodesAction = createAction(
-    FIND_STATE_CODES,
+export const lookupStateCodesAction = createAction(
+    LOOKUP_STATE_CODES,
     props<{ filter: string }>());
 
-export const findStateCodesSuccessAction = createAction(
-    FIND_STATE_CODES_SUCCESS,
-    props<{ stateCodes: StateCode[] }>());
+export const lookupStateCodesSuccessAction = createAction(
+    LOOKUP_STATE_CODES_SUCCESS,
+    props<{ choices: StateCode[] }>());
 
-export const findStateCodesErrorAction = createAction(
-    FIND_STATE_CODES_ERROR,
+export const lookupStateCodesErrorAction = createAction(
+    LOOKUP_STATE_CODES_ERROR,
     props<ApplicationError>());
 
 export const findStateCodeByCodeAction = createAction(

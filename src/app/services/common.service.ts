@@ -106,8 +106,8 @@ export class CommonService {
         return this.http.get<StateCode>(url);
     }
 
-    findStateCodes(filter: string): Observable<StateCode[]> {
-        const url = `${this.ENDPOINT_API}/state-codes?filter=${filter}`;
+    lookupStateCodes(filter: string): Observable<StateCode[]> {
+        const url = `${this.ENDPOINT_API}/state-codes/lookup?filter=${filter}`;
         return this.http.get<StateCode[]>(url);
     }
 

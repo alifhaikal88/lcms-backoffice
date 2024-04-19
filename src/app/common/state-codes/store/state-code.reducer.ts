@@ -2,7 +2,7 @@ import {Action, createReducer, on} from '@ngrx/store';
 import {
     findPagedStateCodesSuccessAction,
     findStateCodeByCodeSuccessAction,
-    findStateCodesSuccessAction
+    lookupStateCodesSuccessAction
 } from '@app/common/state-codes/store/state-code.action';
 import {initState, StateCodeState} from '@app/common/state-codes/store/state-code.state';
 
@@ -15,8 +15,8 @@ const reducer = createReducer(
     on(findStateCodeByCodeSuccessAction, (state, statecode) => {
         return {...state, statecode};
     }),
-    on(findStateCodesSuccessAction, (state, {stateCodes}) => {
-        return {...state, stateCodes};
+    on(lookupStateCodesSuccessAction, (state, {choices}) => {
+        return {...state, stateCodeChoices:choices};
     }),
 );
 

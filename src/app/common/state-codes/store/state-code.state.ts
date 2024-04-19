@@ -8,13 +8,13 @@ import {
 
 export interface StateCodeState {
     stateCodeResult: StateCodeResult;
-    stateCodes: StateCode[];
+    stateCodeChoices: StateCode[];
     stateCode: StateCode;
 }
 
 
 export const initState: StateCodeState = {
     stateCode: initStateCode,
-    stateCodes: initStateCodes,
+    stateCodeChoices: initStateCodes,
     stateCodeResult: initStateCodeResult,
 };

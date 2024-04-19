@@ -15,9 +15,9 @@ import {ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR} from '@angular/for
 import {Dialog} from 'primeng/dialog';
 import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
-import {selectStateCodes} from '@app/common/state-codes/store/state-code.selector';
+import {selectStateCodesChoices} from '@app/common/state-codes/store/state-code.selector';
 import {StateCode} from '@app/shared/models/state-code.model';
-import {findPagedStateCodesAction} from '@app/common/state-codes/store/state-code.action';
+import {findPagedStateCodesAction, lookupStateCodesAction} from '@app/common/state-codes/store/state-code.action';
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
@@ -50,16 +50,15 @@ export class StateCodeLookup implements ControlValueAccessor, OnInit, OnChanges,
     ];
 
     constructor(private store: Store<any>) {
-        this.stateCodes$ = this.store.pipe(select(selectStateCodes));
+        this.stateCodes$ = this.store.pipe(select(selectStateCodesChoices));
     }
 
     ngOnChanges(changes: SimpleChanges) {
     }
 
     ngOnInit() {
-        this.store.dispatch(findPagedStateCodesAction({
+        this.store.dispatch(lookupStateCodesAction({
             filter: this.filterCtl.value,
-            page: 1,
         }));
         this.focusOnInput();
     }
@@ -110,9 +109,8 @@ export class StateCodeLookup implements ControlValueAccessor, OnInit, OnChanges,
     }
 
     search() {
-        this.store.dispatch(findPagedStateCodesAction({
+        this.store.dispatch(lookupStateCodesAction({
             filter: this.filterCtl.value,
-            page: 1,
         }));
         this.focusOnInput();
     }
