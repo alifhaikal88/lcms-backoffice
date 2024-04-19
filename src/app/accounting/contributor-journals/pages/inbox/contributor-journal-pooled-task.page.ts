@@ -6,22 +6,17 @@ import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {
-    selectContributorJournalPooledCountTask,
     selectContributorJournalPooledTaskResult
-} from '../../store/contributor-journal.selector';
-import {LIMIT} from '../../../../app.constants';
-import {ContributorJournalTaskSummaryResult} from '../../../../shared/models/contributor-journal.model';
+} from '@app/accounting/contributor-journals/store/contributor-journal.selector';
+import {LIMIT} from '@app/app.constants';
+import {ContributorJournalTaskSummaryResult} from '@app/shared/models/contributor-journal.model';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {
-    countPooledContributorJournalAction,
+    countContributorJournalTaskAction,
     findPooledContributorJournalsAction
 } from '../../store/contributor-journal.action';
-import {AccountingModuleState} from "../../../accounting.state";
-import {AccountingService} from "../../../../services/accounting.service";
-import {
-    countAssignedProgramWithdrawalAction,
-    countPooledProgramWithdrawalAction
-} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
+import {AccountingModuleState} from "@app/accounting/accounting.state";
+import {AccountingService} from "@app/services/accounting.service";
 
 @UntilDestroy()
 @Component({
@@ -49,9 +44,7 @@ export class ContributorJournalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.contributorJournalPooledTaskResult$ = this.store.pipe(select(selectContributorJournalPooledTaskResult));
-        this.contributorJournalPooledCountTask$ = this.store.pipe(select(selectContributorJournalPooledCountTask));
         this.store.dispatch(findPooledContributorJournalsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledContributorJournalAction());
     }
 
     createTask() {
@@ -67,8 +60,7 @@ export class ContributorJournalPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countAssignedProgramWithdrawalAction());
-                this.store.dispatch(countPooledProgramWithdrawalAction());
+                this.store.dispatch(countContributorJournalTaskAction());
             });
     }
 
@@ -77,8 +69,7 @@ export class ContributorJournalPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countPooledContributorJournalAction());
-                this.store.dispatch(countPooledContributorJournalAction());
+                this.store.dispatch(countContributorJournalTaskAction());
             });
     }
 

@@ -11,12 +11,10 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {DepositModuleState} from '@app/deposit/deposit.state';
 import {DepositService} from '@app/services/deposit.service';
 import {
-    countAssignedContributionChannelProcessorAction,
-    countPooledContributionChannelProcessorAction,
+    countContributionChannelProcessorTaskAction,
     findAssignedContributionChannelProcessorsAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
 import {
-    selectContributionChannelProcessorAssignedCountTask,
     selectContributionChannelProcessorAssignedTaskResult
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";
 
@@ -27,7 +25,6 @@ import {
 })
 export class ContributionChannelProcessorAssignedTaskPage implements OnInit, OnDestroy {
     contributionChannelProcessorAssignedTaskResult$!: Observable<ContributionChannelProcessorTaskSummaryResult>;
-    contributionChannelProcessorAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,7 +43,6 @@ export class ContributionChannelProcessorAssignedTaskPage implements OnInit, OnD
 
     ngOnInit() {
         this.contributionChannelProcessorAssignedTaskResult$ = this.store.pipe(select(selectContributionChannelProcessorAssignedTaskResult));
-        this.contributionChannelProcessorAssignedCountTask$ = this.store.pipe(select(selectContributionChannelProcessorAssignedCountTask));
         this.store.dispatch(findAssignedContributionChannelProcessorsAction({filter: '', page: 1}));
     }
 
@@ -62,8 +58,7 @@ export class ContributionChannelProcessorAssignedTaskPage implements OnInit, OnD
         this.depositService.completeContributionChannelProcessorTask(taskId)
             .pipe(take(1))
             .subscribe(() => {
-                this.store.dispatch(countAssignedContributionChannelProcessorAction());
-                this.store.dispatch(countPooledContributionChannelProcessorAction());
+                this.store.dispatch(countContributionChannelProcessorTaskAction());
             });
     }
 

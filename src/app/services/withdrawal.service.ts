@@ -621,14 +621,9 @@ export class WithdrawalService {
         });
     }
 
-    countAssignedProgramWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/program-withdrawals/count-assigned-task`;
-        return this.http.get<number>(url);
-    }
-
-    countPooledProgramWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/program-withdrawals/count-pooled-task`;
-        return this.http.get<number>(url);
+    countProgramWithdrawalTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
     // =================================================================================================================
@@ -808,15 +803,11 @@ export class WithdrawalService {
         });
     }
 
-    countAssignedEducationWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/education-withdrawals/count-assigned-task`;
-        return this.http.get<number>(url);
+    countEducationWithdrawalTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
-    countPooledEducationWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/education-withdrawals/count-pooled-task`;
-        return this.http.get<number>(url);
-    }
 
     // =================================================================================================================
     // HOUSING WITHDRAWAL
@@ -904,15 +895,11 @@ export class WithdrawalService {
         });
     }
 
-    countAssignedHousingWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/housing-withdrawals/count-assigned-task`;
-        return this.http.get<number>(url);
+    countHousingWithdrawalTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
-    countPooledHousingWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/housing-withdrawals/count-pooled-task`;
-        return this.http.get<number>(url);
-    }
 
     // =================================================================================================================
     // EOS WITHDRAWAL
@@ -1000,14 +987,9 @@ export class WithdrawalService {
         });
     }
 
-    countAssignedEosWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/eos-withdrawals/count-assigned-task`;
-        return this.http.get<number>(url);
-    }
-
-    countPooledEosWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/eos-withdrawals/count-pooled-task`;
-        return this.http.get<number>(url);
+    countEosWithdrawalTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/eos-withdrawals/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
     // =================================================================================================================
@@ -1095,16 +1077,11 @@ export class WithdrawalService {
             queryComment: task.queryComment
         });
     }
-
-    countAssignedDormantWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/dormant-withdrawals/count-assigned-task`;
-        return this.http.get<number>(url);
+    countDormantWithdrawalTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/dormant-withdrawals/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
-    countPooledDormantWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/dormant-withdrawals/count-pooled-task`;
-        return this.http.get<number>(url);
-    }
 
     // =================================================================================================================
     // FIFTY WITHDRAWAL
@@ -1192,15 +1169,11 @@ export class WithdrawalService {
         });
     }
 
-    countAssignedFiftyWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/fifty-withdrawals/count-assigned-task`;
-        return this.http.get<number>(url);
+    countFiftyWithdrawalTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
-    countPooledFiftyWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/fifty-withdrawals/count-pooled-task`;
-        return this.http.get<number>(url);
-    }
 
     // =================================================================================================================
     // VOLUNTARY WITHDRAWAL
@@ -1288,15 +1261,11 @@ export class WithdrawalService {
         });
     }
 
-    countAssignedVoluntaryWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/count-assigned-task`;
-        return this.http.get<number>(url);
+    countVoluntaryWithdrawalTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
-    countPooledVoluntaryWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/count-pooled-task`;
-        return this.http.get<number>(url);
-    }
 
     // =================================================================================================================
     // DEATH WITHDRAWAL
@@ -1384,15 +1353,11 @@ export class WithdrawalService {
         });
     }
 
-    countAssignedDeathWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/death-withdrawals/count-assigned-task`;
-        return this.http.get<number>(url);
+    countDeathWithdrawalTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
-    countPooledDeathWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/death-withdrawals/count-pooled-task`;
-        return this.http.get<number>(url);
-    }
 
     // =================================================================================================================
     // DISABILITY WITHDRAWAL
@@ -1480,14 +1445,9 @@ export class WithdrawalService {
         });
     }
 
-    countAssignedDisabilityWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/disability-withdrawals/count-assigned-task`;
-        return this.http.get<number>(url);
-    }
-
-    countPooledDisabilityWithdrawalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/disability-withdrawals/count-pooled-task`;
-        return this.http.get<number>(url);
+    countDisabilityWithdrawalTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
 
@@ -1575,14 +1535,9 @@ export class WithdrawalService {
         return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
     }
 
-    countAssignedWithdrawalAmendmentTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/withdrawal-amendments/count-assigned-task`;
-        return this.http.get<number>(url);
-    }
-
-    countPooledWithdrawalAmendmentTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/withdrawal-amendments/count-pooled-task`;
-        return this.http.get<number>(url);
+    countWithdrawalAmendmentTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/withdrawal-amendments/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
     // business
@@ -1672,15 +1627,11 @@ export class WithdrawalService {
         return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
     }
 
-    countAssignedWithdrawalCancellationTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/withdrawal-cancellations/count-assigned-task`;
-        return this.http.get<number>(url);
+    countWithdrawalCancellationTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/withdrawal-cancellations/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
-    countPooledWithdrawalCancellationTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/withdrawal-cancellations/count-pooled-task`;
-        return this.http.get<number>(url);
-    }
 
     // business
 

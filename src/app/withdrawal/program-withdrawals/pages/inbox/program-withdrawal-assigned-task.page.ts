@@ -11,12 +11,10 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
-    countAssignedProgramWithdrawalAction,
-    countPooledProgramWithdrawalAction,
+    countProgramWithdrawalTaskAction,
     findAssignedProgramWithdrawalsAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {
-    selectProgramWithdrawalAssignedCountTask,
     selectProgramWithdrawalAssignedTaskResult
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 
@@ -27,7 +25,6 @@ import {
 })
 export class ProgramWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     programWithdrawalAssignedTaskResult$!: Observable<ProgramWithdrawalTaskSummaryResult>;
-    programWithdrawalAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,7 +43,6 @@ export class ProgramWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.programWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectProgramWithdrawalAssignedTaskResult));
-        this.programWithdrawalAssignedCountTask$ = this.store.pipe(select(selectProgramWithdrawalAssignedCountTask));
         this.store.dispatch(findAssignedProgramWithdrawalsAction({filter: '', page: 1}));
         // this.store.dispatch(countAssignedProgramWithdrawalAction());
     }
@@ -63,8 +59,7 @@ export class ProgramWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
         this.withdrawalService.completeProgramWithdrawalTask(taskId)
             .pipe(take(1))
             .subscribe(() => {
-                this.store.dispatch(countAssignedProgramWithdrawalAction());
-                this.store.dispatch(countPooledProgramWithdrawalAction());
+                this.store.dispatch(countProgramWithdrawalTaskAction());
             });
     }
 

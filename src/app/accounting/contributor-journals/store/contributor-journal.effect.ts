@@ -20,10 +20,8 @@ import {
     claimContributorJournalTaskSuccessAction,
     completeContributorJournalTaskAction,
     completeContributorJournalTaskSuccessAction,
-    countAssignedContributorJournalAction,
-    countAssignedContributorJournalSuccessAction,
-    countPooledContributorJournalAction,
-    countPooledContributorJournalSuccessAction,
+    countContributorJournalTaskAction,
+    countContributorJournalTaskSuccessAction,
     deleteContributorJournalEntryAction,
     deleteContributorJournalEntryErrorAction,
     deleteContributorJournalEntrySuccessAction,
@@ -341,12 +339,12 @@ export class ContributorJournalEffects {
         ));
 
 
-    countAssignedContributorJournalTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedContributorJournalAction),
+    countContributorJournalTask = createEffect(() => this.action$.pipe(
+        ofType(countContributorJournalTaskAction),
         switchMap(action =>
-            this.accountingService.countAssignedContributorJournalTask()
+            this.accountingService.countContributorJournalTask()
                 .pipe(
-                    map(result => countAssignedContributorJournalSuccessAction({count: result})),
+                    map(result => countContributorJournalTaskSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
                         payload: {
                             life: 5000,
@@ -358,25 +356,6 @@ export class ContributorJournalEffects {
                 )
         )
     ));
-
-    countPooledContributorJournalTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledContributorJournalAction),
-        switchMap(() =>
-            this.accountingService.countPooledContributorJournalTask()
-                .pipe(
-                    map(result => countPooledContributorJournalSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
-
 
     // entries
 

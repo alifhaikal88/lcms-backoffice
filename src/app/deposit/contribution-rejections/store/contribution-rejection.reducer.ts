@@ -1,8 +1,6 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initContributionRejectionTaskSummary,} from '@app/shared/models/contribution-rejection.model';
 import {
-    countAssignedContributionRejectionSuccessAction,
-    countPooledContributionRejectionSuccessAction,
+    countContributionRejectionTaskSuccessAction, findArchivedContributionRejectionsSuccessAction,
     findAssignedContributionRejectionsSuccessAction,
     findContributionRejectionByReferenceNoSuccessAction,
     findContributionRejectionItemsSuccessAction,
@@ -10,9 +8,7 @@ import {
     findContributionRejectionTransactionsSuccessAction,
     findPagedContributionRejectionsSuccessAction,
     findPooledContributionRejectionsSuccessAction,
-    findRecordContributionRejectionsSuccessAction,
     loadContributionRejectionAction,
-    newContributionRejectionTaskAction
 } from "@app/deposit/contribution-rejections/store/contribution-rejection.action";
 import {
     ContributionRejectionState,
@@ -31,11 +27,11 @@ const reducer = createReducer(
     on(findPooledContributionRejectionsSuccessAction, (state, result) => {
         return {...state, contributionRejectionTaskResult: result};
     }),
-    on(countAssignedContributionRejectionSuccessAction, (state, {count}) => {
-        return {...state, contributionRejectionAssignedTaskCount: count};
+    on(findArchivedContributionRejectionsSuccessAction, (state, result) => {
+        return {...state, contributionRejectionRecordResult: result};
     }),
-    on(countPooledContributionRejectionSuccessAction, (state, {count}) => {
-        return {...state, contributionRejectionPooledTaskCount: count};
+    on(countContributionRejectionTaskSuccessAction, (state, count) => {
+        return {...state, contributionRejectionTaskCount: count};
     }),
     on(findContributionRejectionTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, contributionRejectionTask: result};
@@ -43,20 +39,14 @@ const reducer = createReducer(
     on(loadContributionRejectionAction, (state, result) => {
         return {...state, contributionRejection: result};
     }),
-    on(newContributionRejectionTaskAction, (state, result) => {
-        return {...state, contributionRejectionTask: initContributionRejectionTaskSummary};
-    }),
-    on(findRecordContributionRejectionsSuccessAction, (state, result) => {
-        return {...state, contributionRejectionRecordResult: result};
-    }),
     on(findContributionRejectionByReferenceNoSuccessAction, (state, result) => {
         return {...state, contributionRejection: result};
     }),
     on(findContributionRejectionItemsSuccessAction, (state, {items}) => {
-        return {...state, contributionRejectionItems:items };
+        return {...state, contributionRejectionItems: items};
     }),
     on(findContributionRejectionTransactionsSuccessAction, (state, {transactions}) => {
-        return {...state, contributionRejectionTransactions:transactions };
+        return {...state, contributionRejectionTransactions: transactions};
     }),
 );
 

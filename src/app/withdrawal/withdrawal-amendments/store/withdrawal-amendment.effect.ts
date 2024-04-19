@@ -317,39 +317,21 @@ export class WithdrawalAmendmentEffects {
         ));
 
 
-    countAssignedWithdrawalAmendmentTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedWithdrawalAmendmentAction),
-        switchMap(action =>
-            this.withdrawalService.countAssignedWithdrawalAmendmentTask()
-                .pipe(
-                    map(result => countAssignedWithdrawalAmendmentSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
-
-    countPooledWithdrawalAmendmentTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledWithdrawalAmendmentAction),
-        switchMap(() =>
-            this.withdrawalService.countPooledWithdrawalAmendmentTask()
-                .pipe(
-                    map(result => countPooledWithdrawalAmendmentSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
+    // countAssignedWithdrawalAmendmentTask = createEffect(() => this.action$.pipe(
+    //     ofType(countAssignedWithdrawalAmendmentAction),
+    //     switchMap(action =>
+    //         this.withdrawalService.countAssignedWithdrawalAmendmentTask()
+    //             .pipe(
+    //                 map(result => countAssignedWithdrawalAmendmentSuccessAction({count: result})),
+    //                 catchError(err => of(toastErrorAction({
+    //                     payload: {
+    //                         life: 5000,
+    //                         severity: 'error',
+    //                         summary: 'Fail',
+    //                         detail: err.error.message
+    //                     }
+    //                 })))
+    //             )
+    //     )
+    // ));
 }

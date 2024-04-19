@@ -319,39 +319,22 @@ export class WithdrawalCancellationEffects {
         ));
 
 
-    countAssignedWithdrawalCancellationTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedWithdrawalCancellationAction),
-        switchMap(action =>
-            this.withdrawalService.countAssignedWithdrawalCancellationTask()
-                .pipe(
-                    map(result => countAssignedWithdrawalCancellationSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
+    // countAssignedWithdrawalCancellationTask = createEffect(() => this.action$.pipe(
+    //     ofType(countAssignedWithdrawalCancellationAction),
+    //     switchMap(action =>
+    //         this.withdrawalService.countAssignedWithdrawalCancellationTask()
+    //             .pipe(
+    //                 map(result => countAssignedWithdrawalCancellationSuccessAction({count: result})),
+    //                 catchError(err => of(toastErrorAction({
+    //                     payload: {
+    //                         life: 5000,
+    //                         severity: 'error',
+    //                         summary: 'Fail',
+    //                         detail: err.error.message
+    //                     }
+    //                 })))
+    //             )
+    //     )
+    // ));
 
-    countPooledWithdrawalCancellationTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledWithdrawalCancellationAction),
-        switchMap(() =>
-            this.withdrawalService.countPooledWithdrawalCancellationTask()
-                .pipe(
-                    map(result => countPooledWithdrawalCancellationSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
 }

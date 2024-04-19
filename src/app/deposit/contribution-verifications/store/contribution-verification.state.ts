@@ -14,25 +14,24 @@ import {
     ContributionVerificationTransaction,
     initContributionVerificationTransactions
 } from "@app/shared/models/contribution-verification-transaction.model";
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface ContributionVerificationState {
+    contributionVerificationTaskCount: TaskCount;
     contributionVerificationTaskResult: ContributionVerificationTaskSummaryResult;
     contributionVerificationTask: ContributionVerificationTaskSummary;
     contributionVerificationRecordResult: ContributionVerificationRecordSummaryResult;
     contributionVerificationResult: ContributionVerificationResult;
     contributionVerification: ContributionVerification;
-    contributionVerificationAssignedTaskCount: number;
-    contributionVerificationPooledTaskCount: number;
     contributionVerificationTransactions: ContributionVerificationTransaction[];
 }
 
 export const initState: ContributionVerificationState = {
+    contributionVerificationTaskCount: initTaskCount,
     contributionVerificationTaskResult: initContributionVerificationTaskResult,
     contributionVerificationTask: initContributionVerificationTaskSummary,
     contributionVerificationRecordResult: initContributionVerificationRecordResult,
     contributionVerificationResult: initContributionVerificationResult,
     contributionVerification: initContributionVerification,
-    contributionVerificationAssignedTaskCount: 0,
-    contributionVerificationPooledTaskCount: 0,
     contributionVerificationTransactions: initContributionVerificationTransactions,
 };

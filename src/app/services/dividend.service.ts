@@ -24,6 +24,7 @@ import {
     ContributorAccountCandidate,
     ContributorAccountCandidateResult
 } from "@app/shared/models/contributor-account-candidate.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 @Injectable()
 export class DividendService {
@@ -127,14 +128,9 @@ export class DividendService {
         return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
     }
 
-    countAssignedDividendCalculationTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/dividend-calculations/count-assigned-task`;
-        return this.http.get<number>(url);
-    }
-
-    countPooledDividendCalculationTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/dividend-calculations/count-pooled-task`;
-        return this.http.get<number>(url);
+    countDividendCalculationTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/dividend-calculations/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
     // candidates

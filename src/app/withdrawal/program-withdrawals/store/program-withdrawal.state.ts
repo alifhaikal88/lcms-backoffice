@@ -17,15 +17,15 @@ import {
     initWithdrawalDocumentChecklists,
     WithdrawalDocumentChecklist
 } from "@app/shared/models/withdrawal-document-checklist.model";
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface ProgramWithdrawalState {
+    programWithdrawalTaskCount: TaskCount;
     programWithdrawalTaskResult: ProgramWithdrawalTaskSummaryResult;
     programWithdrawalTask: ProgramWithdrawalTaskSummary;
     programWithdrawalRecordResult: ProgramWithdrawalRecordSummaryResult;
     programWithdrawalResult: ProgramWithdrawalResult;
     programWithdrawal: ProgramWithdrawal;
-    programWithdrawalAssignedTaskCount: number;
-    programWithdrawalPooledTaskCount: number;
     programWithdrawalDocuments: WithdrawalDocument[];
     programWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     programWithdrawalTransactions: WithdrawalTransaction[];
@@ -33,13 +33,12 @@ export interface ProgramWithdrawalState {
 }
 
 export const initState: ProgramWithdrawalState = {
+    programWithdrawalTaskCount: initTaskCount,
     programWithdrawalTaskResult: initProgramWithdrawalTaskResult,
     programWithdrawalTask: initProgramWithdrawalTaskSummary,
     programWithdrawalRecordResult: initProgramWithdrawalRecordResult,
     programWithdrawalResult: initProgramWithdrawalResult,
     programWithdrawal: initProgramWithdrawal,
-    programWithdrawalAssignedTaskCount: 0,
-    programWithdrawalPooledTaskCount: 0,
     programWithdrawalDocuments: initWithdrawalDocuments,
     programWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     programWithdrawalTransactions: initWithdrawalTransactions,

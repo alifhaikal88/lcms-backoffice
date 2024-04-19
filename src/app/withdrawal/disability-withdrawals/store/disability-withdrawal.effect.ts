@@ -327,41 +327,24 @@ export class DisabilityWithdrawalEffects {
         ));
 
 
-    countAssignedDisabilityWithdrawalTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedDisabilityWithdrawalAction),
-        switchMap(action =>
-            this.withdrawalService.countAssignedDisabilityWithdrawalTask()
-                .pipe(
-                    map(result => countAssignedDisabilityWithdrawalSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
-
-    countPooledDisabilityWithdrawalTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledDisabilityWithdrawalAction),
-        switchMap(action =>
-            this.withdrawalService.countPooledDisabilityWithdrawalTask()
-                .pipe(
-                    map(result => countPooledDisabilityWithdrawalSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
+    // countAssignedDisabilityWithdrawalTask = createEffect(() => this.action$.pipe(
+    //     ofType(countAssignedDisabilityWithdrawalAction),
+    //     switchMap(action =>
+    //         this.withdrawalService.countAssignedDisabilityWithdrawalTask()
+    //             .pipe(
+    //                 map(result => countAssignedDisabilityWithdrawalSuccessAction({count: result})),
+    //                 catchError(err => of(toastErrorAction({
+    //                     payload: {
+    //                         life: 5000,
+    //                         severity: 'error',
+    //                         summary: 'Fail',
+    //                         detail: err.error.message
+    //                     }
+    //                 })))
+    //             )
+    //     )
+    // ));
+    //
 
     // related
     // transactions

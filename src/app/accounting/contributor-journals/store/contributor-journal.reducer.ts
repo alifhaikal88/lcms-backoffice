@@ -1,8 +1,7 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initContributorJournalTaskSummary,} from '@app/shared/models/contributor-journal.model';
 import {
-    countAssignedContributorJournalSuccessAction,
-    countPooledContributorJournalSuccessAction,
+    countContributorJournalTaskAction, countContributorJournalTaskSuccessAction,
     findAssignedContributorJournalsSuccessAction,
     findContributorJournalByReferenceNoSuccessAction,
     findContributorJournalEntriesSuccessAction,
@@ -28,11 +27,8 @@ const reducer = createReducer(
     on(findPooledContributorJournalsSuccessAction, (state, result) => {
         return {...state, contributorJournalTaskResult: result};
     }),
-    on(countAssignedContributorJournalSuccessAction, (state, {count}) => {
-        return {...state, contributorJournalAssignedTaskCount: count};
-    }),
-    on(countPooledContributorJournalSuccessAction, (state, {count}) => {
-        return {...state, contributorJournalPooledTaskCount: count};
+    on(countContributorJournalTaskSuccessAction, (state, count) => {
+        return {...state, contributorJournalTaskCount: count};
     }),
     on(findContributorJournalTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, contributorJournalTask: result};

@@ -18,27 +18,26 @@ import {
     ContributionRejectionItem,
     initContributionRejectionItems
 } from "@app/shared/models/contribution-rejection-item.model";
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface ContributionRejectionState {
+    contributionRejectionTaskCount: TaskCount;
     contributionRejectionTaskResult: ContributionRejectionTaskSummaryResult;
     contributionRejectionTask: ContributionRejectionTaskSummary;
     contributionRejectionRecordResult: ContributionRejectionRecordSummaryResult;
     contributionRejectionResult: ContributionRejectionResult;
     contributionRejection: ContributionRejection;
-    contributionRejectionAssignedTaskCount: number;
-    contributionRejectionPooledTaskCount: number;
     contributionRejectionItems: ContributionRejectionItem[];
     contributionRejectionTransactions: ContributionRejectionTransaction[];
 }
 
 export const initState: ContributionRejectionState = {
+    contributionRejectionTaskCount: initTaskCount,
     contributionRejectionTaskResult: initContributionRejectionTaskResult,
     contributionRejectionTask: initContributionRejectionTaskSummary,
     contributionRejectionRecordResult: initContributionRejectionRecordResult,
     contributionRejectionResult: initContributionRejectionResult,
     contributionRejection: initContributionRejection,
-    contributionRejectionAssignedTaskCount: 0,
-    contributionRejectionPooledTaskCount: 0,
     contributionRejectionItems: initContributionRejectionItems,
     contributionRejectionTransactions: initContributionRejectionTransactions,
 };

@@ -1,35 +1,66 @@
-import {Component, OnDestroy} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit} from '@angular/core';
 import {MenuItem} from 'primeng/api';
 import {NavigationEnd, Router} from '@angular/router';
-import {Mail} from 'src/app/demo/api/mail';
-import {filter, Subscription} from 'rxjs';
+import {filter, interval, Observable, startWith, Subscription} from 'rxjs';
+import {select, Store} from "@ngrx/store";
+import {selectYearlyClosingTaskCount} from "@app/accounting/yearly-closings/store/yearly-closing.selector";
+import {TaskCount} from "@app/shared/models/task-count.model";
+import {countYearlyClosingTaskAction} from "@app/accounting/yearly-closings/store/yearly-closing.action";
 
 @Component({
     selector: 'lcms-yearly-closing-sidebar',
     templateUrl: './yearly-closing.sidebar.html'
 })
-export class YearlyClosingSidebar implements OnDestroy {
-    items: MenuItem[] = [];
-    badgeValues: any;
-    //mailSubscription: Subscription;
-    routeSubscription: Subscription;
+export class YearlyClosingSidebar implements OnInit, AfterViewInit, OnDestroy {
     url: string = '';
+    countSubscription: Subscription;
+    routeSubscription: Subscription;
+    yearlyClosingTaskCount$: Observable<TaskCount>;
+    items: MenuItem[] = [
+        {
+            label: 'MyTask',
+            icon: 'pi pi-star',
+            badge: '0',
+            routerLink: '/accounting/yearly-closings/inbox/assigned'
+        },
+        {
+            label: 'Open',
+            icon: 'pi pi-bookmark',
+            badge: '0',
+            routerLink: '/accounting/yearly-closings/inbox/pooled'
+        },
+        {label: 'Archived', icon: 'pi pi-book', routerLink: '/accounting/yearly-closings/inbox/archived'},
+        {label: 'Reports', icon: 'pi pi-print', routerLink: '/accounting/yearly-closings/inbox/report'},
+    ];
 
-    constructor(private router: Router) {
-        this.badgeValues = {
-            assigned: 100,
-            pooled: 20,
-            archived: 22,
-        };
-        this.items = [
-            { label: 'Inbox', icon: 'pi pi-star', badge: this.badgeValues.assigned, routerLink: '/accounting/yearly-closings/inbox/assigned' },
-            { label: 'Pool', icon: 'pi pi-bookmark', badge: this.badgeValues.pooled, routerLink: '/accounting/yearly-closings/inbox/pooled' },
-            { label: 'Archived', icon: 'pi pi-book', badge: this.badgeValues.archived, routerLink: '/accounting/yearly-closings/inbox/archived' },
-            { label: 'Reports', icon: 'pi pi-print' , routerLink: '/accounting/yearly-closings/inbox/report' },
-        ];
-        //this.mailSubscription = this.mailService.mails$.subscribe(data => this.getBadgeValues(data));
+    constructor(private router: Router,
+                private store: Store<any>,
+                private cdr: ChangeDetectorRef) {
+        this.yearlyClosingTaskCount$ = this.store.pipe(select(selectYearlyClosingTaskCount));
+    }
+
+    ngOnInit() {
+        this.countSubscription = interval(60000) // every 60 seconds
+            .pipe(startWith(0)) // start immediately upon subscription
+            .subscribe(() => {
+                this.store.dispatch(countYearlyClosingTaskAction());
+            });
         this.routeSubscription = this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((params: any) => {
             this.url = params.url;
+        });
+    }
+
+    ngAfterViewInit() {
+        this.yearlyClosingTaskCount$.subscribe(taskCount => {
+            this.items = this.items.map(item => {
+                if (item.label === 'MyTask') {
+                    return {...item, badge: `${taskCount.assigned}`};
+                } else if (item.label === 'Open') {
+                    return {...item, badge: `${taskCount.pooled}`};
+                }
+                return item;
+            });
+            this.cdr.detectChanges();
         });
     }
 
@@ -39,26 +70,8 @@ export class YearlyClosingSidebar implements OnDestroy {
         }
     }
 
-    getBadgeValues(data: Mail[]) {
-        this.badgeValues = {
-            assigned: 100,
-            pooled: 20,
-            archived: 22,
-        };
-
-        this.updateSidebar();
-    }
-
-    updateSidebar() {
-        this.items = [
-            { label: 'Inbox', icon: 'pi pi-bookmark', badge: this.badgeValues.assigned, routerLink: '/accounting/yearly-closings/assigned' },
-            { label: 'Starred', icon: 'pi pi-star', badge: this.badgeValues.pooled, routerLink: '/accounting/yearly-closings/pooled' },
-            { label: 'Archived', icon: 'pi pi-book', badge: this.badgeValues.archived, routerLink: '/accounting/yearly-closings/archived' },
-        ];
-    }
-
     ngOnDestroy() {
-        //this.mailSubscription.unsubscribe();
         this.routeSubscription.unsubscribe();
+        this.countSubscription.unsubscribe();
     }
 }

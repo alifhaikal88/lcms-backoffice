@@ -14,7 +14,7 @@ import {
     ContributionVerificationState
 } from "@app/deposit/contribution-verifications/store/contribution-verification.state";
 import {
-    findRecordContributionVerificationsAction
+    findArchivedContributionVerificationsAction
 } from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 
 @UntilDestroy()
@@ -59,11 +59,11 @@ export class ContributionVerificationArchivedRecordPage implements OnInit, OnDes
     }
 
     search() {
-        this.store.dispatch(findRecordContributionVerificationsAction({
+        this.store.dispatch(findArchivedContributionVerificationsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
@@ -94,11 +94,11 @@ export class ContributionVerificationArchivedRecordPage implements OnInit, OnDes
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordContributionVerificationsAction({
+        this.store.dispatch(findArchivedContributionVerificationsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
         // }

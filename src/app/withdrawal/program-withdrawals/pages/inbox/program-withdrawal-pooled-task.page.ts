@@ -10,12 +10,10 @@ import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {ProgramWithdrawalTaskSummaryResult} from "@app/shared/models/program-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {
-    selectProgramWithdrawalPooledCountTask,
     selectProgramWithdrawalPooledTaskResult
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 import {
-    countAssignedProgramWithdrawalAction,
-    countPooledProgramWithdrawalAction,
+    countProgramWithdrawalTaskAction,
     findPooledProgramWithdrawalsAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {LIMIT} from "@app/app.constants";
@@ -27,7 +25,6 @@ import {LIMIT} from "@app/app.constants";
 })
 export class ProgramWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     programWithdrawalPooledTaskResult$!: Observable<ProgramWithdrawalTaskSummaryResult>;
-    programWithdrawalPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,9 +43,7 @@ export class ProgramWithdrawalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.programWithdrawalPooledTaskResult$ = this.store.pipe(select(selectProgramWithdrawalPooledTaskResult));
-        this.programWithdrawalPooledCountTask$ = this.store.pipe(select(selectProgramWithdrawalPooledCountTask));
         this.store.dispatch(findPooledProgramWithdrawalsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledProgramWithdrawalAction());
     }
 
     claimTask(taskId: string) {
@@ -56,8 +51,7 @@ export class ProgramWithdrawalPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countAssignedProgramWithdrawalAction());
-                this.store.dispatch(countPooledProgramWithdrawalAction());
+                this.store.dispatch(countProgramWithdrawalTaskAction());
             });
     }
 
@@ -66,8 +60,7 @@ export class ProgramWithdrawalPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countAssignedProgramWithdrawalAction());
-                this.store.dispatch(countPooledProgramWithdrawalAction());
+                this.store.dispatch(countProgramWithdrawalTaskAction());
             });
     }
 

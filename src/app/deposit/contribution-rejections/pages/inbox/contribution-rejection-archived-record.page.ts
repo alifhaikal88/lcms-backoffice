@@ -12,7 +12,7 @@ import {
 } from "@app/deposit/contribution-rejections/store/contribution-rejection.selector";
 import {ContributionRejectionState} from "@app/deposit/contribution-rejections/store/contribution-rejection.state";
 import {
-    findRecordContributionRejectionsAction
+    findArchivedContributionRejectionsAction
 } from "@app/deposit/contribution-rejections/store/contribution-rejection.action";
 
 @UntilDestroy()
@@ -57,11 +57,11 @@ export class ContributionRejectionArchivedRecordPage implements OnInit, OnDestro
     }
 
     search() {
-        this.store.dispatch(findRecordContributionRejectionsAction({
+        this.store.dispatch(findArchivedContributionRejectionsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
@@ -92,11 +92,11 @@ export class ContributionRejectionArchivedRecordPage implements OnInit, OnDestro
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordContributionRejectionsAction({
+        this.store.dispatch(findArchivedContributionRejectionsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
         // }

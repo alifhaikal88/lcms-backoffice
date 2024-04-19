@@ -47,6 +47,7 @@ import {
 import {
     ContributionChannelProcessorTaskStarter
 } from "@app/shared/models/contribution-channel-processor-task-starter.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 @Injectable()
 export class DepositService {
@@ -100,7 +101,7 @@ export class DepositService {
         return this.http.get<ContributionChannelProcessorTaskSummaryResult>(url);
     }
 
-    findRecordContributionChannelProcessors(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<ContributionChannelProcessorRecordSummaryResult> {
+    findArchivedContributionChannelProcessors(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ContributionChannelProcessorRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contribution-channel-processors/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -165,15 +166,11 @@ export class DepositService {
         return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
     }
 
-    countAssignedContributionChannelProcessorTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/contribution-channel-processors/count-assigned-task`;
-        return this.http.get<number>(url);
+    countContributionChannelProcessorTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
-    countPooledContributionChannelProcessorTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/contribution-channel-processors/count-pooled-task`;
-        return this.http.get<number>(url);
-    }
 
     //  transaction
     // findContributionChannelProcessorTransactions(processor: ContributionChannelProcessor): Observable<ContributionChannelProcessorTransaction[]> {
@@ -331,7 +328,7 @@ export class DepositService {
         return this.http.get<ContributionVerificationTaskSummaryResult>(url);
     }
 
-    findRecordContributionVerifications(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<ContributionVerificationRecordSummaryResult> {
+    findArchivedContributionVerifications(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ContributionVerificationRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contribution-verifications/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -396,14 +393,9 @@ export class DepositService {
         return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
     }
 
-    countAssignedContributionVerificationTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/contribution-verifications/count-assigned-task`;
-        return this.http.get<number>(url);
-    }
-
-    countPooledContributionVerificationTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/contribution-verifications/count-pooled-task`;
-        return this.http.get<number>(url);
+    countContributionVerificationTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
     //  transaction
@@ -471,7 +463,7 @@ export class DepositService {
         return this.http.get<ContributionRejectionTaskSummaryResult>(url);
     }
 
-    findRecordContributionRejections(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<ContributionRejectionRecordSummaryResult> {
+    findArchivedContributionRejections(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ContributionRejectionRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contribution-rejections/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -536,14 +528,9 @@ export class DepositService {
         return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
     }
 
-    countAssignedContributionRejectionTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/contribution-rejections/count-assigned-task`;
-        return this.http.get<number>(url);
-    }
-
-    countPooledContributionRejectionTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/contribution-rejections/count-pooled-task`;
-        return this.http.get<number>(url);
+    countContributionRejectionTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
     //  item

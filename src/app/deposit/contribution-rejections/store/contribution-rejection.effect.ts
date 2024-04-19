@@ -19,13 +19,13 @@ import {
     claimContributionRejectionTaskSuccessAction,
     completeContributionRejectionTaskAction,
     completeContributionRejectionTaskSuccessAction,
-    countAssignedContributionRejectionAction,
-    countAssignedContributionRejectionSuccessAction,
-    countPooledContributionRejectionAction,
-    countPooledContributionRejectionSuccessAction,
+    countContributionRejectionTaskAction,
+    countContributionRejectionTaskSuccessAction,
     deleteContributionRejectionTransactionAction,
     deleteContributionRejectionTransactionErrorAction,
     deleteContributionRejectionTransactionSuccessAction,
+    findArchivedContributionRejectionsAction,
+    findArchivedContributionRejectionsSuccessAction,
     findAssignedContributionRejectionsAction,
     findAssignedContributionRejectionsSuccessAction,
     findContributionRejectionByReferenceNoAction,
@@ -45,8 +45,6 @@ import {
     findPagedContributionRejectionsSuccessAction,
     findPooledContributionRejectionsAction,
     findPooledContributionRejectionsSuccessAction,
-    findRecordContributionRejectionsAction,
-    findRecordContributionRejectionsSuccessAction,
     releaseContributionRejectionTaskAction,
     releaseContributionRejectionTaskSuccessAction,
     removeContributionRejectionTaskAction,
@@ -117,6 +115,29 @@ export class ContributionRejectionEffects {
             ))
     );
 
+    findArchivedContributionRejections$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedContributionRejectionsAction),
+            switchMap(action =>
+                this.depositService.findArchivedContributionRejections(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page
+                ).pipe(
+                    map(result => findArchivedContributionRejectionsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
     findContributionRejectionTaskByTaskId = createEffect(() =>
         this.action$.pipe(
             ofType(findContributionRejectionTaskByTaskIdAction),
@@ -154,29 +175,6 @@ export class ContributionRejectionEffects {
             )
         ));
 
-    findRecordContributionRejections$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordContributionRejectionsAction),
-            switchMap(action =>
-                this.depositService.findRecordContributionRejections(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordContributionRejectionsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-            )
-        ));
 
     findPagedContributionRejections$ = createEffect(() =>
         this.action$.pipe(
@@ -333,30 +331,12 @@ export class ContributionRejectionEffects {
         ));
 
 
-    countAssignedContributionRejectionTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedContributionRejectionAction),
+    countContributionRejectionTask = createEffect(() => this.action$.pipe(
+        ofType(countContributionRejectionTaskAction),
         switchMap(action =>
-            this.depositService.countAssignedContributionRejectionTask()
+            this.depositService.countContributionRejectionTask()
                 .pipe(
-                    map(result => countAssignedContributionRejectionSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
-
-    countPooledContributionRejectionTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledContributionRejectionAction),
-        switchMap(() =>
-            this.depositService.countPooledContributionRejectionTask()
-                .pipe(
-                    map(result => countPooledContributionRejectionSuccessAction({count: result})),
+                    map(result => countContributionRejectionTaskSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
                         payload: {
                             life: 5000,

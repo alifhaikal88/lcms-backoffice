@@ -10,25 +10,24 @@ import {
     YearlyClosingTaskSummary,
     YearlyClosingTaskSummaryResult
 } from '@app/shared/models/yearly-closing.model';
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface YearlyClosingState {
+    yearlyClosingTaskCount: TaskCount;
     yearlyClosingTaskResult: YearlyClosingTaskSummaryResult;
     yearlyClosingTask: YearlyClosingTaskSummary;
     yearlyClosingRecordResult: YearlyClosingRecordSummaryResult;
     yearlyClosingResult: YearlyClosingResult;
     yearlyClosing: YearlyClosing;
-    yearlyClosingAssignedTaskCount: number;
-    yearlyClosingPooledTaskCount: number;
     // yearlyClosingTransactions: YearlyClosingTransaction[];
 }
 
 export const initState: YearlyClosingState = {
+    yearlyClosingTaskCount: initTaskCount,
     yearlyClosingTaskResult: initYearlyClosingTaskResult,
     yearlyClosingTask: initYearlyClosingTaskSummary,
     yearlyClosingRecordResult: initYearlyClosingRecordResult,
     yearlyClosingResult: initYearlyClosingResult,
     yearlyClosing: initYearlyClosing,
-    yearlyClosingAssignedTaskCount: 0,
-    yearlyClosingPooledTaskCount: 0,
     // yearlyClosingTransactions: initYearlyClosingTransactions,
 };

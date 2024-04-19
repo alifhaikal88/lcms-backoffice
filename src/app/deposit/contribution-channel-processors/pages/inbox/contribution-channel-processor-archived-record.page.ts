@@ -14,8 +14,9 @@ import {
     ContributionChannelProcessorState
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.state";
 import {
-    findRecordContributionChannelProcessorsAction
+    findArchivedContributionChannelProcessorsAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -40,7 +41,7 @@ export class ContributionChannelProcessorArchivedRecordPage implements OnInit, O
                 public router: Router) {
         this.searchForm = this.fb.group({
             filter: [''],
-            flowState: [null],
+            flowState: [FlowState.COMPLETED],
             fromDate: [new Date(new Date().getFullYear(), 0)],
             toDate: [new Date()],
         });
@@ -59,11 +60,11 @@ export class ContributionChannelProcessorArchivedRecordPage implements OnInit, O
     }
 
     search() {
-        this.store.dispatch(findRecordContributionChannelProcessorsAction({
+        this.store.dispatch(findArchivedContributionChannelProcessorsAction({
             filter: this.searchForm.controls['filter'].value,
             flowState: this.searchForm.controls['flowState'].value,
-            fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            fromDate: this.searchForm.controls['fromDate'].value,
             page: 1,
         }));
     }
@@ -94,11 +95,11 @@ export class ContributionChannelProcessorArchivedRecordPage implements OnInit, O
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordContributionChannelProcessorsAction({
+        this.store.dispatch(findArchivedContributionChannelProcessorsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
         // }

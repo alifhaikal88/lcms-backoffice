@@ -1,8 +1,7 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initProgramWithdrawalTaskSummary,} from '@app/shared/models/program-withdrawal.model';
 import {
-    countAssignedProgramWithdrawalSuccessAction,
-    countPooledProgramWithdrawalSuccessAction,
+    countProgramWithdrawalTaskSuccessAction,
     findAssignedProgramWithdrawalsSuccessAction,
     findPagedProgramWithdrawalsSuccessAction,
     findPooledProgramWithdrawalsSuccessAction,
@@ -14,7 +13,6 @@ import {
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
     loadProgramWithdrawalAction,
-    newProgramWithdrawalTaskAction
 } from '@app/withdrawal/program-withdrawals/store/program-withdrawal.action';
 import {initState, ProgramWithdrawalState} from '@app/withdrawal/program-withdrawals/store/program-withdrawal.state';
 
@@ -30,20 +28,14 @@ const reducer = createReducer(
     on(findPooledProgramWithdrawalsSuccessAction, (state, result) => {
         return {...state, programWithdrawalTaskResult: result};
     }),
-    on(countAssignedProgramWithdrawalSuccessAction, (state, {count}) => {
-        return {...state, programWithdrawalAssignedTaskCount: count};
-    }),
-    on(countPooledProgramWithdrawalSuccessAction, (state, {count}) => {
-        return {...state, programWithdrawalPooledTaskCount: count};
+    on(countProgramWithdrawalTaskSuccessAction, (state, count) => {
+        return {...state, programWithdrawalTaskCount: count};
     }),
     on(findProgramWithdrawalTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, programWithdrawalTask: result};
     }),
     on(loadProgramWithdrawalAction, (state, result) => {
         return {...state, programWithdrawal: result};
-    }),
-    on(newProgramWithdrawalTaskAction, (state, result) => {
-        return {...state, programWithdrawalTask: initProgramWithdrawalTaskSummary};
     }),
     on(findRecordProgramWithdrawalsSuccessAction, (state, result) => {
         return {...state, programWithdrawalRecordResult: result};

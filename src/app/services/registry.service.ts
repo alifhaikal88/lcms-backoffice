@@ -42,6 +42,7 @@ import {
     ContributorAccountYearlyClosingBalance
 } from "@app/shared/models/contributor-account-yearly-closing-balance.model";
 import {DormantCode, DormantCodeResult} from "@app/shared/models/dormant-code.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 @Injectable()
 export class RegistryService {
@@ -456,14 +457,9 @@ export class RegistryService {
         return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
     }
 
-    countAssignedContributorRevisionTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/contributor-revisions/count-assigned-task`;
-        return this.http.get<number>(url);
-    }
-
-    countPooledContributorRevisionTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/contributor-revisions/count-pooled-task`;
-        return this.http.get<number>(url);
+    countContributorRevisionTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
     // business
@@ -552,15 +548,11 @@ export class RegistryService {
         return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
     }
 
-    countAssignedContributionRevisionTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/contribution-revisions/count-assigned-task`;
-        return this.http.get<number>(url);
+    countContributionRevisionTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
-    countPooledContributionRevisionTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/contribution-revisions/count-pooled-task`;
-        return this.http.get<number>(url);
-    }
 
     // business
 }

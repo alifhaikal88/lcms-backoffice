@@ -10,25 +10,24 @@ import {
     MonthlyClosingTaskSummary,
     MonthlyClosingTaskSummaryResult
 } from '@app/shared/models/monthly-closing.model';
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface MonthlyClosingState {
+    monthlyClosingTaskCount: TaskCount;
     monthlyClosingTaskResult: MonthlyClosingTaskSummaryResult;
     monthlyClosingTask: MonthlyClosingTaskSummary;
     monthlyClosingRecordResult: MonthlyClosingRecordSummaryResult;
     monthlyClosingResult: MonthlyClosingResult;
     monthlyClosing: MonthlyClosing;
-    monthlyClosingAssignedTaskCount: number;
-    monthlyClosingPooledTaskCount: number;
     // monthlyClosingTransactions: MonthlyClosingTransaction[];
 }
 
 export const initState: MonthlyClosingState = {
+    monthlyClosingTaskCount: initTaskCount,
     monthlyClosingTaskResult: initMonthlyClosingTaskResult,
     monthlyClosingTask: initMonthlyClosingTaskSummary,
     monthlyClosingRecordResult: initMonthlyClosingRecordResult,
     monthlyClosingResult: initMonthlyClosingResult,
     monthlyClosing: initMonthlyClosing,
-    monthlyClosingAssignedTaskCount: 0,
-    monthlyClosingPooledTaskCount: 0,
     // monthlyClosingTransactions: initMonthlyClosingTransactions,
 };

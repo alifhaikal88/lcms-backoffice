@@ -327,41 +327,24 @@ export class HousingWithdrawalEffects {
         ));
 
 
-    countAssignedHousingWithdrawalTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedHousingWithdrawalAction),
-        switchMap(action =>
-            this.withdrawalService.countAssignedHousingWithdrawalTask()
-                .pipe(
-                    map(result => countAssignedHousingWithdrawalSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
+    // countAssignedHousingWithdrawalTask = createEffect(() => this.action$.pipe(
+    //     ofType(countAssignedHousingWithdrawalAction),
+    //     switchMap(action =>
+    //         this.withdrawalService.countAssignedHousingWithdrawalTask()
+    //             .pipe(
+    //                 map(result => countAssignedHousingWithdrawalSuccessAction({count: result})),
+    //                 catchError(err => of(toastErrorAction({
+    //                     payload: {
+    //                         life: 5000,
+    //                         severity: 'error',
+    //                         summary: 'Fail',
+    //                         detail: err.error.message
+    //                     }
+    //                 })))
+    //             )
+    //     )
+    // ));
 
-    countPooledHousingWithdrawalTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledHousingWithdrawalAction),
-        switchMap(action =>
-            this.withdrawalService.countPooledHousingWithdrawalTask()
-                .pipe(
-                    map(result => countPooledHousingWithdrawalSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
 
     // related
     // transactions

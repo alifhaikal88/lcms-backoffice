@@ -36,6 +36,7 @@ import {
     YearlyClosingTaskSummaryResult
 } from "@app/shared/models/yearly-closing.model";
 import {YearlyClosingTaskStarter} from "@app/shared/models/yearly-closing-task-starter.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 @Injectable()
 export class AccountingService {
@@ -129,14 +130,9 @@ export class AccountingService {
         return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
     }
 
-    countAssignedContributorJournalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/count-assigned-task`;
-        return this.http.get<number>(url);
-    }
-
-    countPooledContributorJournalTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/count-pooled-task`;
-        return this.http.get<number>(url);
+    countContributorJournalTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/contributor-journals/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
     //  entry
@@ -201,8 +197,7 @@ export class AccountingService {
         const url = `${this.ENDPOINT_API}/yearly-closings/pooled-tasks?filter=${filter}&page=${page}`;
         return this.http.get<YearlyClosingTaskSummaryResult>(url);
     }
-
-    findRecordYearlyClosings(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<YearlyClosingRecordSummaryResult> {
+    findArchivedYearlyClosings(filter: string, page: number, fromDate: Date, toDate: Date, flowState: FlowState): Observable<YearlyClosingRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/yearly-closings/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -267,14 +262,9 @@ export class AccountingService {
         return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
     }
 
-    countAssignedYearlyClosingTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/yearly-closings/count-assigned-task`;
-        return this.http.get<number>(url);
-    }
-
-    countPooledYearlyClosingTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/yearly-closings/count-pooled-task`;
-        return this.http.get<number>(url);
+    countYearlyClosingTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/yearly-closings/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
     //  transaction
@@ -385,15 +375,12 @@ export class AccountingService {
         return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
     }
 
-    countAssignedMonthlyClosingTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/monthly-closings/count-assigned-task`;
-        return this.http.get<number>(url);
+
+    countMonthlyClosinglTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/monthly-closings/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
-    countPooledMonthlyClosingTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/monthly-closings/count-pooled-task`;
-        return this.http.get<number>(url);
-    }
 
     //  transaction
     // findMonthlyClosingTransactions(closing: MonthlyClosing): Observable<MonthlyClosingTransaction[]> {

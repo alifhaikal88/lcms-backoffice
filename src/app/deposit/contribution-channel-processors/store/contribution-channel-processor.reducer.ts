@@ -1,7 +1,8 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
-    countAssignedContributionChannelProcessorSuccessAction,
-    countPooledContributionChannelProcessorSuccessAction,
+    countContributionChannelProcessorTaskAction,
+    countContributionChannelProcessorTaskSuccessAction,
+    findArchivedContributionChannelProcessorsSuccessAction,
     findAssignedContributionChannelProcessorsSuccessAction,
     findContributionChannelProcessorByUuidSuccessAction,
     findContributionChannelProcessorLogsSuccessAction,
@@ -10,7 +11,6 @@ import {
     findContributionChannelProcessorTransactionsSuccessAction,
     findPagedContributionChannelProcessorsSuccessAction,
     findPooledContributionChannelProcessorsSuccessAction,
-    findRecordContributionChannelProcessorsSuccessAction,
     findRejectedContributionsSuccessAction,
     loadContributionChannelProcessorAction,
     newContributionChannelProcessorTaskAction
@@ -20,6 +20,7 @@ import {
     initState
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.state";
 import {initContributionChannelProcessorTaskSummary} from "@app/shared/models/contribution-channel-processor.model";
+import {count} from "rxjs";
 
 
 const reducer = createReducer(
@@ -33,11 +34,11 @@ const reducer = createReducer(
     on(findPooledContributionChannelProcessorsSuccessAction, (state, result) => {
         return {...state, contributionChannelProcessorTaskResult: result};
     }),
-    on(countAssignedContributionChannelProcessorSuccessAction, (state, {count}) => {
-        return {...state, contributionChannelProcessorAssignedTaskCount: count};
+    on(findArchivedContributionChannelProcessorsSuccessAction, (state, result) => {
+        return {...state, contributionChannelProcessorRecordResult: result};
     }),
-    on(countPooledContributionChannelProcessorSuccessAction, (state, {count}) => {
-        return {...state, contributionChannelProcessorPooledTaskCount: count};
+    on(countContributionChannelProcessorTaskSuccessAction, (state, count) => {
+        return {...state, contributionChannelProcessorTaskCount: count};
     }),
     on(findContributionChannelProcessorTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, contributionChannelProcessorTask: result};
@@ -47,9 +48,6 @@ const reducer = createReducer(
     }),
     on(newContributionChannelProcessorTaskAction, (state, result) => {
         return {...state, contributionChannelProcessorTask: initContributionChannelProcessorTaskSummary};
-    }),
-    on(findRecordContributionChannelProcessorsSuccessAction, (state, result) => {
-        return {...state, contributionChannelProcessorRecordResult: result};
     }),
     on(findContributionChannelProcessorByUuidSuccessAction, (state, result) => {
         return {...state, contributionChannelProcessor: result};

@@ -16,18 +16,15 @@ import {
     claimYearlyClosingTaskSuccessAction,
     completeYearlyClosingTaskAction,
     completeYearlyClosingTaskSuccessAction,
-    countAssignedYearlyClosingAction,
-    countAssignedYearlyClosingSuccessAction,
-    countPooledYearlyClosingAction,
-    countPooledYearlyClosingSuccessAction,
+    countYearlyClosingTaskAction, countYearlyClosingTaskSuccessAction,
+    findArchivedYearlyClosingsAction,
+    findArchivedYearlyClosingsSuccessAction,
     findAssignedYearlyClosingsAction,
     findAssignedYearlyClosingsSuccessAction,
     findPagedYearlyClosingsAction,
     findPagedYearlyClosingsSuccessAction,
     findPooledYearlyClosingsAction,
     findPooledYearlyClosingsSuccessAction,
-    findRecordYearlyClosingsAction,
-    findRecordYearlyClosingsSuccessAction,
     findYearlyClosingByReferenceNoAction,
     findYearlyClosingByReferenceNoErrorAction,
     findYearlyClosingByReferenceNoSuccessAction,
@@ -102,6 +99,30 @@ export class YearlyClosingEffects {
             ))
     );
 
+    findArchivedYearlyClosings$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedYearlyClosingsAction),
+            switchMap(action =>
+                this.accountingService.findArchivedYearlyClosings(
+                    action.filter,
+                    action.page,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                ).pipe(
+                    map(result => findArchivedYearlyClosingsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
     findYearlyClosingTaskByTaskId = createEffect(() =>
         this.action$.pipe(
             ofType(findYearlyClosingTaskByTaskIdAction),
@@ -139,29 +160,6 @@ export class YearlyClosingEffects {
             )
         ));
 
-    findRecordYearlyClosings$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordYearlyClosingsAction),
-            switchMap(action =>
-                this.accountingService.findRecordYearlyClosings(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordYearlyClosingsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-            )
-        ));
 
     findPagedYearlyClosings$ = createEffect(() =>
         this.action$.pipe(
@@ -318,30 +316,13 @@ export class YearlyClosingEffects {
         ));
 
 
-    countAssignedYearlyClosingTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedYearlyClosingAction),
+    countYearlyClosingTask = createEffect(() => this.action$.pipe(
+        ofType(countYearlyClosingTaskAction),
         switchMap(action =>
-            this.accountingService.countAssignedYearlyClosingTask()
+            this.accountingService.countYearlyClosingTask()
                 .pipe(
-                    map(result => countAssignedYearlyClosingSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
+                    map(result => countYearlyClosingTaskSuccessAction(result)),
 
-    countPooledYearlyClosingTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledYearlyClosingAction),
-        switchMap(() =>
-            this.accountingService.countPooledYearlyClosingTask()
-                .pipe(
-                    map(result => countPooledYearlyClosingSuccessAction({count: result})),
                     catchError(err => of(toastErrorAction({
                         payload: {
                             life: 5000,

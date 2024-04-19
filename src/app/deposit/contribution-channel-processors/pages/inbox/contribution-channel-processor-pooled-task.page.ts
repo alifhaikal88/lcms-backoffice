@@ -10,11 +10,10 @@ import {DepositModuleState} from "@app/deposit/deposit.state";
 import {ContributionChannelProcessorTaskSummaryResult} from "@app/shared/models/contribution-channel-processor.model";
 import {DepositService} from "@app/services/deposit.service";
 import {
-    selectContributionChannelProcessorPooledCountTask,
     selectContributionChannelProcessorPooledTaskResult
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";
 import {
-    countPooledContributionChannelProcessorAction,
+    countContributionChannelProcessorTaskAction,
     findPooledContributionChannelProcessorsAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
 import {LIMIT} from "@app/app.constants";
@@ -26,7 +25,6 @@ import {LIMIT} from "@app/app.constants";
 })
 export class ContributionChannelProcessorPooledTaskPage implements OnInit, OnDestroy {
     contributionChannelProcessorPooledTaskResult$!: Observable<ContributionChannelProcessorTaskSummaryResult>;
-    contributionChannelProcessorPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -45,9 +43,7 @@ export class ContributionChannelProcessorPooledTaskPage implements OnInit, OnDes
 
     ngOnInit() {
         this.contributionChannelProcessorPooledTaskResult$ = this.store.pipe(select(selectContributionChannelProcessorPooledTaskResult));
-        this.contributionChannelProcessorPooledCountTask$ = this.store.pipe(select(selectContributionChannelProcessorPooledCountTask));
         this.store.dispatch(findPooledContributionChannelProcessorsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledContributionChannelProcessorAction());
     }
 
     createTask() {
@@ -63,8 +59,7 @@ export class ContributionChannelProcessorPooledTaskPage implements OnInit, OnDes
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countPooledContributionChannelProcessorAction());
-                this.store.dispatch(countPooledContributionChannelProcessorAction());
+                this.store.dispatch(countContributionChannelProcessorTaskAction());
             });
     }
 

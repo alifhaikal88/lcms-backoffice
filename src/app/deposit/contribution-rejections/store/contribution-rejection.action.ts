@@ -15,6 +15,7 @@ import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {ContributionRejectionTaskStarter} from "@app/shared/models/contribution-rejection-task-starter.model";
 import {ContributionRejectionTransaction} from "@app/shared/models/contribution-rejection-transaction.model";
 import {ContributionRejectionItem} from "@app/shared/models/contribution-rejection-item.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_CONTRIBUTION_REJECTIONS = '[ContributionRejection] Find Assigned ContributionRejections';
 export const FIND_ASSIGNED_CONTRIBUTION_REJECTIONS_SUCCESS = '[ContributionRejection] Find Assigned ContributionRejections Success';
@@ -22,21 +23,12 @@ export const FIND_ASSIGNED_CONTRIBUTION_REJECTIONS_ERROR = '[ContributionRejecti
 export const FIND_POOLED_CONTRIBUTION_REJECTIONS = '[ContributionRejection] Find Pooled ContributionRejections';
 export const FIND_POOLED_CONTRIBUTION_REJECTIONS_SUCCESS = '[ContributionRejection] Find Pooled ContributionRejections Success';
 export const FIND_POOLED_CONTRIBUTION_REJECTIONS_ERROR = '[ContributionRejection] Find Pooled ContributionRejections Error';
-
-export const FIND_RECORD_CONTRIBUTION_REJECTIONS = '[ContributionRejection] Find Archived ContributionRejections';
-export const FIND_RECORD_CONTRIBUTION_REJECTIONS_SUCCESS = '[ContributionRejection] Find Archived ContributionRejections Success';
-export const FIND_RECORD_CONTRIBUTION_REJECTIONS_ERROR = '[ContributionRejection] Find Archived ContributionRejections Error';
-
 export const FIND_ARCHIVED_CONTRIBUTION_REJECTIONS = '[ContributionRejection] Find Archived ContributionRejections';
 export const FIND_ARCHIVED_CONTRIBUTION_REJECTIONS_SUCCESS = '[ContributionRejection] Find Archived ContributionRejections Success';
 export const FIND_ARCHIVED_CONTRIBUTION_REJECTIONS_ERROR = '[ContributionRejection] Find Archived ContributionRejections Error';
-
-export const COUNT_ASSIGNED_CONTRIBUTION_REJECTION = '[ContributionRejection] Count Assigned ContributionRejections';
-export const COUNT_ASSIGNED_CONTRIBUTION_REJECTION_SUCCESS = '[ContributionRejection] Count Assigned ContributionRejections Success';
-export const COUNT_ASSIGNED_CONTRIBUTION_REJECTION_ERROR = '[ContributionRejection] Count Assigned ContributionRejections Error';
-export const COUNT_POOLED_CONTRIBUTION_REJECTION = '[ContributionRejection] Count Pooled ContributionRejections';
-export const COUNT_POOLED_CONTRIBUTION_REJECTION_SUCCESS = '[ContributionRejection] Count Pooled ContributionRejections Success';
-export const COUNT_POOLED_CONTRIBUTION_REJECTION_ERROR = '[ContributionRejection] Count Pooled ContributionRejections Error';
+export const COUNT_CONTRIBUTION_REJECTION_TASK = '[ContributionRejection] Count  ContributionRejections Task';
+export const COUNT_CONTRIBUTION_REJECTION_TASK_SUCCESS = '[ContributionRejection] Count  ContributionRejections Task Success';
+export const COUNT_CONTRIBUTION_REJECTION_TASK_ERROR = '[ContributionRejection] Count  ContributionRejections Task Error';
 
 export const FIND_CONTRIBUTION_REJECTION_TASK_BY_TASK_ID = '[ContributionRejection] Find ContributionRejection Task By Task Id';
 export const FIND_CONTRIBUTION_REJECTION_TASK_BY_TASK_ID_SUCCESS = '[ContributionRejection] Find ContributionRejection Task By Task Id Success';
@@ -75,7 +67,6 @@ export const UPDATE_CONTRIBUTION_REJECTION_ERROR = '[ContributionRejection] Upda
 export const QUERY_CONTRIBUTION_REJECTION_TASK = '[ContributionRejection] Query ContributionRejection task';
 export const QUERY_CONTRIBUTION_REJECTION_TASK_SUCCESS = '[ContributionRejection] Query ContributionRejection task success';
 export const QUERY_CONTRIBUTION_REJECTION_TASK_ERROR = '[ContributionRejection] Query ContributionRejection task error';
-export const NEW_CONTRIBUTION_REJECTION_TASK = '[ContributionRejection] New ContributionRejection';
 export const RELOAD_CONTRIBUTION_REJECTION_PAGE = '[ContributionRejection] Reload ContributionRejection page';
 export const LOAD_CONTRIBUTION_REJECTION = '[ContributionRejection] Load ContributionRejection';
 export const RESET_CONTRIBUTION_REJECTION = '[ContributionRejection] Reset ContributionRejection';
@@ -114,24 +105,6 @@ export const findContributionRejectionByReferenceNoErrorAction = createAction(
     FIND_CONTRIBUTION_REJECTION_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordContributionRejectionsAction = createAction(
-    FIND_RECORD_CONTRIBUTION_REJECTIONS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordContributionRejectionsSuccessAction = createAction(
-    FIND_RECORD_CONTRIBUTION_REJECTIONS_SUCCESS,
-    props<ContributionRejectionRecordSummaryResult>());
-
-export const findRecordContributionRejectionsErrorAction = createAction(
-    FIND_RECORD_CONTRIBUTION_REJECTIONS_ERROR,
-    props<ApplicationError>());
-
 export const findAssignedContributionRejectionsAction = createAction(
     FIND_ASSIGNED_CONTRIBUTION_REJECTIONS,
     props<{ filter?: string, page?: number }>());
@@ -158,7 +131,13 @@ export const findPooledContributionRejectionsErrorAction = createAction(
 
 export const findArchivedContributionRejectionsAction = createAction(
     FIND_ARCHIVED_CONTRIBUTION_REJECTIONS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{
+        filter: string,
+        fromDate: Date,
+        toDate: Date,
+        flowState: FlowState,
+        page: number,
+    }>());
 
 export const findArchivedContributionRejectionsSuccessAction = createAction(
     FIND_ARCHIVED_CONTRIBUTION_REJECTIONS_SUCCESS,
@@ -168,26 +147,15 @@ export const findArchivedContributionRejectionsErrorAction = createAction(
     FIND_ARCHIVED_CONTRIBUTION_REJECTIONS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedContributionRejectionAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTION_REJECTION);
+export const countContributionRejectionTaskAction = createAction(
+    COUNT_CONTRIBUTION_REJECTION_TASK);
 
-export const countAssignedContributionRejectionSuccessAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTION_REJECTION_SUCCESS,
-    props<{ count: number }>());
+export const countContributionRejectionTaskSuccessAction = createAction(
+    COUNT_CONTRIBUTION_REJECTION_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedContributionRejectionErrorAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTION_REJECTION_ERROR,
-    props<ApplicationError>());
-
-export const countPooledContributionRejectionAction = createAction(
-    COUNT_POOLED_CONTRIBUTION_REJECTION);
-
-export const countPooledContributionRejectionSuccessAction = createAction(
-    COUNT_POOLED_CONTRIBUTION_REJECTION_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledContributionRejectionErrorAction = createAction(
-    COUNT_POOLED_CONTRIBUTION_REJECTION_ERROR,
+export const countContributionRejectiontaskErrorAction = createAction(
+    COUNT_CONTRIBUTION_REJECTION_TASK_ERROR,
     props<ApplicationError>());
 
 export const findPagedContributionRejectionsAction = createAction(
@@ -309,9 +277,6 @@ export const QueryContributionRejectionTaskSuccessAction = createAction(
 export const queryContributionRejectionTaskErrorAction = createAction(
     QUERY_CONTRIBUTION_REJECTION_TASK_ERROR,
     props<ApplicationError>());
-
-export const newContributionRejectionTaskAction = createAction(
-    NEW_CONTRIBUTION_REJECTION_TASK);
 
 export const reloadContributionRejectionPageAction = createAction(
     RELOAD_CONTRIBUTION_REJECTION_PAGE);

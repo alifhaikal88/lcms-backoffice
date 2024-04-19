@@ -1,12 +1,10 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initYearlyClosingTaskSummary,} from '@app/shared/models/yearly-closing.model';
 import {
-    countAssignedYearlyClosingSuccessAction,
-    countPooledYearlyClosingSuccessAction,
+    countYearlyClosingTaskSuccessAction, findArchivedYearlyClosingsSuccessAction,
     findAssignedYearlyClosingsSuccessAction,
     findPagedYearlyClosingsSuccessAction,
     findPooledYearlyClosingsSuccessAction,
-    findRecordYearlyClosingsSuccessAction,
     findYearlyClosingByReferenceNoSuccessAction,
     findYearlyClosingTaskByTaskIdSuccessAction,
     loadYearlyClosingAction,
@@ -26,11 +24,11 @@ const reducer = createReducer(
     on(findPooledYearlyClosingsSuccessAction, (state, result) => {
         return {...state, yearlyClosingTaskResult: result};
     }),
-    on(countAssignedYearlyClosingSuccessAction, (state, {count}) => {
-        return {...state, yearlyClosingAssignedTaskCount: count};
+    on(findArchivedYearlyClosingsSuccessAction, (state, result) => {
+        return {...state, yearlyClosingRecordResult: result};
     }),
-    on(countPooledYearlyClosingSuccessAction, (state, {count}) => {
-        return {...state, yearlyClosingPooledTaskCount: count};
+    on(countYearlyClosingTaskSuccessAction, (state, count) => {
+        return {...state, yearlyClosingAssignedTaskCount: count};
     }),
     on(findYearlyClosingTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, yearlyClosingTask: result};
@@ -40,9 +38,6 @@ const reducer = createReducer(
     }),
     on(newYearlyClosingTaskAction, (state, result) => {
         return {...state, yearlyClosingTask: initYearlyClosingTaskSummary};
-    }),
-    on(findRecordYearlyClosingsSuccessAction, (state, result) => {
-        return {...state, yearlyClosingRecordResult: result};
     }),
     on(findYearlyClosingByReferenceNoSuccessAction, (state, result) => {
         return {...state, yearlyClosing: result};

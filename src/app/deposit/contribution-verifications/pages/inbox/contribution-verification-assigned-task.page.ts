@@ -11,12 +11,10 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {DepositModuleState} from '@app/deposit/deposit.state';
 import {DepositService} from '@app/services/deposit.service';
 import {
-    countAssignedContributionVerificationAction,
-    countPooledContributionVerificationAction,
+    countContributionVerificationTaskAction,
     findAssignedContributionVerificationsAction
 } from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 import {
-    selectContributionVerificationAssignedCountTask,
     selectContributionVerificationAssignedTaskResult
 } from "@app/deposit/contribution-verifications/store/contribution-verification.selector";
 
@@ -27,7 +25,6 @@ import {
 })
 export class ContributionVerificationAssignedTaskPage implements OnInit, OnDestroy {
     contributionVerificationAssignedTaskResult$!: Observable<ContributionVerificationTaskSummaryResult>;
-    contributionVerificationAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,9 +43,7 @@ export class ContributionVerificationAssignedTaskPage implements OnInit, OnDestr
 
     ngOnInit() {
         this.contributionVerificationAssignedTaskResult$ = this.store.pipe(select(selectContributionVerificationAssignedTaskResult));
-        this.contributionVerificationAssignedCountTask$ = this.store.pipe(select(selectContributionVerificationAssignedCountTask));
         this.store.dispatch(findAssignedContributionVerificationsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedContributionVerificationAction());
     }
 
     createTask() {
@@ -63,8 +58,7 @@ export class ContributionVerificationAssignedTaskPage implements OnInit, OnDestr
         this.depositService.completeContributionVerificationTask(taskId)
             .pipe(take(1))
             .subscribe(() => {
-                this.store.dispatch(countAssignedContributionVerificationAction());
-                this.store.dispatch(countPooledContributionVerificationAction());
+                this.store.dispatch(countContributionVerificationTaskAction());
             });
     }
 

@@ -6,7 +6,6 @@ import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {
-    selectYearlyClosingAssignedCountTask,
     selectYearlyClosingAssignedTaskResult,
 } from '../../store/yearly-closing.selector';
 import {LIMIT} from '@app/app.constants';
@@ -15,8 +14,7 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {AccountingModuleState} from '@app/accounting/accounting.state';
 import {AccountingService} from '@app/services/accounting.service';
 import {
-    countAssignedYearlyClosingAction,
-    countPooledYearlyClosingAction,
+    countYearlyClosingTaskAction,
     findAssignedYearlyClosingsAction
 } from '../../store/yearly-closing.action';
 
@@ -27,7 +25,6 @@ import {
 })
 export class YearlyClosingAssignedTaskPage implements OnInit, OnDestroy {
     yearlyClosingAssignedTaskResult$!: Observable<YearlyClosingTaskSummaryResult>;
-    yearlyClosingAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,9 +43,7 @@ export class YearlyClosingAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.yearlyClosingAssignedTaskResult$ = this.store.pipe(select(selectYearlyClosingAssignedTaskResult));
-        this.yearlyClosingAssignedCountTask$ = this.store.pipe(select(selectYearlyClosingAssignedCountTask));
         this.store.dispatch(findAssignedYearlyClosingsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedYearlyClosingAction());
     }
 
     createTask() {
@@ -63,8 +58,7 @@ export class YearlyClosingAssignedTaskPage implements OnInit, OnDestroy {
         this.accountingService.completeYearlyClosingTask(taskId)
             .pipe(take(1))
             .subscribe(() => {
-                this.store.dispatch(countAssignedYearlyClosingAction());
-                this.store.dispatch(countPooledYearlyClosingAction());
+                this.store.dispatch(countYearlyClosingTaskAction());
             });
     }
 

@@ -9,7 +9,7 @@ import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {selectMonthlyClosingRecordResult} from "../../store/monthly-closing.selector";
 import {MonthlyClosingState} from "../../store/monthly-closing.state";
-import {findRecordMonthlyClosingsAction} from "../../store/monthly-closing.action";
+import {findArchivedMonthlyClosingsAction} from "@app/accounting/monthly-closings/store/monthly-closing.action";
 
 @UntilDestroy()
 @Component({
@@ -44,20 +44,21 @@ export class MonthlyClosingArchivedRecordPage implements OnInit, OnDestroy {
         this.monthlyClosingRecordResult$ = this.store.pipe(select(selectMonthlyClosingRecordResult));
         this.monthlyClosingRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
     }
+
     ngAfterViewInit() {
         this.focusOnInput();
     }
 
-    viewRecord(evt:any) {
+    viewRecord(evt: any) {
         this.router.navigate(['/accounting/monthly-closings/records', evt.data.referenceNo]);
     }
 
     search() {
-        this.store.dispatch(findRecordMonthlyClosingsAction({
+        this.store.dispatch(findArchivedMonthlyClosingsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
@@ -88,11 +89,11 @@ export class MonthlyClosingArchivedRecordPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordMonthlyClosingsAction({
+        this.store.dispatch(findArchivedMonthlyClosingsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
         // }

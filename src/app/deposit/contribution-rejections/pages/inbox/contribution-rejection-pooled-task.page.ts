@@ -10,11 +10,10 @@ import {DepositModuleState} from "@app/deposit/deposit.state";
 import {ContributionRejectionTaskSummaryResult} from "@app/shared/models/contribution-rejection.model";
 import {DepositService} from "@app/services/deposit.service";
 import {
-    selectContributionRejectionPooledCountTask,
     selectContributionRejectionPooledTaskResult
 } from "@app/deposit/contribution-rejections/store/contribution-rejection.selector";
 import {
-    countPooledContributionRejectionAction,
+    countContributionRejectionTaskAction,
     findPooledContributionRejectionsAction
 } from "@app/deposit/contribution-rejections/store/contribution-rejection.action";
 import {LIMIT} from "@app/app.constants";
@@ -45,9 +44,7 @@ export class ContributionRejectionPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.contributionRejectionPooledTaskResult$ = this.store.pipe(select(selectContributionRejectionPooledTaskResult));
-        this.contributionRejectionPooledCountTask$ = this.store.pipe(select(selectContributionRejectionPooledCountTask));
         this.store.dispatch(findPooledContributionRejectionsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledContributionRejectionAction());
     }
 
     createTask() {
@@ -63,8 +60,7 @@ export class ContributionRejectionPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countPooledContributionRejectionAction());
-                this.store.dispatch(countPooledContributionRejectionAction());
+                this.store.dispatch(countContributionRejectionTaskAction());
             });
     }
 

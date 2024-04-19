@@ -327,41 +327,24 @@ export class FiftyWithdrawalEffects {
         ));
 
 
-    countAssignedFiftyWithdrawalTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedFiftyWithdrawalAction),
-        switchMap(action =>
-            this.withdrawalService.countAssignedFiftyWithdrawalTask()
-                .pipe(
-                    map(result => countAssignedFiftyWithdrawalSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
-
-    countPooledFiftyWithdrawalTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledFiftyWithdrawalAction),
-        switchMap(action =>
-            this.withdrawalService.countPooledFiftyWithdrawalTask()
-                .pipe(
-                    map(result => countPooledFiftyWithdrawalSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
+    // countAssignedFiftyWithdrawalTask = createEffect(() => this.action$.pipe(
+    //     ofType(countAssignedFiftyWithdrawalAction),
+    //     switchMap(action =>
+    //         this.withdrawalService.countAssignedFiftyWithdrawalTask()
+    //             .pipe(
+    //                 map(result => countAssignedFiftyWithdrawalSuccessAction({count: result})),
+    //                 catchError(err => of(toastErrorAction({
+    //                     payload: {
+    //                         life: 5000,
+    //                         severity: 'error',
+    //                         summary: 'Fail',
+    //                         detail: err.error.message
+    //                     }
+    //                 })))
+    //             )
+    //     )
+    // ));
+    //
 
     // related
     // transactions

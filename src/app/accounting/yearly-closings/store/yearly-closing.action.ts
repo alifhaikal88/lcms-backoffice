@@ -13,6 +13,7 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {YearlyClosingTaskStarter} from "@app/shared/models/yearly-closing-task-starter.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_YEARLY_CLOSINGS = '[YearlyClosing] Find Assigned YearlyClosings';
 export const FIND_ASSIGNED_YEARLY_CLOSINGS_SUCCESS = '[YearlyClosing] Find Assigned YearlyClosings Success';
@@ -20,21 +21,13 @@ export const FIND_ASSIGNED_YEARLY_CLOSINGS_ERROR = '[YearlyClosing] Find Assigne
 export const FIND_POOLED_YEARLY_CLOSINGS = '[YearlyClosing] Find Pooled YearlyClosings';
 export const FIND_POOLED_YEARLY_CLOSINGS_SUCCESS = '[YearlyClosing] Find Pooled YearlyClosings Success';
 export const FIND_POOLED_YEARLY_CLOSINGS_ERROR = '[YearlyClosing] Find Pooled YearlyClosings Error';
-
-export const FIND_RECORD_YEARLY_CLOSINGS = '[YearlyClosing] Find Archived YearlyClosings';
-export const FIND_RECORD_YEARLY_CLOSINGS_SUCCESS = '[YearlyClosing] Find Archived YearlyClosings Success';
-export const FIND_RECORD_YEARLY_CLOSINGS_ERROR = '[YearlyClosing] Find Archived YearlyClosings Error';
-
 export const FIND_ARCHIVED_YEARLY_CLOSINGS = '[YearlyClosing] Find Archived YearlyClosings';
 export const FIND_ARCHIVED_YEARLY_CLOSINGS_SUCCESS = '[YearlyClosing] Find Archived YearlyClosings Success';
 export const FIND_ARCHIVED_YEARLY_CLOSINGS_ERROR = '[YearlyClosing] Find Archived YearlyClosings Error';
 
-export const COUNT_ASSIGNED_YEARLY_CLOSING = '[YearlyClosing] Count Assigned YearlyClosings';
-export const COUNT_ASSIGNED_YEARLY_CLOSING_SUCCESS = '[YearlyClosing] Count Assigned YearlyClosings Success';
-export const COUNT_ASSIGNED_YEARLY_CLOSING_ERROR = '[YearlyClosing] Count Assigned YearlyClosings Error';
-export const COUNT_POOLED_YEARLY_CLOSING = '[YearlyClosing] Count Pooled YearlyClosings';
-export const COUNT_POOLED_YEARLY_CLOSING_SUCCESS = '[YearlyClosing] Count Pooled YearlyClosings Success';
-export const COUNT_POOLED_YEARLY_CLOSING_ERROR = '[YearlyClosing] Count Pooled YearlyClosings Error';
+export const COUNT_YEARLY_CLOSING_TASK = '[YearlyClosing] Count YearlyClosings task';
+export const COUNT_YEARLY_CLOSING_TASK_SUCCESS = '[YearlyClosing] Count  YearlyClosings task Success';
+export const COUNT_YEARLY_CLOSING_TASK_ERROR = '[YearlyClosing] Count  YearlyClosings Task Error';
 
 export const FIND_YEARLY_CLOSING_TASK_BY_TASK_ID = '[YearlyClosing] Find YearlyClosing Task By Task Id';
 export const FIND_YEARLY_CLOSING_TASK_BY_TASK_ID_SUCCESS = '[YearlyClosing] Find YearlyClosing Task By Task Id Success';
@@ -105,24 +98,6 @@ export const findYearlyClosingByReferenceNoErrorAction = createAction(
     FIND_YEARLY_CLOSING_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordYearlyClosingsAction = createAction(
-    FIND_RECORD_YEARLY_CLOSINGS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordYearlyClosingsSuccessAction = createAction(
-    FIND_RECORD_YEARLY_CLOSINGS_SUCCESS,
-    props<YearlyClosingRecordSummaryResult>());
-
-export const findRecordYearlyClosingsErrorAction = createAction(
-    FIND_RECORD_YEARLY_CLOSINGS_ERROR,
-    props<ApplicationError>());
-
 export const findAssignedYearlyClosingsAction = createAction(
     FIND_ASSIGNED_YEARLY_CLOSINGS,
     props<{ filter?: string, page?: number }>());
@@ -149,7 +124,13 @@ export const findPooledYearlyClosingsErrorAction = createAction(
 
 export const findArchivedYearlyClosingsAction = createAction(
     FIND_ARCHIVED_YEARLY_CLOSINGS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{
+        filter: string,
+        fromDate: Date,
+        toDate: Date
+        flowState: FlowState,
+        page: number,
+    }>());
 
 export const findArchivedYearlyClosingsSuccessAction = createAction(
     FIND_ARCHIVED_YEARLY_CLOSINGS_SUCCESS,
@@ -159,26 +140,15 @@ export const findArchivedYearlyClosingsErrorAction = createAction(
     FIND_ARCHIVED_YEARLY_CLOSINGS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedYearlyClosingAction = createAction(
-    COUNT_ASSIGNED_YEARLY_CLOSING);
+export const countYearlyClosingTaskAction = createAction(
+    COUNT_YEARLY_CLOSING_TASK);
 
-export const countAssignedYearlyClosingSuccessAction = createAction(
-    COUNT_ASSIGNED_YEARLY_CLOSING_SUCCESS,
-    props<{ count: number }>());
+export const countYearlyClosingTaskSuccessAction = createAction(
+    COUNT_YEARLY_CLOSING_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedYearlyClosingErrorAction = createAction(
-    COUNT_ASSIGNED_YEARLY_CLOSING_ERROR,
-    props<ApplicationError>());
-
-export const countPooledYearlyClosingAction = createAction(
-    COUNT_POOLED_YEARLY_CLOSING);
-
-export const countPooledYearlyClosingSuccessAction = createAction(
-    COUNT_POOLED_YEARLY_CLOSING_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledYearlyClosingErrorAction = createAction(
-    COUNT_POOLED_YEARLY_CLOSING_ERROR,
+export const countYearlyClosingTaskErrorAction = createAction(
+    COUNT_YEARLY_CLOSING_TASK_ERROR,
     props<ApplicationError>());
 
 export const findPagedYearlyClosingsAction = createAction(

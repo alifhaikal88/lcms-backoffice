@@ -15,6 +15,7 @@ import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {ContributorJournalEntry} from '@app/shared/models/contributor-journal-entry.model';
 import {ContributorJournalTaskStarter} from "@app/shared/models/contributor-journal-task-starter.model";
 import {ContributorJournalTransaction} from "@app/shared/models/contributor-journal-transaction.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_CONTRIBUTOR_JOURNALS = '[ContributorJournal] Find Assigned ContributorJournals';
 export const FIND_ASSIGNED_CONTRIBUTOR_JOURNALS_SUCCESS = '[ContributorJournal] Find Assigned ContributorJournals Success';
@@ -26,17 +27,13 @@ export const FIND_POOLED_CONTRIBUTOR_JOURNALS_ERROR = '[ContributorJournal] Find
 export const FIND_RECORD_CONTRIBUTOR_JOURNALS = '[ContributorJournal] Find Archived ContributorJournals';
 export const FIND_RECORD_CONTRIBUTOR_JOURNALS_SUCCESS = '[ContributorJournal] Find Archived ContributorJournals Success';
 export const FIND_RECORD_CONTRIBUTOR_JOURNALS_ERROR = '[ContributorJournal] Find Archived ContributorJournals Error';
-
 export const FIND_ARCHIVED_CONTRIBUTOR_JOURNALS = '[ContributorJournal] Find Archived ContributorJournals';
 export const FIND_ARCHIVED_CONTRIBUTOR_JOURNALS_SUCCESS = '[ContributorJournal] Find Archived ContributorJournals Success';
 export const FIND_ARCHIVED_CONTRIBUTOR_JOURNALS_ERROR = '[ContributorJournal] Find Archived ContributorJournals Error';
 
-export const COUNT_ASSIGNED_CONTRIBUTOR_JOURNAL = '[ContributorJournal] Count Assigned ContributorJournals';
-export const COUNT_ASSIGNED_CONTRIBUTOR_JOURNAL_SUCCESS = '[ContributorJournal] Count Assigned ContributorJournals Success';
-export const COUNT_ASSIGNED_CONTRIBUTOR_JOURNAL_ERROR = '[ContributorJournal] Count Assigned ContributorJournals Error';
-export const COUNT_POOLED_CONTRIBUTOR_JOURNAL = '[ContributorJournal] Count Pooled ContributorJournals';
-export const COUNT_POOLED_CONTRIBUTOR_JOURNAL_SUCCESS = '[ContributorJournal] Count Pooled ContributorJournals Success';
-export const COUNT_POOLED_CONTRIBUTOR_JOURNAL_ERROR = '[ContributorJournal] Count Pooled ContributorJournals Error';
+export const COUNT_CONTRIBUTOR_JOURNAL_TASK = '[ContributorJournal] Count ContributorJournals task';
+export const COUNT_CONTRIBUTOR_JOURNAL_TASK_SUCCESS = '[ContributorJournal] Count  ContributorJournals task Success';
+export const COUNT_CONTRIBUTOR_JOURNAL_TASK_ERROR = '[ContributorJournal] Count  ContributorJournals task Error';
 
 export const FIND_CONTRIBUTOR_JOURNAL_TASK_BY_TASK_ID = '[ContributorJournal] Find ContributorJournal Task By Task Id';
 export const FIND_CONTRIBUTOR_JOURNAL_TASK_BY_TASK_ID_SUCCESS = '[ContributorJournal] Find ContributorJournal Task By Task Id Success';
@@ -174,26 +171,15 @@ export const findArchivedContributorJournalsErrorAction = createAction(
     FIND_ARCHIVED_CONTRIBUTOR_JOURNALS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedContributorJournalAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTOR_JOURNAL);
+export const countContributorJournalTaskAction = createAction(
+    COUNT_CONTRIBUTOR_JOURNAL_TASK);
 
-export const countAssignedContributorJournalSuccessAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTOR_JOURNAL_SUCCESS,
-    props<{ count: number }>());
+export const countContributorJournalTaskSuccessAction = createAction(
+    COUNT_CONTRIBUTOR_JOURNAL_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedContributorJournalErrorAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTOR_JOURNAL_ERROR,
-    props<ApplicationError>());
-
-export const countPooledContributorJournalAction = createAction(
-    COUNT_POOLED_CONTRIBUTOR_JOURNAL);
-
-export const countPooledContributorJournalSuccessAction = createAction(
-    COUNT_POOLED_CONTRIBUTOR_JOURNAL_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledContributorJournalErrorAction = createAction(
-    COUNT_POOLED_CONTRIBUTOR_JOURNAL_ERROR,
+export const countContributorJournalTaskErrorAction = createAction(
+    COUNT_CONTRIBUTOR_JOURNAL_TASK_ERROR,
     props<ApplicationError>());
 
 export const findPagedContributorJournalsAction = createAction(

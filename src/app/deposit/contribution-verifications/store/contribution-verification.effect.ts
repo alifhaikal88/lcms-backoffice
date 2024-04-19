@@ -21,13 +21,13 @@ import {
     claimContributionVerificationTaskSuccessAction,
     completeContributionVerificationTaskAction,
     completeContributionVerificationTaskSuccessAction,
-    countAssignedContributionVerificationAction,
-    countAssignedContributionVerificationSuccessAction,
-    countPooledContributionVerificationAction,
-    countPooledContributionVerificationSuccessAction,
+    countContributionVerificationTaskAction,
+    countContributionVerificationTaskSuccessAction,
     deleteContributionVerificationTransactionAction,
     deleteContributionVerificationTransactionErrorAction,
     deleteContributionVerificationTransactionSuccessAction,
+    findArchivedContributionVerificationsAction,
+    findArchivedContributionVerificationsSuccessAction,
     findAssignedContributionVerificationsAction,
     findAssignedContributionVerificationsSuccessAction,
     findContributionVerificationByReferenceNoAction,
@@ -44,8 +44,6 @@ import {
     findPagedContributionVerificationsSuccessAction,
     findPooledContributionVerificationsAction,
     findPooledContributionVerificationsSuccessAction,
-    findRecordContributionVerificationsAction,
-    findRecordContributionVerificationsSuccessAction,
     linkContributionVerificationAction,
     linkContributionVerificationErrorAction,
     linkContributionVerificationSuccessAction,
@@ -167,16 +165,16 @@ export class ContributionVerificationEffects {
 
     findRecordContributionVerifications$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findRecordContributionVerificationsAction),
+            ofType(findArchivedContributionVerificationsAction),
             switchMap(action =>
-                this.depositService.findRecordContributionVerifications(
+                this.depositService.findArchivedContributionVerifications(
                     action.filter,
-                    action.page,
-                    action.flowState,
                     action.fromDate,
-                    action.toDate
+                    action.toDate,
+                    action.flowState,
+                    action.page,
                 ).pipe(
-                    map(result => findRecordContributionVerificationsSuccessAction(result)),
+                    map(result => findArchivedContributionVerificationsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
                         payload: {
                             life: 5000,
@@ -343,42 +341,24 @@ export class ContributionVerificationEffects {
             ),
         ));
 
-
-    countAssignedContributionVerificationTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedContributionVerificationAction),
-        switchMap(action =>
-            this.depositService.countAssignedContributionVerificationTask()
-                .pipe(
-                    map(result => countAssignedContributionVerificationSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
+    countContributionVerificationTask = createEffect(() => this.action$.pipe(
+            ofType(countContributionVerificationTaskAction),
+            switchMap(action =>
+                this.depositService.countContributionVerificationTask()
+                    .pipe(
+                        map(result => countContributionVerificationTaskSuccessAction(result)),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
         )
-    ));
-
-    countPooledContributionVerificationTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledContributionVerificationAction),
-        switchMap(() =>
-            this.depositService.countPooledContributionVerificationTask()
-                .pipe(
-                    map(result => countPooledContributionVerificationSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
+    );
 
 
     // related

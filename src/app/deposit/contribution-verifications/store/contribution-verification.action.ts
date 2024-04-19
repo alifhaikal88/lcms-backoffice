@@ -14,6 +14,7 @@ import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {ContributionVerificationTaskStarter} from "@app/shared/models/contribution-verification-task-starter.model";
 import {ContributionVerificationTransaction} from "@app/shared/models/contribution-verification-transaction.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_CONTRIBUTION_VERIFICATIONS = '[ContributionVerification] Find Assigned ContributionVerifications';
 export const FIND_ASSIGNED_CONTRIBUTION_VERIFICATIONS_SUCCESS = '[ContributionVerification] Find Assigned ContributionVerifications Success';
@@ -21,21 +22,12 @@ export const FIND_ASSIGNED_CONTRIBUTION_VERIFICATIONS_ERROR = '[ContributionVeri
 export const FIND_POOLED_CONTRIBUTION_VERIFICATIONS = '[ContributionVerification] Find Pooled ContributionVerifications';
 export const FIND_POOLED_CONTRIBUTION_VERIFICATIONS_SUCCESS = '[ContributionVerification] Find Pooled ContributionVerifications Success';
 export const FIND_POOLED_CONTRIBUTION_VERIFICATIONS_ERROR = '[ContributionVerification] Find Pooled ContributionVerifications Error';
-
-export const FIND_RECORD_CONTRIBUTION_VERIFICATIONS = '[ContributionVerification] Find Archived ContributionVerifications';
-export const FIND_RECORD_CONTRIBUTION_VERIFICATIONS_SUCCESS = '[ContributionVerification] Find Archived ContributionVerifications Success';
-export const FIND_RECORD_CONTRIBUTION_VERIFICATIONS_ERROR = '[ContributionVerification] Find Archived ContributionVerifications Error';
-
 export const FIND_ARCHIVED_CONTRIBUTION_VERIFICATIONS = '[ContributionVerification] Find Archived ContributionVerifications';
 export const FIND_ARCHIVED_CONTRIBUTION_VERIFICATIONS_SUCCESS = '[ContributionVerification] Find Archived ContributionVerifications Success';
 export const FIND_ARCHIVED_CONTRIBUTION_VERIFICATIONS_ERROR = '[ContributionVerification] Find Archived ContributionVerifications Error';
-
-export const COUNT_ASSIGNED_CONTRIBUTION_VERIFICATION = '[ContributionVerification] Count Assigned ContributionVerifications';
-export const COUNT_ASSIGNED_CONTRIBUTION_VERIFICATION_SUCCESS = '[ContributionVerification] Count Assigned ContributionVerifications Success';
-export const COUNT_ASSIGNED_CONTRIBUTION_VERIFICATION_ERROR = '[ContributionVerification] Count Assigned ContributionVerifications Error';
-export const COUNT_POOLED_CONTRIBUTION_VERIFICATION = '[ContributionVerification] Count Pooled ContributionVerifications';
-export const COUNT_POOLED_CONTRIBUTION_VERIFICATION_SUCCESS = '[ContributionVerification] Count Pooled ContributionVerifications Success';
-export const COUNT_POOLED_CONTRIBUTION_VERIFICATION_ERROR = '[ContributionVerification] Count Pooled ContributionVerifications Error';
+export const COUNT_CONTRIBUTION_VERIFICATION_TASK = '[ContributionVerification] Count  ContributionVerifications Task';
+export const COUNT_CONTRIBUTION_VERIFICATION_TASK_SUCCESS = '[ContributionVerification] Count  ContributionVerifications Task Success';
+export const COUNT_CONTRIBUTION_VERIFICATION_TASK_ERROR = '[ContributionVerification] Count  ContributionVerifications Task Error';
 
 export const FIND_CONTRIBUTION_VERIFICATION_TASK_BY_TASK_ID = '[ContributionVerification] Find ContributionVerification Task By Task Id';
 export const FIND_CONTRIBUTION_VERIFICATION_TASK_BY_TASK_ID_SUCCESS = '[ContributionVerification] Find ContributionVerification Task By Task Id Success';
@@ -74,7 +66,6 @@ export const UPDATE_CONTRIBUTION_VERIFICATION_ERROR = '[ContributionVerification
 export const QUERY_CONTRIBUTION_VERIFICATION_TASK = '[ContributionVerification] Query ContributionVerification task';
 export const QUERY_CONTRIBUTION_VERIFICATION_TASK_SUCCESS = '[ContributionVerification] Query ContributionVerification task success';
 export const QUERY_CONTRIBUTION_VERIFICATION_TASK_ERROR = '[ContributionVerification] Query ContributionVerification task error';
-export const NEW_CONTRIBUTION_VERIFICATION_TASK = '[ContributionVerification] New ContributionVerification';
 export const RELOAD_CONTRIBUTION_VERIFICATION_PAGE = '[ContributionVerification] Reload ContributionVerification page';
 export const LOAD_CONTRIBUTION_VERIFICATION = '[ContributionVerification] Load ContributionVerification';
 export const RESET_CONTRIBUTION_VERIFICATION = '[ContributionVerification] Reset ContributionVerification';
@@ -135,24 +126,6 @@ export const findContributionVerificationByReferenceNoErrorAction = createAction
     FIND_CONTRIBUTION_VERIFICATION_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordContributionVerificationsAction = createAction(
-    FIND_RECORD_CONTRIBUTION_VERIFICATIONS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordContributionVerificationsSuccessAction = createAction(
-    FIND_RECORD_CONTRIBUTION_VERIFICATIONS_SUCCESS,
-    props<ContributionVerificationRecordSummaryResult>());
-
-export const findRecordContributionVerificationsErrorAction = createAction(
-    FIND_RECORD_CONTRIBUTION_VERIFICATIONS_ERROR,
-    props<ApplicationError>());
-
 export const findAssignedContributionVerificationsAction = createAction(
     FIND_ASSIGNED_CONTRIBUTION_VERIFICATIONS,
     props<{ filter?: string, page?: number }>());
@@ -179,7 +152,13 @@ export const findPooledContributionVerificationsErrorAction = createAction(
 
 export const findArchivedContributionVerificationsAction = createAction(
     FIND_ARCHIVED_CONTRIBUTION_VERIFICATIONS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{
+        filter: string,
+        fromDate: Date,
+        toDate: Date,
+        flowState: FlowState,
+        page: number,
+    }>());
 
 export const findArchivedContributionVerificationsSuccessAction = createAction(
     FIND_ARCHIVED_CONTRIBUTION_VERIFICATIONS_SUCCESS,
@@ -189,26 +168,15 @@ export const findArchivedContributionVerificationsErrorAction = createAction(
     FIND_ARCHIVED_CONTRIBUTION_VERIFICATIONS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedContributionVerificationAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTION_VERIFICATION);
+export const countContributionVerificationTaskAction = createAction(
+    COUNT_CONTRIBUTION_VERIFICATION_TASK);
 
-export const countAssignedContributionVerificationSuccessAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTION_VERIFICATION_SUCCESS,
-    props<{ count: number }>());
+export const countContributionVerificationTaskSuccessAction = createAction(
+    COUNT_CONTRIBUTION_VERIFICATION_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedContributionVerificationErrorAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTION_VERIFICATION_ERROR,
-    props<ApplicationError>());
-
-export const countPooledContributionVerificationAction = createAction(
-    COUNT_POOLED_CONTRIBUTION_VERIFICATION);
-
-export const countPooledContributionVerificationSuccessAction = createAction(
-    COUNT_POOLED_CONTRIBUTION_VERIFICATION_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledContributionVerificationErrorAction = createAction(
-    COUNT_POOLED_CONTRIBUTION_VERIFICATION_ERROR,
+export const countContributionVerificationtaskErrorAction = createAction(
+    COUNT_CONTRIBUTION_VERIFICATION_TASK_ERROR,
     props<ApplicationError>());
 
 export const findPagedContributionVerificationsAction = createAction(
@@ -330,9 +298,6 @@ export const QueryContributionVerificationTaskSuccessAction = createAction(
 export const queryContributionVerificationTaskErrorAction = createAction(
     QUERY_CONTRIBUTION_VERIFICATION_TASK_ERROR,
     props<ApplicationError>());
-
-export const newContributionVerificationTaskAction = createAction(
-    NEW_CONTRIBUTION_VERIFICATION_TASK);
 
 export const reloadContributionVerificationPageAction = createAction(
     RELOAD_CONTRIBUTION_VERIFICATION_PAGE);

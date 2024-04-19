@@ -6,7 +6,6 @@ import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {
-    selectMonthlyClosingPooledCountTask,
     selectMonthlyClosingPooledTaskResult
 } from '../../store/monthly-closing.selector';
 import {UntilDestroy} from "@ngneat/until-destroy";
@@ -14,8 +13,7 @@ import {MonthlyClosingTaskSummaryResult} from "@app/shared/models/monthly-closin
 import {AccountingModuleState} from "@app/accounting/accounting.state";
 import {AccountingService} from "@app/services/accounting.service";
 import {
-    countAssignedMonthlyClosingAction,
-    countPooledMonthlyClosingAction,
+    countMonthlyClosingTaskAction,
     findPooledMonthlyClosingsAction
 } from "@app/accounting/monthly-closings/store/monthly-closing.action";
 import {LIMIT} from "@app/app.constants";
@@ -27,7 +25,6 @@ import {LIMIT} from "@app/app.constants";
 })
 export class MonthlyClosingPooledTaskPage implements OnInit, OnDestroy {
     monthlyClosingPooledTaskResult$!: Observable<MonthlyClosingTaskSummaryResult>;
-    monthlyClosingPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,9 +43,7 @@ export class MonthlyClosingPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.monthlyClosingPooledTaskResult$ = this.store.pipe(select(selectMonthlyClosingPooledTaskResult));
-        this.monthlyClosingPooledCountTask$ = this.store.pipe(select(selectMonthlyClosingPooledCountTask));
         this.store.dispatch(findPooledMonthlyClosingsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledMonthlyClosingAction());
     }
 
     createTask() {
@@ -65,8 +60,7 @@ export class MonthlyClosingPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countAssignedMonthlyClosingAction());
-                this.store.dispatch(countPooledMonthlyClosingAction());
+                this.store.dispatch(countMonthlyClosingTaskAction());
             });
     }
 
@@ -75,8 +69,7 @@ export class MonthlyClosingPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countPooledMonthlyClosingAction());
-                this.store.dispatch(countPooledMonthlyClosingAction());
+                this.store.dispatch(countMonthlyClosingTaskAction());
             });
     }
 

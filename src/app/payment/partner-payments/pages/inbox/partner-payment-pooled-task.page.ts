@@ -9,10 +9,6 @@ import {
     selectPartnerPaymentPooledCountTask,
     selectPartnerPaymentPooledTaskResult
 } from '../../store/partner-payment.selector';
-import {
-    countAssignedProgramWithdrawalAction,
-    countPooledProgramWithdrawalAction
-} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {UntilDestroy} from "@ngneat/until-destroy";
 import {PartnerPaymentTaskSummaryResult} from "@app/shared/models/partner-payment.model";
 import {PaymentModuleState} from "@app/payment/payment.state";
@@ -67,8 +63,7 @@ export class PartnerPaymentPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countAssignedProgramWithdrawalAction());
-                this.store.dispatch(countPooledProgramWithdrawalAction());
+                // this.store.dispatch(countAssignedProgramWithdrawalAction());
             });
     }
 
@@ -77,8 +72,7 @@ export class PartnerPaymentPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countPooledPartnerPaymentAction());
-                this.store.dispatch(countPooledPartnerPaymentAction());
+                // this.store.dispatch(countPooledPartnerPaymentAction());
             });
     }
 

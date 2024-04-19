@@ -14,10 +14,8 @@ import {
     claimProgramWithdrawalTaskSuccessAction,
     completeProgramWithdrawalTaskAction,
     completeProgramWithdrawalTaskSuccessAction,
-    countAssignedProgramWithdrawalAction,
-    countAssignedProgramWithdrawalSuccessAction,
-    countPooledProgramWithdrawalAction,
-    countPooledProgramWithdrawalSuccessAction,
+    countProgramWithdrawalTaskAction,
+    countProgramWithdrawalTaskSuccessAction,
     findAssignedProgramWithdrawalsAction,
     findAssignedProgramWithdrawalsSuccessAction,
     findPagedProgramWithdrawalsAction,
@@ -327,41 +325,26 @@ export class ProgramWithdrawalEffects {
         ));
 
 
-    countAssignedProgramWithdrawalTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedProgramWithdrawalAction),
-        switchMap(action =>
-            this.withdrawalService.countAssignedProgramWithdrawalTask()
-                .pipe(
-                    map(result => countAssignedProgramWithdrawalSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
+    countProgramWithdrawalTask = createEffect(() => this.action$.pipe(
+            ofType(countProgramWithdrawalTaskAction),
+            switchMap(action =>
+                this.withdrawalService.countProgramWithdrawalTask()
+                    .pipe(
+                        map(result => countProgramWithdrawalTaskSuccessAction(result),
+                            catchError(err => of(toastErrorAction({
+                                payload: {
+                                    life: 5000,
+                                    severity: 'error',
+                                    summary: 'Fail',
+                                    detail: err.error.message
+                                }
+                            })))
+                        )
+                    )
+            )
         )
-    ));
+    );
 
-    countPooledProgramWithdrawalTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledProgramWithdrawalAction),
-        switchMap(action =>
-            this.withdrawalService.countPooledProgramWithdrawalTask()
-                .pipe(
-                    map(result => countPooledProgramWithdrawalSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
 
     // related
     // transactions

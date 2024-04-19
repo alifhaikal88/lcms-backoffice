@@ -60,7 +60,7 @@ export class HajjWithdrawalSidebar implements OnInit, AfterViewInit, OnDestroy {
                 }
                 return item;
             });
-            this.cdr.detectChanges(); // Ensure the view updates with new data
+            this.cdr.detectChanges();
         });
     }
 

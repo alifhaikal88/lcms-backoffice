@@ -327,41 +327,24 @@ export class DormantWithdrawalEffects {
         ));
 
 
-    countAssignedDormantWithdrawalTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedDormantWithdrawalAction),
-        switchMap(action =>
-            this.withdrawalService.countAssignedDormantWithdrawalTask()
-                .pipe(
-                    map(result => countAssignedDormantWithdrawalSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
-
-    countPooledDormantWithdrawalTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledDormantWithdrawalAction),
-        switchMap(action =>
-            this.withdrawalService.countPooledDormantWithdrawalTask()
-                .pipe(
-                    map(result => countPooledDormantWithdrawalSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
+    // countAssignedDormantWithdrawalTask = createEffect(() => this.action$.pipe(
+    //     ofType(countAssignedDormantWithdrawalAction),
+    //     switchMap(action =>
+    //         this.withdrawalService.countAssignedDormantWithdrawalTask()
+    //             .pipe(
+    //                 map(result => countAssignedDormantWithdrawalSuccessAction({count: result})),
+    //                 catchError(err => of(toastErrorAction({
+    //                     payload: {
+    //                         life: 5000,
+    //                         severity: 'error',
+    //                         summary: 'Fail',
+    //                         detail: err.error.message
+    //                     }
+    //                 })))
+    //             )
+    //     )
+    // ));
+    //
 
     // related
     // transactions

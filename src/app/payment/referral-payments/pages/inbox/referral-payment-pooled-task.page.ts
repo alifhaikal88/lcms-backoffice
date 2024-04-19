@@ -9,10 +9,6 @@ import {
     selectReferralPaymentPooledCountTask,
     selectReferralPaymentPooledTaskResult
 } from '../../store/referral-payment.selector';
-import {
-    countAssignedProgramWithdrawalAction,
-    countPooledProgramWithdrawalAction
-} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {UntilDestroy} from "@ngneat/until-destroy";
 import {ReferralPaymentTaskSummaryResult} from "@app/shared/models/referral-payment.model";
 import {PaymentModuleState} from "@app/payment/payment.state";
@@ -67,8 +63,7 @@ export class ReferralPaymentPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countAssignedProgramWithdrawalAction());
-                this.store.dispatch(countPooledProgramWithdrawalAction());
+                // this.store.dispatch(countReferralPaymentTaskAction());
             });
     }
 
@@ -77,8 +72,7 @@ export class ReferralPaymentPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countPooledReferralPaymentAction());
-                this.store.dispatch(countPooledReferralPaymentAction());
+                // this.store.dispatch(countPooledReferralPaymentAction());
             });
     }
 

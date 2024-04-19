@@ -13,6 +13,7 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {MonthlyClosingTaskStarter} from "@app/shared/models/monthly-closing-task-starter.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_MONTHLY_CLOSINGS = '[MonthlyClosing] Find Assigned MonthlyClosings';
 export const FIND_ASSIGNED_MONTHLY_CLOSINGS_SUCCESS = '[MonthlyClosing] Find Assigned MonthlyClosings Success';
@@ -20,21 +21,13 @@ export const FIND_ASSIGNED_MONTHLY_CLOSINGS_ERROR = '[MonthlyClosing] Find Assig
 export const FIND_POOLED_MONTHLY_CLOSINGS = '[MonthlyClosing] Find Pooled MonthlyClosings';
 export const FIND_POOLED_MONTHLY_CLOSINGS_SUCCESS = '[MonthlyClosing] Find Pooled MonthlyClosings Success';
 export const FIND_POOLED_MONTHLY_CLOSINGS_ERROR = '[MonthlyClosing] Find Pooled MonthlyClosings Error';
-
-export const FIND_RECORD_MONTHLY_CLOSINGS = '[MonthlyClosing] Find Archived MonthlyClosings';
-export const FIND_RECORD_MONTHLY_CLOSINGS_SUCCESS = '[MonthlyClosing] Find Archived MonthlyClosings Success';
-export const FIND_RECORD_MONTHLY_CLOSINGS_ERROR = '[MonthlyClosing] Find Archived MonthlyClosings Error';
-
 export const FIND_ARCHIVED_MONTHLY_CLOSINGS = '[MonthlyClosing] Find Archived MonthlyClosings';
 export const FIND_ARCHIVED_MONTHLY_CLOSINGS_SUCCESS = '[MonthlyClosing] Find Archived MonthlyClosings Success';
 export const FIND_ARCHIVED_MONTHLY_CLOSINGS_ERROR = '[MonthlyClosing] Find Archived MonthlyClosings Error';
 
-export const COUNT_ASSIGNED_MONTHLY_CLOSING = '[MonthlyClosing] Count Assigned MonthlyClosings';
-export const COUNT_ASSIGNED_MONTHLY_CLOSING_SUCCESS = '[MonthlyClosing] Count Assigned MonthlyClosings Success';
-export const COUNT_ASSIGNED_MONTHLY_CLOSING_ERROR = '[MonthlyClosing] Count Assigned MonthlyClosings Error';
-export const COUNT_POOLED_MONTHLY_CLOSING = '[MonthlyClosing] Count Pooled MonthlyClosings';
-export const COUNT_POOLED_MONTHLY_CLOSING_SUCCESS = '[MonthlyClosing] Count Pooled MonthlyClosings Success';
-export const COUNT_POOLED_MONTHLY_CLOSING_ERROR = '[MonthlyClosing] Count Pooled MonthlyClosings Error';
+export const COUNT_MONTHLY_CLOSING_TASK = '[MonthlyClosing] Count MonthlyClosings Task';
+export const COUNT_MONTHLY_CLOSING_TASK_SUCCESS = '[MonthlyClosing] Count MonthlyClosings Task Success';
+export const COUNT_MONTHLY_CLOSING_TASK_ERROR = '[MonthlyClosing] Count MonthlyClosings Task Error';
 
 export const FIND_MONTHLY_CLOSING_TASK_BY_TASK_ID = '[MonthlyClosing] Find MonthlyClosing Task By Task Id';
 export const FIND_MONTHLY_CLOSING_TASK_BY_TASK_ID_SUCCESS = '[MonthlyClosing] Find MonthlyClosing Task By Task Id Success';
@@ -105,24 +98,6 @@ export const findMonthlyClosingByReferenceNoErrorAction = createAction(
     FIND_MONTHLY_CLOSING_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordMonthlyClosingsAction = createAction(
-    FIND_RECORD_MONTHLY_CLOSINGS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordMonthlyClosingsSuccessAction = createAction(
-    FIND_RECORD_MONTHLY_CLOSINGS_SUCCESS,
-    props<MonthlyClosingRecordSummaryResult>());
-
-export const findRecordMonthlyClosingsErrorAction = createAction(
-    FIND_RECORD_MONTHLY_CLOSINGS_ERROR,
-    props<ApplicationError>());
-
 export const findAssignedMonthlyClosingsAction = createAction(
     FIND_ASSIGNED_MONTHLY_CLOSINGS,
     props<{ filter?: string, page?: number }>());
@@ -149,7 +124,13 @@ export const findPooledMonthlyClosingsErrorAction = createAction(
 
 export const findArchivedMonthlyClosingsAction = createAction(
     FIND_ARCHIVED_MONTHLY_CLOSINGS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{
+        filter: string,
+        fromDate: Date,
+        toDate: Date,
+        flowState: FlowState,
+        page: number
+    }>());
 
 export const findArchivedMonthlyClosingsSuccessAction = createAction(
     FIND_ARCHIVED_MONTHLY_CLOSINGS_SUCCESS,
@@ -159,26 +140,15 @@ export const findArchivedMonthlyClosingsErrorAction = createAction(
     FIND_ARCHIVED_MONTHLY_CLOSINGS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedMonthlyClosingAction = createAction(
-    COUNT_ASSIGNED_MONTHLY_CLOSING);
+export const countMonthlyClosingTaskAction = createAction(
+    COUNT_MONTHLY_CLOSING_TASK);
 
-export const countAssignedMonthlyClosingSuccessAction = createAction(
-    COUNT_ASSIGNED_MONTHLY_CLOSING_SUCCESS,
-    props<{ count: number }>());
+export const countMonthlyClosingTaskSuccessAction = createAction(
+    COUNT_MONTHLY_CLOSING_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedMonthlyClosingErrorAction = createAction(
-    COUNT_ASSIGNED_MONTHLY_CLOSING_ERROR,
-    props<ApplicationError>());
-
-export const countPooledMonthlyClosingAction = createAction(
-    COUNT_POOLED_MONTHLY_CLOSING);
-
-export const countPooledMonthlyClosingSuccessAction = createAction(
-    COUNT_POOLED_MONTHLY_CLOSING_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledMonthlyClosingErrorAction = createAction(
-    COUNT_POOLED_MONTHLY_CLOSING_ERROR,
+export const countMonthlyClosingTaskErrorAction = createAction(
+    COUNT_MONTHLY_CLOSING_TASK,
     props<ApplicationError>());
 
 export const findPagedMonthlyClosingsAction = createAction(

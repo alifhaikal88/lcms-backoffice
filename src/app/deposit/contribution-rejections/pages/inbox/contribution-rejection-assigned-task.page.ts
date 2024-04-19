@@ -11,12 +11,10 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {DepositModuleState} from '@app/deposit/deposit.state';
 import {DepositService} from '@app/services/deposit.service';
 import {
-    countAssignedContributionRejectionAction,
-    countPooledContributionRejectionAction,
+    countContributionRejectionTaskAction,
     findAssignedContributionRejectionsAction
 } from "@app/deposit/contribution-rejections/store/contribution-rejection.action";
 import {
-    selectContributionRejectionAssignedCountTask,
     selectContributionRejectionAssignedTaskResult
 } from "@app/deposit/contribution-rejections/store/contribution-rejection.selector";
 
@@ -27,7 +25,6 @@ import {
 })
 export class ContributionRejectionAssignedTaskPage implements OnInit, OnDestroy {
     contributionRejectionAssignedTaskResult$!: Observable<ContributionRejectionTaskSummaryResult>;
-    contributionRejectionAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,7 +43,6 @@ export class ContributionRejectionAssignedTaskPage implements OnInit, OnDestroy 
 
     ngOnInit() {
         this.contributionRejectionAssignedTaskResult$ = this.store.pipe(select(selectContributionRejectionAssignedTaskResult));
-        this.contributionRejectionAssignedCountTask$ = this.store.pipe(select(selectContributionRejectionAssignedCountTask));
         this.store.dispatch(findAssignedContributionRejectionsAction({filter: '', page: 1}));
         // this.store.dispatch(countAssignedContributionRejectionAction());
     }
@@ -63,8 +59,7 @@ export class ContributionRejectionAssignedTaskPage implements OnInit, OnDestroy 
         this.depositService.completeContributionRejectionTask(taskId)
             .pipe(take(1))
             .subscribe(() => {
-                this.store.dispatch(countAssignedContributionRejectionAction());
-                this.store.dispatch(countPooledContributionRejectionAction());
+                this.store.dispatch(countContributionRejectionTaskAction());
             });
     }
 

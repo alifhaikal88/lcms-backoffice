@@ -23,15 +23,15 @@ import {
     ContributionChannelProcessorLog,
     initContributionChannelProcessorLogs
 } from "@app/shared/models/contribution-channel-processor-log.model";
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface ContributionChannelProcessorState {
+    contributionChannelProcessorTaskCount: TaskCount;
     contributionChannelProcessorTaskResult: ContributionChannelProcessorTaskSummaryResult;
     contributionChannelProcessorTask: ContributionChannelProcessorTaskSummary;
     contributionChannelProcessorRecordResult: ContributionChannelProcessorRecordSummaryResult;
     contributionChannelProcessorResult: ContributionChannelProcessorResult;
     contributionChannelProcessor: ContributionChannelProcessor;
-    contributionChannelProcessorAssignedTaskCount: number;
-    contributionChannelProcessorPooledTaskCount: number;
     rejectedContributions: Contribution[];
     contributionChannelProcessorTransactions: ContributionChannelProcessorTransaction[];
     contributionChannelProcessorSummaries: ContributionChannelProcessorSummary[];
@@ -39,13 +39,12 @@ export interface ContributionChannelProcessorState {
 }
 
 export const initState: ContributionChannelProcessorState = {
+    contributionChannelProcessorTaskCount: initTaskCount,
     contributionChannelProcessorTaskResult: initContributionChannelProcessorTaskResult,
     contributionChannelProcessorTask: initContributionChannelProcessorTaskSummary,
     contributionChannelProcessorRecordResult: initContributionChannelProcessorRecordResult,
     contributionChannelProcessorResult: initContributionChannelProcessorResult,
     contributionChannelProcessor: initContributionChannelProcessor,
-    contributionChannelProcessorAssignedTaskCount: 0,
-    contributionChannelProcessorPooledTaskCount: 0,
     rejectedContributions: initContributions,
     contributionChannelProcessorTransactions: initContributionChannelProcessorTransactions,
     contributionChannelProcessorSummaries: initContributionChannelProcessorSummaries,

@@ -1,14 +1,12 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initMonthlyClosingTaskSummary,} from '@app/shared/models/monthly-closing.model';
 import {
-    countAssignedMonthlyClosingSuccessAction,
-    countPooledMonthlyClosingSuccessAction,
+    countMonthlyClosingTaskSuccessAction, findArchivedMonthlyClosingsSuccessAction,
     findAssignedMonthlyClosingsSuccessAction,
     findMonthlyClosingByReferenceNoSuccessAction,
     findMonthlyClosingTaskByTaskIdSuccessAction,
     findPagedMonthlyClosingsSuccessAction,
     findPooledMonthlyClosingsSuccessAction,
-    findRecordMonthlyClosingsSuccessAction,
     loadMonthlyClosingAction,
     newMonthlyClosingTaskAction,
 } from '@app/accounting/monthly-closings/store/monthly-closing.action';
@@ -26,11 +24,11 @@ const reducer = createReducer(
     on(findPooledMonthlyClosingsSuccessAction, (state, result) => {
         return {...state, monthlyClosingTaskResult: result};
     }),
-    on(countAssignedMonthlyClosingSuccessAction, (state, {count}) => {
-        return {...state, monthlyClosingAssignedTaskCount: count};
+    on(findArchivedMonthlyClosingsSuccessAction, (state, result) => {
+        return {...state, monthlyClosingRecordResult: result};
     }),
-    on(countPooledMonthlyClosingSuccessAction, (state, {count}) => {
-        return {...state, monthlyClosingPooledTaskCount: count};
+    on(countMonthlyClosingTaskSuccessAction, (state, count) => {
+        return {...state, monthlyClosingTaskCount: count};
     }),
     on(findMonthlyClosingTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, monthlyClosingTask: result};
@@ -40,9 +38,6 @@ const reducer = createReducer(
     }),
     on(newMonthlyClosingTaskAction, (state, result) => {
         return {...state, monthlyClosingTask: initMonthlyClosingTaskSummary};
-    }),
-    on(findRecordMonthlyClosingsSuccessAction, (state, result) => {
-        return {...state, monthlyClosingRecordResult: result};
     }),
     on(findMonthlyClosingByReferenceNoSuccessAction, (state, result) => {
         return {...state, monthlyClosing: result};

@@ -338,43 +338,25 @@ export class PartnerPaymentEffects {
             ),
         ));
 
-
-    countAssignedPartnerPaymentTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedPartnerPaymentAction),
-        switchMap(action =>
-            this.paymentService.countAssignedPartnerPaymentTask()
-                .pipe(
-                    map(result => countAssignedPartnerPaymentSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
-
-    countPooledPartnerPaymentTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledPartnerPaymentAction),
-        switchMap(() =>
-            this.paymentService.countPooledPartnerPaymentTask()
-                .pipe(
-                    map(result => countPooledPartnerPaymentSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
-
+    //
+    // countAssignedPartnerPaymentTask = createEffect(() => this.action$.pipe(
+    //     ofType(countAssignedPartnerPaymentAction),
+    //     switchMap(action =>
+    //         this.paymentService.countAssignedPartnerPaymentTask()
+    //             .pipe(
+    //                 map(result => countAssignedPartnerPaymentSuccessAction({count: result})),
+    //                 catchError(err => of(toastErrorAction({
+    //                     payload: {
+    //                         life: 5000,
+    //                         severity: 'error',
+    //                         summary: 'Fail',
+    //                         detail: err.error.message
+    //                     }
+    //                 })))
+    //             )
+    //     )
+    // ));
+    //
 
     // withdrawals
     findPartnerPaymentWithdrawals$ = createEffect(() =>

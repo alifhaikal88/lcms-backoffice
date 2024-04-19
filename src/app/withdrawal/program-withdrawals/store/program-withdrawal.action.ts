@@ -17,6 +17,7 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_PROGRAM_WITHDRAWALS = '[ProgramWithdrawal] Find Assigned ProgramWithdrawals';
 export const FIND_ASSIGNED_PROGRAM_WITHDRAWALS_SUCCESS = '[ProgramWithdrawal] Find Assigned ProgramWithdrawals Success';
@@ -32,12 +33,9 @@ export const FIND_ARCHIVED_PROGRAM_WITHDRAWALS = '[ProgramWithdrawal] Find Archi
 export const FIND_ARCHIVED_PROGRAM_WITHDRAWALS_SUCCESS = '[ProgramWithdrawal] Find Archived ProgramWithdrawals Success';
 export const FIND_ARCHIVED_PROGRAM_WITHDRAWALS_ERROR = '[ProgramWithdrawal] Find Archived ProgramWithdrawals Error';
 
-export const COUNT_ASSIGNED_PROGRAM_WITHDRAWAL = '[ProgramWithdrawal] Count Assigned ProgramWithdrawals';
-export const COUNT_ASSIGNED_PROGRAM_WITHDRAWAL_SUCCESS = '[ProgramWithdrawal] Count Assigned ProgramWithdrawals Success';
-export const COUNT_ASSIGNED_PROGRAM_WITHDRAWAL_ERROR = '[ProgramWithdrawal] Count Assigned ProgramWithdrawals Error';
-export const COUNT_POOLED_PROGRAM_WITHDRAWAL = '[ProgramWithdrawal] Count Pooled ProgramWithdrawals';
-export const COUNT_POOLED_PROGRAM_WITHDRAWAL_SUCCESS = '[ProgramWithdrawal] Count Pooled ProgramWithdrawals Success';
-export const COUNT_POOLED_PROGRAM_WITHDRAWAL_ERROR = '[ProgramWithdrawal] Count Pooled ProgramWithdrawals Error';
+export const COUNT_PROGRAM_WITHDRAWAL_TASK = '[ProgramWithdrawal] Count ProgramWithdrawal Task';
+export const COUNT_PROGRAM_WITHDRAWAL_TASK_SUCCESS = '[ProgramWithdrawal] Count ProgramWithdrawal Task Success';
+export const COUNT_PROGRAM_WITHDRAWAL_TASK_ERROR = '[ProgramWithdrawal] Count ProgramWithdrawal Task Error';
 
 export const FIND_PROGRAM_WITHDRAWAL_TASK_BY_TASK_ID = '[ProgramWithdrawal] Find ProgramWithdrawal Task By Task Id';
 export const FIND_PROGRAM_WITHDRAWAL_TASK_BY_TASK_ID_SUCCESS = '[ProgramWithdrawal] Find ProgramWithdrawal Task By Task Id Success';
@@ -75,7 +73,6 @@ export const UPDATE_PROGRAM_WITHDRAWAL_ERROR = '[ProgramWithdrawal] Update Progr
 export const QUERY_PROGRAM_WITHDRAWAL_TASK = '[ProgramWithdrawal] Query ProgramWithdrawal task';
 export const QUERY_PROGRAM_WITHDRAWAL_TASK_SUCCESS = '[ProgramWithdrawal] Query ProgramWithdrawal task success';
 export const QUERY_PROGRAM_WITHDRAWAL_TASK_ERROR = '[ProgramWithdrawal] Query ProgramWithdrawal task error';
-export const NEW_PROGRAM_WITHDRAWAL_TASK = '[ProgramWithdrawal] New ProgramWithdrawal';
 export const RELOAD_PROGRAM_WITHDRAWAL_PAGE = '[ProgramWithdrawal] Reload ProgramWithdrawal page';
 export const LOAD_PROGRAM_WITHDRAWAL = '[ProgramWithdrawal] Load ProgramWithdrawal';
 export const RESET_PROGRAM_WITHDRAWAL = '[ProgramWithdrawal] Reset ProgramWithdrawal';
@@ -171,26 +168,15 @@ export const findArchivedProgramWithdrawalsErrorAction = createAction(
     FIND_ARCHIVED_PROGRAM_WITHDRAWALS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedProgramWithdrawalAction = createAction(
-    COUNT_ASSIGNED_PROGRAM_WITHDRAWAL);
+export const countProgramWithdrawalTaskAction = createAction(
+    COUNT_PROGRAM_WITHDRAWAL_TASK);
 
-export const countAssignedProgramWithdrawalSuccessAction = createAction(
-    COUNT_ASSIGNED_PROGRAM_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
+export const countProgramWithdrawalTaskSuccessAction = createAction(
+    COUNT_PROGRAM_WITHDRAWAL_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedProgramWithdrawalErrorAction = createAction(
-    COUNT_ASSIGNED_PROGRAM_WITHDRAWAL_ERROR,
-    props<ApplicationError>());
-
-export const countPooledProgramWithdrawalAction = createAction(
-    COUNT_POOLED_PROGRAM_WITHDRAWAL);
-
-export const countPooledProgramWithdrawalSuccessAction = createAction(
-    COUNT_POOLED_PROGRAM_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledProgramWithdrawalErrorAction = createAction(
-    COUNT_POOLED_PROGRAM_WITHDRAWAL_ERROR,
+export const countProgramWithdrawalTaskErrorAction = createAction(
+    COUNT_PROGRAM_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
 
 export const findPagedProgramWithdrawalsAction = createAction(
@@ -312,9 +298,6 @@ export const QueryProgramWithdrawalTaskSuccessAction = createAction(
 export const queryProgramWithdrawalTaskErrorAction = createAction(
     QUERY_PROGRAM_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
-
-export const newProgramWithdrawalTaskAction = createAction(
-    NEW_PROGRAM_WITHDRAWAL_TASK);
 
 export const reloadProgramWithdrawalPageAction = createAction(
     RELOAD_PROGRAM_WITHDRAWAL_PAGE);

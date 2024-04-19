@@ -314,40 +314,21 @@ export class ContributionRevisionEffects {
             ),
         ));
 
-
-    countAssignedContributionRevisionTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedContributionRevisionAction),
-        switchMap(action =>
-            this.registryService.countAssignedContributionRevisionTask()
-                .pipe(
-                    map(result => countAssignedContributionRevisionSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
-
-    countPooledContributionRevisionTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledContributionRevisionAction),
-        switchMap(action =>
-            this.registryService.countPooledContributionRevisionTask()
-                .pipe(
-                    map(result => countPooledContributionRevisionSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
+    // countAssignedContributionRevisionTask = createEffect(() => this.action$.pipe(
+    //     ofType(countAssignedContributionRevisionAction),
+    //     switchMap(action =>
+    //         this.registryService.countAssignedContributionRevisionTask()
+    //             .pipe(
+    //                 map(result => countAssignedContributionRevisionSuccessAction({count: result})),
+    //                 catchError(err => of(toastErrorAction({
+    //                     payload: {
+    //                         life: 5000,
+    //                         severity: 'error',
+    //                         summary: 'Fail',
+    //                         detail: err.error.message
+    //                     }
+    //                 })))
+    //             )
+    //     )
+    // ));
 }

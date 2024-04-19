@@ -18,10 +18,6 @@ import {
 } from '@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.action';
 import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {WithdrawalService} from "@app/services/withdrawal.service";
-import {
-    countAssignedProgramWithdrawalAction,
-    countPooledProgramWithdrawalAction
-} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -67,8 +63,8 @@ export class WithdrawalAmendmentPooledTaskPage implements OnInit, OnDestroy {
             .pipe(take(1))
             .subscribe(() => {
                 this.filterPoolData();
-                this.store.dispatch(countAssignedProgramWithdrawalAction());
-                this.store.dispatch(countPooledProgramWithdrawalAction());
+                // this.store.dispatch(countAssignedProgramWithdrawalAction());
+                // this.store.dispatch(countPooledProgramWithdrawalAction());
             });
     }
 

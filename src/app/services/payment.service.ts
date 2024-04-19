@@ -37,6 +37,7 @@ import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task
 import {PartnerPaymentTransaction} from "@app/shared/models/partner-payment-transaction.model";
 import {SequenceGenerator} from "@app/shared/models/sequence-generator.model";
 import {PartnerPaymentWithdrawal} from "@app/shared/models/partner-payment-withdrawal.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 @Injectable()
 export class PaymentService {
@@ -164,14 +165,9 @@ export class PaymentService {
         return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
     }
 
-    countAssignedPartnerPaymentTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/partner-payments/count-assigned-task`;
-        return this.http.get<number>(url);
-    }
-
-    countPooledPartnerPaymentTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/partner-payments/count-pooled-task`;
-        return this.http.get<number>(url);
+    countPartnerPaymentTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/partner-payments/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
     // withdrawals
@@ -285,14 +281,9 @@ export class PaymentService {
         return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
     }
 
-    countAssignedReferralPaymentTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/referral-payments/count-assigned-task`;
-        return this.http.get<number>(url);
-    }
-
-    countPooledReferralPaymentTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/referral-payments/count-pooled-task`;
-        return this.http.get<number>(url);
+    countReferralPaymentTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/referral-payments/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 
     // recipients
@@ -460,27 +451,6 @@ export class PaymentService {
         const url = `${this.ENDPOINT_API}/disbursements/${disbursement.uuid}/process`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
-
-    // generateDisbursementItemNextDisbursementNo(disbursement: Disbursement, item: DisbursementItem): Observable<ApplicationSuccess> {
-    //     const url = `${this.ENDPOINT_API}/disbursements/${disbursement.uuid}/disbursement-items/${item.id}/generate-next-disbursement-no`;
-    //     return this.http.post<ApplicationSuccess>(url, null);
-    // }
-    //
-    // downloadEftTextFile(uuid: string, encrypted: boolean): Observable<any> {
-    //     const url = `${this.ENDPOINT_API}/disbursements/${uuid}/download?encrypted=${encrypted}`;
-    //     return this.http.get(url, {
-    //         observe: 'response',
-    //         responseType: 'blob'
-    //     }).pipe(
-    //         map(res => {
-    //             return {
-    //                 filename: res.headers.get('File-Name'),
-    //                 blob: new Blob([res.body])
-    //             };
-    //         })
-    //     );
-    // }
-
 
     findSequenceGenerators(): Observable<SequenceGenerator[]> {
         const url = `${this.ENDPOINT_API}/disbursements/settings/sequence-generators`;

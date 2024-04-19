@@ -25,10 +25,6 @@ export const FIND_ASSIGNED_HAJJ_WITHDRAWALS_ERROR = '[HajjWithdrawal] Find Assig
 export const FIND_POOLED_HAJJ_WITHDRAWALS = '[HajjWithdrawal] Find Pooled HajjWithdrawals';
 export const FIND_POOLED_HAJJ_WITHDRAWALS_SUCCESS = '[HajjWithdrawal] Find Pooled HajjWithdrawals Success';
 export const FIND_POOLED_HAJJ_WITHDRAWALS_ERROR = '[HajjWithdrawal] Find Pooled HajjWithdrawals Error';
-
-export const FIND_RECORD_HAJJ_WITHDRAWALS = '[HajjWithdrawal] Find Archived HajjWithdrawals';
-export const FIND_RECORD_HAJJ_WITHDRAWALS_SUCCESS = '[HajjWithdrawal] Find Archived HajjWithdrawals Success';
-export const FIND_RECORD_HAJJ_WITHDRAWALS_ERROR = '[HajjWithdrawal] Find Archived HajjWithdrawals Error';
 export const FIND_ARCHIVED_HAJJ_WITHDRAWALS = '[HajjWithdrawal] Find Archived HajjWithdrawals';
 export const FIND_ARCHIVED_HAJJ_WITHDRAWALS_SUCCESS = '[HajjWithdrawal] Find Archived HajjWithdrawals Success';
 export const FIND_ARCHIVED_HAJJ_WITHDRAWALS_ERROR = '[HajjWithdrawal] Find Archived HajjWithdrawals Error';

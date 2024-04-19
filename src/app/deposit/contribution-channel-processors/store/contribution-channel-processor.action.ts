@@ -22,6 +22,7 @@ import {Contribution} from "@app/shared/models/contribution.model";
 import {ContributionChannelProcessorSummary} from "@app/shared/models/contribution-channel-processor-summary.model";
 import {ContributionChannelProcessorLog} from "@app/shared/models/contribution-channel-processor-log.model";
 import {ContributionChannelProcessorDrafter} from "@app/shared/models/contribution-channel-processor-drafter.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_CONTRIBUTION_CHANNEL_PROCESSORS = '[ContributionChannelProcessor] Find Assigned ContributionChannelProcessors';
 export const FIND_ASSIGNED_CONTRIBUTION_CHANNEL_PROCESSORS_SUCCESS = '[ContributionChannelProcessor] Find Assigned ContributionChannelProcessors Success';
@@ -29,21 +30,13 @@ export const FIND_ASSIGNED_CONTRIBUTION_CHANNEL_PROCESSORS_ERROR = '[Contributio
 export const FIND_POOLED_CONTRIBUTION_CHANNEL_PROCESSORS = '[ContributionChannelProcessor] Find Pooled ContributionChannelProcessors';
 export const FIND_POOLED_CONTRIBUTION_CHANNEL_PROCESSORS_SUCCESS = '[ContributionChannelProcessor] Find Pooled ContributionChannelProcessors Success';
 export const FIND_POOLED_CONTRIBUTION_CHANNEL_PROCESSORS_ERROR = '[ContributionChannelProcessor] Find Pooled ContributionChannelProcessors Error';
-
-export const FIND_RECORD_CONTRIBUTION_CHANNEL_PROCESSORS = '[ContributionChannelProcessor] Find Archived ContributionChannelProcessors';
-export const FIND_RECORD_CONTRIBUTION_CHANNEL_PROCESSORS_SUCCESS = '[ContributionChannelProcessor] Find Archived ContributionChannelProcessors Success';
-export const FIND_RECORD_CONTRIBUTION_CHANNEL_PROCESSORS_ERROR = '[ContributionChannelProcessor] Find Archived ContributionChannelProcessors Error';
-
 export const FIND_ARCHIVED_CONTRIBUTION_CHANNEL_PROCESSORS = '[ContributionChannelProcessor] Find Archived ContributionChannelProcessors';
 export const FIND_ARCHIVED_CONTRIBUTION_CHANNEL_PROCESSORS_SUCCESS = '[ContributionChannelProcessor] Find Archived ContributionChannelProcessors Success';
 export const FIND_ARCHIVED_CONTRIBUTION_CHANNEL_PROCESSORS_ERROR = '[ContributionChannelProcessor] Find Archived ContributionChannelProcessors Error';
 
-export const COUNT_ASSIGNED_CONTRIBUTION_CHANNEL_PROCESSOR = '[ContributionChannelProcessor] Count Assigned ContributionChannelProcessors';
-export const COUNT_ASSIGNED_CONTRIBUTION_CHANNEL_PROCESSOR_SUCCESS = '[ContributionChannelProcessor] Count Assigned ContributionChannelProcessors Success';
-export const COUNT_ASSIGNED_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR = '[ContributionChannelProcessor] Count Assigned ContributionChannelProcessors Error';
-export const COUNT_POOLED_CONTRIBUTION_CHANNEL_PROCESSOR = '[ContributionChannelProcessor] Count Pooled ContributionChannelProcessors';
-export const COUNT_POOLED_CONTRIBUTION_CHANNEL_PROCESSOR_SUCCESS = '[ContributionChannelProcessor] Count Pooled ContributionChannelProcessors Success';
-export const COUNT_POOLED_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR = '[ContributionChannelProcessor] Count Pooled ContributionChannelProcessors Error';
+export const COUNT_CONTRIBUTION_CHANNEL_PROCESSOR_TASK = '[ContributionChannelProcessor] Count  ContributionChannelProcessors Task';
+export const COUNT_CONTRIBUTION_CHANNEL_PROCESSOR_TASK_SUCCESS = '[ContributionChannelProcessor] Count  ContributionChannelProcessors Task Success';
+export const COUNT_CONTRIBUTION_CHANNEL_PROCESSOR_TASK_ERROR = '[ContributionChannelProcessor] Count  ContributionChannelProcessors Task Error';
 
 export const FIND_CONTRIBUTION_CHANNEL_PROCESSOR_TASK_BY_TASK_ID = '[ContributionChannelProcessor] Find ContributionChannelProcessor Task By Task Id';
 export const FIND_CONTRIBUTION_CHANNEL_PROCESSOR_TASK_BY_TASK_ID_SUCCESS = '[ContributionChannelProcessor] Find ContributionChannelProcessor Task By Task Id Success';
@@ -149,24 +142,6 @@ export const findContributionChannelProcessorByUuidErrorAction = createAction(
     FIND_CONTRIBUTION_CHANNEL_PROCESSOR_BY_UUID_ERROR,
     props<ApplicationError>());
 
-export const findRecordContributionChannelProcessorsAction = createAction(
-    FIND_RECORD_CONTRIBUTION_CHANNEL_PROCESSORS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordContributionChannelProcessorsSuccessAction = createAction(
-    FIND_RECORD_CONTRIBUTION_CHANNEL_PROCESSORS_SUCCESS,
-    props<ContributionChannelProcessorRecordSummaryResult>());
-
-export const findRecordContributionChannelProcessorsErrorAction = createAction(
-    FIND_RECORD_CONTRIBUTION_CHANNEL_PROCESSORS_ERROR,
-    props<ApplicationError>());
-
 export const findAssignedContributionChannelProcessorsAction = createAction(
     FIND_ASSIGNED_CONTRIBUTION_CHANNEL_PROCESSORS,
     props<{ filter?: string, page?: number }>());
@@ -193,7 +168,13 @@ export const findPooledContributionChannelProcessorsErrorAction = createAction(
 
 export const findArchivedContributionChannelProcessorsAction = createAction(
     FIND_ARCHIVED_CONTRIBUTION_CHANNEL_PROCESSORS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{
+        filter: string,
+        fromDate: Date,
+        toDate: Date,
+        flowState: FlowState
+        page: number,
+    }>());
 
 export const findArchivedContributionChannelProcessorsSuccessAction = createAction(
     FIND_ARCHIVED_CONTRIBUTION_CHANNEL_PROCESSORS_SUCCESS,
@@ -203,26 +184,15 @@ export const findArchivedContributionChannelProcessorsErrorAction = createAction
     FIND_ARCHIVED_CONTRIBUTION_CHANNEL_PROCESSORS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedContributionChannelProcessorAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTION_CHANNEL_PROCESSOR);
+export const countContributionChannelProcessorTaskAction = createAction(
+    COUNT_CONTRIBUTION_CHANNEL_PROCESSOR_TASK);
 
-export const countAssignedContributionChannelProcessorSuccessAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTION_CHANNEL_PROCESSOR_SUCCESS,
-    props<{ count: number }>());
+export const countContributionChannelProcessorTaskSuccessAction = createAction(
+    COUNT_CONTRIBUTION_CHANNEL_PROCESSOR_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedContributionChannelProcessorErrorAction = createAction(
-    COUNT_ASSIGNED_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR,
-    props<ApplicationError>());
-
-export const countPooledContributionChannelProcessorAction = createAction(
-    COUNT_POOLED_CONTRIBUTION_CHANNEL_PROCESSOR);
-
-export const countPooledContributionChannelProcessorSuccessAction = createAction(
-    COUNT_POOLED_CONTRIBUTION_CHANNEL_PROCESSOR_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledContributionChannelProcessorErrorAction = createAction(
-    COUNT_POOLED_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR,
+export const countContributionChannelProcessorTaskErrorAction = createAction(
+    COUNT_CONTRIBUTION_CHANNEL_PROCESSOR_TASK_ERROR,
     props<ApplicationError>());
 
 export const findPagedContributionChannelProcessorsAction = createAction(

@@ -340,42 +340,24 @@ export class ReferralPaymentEffects {
             ),
         ));
 
-
-    countAssignedReferralPaymentTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedReferralPaymentAction),
-        switchMap(action =>
-            this.paymentService.countAssignedReferralPaymentTask()
-                .pipe(
-                    map(result => countAssignedReferralPaymentSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
-
-    countPooledReferralPaymentTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledReferralPaymentAction),
-        switchMap(() =>
-            this.paymentService.countPooledReferralPaymentTask()
-                .pipe(
-                    map(result => countPooledReferralPaymentSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
+    // countAssignedReferralPaymentTask = createEffect(() => this.action$.pipe(
+    //         ofType(countAssignedReferralPaymentAction),
+    //         switchMap(action =>
+    //             this.paymentService.countAssignedReferralPaymentTask()
+    //                 .pipe(
+    //                     map(result => countAssignedReferralPaymentSuccessAction({count: result})),
+    //                     catchError(err => of(toastErrorAction({
+    //                         payload: {
+    //                             life: 5000,
+    //                             severity: 'error',
+    //                             summary: 'Fail',
+    //                             detail: err.error.message
+    //                         }
+    //                     })))
+    //                 )
+    //         )
+    //     )
+    // );
 
 
     // recipients

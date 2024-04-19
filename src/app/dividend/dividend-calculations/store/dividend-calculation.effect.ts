@@ -343,42 +343,25 @@ export class DividendCalculationEffects {
             ),
         ));
 
-
-    countAssignedDividendCalculationTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedDividendCalculationAction),
-        switchMap(action =>
-            this.dividendService.countAssignedDividendCalculationTask()
-                .pipe(
-                    map(result => countAssignedDividendCalculationSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
-
-    countPooledDividendCalculationTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledDividendCalculationAction),
-        switchMap(() =>
-            this.dividendService.countPooledDividendCalculationTask()
-                .pipe(
-                    map(result => countPooledDividendCalculationSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
+    //
+    // countAssignedDividendCalculationTask = createEffect(() => this.action$.pipe(
+    //     ofType(countAssignedDividendCalculationAction),
+    //     switchMap(action =>
+    //         this.dividendService.countAssignedDividendCalculationTask()
+    //             .pipe(
+    //                 map(result => countAssignedDividendCalculationSuccessAction({count: result})),
+    //                 catchError(err => of(toastErrorAction({
+    //                     payload: {
+    //                         life: 5000,
+    //                         severity: 'error',
+    //                         summary: 'Fail',
+    //                         detail: err.error.message
+    //                     }
+    //                 })))
+    //             )
+    //     )
+    // ));
+    //
 
     // candidates
     findDividendCalculationCandidates$ = createEffect(() =>

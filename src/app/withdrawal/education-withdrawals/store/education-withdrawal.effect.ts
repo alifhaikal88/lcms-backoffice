@@ -327,41 +327,23 @@ export class EducationWithdrawalEffects {
         ));
 
 
-    countAssignedEducationWithdrawalTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedEducationWithdrawalAction),
-        switchMap(action =>
-            this.withdrawalService.countAssignedEducationWithdrawalTask()
-                .pipe(
-                    map(result => countAssignedEducationWithdrawalSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
-
-    countPooledEducationWithdrawalTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledEducationWithdrawalAction),
-        switchMap(action =>
-            this.withdrawalService.countPooledEducationWithdrawalTask()
-                .pipe(
-                    map(result => countPooledEducationWithdrawalSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
+    // countAssignedEducationWithdrawalTask = createEffect(() => this.action$.pipe(
+    //     ofType(countAssignedEducationWithdrawalAction),
+    //     switchMap(action =>
+    //         this.withdrawalService.countAssignedEducationWithdrawalTask()
+    //             .pipe(
+    //                 map(result => countAssignedEducationWithdrawalSuccessAction({count: result})),
+    //                 catchError(err => of(toastErrorAction({
+    //                     payload: {
+    //                         life: 5000,
+    //                         severity: 'error',
+    //                         summary: 'Fail',
+    //                         detail: err.error.message
+    //                     }
+    //                 })))
+    //             )
+    //     )
+    // ));
 
     // related
     // transactions

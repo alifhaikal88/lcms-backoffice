@@ -6,7 +6,6 @@ import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {
-    selectContributorJournalAssignedCountTask,
     selectContributorJournalAssignedTaskResult,
 } from '../../store/contributor-journal.selector';
 import {LIMIT} from '@app/app.constants';
@@ -15,8 +14,7 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {AccountingModuleState} from '@app/accounting/accounting.state';
 import {AccountingService} from '@app/services/accounting.service';
 import {
-    countAssignedContributorJournalAction,
-    countPooledContributorJournalAction,
+    countContributorJournalTaskAction,
     findAssignedContributorJournalsAction
 } from '../../store/contributor-journal.action';
 
@@ -46,7 +44,6 @@ export class ContributorJournalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.contributorJournalAssignedTaskResult$ = this.store.pipe(select(selectContributorJournalAssignedTaskResult));
-        this.contributorJournalAssignedCountTask$ = this.store.pipe(select(selectContributorJournalAssignedCountTask));
         this.store.dispatch(findAssignedContributorJournalsAction({filter: '', page: 1}));
         // this.store.dispatch(countAssignedContributorJournalAction());
     }
@@ -63,8 +60,7 @@ export class ContributorJournalAssignedTaskPage implements OnInit, OnDestroy {
         this.accountingService.completeContributorJournalTask(taskId)
             .pipe(take(1))
             .subscribe(() => {
-                this.store.dispatch(countAssignedContributorJournalAction());
-                this.store.dispatch(countPooledContributorJournalAction());
+                this.store.dispatch(countContributorJournalTaskAction());
             });
     }
 
