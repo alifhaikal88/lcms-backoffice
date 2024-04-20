@@ -4,9 +4,7 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {
-    selectUserApplicationAssignedCountTask,
     selectUserApplicationAssignedTaskResult,
 } from '@app/identity/user-applications/store/user-application.selector';
 import {LIMIT} from '@app/app.constants';
@@ -15,8 +13,7 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {IdentityModuleState} from '@app/identity/identity.state';
 import {IdentityService} from '@app/services/identity.service';
 import {
-    countAssignedUserApplicationAction,
-    countPooledUserApplicationAction,
+    completeUserApplicationTaskAction,
     findAssignedUserApplicationsAction
 } from '@app/identity/user-applications/store/user-application.action';
 
@@ -46,26 +43,19 @@ export class UserApplicationAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.userApplicationAssignedTaskResult$ = this.store.pipe(select(selectUserApplicationAssignedTaskResult));
-        this.userApplicationAssignedCountTask$ = this.store.pipe(select(selectUserApplicationAssignedCountTask));
         this.store.dispatch(findAssignedUserApplicationsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedUserApplicationAction());
     }
 
     createTask() {
-        this.router.navigate(['identity/user-applications/task/new']);
+        this.router.navigate(['/identity/user-applications/task/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['identity/user-applications/task', taskId]);
+        this.router.navigate(['/identity/user-applications/task', taskId]);
     }
 
     completeTask(taskId: string) {
-        this.identityService.completeUserApplicationTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.store.dispatch(countAssignedUserApplicationAction());
-                this.store.dispatch(countPooledUserApplicationAction());
-            });
+        this.store.dispatch(completeUserApplicationTaskAction({taskId:taskId}))
     }
 
     loadTasks() {

@@ -9,7 +9,9 @@ import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {selectDividendCalculationRecordResult} from "../../store/dividend-calculation.selector";
 import {DividendCalculationState} from "../../store/dividend-calculation.state";
-import {findRecordDividendCalculationsAction} from "../../store/dividend-calculation.action";
+import {
+    findArchivedDividendCalculationsAction
+} from "@app/dividend/dividend-calculations/store/dividend-calculation.action";
 
 @UntilDestroy()
 @Component({
@@ -53,11 +55,11 @@ export class DividendCalculationArchivedRecordPage implements OnInit, OnDestroy 
     }
 
     search() {
-        this.store.dispatch(findRecordDividendCalculationsAction({
+        this.store.dispatch(findArchivedDividendCalculationsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
@@ -88,11 +90,11 @@ export class DividendCalculationArchivedRecordPage implements OnInit, OnDestroy 
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordDividendCalculationsAction({
+        this.store.dispatch(findArchivedDividendCalculationsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
         // }

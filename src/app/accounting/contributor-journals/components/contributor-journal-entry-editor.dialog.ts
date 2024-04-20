@@ -28,8 +28,8 @@ export class ContributorJournalEntryEditorDialog implements OnInit, OnDestroy {
             account: [null, Validators.required],
             accountAllocation: [null, Validators.required],
             contributionCode: [null, Validators.required],
-            employeeAmount: [null, Validators.required],
-            employerAmount: [null, Validators.required],
+            employeeAmount: [0.00, Validators.required],
+            employerAmount: [0.00, Validators.required],
         });
     }
 

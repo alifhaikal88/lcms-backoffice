@@ -10,23 +10,22 @@ import {
     UserApplicationTaskSummary,
     UserApplicationTaskSummaryResult
 } from '@app/shared/models/user-application.model';
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface UserApplicationState {
+    userApplicationTaskCount: TaskCount;
     userApplicationTaskResult: UserApplicationTaskSummaryResult;
     userApplicationTask: UserApplicationTaskSummary;
     userApplicationRecordResult: UserApplicationRecordSummaryResult;
     userApplicationResult: UserApplicationResult;
     userApplication: UserApplication;
-    userApplicationAssignedTaskCount: number;
-    userApplicationPooledTaskCount: number;
 }
 
 export const initState: UserApplicationState = {
+    userApplicationTaskCount: initTaskCount,
     userApplicationTaskResult: initUserApplicationTaskResult,
     userApplicationTask: initUserApplicationTaskSummary,
     userApplicationRecordResult: initUserApplicationRecordResult,
     userApplicationResult: initUserApplicationResult,
     userApplication: initUserApplication,
-    userApplicationAssignedTaskCount: 0,
-    userApplicationPooledTaskCount: 0,
 };

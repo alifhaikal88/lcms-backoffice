@@ -5,10 +5,9 @@ export const selectDividendCalculationState = createSelector(selectDividendModul
 export const selectDividendCalculationResult = createSelector(selectDividendCalculationState, state => state.dividendCalculationResult);
 export const selectDividendCalculationCount = createSelector(selectDividendCalculationResult, state => state.totalSize);
 export const selectDividendCalculation = createSelector(selectDividendCalculationState, state => state.dividendCalculation);
+export const selectDividendCalculationTaskCount = createSelector(selectDividendCalculationState, state => state.dividendCalculationTaskCount);
 export const selectDividendCalculationAssignedTaskResult = createSelector(selectDividendCalculationState, state => state.dividendCalculationTaskResult);
-export const selectDividendCalculationAssignedCountTask = createSelector(selectDividendCalculationState, state => state.dividendCalculationAssignedTaskCount);
 export const selectDividendCalculationPooledTaskResult = createSelector(selectDividendCalculationState, state => state.dividendCalculationTaskResult);
-export const selectDividendCalculationPooledCountTask = createSelector(selectDividendCalculationState, state => state.dividendCalculationPooledTaskCount);
 export const selectDividendCalculationTask = createSelector(selectDividendCalculationState, state => state.dividendCalculationTask);
 export const selectDividendCalculationRecordResult = createSelector(selectDividendCalculationState, state => state.dividendCalculationRecordResult);
 export const selectDividendCalculationCandidates = createSelector(selectDividendCalculationState, state => state.dividendCalculationCandidates);

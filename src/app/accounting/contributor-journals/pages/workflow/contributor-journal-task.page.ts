@@ -43,24 +43,22 @@ export class ContributorJournalTaskPage implements OnDestroy, OnChanges {
     ngOnChanges(changes: { [propName: string]: SimpleChange }) {
         const change = changes['contributorJournalTask'] as SimpleChange;
         if (change && change.firstChange) {
-            console.log(this.contributorJournalTask);
             if (this.contributorJournalTask && this.contributorJournalTask?.flowState !== null) {
                 if (this.componentRef) {
                     this.componentRef.destroy();
                 }
             }
         } else {
-            console.log(this.contributorJournalTask?.flowState)
+            if (this.componentRef) {
+                this.componentRef.destroy();
+            }
             if (this.contributorJournalTask?.flowState === FlowState.DRAFTED) {
-                console.log(this.contributorJournalTask);
                 this.componentRef = this.viewContainerRef.createComponent(ContributorJournalDraftPage);
             }
             if (this.contributorJournalTask?.flowState === FlowState.REGISTERED) {
-                console.log(this.contributorJournalTask);
                 this.componentRef = this.viewContainerRef.createComponent(ContributorJournalRegisterPage);
             }
             if (this.contributorJournalTask?.flowState === FlowState.CHECKED) {
-                console.log(this.contributorJournalTask);
                 this.componentRef = this.viewContainerRef.createComponent(ContributorJournalCheckPage);
             }
             this.componentRef.instance.contributorJournalTask = this.contributorJournalTask;

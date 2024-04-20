@@ -9,7 +9,7 @@ import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {UserApplicationRecordSummaryResult} from "@app/shared/models/user-application.model";
 import {UserApplicationState} from "@app/identity/user-applications/store/user-application.state";
 import {selectUserApplicationRecordResult} from "@app/identity/user-applications/store/user-application.selector";
-import {findRecordUserApplicationsAction} from "@app/identity/user-applications/store/user-application.action";
+import {findArchivedUserApplicationsAction} from "@app/identity/user-applications/store/user-application.action";
 
 @UntilDestroy()
 @Component({
@@ -53,11 +53,11 @@ export class UserApplicationArchivedRecordPage implements OnInit, OnDestroy {
     }
 
     search() {
-        this.store.dispatch(findRecordUserApplicationsAction({
+        this.store.dispatch(findArchivedUserApplicationsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
@@ -88,11 +88,11 @@ export class UserApplicationArchivedRecordPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordUserApplicationsAction({
+        this.store.dispatch(findArchivedUserApplicationsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
         // }

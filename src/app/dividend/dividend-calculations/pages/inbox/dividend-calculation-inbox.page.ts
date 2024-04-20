@@ -28,7 +28,4 @@ export class DividendCalculationInboxPage {
     onDraft(drafter:DividendCalculationTaskStarter) {
         this.store.dispatch(startDividendCalculationTaskAction(drafter))
     }
-
-
-
 }

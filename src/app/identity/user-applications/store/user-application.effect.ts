@@ -13,19 +13,15 @@ import {
     claimUserApplicationTaskAction,
     claimUserApplicationTaskSuccessAction,
     completeUserApplicationTaskAction,
-    completeUserApplicationTaskSuccessAction,
-    countAssignedUserApplicationAction,
-    countAssignedUserApplicationSuccessAction,
-    countPooledUserApplicationAction,
-    countPooledUserApplicationSuccessAction,
+    completeUserApplicationTaskSuccessAction, countUserApplicationTaskAction, countUserApplicationTaskSuccessAction,
+    findArchivedUserApplicationsAction,
+    findArchivedUserApplicationsSuccessAction,
     findAssignedUserApplicationsAction,
     findAssignedUserApplicationsSuccessAction,
     findPagedUserApplicationsAction,
     findPagedUserApplicationsSuccessAction,
     findPooledUserApplicationsAction,
     findPooledUserApplicationsSuccessAction,
-    findRecordUserApplicationsAction,
-    findRecordUserApplicationsSuccessAction,
     findUserApplicationByReferenceNoAction,
     findUserApplicationByReferenceNoErrorAction,
     findUserApplicationByReferenceNoSuccessAction,
@@ -39,7 +35,7 @@ import {
     removeUserApplicationTaskSuccessAction,
     startUserApplicationTaskAction,
     startUserApplicationTaskSuccessAction,
-    updateUserApplicationAction,
+    updateUserApplicationAction, updateUserApplicationErrorAction,
     updateUserApplicationSuccessAction,
 } from '@app/identity/user-applications/store/user-application.action';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
@@ -101,6 +97,31 @@ export class UserApplicationEffects {
             ))
     );
 
+    findArchivedUserApplications$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedUserApplicationsAction),
+            switchMap(action =>
+                this.identityService.findArchivedUserApplications(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page,
+                ).pipe(
+                    map(result => findArchivedUserApplicationsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
+
     findUserApplicationTaskByTaskId = createEffect(() =>
         this.action$.pipe(
             ofType(findUserApplicationTaskByTaskIdAction),
@@ -135,30 +156,6 @@ export class UserApplicationEffects {
                             }
                         })))
                     )
-            )
-        ));
-
-    findRecordUserApplications$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordUserApplicationsAction),
-            switchMap(action =>
-                this.identityService.findRecordUserApplications(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordUserApplicationsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
             )
         ));
 
@@ -301,44 +298,19 @@ export class UserApplicationEffects {
                     withLatestFrom(this.store.pipe(select(selectUserApplication))),
                     map((latest) => latest[1]),
                     map((request) => findUserApplicationByReferenceNoAction({referenceNo: request.referenceNo})),
-                    catchError(err => [toastErrorAction({
-                            payload: {
-                                life: 5000,
-                                severity: 'error',
-                                summary: 'Fail',
-                                detail: err.error.message
-                            }
-                        })]
+                    catchError(err => of(updateUserApplicationErrorAction(err))
                     )
                 )
             ),
         ));
 
 
-    countAssignedUserApplicationTask = createEffect(() => this.action$.pipe(
-        ofType(countAssignedUserApplicationAction),
+    countUserApplicationTask = createEffect(() => this.action$.pipe(
+        ofType(countUserApplicationTaskAction),
         switchMap(action =>
-            this.identityService.countAssignedUserApplicationTask()
+            this.identityService.countUserApplicationTask()
                 .pipe(
-                    map(result => countAssignedUserApplicationSuccessAction({count: result})),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-        )
-    ));
-
-    countPooledUserApplicationTask = createEffect(() => this.action$.pipe(
-        ofType(countPooledUserApplicationAction),
-        switchMap(action =>
-            this.identityService.countPooledUserApplicationTask()
-                .pipe(
-                    map(result => countPooledUserApplicationSuccessAction({count: result})),
+                    map(result => countUserApplicationTaskSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
                         payload: {
                             life: 5000,

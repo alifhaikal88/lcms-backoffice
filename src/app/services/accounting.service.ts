@@ -65,7 +65,7 @@ export class AccountingService {
         return this.http.get<ContributorJournalTaskSummaryResult>(url);
     }
 
-    findRecordContributorJournals(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<ContributorJournalRecordSummaryResult> {
+    findArchivedRecordContributorJournals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ContributorJournalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contributor-journals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -80,18 +80,16 @@ export class AccountingService {
 
     findContributorJournalTaskByTaskId(taskId: string): Observable<ContributorJournalTaskSummary> {
         const url = `${this.ENDPOINT_API}/contributor-journals/view-task/${taskId}`;
-        console.log(url);
         return this.http.get<ContributorJournalTaskSummary>(url);
     }
 
     findContributorJournalRecordByRecordId(recordId: string): Observable<ContributorJournalRecordSummary> {
-        return this.http.get<ContributorJournalRecordSummary>(
-            this.ENDPOINT_API + '/contributor-journals/view-record/' + recordId
-        );
+        const url = `${this.ENDPOINT_API}/contributor-journals/view-record/${recordId}`;
+        return this.http.get<ContributorJournalRecordSummary>(url);
     }
 
     findPagedContributorJournals(filter: string, page: number): Observable<ContributorJournalResult> {
-        const url = `${this.ENDPOINT_API}/contributor-journals/contributorJournals?filter=${filter}&page=${page}`;
+        const url = `${this.ENDPOINT_API}/contributor-journals?filter=${filter}&page=${page}`;
         return this.http.get<ContributorJournalResult>(url);
     }
 
@@ -197,6 +195,7 @@ export class AccountingService {
         const url = `${this.ENDPOINT_API}/yearly-closings/pooled-tasks?filter=${filter}&page=${page}`;
         return this.http.get<YearlyClosingTaskSummaryResult>(url);
     }
+
     findArchivedYearlyClosings(filter: string, page: number, fromDate: Date, toDate: Date, flowState: FlowState): Observable<YearlyClosingRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/yearly-closings/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;

@@ -27,7 +27,6 @@ import {
 })
 export class WithdrawalCancellationAssignedTaskPage implements OnInit, OnDestroy {
     withdrawalCancellationAssignedTaskResult$!: Observable<WithdrawalCancellationTaskSummaryResult>;
-    withdrawalCancellationAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,9 +45,7 @@ export class WithdrawalCancellationAssignedTaskPage implements OnInit, OnDestroy
 
     ngOnInit() {
         this.withdrawalCancellationAssignedTaskResult$ = this.store.pipe(select(selectWithdrawalCancellationAssignedTaskResult));
-        this.withdrawalCancellationAssignedCountTask$ = this.store.pipe(select(selectWithdrawalCancellationAssignedCountTask));
         this.store.dispatch(findAssignedWithdrawalCancellationsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedWithdrawalCancellationAction());
     }
 
     createTask() {

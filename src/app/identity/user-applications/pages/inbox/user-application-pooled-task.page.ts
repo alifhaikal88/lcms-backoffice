@@ -6,14 +6,13 @@ import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {
-    selectUserApplicationPooledCountTask,
     selectUserApplicationPooledTaskResult
 } from '@app/identity/user-applications/store/user-application.selector';
 import {LIMIT} from '@app/app.constants';
 import {UserApplicationTaskSummaryResult} from '@app/shared/models/user-application.model';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {
-    countPooledUserApplicationAction,
+    completeUserApplicationTaskAction,
     findPooledUserApplicationsAction
 } from '@app/identity/user-applications/store/user-application.action';
 import {IdentityModuleState} from "@app/identity/identity.state";
@@ -26,7 +25,6 @@ import {IdentityService} from "@app/services/identity.service";
 })
 export class UserApplicationPooledTaskPage implements OnInit, OnDestroy {
     userApplicationPooledTaskResult$!: Observable<UserApplicationTaskSummaryResult>;
-    userApplicationPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -45,9 +43,7 @@ export class UserApplicationPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.userApplicationPooledTaskResult$ = this.store.pipe(select(selectUserApplicationPooledTaskResult));
-        this.userApplicationPooledCountTask$ = this.store.pipe(select(selectUserApplicationPooledCountTask));
         this.store.dispatch(findPooledUserApplicationsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledUserApplicationAction());
     }
 
     createTask() {
@@ -59,13 +55,7 @@ export class UserApplicationPooledTaskPage implements OnInit, OnDestroy {
     }
 
     completeTask(taskId: string) {
-        this.identityService.completeUserApplicationTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countPooledUserApplicationAction());
-                this.store.dispatch(countPooledUserApplicationAction());
-            });
+        this.store.dispatch(completeUserApplicationTaskAction({taskId: taskId}))
     }
 
     resetForm() {

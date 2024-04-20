@@ -25,7 +25,6 @@ import {LIMIT} from "@app/app.constants";
 })
 export class ContributionRejectionPooledTaskPage implements OnInit, OnDestroy {
     contributionRejectionPooledTaskResult$!: Observable<ContributionRejectionTaskSummaryResult>;
-    contributionRejectionPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';

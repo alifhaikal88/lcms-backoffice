@@ -12,11 +12,14 @@ import {LIMIT} from '@app/app.constants';
 import {ContributorJournalTaskSummaryResult} from '@app/shared/models/contributor-journal.model';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {
+    claimContributorJournalTaskAction,
+    claimContributorJournalTaskSuccessAction, completeContributorJournalTaskAction,
     countContributorJournalTaskAction,
     findPooledContributorJournalsAction
 } from '../../store/contributor-journal.action';
 import {AccountingModuleState} from "@app/accounting/accounting.state";
 import {AccountingService} from "@app/services/accounting.service";
+import {cl} from "@fullcalendar/core/internal-common";
 
 @UntilDestroy()
 @Component({
@@ -25,7 +28,6 @@ import {AccountingService} from "@app/services/accounting.service";
 })
 export class ContributorJournalPooledTaskPage implements OnInit, OnDestroy {
     contributorJournalPooledTaskResult$!: Observable<ContributorJournalTaskSummaryResult>;
-    contributorJournalPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -47,30 +49,16 @@ export class ContributorJournalPooledTaskPage implements OnInit, OnDestroy {
         this.store.dispatch(findPooledContributorJournalsAction({filter: '', page: 1}));
     }
 
-    createTask() {
-        this.router.navigate(['ContributorJournal/ContributorJournal-tasks/pooled/new']);
-    }
-
     viewTask(taskId: string) {
-        this.router.navigate(['ContributorJournal/ContributorJournal-tasks/pooled', taskId]);
+        this.router.navigate(['/accounting/contributor-journals/inbox/pooled', taskId]);
     }
 
     claimTask(taskId: string) {
-        this.accountingService.claimContributorJournalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countContributorJournalTaskAction());
-            });
+        this.store.dispatch(claimContributorJournalTaskAction({taskId: taskId}));
     }
 
     completeTask(taskId: string) {
-        this.accountingService.completeContributorJournalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countContributorJournalTaskAction());
-            });
+        this.store.dispatch(completeContributorJournalTaskAction({taskId: taskId}));
     }
 
     resetForm() {

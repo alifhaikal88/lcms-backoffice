@@ -4,7 +4,6 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {
     selectContributorJournalAssignedTaskResult,
 } from '../../store/contributor-journal.selector';
@@ -14,7 +13,7 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {AccountingModuleState} from '@app/accounting/accounting.state';
 import {AccountingService} from '@app/services/accounting.service';
 import {
-    countContributorJournalTaskAction,
+    completeContributorJournalTaskAction,
     findAssignedContributorJournalsAction
 } from '../../store/contributor-journal.action';
 
@@ -25,7 +24,6 @@ import {
 })
 export class ContributorJournalAssignedTaskPage implements OnInit, OnDestroy {
     contributorJournalAssignedTaskResult$!: Observable<ContributorJournalTaskSummaryResult>;
-    contributorJournalAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -57,11 +55,7 @@ export class ContributorJournalAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     completeTask(taskId: string) {
-        this.accountingService.completeContributorJournalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.store.dispatch(countContributorJournalTaskAction());
-            });
+        this.store.dispatch(completeContributorJournalTaskAction({taskId: taskId}));
     }
 
     loadTasks() {

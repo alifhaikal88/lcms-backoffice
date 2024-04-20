@@ -1,11 +1,14 @@
-import {catchError, concatMap, map, switchMap, withLatestFrom} from 'rxjs/operators';
+import {catchError, concatMap, delay, map, switchMap, tap, withLatestFrom} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {select, Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {AppState} from '@app/core/core.state';
 import {AccountingService} from '@app/services/accounting.service';
-import {ContributorJournal} from '@app/shared/models/contributor-journal.model';
-import {selectContributorJournal} from '@app/accounting/contributor-journals/store/contributor-journal.selector';
+import {ContributorJournal, ContributorJournalTaskSummary} from '@app/shared/models/contributor-journal.model';
+import {
+    selectContributorJournal,
+    selectContributorJournalTask
+} from '@app//accounting/contributor-journals/store/contributor-journal.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/store/toast.action';
@@ -16,9 +19,9 @@ import {
     addContributorJournalTransactionAction,
     addContributorJournalTransactionErrorAction,
     addContributorJournalTransactionSuccessAction,
-    claimContributorJournalTaskAction,
+    claimContributorJournalTaskAction, claimContributorJournalTaskErrorAction,
     claimContributorJournalTaskSuccessAction,
-    completeContributorJournalTaskAction,
+    completeContributorJournalTaskAction, completeContributorJournalTaskErrorAction,
     completeContributorJournalTaskSuccessAction,
     countContributorJournalTaskAction,
     countContributorJournalTaskSuccessAction,
@@ -28,6 +31,8 @@ import {
     deleteContributorJournalTransactionAction,
     deleteContributorJournalTransactionErrorAction,
     deleteContributorJournalTransactionSuccessAction,
+    findArchivedContributorJournalsAction, findArchivedContributorJournalsErrorAction,
+    findArchivedContributorJournalsSuccessAction,
     findAssignedContributorJournalsAction,
     findAssignedContributorJournalsSuccessAction,
     findContributorJournalByReferenceNoAction,
@@ -37,23 +42,27 @@ import {
     findContributorJournalEntriesErrorAction,
     findContributorJournalEntriesSuccessAction,
     findContributorJournalRecordByRecordIdAction,
+    findContributorJournalRecordByRecordIdErrorAction,
     findContributorJournalRecordByRecordIdSuccessAction,
     findContributorJournalTaskByTaskIdAction,
+    findContributorJournalTaskByTaskIdErrorAction,
     findContributorJournalTaskByTaskIdSuccessAction,
     findContributorJournalTransactionsAction,
     findContributorJournalTransactionsErrorAction,
     findContributorJournalTransactionsSuccessAction,
-    findPagedContributorJournalsAction,
+    findPagedContributorJournalsAction, findPagedContributorJournalsErrorAction,
     findPagedContributorJournalsSuccessAction,
     findPooledContributorJournalsAction,
+    findPooledContributorJournalsErrorAction,
     findPooledContributorJournalsSuccessAction,
-    findRecordContributorJournalsAction,
-    findRecordContributorJournalsSuccessAction,
+    navigateToAssignedInboxAction,
+    navigateToPooledInboxAction,
     releaseContributorJournalTaskAction,
     releaseContributorJournalTaskSuccessAction,
     removeContributorJournalTaskAction,
     removeContributorJournalTaskSuccessAction,
     startContributorJournalTaskAction,
+    startContributorJournalTaskErrorAction,
     startContributorJournalTaskSuccessAction,
     updateContributorJournalAction,
     updateContributorJournalEntryAction,
@@ -63,15 +72,17 @@ import {
     updateContributorJournalTransactionAction,
     updateContributorJournalTransactionErrorAction,
     updateContributorJournalTransactionSuccessAction,
-} from '@app/accounting/contributor-journals/store/contributor-journal.action';
+} from '@app//accounting/contributor-journals/store/contributor-journal.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
+import {ToastService} from "@app/services/toast.service";
 
 @Injectable()
 export class ContributorJournalEffects {
     constructor(private action$: Actions,
                 private router: Router,
                 private store: Store<AppState>,
+                private toastService: ToastService,
                 private accountingService: AccountingService) {
     }
 
@@ -81,18 +92,9 @@ export class ContributorJournalEffects {
             switchMap(action => this.accountingService.findContributorJournalByReferenceNo(action.referenceNo)
                 .pipe(
                     map(result => findContributorJournalByReferenceNoSuccessAction(result)),
-                    catchError(err => of(
-                        findContributorJournalByReferenceNoErrorAction(err),
-                        toastErrorAction({
-                            payload: {
-                                life: 5000,
-                                severity: 'error',
-                                summary: 'Fail',
-                                detail: err.error.message
-                            }
-                        })))
-                ))));
-
+                    catchError(err => of(findContributorJournalByReferenceNoErrorAction(err)))))
+        )
+    );
 
     findAssignedContributorJournalTasks$ = createEffect(() =>
         this.action$.pipe(
@@ -100,8 +102,7 @@ export class ContributorJournalEffects {
             switchMap(action => this.accountingService.findAssignedContributorJournals(action.filter, action.page)
                 .pipe(
                     map(result => findAssignedContributorJournalsSuccessAction(result)),
-                    catchError(err => of(
-                        findContributorJournalByReferenceNoErrorAction(err),
+                    catchError(err => of(findContributorJournalByReferenceNoErrorAction(err),
                     ))))
         )
     );
@@ -112,17 +113,27 @@ export class ContributorJournalEffects {
             switchMap(action => this.accountingService.findPooledContributorJournals(action.filter, action.page)
                 .pipe(
                     map(result => findPooledContributorJournalsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
+                    catchError(err => of(findPooledContributorJournalsErrorAction(err)))
                 )
             ))
     );
+
+    findArchivedContributorJournals$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedContributorJournalsAction),
+            switchMap(action =>
+                this.accountingService.findArchivedRecordContributorJournals(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page,
+                ).pipe(
+                    map(result => findArchivedContributorJournalsSuccessAction(result)),
+                    catchError(err => of(findArchivedContributorJournalsErrorAction(err)))
+                )
+            )
+        ));
 
     findContributorJournalTaskByTaskId = createEffect(() =>
         this.action$.pipe(
@@ -130,14 +141,7 @@ export class ContributorJournalEffects {
             switchMap(action => this.accountingService.findContributorJournalTaskByTaskId(action.taskId)
                 .pipe(
                     map(task => findContributorJournalTaskByTaskIdSuccessAction(task)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
+                    catchError(err => of(findContributorJournalTaskByTaskIdErrorAction(err)))
                 )
             )
         ));
@@ -149,41 +153,11 @@ export class ContributorJournalEffects {
                 this.accountingService.findContributorJournalRecordByRecordId(action.recordId)
                     .pipe(
                         map(record => findContributorJournalRecordByRecordIdSuccessAction(record)),
-                        catchError(err => of(toastErrorAction({
-                            payload: {
-                                life: 5000,
-                                severity: 'error',
-                                summary: 'Fail',
-                                detail: err.error.message
-                            }
-                        })))
+                        catchError(err => of(findContributorJournalRecordByRecordIdErrorAction(err)))
                     )
             )
         ));
 
-    findRecordContributorJournals$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordContributorJournalsAction),
-            switchMap(action =>
-                this.accountingService.findRecordContributorJournals(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordContributorJournalsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-            )
-        ));
 
     findPagedContributorJournals$ = createEffect(() =>
         this.action$.pipe(
@@ -192,14 +166,7 @@ export class ContributorJournalEffects {
                 this.accountingService.findPagedContributorJournals(action.filter, action.page)
                     .pipe(
                         map(result => findPagedContributorJournalsSuccessAction(result)),
-                        catchError(err => of(toastErrorAction({
-                            payload: {
-                                life: 5000,
-                                severity: 'error',
-                                summary: 'Fail',
-                                detail: err.error.message
-                            }
-                        })))
+                        catchError(err => of(findPagedContributorJournalsErrorAction(err)))
                     )
             )
         ));
@@ -210,20 +177,14 @@ export class ContributorJournalEffects {
             ofType(startContributorJournalTaskAction),
             switchMap(starter => this.accountingService.startContributorJournalTask(starter)
                 .pipe(
-                    map((success: ApplicationSuccess) => {
-                        this.router.navigate(['accounting/contributor-journals/workflow/task', success.result]);
-                        return startContributorJournalTaskSuccessAction(success);
-                    }),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
+                    concatMap((success: ApplicationSuccess) => [
+                        startContributorJournalTaskSuccessAction(success),
+                        navigateToAssignedInboxAction()
+                    ]),
+                    catchError(err => of(startContributorJournalTaskErrorAction(err)))
                 ))
-        ));
+        )
+    );
 
 
     completeContributorJournalTask$ = createEffect(() =>
@@ -231,18 +192,11 @@ export class ContributorJournalEffects {
             ofType(completeContributorJournalTaskAction),
             switchMap(action => this.accountingService.completeContributorJournalTask(action.taskId)
                 .pipe(
-                    map((success: ApplicationSuccess) => {
-                        this.router.navigate(['accounting/contributor-journals/inbox/assigned']);
-                        return completeContributorJournalTaskSuccessAction(success);
-                    }),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
+                    concatMap((success: ApplicationSuccess) => [
+                        completeContributorJournalTaskSuccessAction(success),
+                        navigateToAssignedInboxAction()
+                    ]),
+                    catchError(err => of(completeContributorJournalTaskErrorAction))
                 )
             )
         ));
@@ -254,18 +208,11 @@ export class ContributorJournalEffects {
             switchMap(action =>
                 this.accountingService.claimContributorJournalTask(action.taskId)
                     .pipe(
-                        map((success: ApplicationSuccess) => {
-                            this.router.navigate(['accounting/contributor-journals/inbox/assigned']);
-                            return claimContributorJournalTaskSuccessAction(success);
-                        }),
-                        catchError(err => of(toastErrorAction({
-                            payload: {
-                                life: 5000,
-                                severity: 'error',
-                                summary: 'Fail',
-                                detail: err.error.message
-                            }
-                        })))
+                        concatMap((success: ApplicationSuccess) => [
+                            claimContributorJournalTaskSuccessAction(success),
+                            navigateToAssignedInboxAction()
+                        ]),
+                        catchError(err => of(claimContributorJournalTaskErrorAction(err)))
                     )
             )
         ));
@@ -277,7 +224,7 @@ export class ContributorJournalEffects {
                 this.accountingService.releaseContributorJournalTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['accounting/contributor-journal-tasks/assigned']);
+                            this.router.navigate(['/accounting/contributor-journals/inbox/assigned']);
                             return releaseContributorJournalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -298,10 +245,10 @@ export class ContributorJournalEffects {
             ofType(removeContributorJournalTaskAction),
             switchMap(action => this.accountingService.removeContributorJournalTask(action.taskId, action.body)
                 .pipe(
-                    map(success => {
-                        this.router.navigate(['accounting/contributor-journal-tasks/assigned']);
-                        return removeContributorJournalTaskSuccessAction(success);
-                    }),
+                    concatMap(success => [
+                        removeContributorJournalTaskSuccessAction(success),
+                        navigateToAssignedInboxAction()
+                    ]),
                     catchError(err => of(toastErrorAction({
                         payload: {
                             life: 5000,
@@ -375,12 +322,12 @@ export class ContributorJournalEffects {
             switchMap(action => this.accountingService.addContributorJournalEntry(action.journal, action.entry)
                 .pipe(
                     map(success => addContributorJournalEntrySuccessAction(success)),
-                    catchError(error => of(addContributorJournalEntryErrorAction(error)))
+                    catchError(error => of(addContributorJournalEntryErrorAction(error))),
                 )
             ),
-            withLatestFrom(this.store.pipe(select(selectContributorJournal))),
-            concatMap(([, journal]: [TypedAction<any>, ContributorJournal]) => [
-                findContributorJournalByReferenceNoAction({referenceNo: journal.referenceNo})
+            withLatestFrom(this.store.pipe(select(selectContributorJournalTask))),
+            concatMap(([, task]: [TypedAction<any>, ContributorJournalTaskSummary]) => [
+                findContributorJournalTaskByTaskIdAction({taskId: task.taskId})
             ])
         ));
 
@@ -390,13 +337,13 @@ export class ContributorJournalEffects {
             switchMap(action => this.accountingService.updateContributorJournalEntry(action.journal, action.entry)
                 .pipe(
                     map(success => updateContributorJournalEntrySuccessAction(success)),
-                    catchError(error => of(updateContributorJournalEntryErrorAction(error)))
+                    catchError(error => of(updateContributorJournalEntryErrorAction(error))),
+                    withLatestFrom(this.store.pipe(select(selectContributorJournal))),
+                    concatMap(([, journal]: [TypedAction<any>, ContributorJournal]) => [
+                        findContributorJournalByReferenceNoAction({referenceNo: journal.referenceNo})
+                    ])
                 )
             ),
-            withLatestFrom(this.store.pipe(select(selectContributorJournal))),
-            concatMap(([, journal]: [TypedAction<any>, ContributorJournal]) => [
-                findContributorJournalByReferenceNoAction({referenceNo: journal.referenceNo})
-            ])
         ));
 
     deleteContributorJournalEntry$ = createEffect(() =>
@@ -469,4 +416,53 @@ export class ContributorJournalEffects {
                 findContributorJournalByReferenceNoAction({referenceNo: journal.referenceNo})
             ])
         ));
+
+
+    // navigate
+    navigateToAssignedInbox$ = createEffect(() =>
+            this.action$.pipe(
+                ofType(navigateToAssignedInboxAction),
+                tap(() => this.router.navigate(['/accounting/contributor-journals/inbox/assigned']))
+            ),
+        {dispatch: false}
+    );
+    navigateToPooledInbox$ = createEffect(() =>
+            this.action$.pipe(
+                ofType(navigateToPooledInboxAction),
+                tap(() => this.router.navigate(['/accounting/contributor-journals/inbox/pooled']))
+            ),
+        {dispatch: false}
+    );
+
+    //  toast
+    showSuccessToast$ = createEffect(() =>
+            this.action$.pipe(
+                ofType(
+                    startContributorJournalTaskSuccessAction,
+                    addContributorJournalEntrySuccessAction,
+                    completeContributorJournalTaskSuccessAction,
+                    claimContributorJournalTaskSuccessAction,
+                    releaseContributorJournalTaskSuccessAction),
+                delay(500),
+                tap((action) => {
+                    console.log('showSuccess');
+                    this.toastService.showSuccess('Success', action.message);
+                })
+            ),
+        {dispatch: false}
+    );
+
+    showErrorToast$ = createEffect(() =>
+            this.action$.pipe(
+                ofType(
+                    startContributorJournalTaskErrorAction,
+                    addContributorJournalEntryErrorAction),
+                delay(500),
+                tap((action) => {
+                    console.log('showError');
+                    this.toastService.showError('Error', action.message);
+                })
+            ),
+        {dispatch: false}
+    );
 }

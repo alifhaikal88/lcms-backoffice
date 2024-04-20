@@ -1,7 +1,6 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initContributorJournalTaskSummary,} from '@app/shared/models/contributor-journal.model';
 import {
-    countContributorJournalTaskAction, countContributorJournalTaskSuccessAction,
+    countContributorJournalTaskSuccessAction, findArchivedContributorJournalsSuccessAction,
     findAssignedContributorJournalsSuccessAction,
     findContributorJournalByReferenceNoSuccessAction,
     findContributorJournalEntriesSuccessAction,
@@ -9,9 +8,7 @@ import {
     findContributorJournalTransactionsSuccessAction,
     findPagedContributorJournalsSuccessAction,
     findPooledContributorJournalsSuccessAction,
-    findRecordContributorJournalsSuccessAction,
     loadContributorJournalAction,
-    newContributorJournalTaskAction
 } from '@app/accounting/contributor-journals/store/contributor-journal.action';
 import {ContributorJournalState, initState} from '@app/accounting/contributor-journals/store/contributor-journal.state';
 
@@ -27,6 +24,9 @@ const reducer = createReducer(
     on(findPooledContributorJournalsSuccessAction, (state, result) => {
         return {...state, contributorJournalTaskResult: result};
     }),
+    on(findArchivedContributorJournalsSuccessAction, (state, result) => {
+        return {...state, contributorJournalRecordResult: result};
+    }),
     on(countContributorJournalTaskSuccessAction, (state, count) => {
         return {...state, contributorJournalTaskCount: count};
     }),
@@ -35,12 +35,6 @@ const reducer = createReducer(
     }),
     on(loadContributorJournalAction, (state, result) => {
         return {...state, contributorJournal: result};
-    }),
-    on(newContributorJournalTaskAction, (state, result) => {
-        return {...state, contributorJournalTask: initContributorJournalTaskSummary};
-    }),
-    on(findRecordContributorJournalsSuccessAction, (state, result) => {
-        return {...state, contributorJournalRecordResult: result};
     }),
     on(findContributorJournalByReferenceNoSuccessAction, (state, result) => {
         return {...state, contributorJournal: result};

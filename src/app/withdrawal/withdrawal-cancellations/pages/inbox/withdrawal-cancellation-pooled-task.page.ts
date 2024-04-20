@@ -13,6 +13,7 @@ import {LIMIT} from '@app/app.constants';
 import {WithdrawalCancellationTaskSummaryResult} from '@app/shared/models/withdrawal-cancellation.model';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {
+    claimWithdrawalCancellationTaskAction, completeWithdrawalCancellationTaskAction,
     countPooledWithdrawalCancellationAction,
     findPooledWithdrawalCancellationsAction
 } from '@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.action';
@@ -26,7 +27,6 @@ import {WithdrawalService} from "@app/services/withdrawal.service";
 })
 export class WithdrawalCancellationPooledTaskPage implements OnInit, OnDestroy {
     withdrawalCancellationPooledTaskResult$!: Observable<WithdrawalCancellationTaskSummaryResult>;
-    withdrawalCancellationPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -45,7 +45,6 @@ export class WithdrawalCancellationPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.withdrawalCancellationPooledTaskResult$ = this.store.pipe(select(selectWithdrawalCancellationPooledTaskResult));
-        this.withdrawalCancellationPooledCountTask$ = this.store.pipe(select(selectWithdrawalCancellationPooledCountTask));
         this.store.dispatch(findPooledWithdrawalCancellationsAction({filter: '', page: 1}));
         this.store.dispatch(countPooledWithdrawalCancellationAction());
     }
@@ -59,23 +58,11 @@ export class WithdrawalCancellationPooledTaskPage implements OnInit, OnDestroy {
     }
 
     claimTask(taskId: string) {
-        this.withdrawalService.claimWithdrawalCancellationTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                // this.store.dispatch(countAssignedProgramWithdrawalAction());
-                // this.store.dispatch(countPooledProgramWithdrawalAction());
-            });
+        this.store.dispatch(claimWithdrawalCancellationTaskAction({taskId: taskId}))
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeWithdrawalCancellationTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countPooledWithdrawalCancellationAction());
-                this.store.dispatch(countPooledWithdrawalCancellationAction());
-            });
+        this.store.dispatch(completeWithdrawalCancellationTaskAction({taskId: taskId}))
     }
 
     resetForm() {

@@ -12,6 +12,7 @@ import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_USER_APPLICATIONS = '[UserApplication] Find Assigned UserApplications';
 export const FIND_ASSIGNED_USER_APPLICATIONS_SUCCESS = '[UserApplication] Find Assigned UserApplications Success';
@@ -19,20 +20,12 @@ export const FIND_ASSIGNED_USER_APPLICATIONS_ERROR = '[UserApplication] Find Ass
 export const FIND_POOLED_USER_APPLICATIONS = '[UserApplication] Find Pooled UserApplications';
 export const FIND_POOLED_USER_APPLICATIONS_SUCCESS = '[UserApplication] Find Pooled UserApplications Success';
 export const FIND_POOLED_USER_APPLICATIONS_ERROR = '[UserApplication] Find Pooled UserApplications Error';
-
-export const FIND_RECORD_USER_APPLICATIONS = '[UserApplication] Find Archived UserApplications';
-export const FIND_RECORD_USER_APPLICATIONS_SUCCESS = '[UserApplication] Find Archived UserApplications Success';
-export const FIND_RECORD_USER_APPLICATIONS_ERROR = '[UserApplication] Find Archived UserApplications Error';
 export const FIND_ARCHIVED_USER_APPLICATIONS = '[UserApplication] Find Archived UserApplications';
 export const FIND_ARCHIVED_USER_APPLICATIONS_SUCCESS = '[UserApplication] Find Archived UserApplications Success';
 export const FIND_ARCHIVED_USER_APPLICATIONS_ERROR = '[UserApplication] Find Archived UserApplications Error';
-
-export const COUNT_ASSIGNED_USER_APPLICATION = '[UserApplication] Count Assigned UserApplications';
-export const COUNT_ASSIGNED_USER_APPLICATION_SUCCESS = '[UserApplication] Count Assigned UserApplications Success';
-export const COUNT_ASSIGNED_USER_APPLICATION_ERROR = '[UserApplication] Count Assigned UserApplications Error';
-export const COUNT_POOLED_USER_APPLICATION = '[UserApplication] Count Pooled UserApplications';
-export const COUNT_POOLED_USER_APPLICATION_SUCCESS = '[UserApplication] Count Pooled UserApplications Success';
-export const COUNT_POOLED_USER_APPLICATION_ERROR = '[UserApplication] Count Pooled UserApplications Error';
+export const COUNT_USER_APPLICATION_TASK = '[UserApplication] Count  UserApplications Task';
+export const COUNT_USER_APPLICATION_TASK_SUCCESS = '[UserApplication] Count  UserApplications task Success';
+export const COUNT_USER_APPLICATION_TASK_ERROR = '[UserApplication] Count  UserApplications task Error';
 
 export const FIND_USER_APPLICATION_TASK_BY_TASK_ID = '[UserApplication] Find UserApplication Task By Task Id';
 export const FIND_USER_APPLICATION_TASK_BY_TASK_ID_SUCCESS = '[UserApplication] Find UserApplication Task By Task Id Success';
@@ -70,10 +63,13 @@ export const UPDATE_USER_APPLICATION_ERROR = '[UserApplication] Update UserAppli
 export const QUERY_USER_APPLICATION_TASK = '[UserApplication] Query UserApplication task';
 export const QUERY_USER_APPLICATION_TASK_SUCCESS = '[UserApplication] Query UserApplication task success';
 export const QUERY_USER_APPLICATION_TASK_ERROR = '[UserApplication] Query UserApplication task error';
-export const NEW_USER_APPLICATION_TASK = '[UserApplication] New UserApplication';
-export const RELOAD_USER_APPLICATION_PAGE = '[UserApplication] Reload UserApplication page';
 export const LOAD_USER_APPLICATION = '[UserApplication] Load UserApplication';
 export const RESET_USER_APPLICATION = '[UserApplication] Reset UserApplication';
+
+
+// navigation
+export const NAVIGATE_TO_ASSIGNED_INBOX = '[UserApplication] Navigate to Assigned Inbox';
+export const NAVIGATE_TO_POOLED_INBOX = '[UserApplication] Navigate to Pooled Inbox';
 
 export const findUserApplicationByReferenceNoAction = createAction(
     FIND_USER_APPLICATION_BY_REFERENCE_NO,
@@ -86,24 +82,6 @@ export const findUserApplicationByReferenceNoSuccessAction = createAction(
 
 export const findUserApplicationByReferenceNoErrorAction = createAction(
     FIND_USER_APPLICATION_BY_REFERENCE_NO_ERROR,
-    props<ApplicationError>());
-
-export const findRecordUserApplicationsAction = createAction(
-    FIND_RECORD_USER_APPLICATIONS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordUserApplicationsSuccessAction = createAction(
-    FIND_RECORD_USER_APPLICATIONS_SUCCESS,
-    props<UserApplicationRecordSummaryResult>());
-
-export const findRecordUserApplicationsErrorAction = createAction(
-    FIND_RECORD_USER_APPLICATIONS_ERROR,
     props<ApplicationError>());
 
 export const findAssignedUserApplicationsAction = createAction(
@@ -132,7 +110,7 @@ export const findPooledUserApplicationsErrorAction = createAction(
 
 export const findArchivedUserApplicationsAction = createAction(
     FIND_ARCHIVED_USER_APPLICATIONS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
 
 export const findArchivedUserApplicationsSuccessAction = createAction(
     FIND_ARCHIVED_USER_APPLICATIONS_SUCCESS,
@@ -142,26 +120,15 @@ export const findArchivedUserApplicationsErrorAction = createAction(
     FIND_ARCHIVED_USER_APPLICATIONS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedUserApplicationAction = createAction(
-    COUNT_ASSIGNED_USER_APPLICATION);
+export const countUserApplicationTaskAction = createAction(
+    COUNT_USER_APPLICATION_TASK);
 
-export const countAssignedUserApplicationSuccessAction = createAction(
-    COUNT_ASSIGNED_USER_APPLICATION_SUCCESS,
-    props<{ count: number }>());
+export const countUserApplicationTaskSuccessAction = createAction(
+    COUNT_USER_APPLICATION_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedUserApplicationErrorAction = createAction(
-    COUNT_ASSIGNED_USER_APPLICATION_ERROR,
-    props<ApplicationError>());
-
-export const countPooledUserApplicationAction = createAction(
-    COUNT_POOLED_USER_APPLICATION);
-
-export const countPooledUserApplicationSuccessAction = createAction(
-    COUNT_POOLED_USER_APPLICATION_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledUserApplicationErrorAction = createAction(
-    COUNT_POOLED_USER_APPLICATION_ERROR,
+export const countUserApplicationTaskErrorAction = createAction(
+    COUNT_USER_APPLICATION_TASK_ERROR,
     props<ApplicationError>());
 
 export const findPagedUserApplicationsAction = createAction(
@@ -284,12 +251,6 @@ export const queryUserApplicationTaskErrorAction = createAction(
     QUERY_USER_APPLICATION_TASK_ERROR,
     props<ApplicationError>());
 
-export const newUserApplicationTaskAction = createAction(
-    NEW_USER_APPLICATION_TASK);
-
-export const reloadUserApplicationPageAction = createAction(
-    RELOAD_USER_APPLICATION_PAGE);
-
 export const loadUserApplicationAction = createAction(
     LOAD_USER_APPLICATION,
     props<UserApplication>());
@@ -297,3 +258,9 @@ export const loadUserApplicationAction = createAction(
 export const resetUserApplicationAction = createAction(
     RESET_USER_APPLICATION);
 
+
+// navigation
+export const navigateToAssignedInboxAction = createAction(
+    NAVIGATE_TO_ASSIGNED_INBOX);
+export const navigateToPooledInboxAction = createAction(
+    NAVIGATE_TO_POOLED_INBOX);

@@ -126,6 +126,7 @@ import {ContributorAccountTypePipe} from "@app/shared/pipes/contributor-account-
 import {MilitaryForcePipe} from "@app/shared/pipes/military-force.pipe";
 import {RacePipe} from "@app/shared/pipes/race.pipe";
 import {MaritalPipe} from "@app/shared/pipes/marital.pipe";
+import {ToastService} from "@app/services/toast.service";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -288,6 +289,7 @@ const SHARED_COMPONENTS: any[] = [
     providers: [
         MessageService,
         ConfirmationService,
+        ToastService
     ],
 })
 export class SharedModule {

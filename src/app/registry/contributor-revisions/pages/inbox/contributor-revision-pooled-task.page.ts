@@ -25,7 +25,6 @@ import {RegistryService} from "@app/services/registry.service";
 })
 export class ContributorRevisionPooledTaskPage implements OnInit, OnDestroy {
     contributorRevisionPooledTaskResult$!: Observable<ContributorRevisionTaskSummaryResult>;
-    contributorRevisionPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';

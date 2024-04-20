@@ -16,6 +16,7 @@ import {ContributorJournalEntry} from '@app/shared/models/contributor-journal-en
 import {ContributorJournalTaskStarter} from "@app/shared/models/contributor-journal-task-starter.model";
 import {ContributorJournalTransaction} from "@app/shared/models/contributor-journal-transaction.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
+import {NAVIGATE_TO_USERS_LIST} from "@app/identity/staffs/store/staff.action";
 
 export const FIND_ASSIGNED_CONTRIBUTOR_JOURNALS = '[ContributorJournal] Find Assigned ContributorJournals';
 export const FIND_ASSIGNED_CONTRIBUTOR_JOURNALS_SUCCESS = '[ContributorJournal] Find Assigned ContributorJournals Success';
@@ -46,8 +47,10 @@ export const START_CONTRIBUTOR_JOURNAL_TASK_SUCCESS = '[ContributorJournal] Star
 export const START_CONTRIBUTOR_JOURNAL_TASK_ERROR = '[ContributorJournal] Start ContributorJournal Task Error';
 export const CLAIM_CONTRIBUTOR_JOURNAL_TASK = '[ContributorJournal] Claim ContributorJournal Task';
 export const CLAIM_CONTRIBUTOR_JOURNAL_TASK_SUCCESS = '[ContributorJournal] Claim ContributorJournal Task Success';
+export const CLAIM_CONTRIBUTOR_JOURNAL_TASK_ERROR = '[ContributorJournal] Claim ContributorJournal Task Error';
 export const RELEASE_CONTRIBUTOR_JOURNAL_TASK = '[ContributorJournal] Release ContributorJournal Task';
 export const RELEASE_CONTRIBUTOR_JOURNAL_TASK_SUCCESS = '[ContributorJournal] Release ContributorJournal Task Success';
+export const RELEASE_CONTRIBUTOR_JOURNAL_TASK_ERROR = '[ContributorJournal] Release ContributorJournal Task Error';
 export const COMPLETE_CONTRIBUTOR_JOURNAL_TASK = '[ContributorJournal] Complete ContributorJournal Task';
 export const COMPLETE_AND_PRINT_CONTRIBUTOR_JOURNAL_TASK = '[ContributorJournal] Complete And Print ContributorJournal Task';
 export const COMPLETE_CONTRIBUTOR_JOURNAL_TASK_SUCCESS = '[ContributorJournal] Complete ContributorJournal Task Success';
@@ -72,7 +75,6 @@ export const UPDATE_CONTRIBUTOR_JOURNAL_ERROR = '[ContributorJournal] Update Con
 export const QUERY_CONTRIBUTOR_JOURNAL_TASK = '[ContributorJournal] Query ContributorJournal task';
 export const QUERY_CONTRIBUTOR_JOURNAL_TASK_SUCCESS = '[ContributorJournal] Query ContributorJournal task success';
 export const QUERY_CONTRIBUTOR_JOURNAL_TASK_ERROR = '[ContributorJournal] Query ContributorJournal task error';
-export const NEW_CONTRIBUTOR_JOURNAL_TASK = '[ContributorJournal] New ContributorJournal';
 export const RELOAD_CONTRIBUTOR_JOURNAL_PAGE = '[ContributorJournal] Reload ContributorJournal page';
 export const LOAD_CONTRIBUTOR_JOURNAL = '[ContributorJournal] Load ContributorJournal';
 export const RESET_CONTRIBUTOR_JOURNAL = '[ContributorJournal] Reset ContributorJournal';
@@ -104,6 +106,11 @@ export const DELETE_CONTRIBUTOR_JOURNAL_TRANSACTION = '[ContributorJournal] Dele
 export const DELETE_CONTRIBUTOR_JOURNAL_TRANSACTION_SUCCESS = '[ContributorJournal] Delete ContributorJournal Transaction  Success';
 export const DELETE_CONTRIBUTOR_JOURNAL_TRANSACTION_ERROR = '[ContributorJournal] Delete ContributorJournal Transaction  Error';
 
+// navigation
+export const NAVIGATE_TO_ASSIGNED_INBOX = '[ContributorJournal] Navigate to Assigned Inbox';
+export const NAVIGATE_TO_POOLED_INBOX = '[ContributorJournal] Navigate to Pooled Inbox';
+
+
 export const findContributorJournalByReferenceNoAction = createAction(
     FIND_CONTRIBUTOR_JOURNAL_BY_REFERENCE_NO,
     props<{ referenceNo: string }>());
@@ -115,24 +122,6 @@ export const findContributorJournalByReferenceNoSuccessAction = createAction(
 
 export const findContributorJournalByReferenceNoErrorAction = createAction(
     FIND_CONTRIBUTOR_JOURNAL_BY_REFERENCE_NO_ERROR,
-    props<ApplicationError>());
-
-export const findRecordContributorJournalsAction = createAction(
-    FIND_RECORD_CONTRIBUTOR_JOURNALS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordContributorJournalsSuccessAction = createAction(
-    FIND_RECORD_CONTRIBUTOR_JOURNALS_SUCCESS,
-    props<ContributorJournalRecordSummaryResult>());
-
-export const findRecordContributorJournalsErrorAction = createAction(
-    FIND_RECORD_CONTRIBUTOR_JOURNALS_ERROR,
     props<ApplicationError>());
 
 export const findAssignedContributorJournalsAction = createAction(
@@ -161,7 +150,7 @@ export const findPooledContributorJournalsErrorAction = createAction(
 
 export const findArchivedContributorJournalsAction = createAction(
     FIND_ARCHIVED_CONTRIBUTOR_JOURNALS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number, }>());
 
 export const findArchivedContributorJournalsSuccessAction = createAction(
     FIND_ARCHIVED_CONTRIBUTOR_JOURNALS_SUCCESS,
@@ -226,6 +215,10 @@ export const claimContributorJournalTaskSuccessAction = createAction(
     CLAIM_CONTRIBUTOR_JOURNAL_TASK_SUCCESS,
     props<ApplicationSuccess>());
 
+export const claimContributorJournalTaskErrorAction = createAction(
+    CLAIM_CONTRIBUTOR_JOURNAL_TASK_ERROR,
+    props<ApplicationError>());
+
 export const releaseContributorJournalTaskAction = createAction(
     RELEASE_CONTRIBUTOR_JOURNAL_TASK,
     props<{ taskId: string }>());
@@ -241,6 +234,10 @@ export const completeContributorJournalTaskAction = createAction(
 export const completeContributorJournalTaskSuccessAction = createAction(
     COMPLETE_CONTRIBUTOR_JOURNAL_TASK_SUCCESS,
     props<ApplicationSuccess>());
+
+export const completeContributorJournalTaskErrorAction = createAction(
+    COMPLETE_CONTRIBUTOR_JOURNAL_TASK_ERROR,
+    props<ApplicationError>());
 
 export const cancelContributorJournalTaskAction = createAction(
     CANCEL_CONTRIBUTOR_JOURNAL_TASK,
@@ -301,9 +298,6 @@ export const QueryContributorJournalTaskSuccessAction = createAction(
 export const queryContributorJournalTaskErrorAction = createAction(
     QUERY_CONTRIBUTOR_JOURNAL_TASK_ERROR,
     props<ApplicationError>());
-
-export const newContributorJournalTaskAction = createAction(
-    NEW_CONTRIBUTOR_JOURNAL_TASK);
 
 export const reloadContributorJournalPageAction = createAction(
     RELOAD_CONTRIBUTOR_JOURNAL_PAGE);
@@ -415,3 +409,9 @@ export const deleteContributorJournalTransactionErrorAction = createAction(
     DELETE_CONTRIBUTOR_JOURNAL_TRANSACTION_ERROR,
     props<ApplicationError>());
 
+
+// navigation
+export const navigateToAssignedInboxAction = createAction(
+    NAVIGATE_TO_ASSIGNED_INBOX);
+export const navigateToPooledInboxAction = createAction(
+    NAVIGATE_TO_POOLED_INBOX);

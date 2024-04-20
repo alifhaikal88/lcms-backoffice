@@ -1,8 +1,6 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initDividendCalculationTaskSummary,} from '@app/shared/models/dividend-calculation.model';
 import {
-    countAssignedDividendCalculationSuccessAction,
-    countPooledDividendCalculationSuccessAction,
+    countDividendCalculationTaskSuccessAction, findArchivedDividendCalculationsSuccessAction,
     findAssignedDividendCalculationsSuccessAction,
     findDividendCalculationByReferenceNoSuccessAction,
     findDividendCalculationCandidatesSuccessAction,
@@ -11,9 +9,7 @@ import {
     findDividendCalculationTaskByTaskIdSuccessAction,
     findPagedDividendCalculationsSuccessAction,
     findPooledDividendCalculationsSuccessAction,
-    findRecordDividendCalculationsSuccessAction,
     loadDividendCalculationAction,
-    newDividendCalculationTaskAction,
 } from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
 import {
     DividendCalculationState,
@@ -32,23 +28,17 @@ const reducer = createReducer(
     on(findPooledDividendCalculationsSuccessAction, (state, result) => {
         return {...state, dividendCalculationTaskResult: result};
     }),
-    on(countAssignedDividendCalculationSuccessAction, (state, {count}) => {
-        return {...state, dividendCalculationAssignedTaskCount: count};
+    on(findArchivedDividendCalculationsSuccessAction, (state, result) => {
+        return {...state, dividendCalculationRecordResult: result};
     }),
-    on(countPooledDividendCalculationSuccessAction, (state, {count}) => {
-        return {...state, dividendCalculationPooledTaskCount: count};
+    on(countDividendCalculationTaskSuccessAction, (state, count) => {
+        return {...state, dividendCalculationAssignedTaskCount: count};
     }),
     on(findDividendCalculationTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, dividendCalculationTask: result};
     }),
     on(loadDividendCalculationAction, (state, result) => {
         return {...state, dividendCalculation: result};
-    }),
-    on(newDividendCalculationTaskAction, (state, result) => {
-        return {...state, dividendCalculationTask: initDividendCalculationTaskSummary};
-    }),
-    on(findRecordDividendCalculationsSuccessAction, (state, result) => {
-        return {...state, dividendCalculationRecordResult: result};
     }),
     on(findDividendCalculationByReferenceNoSuccessAction, (state, result) => {
         return {...state, dividendCalculation: result};

@@ -9,7 +9,7 @@ import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {selectContributorJournalRecordResult} from "../../store/contributor-journal.selector";
 import {ContributorJournalState} from "../../store/contributor-journal.state";
-import {findRecordContributorJournalsAction} from "../../store/contributor-journal.action";
+import {findArchivedContributorJournalsAction} from "../../store/contributor-journal.action";
 
 @UntilDestroy()
 @Component({
@@ -53,11 +53,11 @@ export class ContributorJournalArchivedRecordPage implements OnInit, OnDestroy {
     }
 
     search() {
-        this.store.dispatch(findRecordContributorJournalsAction({
+        this.store.dispatch(findArchivedContributorJournalsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
@@ -88,11 +88,11 @@ export class ContributorJournalArchivedRecordPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordContributorJournalsAction({
+        this.store.dispatch(findArchivedContributorJournalsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
         // }

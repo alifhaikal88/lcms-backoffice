@@ -27,6 +27,7 @@ import {Group, GroupResult} from "@app/shared/models/group.model";
 import {GroupMember} from "@app/shared/models/group-member.model";
 import {AuthorizedModule} from "@app/shared/models/authorized-module.model";
 import {AuthenticatedUser} from "@app/shared/models/authenticated-user.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 @Injectable()
 export class IdentityService {
@@ -42,6 +43,7 @@ export class IdentityService {
         let item: string | null = localStorage.getItem(AUTH_USER);
         return JSON.parse(`${item}`);
     }
+
     getAuthenticatedStaff(): AuthenticatedStaff {
         let item: string | null = localStorage.getItem(AUTH_STAFF);
         return JSON.parse(`${item}`);
@@ -246,7 +248,7 @@ export class IdentityService {
         return this.http.get<UserApplicationTaskSummaryResult>(url);
     }
 
-    findRecordUserApplications(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<UserApplicationRecordSummaryResult> {
+    findArchivedUserApplications(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<UserApplicationRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/user-applications/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -314,13 +316,8 @@ export class IdentityService {
         });
     }
 
-    countAssignedUserApplicationTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/user-applications/count-assigned-task`;
-        return this.http.get<number>(url);
-    }
-
-    countPooledUserApplicationTask(): Observable<number> {
-        const url = `${this.ENDPOINT_API}/user-applications/count-pooled-task`;
-        return this.http.get<number>(url);
+    countUserApplicationTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/user-applications/task-count`;
+        return this.http.get<TaskCount>(url);
     }
 }

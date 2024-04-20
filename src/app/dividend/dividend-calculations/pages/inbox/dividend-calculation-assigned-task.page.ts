@@ -4,9 +4,7 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {
-    selectDividendCalculationAssignedCountTask,
     selectDividendCalculationAssignedTaskResult,
 } from '../../store/dividend-calculation.selector';
 import {LIMIT} from '@app/app.constants';
@@ -15,8 +13,7 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {DividendModuleState} from '@app/dividend/dividend.state';
 import {DividendService} from '@app/services/dividend.service';
 import {
-    countAssignedDividendCalculationAction,
-    countPooledDividendCalculationAction,
+    completeDividendCalculationTaskAction,
     findAssignedDividendCalculationsAction
 } from '../../store/dividend-calculation.action';
 
@@ -27,7 +24,6 @@ import {
 })
 export class DividendCalculationAssignedTaskPage implements OnInit, OnDestroy {
     dividendCalculationAssignedTaskResult$!: Observable<DividendCalculationTaskSummaryResult>;
-    dividendCalculationAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -36,8 +32,7 @@ export class DividendCalculationAssignedTaskPage implements OnInit, OnDestroy {
                 public store: Store<DividendModuleState>,
                 public route: ActivatedRoute,
                 public router: Router,
-                public confirmationService: ConfirmationService,
-                public dividendService: DividendService) {
+                public confirmationService: ConfirmationService) {
         this.searchForm = this.fb.group({
             filter: [''],
             department: [null],
@@ -46,26 +41,15 @@ export class DividendCalculationAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.dividendCalculationAssignedTaskResult$ = this.store.pipe(select(selectDividendCalculationAssignedTaskResult));
-        this.dividendCalculationAssignedCountTask$ = this.store.pipe(select(selectDividendCalculationAssignedCountTask));
         this.store.dispatch(findAssignedDividendCalculationsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedDividendCalculationAction());
-    }
-
-    createTask() {
-        this.router.navigate(['dividend/dividend-calculations/workflow/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['dividend/dividend-calculations/workflow/task', taskId]);
+        this.router.navigate(['/dividend/dividend-calculations/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {
-        this.dividendService.completeDividendCalculationTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.store.dispatch(countAssignedDividendCalculationAction());
-                this.store.dispatch(countPooledDividendCalculationAction());
-            });
+        this.store.dispatch(completeDividendCalculationTaskAction({taskId: taskId}))
     }
 
     loadTasks() {

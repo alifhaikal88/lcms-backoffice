@@ -17,6 +17,7 @@ import {DividendCalculationOption} from "@app/shared/models/dividend-calculation
 import {DividendCalculationCandidate} from "@app/shared/models/dividend-calculation-candidate.model";
 import {DividendCalculationCandidateSummary} from "@app/shared/models/dividend-calculation-candidate-summary.model";
 import {DividendCalculationPayoutSummary} from "@app/shared/models/dividend-calculation-payout-summary.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_DIVIDEND_CALCULATIONS = '[DividendCalculation] Find Assigned DividendCalculations';
 export const FIND_ASSIGNED_DIVIDEND_CALCULATIONS_SUCCESS = '[DividendCalculation] Find Assigned DividendCalculations Success';
@@ -24,21 +25,13 @@ export const FIND_ASSIGNED_DIVIDEND_CALCULATIONS_ERROR = '[DividendCalculation] 
 export const FIND_POOLED_DIVIDEND_CALCULATIONS = '[DividendCalculation] Find Pooled DividendCalculations';
 export const FIND_POOLED_DIVIDEND_CALCULATIONS_SUCCESS = '[DividendCalculation] Find Pooled DividendCalculations Success';
 export const FIND_POOLED_DIVIDEND_CALCULATIONS_ERROR = '[DividendCalculation] Find Pooled DividendCalculations Error';
-
-export const FIND_RECORD_DIVIDEND_CALCULATIONS = '[DividendCalculation] Find Archived DividendCalculations';
-export const FIND_RECORD_DIVIDEND_CALCULATIONS_SUCCESS = '[DividendCalculation] Find Archived DividendCalculations Success';
-export const FIND_RECORD_DIVIDEND_CALCULATIONS_ERROR = '[DividendCalculation] Find Archived DividendCalculations Error';
-
 export const FIND_ARCHIVED_DIVIDEND_CALCULATIONS = '[DividendCalculation] Find Archived DividendCalculations';
 export const FIND_ARCHIVED_DIVIDEND_CALCULATIONS_SUCCESS = '[DividendCalculation] Find Archived DividendCalculations Success';
 export const FIND_ARCHIVED_DIVIDEND_CALCULATIONS_ERROR = '[DividendCalculation] Find Archived DividendCalculations Error';
+export const COUNT_DIVIDEND_CALCULATION_TASK = '[DividendCalculation] Count  DividendCalculations Task';
+export const COUNT_DIVIDEND_CALCULATION_TASK_SUCCESS = '[DividendCalculation] Count  DividendCalculations Task Success';
+export const COUNT_DIVIDEND_CALCULATION_TASK_ERROR = '[DividendCalculation] Count  DividendCalculations Task Error';
 
-export const COUNT_ASSIGNED_DIVIDEND_CALCULATION = '[DividendCalculation] Count Assigned DividendCalculations';
-export const COUNT_ASSIGNED_DIVIDEND_CALCULATION_SUCCESS = '[DividendCalculation] Count Assigned DividendCalculations Success';
-export const COUNT_ASSIGNED_DIVIDEND_CALCULATION_ERROR = '[DividendCalculation] Count Assigned DividendCalculations Error';
-export const COUNT_POOLED_DIVIDEND_CALCULATION = '[DividendCalculation] Count Pooled DividendCalculations';
-export const COUNT_POOLED_DIVIDEND_CALCULATION_SUCCESS = '[DividendCalculation] Count Pooled DividendCalculations Success';
-export const COUNT_POOLED_DIVIDEND_CALCULATION_ERROR = '[DividendCalculation] Count Pooled DividendCalculations Error';
 
 export const FIND_DIVIDEND_CALCULATION_TASK_BY_TASK_ID = '[DividendCalculation] Find DividendCalculation Task By Task Id';
 export const FIND_DIVIDEND_CALCULATION_TASK_BY_TASK_ID_SUCCESS = '[DividendCalculation] Find DividendCalculation Task By Task Id Success';
@@ -77,7 +70,6 @@ export const UPDATE_DIVIDEND_CALCULATION_ERROR = '[DividendCalculation] Update D
 export const QUERY_DIVIDEND_CALCULATION_TASK = '[DividendCalculation] Query DividendCalculation task';
 export const QUERY_DIVIDEND_CALCULATION_TASK_SUCCESS = '[DividendCalculation] Query DividendCalculation task success';
 export const QUERY_DIVIDEND_CALCULATION_TASK_ERROR = '[DividendCalculation] Query DividendCalculation task error';
-export const NEW_DIVIDEND_CALCULATION_TASK = '[DividendCalculation] New DividendCalculation';
 export const RELOAD_DIVIDEND_CALCULATION_PAGE = '[DividendCalculation] Reload DividendCalculation page';
 export const LOAD_DIVIDEND_CALCULATION = '[DividendCalculation] Load DividendCalculation';
 export const RESET_DIVIDEND_CALCULATION = '[DividendCalculation] Reset DividendCalculation';
@@ -117,6 +109,12 @@ export const SELECT_DIVIDEND_CALCULATION_OPTION = '[DividendCalculation] Select 
 export const SELECT_DIVIDEND_CALCULATION_OPTION_SUCCESS = '[DividendCalculation] Select DividendCalculation Option  Success';
 export const SELECT_DIVIDEND_CALCULATION_OPTION_ERROR = '[DividendCalculation] Select DividendCalculation Option  Error';
 
+// navigation
+export const NAVIGATE_TO_ASSIGNED_INBOX = '[DividendCalculation] Navigate to Assigned Inbox';
+export const NAVIGATE_TO_POOLED_INBOX = '[DividendCalculation] Navigate to Pooled Inbox';
+
+
+
 
 export const findDividendCalculationByReferenceNoAction = createAction(
     FIND_DIVIDEND_CALCULATION_BY_REFERENCE_NO,
@@ -129,24 +127,6 @@ export const findDividendCalculationByReferenceNoSuccessAction = createAction(
 
 export const findDividendCalculationByReferenceNoErrorAction = createAction(
     FIND_DIVIDEND_CALCULATION_BY_REFERENCE_NO_ERROR,
-    props<ApplicationError>());
-
-export const findRecordDividendCalculationsAction = createAction(
-    FIND_RECORD_DIVIDEND_CALCULATIONS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordDividendCalculationsSuccessAction = createAction(
-    FIND_RECORD_DIVIDEND_CALCULATIONS_SUCCESS,
-    props<DividendCalculationRecordSummaryResult>());
-
-export const findRecordDividendCalculationsErrorAction = createAction(
-    FIND_RECORD_DIVIDEND_CALCULATIONS_ERROR,
     props<ApplicationError>());
 
 export const findAssignedDividendCalculationsAction = createAction(
@@ -175,7 +155,7 @@ export const findPooledDividendCalculationsErrorAction = createAction(
 
 export const findArchivedDividendCalculationsAction = createAction(
     FIND_ARCHIVED_DIVIDEND_CALCULATIONS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState:FlowState, page: number }>());
 
 export const findArchivedDividendCalculationsSuccessAction = createAction(
     FIND_ARCHIVED_DIVIDEND_CALCULATIONS_SUCCESS,
@@ -185,26 +165,15 @@ export const findArchivedDividendCalculationsErrorAction = createAction(
     FIND_ARCHIVED_DIVIDEND_CALCULATIONS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedDividendCalculationAction = createAction(
-    COUNT_ASSIGNED_DIVIDEND_CALCULATION);
+export const countDividendCalculationTaskAction = createAction(
+    COUNT_DIVIDEND_CALCULATION_TASK);
 
-export const countAssignedDividendCalculationSuccessAction = createAction(
-    COUNT_ASSIGNED_DIVIDEND_CALCULATION_SUCCESS,
-    props<{ count: number }>());
+export const countDividendCalculationTaskSuccessAction = createAction(
+    COUNT_DIVIDEND_CALCULATION_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedDividendCalculationErrorAction = createAction(
-    COUNT_ASSIGNED_DIVIDEND_CALCULATION_ERROR,
-    props<ApplicationError>());
-
-export const countPooledDividendCalculationAction = createAction(
-    COUNT_POOLED_DIVIDEND_CALCULATION);
-
-export const countPooledDividendCalculationSuccessAction = createAction(
-    COUNT_POOLED_DIVIDEND_CALCULATION_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledDividendCalculationErrorAction = createAction(
-    COUNT_POOLED_DIVIDEND_CALCULATION_ERROR,
+export const countDividendCalculationTaskErrorAction = createAction(
+    COUNT_DIVIDEND_CALCULATION_TASK_ERROR,
     props<ApplicationError>());
 
 export const findPagedDividendCalculationsAction = createAction(
@@ -326,9 +295,6 @@ export const QueryDividendCalculationTaskSuccessAction = createAction(
 export const queryDividendCalculationTaskErrorAction = createAction(
     QUERY_DIVIDEND_CALCULATION_TASK_ERROR,
     props<ApplicationError>());
-
-export const newDividendCalculationTaskAction = createAction(
-    NEW_DIVIDEND_CALCULATION_TASK);
 
 export const reloadDividendCalculationPageAction = createAction(
     RELOAD_DIVIDEND_CALCULATION_PAGE);
@@ -453,3 +419,10 @@ export const selectDividendCalculationOptionErrorAction = createAction(
     SELECT_DIVIDEND_CALCULATION_OPTION_ERROR,
     props<ApplicationError>());
 
+
+
+// navigation
+export const navigateToAssignedInboxAction = createAction(
+    NAVIGATE_TO_ASSIGNED_INBOX);
+export const navigateToPooledInboxAction = createAction(
+    NAVIGATE_TO_POOLED_INBOX);

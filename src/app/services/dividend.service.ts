@@ -63,7 +63,7 @@ export class DividendService {
         return this.http.get<DividendCalculationTaskSummaryResult>(url);
     }
 
-    findRecordDividendCalculations(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<DividendCalculationRecordSummaryResult> {
+    findArchivedDividendCalculations(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<DividendCalculationRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/dividend-calculations/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
