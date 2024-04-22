@@ -69,10 +69,10 @@
             <ng-template let-rowData pTemplate="body">
                 <tr [pSelectableRow]="rowData">
                     <td>
-                        {{rowData?.code}}
+                        {{ rowData?.code }}
                     </td>
                     <td>
-                        {{rowData?.description}}
+                        {{ rowData?.description }}
                     </td>
                     <td>
                         <button (click)="doSelect(rowData)" class="ui-button-secondary"
@@ -82,11 +82,7 @@
                 </tr>
             </ng-template>
             <ng-template let-columns pTemplate="emptymessage">
-                <tr>
-                    <td [attr.colspan]="columns.length">
-                        No Data
-                    </td>
-                </tr>
+                No Record
             </ng-template>
         </p-table>
     </div>

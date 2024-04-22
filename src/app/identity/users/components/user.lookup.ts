@@ -28,7 +28,7 @@ export const CONTROL_VALUE_ACCESSOR: any = {
 
 @Component({
     selector: 'lcms-user-lookup',
-    templateUrl: './user-lookup.component.html',
+    templateUrl: './user.lookup.html',
     providers: [CONTROL_VALUE_ACCESSOR]
 })
 
@@ -69,7 +69,6 @@ export class UserLookup implements ControlValueAccessor, OnInit, OnChanges, OnDe
 
         if (this.user !== user) {
             this.user = user;
-            // this.onChange(user);
             if (user) {
                 this.control.setValue(user.name + ' - ' + user.email);
             }
@@ -89,6 +88,9 @@ export class UserLookup implements ControlValueAccessor, OnInit, OnChanges, OnDe
     doSelect(user: User) {
         this.onSelect.emit(user);
         this.writeValue(user);
+        if(this.onChange) {
+            this.onChange(user);
+        }
         this.hideDialog();
     }
 
@@ -116,16 +118,6 @@ export class UserLookup implements ControlValueAccessor, OnInit, OnChanges, OnDe
     reset() {
         this.filterCtl.reset('');
         this.focusOnInput();
-    }
-
-    loadData($event: any) {
-        const limit = 10;
-        const offset = +$event.first;
-        const page = (offset / limit) + 1;
-        this.store.dispatch(findPagedUsersAction({
-            filter: this.filterCtl.value,
-            page,
-        }));
     }
 
     ngOnDestroy(): void {

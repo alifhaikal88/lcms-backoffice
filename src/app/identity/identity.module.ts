@@ -66,7 +66,7 @@ import {
 import {
     UserTransferApplicationTaskStarterPage
 } from "@app/identity/user-transfer-applications/pages/workflow/user-transfer-application-task-starter.page";
-import {UserLookup} from "@app/identity/users/components/user-lookup.component";
+import {UserLookup} from "@app/identity/users/components/user.lookup";
 import {
     UserTransferApplicationEffects
 } from "@app/identity/user-transfer-applications/store/user-transfer-application.effect";

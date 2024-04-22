@@ -1,6 +1,5 @@
-
-            <label>Nama Kumpulan</label>
-            <span>{{group?.name}}</span>
+<label>Nama Kumpulan</label>
+<span>{{ group?.name }}</span>
 
 <div>
     <p-table #tbl
@@ -14,16 +13,16 @@
         <ng-template let-index="rowIndex" let-rowData pTemplate="body">
             <tr>
                 <td class="center">
-                    {{index + 1}}
+                    {{ index + 1 }}
                 </td>
                 <td class="center">
-                    {{rowData?.principal?.name}}
+                    {{ rowData?.principal?.name }}
                 </td>
                 <td>
-                    {{rowData?.realName}}
+                    {{ rowData?.realName }}
                 </td>
                 <td class="center">
-                    {{rowData?.rankCode }} - {{rowData?.positionName}}
+                    {{ rowData?.rankCode }} - {{ rowData?.positionName }}
                 </td>
                 <td>
                     <button pButton
@@ -35,11 +34,7 @@
             </tr>
         </ng-template>
         <ng-template let-columns pTemplate="emptymessage">
-            <tr>
-                <td [attr.colspan]="columns.length">
-                    No record
-                </td>
-            </tr>
+            No record
         </ng-template>
     </p-table>
 </div>

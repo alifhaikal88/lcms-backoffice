@@ -54,7 +54,6 @@
     </div>
     <div class="ui-g-12">
         <p-table #tbl
-                 (onLazyLoad)="loadData($event)"
                  [lazy]="true"
                  [paginator]="true"
                  [rows]="10"
@@ -71,10 +70,10 @@
             <ng-template let-rowData pTemplate="body">
                 <tr [pSelectableRow]="rowData">
                     <td>
-                        {{rowData?.name}}
+                        {{ rowData?.name }}
                     </td>
                     <td>
-                        {{rowData?.email}}
+                        {{ rowData?.email }}
                     </td>
                     <td>
                         <button (click)="doSelect(rowData)" class="ui-button-secondary"
@@ -84,11 +83,7 @@
                 </tr>
             </ng-template>
             <ng-template let-columns pTemplate="emptymessage">
-                <tr>
-                    <td [attr.colspan]="columns.length">
-                        No Record
-                    </td>
-                </tr>
+                No Record
             </ng-template>
         </p-table>
     </div>
