@@ -1,28 +1,28 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initState, UserState} from '@app/identity/users/store/user.state';
 import {
-    findPagedUserSuccessAction,
+    findPagedUsersSuccessAction,
     findUserByUsernameSuccessAction,
-    findUserFormByUsernameSuccessAction,
-    findUsersSuccessAction
+    findUserFormByUsernameSuccessAction, lookupUsersAction, lookupUsersSuccessAction,
 } from '@app/identity/users/store/user.action';
 
 
 const reducer = createReducer(
-    initState,
-    on(findPagedUserSuccessAction, (state, result) => {
-        return {...state, userResult: result};
-    }),
-    on(findUserByUsernameSuccessAction, (state, user) => {
-        return {...state, user};
-    }),
-    on(findUserFormByUsernameSuccessAction, (state, userForm) => {
-        return {...state, userForm};
-    }),
-    on(findUsersSuccessAction, (state, {users}) => {
-        return {...state, users};
-    })
-);
+        initState,
+        on(findPagedUsersSuccessAction, (state, result) => {
+            return {...state, userResult: result};
+        }),
+        on(lookupUsersSuccessAction, (state, {choices}) => {
+            return {...state, userChoices: choices};
+        }),
+        on(findUserByUsernameSuccessAction, (state, user) => {
+            return {...state, user: user};
+        }),
+        on(findUserFormByUsernameSuccessAction, (state, userDetail) => {
+            return {...state, userDetail: userDetail};
+        }),
+    )
+;
 
 export function userReducer(state: UserState | undefined, action: Action) {
     return reducer(state, action);

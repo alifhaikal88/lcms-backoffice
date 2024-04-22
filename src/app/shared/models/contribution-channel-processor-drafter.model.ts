@@ -8,7 +8,7 @@ export interface ContributionChannelProcessorDrafter {
 }
 
 
-export const initContributionJournalDrafter: ContributionChannelProcessorDrafter = {
+export const initContributionChannelProcessorTaskStarter: ContributionChannelProcessorDrafter = {
     description: "", month: 0, year: 0, channel: undefined
 };
 

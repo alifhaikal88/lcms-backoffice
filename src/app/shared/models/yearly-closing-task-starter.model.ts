@@ -9,7 +9,7 @@ export interface YearlyClosingTaskStarter {
 }
 
 
-export const initContributionJournalDrafter: YearlyClosingTaskStarter = {
+export const initYearlyClosingTaskStarter: YearlyClosingTaskStarter = {
     description: "", month: undefined  , year: undefined
 };
 

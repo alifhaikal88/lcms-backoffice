@@ -5,15 +5,15 @@ import {Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {IdentityService} from '@app/services/identity.service';
 import {
-    findPagedUserErrorAction,
+    findPagedUsersErrorAction,
     findPagedUsersAction,
-    findPagedUserSuccessAction,
+    findPagedUsersSuccessAction,
     findUserByUsernameAction,
     findUserByUsernameErrorAction,
     findUserByUsernameSuccessAction,
     findUserFormByUsernameAction,
     findUserFormByUsernameErrorAction,
-    findUserFormByUsernameSuccessAction,
+    findUserFormByUsernameSuccessAction, lookupUsersAction, lookupUsersErrorAction, lookupUsersSuccessAction,
     registerUserAction,
     registerUserErrorAction,
     registerUserSuccessAction,
@@ -34,13 +34,24 @@ export class UserEffects {
                 private identityService: IdentityService) {
     }
 
-    findPagedUser$ = createEffect(() =>
+    findPagedUsers$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedUsersAction),
             switchMap(action => this.identityService.findPagedUsers(action.filter, action.page)
                 .pipe(
-                    map((result) => findPagedUserSuccessAction(result)),
-                    catchError(error => of(findPagedUserErrorAction(error)))
+                    map((result) => findPagedUsersSuccessAction(result)),
+                    catchError(error => of(findPagedUsersErrorAction(error)))
+                )
+            )
+        ));
+
+    lookupPagedUser$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(lookupUsersAction),
+            switchMap(action => this.identityService.lookupUsers(action.filter)
+                .pipe(
+                    map((users) => lookupUsersSuccessAction({choices: users})),
+                    catchError(error => of(lookupUsersErrorAction(error)))
                 )
             )
         ));

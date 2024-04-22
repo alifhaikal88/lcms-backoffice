@@ -42,11 +42,6 @@ export class DashboardPageLookup implements ControlValueAccessor, OnInit, OnChan
     control: FormControl = new FormControl();
     filterCtl: FormControl = new FormControl('');
     dashboardPage!: DashboardPage;
-    cols: any[] = [
-        {field: 'code', header: 'Code', style: {width: '40%'}},
-        {field: 'description', header: 'Description', style: {width: '40%'}},
-        {field: 'action', header: '', style: {width: '4em', 'text-align': 'center'}}
-    ];
 
     constructor(private store: Store<any>) {
         this.dashboardPages$ = this.store.pipe(select(selectDashboardPageChoices));

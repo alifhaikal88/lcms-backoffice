@@ -1,15 +1,9 @@
-import {map, mergeMap, switchMap, tap, withLatestFrom} from 'rxjs/operators';
+import {catchError, map, mergeMap, switchMap, tap, withLatestFrom} from 'rxjs/operators';
 import {Injectable} from '@angular/core';
-import {Actions, createEffect, Effect, ofType} from '@ngrx/effects';
+import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {ReportService} from '@app/services/report.service';
-import {catchError} from 'rxjs/internal/operators';
 import {MessageService} from "primeng/api";
-import {
-    findPartnerPaymentByReferenceNoAction, findPartnerPaymentByReferenceNoErrorAction,
-    findPartnerPaymentByReferenceNoSuccessAction
-} from "@app/payment/partner-payments/store/partner-payment.action";
 import {of} from "rxjs";
-import {toastErrorAction} from "@app/shared/store/toast.action";
 import {
     downloadPdfReportAction,
     downloadPdfReportErrorAction,

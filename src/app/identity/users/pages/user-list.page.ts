@@ -12,7 +12,7 @@ import {
     updateUserAction
 } from '@app/identity/users/store/user.action';
 import {LIMIT} from '@app/app.constants';
-import {UserRegisterer} from "@app/shared/models/user-registerer.model";
+import {UserDetail} from "@app/shared/models/user-registerer.model";
 
 @Component({
     selector: 'lcms-user-list-page',
@@ -62,7 +62,7 @@ export class UserListPage implements OnInit {
         this.store.dispatch(findPagedUsersAction({filter: '', page: computedPage}));
     }
 
-    onSave(user: UserRegisterer) {
+    onSave(user: UserDetail) {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
             header: 'Save User',
@@ -73,7 +73,7 @@ export class UserListPage implements OnInit {
         });
     }
 
-    onUpdate(user: UserRegisterer) {
+    onUpdate(user: UserDetail) {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
             header: 'Update User',

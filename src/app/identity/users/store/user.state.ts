@@ -1,17 +1,17 @@
-import {initUser, initUserResult, User, UserResult} from '@app/shared/models/user.model';
-import {initUserRegisterer, UserRegisterer} from "@app/shared/models/user-registerer.model";
+import {initUser, initUserResult, initUsers, User, UserResult} from '@app/shared/models/user.model';
+import {initUserRegisterer, UserDetail} from "@app/shared/models/user-registerer.model";
 
 export interface UserState {
     userResult: UserResult;
     user: User;
-    users: User[];
-    userForm: UserRegisterer;
+    userChoices: User[];
+    userDetail: UserDetail;
 }
 
 
 export const initState: UserState = {
     user: initUser,
-    users: [],
+    userChoices: initUsers,
     userResult: initUserResult,
-    userForm: initUserRegisterer,
+    userDetail: initUserRegisterer,
 };

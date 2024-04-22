@@ -452,22 +452,22 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                     {
                         label: 'Users',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['identity/users']
+                        routerLink: ['/identity/users']
                     },
                     {
                         label: 'Groups',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['identity/groups']
+                        routerLink: ['/identity/groups']
                     },
                     {
                         label: 'User Onboarding',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['identity/user-onboardings/inbox']
+                        routerLink: ['/identity/user-onboarding-applications/inbox']
                     },
                     {
                         label: 'User Transfer',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['identity/user-transfers/inbox']
+                        routerLink: ['/identity/user-transfer-applications/inbox']
                     }
                 ]
             },

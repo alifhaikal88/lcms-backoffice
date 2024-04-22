@@ -55,7 +55,6 @@
     <div class="ui-g-12">
         <p-table #tbl
                  (onLazyLoad)="loadData($event)"
-                 [columns]="cols"
                  [lazy]="true"
                  [paginator]="true"
                  [rows]="10"
@@ -64,7 +63,7 @@
                  [value]="(bankCodes$ | async) || []">
             <ng-template let-columns pTemplate="header">
                 <tr>
-                    <th *ngFor="let col of columns" [ngStyle]="col.style">{{col.header}}</th>
+                    <!-- todo -->
                 </tr>
             </ng-template>
             <ng-template let-rowData pTemplate="body">

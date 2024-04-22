@@ -43,11 +43,6 @@ export class ContributionCodeLookup implements ControlValueAccessor, OnInit, OnC
     control: FormControl = new FormControl();
     filterCtl: FormControl = new FormControl();
     contributionCode: ContributionCode | null = null;
-    cols: any[] = [
-        {field: 'code', header: 'Code', style: {width: '40%'}},
-        {field: 'description', header: 'Description', style: {width: '40%'}},
-        {field: 'action', header: '', style: {width: '4em', 'text-align': 'center'}}
-    ];
 
     constructor(private store: Store<any>) {
         this.contributionCodes$ = this.store.pipe(select(selectContributionCodes));

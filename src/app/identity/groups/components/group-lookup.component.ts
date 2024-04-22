@@ -43,11 +43,6 @@ export class GroupLookup implements ControlValueAccessor, OnInit, OnChanges, OnD
     control: FormControl = new FormControl();
     filterCtl: FormControl = new FormControl();
     group: Group | null = null;
-    cols: any[] = [
-        {field: 'code', header: 'Code', style: {width: '40%'}},
-        {field: 'description', header: 'Description', style: {width: '40%'}},
-        {field: 'action', header: '', style: {width: '4em', 'text-align': 'center'}}
-    ];
 
     constructor(private store: Store<any>) {
         this.groups$ = this.store.pipe(select(selectGroups));

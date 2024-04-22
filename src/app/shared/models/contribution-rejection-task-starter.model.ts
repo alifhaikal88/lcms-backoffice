@@ -8,7 +8,7 @@ export interface ContributionRejectionTaskStarter {
     channelCategory: ContributionChannelCategory;
 }
 
-export const initContributionJournalDrafter: ContributionRejectionTaskStarter = {
+export const initContributionRejectionTaskStarter: ContributionRejectionTaskStarter = {
     description: "", month: 0, year: 0, channelCategory: undefined
 };
 

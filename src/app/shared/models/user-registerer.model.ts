@@ -1,7 +1,7 @@
 import {StateCode} from '@app/shared/models/state-code.model';
 
 
-export interface UserRegisterer {
+export interface UserDetail {
     name: string;
     realName: string;
     email: string;
@@ -17,7 +17,7 @@ export interface UserRegisterer {
 }
 
 
-export const initUserRegisterer: UserRegisterer = {
+export const initUserRegisterer: UserDetail = {
     name: "",
     realName: "",
     email: "",

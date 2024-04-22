@@ -43,11 +43,6 @@ export class ModuleLookup implements ControlValueAccessor, OnInit, OnChanges, On
     control: FormControl = new FormControl();
     filterCtl: FormControl = new FormControl('');
     module!: Module;
-    cols: any[] = [
-        {field: 'code', header: 'Code', style: {width: '40%'}},
-        {field: 'description', header: 'Description', style: {width: '40%'}},
-        {field: 'action', header: '', style: {width: '4em', 'text-align': 'center'}}
-    ];
 
     constructor(private store: Store<any>) {
         this.modules$ = this.store.pipe(select(selectModules));

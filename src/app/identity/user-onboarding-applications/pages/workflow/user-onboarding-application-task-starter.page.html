@@ -1,0 +1,39 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="p-card p-fluid px-3 py-3">
+            <h5>Draft a Dividend Calculation</h5>
+            <form [formGroup]="editorForm">
+                <div class="field grid">
+                    <label for="declaredDate" class="col-6 mb-2 md:col-2 md:mb-0">Simulated Declared Date</label>
+                    <div class="col-6 md:col-10">
+                        <p-calendar
+                            id="declaredDate"
+                            formControlName="declaredDate"
+                            selectionMode="single"
+                            [showIcon]="true"></p-calendar>
+                    </div>
+                </div>
+                <div class="field grid">
+                    <label for="year" class="col-6 mb-2 md:col-2 md:mb-0">Dividend Year</label>
+                    <div class="col-6 md:col-10">
+                        <lcms-business-year-autocomplete
+                            id="year"
+                            formControlName="year">
+                        </lcms-business-year-autocomplete>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="p-card-footer flex justify-content-end flex-wrap">
+            <button (click)="doDraft()"
+                    class="p-button"
+                    icon="pi pi-check"
+                    label="Draft"
+                    pButton
+                    pRipple></button>
+        </div>
+    </div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

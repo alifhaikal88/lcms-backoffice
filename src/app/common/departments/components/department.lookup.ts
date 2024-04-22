@@ -43,11 +43,6 @@ export class DepartmentLookup implements ControlValueAccessor, OnInit, OnChanges
     control: FormControl = new FormControl();
     filterCtl: FormControl = new FormControl('');
     department!: Department;
-    cols: any[] = [
-        {field: 'code', header: 'Code', style: {width: '40%'}},
-        {field: 'description', header: 'Description', style: {width: '40%'}},
-        {field: 'action', header: '', style: {width: '4em', 'text-align': 'center'}}
-    ];
 
     constructor(private store: Store<any>) {
         this.departments$ = this.store.pipe(select(selectDepartments));

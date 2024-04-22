@@ -7,7 +7,7 @@ export interface DividendCalculationTaskStarter {
 }
 
 
-export const initContributionJournalDrafter: DividendCalculationTaskStarter = {
+export const initDividendCalculationTaskStarter: DividendCalculationTaskStarter = {
     description: "", year: undefined
 };
 

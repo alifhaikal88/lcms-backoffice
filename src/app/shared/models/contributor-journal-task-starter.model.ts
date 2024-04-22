@@ -11,7 +11,7 @@ export interface ContributorJournalTaskStarter {
 }
 
 
-export const initContributionJournalDrafter: ContributorJournalTaskStarter = {
+export const initContributorJournalTaskStarter: ContributorJournalTaskStarter = {
     description: "", month: undefined  , year: undefined, journalCategory: undefined
 };
 

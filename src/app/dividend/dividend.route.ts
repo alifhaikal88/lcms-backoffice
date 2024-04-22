@@ -58,7 +58,6 @@ import {
                         component: DividendCalculationArchivedRecordPage,
                     },
                 ]
-
             },
             {
                 path: 'dividend-calculations/workflow',
@@ -76,7 +75,6 @@ import {
                         component: DividendCalculationTaskDetailPage,
                     },
                 ]
-
             },
         ]
     )],

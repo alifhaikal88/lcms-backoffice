@@ -43,11 +43,6 @@ export class CountryCodeLookup implements ControlValueAccessor, OnInit, OnChange
     control: FormControl = new FormControl();
     filterCtl: FormControl = new FormControl();
     countryCode: CountryCode | null = null;
-    cols: any[] = [
-        {field: 'code', header: 'Code', style: {width: '40%'}},
-        {field: 'description', header: 'Description', style: {width: '40%'}},
-        {field: 'action', header: '', style: {width: '4em', 'text-align': 'center'}}
-    ];
 
     constructor(private store: Store<any>) {
         this.countryCodes$ = this.store.pipe(select(selectCountryCodes));

@@ -5,10 +5,16 @@ import {UserState} from '@app/identity/users/store/user.state';
 import {userReducer} from '@app/identity/users/store/user.reducer';
 import {staffReducer} from '@app/identity/staffs/store/staff.reducer';
 import {StaffState} from '@app/identity/staffs/store/staff.state';
-import {userApplicationReducer} from "@app/identity/user-applications/store/user-application.reducer";
-import {UserApplicationState} from "@app/identity/user-applications/store/user-application.state";
+import {userOnboardingApplicationReducer} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.reducer";
+import {UserOnboardingApplicationState} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.state";
 import {GroupState} from "@app/identity/groups/store/group.state";
 import {groupReducer} from "@app/identity/groups/store/group.reducer";
+import {
+    UserTransferApplicationState
+} from "@app/identity/user-transfer-applications/store/user-transfer-application.state";
+import {
+    userTransferApplicationReducer
+} from "@app/identity/user-transfer-applications/store/user-transfer-application.reducer";
 
 export const FEATURE_NAME = 'identity';
 export const selectIdentityModuleState = createFeatureSelector<IdentityModuleState>(
@@ -19,14 +25,16 @@ export interface IdentityModuleState {
     userState: UserState;
     groupState: GroupState;
     staffState: StaffState;
-    userApplicationState: UserApplicationState;
+    userOnboardingApplicationState: UserOnboardingApplicationState;
+    userTransferApplicationState: UserTransferApplicationState;
 }
 
 export const reducers: ActionReducerMap<IdentityModuleState> = {
     userState: userReducer,
     groupState: groupReducer,
     staffState: staffReducer,
-    userApplicationState: userApplicationReducer,
+    userOnboardingApplicationState: userOnboardingApplicationReducer,
+    userTransferApplicationState: userTransferApplicationReducer,
 };
 
 

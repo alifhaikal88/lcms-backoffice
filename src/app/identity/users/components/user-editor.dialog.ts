@@ -15,10 +15,10 @@ import {User} from '@app/shared/models/user.model';
 import {AppState} from '@app/core/core.state';
 import {select, Store} from '@ngrx/store';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {selectUserForm} from '@app/identity/users/store/user.selector';
+import {selectUserDetail} from '@app/identity/users/store/user.selector';
 import {filter} from 'rxjs/operators';
 import {findUserFormByUsernameAction} from '@app/identity/users/store/user.action';
-import {UserRegisterer} from "@app/shared/models/user-registerer.model";
+import {UserDetail} from "@app/shared/models/user-registerer.model";
 
 @UntilDestroy()
 @Component({
@@ -28,15 +28,15 @@ import {UserRegisterer} from "@app/shared/models/user-registerer.model";
 
 export class UserEditorDialog implements OnInit, OnChanges, OnDestroy {
 
-    userRegistrar: UserRegisterer;
+    userRegistrar: UserDetail;
     editorForm: FormGroup;
     isSubmitted: boolean = false;
     isEdit: boolean = false;
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() user: User;
-    @Output() onAdd: EventEmitter<UserRegisterer> = new EventEmitter<UserRegisterer>();
-    @Output() onUpdate: EventEmitter<UserRegisterer> = new EventEmitter<UserRegisterer>();
+    @Output() onAdd: EventEmitter<UserDetail> = new EventEmitter<UserDetail>();
+    @Output() onUpdate: EventEmitter<UserDetail> = new EventEmitter<UserDetail>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder,
@@ -54,7 +54,7 @@ export class UserEditorDialog implements OnInit, OnChanges, OnDestroy {
 
     addUser() {
         this.isSubmitted = true;
-        const user: UserRegisterer = {
+        const user: UserDetail = {
             ...this.editorForm.value
         };
         this.onAdd.emit(user);
@@ -63,7 +63,7 @@ export class UserEditorDialog implements OnInit, OnChanges, OnDestroy {
 
     updateUser() {
         this.isSubmitted = true;
-        const user: UserRegisterer = {
+        const user: UserDetail = {
             ...this.user,
             ...this.editorForm.value
         };
@@ -77,7 +77,7 @@ export class UserEditorDialog implements OnInit, OnChanges, OnDestroy {
                 this.store.dispatch(findUserFormByUsernameAction({name: this.user.name}));
                 this.store.pipe(
                     untilDestroyed(this),
-                    select(selectUserForm),
+                    select(selectUserDetail),
                     filter(userRegistrar => userRegistrar.name != null))
                     .subscribe(userRegistrar => {
                         this.userRegistrar = userRegistrar;

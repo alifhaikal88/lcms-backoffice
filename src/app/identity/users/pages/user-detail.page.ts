@@ -5,10 +5,10 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {ConfirmationService} from 'primeng/api';
-import {selectUserForm} from '@app/identity/users/store/user.selector';
+import {selectUserDetail} from '@app/identity/users/store/user.selector';
 import {findUserFormByUsernameAction} from '@app/identity/users/store/user.action';
 import {filter} from 'rxjs/operators';
-import {UserRegisterer} from "@app/shared/models/user-registerer.model";
+import {UserDetail} from "@app/shared/models/user-registerer.model";
 
 @UntilDestroy()
 @Component({
@@ -16,8 +16,8 @@ import {UserRegisterer} from "@app/shared/models/user-registerer.model";
     templateUrl: './user-detail.page.html'
 })
 export class UserDetailPage implements OnInit, OnDestroy {
-    user$: Observable<UserRegisterer>;
-    user: UserRegisterer;
+    user$: Observable<UserDetail>;
+    user: UserDetail;
     mainForm: FormGroup;
 
     constructor(
@@ -26,7 +26,7 @@ export class UserDetailPage implements OnInit, OnDestroy {
         public route: ActivatedRoute,
         public router: Router,
         private confirmationService: ConfirmationService) {
-        this.user$ = this.store.pipe(select(selectUserForm));
+        this.user$ = this.store.pipe(select(selectUserDetail));
     }
 
     ngOnInit(): void {
@@ -45,7 +45,7 @@ export class UserDetailPage implements OnInit, OnDestroy {
 
         this.store.pipe(
             untilDestroyed(this),
-            select(selectUserForm),
+            select(selectUserDetail),
             filter(userForm => userForm.name != null))
             .subscribe(userForm => {
                 this.user = userForm;

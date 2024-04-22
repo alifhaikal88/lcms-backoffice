@@ -46,11 +46,6 @@ export class UniversityCodeLookup implements ControlValueAccessor, OnInit, OnCha
     control: FormControl = new FormControl();
     filterCtl: FormControl = new FormControl();
     universityCode: UniversityCode | null = null;
-    cols: any[] = [
-        {field: 'code', header: 'Code', style: {width: '40%'}},
-        {field: 'description', header: 'Description', style: {width: '40%'}},
-        {field: 'action', header: '', style: {width: '4em', 'text-align': 'center'}}
-    ];
 
     constructor(private store: Store<any>) {
         this.universityCodes$ = this.store.pipe(select(selectUniversityCodeChoices));
