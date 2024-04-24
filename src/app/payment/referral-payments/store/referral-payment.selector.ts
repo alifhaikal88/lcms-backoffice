@@ -10,4 +10,4 @@ export const selectReferralPaymentPooledTaskResult = createSelector(selectReferr
 export const selectReferralPaymentTask = createSelector(selectReferralPaymentState, state => state.referralPaymentTask);
 export const selectReferralPaymentRecordResult = createSelector(selectReferralPaymentState, state => state.referralPaymentRecordResult);
 export const selectReferralPaymentRecipients = createSelector(selectReferralPaymentState, state => state.referralPaymentRecipients);
-export const selectReferralPaymentTransactions = createSelector(selectReferralPaymentState, state => state.referralPaymentRecipientTransactions);
+export const selectReferralPaymentTransactions = createSelector(selectReferralPaymentState, state => state.referralPaymentTransactions);

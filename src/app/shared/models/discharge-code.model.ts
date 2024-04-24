@@ -3,6 +3,7 @@ import {MetaObject} from '@app/shared/models/meta-object.model';
 export interface DischargeCode extends MetaObject {
     code: string;
     description: string;
+    reason: string;
 }
 
 export interface DischargeCodeResult {
@@ -12,9 +13,10 @@ export interface DischargeCodeResult {
 }
 
 export const initDischargeCode: DischargeCode = {
+    reason: "",
     id: null,
     code: "",
-    description: "",
+    description: ""
 };
 
 export const initDischargeCodes: DischargeCode[] = [];

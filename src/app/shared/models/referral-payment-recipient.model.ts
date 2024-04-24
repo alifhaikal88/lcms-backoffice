@@ -2,6 +2,10 @@ import {MetaObject} from "@app/shared/models/meta-object.model";
 import {PaymentMethod} from "@app/shared/models/payment-method.enum";
 import {BankCode} from "@app/shared/models/bank-code.model";
 import {StateCode} from "@app/shared/models/state-code.model";
+import {
+    initReferralPaymentRecipientEntries,
+    ReferralPaymentRecipientEntry
+} from "@app/shared/models/referral-payment-recipient-entry.model";
 
 export interface ReferralPaymentRecipient extends MetaObject {
     name: string;
@@ -18,6 +22,7 @@ export interface ReferralPaymentRecipient extends MetaObject {
     bankAccountNo: string;
     bankCode: BankCode;
     amount: number;
+    entries: ReferralPaymentRecipientEntry[]; // transient
 }
 
 export interface ReferralPaymentRecipientResult {
@@ -27,6 +32,7 @@ export interface ReferralPaymentRecipientResult {
 }
 
 export const initReferralPaymentRecipient: ReferralPaymentRecipient = {
+    entries: initReferralPaymentRecipientEntries,
     postcode: "", stateCode: undefined,
     address1: "", address2: "", address3: "",
     amount: 0,

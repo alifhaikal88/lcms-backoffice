@@ -83,11 +83,22 @@ import {DisbursementSettingsPage} from "@app/payment/disbursements/pages/disburs
 import {PartnerPaymentReportPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-report.page";
 import {PartnerPaymentTypePipe} from "@app/shared/pipes/partner-payment-type.pipe";
 import {PartnerPaymentTypeSelect} from "@app/payment/partner-payments/components/partner-payment-type.select";
+import {
+    PartnerPaymentTransactionEditorDialog
+} from "@app/payment/partner-payments/components/partner-payment-transaction-editor.dialog";
+import {
+    ReferralPaymentTransactionEditorDialog
+} from "@app/payment/referral-payments/components/referral-payment-transaction-editor.dialog";
+import {
+    ReferralPaymentRecipientEntryEditorDialog
+} from "@app/payment/referral-payments/components/referral-payment-recipient-entry-editor.dialog";
+import {RegistryModule} from "@app/registry/registry.module";
 
 @NgModule({
     imports: [
         SharedModule,
         CommonModule,
+        RegistryModule,
         PaymentRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
@@ -104,6 +115,7 @@ import {PartnerPaymentTypeSelect} from "@app/payment/partner-payments/components
         PartnerDetailPage,
         PartnerLookup,
         // partner payment
+        PartnerPaymentTransactionEditorDialog,
         PartnerPaymentEditorDialog,
         PartnerPaymentTypeSelect,
         PartnerPaymentSidebar,
@@ -120,7 +132,9 @@ import {PartnerPaymentTypeSelect} from "@app/payment/partner-payments/components
         PartnerPaymentRecordDetailPage,
         PartnerPaymentReportPage,
         // referral payment
+        ReferralPaymentTransactionEditorDialog,
         ReferralPaymentRecipientEditorDialog,
+        ReferralPaymentRecipientEntryEditorDialog,
         ReferralPaymentEditorDialog,
         ReferralPaymentTypeSelect,
         ReferralPaymentSidebar,

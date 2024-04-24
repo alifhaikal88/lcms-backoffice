@@ -28,7 +28,7 @@
             <div class="formgrid grid">
                 <div class="field col-4">
                     <label class="text-gray-500">Type</label>
-                    <p>{{ referralPaymentTask.referralPaymentType | referralPaymentTypePipe }}</p>
+                    <p>{{ referralPaymentTask.paymentType | referralPaymentTypePipe }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Description</label>
@@ -93,6 +93,10 @@
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="rowexpansion" let-rowData>
+                        <button (click)="addRecipientEntry(rowData)"
+                                icon="pi pi-plus"
+                                label="Add"
+                                pButton pRipple></button>
                         <tr>
                             <td colspan="6">
                                 <div class="formgrid grid">
@@ -125,6 +129,42 @@
                                 </div>
                             </td>
                         </tr>
+                        <tr>
+                            <td colspan="6">
+                                <p-table
+                                    [value]="(rowData?.entries) || []"
+                                    dataKey="id">
+                                    <ng-template pTemplate="header">
+                                        <tr>
+                                            <th class="col-2 text-left">Account</th>
+                                            <th class="col-2 text-center">Allocation</th>
+                                            <th class="col-2 text-right">Employee</th>
+                                            <th class="col-2 text-right">Employer</th>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template let-entryData pTemplate="body">
+                                        <tr>
+                                            <td class="text-left">
+                                                {{ entryData?.account?.accountNo }}
+                                            </td>
+                                            <td class="text-center">
+                                                {{ entryData?.accountAllocation | contributorAccountAllocationPipe }}
+                                            </td>
+                                            <td class="text-left">
+                                                {{ entryData?.employeeAmount | number:'1.1-2' }}
+                                                {{ entryData?.employerAmount | number:'1.1-2' }}
+                                            </td>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="emptymessage">
+                                        <div class="p-d-flex p-ai-center p-jc-between">
+                                            No data.
+                                        </div>
+                                    </ng-template>
+                                </p-table>
+
+                            </td>
+                        </tr>
                     </ng-template>
                     <ng-template pTemplate="summary">
                     </ng-template>
@@ -137,12 +177,15 @@
             </p-tabPanel>
             <p-tabPanel header="SPBL Journal">
                 <p-table
-                    #dt
                     [value]="(referralPaymentTransactions$|async) || []"
                     dataKey="id">
                     <ng-template pTemplate="caption">
                         <div class="flex align-items-center justify-content-between">
                             <h5>Journal Entries</h5>
+                            <button (click)="addTransaction()"
+                                    icon="pi pi-plus"
+                                    label="Add"
+                                    pButton pRipple></button>
                         </div>
                     </ng-template>
                     <ng-template pTemplate="header">
@@ -216,3 +259,21 @@
     [referralPaymentRecipient]="selectedRecipient"
     [showDialog]="displayRecipientEditorDialog">
 </lcms-referral-payment-recipient-editor-dialog>
+
+<lcms-referral-payment-recipient-entry-editor-dialog
+    (onAdd)="onAddRecipientEntry($event)"
+    (onDelete)="onDeleteRecipientEntry($event)"
+    (hideDialog)="hideRecipientEntryEditor()"
+    [referralPaymentRecipient]="selectedRecipient"
+    [showDialog]="displayRecipientEntryEditorDialog">
+</lcms-referral-payment-recipient-entry-editor-dialog>
+
+<lcms-referral-payment-transaction-editor-dialog
+    (onAdd)="onAddTransaction($event)"
+    (onUpdate)="onUpdateTransaction($event)"
+    (onDelete)="onDeleteTransaction($event)"
+    (hideDialog)="hideTransactionEditor()"
+    [referralPayment]="referralPaymentTask.document"
+    [referralPaymentTransaction]="selectedTransaction"
+    [showDialog]="displayTransactionEditorDialog">
+</lcms-referral-payment-transaction-editor-dialog>

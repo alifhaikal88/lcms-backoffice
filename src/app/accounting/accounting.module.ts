@@ -101,10 +101,6 @@ import {
     YearlyClosingRecordDetailPage
 } from "@app/accounting/yearly-closings/pages/archive/yearly-closing-record-detail.page";
 import {YearlyClosingEffects} from "@app/accounting/yearly-closings/store/yearly-closing.effect";
-import {ContributorAccountAllocationPipe} from "@app/shared/pipes/contributor-account-allocation.pipe";
-import {
-    ContributorAccountAllocationSelect
-} from "@app/accounting/contributor-journals/components/contributor-account-allocation.select";
 import {ContributorJournalCategoryPipe} from "@app/shared/pipes/contributor-journal-category.pipe";
 import {
     ContributorJournalRegisterPage
@@ -134,7 +130,6 @@ import {
     ],
     declarations: [
         // contributor journal
-        ContributorAccountAllocationSelect,
         ContributorJournalCategorySelect,
         ContributorJournalEditorDialog,
         ContributorJournalEntryEditorDialog,
@@ -188,7 +183,6 @@ import {
     ],
     exports: [],
     providers: [
-        ContributorAccountAllocationPipe,
         ContributorJournalCategoryPipe,
         AccountingService
     ]

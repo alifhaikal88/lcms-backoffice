@@ -136,6 +136,10 @@ import {DormantCodeEffects} from "@app/registry/dormant-codes/store/dormant-code
 import {DormantCodeAutocomplete} from "@app/registry/dormant-codes/components/dormant-code.autocomplete";
 import {DormantCodeListPage} from "@app/registry/dormant-codes/pages/dormant-code-list.page";
 import {DormantCodeEditorDialog} from "@app/registry/dormant-codes/components/dormant-code-editor.dialog";
+import {
+    ContributorAccountAllocationSelect
+} from "@app/registry/contributor-accounts/components/contributor-account-allocation.select";
+import {ContributorAccountAllocationPipe} from "@app/shared/pipes/contributor-account-allocation.pipe";
 
 @NgModule({
     imports: [
@@ -184,6 +188,7 @@ import {DormantCodeEditorDialog} from "@app/registry/dormant-codes/components/do
         ContributorAccountPredormantListPage,
         ContributorAccountDormantListPage,
         // contributor account
+        ContributorAccountAllocationSelect,
         ContributorAccountEntryTable,
         ContributorAccountAutocomplete,
         ContributorAccountListPage,
@@ -228,8 +233,10 @@ import {DormantCodeEditorDialog} from "@app/registry/dormant-codes/components/do
         ContributionCodeAutocomplete,
         DormantCodeAutocomplete,
         ContributorAccountAutocomplete,
+        ContributorAccountAllocationSelect,
     ],
     providers: [
+        ContributorAccountAllocationPipe,
         ContributorJournalCategoryPipe,
         ContributorRevisionTypePipe,
         ContributorRevisionActionPipe,

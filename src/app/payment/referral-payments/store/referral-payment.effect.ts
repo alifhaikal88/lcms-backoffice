@@ -11,19 +11,27 @@ import {
     addReferralPaymentRecipientAction,
     addReferralPaymentRecipientErrorAction,
     addReferralPaymentRecipientSuccessAction,
-    addReferralPaymentRecipientTransactionAction,
-    addReferralPaymentRecipientTransactionErrorAction,
-    addReferralPaymentRecipientTransactionSuccessAction,
+    addReferralPaymentTransactionAction,
+    addReferralPaymentTransactionErrorAction,
+    addReferralPaymentTransactionSuccessAction,
+    deleteReferralPaymentTransactionAction,
+    deleteReferralPaymentTransactionErrorAction,
+    deleteReferralPaymentTransactionSuccessAction,
+    findReferralPaymentTransactionsAction,
+    findReferralPaymentTransactionsErrorAction,
+    findReferralPaymentTransactionsSuccessAction,
+    updateReferralPaymentTransactionAction,
+    updateReferralPaymentTransactionErrorAction,
+    updateReferralPaymentTransactionSuccessAction,
     claimReferralPaymentTaskAction,
     claimReferralPaymentTaskSuccessAction,
     completeReferralPaymentTaskAction,
-    completeReferralPaymentTaskSuccessAction, countReferralPaymentTaskAction, countReferralPaymentTaskSuccessAction,
+    completeReferralPaymentTaskSuccessAction,
+    countReferralPaymentTaskAction,
+    countReferralPaymentTaskSuccessAction,
     deleteReferralPaymentRecipientAction,
     deleteReferralPaymentRecipientErrorAction,
     deleteReferralPaymentRecipientSuccessAction,
-    deleteReferralPaymentRecipientTransactionAction,
-    deleteReferralPaymentRecipientTransactionErrorAction,
-    deleteReferralPaymentRecipientTransactionSuccessAction,
     findArchivedReferralPaymentsAction,
     findArchivedReferralPaymentsSuccessAction,
     findAssignedReferralPaymentsAction,
@@ -38,9 +46,6 @@ import {
     findReferralPaymentRecipientsAction,
     findReferralPaymentRecipientsErrorAction,
     findReferralPaymentRecipientsSuccessAction,
-    findReferralPaymentRecipientTransactionsAction,
-    findReferralPaymentRecipientTransactionsErrorAction,
-    findReferralPaymentRecipientTransactionsSuccessAction,
     findReferralPaymentRecordByRecordIdAction,
     findReferralPaymentRecordByRecordIdSuccessAction,
     findReferralPaymentTaskByTaskIdAction,
@@ -55,10 +60,15 @@ import {
     updateReferralPaymentRecipientAction,
     updateReferralPaymentRecipientErrorAction,
     updateReferralPaymentRecipientSuccessAction,
-    updateReferralPaymentRecipientTransactionAction,
-    updateReferralPaymentRecipientTransactionErrorAction,
-    updateReferralPaymentRecipientTransactionSuccessAction,
     updateReferralPaymentSuccessAction,
+    findReferralPaymentRecipientEntryEntriesAction,
+    findReferralPaymentRecipientEntryEntriesSuccessAction,
+    addReferralPaymentRecipientEntryAction,
+    addReferralPaymentRecipientEntrySuccessAction,
+    addReferralPaymentRecipientEntryErrorAction,
+    deleteReferralPaymentRecipientEntryAction,
+    deleteReferralPaymentRecipientEntrySuccessAction,
+    deleteReferralPaymentRecipientEntryErrorAction,
 } from '@app/payment/referral-payments/store/referral-payment.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
@@ -318,11 +328,11 @@ export class ReferralPaymentEffects {
             ofType(updateReferralPaymentAction),
             switchMap(action => this.paymentService.updateReferralPayment(action)
                 .pipe(
-                    concatMap((referralPayment: ReferralPayment) => [
-                        updateReferralPaymentSuccessAction(referralPayment)]),
+                    concatMap((payment: ReferralPayment) => [
+                        updateReferralPaymentSuccessAction(payment)]),
                     withLatestFrom(this.store.pipe(select(selectReferralPayment))),
-                    concatMap(([action, referralPayment]: [TypedAction<any>, ReferralPayment]) => [
-                        findReferralPaymentByReferenceNoAction({referenceNo: referralPayment.referenceNo})
+                    concatMap(([action, payment]: [TypedAction<any>, ReferralPayment]) => [
+                        findReferralPaymentByReferenceNoAction({referenceNo: payment.referenceNo})
                     ]),
                     catchError(err => [toastErrorAction({
                             payload: {
@@ -362,7 +372,7 @@ export class ReferralPaymentEffects {
     findReferralPaymentRecipients$ = createEffect(() =>
         this.action$.pipe(
             ofType(findReferralPaymentRecipientsAction),
-            switchMap(referralPayment => this.paymentService.findReferralPaymentRecipients(referralPayment)
+            switchMap(payment => this.paymentService.findReferralPaymentRecipients(payment)
                 .pipe(
                     map((result) => findReferralPaymentRecipientsSuccessAction({recipients: result})),
                     catchError(error => of(findReferralPaymentRecipientsErrorAction(error))))),
@@ -379,8 +389,8 @@ export class ReferralPaymentEffects {
                 )
             ),
             withLatestFrom(this.store.pipe(select(selectReferralPayment))),
-            concatMap(([, referralPayment]: [TypedAction<any>, ReferralPayment]) => [
-                findReferralPaymentByReferenceNoAction({referenceNo: referralPayment.referenceNo})
+            concatMap(([, payment]: [TypedAction<any>, ReferralPayment]) => [
+                findReferralPaymentByReferenceNoAction({referenceNo: payment.referenceNo})
             ])
         ));
 
@@ -394,8 +404,8 @@ export class ReferralPaymentEffects {
                 )
             ),
             withLatestFrom(this.store.pipe(select(selectReferralPayment))),
-            concatMap(([, referralPayment]: [TypedAction<any>, ReferralPayment]) => [
-                findReferralPaymentByReferenceNoAction({referenceNo: referralPayment.referenceNo})
+            concatMap(([, payment]: [TypedAction<any>, ReferralPayment]) => [
+                findReferralPaymentByReferenceNoAction({referenceNo: payment.referenceNo})
             ])
         ));
 
@@ -409,64 +419,104 @@ export class ReferralPaymentEffects {
                 )
             ),
             withLatestFrom(this.store.pipe(select(selectReferralPayment))),
-            concatMap(([action, referralPayment]: [TypedAction<any>, ReferralPayment]) => [
-                findReferralPaymentByReferenceNoAction({referenceNo: referralPayment.referenceNo})
+            concatMap(([action, payment]: [TypedAction<any>, ReferralPayment]) => [
+                findReferralPaymentByReferenceNoAction({referenceNo: payment.referenceNo})
+            ])
+        ));
+
+    findReferralPaymentRecipientEntries$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findReferralPaymentRecipientEntryEntriesAction),
+            switchMap(action => this.paymentService.findReferralPaymentRecipientEntries(action.payment, action.recipient)
+                .pipe(
+                    map((result) => findReferralPaymentRecipientEntryEntriesSuccessAction({entries: result})),
+                    catchError(error => of(findReferralPaymentRecipientsErrorAction(error))))),
+        ));
+
+
+    addReferralPaymentRecipientEntry$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(addReferralPaymentRecipientEntryAction),
+            switchMap(action => this.paymentService.addReferralPaymentRecipientEntry(action.payment, action.recipient, action.entry)
+                .pipe(
+                    map(success => addReferralPaymentRecipientEntrySuccessAction(success)),
+                    catchError(error => of(addReferralPaymentRecipientEntryErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectReferralPayment))),
+            concatMap(([, payment]: [TypedAction<any>, ReferralPayment]) => [
+                findReferralPaymentRecipientsAction(payment)
+            ])
+        ));
+
+    deleteReferralPaymentRecipientEntry$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(deleteReferralPaymentRecipientEntryAction),
+            switchMap(action => this.paymentService.deleteReferralPaymentRecipientEntry(action.payment, action.recipient, action.entry)
+                .pipe(
+                    map(success => deleteReferralPaymentRecipientEntrySuccessAction(success)),
+                    catchError(error => of(deleteReferralPaymentRecipientEntryErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectReferralPayment))),
+            concatMap(([action, payment]: [TypedAction<any>, ReferralPayment]) => [
+                findReferralPaymentRecipientsAction(payment)
             ])
         ));
 
     // transactions
-    findReferralPaymentRecipientTransactions$ = createEffect(() =>
+    findReferralPaymentTransactions$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findReferralPaymentRecipientTransactionsAction),
-            switchMap(action => this.paymentService.findReferralPaymentRecipientTransactions(action.payment, action.recipient)
+            ofType(findReferralPaymentTransactionsAction),
+            switchMap(payment => this.paymentService.findReferralPaymentTransactions(payment)
                 .pipe(
-                    map((result) => findReferralPaymentRecipientTransactionsSuccessAction({transactions: result})),
-                    catchError(error => of(findReferralPaymentRecipientTransactionsErrorAction(error))))),
+                    map((result) => findReferralPaymentTransactionsSuccessAction({transactions: result})),
+                    catchError(error => of(findReferralPaymentTransactionsErrorAction(error))))),
         ));
 
 
-    addReferralPaymentRecipientTransaction$ = createEffect(() =>
+    addReferralPaymentTransaction$ = createEffect(() =>
         this.action$.pipe(
-            ofType(addReferralPaymentRecipientTransactionAction),
-            switchMap(action => this.paymentService.addReferralPaymentRecipientTransaction(action.payment, action.recipient, action.transaction)
+            ofType(addReferralPaymentTransactionAction),
+            switchMap(action => this.paymentService.addReferralPaymentTransaction(action.payment, action.transaction)
                 .pipe(
-                    map(success => addReferralPaymentRecipientTransactionSuccessAction(success)),
-                    catchError(error => of(addReferralPaymentRecipientTransactionErrorAction(error)))
+                    map(success => addReferralPaymentTransactionSuccessAction(success)),
+                    catchError(error => of(addReferralPaymentTransactionErrorAction(error)))
                 )
             ),
             withLatestFrom(this.store.pipe(select(selectReferralPayment))),
-            concatMap(([action, referralPayment]: [TypedAction<any>, ReferralPayment]) => [
-                findReferralPaymentByReferenceNoAction({referenceNo: referralPayment.referenceNo})
+            concatMap(([action, payment]: [TypedAction<any>, ReferralPayment]) => [
+                findReferralPaymentByReferenceNoAction({referenceNo: payment.referenceNo})
             ])
         ));
 
-    updateReferralPaymentRecipientTransaction$ = createEffect(() =>
+    updateReferralPaymentTransaction$ = createEffect(() =>
         this.action$.pipe(
-            ofType(updateReferralPaymentRecipientTransactionAction),
-            switchMap(action => this.paymentService.updateReferralPaymentRecipientTransaction(action.payment, action.recipient, action.transaction)
+            ofType(updateReferralPaymentTransactionAction),
+            switchMap(action => this.paymentService.updateReferralPaymentTransaction(action.payment, action.transaction)
                 .pipe(
-                    map(success => updateReferralPaymentRecipientTransactionSuccessAction(success)),
-                    catchError(error => of(updateReferralPaymentRecipientTransactionErrorAction(error)))
+                    map(success => updateReferralPaymentTransactionSuccessAction(success)),
+                    catchError(error => of(updateReferralPaymentTransactionErrorAction(error)))
                 )
             ),
             withLatestFrom(this.store.pipe(select(selectReferralPayment))),
-            concatMap(([action, referralPayment]: [TypedAction<any>, ReferralPayment]) => [
-                findReferralPaymentByReferenceNoAction({referenceNo: referralPayment.referenceNo})
+            concatMap(([action, payment]: [TypedAction<any>, ReferralPayment]) => [
+                findReferralPaymentByReferenceNoAction({referenceNo: payment.referenceNo})
             ])
         ));
 
-    deleteReferralPaymentRecipientTransaction$ = createEffect(() =>
+    deleteReferralPaymentTransaction$ = createEffect(() =>
         this.action$.pipe(
-            ofType(deleteReferralPaymentRecipientTransactionAction),
-            switchMap(action => this.paymentService.deleteReferralPaymentRecipientTransaction(action.payment, action.recipient, action.transaction)
+            ofType(deleteReferralPaymentTransactionAction),
+            switchMap(action => this.paymentService.deleteReferralPaymentTransaction(action.payment, action.transaction)
                 .pipe(
-                    map(success => deleteReferralPaymentRecipientTransactionSuccessAction(success)),
-                    catchError(error => of(deleteReferralPaymentRecipientTransactionErrorAction(error)))
+                    map(success => deleteReferralPaymentTransactionSuccessAction(success)),
+                    catchError(error => of(deleteReferralPaymentTransactionErrorAction(error)))
                 )
             ),
             withLatestFrom(this.store.pipe(select(selectReferralPayment))),
-            concatMap(([action, referralPayment]: [TypedAction<any>, ReferralPayment]) => [
-                findReferralPaymentByReferenceNoAction({referenceNo: referralPayment.referenceNo})
+            concatMap(([action, payment]: [TypedAction<any>, ReferralPayment]) => [
+                findReferralPaymentByReferenceNoAction({referenceNo: payment.referenceNo})
             ])
         ));
 }

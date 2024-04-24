@@ -40,7 +40,7 @@ export interface ReferralPaymentTaskSummary extends Task {
     document: ReferralPayment;
     referenceNo: string;
     description: string;
-    referralPaymentType:ReferralPaymentType;
+    paymentType:ReferralPaymentType;
     totalAmount: number;
 }
 
@@ -85,7 +85,7 @@ export const initReferralPayments: ReferralPayment[] = [];
 
 export const initReferralPaymentTaskSummary: ReferralPaymentTaskSummary = {
     totalAmount: 0,
-    referralPaymentType: undefined,
+    paymentType: undefined,
     uuid: "",
     cancelComment: "",
     candidate: "",

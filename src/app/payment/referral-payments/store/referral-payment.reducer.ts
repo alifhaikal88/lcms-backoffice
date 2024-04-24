@@ -1,5 +1,4 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initReferralPaymentTaskSummary,} from '@app/shared/models/referral-payment.model';
 import {
     countReferralPaymentTaskSuccessAction,
     findArchivedReferralPaymentsSuccessAction,
@@ -8,8 +7,7 @@ import {
     findPooledReferralPaymentsSuccessAction,
     findReferralPaymentByReferenceNoSuccessAction,
     findReferralPaymentRecipientsSuccessAction,
-    findReferralPaymentRecipientTransactionsSuccessAction,
-    findReferralPaymentTaskByTaskIdSuccessAction,
+    findReferralPaymentTaskByTaskIdSuccessAction, findReferralPaymentTransactionsSuccessAction,
     loadReferralPaymentAction,
 } from '@app/payment/referral-payments/store/referral-payment.action';
 import {initState, ReferralPaymentState} from '@app/payment/referral-payments/store/referral-payment.state';
@@ -44,8 +42,8 @@ const reducer = createReducer(
     on(findReferralPaymentRecipientsSuccessAction, (state, {recipients}) => {
         return {...state, referralPaymentRecipients: recipients};
     }),
-    on(findReferralPaymentRecipientTransactionsSuccessAction, (state, {transactions}) => {
-        return {...state, referralPaymentRecipientTransactions: transactions};
+    on(findReferralPaymentTransactionsSuccessAction, (state, {transactions}) => {
+        return {...state, referralPaymentTransactions: transactions};
     }),
 );
 

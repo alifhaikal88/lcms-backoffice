@@ -1,7 +1,7 @@
 import {MetaObject} from "@app/shared/models/meta-object.model";
 import {AccountCode} from "@app/shared/models/account-code.model";
 
-export interface ReferralPaymentRecipientTransaction extends MetaObject {
+export interface ReferralPaymentTransaction extends MetaObject {
     debit: number;
     credit: number;
     accountCode: AccountCode | null;
@@ -9,12 +9,12 @@ export interface ReferralPaymentRecipientTransaction extends MetaObject {
 }
 
 export interface ReferralPaymentRecipientTransactionResult {
-    data: ReferralPaymentRecipientTransaction[];
+    data: ReferralPaymentTransaction[];
     totalSize: number;
     page: number;
 }
 
-export const initReferralPaymentRecipientTransaction: ReferralPaymentRecipientTransaction = {
+export const initReferralPaymentRecipientTransaction: ReferralPaymentTransaction = {
     accountCode: undefined,
     createdDate: undefined,
     credit: 0,
@@ -25,7 +25,7 @@ export const initReferralPaymentRecipientTransaction: ReferralPaymentRecipientTr
     modifiedDate: undefined, postedDate: undefined
 };
 
-export const initReferralPaymentRecipientTransactions: ReferralPaymentRecipientTransaction[] = [];
+export const initReferralPaymentRecipientTransactions: ReferralPaymentTransaction[] = [];
 
 export const initReferralPaymentRecipientTransactionResult: ReferralPaymentRecipientTransactionResult = {
     data: [], totalSize: 0, page: 0

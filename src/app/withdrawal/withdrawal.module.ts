@@ -522,6 +522,7 @@ import {
 import {
     DischargeCodeListPage
 } from "@app/withdrawal/discharge-codes/pages/discharge-code-list.page";
+import {DischargeCodeEffects} from "@app/withdrawal/discharge-codes/store/discharge-code.effect";
 
 @NgModule({
     imports: [
@@ -534,6 +535,7 @@ import {
             EosCodeEffects,
             EscalationCodeEffects,
             UniversityCodeEffects,
+            DischargeCodeEffects,
             WithdrawalConfigurationEffects,
             WithdrawalChecklistEffects,
             WithdrawalEscalationConfigurationEffects,

@@ -12,16 +12,22 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
     addReferralPaymentRecipientAction,
+    addReferralPaymentRecipientEntryAction,
+    addReferralPaymentTransactionAction,
     deleteReferralPaymentRecipientAction,
+    deleteReferralPaymentRecipientEntryAction,
+    deleteReferralPaymentTransactionAction,
     updateReferralPaymentAction,
-    updateReferralPaymentRecipientAction
+    updateReferralPaymentRecipientAction,
+    updateReferralPaymentTransactionAction
 } from '@app/payment/referral-payments/store/referral-payment.action';
 import {ReferralPaymentRecipient} from '@app/shared/models/referral-payment-recipient.model';
 import {
     selectReferralPaymentRecipients,
     selectReferralPaymentTransactions
 } from "@app/payment/referral-payments/store/referral-payment.selector";
-import {ReferralPaymentRecipientTransaction} from "@app/shared/models/referral-payment-recipient-transaction.model";
+import {ReferralPaymentTransaction} from "@app/shared/models/referral-payment-transaction.model";
+import {ReferralPaymentRecipientEntry} from "@app/shared/models/referral-payment-recipient-entry.model";
 
 @UntilDestroy()
 @Component({
@@ -35,13 +41,16 @@ export class ReferralPaymentPage implements OnInit, OnDestroy, AfterViewInit {
     referralPayment$!: Observable<ReferralPayment>;
     referralPayment: ReferralPayment | null;
     referralPaymentRecipients$!: Observable<ReferralPaymentRecipient[]>;
-    referralPaymentTransactions$!: Observable<ReferralPaymentRecipientTransaction[]>;
+    referralPaymentTransactions$!: Observable<ReferralPaymentTransaction[]>;
     displayEditorDialog = false;
     displayRecipientEditorDialog = false;
+    displayRecipientEntryEditorDialog = false;
+    displayTransactionEditorDialog = false;
     displayAboutDialog = false;
     displayRemoveDialog = false;
     displayQueryDialog = false;
     selectedRecipient: ReferralPaymentRecipient | null = null;
+    selectedTransaction: ReferralPaymentTransaction | null = null;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
     states: any[] = [];
@@ -138,7 +147,10 @@ export class ReferralPaymentPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
     onUpdateRecipient(recipient: ReferralPaymentRecipient): void {
-        this.store.dispatch(updateReferralPaymentRecipientAction({payment: this.referralPayment, recipient: recipient}));
+        this.store.dispatch(updateReferralPaymentRecipientAction({
+            payment: this.referralPayment,
+            recipient: recipient
+        }));
     }
 
     onDeleteRecipient(recipient: ReferralPaymentRecipient): void {
@@ -151,6 +163,90 @@ export class ReferralPaymentPage implements OnInit, OnDestroy, AfterViewInit {
                     recipient: recipient
                 }));
                 this.hideRecipientEditor();
+            }
+        });
+    }
+
+    addRecipientEntry(recipient: ReferralPaymentRecipient) {
+        this.selectedRecipient = recipient;
+        this.showRecipientEntryEditor();
+    }
+
+    showRecipientEntryEditor(): void {
+        this.displayRecipientEntryEditorDialog = true;
+    }
+
+    hideRecipientEntryEditor(): void {
+        this.displayRecipientEntryEditorDialog = false;
+    }
+
+    onAddRecipientEntry(entry: ReferralPaymentRecipientEntry): void {
+        console.log(entry);
+        this.store.dispatch(addReferralPaymentRecipientEntryAction({
+            payment: this.referralPayment,
+            recipient: this.selectedRecipient,
+            entry: entry
+        }));
+    }
+
+    onDeleteRecipientEntry(entry: ReferralPaymentRecipientEntry): void {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Delete recipientEntry',
+            accept: () => {
+                this.store.dispatch(deleteReferralPaymentRecipientEntryAction({
+                    payment: this.referralPayment,
+                    recipient: this.selectedRecipient,
+                    entry: entry
+                }));
+                this.hideRecipientEntryEditor();
+            }
+        });
+    }
+
+
+    addTransaction() {
+        this.selectedTransaction = null;
+        this.showTransactionEditor();
+    }
+
+    editTransaction(transaction: ReferralPaymentTransaction) {
+        this.selectedTransaction = transaction;
+        this.showTransactionEditor();
+    }
+
+    showTransactionEditor(): void {
+        this.displayTransactionEditorDialog = true;
+    }
+
+    hideTransactionEditor(): void {
+        this.displayTransactionEditorDialog = false;
+    }
+
+    onAddTransaction(transaction: ReferralPaymentTransaction): void {
+        this.store.dispatch(addReferralPaymentTransactionAction({
+            payment: this.referralPayment,
+            transaction: transaction
+        }));
+    }
+
+    onUpdateTransaction(transaction: ReferralPaymentTransaction): void {
+        this.store.dispatch(updateReferralPaymentTransactionAction({
+            payment: this.referralPayment,
+            transaction: transaction
+        }));
+    }
+
+    onDeleteTransaction(transaction: ReferralPaymentTransaction): void {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Delete transaction',
+            accept: () => {
+                this.store.dispatch(deleteReferralPaymentTransactionAction({
+                    payment: this.referralPayment,
+                    transaction: transaction
+                }));
+                this.hideTransactionEditor();
             }
         });
     }
