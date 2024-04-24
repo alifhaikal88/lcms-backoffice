@@ -31,7 +31,7 @@
                         <th class="col-1 text-center">Start</th>
                         <th class="col-1 text-center">End</th>
                         <th class="col-2 text-center">Account</th>
-                        <th class="col-1 text-center">Limit</th>
+                        <th class="col-1 text-center">Entitlement</th>
                         <th class="col-1 text-right">Account Age</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
@@ -54,7 +54,7 @@
                             {{ rowData?.accountCode.code }} - {{rowData?.accountCode.description}}
                         </td>
                         <td class="text-right">
-                            {{ rowData?.limitAmount | number:'1.2-2'}}
+                            {{ rowData?.entitledAmount | number:'1.2-2'}}
                         </td>
                         <td class="text-right">
                             {{ rowData?.accountAge | number:'1.0-2'}}

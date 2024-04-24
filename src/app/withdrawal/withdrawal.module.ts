@@ -517,11 +517,11 @@ import {
 } from "@app/withdrawal/disability-withdrawals/components/disability-withdrawal-editor.dialog";
 import {HajjWithdrawalReportPage} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-report.page";
 import {
-    RetirementRegulationEditorDialog
-} from "@app/withdrawal/retirement-regulations/components/retirement-regulation-editor.dialog";
+    DischargeCodeEditorDialog
+} from "@app/withdrawal/discharge-codes/components/discharge-code-editor.dialog";
 import {
-    RetirementRegulationListPage
-} from "@app/withdrawal/retirement-regulations/pages/retirement-regulation-list.page";
+    DischargeCodeListPage
+} from "@app/withdrawal/discharge-codes/pages/discharge-code-list.page";
 
 @NgModule({
     imports: [
@@ -575,9 +575,9 @@ import {
         // eligibility code
         EligibilityCodeEditorDialog,
         EligibilityCodeListPage,
-        // retirement regulation
-        RetirementRegulationEditorDialog,
-        RetirementRegulationListPage,
+        // discharge code
+        DischargeCodeEditorDialog,
+        DischargeCodeListPage,
         // eos code
         EosCodeAutocomplete,
         EosCodeEditorDialog,

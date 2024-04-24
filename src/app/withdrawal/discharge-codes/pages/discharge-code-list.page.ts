@@ -6,21 +6,21 @@ import {Router} from '@angular/router';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 import {
-    findPagedRetirementRegulationsAction, removeRetirementRegulationAction,
-    saveRetirementRegulationAction, updateRetirementRegulationAction
-} from "@app/withdrawal/retirement-regulations/store/retirement-regulation.action";
-import {RetirementRegulation, RetirementRegulationResult} from "@app/shared/models/retirement-regulation.model";
+    findPagedDischargeCodesAction, removeDischargeCodeAction,
+    saveDischargeCodeAction, updateDischargeCodeAction
+} from "@app/withdrawal/discharge-codes/store/discharge-code.action";
+import {DischargeCode, DischargeCodeResult} from "@app/shared/models/discharge-code.model";
 import {
-    selectRetirementRegulationResult
-} from "@app/withdrawal/retirement-regulations/store/retirement-regulation.selector";
+    selectDischargeCodeResult
+} from "@app/withdrawal/discharge-codes/store/discharge-code.selector";
 
 @Component({
-    selector: 'lcms-retirement-regulation-list-page',
-    templateUrl: './retirement-regulation-list.page.html'
+    selector: 'lcms-discharge-code-list-page',
+    templateUrl: './discharge-code-list.page.html'
 })
-export class RetirementRegulationListPage implements OnInit {
-    retirementRegulations$: Observable<RetirementRegulationResult>;
-    selected: RetirementRegulation | null = null;
+export class DischargeCodeListPage implements OnInit {
+    dischargeCodes$: Observable<DischargeCodeResult>;
+    selected: DischargeCode | null = null;
     display: boolean = false;
     searchForm: FormGroup;
 
@@ -29,7 +29,7 @@ export class RetirementRegulationListPage implements OnInit {
         private fb: FormBuilder,
         private confirmationService: ConfirmationService,
         private router: Router) {
-        this.retirementRegulations$ = this.store.pipe(select(selectRetirementRegulationResult));
+        this.dischargeCodes$ = this.store.pipe(select(selectDischargeCodeResult));
 
         this.searchForm = this.fb.group({
             filter: [''],
@@ -40,19 +40,19 @@ export class RetirementRegulationListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedRetirementRegulationsAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedDischargeCodesAction({filter: this.searchForm.controls['filter'].value, page: 1}));
     }
 
     reset() {
-        this.store.dispatch(findPagedRetirementRegulationsAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedDischargeCodesAction({filter: '', page: 1}));
         this.searchForm.controls['filter'].setValue('');
     }
 
-    loadretirementRegulations($event: any) {
+    loaddischargeCodes($event: any) {
         const limit = LIMIT;
         const offset = +$event.first;
         const computedPage = (offset / limit) + 1;
-        this.store.dispatch(findPagedRetirementRegulationsAction({
+        this.store.dispatch(findPagedDischargeCodesAction({
             filter: this.searchForm.controls['filter'].value,
             page: computedPage,
         }));
@@ -71,42 +71,42 @@ export class RetirementRegulationListPage implements OnInit {
         this.show();
     }
 
-    update(retirementRegulation: RetirementRegulation) {
-        this.selected = retirementRegulation;
+    update(dischargeCode: DischargeCode) {
+        this.selected = dischargeCode;
         this.show();
     }
 
-    onSave(retirementRegulation: RetirementRegulation): void {
+    onSave(dischargeCode: DischargeCode): void {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
             header: 'Save Eligibility Code',
             accept: () => {
-                this.store.dispatch(saveRetirementRegulationAction(retirementRegulation));
+                this.store.dispatch(saveDischargeCodeAction(dischargeCode));
             }
         });
     }
 
-    onUpdate(retirementRegulation: RetirementRegulation): void {
+    onUpdate(dischargeCode: DischargeCode): void {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
             header: 'Update Eligibility Code',
             accept: () => {
-                this.store.dispatch(updateRetirementRegulationAction(retirementRegulation));
+                this.store.dispatch(updateDischargeCodeAction(dischargeCode));
             }
         });
     }
 
-    onDelete(retirementRegulation: RetirementRegulation): void {
+    onDelete(dischargeCode: DischargeCode): void {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
             header: 'Delete Eligibility Code',
             accept: () => {
-                this.store.dispatch(removeRetirementRegulationAction(retirementRegulation));
+                this.store.dispatch(removeDischargeCodeAction(dischargeCode));
             }
         });
     }
 
-    view(retirementRegulation: RetirementRegulation) {
-        this.router.navigate(['/withdrawal/retirement-regulation', retirementRegulation.code]);
+    view(dischargeCode: DischargeCode) {
+        this.router.navigate(['/withdrawal/discharge-code', dischargeCode.code]);
     }
 }

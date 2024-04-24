@@ -31,12 +31,12 @@
         <div class="p-card px-3 py-3">
             <p-table #dt
                      dataKey="id"
-                     [value]="(retirementRegulations$|async)?.data || []"
-                     [totalRecords]="(retirementRegulations$|async)?.totalSize || 0"
+                     [value]="(dischargeCodes$|async)?.data || []"
+                     [totalRecords]="(dischargeCodes$|async)?.totalSize || 0"
                      [paginator]="true"
                      [rows]="10"
                      [lazy]="true"
-                     (onLazyLoad)="loadretirementRegulations($event)"
+                     (onLazyLoad)="loaddischargeCodes($event)"
                      [globalFilterFields]="['code', 'description']"
                      [rowHover]="true"
                      [showCurrentPageReport]="true"
@@ -83,7 +83,7 @@
                 <ng-template pTemplate="summary">
                     <div class="p-d-flex p-ai-center p-jc-between">
                         In total there are
-                        {{ (retirementRegulations$|async)?.totalSize }}
+                        {{ (dischargeCodes$|async)?.totalSize }}
                         eligibility codes.
                     </div>
                 </ng-template>
@@ -97,13 +97,13 @@
     </div>
 </div>
 
-<lcms-retirement-regulation-editor-dialog
+<lcms-discharge-code-editor-dialog
     (onAdd)="onSave($event)"
     (onClose)="hide()"
     (onUpdate)="onUpdate($event)"
-    [retirementRegulation]="selected"
+    [dischargeCode]="selected"
     [showDialog]="display">
-</lcms-retirement-regulation-editor-dialog>
+</lcms-discharge-code-editor-dialog>
 
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
 <p-toast></p-toast>

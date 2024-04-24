@@ -354,9 +354,9 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         routerLink: ['/withdrawal/eligibility-codes']
                     },
                     {
-                        label: 'Retirement Regulations',
+                        label: 'Discharge Codes',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/withdrawal/retirement-regulations']
+                        routerLink: ['/withdrawal/discharge-codes']
                     },
                 ]
             },

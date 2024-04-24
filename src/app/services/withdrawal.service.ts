@@ -138,7 +138,7 @@ import {PaymentMethod} from "@app/shared/models/payment-method.enum";
 import {VoucherType} from "@app/shared/models/voucher-type.enum";
 import {Voucher} from "@app/shared/models/voucher.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
-import {RetirementRegulation, RetirementRegulationResult} from "@app/shared/models/retirement-regulation.model";
+import {DischargeCode, DischargeCodeResult} from "@app/shared/models/discharge-code.model";
 
 @Injectable()
 export class WithdrawalService {
@@ -191,38 +191,38 @@ export class WithdrawalService {
     // ELIGIBILITY CODE
     // ============================================================================================
 
-    findPagedRetirementRegulations(filter: string, page: number): Observable<RetirementRegulationResult> {
-        const url = `${this.ENDPOINT_API}/retirement-regulations?filter=${filter}&page=${page}`;
-        return this.http.get<RetirementRegulationResult>(url);
+    findPagedDischargeCodes(filter: string, page: number): Observable<DischargeCodeResult> {
+        const url = `${this.ENDPOINT_API}/discharge-codes?filter=${filter}&page=${page}`;
+        return this.http.get<DischargeCodeResult>(url);
     }
 
-    findRetirementRegulationById(id: number): Observable<RetirementRegulation> {
-        const url = `${this.ENDPOINT_API}/retirement-regulations/${id}`;
-        return this.http.get<RetirementRegulation>(url);
+    findDischargeCodeById(id: number): Observable<DischargeCode> {
+        const url = `${this.ENDPOINT_API}/discharge-codes/${id}`;
+        return this.http.get<DischargeCode>(url);
     }
 
-    findRetirementRegulationByCode(code: string): Observable<RetirementRegulation> {
-        const url = `${this.ENDPOINT_API}/retirement-regulations/${code}`;
-        return this.http.get<RetirementRegulation>(url);
+    findDischargeCodeByCode(code: string): Observable<DischargeCode> {
+        const url = `${this.ENDPOINT_API}/discharge-codes/${code}`;
+        return this.http.get<DischargeCode>(url);
     }
 
-    lookupRetirementRegulations(filter: string): Observable<RetirementRegulation[]> {
-        const url = `${this.ENDPOINT_API}/retirement-regulations/lookup?filter=${filter}`;
-        return this.http.get<RetirementRegulation[]>(url);
+    lookupDischargeCodes(filter: string): Observable<DischargeCode[]> {
+        const url = `${this.ENDPOINT_API}/discharge-codes/lookup?filter=${filter}`;
+        return this.http.get<DischargeCode[]>(url);
     }
 
-    saveRetirementRegulation(retirementRegulation: RetirementRegulation): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/retirement-regulations`;
-        return this.http.post<ApplicationSuccess>(url, retirementRegulation);
+    saveDischargeCode(DischargeCode: DischargeCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/discharge-codes`;
+        return this.http.post<ApplicationSuccess>(url, DischargeCode);
     }
 
-    updateRetirementRegulation(retirementRegulation: RetirementRegulation): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/retirement-regulations/${retirementRegulation.id}`;
-        return this.http.put<ApplicationSuccess>(url, retirementRegulation);
+    updateDischargeCode(DischargeCode: DischargeCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/discharge-codes/${DischargeCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, DischargeCode);
     }
 
-    removeRetirementRegulation(retirementRegulation: RetirementRegulation): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/retirement-regulations/${retirementRegulation.id}`;
+    removeDischargeCode(DischargeCode: DischargeCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/discharge-codes/${DischargeCode.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 

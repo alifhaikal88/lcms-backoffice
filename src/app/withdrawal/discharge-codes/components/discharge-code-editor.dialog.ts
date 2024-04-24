@@ -1,22 +1,22 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
-import {RetirementRegulation} from "@app/shared/models/retirement-regulation.model";
+import {DischargeCode} from "@app/shared/models/discharge-code.model";
 
 @Component({
-    selector: 'lcms-retirement-regulation-editor-dialog',
-    templateUrl: './retirement-regulation-editor.dialog.html'
+    selector: 'lcms-discharge-code-editor-dialog',
+    templateUrl: './discharge-code-editor.dialog.html'
 })
 
-export class RetirementRegulationEditorDialog implements OnInit, OnDestroy {
+export class DischargeCodeEditorDialog implements OnInit, OnDestroy {
 
     editorForm: FormGroup;
     isEdit: boolean = false;
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
-    @Input() retirementRegulation: RetirementRegulation | null = null;
-    @Output() onAdd: EventEmitter<RetirementRegulation> = new EventEmitter<RetirementRegulation>();
-    @Output() onUpdate: EventEmitter<RetirementRegulation> = new EventEmitter<RetirementRegulation>();
+    @Input() dischargeCode: DischargeCode | null = null;
+    @Output() onAdd: EventEmitter<DischargeCode> = new EventEmitter<DischargeCode>();
+    @Output() onUpdate: EventEmitter<DischargeCode> = new EventEmitter<DischargeCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
@@ -29,17 +29,17 @@ export class RetirementRegulationEditorDialog implements OnInit, OnDestroy {
     ngOnInit() {
     }
 
-    updateretirementRegulation() {
-        const value: RetirementRegulation = {
-            ...this.retirementRegulation,
+    updatedischargeCode() {
+        const value: DischargeCode = {
+            ...this.dischargeCode,
             ...this.editorForm.value
         };
         this.onUpdate.emit(value);
         this.hide();
     }
 
-    addretirementRegulation() {
-        const tag: RetirementRegulation = {
+    adddischargeCode() {
+        const tag: DischargeCode = {
             ...this.editorForm.value
         };
         this.onAdd.emit(tag);
@@ -47,9 +47,9 @@ export class RetirementRegulationEditorDialog implements OnInit, OnDestroy {
     }
 
     show() {
-        this.isEdit = this.retirementRegulation != null;
+        this.isEdit = this.dischargeCode != null;
         if (this.isEdit) {
-            this.editorForm.patchValue({retirementRegulation: this.retirementRegulation}); // todo
+            this.editorForm.patchValue({dischargeCode: this.dischargeCode}); // todo
         }
     }
 
