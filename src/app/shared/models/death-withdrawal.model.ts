@@ -2,11 +2,11 @@ import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Task} from '@app/shared/models/task.model';
 import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
-import {UniversityCode} from "@app/shared/models/university-code.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
+import {DischargeCode} from "@app/shared/models/discharge-code.model";
 
 export interface DeathWithdrawal extends Withdrawal {
-    universityCode: UniversityCode | null;
+    dischargeCode: DischargeCode | null;
 }
 
 export interface DeathWithdrawalResult {
@@ -37,7 +37,7 @@ export interface DeathWithdrawalRecordSummaryResult {
 
 export interface DeathWithdrawalTaskSummary extends Task {
     document: DeathWithdrawal;
-    universityCode: UniversityCode;
+    dischargeCode: DischargeCode;
 }
 
 export interface DeathWithdrawalTaskSummaryResult {
@@ -70,7 +70,7 @@ export const initDeathWithdrawal: DeathWithdrawal = {
     withdrawalSource: undefined,
     withdrawalStatus: undefined,
     withdrawalType: undefined,
-    universityCode: undefined,
+    dischargeCode: undefined,
     uuid: "",
     description: "",
     referenceNo: "",
@@ -83,7 +83,7 @@ export const initDeathWithdrawal: DeathWithdrawal = {
 export const initDeathWithdrawals: DeathWithdrawal[] = [];
 
 export const initDeathWithdrawalTaskSummary: DeathWithdrawalTaskSummary = {
-    universityCode: undefined,
+    dischargeCode: undefined,
     uuid: "",
     candidate: "",
     createdDate: undefined,

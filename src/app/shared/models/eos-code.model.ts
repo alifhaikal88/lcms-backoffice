@@ -6,6 +6,7 @@ export interface EosCode extends MetaObject {
     employeeContribution: boolean;
     employerContribution: boolean;
     dndBenefit: boolean;
+
 }
 
 export interface EosCodeResult {
