@@ -1,6 +1,6 @@
 import {createAction, props} from '@ngrx/store';
 import {ApplicationError} from '@app/shared/models/application-error.model';
-import {ContributorAccount, ContributorAccountResult} from '@app/shared/models/contributor-account.model';
+import {ContributorAccount} from '@app/shared/models/contributor-account.model';
 import {Contributor, ContributorResult} from "@app/shared/models/contributor.model";
 import {ContributionRevisionTracker} from "@app/shared/models/contribution-revision-tracker.model";
 
@@ -17,24 +17,21 @@ export const FIND_CONTRIBUTOR_BY_UUID_ERROR = '[Registry] Find Contributor By Uu
 
 
 // contributor account
-export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS = '[Registry] Find Paged Contributor Accounts';
-export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[Registry] Find Paged Contributor Accounts Success';
-export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS_ERROR = '[Registry] Find Paged Contributor Accounts Error';
+export const FIND_CONTRIBUTOR_ACCOUNTS = '[Registry] Find Paged Contributor Accounts';
+export const FIND_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[Registry] Find Paged Contributor Accounts Success';
+export const FIND_CONTRIBUTOR_ACCOUNTS_ERROR = '[Registry] Find Paged Contributor Accounts Error';
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID = '[Registry] Find Contributor Account By Code';
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_SUCCESS = '[Registry] Find Contributor Account By Code Success';
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_ERROR = '[Registry] Find Contributor Account By Code Error';
 
 // tracker
-export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_REVISION_NO = '[ContributionRevision]Lookup ContributionRevision Tracker';
-export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_REVISION_NO_SUCCESS = '[ContributionRevision]Lookup ContributionRevision Tracker Success';
-export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_REVISION_NO_ERROR = '[ContributionRevision]Lookup ContributionRevision Tracker Error';
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_REVISION_NO = '[Registry]Lookup ContributionRevision Tracker';
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_REVISION_NO_SUCCESS = '[Registry]Lookup ContributionRevision Tracker Success';
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_REVISION_NO_ERROR = '[Registry]Lookup ContributionRevision Tracker Error';
 
-export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID = '[ContributionRevision]Lookup ContributionRevision Trackers bY military id';
-export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID_SUCCESS = '[ContributionRevision]Lookup ContributionRevision Trackers bY military idSuccess';
-export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID_ERROR = '[ContributionRevision]Lookup ContributionRevision Trackers  bY military idError';
-
-
-
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID = '[Registry]Lookup ContributionRevision Trackers bY military id';
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID_SUCCESS = '[Registry]Lookup ContributionRevision Trackers bY military idSuccess';
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID_ERROR = '[Registry]Lookup ContributionRevision Trackers  bY military idError';
 
 
 // contributor
@@ -78,16 +75,16 @@ export const findContributorByUuidErrorAction = createAction(
 
 // contributor account
 
-export const findPagedContributorAccountsAction = createAction(
-    FIND_PAGED_CONTRIBUTOR_ACCOUNTS,
+export const findContributorAccountsAction = createAction(
+    FIND_CONTRIBUTOR_ACCOUNTS,
     props<Contributor>());
 
-export const findPagedContributorAccountsSuccessAction = createAction(
-    FIND_PAGED_CONTRIBUTOR_ACCOUNTS_SUCCESS,
-    props<ContributorAccountResult>());
+export const findContributorAccountsSuccessAction = createAction(
+    FIND_CONTRIBUTOR_ACCOUNTS_SUCCESS,
+    props<{ accounts: ContributorAccount[] }>());
 
-export const findPagedContributorAccountsErrorAction = createAction(
-    FIND_PAGED_CONTRIBUTOR_ACCOUNTS_ERROR,
+export const findContributorAccountsErrorAction = createAction(
+    FIND_CONTRIBUTOR_ACCOUNTS_ERROR,
     props<ApplicationError>());
 
 export const findContributorAccountByUuidAction = createAction(

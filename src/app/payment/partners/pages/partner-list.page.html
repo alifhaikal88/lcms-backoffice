@@ -13,7 +13,6 @@
             </p-toolbar>
 
             <p-table
-                #dt
                 dataKey="id"
                 [value]="(partners$|async)?.data || []"
                 [totalRecords]="(partners$|async)?.totalSize || 0"
@@ -51,10 +50,10 @@
                             {{ rowData?.identityNo}}
                         </td>
                         <td class="text-left">
-                            {{ rowData?.identityNo}}
+                            {{ rowData?.name}}
                         </td>
                         <td class="text-left">
-                            {{ rowData?.name }}
+                            {{ rowData?.paymentMethod }}
                         </td>
                         <td class="text-left">
                             {{ rowData?.email }}

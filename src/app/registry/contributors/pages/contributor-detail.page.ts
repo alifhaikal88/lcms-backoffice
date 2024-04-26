@@ -9,12 +9,12 @@ import {
     selectContributions,
     selectContributor,
     selectContributorAccounts,
-    selectContributorAudits,
+    selectContributorAudits, selectContributorBeneficiaries,
 } from '@app/registry/contributors/store/contributor.selector';
 import {
     findContributionsAction,
     findContributorAccountsAction,
-    findContributorAuditsAction,
+    findContributorAuditsAction, findContributorBeneficiariesAction,
     findContributorByUuidAction,
     updateContributorAction
 } from '@app/registry/contributors/store/contributor.action';
@@ -24,6 +24,7 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {Contribution} from "@app/shared/models/contribution.model";
 import {ContributorAudit} from "@app/shared/models/contributor-audit.model";
+import {ContributorBeneficiary} from "@app/shared/models/contributor-beneficiary.model";
 
 @UntilDestroy()
 @Component({
@@ -34,6 +35,7 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
     contributor$: Observable<Contributor>;
     contributor!: Contributor;
     contributorAccounts$: Observable<ContributorAccount[]>;
+    contributorBeneficiaries$: Observable<ContributorBeneficiary[]>;
     contributorAudits$: Observable<ContributorAudit[]>;
     contributions$: Observable<Contribution[]>;
     editorForm: FormGroup;
@@ -48,12 +50,9 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
         private confirmationService: ConfirmationService) {
         this.contributor$ = this.store.pipe(select(selectContributor));
         this.contributorAccounts$ = this.store.pipe(select(selectContributorAccounts));
+        this.contributorBeneficiaries$ = this.store.pipe(select(selectContributorBeneficiaries));
         this.contributorAudits$ = this.store.pipe(select(selectContributorAudits));
         this.contributions$ = this.store.pipe(select(selectContributions));
-
-        this.editorForm = this.fb.group({
-            voucherNo: [null, Validators.required],
-        });
     }
 
     ngOnInit(): void {
@@ -69,10 +68,12 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
 
         this.contributor$.pipe(
             untilDestroyed(this),
-            filter(contributor => contributor.uuid != null))
+            filter(contributor => contributor.id != null && contributor.id != 0))
             .subscribe(contributor => {
+                console.log(contributor);
                 this.contributor = contributor;
                 this.store.dispatch(findContributorAccountsAction(contributor));
+                this.store.dispatch(findContributorBeneficiariesAction(contributor));
                 this.store.dispatch(findContributorAuditsAction(contributor));
                 this.store.dispatch(findContributionsAction(contributor));
 

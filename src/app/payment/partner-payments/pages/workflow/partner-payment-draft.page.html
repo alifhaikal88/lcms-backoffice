@@ -92,12 +92,15 @@
             </p-tabPanel>
             <p-tabPanel header="SPBL Journal">
                 <p-table
-                    #dt
                     [value]="(partnerPaymentTransactions$|async) || []"
                     dataKey="id">
                     <ng-template pTemplate="caption">
                         <div class="flex align-items-center justify-content-between">
                             <h5>Journal Entries</h5>
+                            <button (click)="addTransaction()"
+                                    icon="pi pi-plus"
+                                    label="Add"
+                                    pButton pRipple></button>
                         </div>
                     </ng-template>
                     <ng-template pTemplate="header">
@@ -161,3 +164,13 @@
     [partnerPayment]="partnerPayment"
     (update)="onUpdate($event)">
 </lcms-partner-payment-editor-dialog>
+
+<lcms-partner-payment-transaction-editor-dialog
+    (onAdd)="onAddTransaction($event)"
+    (onUpdate)="onUpdateTransaction($event)"
+    (onDelete)="onDeleteTransaction($event)"
+    (hideDialog)="hideTransactionEditor()"
+    [partnerPayment]="partnerPaymentTask.document"
+    [partnerPaymentTransaction]="selectedTransaction"
+    [showDialog]="displayTransactionEditorDialog">
+</lcms-partner-payment-transaction-editor-dialog>

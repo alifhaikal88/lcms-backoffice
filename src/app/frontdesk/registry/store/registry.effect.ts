@@ -9,23 +9,22 @@ import {
     findContributorAccountByUuidAction,
     findContributorAccountByUuidErrorAction,
     findContributorAccountByUuidSuccessAction,
+    findContributorAccountsAction,
+    findContributorAccountsErrorAction,
+    findContributorAccountsSuccessAction,
     findContributorByUuidAction,
     findContributorByUuidErrorAction,
     findContributorByUuidSuccessAction,
     findPagedContributorsAction,
     findPagedContributorsErrorAction,
     findPagedContributorsSuccessAction,
-    lookupContributionRevisionTrackerByRevisionNoAction, lookupContributionRevisionTrackerByRevisionNoErrorAction,
+    lookupContributionRevisionTrackerByRevisionNoAction,
+    lookupContributionRevisionTrackerByRevisionNoErrorAction,
     lookupContributionRevisionTrackerByRevisionNoSuccessAction,
     lookupContributionRevisionTrackersByMilitaryIdAction,
     lookupContributionRevisionTrackersByMilitaryIdErrorAction,
     lookupContributionRevisionTrackersByMilitaryIdSuccessAction
 } from "@app/frontdesk/registry/store/registry.action";
-import {
-    findContributorAccountsAction,
-    findContributorAccountsErrorAction,
-    findContributorAccountsSuccessAction
-} from "@app/registry/contributors/store/contributor.action";
 import {toastErrorAction} from "@app/shared/store/toast.action";
 
 @Injectable()
@@ -70,8 +69,8 @@ export class RegistryEffects {
                 )
             )
         ));
-    // contributor account
 
+    // contributor account
     findContributorAccount$ = createEffect(() =>
         this.action$.pipe(
             ofType(findContributorAccountByUuidAction),

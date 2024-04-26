@@ -8,7 +8,7 @@ import {Race} from "@app/shared/models/race.enum";
 import {Marital} from "@app/shared/models/marital.enum";
 
 export interface Contributor extends MetaObject {
-    uuid: string;
+    uuid: string | null;
     name: string;
     militaryId: string;
     nricNo: string;
@@ -45,9 +45,13 @@ export interface ContributorResult {
 export const initContributors: Contributor[] = [];
 
 export const initContributor: Contributor = {
+    birthDate: undefined,
+    endServiceDate: undefined,
     marital: undefined,
-    race: undefined,
     militaryForce: undefined,
+    militaryId: "",
+    name: "",
+    nricNo: "",
     officialAddress1: "",
     officialAddress2: "",
     officialAddress3: "",
@@ -60,18 +64,9 @@ export const initContributor: Contributor = {
     personalEmail: "",
     personalMobile: "",
     personalPhone: "",
-    id: 0,
+    race: undefined,
+    startServiceDate: undefined,
     uuid: "",
-    name: "",
-    createdDate: undefined,
-    militaryId: "",
-    label: "",
-    metaState: undefined,
-    modifiedDate: undefined,
-    nricNo: "",
-    birthDate: null,
-    startServiceDate: null,
-    endServiceDate: null,
     militaryService: MilitaryService.TLDM,
     contributorStatus: ContributorStatus.INACTIVE,
     gender: Gender.MALE,

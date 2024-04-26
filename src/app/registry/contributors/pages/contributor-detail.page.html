@@ -178,7 +178,6 @@
             </p-tabPanel>
             <p-tabPanel header="Contributions">
                 <p-table
-                    #dt
                     [value]="(contributions$|async) || []"
                     dataKey="id">
                     <ng-template pTemplate="caption">
@@ -268,7 +267,70 @@
                 </p-table>
 
             </p-tabPanel>
-            <p-tabPanel header="Beneficiaries"></p-tabPanel>
+            <p-tabPanel header="Beneficiaries">
+                <p-table
+                    [value]="(contributorBeneficiaries$|async) || []"
+                    dataKey="id">
+                    <ng-template pTemplate="caption">
+                        <div class="flex align-items-center justify-content-between">
+                            <h5>Beneficiaries</h5>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th style="width: 3rem"></th>
+                            <th class="col-2">Id No</th>
+                            <th class="col-6 text-left">Name</th>
+                            <th class="col-2 text-left">Phone</th>
+                            <th class="col-2 text-center">Relation</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body" let-expanded="expanded">
+                        <tr>
+                            <td>
+                                <button type="button" pButton pRipple [pRowToggler]="rowData"
+                                        class="p-button-text p-button-rounded p-button-plain"
+                                        [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.nricNo }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.name }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.phone }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.relation }}
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="rowexpansion" let-rowData>
+                        <tr>
+                            <td colspan="6">
+                                <div class="formgrid grid">
+                                    <div class="field col-6">
+                                        <label class="text-gray-500">Address</label>
+                                        <p>{{ rowData?.address1 }}</p>
+                                        <p>{{ rowData?.address2 }}</p>
+                                        <p>{{ rowData?.address3 }}</p>
+                                        <p>{{ rowData?.postcode }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+
+            </p-tabPanel>
             <p-tabPanel header="Additional Infos">
                 <div class="formgrid grid">
                     <div class="field col-4">

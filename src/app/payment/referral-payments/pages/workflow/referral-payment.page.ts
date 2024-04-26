@@ -204,7 +204,6 @@ export class ReferralPaymentPage implements OnInit, OnDestroy, AfterViewInit {
         });
     }
 
-
     addTransaction() {
         this.selectedTransaction = null;
         this.showTransactionEditor();
