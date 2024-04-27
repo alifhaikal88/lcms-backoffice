@@ -17,6 +17,7 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {DeathWithdrawalBeneficiary} from "@app/shared/models/death-withdrawal-beneficiary.model";
 
 export const FIND_ASSIGNED_DEATH_WITHDRAWALS = '[DeathWithdrawal] Find Assigned DeathWithdrawals';
 export const FIND_ASSIGNED_DEATH_WITHDRAWALS_SUCCESS = '[DeathWithdrawal] Find Assigned DeathWithdrawals Success';
@@ -81,6 +82,20 @@ export const LOAD_DEATH_WITHDRAWAL = '[DeathWithdrawal] Load DeathWithdrawal';
 export const RESET_DEATH_WITHDRAWAL = '[DeathWithdrawal] Reset DeathWithdrawal';
 
 // related
+// beneficiares
+export const FIND_DEATH_WITHDRAWAL_BENEFICIARIES = '[DeathWithdrawal] Find Death   Withdrawal Beneficiaries';
+export const FIND_DEATH_WITHDRAWAL_BENEFICIARIES_SUCCESS = '[DeathWithdrawal] Find Death Withdrawal Beneficiaries By Id Success';
+export const FIND_DEATH_WITHDRAWAL_BENEFICIARIES_ERROR = '[DeathWithdrawal] Find Death Withdrawal Beneficiaries By Id Error';
+export const ADD_DEATH_WITHDRAWAL_BENEFICIARY = '[DeathWithdrawal] Add Death   Withdrawal Beneficiary';
+export const ADD_DEATH_WITHDRAWAL_BENEFICIARY_SUCCESS = '[DeathWithdrawal] Add Death Withdrawal Beneficiary By Id Success';
+export const ADD_DEATH_WITHDRAWAL_BENEFICIARY_ERROR = '[DeathWithdrawal] Add Death Withdrawal Beneficiary By Id Error';
+export const UPDATE_DEATH_WITHDRAWAL_BENEFICIARY = '[DeathWithdrawal] Update Death   Withdrawal Beneficiary';
+export const UPDATE_DEATH_WITHDRAWAL_BENEFICIARY_SUCCESS = '[DeathWithdrawal] Update Death Withdrawal Beneficiary By Id Success';
+export const UPDATE_DEATH_WITHDRAWAL_BENEFICIARY_ERROR = '[DeathWithdrawal] Update Death Withdrawal Beneficiary By Id Error';
+export const DELETE_DEATH_WITHDRAWAL_BENEFICIARY = '[DeathWithdrawal] Delete Death   Withdrawal Beneficiary';
+export const DELETE_DEATH_WITHDRAWAL_BENEFICIARY_SUCCESS = '[DeathWithdrawal] Delete Death Withdrawal Beneficiary By Id Success';
+export const DELETE_DEATH_WITHDRAWAL_BENEFICIARY_ERROR = '[DeathWithdrawal] Delete Death Withdrawal Beneficiary By Id Error';
+
 // transactions
 export const FIND_WITHDRAWAL_TRANSACTIONS = '[DeathWithdrawal] Find     Withdrawal Transaction';
 export const FIND_WITHDRAWAL_TRANSACTIONS_SUCCESS = '[DeathWithdrawal] Find Withdrawal Transaction By Id Success';
@@ -326,6 +341,53 @@ export const loadDeathWithdrawalAction = createAction(
 export const resetDeathWithdrawalAction = createAction(
     RESET_DEATH_WITHDRAWAL);
 
+
+//  beneficiary
+export const findDeathWithdrawalBeneficiariesAction = createAction(
+    FIND_DEATH_WITHDRAWAL_BENEFICIARIES,
+    props<DeathWithdrawal>());
+
+export const findDeathWithdrawalBeneficiariesSuccessAction = createAction(
+    FIND_DEATH_WITHDRAWAL_BENEFICIARIES_SUCCESS,
+    props<{ beneficiaries: DeathWithdrawalBeneficiary[] }>());
+
+export const findDeathWithdrawalBeneficiariesErrorAction = createAction(
+    FIND_DEATH_WITHDRAWAL_BENEFICIARIES_ERROR,
+    props<ApplicationError>());
+export const addDeathWithdrawalBeneficiaryAction = createAction(
+    ADD_DEATH_WITHDRAWAL_BENEFICIARY,
+    props<{ withdrawal: DeathWithdrawal, beneficiary: DeathWithdrawalBeneficiary }>());
+
+export const addDeathWithdrawalBeneficiarySuccessAction = createAction(
+    ADD_DEATH_WITHDRAWAL_BENEFICIARY_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const addDeathWithdrawalBeneficiaryErrorAction = createAction(
+    ADD_DEATH_WITHDRAWAL_BENEFICIARY_ERROR,
+    props<ApplicationError>());
+export const updateDeathWithdrawalBeneficiaryAction = createAction(
+    ADD_DEATH_WITHDRAWAL_BENEFICIARY,
+    props<{ withdrawal: DeathWithdrawal, beneficiary: DeathWithdrawalBeneficiary }>());
+
+export const updateDeathWithdrawalBeneficiarySuccessAction = createAction(
+    ADD_DEATH_WITHDRAWAL_BENEFICIARY_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const updateDeathWithdrawalBeneficiaryErrorAction = createAction(
+    ADD_DEATH_WITHDRAWAL_BENEFICIARY_ERROR,
+    props<ApplicationError>());
+
+export const deleteDeathWithdrawalBeneficiaryAction = createAction(
+    ADD_DEATH_WITHDRAWAL_BENEFICIARY,
+    props<{ withdrawal: DeathWithdrawal, beneficiary: DeathWithdrawalBeneficiary }>());
+
+export const deleteDeathWithdrawalBeneficiarySuccessAction = createAction(
+    ADD_DEATH_WITHDRAWAL_BENEFICIARY_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const deleteDeathWithdrawalBeneficiaryErrorAction = createAction(
+    ADD_DEATH_WITHDRAWAL_BENEFICIARY_ERROR,
+    props<ApplicationError>());
 
 //  transaction
 export const findWithdrawalTransactionsAction = createAction(

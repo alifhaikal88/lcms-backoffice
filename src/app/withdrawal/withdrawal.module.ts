@@ -523,6 +523,9 @@ import {
     DischargeCodeListPage
 } from "@app/withdrawal/discharge-codes/pages/discharge-code-list.page";
 import {DischargeCodeEffects} from "@app/withdrawal/discharge-codes/store/discharge-code.effect";
+import {
+    DeathWithdrawalBeneficiaryEditorDialog
+} from "@app/withdrawal/death-withdrawals/components/death-withdrawal-beneficiary-editor.dialog";
 
 @NgModule({
     imports: [
@@ -730,6 +733,7 @@ import {DischargeCodeEffects} from "@app/withdrawal/discharge-codes/store/discha
         VoluntaryWithdrawalWorkflowPage,
         VoluntaryWithdrawalEditorDialog,
         // death withdrawal
+        DeathWithdrawalBeneficiaryEditorDialog,
         DeathWithdrawalDocumentTable,
         DeathWithdrawalDocumentChecklistTable,
         DeathWithdrawalInboxPage,

@@ -4,6 +4,8 @@ import {
     countAssignedDeathWithdrawalSuccessAction,
     countPooledDeathWithdrawalSuccessAction,
     findAssignedDeathWithdrawalsSuccessAction,
+    findDeathWithdrawalBeneficiariesAction,
+    findDeathWithdrawalBeneficiariesSuccessAction,
     findDeathWithdrawalByReferenceNoSuccessAction,
     findDeathWithdrawalTaskByTaskIdSuccessAction,
     findPagedDeathWithdrawalsSuccessAction,
@@ -59,6 +61,9 @@ const reducer = createReducer(
     }),
     on(findWithdrawalTransactionsSuccessAction, (state, {transactions}) => {
         return {...state, deathWithdrawalTransactions: transactions};
+    }),
+    on(findDeathWithdrawalBeneficiariesSuccessAction, (state, {beneficiaries}) => {
+        return {...state, deathWithdrawalBeneficiaries: beneficiaries};
     }),
     on(findTodayWithdrawalBudgetSuccessAction, (state, result) => {
         return {...state, deathWithdrawalBudget: result};

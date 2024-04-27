@@ -120,15 +120,16 @@
                             </td>
                             <td class="text-center">
                                 <span [class]="'contributor-account-badge type-' + rowData?.accountType.toLowerCase()">
-                                    {{ rowData?.accountType}}
+                                    {{ rowData?.accountType }}
                                 </span>
                             </td>
                             <td class="text-center">
                                 {{ rowData?.rankCode?.description }}
                             </td>
                             <td class="text-center">
-                                <span [class]="'contributor-account-badge status-' + rowData?.accountStatus.toLowerCase()">
-                                    {{ rowData?.accountStatus}}
+                                <span
+                                    [class]="'contributor-account-badge status-' + rowData?.accountStatus.toLowerCase()">
+                                    {{ rowData?.accountStatus }}
                                 </span>
                             </td>
                             <td class="text-center">
@@ -293,7 +294,7 @@
                                         [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
                             </td>
                             <td class="text-left">
-                                {{ rowData?.nricNo }}
+                                {{ rowData?.identityNo }}
                             </td>
                             <td class="text-left">
                                 {{ rowData?.name }}

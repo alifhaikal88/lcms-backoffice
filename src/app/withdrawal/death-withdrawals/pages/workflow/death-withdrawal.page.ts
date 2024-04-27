@@ -10,16 +10,21 @@ import {DeathWithdrawal, DeathWithdrawalTaskSummary} from '@app/shared/models/de
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
-import {updateDeathWithdrawalAction} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
+import {
+    addDeathWithdrawalBeneficiaryAction, deleteDeathWithdrawalBeneficiaryAction,
+    updateDeathWithdrawalAction, updateDeathWithdrawalBeneficiaryAction
+} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
+    selectDeathWithdrawalBeneficiaries,
     selectDeathWithdrawalDocumentChecklists,
     selectDeathWithdrawalDocuments,
     selectDeathWithdrawalTransactions
 } from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {DeathWithdrawalBeneficiary} from "@app/shared/models/death-withdrawal-beneficiary.model";
 
 @UntilDestroy()
 @Component({
@@ -36,11 +41,14 @@ export class DeathWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     deathWithdrawalDocuments$: Observable<WithdrawalDocument[]>;
     deathWithdrawalDocumentChecklists$: Observable<WithdrawalDocumentChecklist[]>;
     deathWithdrawalTransactions$: Observable<WithdrawalTransaction[]>;
+    deathWithdrawalBeneficiaries$: Observable<DeathWithdrawalBeneficiary[]>;
     displayEditorDialog = false;
     displayEntryEditorDialog = false;
+    displayBeneficiaryEditorDialog = false;
     displayAboutDialog = false;
     displayRemoveDialog = false;
     displayQueryDialog = false;
+    selectedBeneficiary: DeathWithdrawalBeneficiary | null;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
     states: any[] = [];
@@ -53,6 +61,7 @@ export class DeathWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
                 public location: Location,
                 public router: Router) {
         this.deathWithdrawal = null;
+        this.deathWithdrawalBeneficiaries$ = this.store.pipe(select(selectDeathWithdrawalBeneficiaries));
         this.deathWithdrawalDocuments$ = this.store.pipe(select(selectDeathWithdrawalDocuments));
         this.deathWithdrawalDocumentChecklists$ = this.store.pipe(select(selectDeathWithdrawalDocumentChecklists));
         this.deathWithdrawalTransactions$ = this.store.pipe(select(selectDeathWithdrawalTransactions));
@@ -121,6 +130,54 @@ export class DeathWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     hideQueryDialog() {
         this.displayQueryDialog = false;
     }
+
+
+    addBeneficiary() {
+        this.selectedBeneficiary = null;
+        this.showBeneficiaryEditor();
+    }
+
+    editBeneficiary(beneficiary: DeathWithdrawalBeneficiary) {
+        this.selectedBeneficiary = beneficiary;
+        this.showBeneficiaryEditor();
+    }
+
+    showBeneficiaryEditor(): void {
+        this.displayBeneficiaryEditorDialog = true;
+    }
+
+    hideBeneficiaryEditor(): void {
+        this.displayBeneficiaryEditorDialog = false;
+    }
+
+    onAddBeneficiary(beneficiary: DeathWithdrawalBeneficiary): void {
+        this.store.dispatch(addDeathWithdrawalBeneficiaryAction({
+            withdrawal: this.deathWithdrawal,
+            beneficiary: beneficiary
+        }));
+    }
+
+    onUpdateBeneficiary(beneficiary: DeathWithdrawalBeneficiary): void {
+        this.store.dispatch(updateDeathWithdrawalBeneficiaryAction({
+            withdrawal: this.deathWithdrawal,
+            beneficiary: beneficiary
+        }));
+    }
+
+    onDeleteBeneficiary(beneficiary: DeathWithdrawalBeneficiary): void {
+        this.confirmationService.confirm({
+            message: 'Are you sure that you want to perform this action?',
+            header: 'Delete beneficiary',
+            accept: () => {
+                this.store.dispatch(deleteDeathWithdrawalBeneficiaryAction({
+                    withdrawal: this.deathWithdrawal,
+                    beneficiary
+                }));
+                this.hideBeneficiaryEditor();
+            }
+        });
+    }
+
 
     goBack() {
         this.location.back();

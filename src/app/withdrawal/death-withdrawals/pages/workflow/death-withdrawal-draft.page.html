@@ -29,7 +29,8 @@
                 <div class="field col-4">
                     <label class="text-gray-500">Military Id</label>
                     <p>
-                        <lcms-clipboard-copy [textToCopy]="deathWithdrawalTask.document.militaryId "></lcms-clipboard-copy>
+                        <lcms-clipboard-copy
+                            [textToCopy]="deathWithdrawalTask.document.militaryId "></lcms-clipboard-copy>
                     </p>
                 </div>
                 <div class="field col-4">
@@ -66,6 +67,60 @@
     <div class="col-9 flex">
         <div class="p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
             <p-tabView>
+                <p-tabPanel header="Beneficiaries">
+                    <p-table
+                        [value]="(deathWithdrawalBeneficiaries$|async) || []"
+                        dataKey="id">
+                        <ng-template pTemplate="caption">
+                            <div class="flex align-items-center justify-content-between">
+                                <h5>Beneficiaries</h5>
+                                <button (click)="addBeneficiary()"
+                                        icon="pi pi-plus"
+                                        label="Add"
+                                        pButton pRipple></button>
+                            </div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="col-2 text-left">IdNo</th>
+                                <th class="col-4 text-left">Name</th>
+                                <th class="col-2 text-center">Relation</th>
+                                <th class="col-2 text-center">Percent</th>
+                                <th class="col-1 text-center">Claimed</th>
+                                <th class="col-2 text-center">Action</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template let-rowData pTemplate="body">
+                            <tr>
+                                <td class="text-left">
+                                    {{ rowData?.identityNo }}
+                                </td>
+                                <td class="text-left">
+                                    {{ rowData?.name }}
+                                </td>
+                                <td class="text-center">
+                                    {{ rowData?.relation }}
+                                </td>
+                                <td class="text-center">
+                                    {{ rowData?.percentage }}
+                                </td>
+                                <td class="text-center">
+                                    <i *ngIf="rowData?.claimed" class="pi pi-check"></i>
+                                    <i *ngIf="!rowData?.claimed" class="pi pi-times"></i>
+                                </td>
+                                <td class="text-center">
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <div class="p-d-flex p-ai-center p-jc-between">
+                                No data.
+                            </div>
+                        </ng-template>
+                    </p-table>
+                </p-tabPanel>
                 <p-tabPanel header="Documents">
                     <lcms-death-withdrawal-document-table
                         [deathWithdrawal]="this.deathWithdrawal"
@@ -170,6 +225,7 @@
         </div>
     </div>
 </div>
+
 <div class="grid">
     <div class="col-12">
         <div class="flex justify-content-end py-3">
@@ -201,3 +257,13 @@
     [deathWithdrawal]="deathWithdrawal"
     (update)="onUpdate($event)">
 </lcms-death-withdrawal-editor-dialog>
+
+<lcms-death-withdrawal-beneficiary-editor-dialog
+    (onAdd)="onAddBeneficiary($event)"
+    (onUpdate)="onUpdateBeneficiary($event)"
+    (onDelete)="onDeleteBeneficiary($event)"
+    (hideDialog)="hideBeneficiaryEditor()"
+    [deathWithdrawal]="deathWithdrawalTask.document"
+    [deathWithdrawalBeneficiary]="selectedBeneficiary"
+    [showDialog]="displayBeneficiaryEditorDialog">
+</lcms-death-withdrawal-beneficiary-editor-dialog>

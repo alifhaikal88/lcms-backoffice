@@ -134,11 +134,9 @@ import {
 } from "@app/shared/models/death-withdrawal.model";
 import {DeathWithdrawalTaskStarter} from "@app/shared/models/death-withdrawal-task-starter.model";
 import {DisabilityWithdrawalTaskStarter} from "@app/shared/models/disability-withdrawal-task-starter.model";
-import {PaymentMethod} from "@app/shared/models/payment-method.enum";
-import {VoucherType} from "@app/shared/models/voucher-type.enum";
-import {Voucher} from "@app/shared/models/voucher.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
 import {DischargeCode, DischargeCodeResult} from "@app/shared/models/discharge-code.model";
+import {DeathWithdrawalBeneficiary} from "@app/shared/models/death-withdrawal-beneficiary.model";
 
 @Injectable()
 export class WithdrawalService {
@@ -1077,6 +1075,7 @@ export class WithdrawalService {
             queryComment: task.queryComment
         });
     }
+
     countDormantWithdrawalTask(): Observable<TaskCount> {
         const url = `${this.ENDPOINT_API}/dormant-withdrawals/task-count`;
         return this.http.get<TaskCount>(url);
@@ -1276,6 +1275,11 @@ export class WithdrawalService {
         return this.http.get<DeathWithdrawal>(url);
     }
 
+    findDeathWithdrawalByUuid(uuid: string): Observable<DeathWithdrawal> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/${uuid}`;
+        return this.http.get<DeathWithdrawal>(url);
+    }
+
     findAssignedDeathWithdrawals(filter: string, page: number): Observable<DeathWithdrawalTaskSummaryResult> {
         const url = `${this.ENDPOINT_API}/death-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
         return this.http.get<DeathWithdrawalTaskSummaryResult>(url);
@@ -1356,6 +1360,26 @@ export class WithdrawalService {
     countDeathWithdrawalTask(): Observable<TaskCount> {
         const url = `${this.ENDPOINT_API}/death-withdrawals/task-count`;
         return this.http.get<TaskCount>(url);
+    }
+
+    findDeathWithdrawalBeneficiaries(withdrawal: DeathWithdrawal): Observable<DeathWithdrawalBeneficiary[]> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/${withdrawal.uuid}/death-withdrawal-beneficiaries`;
+        return this.http.get<DeathWithdrawalBeneficiary[]>(url);
+    }
+
+    addDeathWithdrawalBeneficiary(withdrawal: DeathWithdrawal, beneficiary: DeathWithdrawalBeneficiary): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/${withdrawal.uuid}/death-withdrawal-beneficiaries`;
+        return this.http.post<ApplicationSuccess>(url, beneficiary);
+    }
+
+    updateDeathWithdrawalBeneficiary(withdrawal: DeathWithdrawal, beneficiary: DeathWithdrawalBeneficiary): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/${withdrawal.uuid}/death-withdrawal-beneficiaries/${beneficiary.id}`;
+        return this.http.put<ApplicationSuccess>(url, beneficiary);
+    }
+
+    deleteDeathWithdrawalBeneficiary(withdrawal: DeathWithdrawal, beneficiary: DeathWithdrawalBeneficiary): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/${withdrawal.uuid}/death-withdrawal-beneficiaries/${beneficiary.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
     }
 
 

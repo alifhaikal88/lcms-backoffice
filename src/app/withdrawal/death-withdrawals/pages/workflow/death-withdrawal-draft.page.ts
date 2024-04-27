@@ -5,7 +5,7 @@ import {select} from '@ngrx/store';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {DeathWithdrawalPage} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal.page";
 import {
-    completeDeathWithdrawalTaskAction,
+    completeDeathWithdrawalTaskAction, findDeathWithdrawalBeneficiariesAction,
     findTodayWithdrawalBudgetAction,
     findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentsAction,
@@ -18,6 +18,7 @@ import {
     selectDeathWithdrawalBudget,
 } from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {filter} from "rxjs/operators";
 
 @UntilDestroy()
 @Component({
@@ -29,18 +30,21 @@ export class DeathWithdrawalDraftPage extends DeathWithdrawalPage implements OnI
     override ngOnInit() {
         this.deathWithdrawal$ = this.store.pipe(select(selectDeathWithdrawal));
         this.deathWithdrawalBudget$ = this.store.pipe(select(selectDeathWithdrawalBudget));
-        this.deathWithdrawal$.pipe(untilDestroyed(this)).subscribe(withdrawal => {
-            console.log(this.deathWithdrawal);
-            this.deathWithdrawal = withdrawal;
-            if (this.deathWithdrawal && this.deathWithdrawal.referenceNo) {
-                this.store.dispatch(findTodayWithdrawalBudgetAction());
-                this.store.dispatch(findWithdrawalDocumentsAction(this.deathWithdrawal));
-                this.store.dispatch(findWithdrawalDocumentChecklistsAction(this.deathWithdrawal));
-                this.store.dispatch(findWithdrawalTransactionsAction(this.deathWithdrawal));
-                this.initializeActionMenu();
-                this.initializePrintMenu();
-            }
-        });
+        this.deathWithdrawal$.pipe(
+            untilDestroyed(this),
+            filter(withdrawal => withdrawal.id != null && withdrawal.id != 0))
+            .subscribe(withdrawal => {
+                this.deathWithdrawal = withdrawal;
+                if (this.deathWithdrawal && this.deathWithdrawal.referenceNo) {
+                    this.store.dispatch(findDeathWithdrawalBeneficiariesAction(this.deathWithdrawal));
+                    this.store.dispatch(findTodayWithdrawalBudgetAction());
+                    this.store.dispatch(findWithdrawalDocumentsAction(this.deathWithdrawal));
+                    this.store.dispatch(findWithdrawalDocumentChecklistsAction(this.deathWithdrawal));
+                    this.store.dispatch(findWithdrawalTransactionsAction(this.deathWithdrawal));
+                    this.initializeActionMenu();
+                    this.initializePrintMenu();
+                }
+            });
 
         this.states = [
             {status: 'DRAFT', current: false},

@@ -14,4 +14,5 @@ export const selectDeathWithdrawalRecordResult = createSelector(selectDeathWithd
 export const selectDeathWithdrawalDocuments = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalDocuments);
 export const selectDeathWithdrawalDocumentChecklists = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalDocumentChecklists);
 export const selectDeathWithdrawalTransactions = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalTransactions);
+export const selectDeathWithdrawalBeneficiaries = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalBeneficiaries);
 export const selectDeathWithdrawalBudget = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalBudget);

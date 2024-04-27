@@ -10,6 +10,8 @@ import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/store/toast.action';
 import {
+    addDeathWithdrawalBeneficiaryAction,
+    addDeathWithdrawalBeneficiarySuccessAction,
     claimDeathWithdrawalTaskAction,
     claimDeathWithdrawalTaskSuccessAction,
     completeDeathWithdrawalTaskAction,
@@ -18,8 +20,12 @@ import {
     countAssignedDeathWithdrawalSuccessAction,
     countPooledDeathWithdrawalAction,
     countPooledDeathWithdrawalSuccessAction,
+    deleteDeathWithdrawalBeneficiaryAction,
+    deleteDeathWithdrawalBeneficiarySuccessAction,
     findAssignedDeathWithdrawalsAction,
     findAssignedDeathWithdrawalsSuccessAction,
+    findDeathWithdrawalBeneficiariesAction,
+    findDeathWithdrawalBeneficiariesSuccessAction,
     findDeathWithdrawalByReferenceNoAction,
     findDeathWithdrawalByReferenceNoErrorAction,
     findDeathWithdrawalByReferenceNoSuccessAction,
@@ -50,7 +56,7 @@ import {
     removeDeathWithdrawalTaskSuccessAction,
     startDeathWithdrawalTaskAction,
     startDeathWithdrawalTaskSuccessAction,
-    updateDeathWithdrawalAction,
+    updateDeathWithdrawalAction, updateDeathWithdrawalBeneficiaryAction, updateDeathWithdrawalBeneficiarySuccessAction,
     updateDeathWithdrawalSuccessAction,
 } from '@app/withdrawal/death-withdrawals/store/death-withdrawal.action';
 import {TypedAction} from '@ngrx/store/src/models';
@@ -347,6 +353,84 @@ export class DeathWithdrawalEffects {
 
 
     // related
+    // beneficiaries
+    findDeathWithdrawalBeneficiariess$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findDeathWithdrawalBeneficiariesAction),
+            switchMap(withdrawal =>
+                this.withdrawalService.findDeathWithdrawalBeneficiaries(withdrawal)
+                    .pipe(
+                        map(result => findDeathWithdrawalBeneficiariesSuccessAction({beneficiaries: result})),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        ));
+
+    addDeathWithdrawalBeneficiary$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(addDeathWithdrawalBeneficiaryAction),
+            switchMap(action =>
+                this.withdrawalService.addDeathWithdrawalBeneficiary(action.withdrawal, action.beneficiary)
+                    .pipe(
+                        map(succes => addDeathWithdrawalBeneficiarySuccessAction(succes)),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        ));
+
+    updateDeathWithdrawalBeneficiary$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(updateDeathWithdrawalBeneficiaryAction),
+            switchMap(action =>
+                this.withdrawalService.updateDeathWithdrawalBeneficiary(action.withdrawal, action.beneficiary)
+                    .pipe(
+                        map(succes => updateDeathWithdrawalBeneficiarySuccessAction(succes)),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        ));
+
+    deleteDeathWithdrawalBeneficiary$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(deleteDeathWithdrawalBeneficiaryAction),
+            switchMap(action =>
+                this.withdrawalService.deleteDeathWithdrawalBeneficiary(action.withdrawal, action.beneficiary)
+                    .pipe(
+                        map(succes => deleteDeathWithdrawalBeneficiarySuccessAction(succes)),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        ));
+
+
     // transactions
     findWithdrawalTransactions$ = createEffect(() =>
         this.action$.pipe(
