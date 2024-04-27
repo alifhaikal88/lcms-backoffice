@@ -17,6 +17,7 @@ import {
     initWithdrawalDocumentChecklists,
     WithdrawalDocumentChecklist
 } from "@app/shared/models/withdrawal-document-checklist.model";
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface DormantWithdrawalState {
     dormantWithdrawalTaskResult: DormantWithdrawalTaskSummaryResult;
@@ -24,8 +25,7 @@ export interface DormantWithdrawalState {
     dormantWithdrawalRecordResult: DormantWithdrawalRecordSummaryResult;
     dormantWithdrawalResult: DormantWithdrawalResult;
     dormantWithdrawal: DormantWithdrawal;
-    dormantWithdrawalAssignedTaskCount: number;
-    dormantWithdrawalPooledTaskCount: number;
+    dormantWithdrawalTaskCount: TaskCount;
     dormantWithdrawalDocuments: WithdrawalDocument[];
     dormantWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     dormantWithdrawalTransactions: WithdrawalTransaction[];
@@ -38,8 +38,7 @@ export const initState: DormantWithdrawalState = {
     dormantWithdrawalRecordResult: initDormantWithdrawalRecordResult,
     dormantWithdrawalResult: initDormantWithdrawalResult,
     dormantWithdrawal: initDormantWithdrawal,
-    dormantWithdrawalAssignedTaskCount: 0,
-    dormantWithdrawalPooledTaskCount: 0,
+    dormantWithdrawalTaskCount: initTaskCount,
     dormantWithdrawalDocuments: initWithdrawalDocuments,
     dormantWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     dormantWithdrawalTransactions: initWithdrawalTransactions,

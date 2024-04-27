@@ -109,7 +109,7 @@ export class WithdrawalCancellationPage implements OnInit, OnDestroy, AfterViewI
     }
 
     back() {
-        this.router.navigate(['withdrawal/withdrawal-cancellations/inbox/assigned']);
+        this.router.navigate(['/withdrawal/withdrawal-cancellations/inbox/assigned']);
     }
 
     ngAfterViewInit() {

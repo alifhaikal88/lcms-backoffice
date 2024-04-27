@@ -4,18 +4,15 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {DormantWithdrawalTaskSummaryResult} from "@app/shared/models/dormant-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {
-    selectDormantWithdrawalPooledCountTask,
     selectDormantWithdrawalPooledTaskResult
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.selector";
 import {
-    countAssignedDormantWithdrawalAction,
-    countPooledDormantWithdrawalAction,
+    claimDormantWithdrawalTaskAction, completeDormantWithdrawalTaskAction,
     findPooledDormantWithdrawalsAction
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
 import {LIMIT} from "@app/app.constants";
@@ -46,29 +43,15 @@ export class DormantWithdrawalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.dormantWithdrawalPooledTaskResult$ = this.store.pipe(select(selectDormantWithdrawalPooledTaskResult));
-        this.dormantWithdrawalPooledCountTask$ = this.store.pipe(select(selectDormantWithdrawalPooledCountTask));
         this.store.dispatch(findPooledDormantWithdrawalsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledDormantWithdrawalAction());
     }
 
     claimTask(taskId: string) {
-        this.withdrawalService.claimDormantWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedDormantWithdrawalAction());
-                this.store.dispatch(countPooledDormantWithdrawalAction());
-            });
+        this.store.dispatch(claimDormantWithdrawalTaskAction({taskId: taskId}));
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeDormantWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedDormantWithdrawalAction());
-                this.store.dispatch(countPooledDormantWithdrawalAction());
-            });
+        this.store.dispatch(completeDormantWithdrawalTaskAction({taskId: taskId}));
     }
 
     resetForm() {

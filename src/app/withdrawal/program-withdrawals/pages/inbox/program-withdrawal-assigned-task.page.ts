@@ -47,12 +47,8 @@ export class ProgramWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
         // this.store.dispatch(countAssignedProgramWithdrawalAction());
     }
 
-    createTask() {
-        this.router.navigate(['withdrawal/program-withdrawals/workflow/new']);
-    }
-
     viewTask(taskId: string) {
-        this.router.navigate(['withdrawal/program-withdrawals/workflow/task', taskId]);
+        this.router.navigate(['/withdrawal/program-withdrawals/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {

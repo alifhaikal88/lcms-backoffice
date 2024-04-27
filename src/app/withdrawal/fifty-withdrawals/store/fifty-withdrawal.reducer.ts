@@ -1,20 +1,16 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initFiftyWithdrawalTaskSummary,} from '@app/shared/models/fifty-withdrawal.model';
 import {
-    countAssignedFiftyWithdrawalSuccessAction,
-    countPooledFiftyWithdrawalSuccessAction,
+    countFiftyWithdrawalTaskSuccessAction, findArchivedFiftyWithdrawalsSuccessAction,
     findAssignedFiftyWithdrawalsSuccessAction,
     findFiftyWithdrawalByReferenceNoSuccessAction,
     findFiftyWithdrawalTaskByTaskIdSuccessAction,
     findPagedFiftyWithdrawalsSuccessAction,
     findPooledFiftyWithdrawalsSuccessAction,
-    findRecordFiftyWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
     loadFiftyWithdrawalAction,
-    newFiftyWithdrawalTaskAction
 } from '@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action';
 import {FiftyWithdrawalState, initState} from '@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.state';
 
@@ -30,23 +26,17 @@ const reducer = createReducer(
     on(findPooledFiftyWithdrawalsSuccessAction, (state, result) => {
         return {...state, fiftyWithdrawalTaskResult: result};
     }),
-    on(countAssignedFiftyWithdrawalSuccessAction, (state, {count}) => {
-        return {...state, fiftyWithdrawalAssignedTaskCount: count};
+    on(findArchivedFiftyWithdrawalsSuccessAction, (state, result) => {
+        return {...state, fiftyWithdrawalRecordResult: result};
     }),
-    on(countPooledFiftyWithdrawalSuccessAction, (state, {count}) => {
-        return {...state, fiftyWithdrawalPooledTaskCount: count};
+    on(countFiftyWithdrawalTaskSuccessAction, (state, count) => {
+        return {...state, fiftyWithdrawalTaskCount: count};
     }),
     on(findFiftyWithdrawalTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, fiftyWithdrawalTask: result};
     }),
     on(loadFiftyWithdrawalAction, (state, result) => {
         return {...state, fiftyWithdrawal: result};
-    }),
-    on(newFiftyWithdrawalTaskAction, (state, result) => {
-        return {...state, fiftyWithdrawalTask: initFiftyWithdrawalTaskSummary};
-    }),
-    on(findRecordFiftyWithdrawalsSuccessAction, (state, result) => {
-        return {...state, fiftyWithdrawalRecordResult: result};
     }),
     on(findFiftyWithdrawalByReferenceNoSuccessAction, (state, result) => {
         return {...state, fiftyWithdrawal: result};

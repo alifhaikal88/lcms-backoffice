@@ -14,10 +14,10 @@ import {
     claimDisabilityWithdrawalTaskSuccessAction,
     completeDisabilityWithdrawalTaskAction,
     completeDisabilityWithdrawalTaskSuccessAction,
-    countAssignedDisabilityWithdrawalAction,
-    countAssignedDisabilityWithdrawalSuccessAction,
-    countPooledDisabilityWithdrawalAction,
-    countPooledDisabilityWithdrawalSuccessAction,
+    countDisabilityWithdrawalTaskAction,
+    countDisabilityWithdrawalTaskSuccessAction,
+    findArchivedDisabilityWithdrawalsAction,
+    findArchivedDisabilityWithdrawalsSuccessAction,
     findAssignedDisabilityWithdrawalsAction,
     findAssignedDisabilityWithdrawalsSuccessAction,
     findDisabilityWithdrawalByReferenceNoAction,
@@ -31,8 +31,6 @@ import {
     findPagedDisabilityWithdrawalsSuccessAction,
     findPooledDisabilityWithdrawalsAction,
     findPooledDisabilityWithdrawalsSuccessAction,
-    findRecordDisabilityWithdrawalsAction,
-    findRecordDisabilityWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetAction,
     findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsAction,
@@ -113,6 +111,30 @@ export class DisabilityWithdrawalEffects {
             ))
     );
 
+    findArchivedDisabilityWithdrawals$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedDisabilityWithdrawalsAction),
+            switchMap(action =>
+                this.withdrawalService.findArchivedDisabilityWithdrawals(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page,
+                ).pipe(
+                    map(result => findArchivedDisabilityWithdrawalsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
     findDisabilityWithdrawalTaskByTaskId = createEffect(() =>
         this.action$.pipe(
             ofType(findDisabilityWithdrawalTaskByTaskIdAction),
@@ -150,30 +172,6 @@ export class DisabilityWithdrawalEffects {
             )
         ));
 
-    findRecordDisabilityWithdrawals$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordDisabilityWithdrawalsAction),
-            switchMap(action =>
-                this.withdrawalService.findRecordDisabilityWithdrawals(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordDisabilityWithdrawalsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-            )
-        ));
-
     findPagedDisabilityWithdrawals$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedDisabilityWithdrawalsAction),
@@ -200,7 +198,7 @@ export class DisabilityWithdrawalEffects {
             switchMap(starter => this.withdrawalService.startDisabilityWithdrawalTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/disability-withdrawals/workflow/task', success.result]);
+                        this.router.navigate(['/withdrawal/disability-withdrawals/workflow/task', success.result]);
                         return startDisabilityWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -221,7 +219,7 @@ export class DisabilityWithdrawalEffects {
             switchMap(action => this.withdrawalService.completeDisabilityWithdrawalTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/disability-withdrawals/inbox/assigned']);
+                        this.router.navigate(['/withdrawal/disability-withdrawals/inbox/assigned']);
                         return completeDisabilityWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -244,7 +242,7 @@ export class DisabilityWithdrawalEffects {
                 this.withdrawalService.claimDisabilityWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/disability-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/disability-withdrawal-tasks/assigned']);
                             return claimDisabilityWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -266,7 +264,7 @@ export class DisabilityWithdrawalEffects {
                 this.withdrawalService.releaseDisabilityWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/disability-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/disability-withdrawal-tasks/assigned']);
                             return releaseDisabilityWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -288,7 +286,7 @@ export class DisabilityWithdrawalEffects {
             switchMap(action => this.withdrawalService.removeDisabilityWithdrawalTask(action.taskId, action.body)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/disability-withdrawal-tasks/assigned']);
+                        this.router.navigate(['/withdrawal/disability-withdrawal-tasks/assigned']);
                         return removeDisabilityWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -326,25 +324,24 @@ export class DisabilityWithdrawalEffects {
             ),
         ));
 
+    countDisabilityWithdrawalTask = createEffect(() => this.action$.pipe(
+        ofType(countDisabilityWithdrawalTaskAction),
+        switchMap(action =>
+            this.withdrawalService.countDisabilityWithdrawalTask()
+                .pipe(
+                    map(result => countDisabilityWithdrawalTaskSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+        )
+    ));
 
-    // countAssignedDisabilityWithdrawalTask = createEffect(() => this.action$.pipe(
-    //     ofType(countAssignedDisabilityWithdrawalAction),
-    //     switchMap(action =>
-    //         this.withdrawalService.countAssignedDisabilityWithdrawalTask()
-    //             .pipe(
-    //                 map(result => countAssignedDisabilityWithdrawalSuccessAction({count: result})),
-    //                 catchError(err => of(toastErrorAction({
-    //                     payload: {
-    //                         life: 5000,
-    //                         severity: 'error',
-    //                         summary: 'Fail',
-    //                         detail: err.error.message
-    //                     }
-    //                 })))
-    //             )
-    //     )
-    // ));
-    //
 
     // related
     // transactions

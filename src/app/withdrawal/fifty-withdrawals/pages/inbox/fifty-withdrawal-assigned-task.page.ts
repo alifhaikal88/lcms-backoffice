@@ -11,12 +11,10 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
-    countAssignedFiftyWithdrawalAction,
-    countPooledFiftyWithdrawalAction,
+    completeFiftyWithdrawalTaskAction,
     findAssignedFiftyWithdrawalsAction
 } from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
 import {
-    selectFiftyWithdrawalAssignedCountTask,
     selectFiftyWithdrawalAssignedTaskResult
 } from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.selector";
 
@@ -27,7 +25,6 @@ import {
 })
 export class FiftyWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     fiftyWithdrawalAssignedTaskResult$!: Observable<FiftyWithdrawalTaskSummaryResult>;
-    fiftyWithdrawalAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,26 +43,15 @@ export class FiftyWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.fiftyWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectFiftyWithdrawalAssignedTaskResult));
-        this.fiftyWithdrawalAssignedCountTask$ = this.store.pipe(select(selectFiftyWithdrawalAssignedCountTask));
         this.store.dispatch(findAssignedFiftyWithdrawalsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedFiftyWithdrawalAction());
-    }
-
-    createTask() {
-        this.router.navigate(['withdrawal/fifty-withdrawals/workflow/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['withdrawal/fifty-withdrawals/workflow/task', taskId]);
+        this.router.navigate(['/withdrawal/fifty-withdrawals/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeFiftyWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.store.dispatch(countAssignedFiftyWithdrawalAction());
-                this.store.dispatch(countPooledFiftyWithdrawalAction());
-            });
+        this.store.dispatch(completeFiftyWithdrawalTaskAction({taskId:taskId}));
     }
 
     loadTasks() {

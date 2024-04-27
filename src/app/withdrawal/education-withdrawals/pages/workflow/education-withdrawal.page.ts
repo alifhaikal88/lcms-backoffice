@@ -127,7 +127,7 @@ export class EducationWithdrawalPage implements OnInit, OnDestroy, AfterViewInit
     }
 
     back() {
-        this.router.navigate(['withdrawal/education-withdrawals/inbox/assigned']);
+        this.router.navigate(['/withdrawal/education-withdrawals/inbox/assigned']);
     }
 
     ngAfterViewInit() {

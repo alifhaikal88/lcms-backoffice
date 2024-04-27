@@ -6,7 +6,6 @@ import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {
-    selectWithdrawalCancellationAssignedCountTask,
     selectWithdrawalCancellationAssignedTaskResult,
 } from '../../store/withdrawal-cancellation.selector';
 import {LIMIT} from '@app/app.constants';
@@ -15,8 +14,7 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
-    countAssignedWithdrawalCancellationAction,
-    countPooledWithdrawalCancellationAction,
+    completeWithdrawalCancellationTaskAction,
     findAssignedWithdrawalCancellationsAction
 } from '../../store/withdrawal-cancellation.action';
 
@@ -48,21 +46,12 @@ export class WithdrawalCancellationAssignedTaskPage implements OnInit, OnDestroy
         this.store.dispatch(findAssignedWithdrawalCancellationsAction({filter: '', page: 1}));
     }
 
-    createTask() {
-        this.router.navigate(['withdrawal/withdrawal-cancellations/workflow/new']);
-    }
-
     viewTask(taskId: string) {
-        this.router.navigate(['withdrawal/withdrawal-cancellations/workflow/task', taskId]);
+        this.router.navigate(['/withdrawal/withdrawal-cancellations/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeWithdrawalCancellationTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.store.dispatch(countAssignedWithdrawalCancellationAction());
-                this.store.dispatch(countPooledWithdrawalCancellationAction());
-            });
+        this.store.dispatch(completeWithdrawalCancellationTaskAction({taskId: taskId}));
     }
 
     loadTasks() {

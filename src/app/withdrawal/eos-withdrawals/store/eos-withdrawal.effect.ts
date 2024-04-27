@@ -13,11 +13,7 @@ import {
     claimEosWithdrawalTaskAction,
     claimEosWithdrawalTaskSuccessAction,
     completeEosWithdrawalTaskAction,
-    completeEosWithdrawalTaskSuccessAction,
-    countAssignedEosWithdrawalAction,
-    countAssignedEosWithdrawalSuccessAction,
-    countPooledEosWithdrawalAction,
-    countPooledEosWithdrawalSuccessAction,
+    completeEosWithdrawalTaskSuccessAction, findArchivedEosWithdrawalsAction, findArchivedEosWithdrawalsSuccessAction,
     findAssignedEosWithdrawalsAction,
     findAssignedEosWithdrawalsSuccessAction,
     findEosWithdrawalByReferenceNoAction,
@@ -31,8 +27,6 @@ import {
     findPagedEosWithdrawalsSuccessAction,
     findPooledEosWithdrawalsAction,
     findPooledEosWithdrawalsSuccessAction,
-    findRecordEosWithdrawalsAction,
-    findRecordEosWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetAction,
     findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsAction,
@@ -113,6 +107,30 @@ export class EosWithdrawalEffects {
             ))
     );
 
+    findArchivedEosWithdrawals$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedEosWithdrawalsAction),
+            switchMap(action =>
+                this.withdrawalService.findArchivedEosWithdrawals(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page,
+                ).pipe(
+                    map(result => findArchivedEosWithdrawalsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
     findEosWithdrawalTaskByTaskId = createEffect(() =>
         this.action$.pipe(
             ofType(findEosWithdrawalTaskByTaskIdAction),
@@ -150,29 +168,6 @@ export class EosWithdrawalEffects {
             )
         ));
 
-    findRecordEosWithdrawals$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordEosWithdrawalsAction),
-            switchMap(action =>
-                this.withdrawalService.findRecordEosWithdrawals(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordEosWithdrawalsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-            )
-        ));
 
     findPagedEosWithdrawals$ = createEffect(() =>
         this.action$.pipe(
@@ -200,7 +195,7 @@ export class EosWithdrawalEffects {
             switchMap(starter => this.withdrawalService.startEosWithdrawalTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/eos-withdrawals/workflow/task', success.result]);
+                        this.router.navigate(['/withdrawal/eos-withdrawals/workflow/task', success.result]);
                         return startEosWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -221,7 +216,7 @@ export class EosWithdrawalEffects {
             switchMap(action => this.withdrawalService.completeEosWithdrawalTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/eos-withdrawals/inbox/assigned']);
+                        this.router.navigate(['/withdrawal/eos-withdrawals/inbox/assigned']);
                         return completeEosWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -244,7 +239,7 @@ export class EosWithdrawalEffects {
                 this.withdrawalService.claimEosWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/eos-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/eos-withdrawal-tasks/assigned']);
                             return claimEosWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -266,7 +261,7 @@ export class EosWithdrawalEffects {
                 this.withdrawalService.releaseEosWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/eos-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/eos-withdrawal-tasks/assigned']);
                             return releaseEosWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -288,7 +283,7 @@ export class EosWithdrawalEffects {
             switchMap(action => this.withdrawalService.removeEosWithdrawalTask(action.taskId, action.body)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/eos-withdrawal-tasks/assigned']);
+                        this.router.navigate(['/withdrawal/eos-withdrawal-tasks/assigned']);
                         return removeEosWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

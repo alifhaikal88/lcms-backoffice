@@ -17,6 +17,7 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_VOLUNTARY_WITHDRAWALS = '[VoluntaryWithdrawal] Find Assigned VoluntaryWithdrawals';
 export const FIND_ASSIGNED_VOLUNTARY_WITHDRAWALS_SUCCESS = '[VoluntaryWithdrawal] Find Assigned VoluntaryWithdrawals Success';
@@ -24,20 +25,13 @@ export const FIND_ASSIGNED_VOLUNTARY_WITHDRAWALS_ERROR = '[VoluntaryWithdrawal] 
 export const FIND_POOLED_VOLUNTARY_WITHDRAWALS = '[VoluntaryWithdrawal] Find Pooled VoluntaryWithdrawals';
 export const FIND_POOLED_VOLUNTARY_WITHDRAWALS_SUCCESS = '[VoluntaryWithdrawal] Find Pooled VoluntaryWithdrawals Success';
 export const FIND_POOLED_VOLUNTARY_WITHDRAWALS_ERROR = '[VoluntaryWithdrawal] Find Pooled VoluntaryWithdrawals Error';
-
-export const FIND_RECORD_VOLUNTARY_WITHDRAWALS = '[VoluntaryWithdrawal] Find Archived VoluntaryWithdrawals';
-export const FIND_RECORD_VOLUNTARY_WITHDRAWALS_SUCCESS = '[VoluntaryWithdrawal] Find Archived VoluntaryWithdrawals Success';
-export const FIND_RECORD_VOLUNTARY_WITHDRAWALS_ERROR = '[VoluntaryWithdrawal] Find Archived VoluntaryWithdrawals Error';
 export const FIND_ARCHIVED_VOLUNTARY_WITHDRAWALS = '[VoluntaryWithdrawal] Find Archived VoluntaryWithdrawals';
 export const FIND_ARCHIVED_VOLUNTARY_WITHDRAWALS_SUCCESS = '[VoluntaryWithdrawal] Find Archived VoluntaryWithdrawals Success';
 export const FIND_ARCHIVED_VOLUNTARY_WITHDRAWALS_ERROR = '[VoluntaryWithdrawal] Find Archived VoluntaryWithdrawals Error';
+export const COUNT_VOLUNTARY_WITHDRAWAL_TASK = '[VoluntaryWithdrawal] Count  VoluntaryWithdrawal Task ';
+export const COUNT_VOLUNTARY_WITHDRAWAL_TASK_SUCCESS = '[VoluntaryWithdrawal] Count  VoluntaryWithdrawalTask  Success';
+export const COUNT_VOLUNTARY_WITHDRAWAL_TASK_ERROR = '[VoluntaryWithdrawal] Count  VoluntaryWithdrawalTask  Error';
 
-export const COUNT_ASSIGNED_VOLUNTARY_WITHDRAWAL = '[VoluntaryWithdrawal] Count Assigned VoluntaryWithdrawals';
-export const COUNT_ASSIGNED_VOLUNTARY_WITHDRAWAL_SUCCESS = '[VoluntaryWithdrawal] Count Assigned VoluntaryWithdrawals Success';
-export const COUNT_ASSIGNED_VOLUNTARY_WITHDRAWAL_ERROR = '[VoluntaryWithdrawal] Count Assigned VoluntaryWithdrawals Error';
-export const COUNT_POOLED_VOLUNTARY_WITHDRAWAL = '[VoluntaryWithdrawal] Count Pooled VoluntaryWithdrawals';
-export const COUNT_POOLED_VOLUNTARY_WITHDRAWAL_SUCCESS = '[VoluntaryWithdrawal] Count Pooled VoluntaryWithdrawals Success';
-export const COUNT_POOLED_VOLUNTARY_WITHDRAWAL_ERROR = '[VoluntaryWithdrawal] Count Pooled VoluntaryWithdrawals Error';
 
 export const FIND_VOLUNTARY_WITHDRAWAL_TASK_BY_TASK_ID = '[VoluntaryWithdrawal] Find VoluntaryWithdrawal Task By Task Id';
 export const FIND_VOLUNTARY_WITHDRAWAL_TASK_BY_TASK_ID_SUCCESS = '[VoluntaryWithdrawal] Find VoluntaryWithdrawal Task By Task Id Success';
@@ -75,7 +69,6 @@ export const UPDATE_VOLUNTARY_WITHDRAWAL_ERROR = '[VoluntaryWithdrawal] Update V
 export const QUERY_VOLUNTARY_WITHDRAWAL_TASK = '[VoluntaryWithdrawal] Query VoluntaryWithdrawal task';
 export const QUERY_VOLUNTARY_WITHDRAWAL_TASK_SUCCESS = '[VoluntaryWithdrawal] Query VoluntaryWithdrawal task success';
 export const QUERY_VOLUNTARY_WITHDRAWAL_TASK_ERROR = '[VoluntaryWithdrawal] Query VoluntaryWithdrawal task error';
-export const NEW_VOLUNTARY_WITHDRAWAL_TASK = '[VoluntaryWithdrawal] New VoluntaryWithdrawal';
 export const RELOAD_VOLUNTARY_WITHDRAWAL_PAGE = '[VoluntaryWithdrawal] Reload VoluntaryWithdrawal page';
 export const LOAD_VOLUNTARY_WITHDRAWAL = '[VoluntaryWithdrawal] Load VoluntaryWithdrawal';
 export const RESET_VOLUNTARY_WITHDRAWAL = '[VoluntaryWithdrawal] Reset VoluntaryWithdrawal';
@@ -117,24 +110,6 @@ export const findVoluntaryWithdrawalByReferenceNoErrorAction = createAction(
     FIND_VOLUNTARY_WITHDRAWAL_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordVoluntaryWithdrawalsAction = createAction(
-    FIND_RECORD_VOLUNTARY_WITHDRAWALS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordVoluntaryWithdrawalsSuccessAction = createAction(
-    FIND_RECORD_VOLUNTARY_WITHDRAWALS_SUCCESS,
-    props<VoluntaryWithdrawalRecordSummaryResult>());
-
-export const findRecordVoluntaryWithdrawalsErrorAction = createAction(
-    FIND_RECORD_VOLUNTARY_WITHDRAWALS_ERROR,
-    props<ApplicationError>());
-
 export const findAssignedVoluntaryWithdrawalsAction = createAction(
     FIND_ASSIGNED_VOLUNTARY_WITHDRAWALS,
     props<{ filter?: string, page?: number }>());
@@ -161,7 +136,7 @@ export const findPooledVoluntaryWithdrawalsErrorAction = createAction(
 
 export const findArchivedVoluntaryWithdrawalsAction = createAction(
     FIND_ARCHIVED_VOLUNTARY_WITHDRAWALS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
 
 export const findArchivedVoluntaryWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_VOLUNTARY_WITHDRAWALS_SUCCESS,
@@ -171,27 +146,18 @@ export const findArchivedVoluntaryWithdrawalsErrorAction = createAction(
     FIND_ARCHIVED_VOLUNTARY_WITHDRAWALS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedVoluntaryWithdrawalAction = createAction(
-    COUNT_ASSIGNED_VOLUNTARY_WITHDRAWAL);
+export const countVoluntaryWithdrawalTaskAction = createAction(
+    COUNT_VOLUNTARY_WITHDRAWAL_TASK);
 
-export const countAssignedVoluntaryWithdrawalSuccessAction = createAction(
-    COUNT_ASSIGNED_VOLUNTARY_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
+export const countVoluntaryWithdrawalTaskSuccessAction = createAction(
+    COUNT_VOLUNTARY_WITHDRAWAL_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedVoluntaryWithdrawalErrorAction = createAction(
-    COUNT_ASSIGNED_VOLUNTARY_WITHDRAWAL_ERROR,
+export const countVoluntaryWithdrawalTaskErrorAction = createAction(
+    COUNT_VOLUNTARY_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
 
-export const countPooledVoluntaryWithdrawalAction = createAction(
-    COUNT_POOLED_VOLUNTARY_WITHDRAWAL);
 
-export const countPooledVoluntaryWithdrawalSuccessAction = createAction(
-    COUNT_POOLED_VOLUNTARY_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledVoluntaryWithdrawalErrorAction = createAction(
-    COUNT_POOLED_VOLUNTARY_WITHDRAWAL_ERROR,
-    props<ApplicationError>());
 
 export const findPagedVoluntaryWithdrawalsAction = createAction(
     FIND_PAGED_VOLUNTARY_WITHDRAWALS,
@@ -312,9 +278,6 @@ export const QueryVoluntaryWithdrawalTaskSuccessAction = createAction(
 export const queryVoluntaryWithdrawalTaskErrorAction = createAction(
     QUERY_VOLUNTARY_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
-
-export const newVoluntaryWithdrawalTaskAction = createAction(
-    NEW_VOLUNTARY_WITHDRAWAL_TASK);
 
 export const reloadVoluntaryWithdrawalPageAction = createAction(
     RELOAD_VOLUNTARY_WITHDRAWAL_PAGE);

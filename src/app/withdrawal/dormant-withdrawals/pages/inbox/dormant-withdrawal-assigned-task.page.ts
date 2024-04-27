@@ -11,12 +11,10 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
-    countAssignedDormantWithdrawalAction,
-    countPooledDormantWithdrawalAction,
+    completeDormantWithdrawalTaskAction,
     findAssignedDormantWithdrawalsAction
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
 import {
-    selectDormantWithdrawalAssignedCountTask,
     selectDormantWithdrawalAssignedTaskResult
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.selector";
 
@@ -27,7 +25,6 @@ import {
 })
 export class DormantWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     dormantWithdrawalAssignedTaskResult$!: Observable<DormantWithdrawalTaskSummaryResult>;
-    dormantWithdrawalAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,26 +43,15 @@ export class DormantWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.dormantWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectDormantWithdrawalAssignedTaskResult));
-        this.dormantWithdrawalAssignedCountTask$ = this.store.pipe(select(selectDormantWithdrawalAssignedCountTask));
         this.store.dispatch(findAssignedDormantWithdrawalsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedDormantWithdrawalAction());
-    }
-
-    createTask() {
-        this.router.navigate(['withdrawal/dormant-withdrawals/workflow/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['withdrawal/dormant-withdrawals/workflow/task', taskId]);
+        this.router.navigate(['/withdrawal/dormant-withdrawals/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeDormantWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.store.dispatch(countAssignedDormantWithdrawalAction());
-                this.store.dispatch(countPooledDormantWithdrawalAction());
-            });
+        this.store.dispatch(completeDormantWithdrawalTaskAction({taskId: taskId}));
     }
 
     loadTasks() {

@@ -129,7 +129,7 @@ export class DisabilityWithdrawalPage implements OnInit, OnDestroy, AfterViewIni
     }
 
     back() {
-        this.router.navigate(['withdrawal/disability-withdrawals/inbox/assigned']);
+        this.router.navigate(['/withdrawal/disability-withdrawals/inbox/assigned']);
     }
 
     ngAfterViewInit() {

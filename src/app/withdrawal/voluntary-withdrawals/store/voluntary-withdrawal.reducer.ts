@@ -1,12 +1,10 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initVoluntaryWithdrawalTaskSummary,} from '@app/shared/models/voluntary-withdrawal.model';
 import {
-    countAssignedVoluntaryWithdrawalSuccessAction,
-    countPooledVoluntaryWithdrawalSuccessAction,
+    countVoluntaryWithdrawalTaskSuccessAction, findArchivedVoluntaryWithdrawalsSuccessAction,
     findAssignedVoluntaryWithdrawalsSuccessAction,
     findPagedVoluntaryWithdrawalsSuccessAction,
     findPooledVoluntaryWithdrawalsSuccessAction,
-    findRecordVoluntaryWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetSuccessAction,
     findVoluntaryWithdrawalByReferenceNoSuccessAction,
     findVoluntaryWithdrawalTaskByTaskIdSuccessAction,
@@ -14,7 +12,6 @@ import {
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
     loadVoluntaryWithdrawalAction,
-    newVoluntaryWithdrawalTaskAction
 } from '@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action';
 import {
     initState,
@@ -33,23 +30,17 @@ const reducer = createReducer(
     on(findPooledVoluntaryWithdrawalsSuccessAction, (state, result) => {
         return {...state, voluntaryWithdrawalTaskResult: result};
     }),
-    on(countAssignedVoluntaryWithdrawalSuccessAction, (state, {count}) => {
-        return {...state, voluntaryWithdrawalAssignedTaskCount: count};
+    on(findArchivedVoluntaryWithdrawalsSuccessAction, (state, result) => {
+        return {...state, voluntaryWithdrawalRecordResult: result};
     }),
-    on(countPooledVoluntaryWithdrawalSuccessAction, (state, {count}) => {
-        return {...state, voluntaryWithdrawalPooledTaskCount: count};
+    on(countVoluntaryWithdrawalTaskSuccessAction, (state, count) => {
+        return {...state, voluntaryWithdrawalTaskCount: count};
     }),
     on(findVoluntaryWithdrawalTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, voluntaryWithdrawalTask: result};
     }),
     on(loadVoluntaryWithdrawalAction, (state, result) => {
         return {...state, voluntaryWithdrawal: result};
-    }),
-    on(newVoluntaryWithdrawalTaskAction, (state, result) => {
-        return {...state, voluntaryWithdrawalTask: initVoluntaryWithdrawalTaskSummary};
-    }),
-    on(findRecordVoluntaryWithdrawalsSuccessAction, (state, result) => {
-        return {...state, voluntaryWithdrawalRecordResult: result};
     }),
     on(findVoluntaryWithdrawalByReferenceNoSuccessAction, (state, result) => {
         return {...state, voluntaryWithdrawal: result};

@@ -47,12 +47,8 @@ export class HajjWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
         // this.store.dispatch(countAssignedHajjWithdrawalAction());
     }
 
-    createTask() {
-        this.router.navigate(['withdrawal/hajj-withdrawals/workflow/new']);
-    }
-
     viewTask(taskId: string) {
-        this.router.navigate(['withdrawal/hajj-withdrawals/workflow/task', taskId]);
+        this.router.navigate(['/withdrawal/hajj-withdrawals/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {

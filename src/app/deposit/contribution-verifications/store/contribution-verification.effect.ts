@@ -163,7 +163,7 @@ export class ContributionVerificationEffects {
             )
         ));
 
-    findRecordContributionVerifications$ = createEffect(() =>
+    findArchivedContributionVerifications$ = createEffect(() =>
         this.action$.pipe(
             ofType(findArchivedContributionVerificationsAction),
             switchMap(action =>

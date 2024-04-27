@@ -16,6 +16,8 @@ import {
     completeProgramWithdrawalTaskSuccessAction,
     countProgramWithdrawalTaskAction,
     countProgramWithdrawalTaskSuccessAction,
+    findArchivedProgramWithdrawalsAction,
+    findArchivedProgramWithdrawalsSuccessAction,
     findAssignedProgramWithdrawalsAction,
     findAssignedProgramWithdrawalsSuccessAction,
     findPagedProgramWithdrawalsAction,
@@ -29,8 +31,6 @@ import {
     findProgramWithdrawalRecordByRecordIdSuccessAction,
     findProgramWithdrawalTaskByTaskIdAction,
     findProgramWithdrawalTaskByTaskIdSuccessAction,
-    findRecordProgramWithdrawalsAction,
-    findRecordProgramWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetAction,
     findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsAction,
@@ -111,6 +111,30 @@ export class ProgramWithdrawalEffects {
             ))
     );
 
+    findArchivedProgramWithdrawals$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedProgramWithdrawalsAction),
+            switchMap(action =>
+                this.withdrawalService.findArchivedProgramWithdrawals(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page,
+                ).pipe(
+                    map(result => findArchivedProgramWithdrawalsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
     findProgramWithdrawalTaskByTaskId = createEffect(() =>
         this.action$.pipe(
             ofType(findProgramWithdrawalTaskByTaskIdAction),
@@ -148,29 +172,6 @@ export class ProgramWithdrawalEffects {
             )
         ));
 
-    findRecordProgramWithdrawals$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordProgramWithdrawalsAction),
-            switchMap(action =>
-                this.withdrawalService.findRecordProgramWithdrawals(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordProgramWithdrawalsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-            )
-        ));
 
     findPagedProgramWithdrawals$ = createEffect(() =>
         this.action$.pipe(
@@ -198,7 +199,7 @@ export class ProgramWithdrawalEffects {
             switchMap(starter => this.withdrawalService.startProgramWithdrawalTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/program-withdrawals/workflow/task', success.result]);
+                        this.router.navigate(['/withdrawal/program-withdrawals/workflow/task', success.result]);
                         return startProgramWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -219,7 +220,7 @@ export class ProgramWithdrawalEffects {
             switchMap(action => this.withdrawalService.completeProgramWithdrawalTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/program-withdrawals/inbox/assigned']);
+                        this.router.navigate(['/withdrawal/program-withdrawals/inbox/assigned']);
                         return completeProgramWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -242,7 +243,7 @@ export class ProgramWithdrawalEffects {
                 this.withdrawalService.claimProgramWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/program-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/program-withdrawal-tasks/assigned']);
                             return claimProgramWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -264,7 +265,7 @@ export class ProgramWithdrawalEffects {
                 this.withdrawalService.releaseProgramWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/program-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/program-withdrawal-tasks/assigned']);
                             return releaseProgramWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -286,7 +287,7 @@ export class ProgramWithdrawalEffects {
             switchMap(action => this.withdrawalService.removeProgramWithdrawalTask(action.taskId, action.body)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/program-withdrawal-tasks/assigned']);
+                        this.router.navigate(['/withdrawal/program-withdrawal-tasks/assigned']);
                         return removeProgramWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

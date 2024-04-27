@@ -13,11 +13,9 @@ import {
     claimDormantWithdrawalTaskAction,
     claimDormantWithdrawalTaskSuccessAction,
     completeDormantWithdrawalTaskAction,
-    completeDormantWithdrawalTaskSuccessAction,
-    countAssignedDormantWithdrawalAction,
-    countAssignedDormantWithdrawalSuccessAction,
-    countPooledDormantWithdrawalAction,
-    countPooledDormantWithdrawalSuccessAction,
+    completeDormantWithdrawalTaskSuccessAction, countDormantWithdrawalTaskAction, countDormantWithdrawalTaskSuccessAction,
+    findArchivedDormantWithdrawalsAction,
+    findArchivedDormantWithdrawalsSuccessAction,
     findAssignedDormantWithdrawalsAction,
     findAssignedDormantWithdrawalsSuccessAction,
     findDormantWithdrawalByReferenceNoAction,
@@ -31,8 +29,6 @@ import {
     findPagedDormantWithdrawalsSuccessAction,
     findPooledDormantWithdrawalsAction,
     findPooledDormantWithdrawalsSuccessAction,
-    findRecordDormantWithdrawalsAction,
-    findRecordDormantWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetAction,
     findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsAction,
@@ -113,6 +109,30 @@ export class DormantWithdrawalEffects {
             ))
     );
 
+    findArchivedDormantWithdrawals$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedDormantWithdrawalsAction),
+            switchMap(action =>
+                this.withdrawalService.findArchivedDormantWithdrawals(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page,
+                ).pipe(
+                    map(result => findArchivedDormantWithdrawalsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
     findDormantWithdrawalTaskByTaskId = createEffect(() =>
         this.action$.pipe(
             ofType(findDormantWithdrawalTaskByTaskIdAction),
@@ -150,29 +170,6 @@ export class DormantWithdrawalEffects {
             )
         ));
 
-    findRecordDormantWithdrawals$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordDormantWithdrawalsAction),
-            switchMap(action =>
-                this.withdrawalService.findRecordDormantWithdrawals(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordDormantWithdrawalsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-            )
-        ));
 
     findPagedDormantWithdrawals$ = createEffect(() =>
         this.action$.pipe(
@@ -200,7 +197,7 @@ export class DormantWithdrawalEffects {
             switchMap(starter => this.withdrawalService.startDormantWithdrawalTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/dormant-withdrawals/workflow/task', success.result]);
+                        this.router.navigate(['/withdrawal/dormant-withdrawals/workflow/task', success.result]);
                         return startDormantWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -221,7 +218,7 @@ export class DormantWithdrawalEffects {
             switchMap(action => this.withdrawalService.completeDormantWithdrawalTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/dormant-withdrawals/inbox/assigned']);
+                        this.router.navigate(['/withdrawal/dormant-withdrawals/inbox/assigned']);
                         return completeDormantWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -244,7 +241,7 @@ export class DormantWithdrawalEffects {
                 this.withdrawalService.claimDormantWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/dormant-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/dormant-withdrawal-tasks/assigned']);
                             return claimDormantWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -266,7 +263,7 @@ export class DormantWithdrawalEffects {
                 this.withdrawalService.releaseDormantWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/dormant-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/dormant-withdrawal-tasks/assigned']);
                             return releaseDormantWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -288,7 +285,7 @@ export class DormantWithdrawalEffects {
             switchMap(action => this.withdrawalService.removeDormantWithdrawalTask(action.taskId, action.body)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/dormant-withdrawal-tasks/assigned']);
+                        this.router.navigate(['/withdrawal/dormant-withdrawal-tasks/assigned']);
                         return removeDormantWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -327,24 +324,24 @@ export class DormantWithdrawalEffects {
         ));
 
 
-    // countAssignedDormantWithdrawalTask = createEffect(() => this.action$.pipe(
-    //     ofType(countAssignedDormantWithdrawalAction),
-    //     switchMap(action =>
-    //         this.withdrawalService.countAssignedDormantWithdrawalTask()
-    //             .pipe(
-    //                 map(result => countAssignedDormantWithdrawalSuccessAction({count: result})),
-    //                 catchError(err => of(toastErrorAction({
-    //                     payload: {
-    //                         life: 5000,
-    //                         severity: 'error',
-    //                         summary: 'Fail',
-    //                         detail: err.error.message
-    //                     }
-    //                 })))
-    //             )
-    //     )
-    // ));
-    //
+    countDormantWithdrawalTask = createEffect(() => this.action$.pipe(
+        ofType(countDormantWithdrawalTaskAction),
+        switchMap(action =>
+            this.withdrawalService.countDormantWithdrawalTask()
+                .pipe(
+                    map(result => countDormantWithdrawalTaskSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+        )
+    ));
+
 
     // related
     // transactions

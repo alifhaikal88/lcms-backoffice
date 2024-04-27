@@ -1,20 +1,17 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initEducationWithdrawalTaskSummary,} from '@app/shared/models/education-withdrawal.model';
 import {
-    countAssignedEducationWithdrawalSuccessAction,
-    countPooledEducationWithdrawalSuccessAction,
+    countEducationWithdrawalTaskSuccessAction, findArchivedEducationWithdrawalsSuccessAction,
     findAssignedEducationWithdrawalsSuccessAction,
     findEducationWithdrawalByReferenceNoSuccessAction,
     findEducationWithdrawalTaskByTaskIdSuccessAction,
     findPagedEducationWithdrawalsSuccessAction,
     findPooledEducationWithdrawalsSuccessAction,
-    findRecordEducationWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
     loadEducationWithdrawalAction,
-    newEducationWithdrawalTaskAction
 } from '@app/withdrawal/education-withdrawals/store/education-withdrawal.action';
 import {
     EducationWithdrawalState,
@@ -33,23 +30,17 @@ const reducer = createReducer(
     on(findPooledEducationWithdrawalsSuccessAction, (state, result) => {
         return {...state, educationWithdrawalTaskResult: result};
     }),
-    on(countAssignedEducationWithdrawalSuccessAction, (state, {count}) => {
-        return {...state, educationWithdrawalAssignedTaskCount: count};
+    on(findArchivedEducationWithdrawalsSuccessAction, (state, result) => {
+        return {...state, educationWithdrawalRecordResult: result};
     }),
-    on(countPooledEducationWithdrawalSuccessAction, (state, {count}) => {
-        return {...state, educationWithdrawalPooledTaskCount: count};
+    on(countEducationWithdrawalTaskSuccessAction, (state, count) => {
+        return {...state, educationWithdrawalTaskCount: count};
     }),
     on(findEducationWithdrawalTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, educationWithdrawalTask: result};
     }),
     on(loadEducationWithdrawalAction, (state, result) => {
         return {...state, educationWithdrawal: result};
-    }),
-    on(newEducationWithdrawalTaskAction, (state, result) => {
-        return {...state, educationWithdrawalTask: initEducationWithdrawalTaskSummary};
-    }),
-    on(findRecordEducationWithdrawalsSuccessAction, (state, result) => {
-        return {...state, educationWithdrawalRecordResult: result};
     }),
     on(findEducationWithdrawalByReferenceNoSuccessAction, (state, result) => {
         return {...state, educationWithdrawal: result};

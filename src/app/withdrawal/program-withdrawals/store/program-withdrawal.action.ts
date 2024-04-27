@@ -25,17 +25,13 @@ export const FIND_ASSIGNED_PROGRAM_WITHDRAWALS_ERROR = '[ProgramWithdrawal] Find
 export const FIND_POOLED_PROGRAM_WITHDRAWALS = '[ProgramWithdrawal] Find Pooled ProgramWithdrawals';
 export const FIND_POOLED_PROGRAM_WITHDRAWALS_SUCCESS = '[ProgramWithdrawal] Find Pooled ProgramWithdrawals Success';
 export const FIND_POOLED_PROGRAM_WITHDRAWALS_ERROR = '[ProgramWithdrawal] Find Pooled ProgramWithdrawals Error';
-
-export const FIND_RECORD_PROGRAM_WITHDRAWALS = '[ProgramWithdrawal] Find Archived ProgramWithdrawals';
-export const FIND_RECORD_PROGRAM_WITHDRAWALS_SUCCESS = '[ProgramWithdrawal] Find Archived ProgramWithdrawals Success';
-export const FIND_RECORD_PROGRAM_WITHDRAWALS_ERROR = '[ProgramWithdrawal] Find Archived ProgramWithdrawals Error';
 export const FIND_ARCHIVED_PROGRAM_WITHDRAWALS = '[ProgramWithdrawal] Find Archived ProgramWithdrawals';
 export const FIND_ARCHIVED_PROGRAM_WITHDRAWALS_SUCCESS = '[ProgramWithdrawal] Find Archived ProgramWithdrawals Success';
 export const FIND_ARCHIVED_PROGRAM_WITHDRAWALS_ERROR = '[ProgramWithdrawal] Find Archived ProgramWithdrawals Error';
-
 export const COUNT_PROGRAM_WITHDRAWAL_TASK = '[ProgramWithdrawal] Count ProgramWithdrawal Task';
 export const COUNT_PROGRAM_WITHDRAWAL_TASK_SUCCESS = '[ProgramWithdrawal] Count ProgramWithdrawal Task Success';
 export const COUNT_PROGRAM_WITHDRAWAL_TASK_ERROR = '[ProgramWithdrawal] Count ProgramWithdrawal Task Error';
+
 
 export const FIND_PROGRAM_WITHDRAWAL_TASK_BY_TASK_ID = '[ProgramWithdrawal] Find ProgramWithdrawal Task By Task Id';
 export const FIND_PROGRAM_WITHDRAWAL_TASK_BY_TASK_ID_SUCCESS = '[ProgramWithdrawal] Find ProgramWithdrawal Task By Task Id Success';
@@ -114,24 +110,6 @@ export const findProgramWithdrawalByReferenceNoErrorAction = createAction(
     FIND_PROGRAM_WITHDRAWAL_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordProgramWithdrawalsAction = createAction(
-    FIND_RECORD_PROGRAM_WITHDRAWALS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordProgramWithdrawalsSuccessAction = createAction(
-    FIND_RECORD_PROGRAM_WITHDRAWALS_SUCCESS,
-    props<ProgramWithdrawalRecordSummaryResult>());
-
-export const findRecordProgramWithdrawalsErrorAction = createAction(
-    FIND_RECORD_PROGRAM_WITHDRAWALS_ERROR,
-    props<ApplicationError>());
-
 export const findAssignedProgramWithdrawalsAction = createAction(
     FIND_ASSIGNED_PROGRAM_WITHDRAWALS,
     props<{ filter?: string, page?: number }>());
@@ -158,7 +136,7 @@ export const findPooledProgramWithdrawalsErrorAction = createAction(
 
 export const findArchivedProgramWithdrawalsAction = createAction(
     FIND_ARCHIVED_PROGRAM_WITHDRAWALS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
 
 export const findArchivedProgramWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_PROGRAM_WITHDRAWALS_SUCCESS,
@@ -178,6 +156,8 @@ export const countProgramWithdrawalTaskSuccessAction = createAction(
 export const countProgramWithdrawalTaskErrorAction = createAction(
     COUNT_PROGRAM_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
+
+
 
 export const findPagedProgramWithdrawalsAction = createAction(
     FIND_PAGED_PROGRAM_WITHDRAWALS,

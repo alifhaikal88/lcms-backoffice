@@ -127,7 +127,7 @@ export class FiftyWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
     back() {
-        this.router.navigate(['withdrawal/fifty-withdrawals/inbox/assigned']);
+        this.router.navigate(['/withdrawal/fifty-withdrawals/inbox/assigned']);
     }
 
     ngAfterViewInit() {

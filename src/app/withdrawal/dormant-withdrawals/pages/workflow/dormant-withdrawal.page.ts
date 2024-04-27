@@ -127,7 +127,7 @@ export class DormantWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
     back() {
-        this.router.navigate(['withdrawal/dormant-withdrawals/inbox/assigned']);
+        this.router.navigate(['/withdrawal/dormant-withdrawals/inbox/assigned']);
     }
 
     ngAfterViewInit() {

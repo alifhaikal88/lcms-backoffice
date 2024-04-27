@@ -17,6 +17,7 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_DISABILITY_WITHDRAWALS = '[DisabilityWithdrawal] Find Assigned DisabilityWithdrawals';
 export const FIND_ASSIGNED_DISABILITY_WITHDRAWALS_SUCCESS = '[DisabilityWithdrawal] Find Assigned DisabilityWithdrawals Success';
@@ -24,20 +25,13 @@ export const FIND_ASSIGNED_DISABILITY_WITHDRAWALS_ERROR = '[DisabilityWithdrawal
 export const FIND_POOLED_DISABILITY_WITHDRAWALS = '[DisabilityWithdrawal] Find Pooled DisabilityWithdrawals';
 export const FIND_POOLED_DISABILITY_WITHDRAWALS_SUCCESS = '[DisabilityWithdrawal] Find Pooled DisabilityWithdrawals Success';
 export const FIND_POOLED_DISABILITY_WITHDRAWALS_ERROR = '[DisabilityWithdrawal] Find Pooled DisabilityWithdrawals Error';
-
-export const FIND_RECORD_DISABILITY_WITHDRAWALS = '[DisabilityWithdrawal] Find Archived DisabilityWithdrawals';
-export const FIND_RECORD_DISABILITY_WITHDRAWALS_SUCCESS = '[DisabilityWithdrawal] Find Archived DisabilityWithdrawals Success';
-export const FIND_RECORD_DISABILITY_WITHDRAWALS_ERROR = '[DisabilityWithdrawal] Find Archived DisabilityWithdrawals Error';
 export const FIND_ARCHIVED_DISABILITY_WITHDRAWALS = '[DisabilityWithdrawal] Find Archived DisabilityWithdrawals';
 export const FIND_ARCHIVED_DISABILITY_WITHDRAWALS_SUCCESS = '[DisabilityWithdrawal] Find Archived DisabilityWithdrawals Success';
 export const FIND_ARCHIVED_DISABILITY_WITHDRAWALS_ERROR = '[DisabilityWithdrawal] Find Archived DisabilityWithdrawals Error';
+export const COUNT_DISABILITY_WITHDRAWAL_TASK = '[DisabilityWithdrawal] Count  DisabilityWithdrawal Task';
+export const COUNT_DISABILITY_WITHDRAWAL_TASK_SUCCESS = '[DisabilityWithdrawal] Count  DisabilityWithdrawals Task Success';
+export const COUNT_DISABILITY_WITHDRAWAL_TASK_ERROR = '[DisabilityWithdrawal] Count  DisabilityWithdrawals Task Error';
 
-export const COUNT_ASSIGNED_DISABILITY_WITHDRAWAL = '[DisabilityWithdrawal] Count Assigned DisabilityWithdrawals';
-export const COUNT_ASSIGNED_DISABILITY_WITHDRAWAL_SUCCESS = '[DisabilityWithdrawal] Count Assigned DisabilityWithdrawals Success';
-export const COUNT_ASSIGNED_DISABILITY_WITHDRAWAL_ERROR = '[DisabilityWithdrawal] Count Assigned DisabilityWithdrawals Error';
-export const COUNT_POOLED_DISABILITY_WITHDRAWAL = '[DisabilityWithdrawal] Count Pooled DisabilityWithdrawals';
-export const COUNT_POOLED_DISABILITY_WITHDRAWAL_SUCCESS = '[DisabilityWithdrawal] Count Pooled DisabilityWithdrawals Success';
-export const COUNT_POOLED_DISABILITY_WITHDRAWAL_ERROR = '[DisabilityWithdrawal] Count Pooled DisabilityWithdrawals Error';
 
 export const FIND_DISABILITY_WITHDRAWAL_TASK_BY_TASK_ID = '[DisabilityWithdrawal] Find DisabilityWithdrawal Task By Task Id';
 export const FIND_DISABILITY_WITHDRAWAL_TASK_BY_TASK_ID_SUCCESS = '[DisabilityWithdrawal] Find DisabilityWithdrawal Task By Task Id Success';
@@ -75,7 +69,6 @@ export const UPDATE_DISABILITY_WITHDRAWAL_ERROR = '[DisabilityWithdrawal] Update
 export const QUERY_DISABILITY_WITHDRAWAL_TASK = '[DisabilityWithdrawal] Query DisabilityWithdrawal task';
 export const QUERY_DISABILITY_WITHDRAWAL_TASK_SUCCESS = '[DisabilityWithdrawal] Query DisabilityWithdrawal task success';
 export const QUERY_DISABILITY_WITHDRAWAL_TASK_ERROR = '[DisabilityWithdrawal] Query DisabilityWithdrawal task error';
-export const NEW_DISABILITY_WITHDRAWAL_TASK = '[DisabilityWithdrawal] New DisabilityWithdrawal';
 export const RELOAD_DISABILITY_WITHDRAWAL_PAGE = '[DisabilityWithdrawal] Reload DisabilityWithdrawal page';
 export const LOAD_DISABILITY_WITHDRAWAL = '[DisabilityWithdrawal] Load DisabilityWithdrawal';
 export const RESET_DISABILITY_WITHDRAWAL = '[DisabilityWithdrawal] Reset DisabilityWithdrawal';
@@ -117,23 +110,6 @@ export const findDisabilityWithdrawalByReferenceNoErrorAction = createAction(
     FIND_DISABILITY_WITHDRAWAL_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordDisabilityWithdrawalsAction = createAction(
-    FIND_RECORD_DISABILITY_WITHDRAWALS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordDisabilityWithdrawalsSuccessAction = createAction(
-    FIND_RECORD_DISABILITY_WITHDRAWALS_SUCCESS,
-    props<DisabilityWithdrawalRecordSummaryResult>());
-
-export const findRecordDisabilityWithdrawalsErrorAction = createAction(
-    FIND_RECORD_DISABILITY_WITHDRAWALS_ERROR,
-    props<ApplicationError>());
 
 export const findAssignedDisabilityWithdrawalsAction = createAction(
     FIND_ASSIGNED_DISABILITY_WITHDRAWALS,
@@ -161,7 +137,13 @@ export const findPooledDisabilityWithdrawalsErrorAction = createAction(
 
 export const findArchivedDisabilityWithdrawalsAction = createAction(
     FIND_ARCHIVED_DISABILITY_WITHDRAWALS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{
+        filter: string,
+        fromDate: Date,
+        toDate: Date
+        page: number,
+        flowState: FlowState,
+    }>());
 
 export const findArchivedDisabilityWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_DISABILITY_WITHDRAWALS_SUCCESS,
@@ -171,27 +153,18 @@ export const findArchivedDisabilityWithdrawalsErrorAction = createAction(
     FIND_ARCHIVED_DISABILITY_WITHDRAWALS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedDisabilityWithdrawalAction = createAction(
-    COUNT_ASSIGNED_DISABILITY_WITHDRAWAL);
+export const countDisabilityWithdrawalTaskAction = createAction(
+    COUNT_DISABILITY_WITHDRAWAL_TASK);
 
-export const countAssignedDisabilityWithdrawalSuccessAction = createAction(
-    COUNT_ASSIGNED_DISABILITY_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
+export const countDisabilityWithdrawalTaskSuccessAction = createAction(
+    COUNT_DISABILITY_WITHDRAWAL_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedDisabilityWithdrawalErrorAction = createAction(
-    COUNT_ASSIGNED_DISABILITY_WITHDRAWAL_ERROR,
+export const countDisabilityWithdrawalTaskErrorAction = createAction(
+    COUNT_DISABILITY_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
 
-export const countPooledDisabilityWithdrawalAction = createAction(
-    COUNT_POOLED_DISABILITY_WITHDRAWAL);
 
-export const countPooledDisabilityWithdrawalSuccessAction = createAction(
-    COUNT_POOLED_DISABILITY_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledDisabilityWithdrawalErrorAction = createAction(
-    COUNT_POOLED_DISABILITY_WITHDRAWAL_ERROR,
-    props<ApplicationError>());
 
 export const findPagedDisabilityWithdrawalsAction = createAction(
     FIND_PAGED_DISABILITY_WITHDRAWALS,
@@ -312,9 +285,6 @@ export const QueryDisabilityWithdrawalTaskSuccessAction = createAction(
 export const queryDisabilityWithdrawalTaskErrorAction = createAction(
     QUERY_DISABILITY_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
-
-export const newDisabilityWithdrawalTaskAction = createAction(
-    NEW_DISABILITY_WITHDRAWAL_TASK);
 
 export const reloadDisabilityWithdrawalPageAction = createAction(
     RELOAD_DISABILITY_WITHDRAWAL_PAGE);

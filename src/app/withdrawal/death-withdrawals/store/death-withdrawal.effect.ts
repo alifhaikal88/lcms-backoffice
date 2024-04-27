@@ -16,12 +16,12 @@ import {
     claimDeathWithdrawalTaskSuccessAction,
     completeDeathWithdrawalTaskAction,
     completeDeathWithdrawalTaskSuccessAction,
-    countAssignedDeathWithdrawalAction,
-    countAssignedDeathWithdrawalSuccessAction,
-    countPooledDeathWithdrawalAction,
-    countPooledDeathWithdrawalSuccessAction,
+    countDeathWithdrawalTaskAction,
+    countDeathWithdrawalTaskSuccessAction,
     deleteDeathWithdrawalBeneficiaryAction,
     deleteDeathWithdrawalBeneficiarySuccessAction,
+    findArchivedDeathWithdrawalsAction,
+    findArchivedDeathWithdrawalsSuccessAction,
     findAssignedDeathWithdrawalsAction,
     findAssignedDeathWithdrawalsSuccessAction,
     findDeathWithdrawalBeneficiariesAction,
@@ -37,8 +37,6 @@ import {
     findPagedDeathWithdrawalsSuccessAction,
     findPooledDeathWithdrawalsAction,
     findPooledDeathWithdrawalsSuccessAction,
-    findRecordDeathWithdrawalsAction,
-    findRecordDeathWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetAction,
     findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsAction,
@@ -56,7 +54,9 @@ import {
     removeDeathWithdrawalTaskSuccessAction,
     startDeathWithdrawalTaskAction,
     startDeathWithdrawalTaskSuccessAction,
-    updateDeathWithdrawalAction, updateDeathWithdrawalBeneficiaryAction, updateDeathWithdrawalBeneficiarySuccessAction,
+    updateDeathWithdrawalAction,
+    updateDeathWithdrawalBeneficiaryAction,
+    updateDeathWithdrawalBeneficiarySuccessAction,
     updateDeathWithdrawalSuccessAction,
 } from '@app/withdrawal/death-withdrawals/store/death-withdrawal.action';
 import {TypedAction} from '@ngrx/store/src/models';
@@ -119,6 +119,31 @@ export class DeathWithdrawalEffects {
             ))
     );
 
+    findArchivedDeathWithdrawals$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedDeathWithdrawalsAction),
+            switchMap(action =>
+                this.withdrawalService.findArchivedDeathWithdrawals(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page,
+                ).pipe(
+                    map(result => findArchivedDeathWithdrawalsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
+
     findDeathWithdrawalTaskByTaskId = createEffect(() =>
         this.action$.pipe(
             ofType(findDeathWithdrawalTaskByTaskIdAction),
@@ -156,30 +181,6 @@ export class DeathWithdrawalEffects {
             )
         ));
 
-    findRecordDeathWithdrawals$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordDeathWithdrawalsAction),
-            switchMap(action =>
-                this.withdrawalService.findRecordDeathWithdrawals(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordDeathWithdrawalsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-            )
-        ));
-
     findPagedDeathWithdrawals$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedDeathWithdrawalsAction),
@@ -206,7 +207,7 @@ export class DeathWithdrawalEffects {
             switchMap(starter => this.withdrawalService.startDeathWithdrawalTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/death-withdrawals/workflow/task', success.result]);
+                        this.router.navigate(['/withdrawal/death-withdrawals/workflow/task', success.result]);
                         return startDeathWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -227,7 +228,7 @@ export class DeathWithdrawalEffects {
             switchMap(action => this.withdrawalService.completeDeathWithdrawalTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/death-withdrawals/inbox/assigned']);
+                        this.router.navigate(['/withdrawal/death-withdrawals/inbox/assigned']);
                         return completeDeathWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -250,7 +251,7 @@ export class DeathWithdrawalEffects {
                 this.withdrawalService.claimDeathWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/death-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/death-withdrawal-tasks/assigned']);
                             return claimDeathWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -272,7 +273,7 @@ export class DeathWithdrawalEffects {
                 this.withdrawalService.releaseDeathWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/death-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/death-withdrawal-tasks/assigned']);
                             return releaseDeathWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -294,7 +295,7 @@ export class DeathWithdrawalEffects {
             switchMap(action => this.withdrawalService.removeDeathWithdrawalTask(action.taskId, action.body)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/death-withdrawal-tasks/assigned']);
+                        this.router.navigate(['/withdrawal/death-withdrawal-tasks/assigned']);
                         return removeDeathWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -332,24 +333,23 @@ export class DeathWithdrawalEffects {
             ),
         ));
 
-
-    // countAssignedDeathWithdrawalTask = createEffect(() => this.action$.pipe(
-    //     ofType(countAssignedDeathWithdrawalAction),
-    //     switchMap(action =>
-    //         this.withdrawalService.countAssignedDeathWithdrawalTask()
-    //             .pipe(
-    //                 map(result => countAssignedDeathWithdrawalSuccessAction({count: result})),
-    //                 catchError(err => of(toastErrorAction({
-    //                     payload: {
-    //                         life: 5000,
-    //                         severity: 'error',
-    //                         summary: 'Fail',
-    //                         detail: err.error.message
-    //                     }
-    //                 })))
-    //             )
-    //     )
-    // ));
+    countDeathWithdrawalTask = createEffect(() => this.action$.pipe(
+        ofType(countDeathWithdrawalTaskAction),
+        switchMap(action =>
+            this.withdrawalService.countDeathWithdrawalTask()
+                .pipe(
+                    map(result => countDeathWithdrawalTaskSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+        )
+    ));
 
 
     // related

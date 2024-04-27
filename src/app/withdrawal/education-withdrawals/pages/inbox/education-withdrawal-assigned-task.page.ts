@@ -11,12 +11,10 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
-    countAssignedEducationWithdrawalAction,
-    countPooledEducationWithdrawalAction,
+    completeEducationWithdrawalTaskAction,
     findAssignedEducationWithdrawalsAction
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
 import {
-    selectEducationWithdrawalAssignedCountTask,
     selectEducationWithdrawalAssignedTaskResult
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
 
@@ -27,7 +25,6 @@ import {
 })
 export class EducationWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     educationWithdrawalAssignedTaskResult$!: Observable<EducationWithdrawalTaskSummaryResult>;
-    educationWithdrawalAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,26 +43,15 @@ export class EducationWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.educationWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectEducationWithdrawalAssignedTaskResult));
-        this.educationWithdrawalAssignedCountTask$ = this.store.pipe(select(selectEducationWithdrawalAssignedCountTask));
         this.store.dispatch(findAssignedEducationWithdrawalsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedEducationWithdrawalAction());
-    }
-
-    createTask() {
-        this.router.navigate(['withdrawal/education-withdrawals/workflow/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['withdrawal/education-withdrawals/workflow/task', taskId]);
+        this.router.navigate(['/withdrawal/education-withdrawals/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeEducationWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.store.dispatch(countAssignedEducationWithdrawalAction());
-                this.store.dispatch(countPooledEducationWithdrawalAction());
-            });
+        this.store.dispatch(completeEducationWithdrawalTaskAction({taskId:taskId}))
     }
 
     loadTasks() {

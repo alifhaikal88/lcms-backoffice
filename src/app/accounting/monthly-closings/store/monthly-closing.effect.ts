@@ -16,7 +16,7 @@ import {
     claimMonthlyClosingTaskSuccessAction,
     completeMonthlyClosingTaskAction,
     completeMonthlyClosingTaskSuccessAction, countMonthlyClosingTaskAction,
-    countMonthlyClosingTaskSuccessAction,
+    countMonthlyClosingTaskSuccessAction, findArchivedMonthlyClosingsAction, findArchivedMonthlyClosingsSuccessAction,
     findAssignedMonthlyClosingsAction,
     findAssignedMonthlyClosingsSuccessAction,
     findMonthlyClosingByReferenceNoAction,
@@ -97,29 +97,29 @@ export class MonthlyClosingEffects {
             ))
     );
 
-    // findArchivedMonthlyClosings$ = createEffect(() =>
-    //     this.action$.pipe(
-    //         ofType(findRecordMonthlyClosingsAction),
-    //         switchMap(action =>
-    //             this.accountingService.findRecordMonthlyClosings(
-    //                 action.filter,
-    //                 action.page,
-    //                 action.flowState,
-    //                 action.fromDate,
-    //                 action.toDate
-    //             ).pipe(
-    //                 map(result => findRecordMonthlyClosingsSuccessAction(result)),
-    //                 catchError(err => of(toastErrorAction({
-    //                     payload: {
-    //                         life: 5000,
-    //                         severity: 'error',
-    //                         summary: 'Fail',
-    //                         detail: err.error.message
-    //                     }
-    //                 })))
-    //             )
-    //         )
-    //     ));
+    findArchivedMonthlyClosings$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedMonthlyClosingsAction),
+            switchMap(action =>
+                this.accountingService.findArchivedMonthlyClosings(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page,
+                ).pipe(
+                    map(result => findArchivedMonthlyClosingsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
 
 
     findMonthlyClosingTaskByTaskId = createEffect(() =>

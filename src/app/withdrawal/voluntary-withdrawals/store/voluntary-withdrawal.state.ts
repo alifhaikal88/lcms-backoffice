@@ -17,15 +17,15 @@ import {
     initWithdrawalDocumentChecklists,
     WithdrawalDocumentChecklist
 } from "@app/shared/models/withdrawal-document-checklist.model";
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface VoluntaryWithdrawalState {
+    voluntaryWithdrawalTaskCount: TaskCount;
     voluntaryWithdrawalTaskResult: VoluntaryWithdrawalTaskSummaryResult;
     voluntaryWithdrawalTask: VoluntaryWithdrawalTaskSummary;
     voluntaryWithdrawalRecordResult: VoluntaryWithdrawalRecordSummaryResult;
     voluntaryWithdrawalResult: VoluntaryWithdrawalResult;
     voluntaryWithdrawal: VoluntaryWithdrawal;
-    voluntaryWithdrawalAssignedTaskCount: number;
-    voluntaryWithdrawalPooledTaskCount: number;
     voluntaryWithdrawalDocuments: WithdrawalDocument[];
     voluntaryWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     voluntaryWithdrawalTransactions: WithdrawalTransaction[];
@@ -33,13 +33,12 @@ export interface VoluntaryWithdrawalState {
 }
 
 export const initState: VoluntaryWithdrawalState = {
+    voluntaryWithdrawalTaskCount: initTaskCount,
     voluntaryWithdrawalTaskResult: initVoluntaryWithdrawalTaskResult,
     voluntaryWithdrawalTask: initVoluntaryWithdrawalTaskSummary,
     voluntaryWithdrawalRecordResult: initVoluntaryWithdrawalRecordResult,
     voluntaryWithdrawalResult: initVoluntaryWithdrawalResult,
     voluntaryWithdrawal: initVoluntaryWithdrawal,
-    voluntaryWithdrawalAssignedTaskCount: 0,
-    voluntaryWithdrawalPooledTaskCount: 0,
     voluntaryWithdrawalDocuments: initWithdrawalDocuments,
     voluntaryWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     voluntaryWithdrawalTransactions: initWithdrawalTransactions,

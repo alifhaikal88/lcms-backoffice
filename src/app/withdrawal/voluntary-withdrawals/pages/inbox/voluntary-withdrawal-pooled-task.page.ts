@@ -4,18 +4,15 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {VoluntaryWithdrawalTaskSummaryResult} from "@app/shared/models/voluntary-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {
-    selectVoluntaryWithdrawalPooledCountTask,
     selectVoluntaryWithdrawalPooledTaskResult
 } from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.selector";
 import {
-    countAssignedVoluntaryWithdrawalAction,
-    countPooledVoluntaryWithdrawalAction,
+    claimVoluntaryWithdrawalTaskAction, completeVoluntaryWithdrawalTaskAction,
     findPooledVoluntaryWithdrawalsAction
 } from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action";
 import {LIMIT} from "@app/app.constants";
@@ -27,7 +24,6 @@ import {LIMIT} from "@app/app.constants";
 })
 export class VoluntaryWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     voluntaryWithdrawalPooledTaskResult$!: Observable<VoluntaryWithdrawalTaskSummaryResult>;
-    voluntaryWithdrawalPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,29 +42,15 @@ export class VoluntaryWithdrawalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.voluntaryWithdrawalPooledTaskResult$ = this.store.pipe(select(selectVoluntaryWithdrawalPooledTaskResult));
-        this.voluntaryWithdrawalPooledCountTask$ = this.store.pipe(select(selectVoluntaryWithdrawalPooledCountTask));
         this.store.dispatch(findPooledVoluntaryWithdrawalsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledVoluntaryWithdrawalAction());
     }
 
     claimTask(taskId: string) {
-        this.withdrawalService.claimVoluntaryWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedVoluntaryWithdrawalAction());
-                this.store.dispatch(countPooledVoluntaryWithdrawalAction());
-            });
+        this.store.dispatch(claimVoluntaryWithdrawalTaskAction({taskId:taskId}));
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeVoluntaryWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedVoluntaryWithdrawalAction());
-                this.store.dispatch(countPooledVoluntaryWithdrawalAction());
-            });
+        this.store.dispatch(completeVoluntaryWithdrawalTaskAction({taskId:taskId}));
     }
 
     resetForm() {

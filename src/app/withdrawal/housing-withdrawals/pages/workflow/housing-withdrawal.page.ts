@@ -127,7 +127,7 @@ export class HousingWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
     back() {
-        this.router.navigate(['withdrawal/housing-withdrawals/inbox/assigned']);
+        this.router.navigate(['/withdrawal/housing-withdrawals/inbox/assigned']);
     }
 
     ngAfterViewInit() {

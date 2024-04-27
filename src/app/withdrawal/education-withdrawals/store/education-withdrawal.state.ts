@@ -17,15 +17,15 @@ import {
     initWithdrawalDocumentChecklists,
     WithdrawalDocumentChecklist
 } from "@app/shared/models/withdrawal-document-checklist.model";
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface EducationWithdrawalState {
+    educationWithdrawalTaskCount: TaskCount;
     educationWithdrawalTaskResult: EducationWithdrawalTaskSummaryResult;
     educationWithdrawalTask: EducationWithdrawalTaskSummary;
     educationWithdrawalRecordResult: EducationWithdrawalRecordSummaryResult;
     educationWithdrawalResult: EducationWithdrawalResult;
     educationWithdrawal: EducationWithdrawal;
-    educationWithdrawalAssignedTaskCount: number;
-    educationWithdrawalPooledTaskCount: number;
     educationWithdrawalDocuments: WithdrawalDocument[];
     educationWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     educationWithdrawalTransactions: WithdrawalTransaction[];
@@ -33,13 +33,12 @@ export interface EducationWithdrawalState {
 }
 
 export const initState: EducationWithdrawalState = {
+    educationWithdrawalTaskCount: initTaskCount,
     educationWithdrawalTaskResult: initEducationWithdrawalTaskResult,
     educationWithdrawalTask: initEducationWithdrawalTaskSummary,
     educationWithdrawalRecordResult: initEducationWithdrawalRecordResult,
     educationWithdrawalResult: initEducationWithdrawalResult,
     educationWithdrawal: initEducationWithdrawal,
-    educationWithdrawalAssignedTaskCount: 0,
-    educationWithdrawalPooledTaskCount: 0,
     educationWithdrawalDocuments: initWithdrawalDocuments,
     educationWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     educationWithdrawalTransactions: initWithdrawalTransactions,

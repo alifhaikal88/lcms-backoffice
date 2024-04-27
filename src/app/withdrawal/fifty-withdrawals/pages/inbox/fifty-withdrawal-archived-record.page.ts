@@ -9,7 +9,7 @@ import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {FiftyWithdrawalState} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.state";
 import {selectFiftyWithdrawalRecordResult} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.selector";
-import {findRecordFiftyWithdrawalsAction} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
+import {findArchivedFiftyWithdrawalsAction} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -51,11 +51,11 @@ export class FiftyWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
     }
 
     search() {
-        this.store.dispatch(findRecordFiftyWithdrawalsAction({
+        this.store.dispatch(findArchivedFiftyWithdrawalsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
@@ -86,11 +86,11 @@ export class FiftyWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordFiftyWithdrawalsAction({
+        this.store.dispatch(findArchivedFiftyWithdrawalsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
         // }

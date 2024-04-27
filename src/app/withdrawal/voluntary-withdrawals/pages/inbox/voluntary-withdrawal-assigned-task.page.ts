@@ -11,12 +11,10 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
-    countAssignedVoluntaryWithdrawalAction,
-    countPooledVoluntaryWithdrawalAction,
+    completeVoluntaryWithdrawalTaskAction,
     findAssignedVoluntaryWithdrawalsAction
 } from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action";
 import {
-    selectVoluntaryWithdrawalAssignedCountTask,
     selectVoluntaryWithdrawalAssignedTaskResult
 } from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.selector";
 
@@ -27,7 +25,6 @@ import {
 })
 export class VoluntaryWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     voluntaryWithdrawalAssignedTaskResult$!: Observable<VoluntaryWithdrawalTaskSummaryResult>;
-    voluntaryWithdrawalAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,26 +43,15 @@ export class VoluntaryWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.voluntaryWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectVoluntaryWithdrawalAssignedTaskResult));
-        this.voluntaryWithdrawalAssignedCountTask$ = this.store.pipe(select(selectVoluntaryWithdrawalAssignedCountTask));
         this.store.dispatch(findAssignedVoluntaryWithdrawalsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedVoluntaryWithdrawalAction());
-    }
-
-    createTask() {
-        this.router.navigate(['withdrawal/voluntary-withdrawals/workflow/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['withdrawal/voluntary-withdrawals/workflow/task', taskId]);
+        this.router.navigate(['/withdrawal/voluntary-withdrawals/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeVoluntaryWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.store.dispatch(countAssignedVoluntaryWithdrawalAction());
-                this.store.dispatch(countPooledVoluntaryWithdrawalAction());
-            });
+        this.store.dispatch(completeVoluntaryWithdrawalTaskAction({taskId: taskId}));
     }
 
     loadTasks() {

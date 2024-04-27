@@ -4,18 +4,15 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {HousingWithdrawalTaskSummaryResult} from "@app/shared/models/housing-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {
-    selectHousingWithdrawalPooledCountTask,
     selectHousingWithdrawalPooledTaskResult
 } from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.selector";
 import {
-    countAssignedHousingWithdrawalAction,
-    countPooledHousingWithdrawalAction,
+    claimHousingWithdrawalTaskAction, completeHousingWithdrawalTaskAction,
     findPooledHousingWithdrawalsAction
 } from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action";
 import {LIMIT} from "@app/app.constants";
@@ -27,7 +24,6 @@ import {LIMIT} from "@app/app.constants";
 })
 export class HousingWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     housingWithdrawalPooledTaskResult$!: Observable<HousingWithdrawalTaskSummaryResult>;
-    housingWithdrawalPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,29 +42,15 @@ export class HousingWithdrawalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.housingWithdrawalPooledTaskResult$ = this.store.pipe(select(selectHousingWithdrawalPooledTaskResult));
-        this.housingWithdrawalPooledCountTask$ = this.store.pipe(select(selectHousingWithdrawalPooledCountTask));
         this.store.dispatch(findPooledHousingWithdrawalsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledHousingWithdrawalAction());
     }
 
     claimTask(taskId: string) {
-        this.withdrawalService.claimHousingWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedHousingWithdrawalAction());
-                this.store.dispatch(countPooledHousingWithdrawalAction());
-            });
+        this.store.dispatch(claimHousingWithdrawalTaskAction({taskId:taskId}));
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeHousingWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedHousingWithdrawalAction());
-                this.store.dispatch(countPooledHousingWithdrawalAction());
-            });
+        this.store.dispatch(completeHousingWithdrawalTaskAction({taskId:taskId}));
     }
 
     resetForm() {

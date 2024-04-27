@@ -1,20 +1,18 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initHousingWithdrawalTaskSummary,} from '@app/shared/models/housing-withdrawal.model';
 import {
-    countAssignedHousingWithdrawalSuccessAction,
-    countPooledHousingWithdrawalSuccessAction,
+    countHousingWithdrawalTaskSuccessAction,
+    findArchivedHousingWithdrawalsSuccessAction,
     findAssignedHousingWithdrawalsSuccessAction,
     findHousingWithdrawalByReferenceNoSuccessAction,
     findHousingWithdrawalTaskByTaskIdSuccessAction,
     findPagedHousingWithdrawalsSuccessAction,
     findPooledHousingWithdrawalsSuccessAction,
-    findRecordHousingWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
     loadHousingWithdrawalAction,
-    newHousingWithdrawalTaskAction
 } from '@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action';
 import {HousingWithdrawalState, initState} from '@app/withdrawal/housing-withdrawals/store/housing-withdrawal.state';
 
@@ -30,23 +28,17 @@ const reducer = createReducer(
     on(findPooledHousingWithdrawalsSuccessAction, (state, result) => {
         return {...state, housingWithdrawalTaskResult: result};
     }),
-    on(countAssignedHousingWithdrawalSuccessAction, (state, {count}) => {
-        return {...state, housingWithdrawalAssignedTaskCount: count};
+    on(findArchivedHousingWithdrawalsSuccessAction, (state, result) => {
+        return {...state, housingWithdrawalRecordResult: result};
     }),
-    on(countPooledHousingWithdrawalSuccessAction, (state, {count}) => {
-        return {...state, housingWithdrawalPooledTaskCount: count};
+    on(countHousingWithdrawalTaskSuccessAction, (state, count) => {
+        return {...state, housingWithdrawalTaskCount: count};
     }),
     on(findHousingWithdrawalTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, housingWithdrawalTask: result};
     }),
     on(loadHousingWithdrawalAction, (state, result) => {
         return {...state, housingWithdrawal: result};
-    }),
-    on(newHousingWithdrawalTaskAction, (state, result) => {
-        return {...state, housingWithdrawalTask: initHousingWithdrawalTaskSummary};
-    }),
-    on(findRecordHousingWithdrawalsSuccessAction, (state, result) => {
-        return {...state, housingWithdrawalRecordResult: result};
     }),
     on(findHousingWithdrawalByReferenceNoSuccessAction, (state, result) => {
         return {...state, housingWithdrawal: result};

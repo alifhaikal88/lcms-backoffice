@@ -127,7 +127,7 @@ export class ProgramWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
     back() {
-        this.router.navigate(['withdrawal/program-withdrawals/inbox/assigned']);
+        this.router.navigate(['/withdrawal/program-withdrawals/inbox/assigned']);
     }
 
     ngAfterViewInit() {

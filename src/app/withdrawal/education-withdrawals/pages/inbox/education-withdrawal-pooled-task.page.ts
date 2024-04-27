@@ -10,12 +10,10 @@ import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {EducationWithdrawalTaskSummaryResult} from "@app/shared/models/education-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {
-    selectEducationWithdrawalPooledCountTask,
     selectEducationWithdrawalPooledTaskResult
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
 import {
-    countAssignedEducationWithdrawalAction,
-    countPooledEducationWithdrawalAction,
+    claimEducationWithdrawalTaskAction, completeEducationWithdrawalTaskAction,
     findPooledEducationWithdrawalsAction
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
 import {LIMIT} from "@app/app.constants";
@@ -27,7 +25,6 @@ import {LIMIT} from "@app/app.constants";
 })
 export class EducationWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     educationWithdrawalPooledTaskResult$!: Observable<EducationWithdrawalTaskSummaryResult>;
-    educationWithdrawalPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,29 +43,15 @@ export class EducationWithdrawalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.educationWithdrawalPooledTaskResult$ = this.store.pipe(select(selectEducationWithdrawalPooledTaskResult));
-        this.educationWithdrawalPooledCountTask$ = this.store.pipe(select(selectEducationWithdrawalPooledCountTask));
         this.store.dispatch(findPooledEducationWithdrawalsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledEducationWithdrawalAction());
     }
 
     claimTask(taskId: string) {
-        this.withdrawalService.claimEducationWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedEducationWithdrawalAction());
-                this.store.dispatch(countPooledEducationWithdrawalAction());
-            });
+        this.store.dispatch(completeEducationWithdrawalTaskAction({taskId:taskId}))
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeEducationWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedEducationWithdrawalAction());
-                this.store.dispatch(countPooledEducationWithdrawalAction());
-            });
+        this.store.dispatch(claimEducationWithdrawalTaskAction({taskId:taskId}))
     }
 
     resetForm() {

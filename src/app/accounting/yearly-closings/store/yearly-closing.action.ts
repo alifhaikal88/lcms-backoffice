@@ -24,7 +24,6 @@ export const FIND_POOLED_YEARLY_CLOSINGS_ERROR = '[YearlyClosing] Find Pooled Ye
 export const FIND_ARCHIVED_YEARLY_CLOSINGS = '[YearlyClosing] Find Archived YearlyClosings';
 export const FIND_ARCHIVED_YEARLY_CLOSINGS_SUCCESS = '[YearlyClosing] Find Archived YearlyClosings Success';
 export const FIND_ARCHIVED_YEARLY_CLOSINGS_ERROR = '[YearlyClosing] Find Archived YearlyClosings Error';
-
 export const COUNT_YEARLY_CLOSING_TASK = '[YearlyClosing] Count YearlyClosings task';
 export const COUNT_YEARLY_CLOSING_TASK_SUCCESS = '[YearlyClosing] Count  YearlyClosings task Success';
 export const COUNT_YEARLY_CLOSING_TASK_ERROR = '[YearlyClosing] Count  YearlyClosings Task Error';

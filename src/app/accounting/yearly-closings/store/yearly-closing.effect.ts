@@ -105,10 +105,10 @@ export class YearlyClosingEffects {
             switchMap(action =>
                 this.accountingService.findArchivedYearlyClosings(
                     action.filter,
-                    action.page,
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.page,
                 ).pipe(
                     map(result => findArchivedYearlyClosingsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({

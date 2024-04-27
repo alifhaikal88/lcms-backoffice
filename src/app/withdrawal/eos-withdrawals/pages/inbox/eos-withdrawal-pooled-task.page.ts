@@ -10,12 +10,10 @@ import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {EosWithdrawalTaskSummaryResult} from "@app/shared/models/eos-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {
-    selectEosWithdrawalPooledCountTask,
     selectEosWithdrawalPooledTaskResult
 } from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.selector";
 import {
-    countAssignedEosWithdrawalAction,
-    countPooledEosWithdrawalAction,
+    claimEosWithdrawalTaskAction, completeEosWithdrawalTaskAction,
     findPooledEosWithdrawalsAction
 } from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
 import {LIMIT} from "@app/app.constants";
@@ -46,29 +44,15 @@ export class EosWithdrawalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.eosWithdrawalPooledTaskResult$ = this.store.pipe(select(selectEosWithdrawalPooledTaskResult));
-        this.eosWithdrawalPooledCountTask$ = this.store.pipe(select(selectEosWithdrawalPooledCountTask));
         this.store.dispatch(findPooledEosWithdrawalsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledEosWithdrawalAction());
     }
 
     claimTask(taskId: string) {
-        this.withdrawalService.claimEosWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedEosWithdrawalAction());
-                this.store.dispatch(countPooledEosWithdrawalAction());
-            });
+        this.store.dispatch(claimEosWithdrawalTaskAction({taskId: taskId}));
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeEosWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedEosWithdrawalAction());
-                this.store.dispatch(countPooledEosWithdrawalAction());
-            });
+        this.store.dispatch(completeEosWithdrawalTaskAction({taskId: taskId}));
     }
 
     resetForm() {

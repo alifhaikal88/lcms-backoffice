@@ -4,19 +4,16 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {LIMIT} from '@app/app.constants';
 import {HousingWithdrawalTaskSummaryResult} from '@app/shared/models/housing-withdrawal.model';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
-    countAssignedHousingWithdrawalAction,
-    countPooledHousingWithdrawalAction,
+    completeHousingWithdrawalTaskAction,
     findAssignedHousingWithdrawalsAction
 } from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action";
 import {
-    selectHousingWithdrawalAssignedCountTask,
     selectHousingWithdrawalAssignedTaskResult
 } from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.selector";
 
@@ -46,26 +43,15 @@ export class HousingWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.housingWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectHousingWithdrawalAssignedTaskResult));
-        this.housingWithdrawalAssignedCountTask$ = this.store.pipe(select(selectHousingWithdrawalAssignedCountTask));
         this.store.dispatch(findAssignedHousingWithdrawalsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedHousingWithdrawalAction());
-    }
-
-    createTask() {
-        this.router.navigate(['withdrawal/housing-withdrawals/workflow/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['withdrawal/housing-withdrawals/workflow/task', taskId]);
+        this.router.navigate(['/withdrawal/housing-withdrawals/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeHousingWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.store.dispatch(countAssignedHousingWithdrawalAction());
-                this.store.dispatch(countPooledHousingWithdrawalAction());
-            });
+        this.store.dispatch(completeHousingWithdrawalTaskAction({taskId: taskId}));
     }
 
     loadTasks() {

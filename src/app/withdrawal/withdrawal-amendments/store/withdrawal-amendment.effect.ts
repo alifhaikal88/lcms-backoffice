@@ -14,18 +14,16 @@ import {
     claimWithdrawalAmendmentTaskSuccessAction,
     completeWithdrawalAmendmentTaskAction,
     completeWithdrawalAmendmentTaskSuccessAction,
-    countAssignedWithdrawalAmendmentAction,
-    countAssignedWithdrawalAmendmentSuccessAction,
-    countPooledWithdrawalAmendmentAction,
-    countPooledWithdrawalAmendmentSuccessAction,
+    countWithdrawalAmendmentTaskAction,
+    countWithdrawalAmendmentTaskSuccessAction,
+    findArchivedWithdrawalAmendmentsAction,
+    findArchivedWithdrawalAmendmentsSuccessAction,
     findAssignedWithdrawalAmendmentsAction,
     findAssignedWithdrawalAmendmentsSuccessAction,
     findPagedWithdrawalAmendmentsAction,
     findPagedWithdrawalAmendmentsSuccessAction,
     findPooledWithdrawalAmendmentsAction,
     findPooledWithdrawalAmendmentsSuccessAction,
-    findRecordWithdrawalAmendmentsAction,
-    findRecordWithdrawalAmendmentsSuccessAction,
     findWithdrawalAmendmentByReferenceNoAction,
     findWithdrawalAmendmentByReferenceNoErrorAction,
     findWithdrawalAmendmentByReferenceNoSuccessAction,
@@ -102,6 +100,30 @@ export class WithdrawalAmendmentEffects {
             ))
     );
 
+    findArchivedWithdrawalAmendments$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedWithdrawalAmendmentsAction),
+            switchMap(action =>
+                this.withdrawalService.findArchivedWithdrawalAmendments(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page,
+                ).pipe(
+                    map(result => findArchivedWithdrawalAmendmentsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
     findWithdrawalAmendmentTaskByTaskId = createEffect(() =>
         this.action$.pipe(
             ofType(findWithdrawalAmendmentTaskByTaskIdAction),
@@ -139,30 +161,6 @@ export class WithdrawalAmendmentEffects {
             )
         ));
 
-    findRecordWithdrawalAmendments$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordWithdrawalAmendmentsAction),
-            switchMap(action =>
-                this.withdrawalService.findRecordWithdrawalAmendments(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordWithdrawalAmendmentsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-            )
-        ));
-
     findPagedWithdrawalAmendments$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedWithdrawalAmendmentsAction),
@@ -189,7 +187,7 @@ export class WithdrawalAmendmentEffects {
             switchMap(starter => this.withdrawalService.startWithdrawalAmendmentTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/withdrawal-amendments/workflow/task', success.result]);
+                        this.router.navigate(['/withdrawal/withdrawal-amendments/workflow/task', success.result]);
                         return startWithdrawalAmendmentTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -210,7 +208,7 @@ export class WithdrawalAmendmentEffects {
             switchMap(action => this.withdrawalService.completeWithdrawalAmendmentTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/withdrawal-amendments/inbox/assigned']);
+                        this.router.navigate(['/withdrawal/withdrawal-amendments/inbox/assigned']);
                         return completeWithdrawalAmendmentTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -233,7 +231,7 @@ export class WithdrawalAmendmentEffects {
                 this.withdrawalService.claimWithdrawalAmendmentTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/withdrawal-amendments/inbox/assigned']);
+                            this.router.navigate(['/withdrawal/withdrawal-amendments/inbox/assigned']);
                             return claimWithdrawalAmendmentTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -255,7 +253,7 @@ export class WithdrawalAmendmentEffects {
                 this.withdrawalService.releaseWithdrawalAmendmentTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['withdrawal/withdrawal-amendment-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/withdrawal-amendment-tasks/assigned']);
                             return releaseWithdrawalAmendmentTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -277,7 +275,7 @@ export class WithdrawalAmendmentEffects {
             switchMap(action => this.withdrawalService.removeWithdrawalAmendmentTask(action.taskId, action.body)
                 .pipe(
                     map(success => {
-                        this.router.navigate(['withdrawal/withdrawal-amendment-tasks/assigned']);
+                        this.router.navigate(['/withdrawal/withdrawal-amendment-tasks/assigned']);
                         return removeWithdrawalAmendmentTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -317,21 +315,21 @@ export class WithdrawalAmendmentEffects {
         ));
 
 
-    // countAssignedWithdrawalAmendmentTask = createEffect(() => this.action$.pipe(
-    //     ofType(countAssignedWithdrawalAmendmentAction),
-    //     switchMap(action =>
-    //         this.withdrawalService.countAssignedWithdrawalAmendmentTask()
-    //             .pipe(
-    //                 map(result => countAssignedWithdrawalAmendmentSuccessAction({count: result})),
-    //                 catchError(err => of(toastErrorAction({
-    //                     payload: {
-    //                         life: 5000,
-    //                         severity: 'error',
-    //                         summary: 'Fail',
-    //                         detail: err.error.message
-    //                     }
-    //                 })))
-    //             )
-    //     )
-    // ));
+    countWithdrawalAmendmentTask = createEffect(() => this.action$.pipe(
+        ofType(countWithdrawalAmendmentTaskAction),
+        switchMap(action =>
+            this.withdrawalService.countWithdrawalAmendmentTask()
+                .pipe(
+                    map(result => countWithdrawalAmendmentTaskSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+        )
+    ));
 }

@@ -17,6 +17,7 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_HOUSING_WITHDRAWALS = '[HousingWithdrawal] Find Assigned HousingWithdrawals';
 export const FIND_ASSIGNED_HOUSING_WITHDRAWALS_SUCCESS = '[HousingWithdrawal] Find Assigned HousingWithdrawals Success';
@@ -24,20 +25,13 @@ export const FIND_ASSIGNED_HOUSING_WITHDRAWALS_ERROR = '[HousingWithdrawal] Find
 export const FIND_POOLED_HOUSING_WITHDRAWALS = '[HousingWithdrawal] Find Pooled HousingWithdrawals';
 export const FIND_POOLED_HOUSING_WITHDRAWALS_SUCCESS = '[HousingWithdrawal] Find Pooled HousingWithdrawals Success';
 export const FIND_POOLED_HOUSING_WITHDRAWALS_ERROR = '[HousingWithdrawal] Find Pooled HousingWithdrawals Error';
-
-export const FIND_RECORD_HOUSING_WITHDRAWALS = '[HousingWithdrawal] Find Archived HousingWithdrawals';
-export const FIND_RECORD_HOUSING_WITHDRAWALS_SUCCESS = '[HousingWithdrawal] Find Archived HousingWithdrawals Success';
-export const FIND_RECORD_HOUSING_WITHDRAWALS_ERROR = '[HousingWithdrawal] Find Archived HousingWithdrawals Error';
 export const FIND_ARCHIVED_HOUSING_WITHDRAWALS = '[HousingWithdrawal] Find Archived HousingWithdrawals';
 export const FIND_ARCHIVED_HOUSING_WITHDRAWALS_SUCCESS = '[HousingWithdrawal] Find Archived HousingWithdrawals Success';
 export const FIND_ARCHIVED_HOUSING_WITHDRAWALS_ERROR = '[HousingWithdrawal] Find Archived HousingWithdrawals Error';
+export const COUNT_HOUSING_WITHDRAWAL_TASK = '[HousingWithdrawal] Count  HousingWithdrawals Task';
+export const COUNT_HOUSING_WITHDRAWAL_TASK_SUCCESS = '[HousingWithdrawal] Count  HousingWithdrawals Task Success';
+export const COUNT_HOUSING_WITHDRAWAL_TASK_ERROR = '[HousingWithdrawal] Count  HousingWithdrawals Task Error';
 
-export const COUNT_ASSIGNED_HOUSING_WITHDRAWAL = '[HousingWithdrawal] Count Assigned HousingWithdrawals';
-export const COUNT_ASSIGNED_HOUSING_WITHDRAWAL_SUCCESS = '[HousingWithdrawal] Count Assigned HousingWithdrawals Success';
-export const COUNT_ASSIGNED_HOUSING_WITHDRAWAL_ERROR = '[HousingWithdrawal] Count Assigned HousingWithdrawals Error';
-export const COUNT_POOLED_HOUSING_WITHDRAWAL = '[HousingWithdrawal] Count Pooled HousingWithdrawals';
-export const COUNT_POOLED_HOUSING_WITHDRAWAL_SUCCESS = '[HousingWithdrawal] Count Pooled HousingWithdrawals Success';
-export const COUNT_POOLED_HOUSING_WITHDRAWAL_ERROR = '[HousingWithdrawal] Count Pooled HousingWithdrawals Error';
 
 export const FIND_HOUSING_WITHDRAWAL_TASK_BY_TASK_ID = '[HousingWithdrawal] Find HousingWithdrawal Task By Task Id';
 export const FIND_HOUSING_WITHDRAWAL_TASK_BY_TASK_ID_SUCCESS = '[HousingWithdrawal] Find HousingWithdrawal Task By Task Id Success';
@@ -75,7 +69,6 @@ export const UPDATE_HOUSING_WITHDRAWAL_ERROR = '[HousingWithdrawal] Update Housi
 export const QUERY_HOUSING_WITHDRAWAL_TASK = '[HousingWithdrawal] Query HousingWithdrawal task';
 export const QUERY_HOUSING_WITHDRAWAL_TASK_SUCCESS = '[HousingWithdrawal] Query HousingWithdrawal task success';
 export const QUERY_HOUSING_WITHDRAWAL_TASK_ERROR = '[HousingWithdrawal] Query HousingWithdrawal task error';
-export const NEW_HOUSING_WITHDRAWAL_TASK = '[HousingWithdrawal] New HousingWithdrawal';
 export const RELOAD_HOUSING_WITHDRAWAL_PAGE = '[HousingWithdrawal] Reload HousingWithdrawal page';
 export const LOAD_HOUSING_WITHDRAWAL = '[HousingWithdrawal] Load HousingWithdrawal';
 export const RESET_HOUSING_WITHDRAWAL = '[HousingWithdrawal] Reset HousingWithdrawal';
@@ -117,24 +110,6 @@ export const findHousingWithdrawalByReferenceNoErrorAction = createAction(
     FIND_HOUSING_WITHDRAWAL_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordHousingWithdrawalsAction = createAction(
-    FIND_RECORD_HOUSING_WITHDRAWALS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordHousingWithdrawalsSuccessAction = createAction(
-    FIND_RECORD_HOUSING_WITHDRAWALS_SUCCESS,
-    props<HousingWithdrawalRecordSummaryResult>());
-
-export const findRecordHousingWithdrawalsErrorAction = createAction(
-    FIND_RECORD_HOUSING_WITHDRAWALS_ERROR,
-    props<ApplicationError>());
-
 export const findAssignedHousingWithdrawalsAction = createAction(
     FIND_ASSIGNED_HOUSING_WITHDRAWALS,
     props<{ filter?: string, page?: number }>());
@@ -161,7 +136,7 @@ export const findPooledHousingWithdrawalsErrorAction = createAction(
 
 export const findArchivedHousingWithdrawalsAction = createAction(
     FIND_ARCHIVED_HOUSING_WITHDRAWALS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState:FlowState, page: number }>());
 
 export const findArchivedHousingWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_HOUSING_WITHDRAWALS_SUCCESS,
@@ -171,26 +146,15 @@ export const findArchivedHousingWithdrawalsErrorAction = createAction(
     FIND_ARCHIVED_HOUSING_WITHDRAWALS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedHousingWithdrawalAction = createAction(
-    COUNT_ASSIGNED_HOUSING_WITHDRAWAL);
+export const countHousingWithdrawalTaskAction = createAction(
+    COUNT_HOUSING_WITHDRAWAL_TASK);
 
-export const countAssignedHousingWithdrawalSuccessAction = createAction(
-    COUNT_ASSIGNED_HOUSING_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
+export const countHousingWithdrawalTaskSuccessAction = createAction(
+    COUNT_HOUSING_WITHDRAWAL_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedHousingWithdrawalErrorAction = createAction(
-    COUNT_ASSIGNED_HOUSING_WITHDRAWAL_ERROR,
-    props<ApplicationError>());
-
-export const countPooledHousingWithdrawalAction = createAction(
-    COUNT_POOLED_HOUSING_WITHDRAWAL);
-
-export const countPooledHousingWithdrawalSuccessAction = createAction(
-    COUNT_POOLED_HOUSING_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledHousingWithdrawalErrorAction = createAction(
-    COUNT_POOLED_HOUSING_WITHDRAWAL_ERROR,
+export const countHousingWithdrawalTaskErrorAction = createAction(
+    COUNT_HOUSING_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
 
 export const findPagedHousingWithdrawalsAction = createAction(
@@ -312,9 +276,6 @@ export const QueryHousingWithdrawalTaskSuccessAction = createAction(
 export const queryHousingWithdrawalTaskErrorAction = createAction(
     QUERY_HOUSING_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
-
-export const newHousingWithdrawalTaskAction = createAction(
-    NEW_HOUSING_WITHDRAWAL_TASK);
 
 export const reloadHousingWithdrawalPageAction = createAction(
     RELOAD_HOUSING_WITHDRAWAL_PAGE);

@@ -196,7 +196,7 @@ export class AccountingService {
         return this.http.get<YearlyClosingTaskSummaryResult>(url);
     }
 
-    findArchivedYearlyClosings(filter: string, page: number, fromDate: Date, toDate: Date, flowState: FlowState): Observable<YearlyClosingRecordSummaryResult> {
+    findArchivedYearlyClosings(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<YearlyClosingRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/yearly-closings/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -309,7 +309,7 @@ export class AccountingService {
         return this.http.get<MonthlyClosingTaskSummaryResult>(url);
     }
 
-    findRecordMonthlyClosings(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<MonthlyClosingRecordSummaryResult> {
+    findArchivedMonthlyClosings(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<MonthlyClosingRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/monthly-closings/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {

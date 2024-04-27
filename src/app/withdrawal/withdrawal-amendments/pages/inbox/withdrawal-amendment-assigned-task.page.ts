@@ -6,7 +6,6 @@ import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {
-    selectWithdrawalAmendmentAssignedCountTask,
     selectWithdrawalAmendmentAssignedTaskResult,
 } from '../../store/withdrawal-amendment.selector';
 import {LIMIT} from '@app/app.constants';
@@ -15,8 +14,7 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
-    countAssignedWithdrawalAmendmentAction,
-    countPooledWithdrawalAmendmentAction,
+    completeWithdrawalAmendmentTaskAction,
     findAssignedWithdrawalAmendmentsAction
 } from '../../store/withdrawal-amendment.action';
 
@@ -27,7 +25,6 @@ import {
 })
 export class WithdrawalAmendmentAssignedTaskPage implements OnInit, OnDestroy {
     withdrawalAmendmentAssignedTaskResult$!: Observable<WithdrawalAmendmentTaskSummaryResult>;
-    withdrawalAmendmentAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,26 +43,15 @@ export class WithdrawalAmendmentAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.withdrawalAmendmentAssignedTaskResult$ = this.store.pipe(select(selectWithdrawalAmendmentAssignedTaskResult));
-        this.withdrawalAmendmentAssignedCountTask$ = this.store.pipe(select(selectWithdrawalAmendmentAssignedCountTask));
         this.store.dispatch(findAssignedWithdrawalAmendmentsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedWithdrawalAmendmentAction());
-    }
-
-    createTask() {
-        this.router.navigate(['withdrawal/withdrawal-amendments/workflow/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['withdrawal/withdrawal-amendments/workflow/task', taskId]);
+        this.router.navigate(['/withdrawal/withdrawal-amendments/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeWithdrawalAmendmentTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.store.dispatch(countAssignedWithdrawalAmendmentAction());
-                this.store.dispatch(countPooledWithdrawalAmendmentAction());
-            });
+        this.store.dispatch(completeWithdrawalAmendmentTaskAction({taskId: taskId}));
     }
 
     loadTasks() {

@@ -106,7 +106,7 @@ export class WithdrawalAmendmentPage implements OnInit, OnDestroy, AfterViewInit
     }
 
     back() {
-        this.router.navigate(['withdrawal/withdrawal-amendments/inbox/assigned']);
+        this.router.navigate(['/withdrawal/withdrawal-amendments/inbox/assigned']);
     }
 
     ngAfterViewInit() {

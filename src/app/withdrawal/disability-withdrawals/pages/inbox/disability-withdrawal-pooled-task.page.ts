@@ -10,12 +10,10 @@ import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {DisabilityWithdrawalTaskSummaryResult} from "@app/shared/models/disability-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {
-    selectDisabilityWithdrawalPooledCountTask,
     selectDisabilityWithdrawalPooledTaskResult
 } from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.selector";
 import {
-    countAssignedDisabilityWithdrawalAction,
-    countPooledDisabilityWithdrawalAction,
+    claimDisabilityWithdrawalTaskAction, completeDisabilityWithdrawalTaskAction,
     findPooledDisabilityWithdrawalsAction
 } from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.action";
 import {LIMIT} from "@app/app.constants";
@@ -27,7 +25,6 @@ import {LIMIT} from "@app/app.constants";
 })
 export class DisabilityWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     disabilityWithdrawalPooledTaskResult$!: Observable<DisabilityWithdrawalTaskSummaryResult>;
-    disabilityWithdrawalPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,29 +43,15 @@ export class DisabilityWithdrawalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.disabilityWithdrawalPooledTaskResult$ = this.store.pipe(select(selectDisabilityWithdrawalPooledTaskResult));
-        this.disabilityWithdrawalPooledCountTask$ = this.store.pipe(select(selectDisabilityWithdrawalPooledCountTask));
         this.store.dispatch(findPooledDisabilityWithdrawalsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledDisabilityWithdrawalAction());
     }
 
     claimTask(taskId: string) {
-        this.withdrawalService.claimDisabilityWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedDisabilityWithdrawalAction());
-                this.store.dispatch(countPooledDisabilityWithdrawalAction());
-            });
+        this.store.dispatch(claimDisabilityWithdrawalTaskAction({taskId: taskId}))
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeDisabilityWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedDisabilityWithdrawalAction());
-                this.store.dispatch(countPooledDisabilityWithdrawalAction());
-            });
+        this.store.dispatch(completeDisabilityWithdrawalTaskAction({taskId: taskId}))
     }
 
     resetForm() {

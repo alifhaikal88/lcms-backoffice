@@ -11,7 +11,9 @@ import {DormantWithdrawalState} from "@app/withdrawal/dormant-withdrawals/store/
 import {
     selectDormantWithdrawalRecordResult
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.selector";
-import {findRecordDormantWithdrawalsAction} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
+import {
+    findArchivedDormantWithdrawalsAction
+} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -53,11 +55,11 @@ export class DormantWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
     }
 
     search() {
-        this.store.dispatch(findRecordDormantWithdrawalsAction({
+        this.store.dispatch(findArchivedDormantWithdrawalsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
@@ -88,11 +90,11 @@ export class DormantWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordDormantWithdrawalsAction({
+        this.store.dispatch(findArchivedDormantWithdrawalsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
         // }

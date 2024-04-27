@@ -14,10 +14,10 @@ import {
     claimHousingWithdrawalTaskSuccessAction,
     completeHousingWithdrawalTaskAction,
     completeHousingWithdrawalTaskSuccessAction,
-    countAssignedHousingWithdrawalAction,
-    countAssignedHousingWithdrawalSuccessAction,
-    countPooledHousingWithdrawalAction,
-    countPooledHousingWithdrawalSuccessAction,
+    countHousingWithdrawalTaskAction,
+    countHousingWithdrawalTaskSuccessAction,
+    findArchivedHousingWithdrawalsAction,
+    findArchivedHousingWithdrawalsSuccessAction,
     findAssignedHousingWithdrawalsAction,
     findAssignedHousingWithdrawalsSuccessAction,
     findHousingWithdrawalByReferenceNoAction,
@@ -31,8 +31,6 @@ import {
     findPagedHousingWithdrawalsSuccessAction,
     findPooledHousingWithdrawalsAction,
     findPooledHousingWithdrawalsSuccessAction,
-    findRecordHousingWithdrawalsAction,
-    findRecordHousingWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetAction,
     findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsAction,
@@ -82,7 +80,6 @@ export class HousingWithdrawalEffects {
                         })))
                 ))));
 
-
     findAssignedHousingWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedHousingWithdrawalsAction),
@@ -112,6 +109,30 @@ export class HousingWithdrawalEffects {
                 )
             ))
     );
+
+    findArchivedHousingWithdrawals$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedHousingWithdrawalsAction),
+            switchMap(action =>
+                this.withdrawalService.findArchivedHousingWithdrawals(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page,
+                ).pipe(
+                    map(result => findArchivedHousingWithdrawalsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
 
     findHousingWithdrawalTaskByTaskId = createEffect(() =>
         this.action$.pipe(
@@ -150,30 +171,6 @@ export class HousingWithdrawalEffects {
             )
         ));
 
-    findRecordHousingWithdrawals$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordHousingWithdrawalsAction),
-            switchMap(action =>
-                this.withdrawalService.findRecordHousingWithdrawals(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordHousingWithdrawalsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-            )
-        ));
-
     findPagedHousingWithdrawals$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedHousingWithdrawalsAction),
@@ -200,7 +197,7 @@ export class HousingWithdrawalEffects {
             switchMap(starter => this.withdrawalService.startHousingWithdrawalTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/housing-withdrawals/workflow/task', success.result]);
+                        this.router.navigate(['/withdrawal/housing-withdrawals/workflow/task', success.result]);
                         return startHousingWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -221,7 +218,7 @@ export class HousingWithdrawalEffects {
             switchMap(action => this.withdrawalService.completeHousingWithdrawalTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/housing-withdrawals/inbox/assigned']);
+                        this.router.navigate(['/withdrawal/housing-withdrawals/inbox/assigned']);
                         return completeHousingWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -244,7 +241,7 @@ export class HousingWithdrawalEffects {
                 this.withdrawalService.claimHousingWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/housing-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/housing-withdrawal-tasks/assigned']);
                             return claimHousingWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -266,7 +263,7 @@ export class HousingWithdrawalEffects {
                 this.withdrawalService.releaseHousingWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/housing-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/housing-withdrawal-tasks/assigned']);
                             return releaseHousingWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -288,7 +285,7 @@ export class HousingWithdrawalEffects {
             switchMap(action => this.withdrawalService.removeHousingWithdrawalTask(action.taskId, action.body)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/housing-withdrawal-tasks/assigned']);
+                        this.router.navigate(['/withdrawal/housing-withdrawal-tasks/assigned']);
                         return removeHousingWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -327,23 +324,23 @@ export class HousingWithdrawalEffects {
         ));
 
 
-    // countAssignedHousingWithdrawalTask = createEffect(() => this.action$.pipe(
-    //     ofType(countAssignedHousingWithdrawalAction),
-    //     switchMap(action =>
-    //         this.withdrawalService.countAssignedHousingWithdrawalTask()
-    //             .pipe(
-    //                 map(result => countAssignedHousingWithdrawalSuccessAction({count: result})),
-    //                 catchError(err => of(toastErrorAction({
-    //                     payload: {
-    //                         life: 5000,
-    //                         severity: 'error',
-    //                         summary: 'Fail',
-    //                         detail: err.error.message
-    //                     }
-    //                 })))
-    //             )
-    //     )
-    // ));
+    countHousingWithdrawalTask = createEffect(() => this.action$.pipe(
+        ofType(countHousingWithdrawalTaskAction),
+        switchMap(action =>
+            this.withdrawalService.countHousingWithdrawalTask()
+                .pipe(
+                    map(result => countHousingWithdrawalTaskSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+        )
+    ));
 
 
     // related

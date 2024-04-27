@@ -17,6 +17,7 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_FIFTY_WITHDRAWALS = '[FiftyWithdrawal] Find Assigned FiftyWithdrawals';
 export const FIND_ASSIGNED_FIFTY_WITHDRAWALS_SUCCESS = '[FiftyWithdrawal] Find Assigned FiftyWithdrawals Success';
@@ -24,20 +25,13 @@ export const FIND_ASSIGNED_FIFTY_WITHDRAWALS_ERROR = '[FiftyWithdrawal] Find Ass
 export const FIND_POOLED_FIFTY_WITHDRAWALS = '[FiftyWithdrawal] Find Pooled FiftyWithdrawals';
 export const FIND_POOLED_FIFTY_WITHDRAWALS_SUCCESS = '[FiftyWithdrawal] Find Pooled FiftyWithdrawals Success';
 export const FIND_POOLED_FIFTY_WITHDRAWALS_ERROR = '[FiftyWithdrawal] Find Pooled FiftyWithdrawals Error';
-
-export const FIND_RECORD_FIFTY_WITHDRAWALS = '[FiftyWithdrawal] Find Archived FiftyWithdrawals';
-export const FIND_RECORD_FIFTY_WITHDRAWALS_SUCCESS = '[FiftyWithdrawal] Find Archived FiftyWithdrawals Success';
-export const FIND_RECORD_FIFTY_WITHDRAWALS_ERROR = '[FiftyWithdrawal] Find Archived FiftyWithdrawals Error';
 export const FIND_ARCHIVED_FIFTY_WITHDRAWALS = '[FiftyWithdrawal] Find Archived FiftyWithdrawals';
 export const FIND_ARCHIVED_FIFTY_WITHDRAWALS_SUCCESS = '[FiftyWithdrawal] Find Archived FiftyWithdrawals Success';
 export const FIND_ARCHIVED_FIFTY_WITHDRAWALS_ERROR = '[FiftyWithdrawal] Find Archived FiftyWithdrawals Error';
+export const COUNT_FIFTY_WITHDRAWAL_TASK = '[FiftyWithdrawal] Count  FiftyWithdrawal Task';
+export const COUNT_FIFTY_WITHDRAWAL_TASK_SUCCESS = '[FiftyWithdrawal] Count  FiftyWithdrawal Task Success';
+export const COUNT_FIFTY_WITHDRAWAL_TASK_ERROR = '[FiftyWithdrawal] Count  FiftyWithdrawal Task Error';
 
-export const COUNT_ASSIGNED_FIFTY_WITHDRAWAL = '[FiftyWithdrawal] Count Assigned FiftyWithdrawals';
-export const COUNT_ASSIGNED_FIFTY_WITHDRAWAL_SUCCESS = '[FiftyWithdrawal] Count Assigned FiftyWithdrawals Success';
-export const COUNT_ASSIGNED_FIFTY_WITHDRAWAL_ERROR = '[FiftyWithdrawal] Count Assigned FiftyWithdrawals Error';
-export const COUNT_POOLED_FIFTY_WITHDRAWAL = '[FiftyWithdrawal] Count Pooled FiftyWithdrawals';
-export const COUNT_POOLED_FIFTY_WITHDRAWAL_SUCCESS = '[FiftyWithdrawal] Count Pooled FiftyWithdrawals Success';
-export const COUNT_POOLED_FIFTY_WITHDRAWAL_ERROR = '[FiftyWithdrawal] Count Pooled FiftyWithdrawals Error';
 
 export const FIND_FIFTY_WITHDRAWAL_TASK_BY_TASK_ID = '[FiftyWithdrawal] Find FiftyWithdrawal Task By Task Id';
 export const FIND_FIFTY_WITHDRAWAL_TASK_BY_TASK_ID_SUCCESS = '[FiftyWithdrawal] Find FiftyWithdrawal Task By Task Id Success';
@@ -75,7 +69,6 @@ export const UPDATE_FIFTY_WITHDRAWAL_ERROR = '[FiftyWithdrawal] Update FiftyWith
 export const QUERY_FIFTY_WITHDRAWAL_TASK = '[FiftyWithdrawal] Query FiftyWithdrawal task';
 export const QUERY_FIFTY_WITHDRAWAL_TASK_SUCCESS = '[FiftyWithdrawal] Query FiftyWithdrawal task success';
 export const QUERY_FIFTY_WITHDRAWAL_TASK_ERROR = '[FiftyWithdrawal] Query FiftyWithdrawal task error';
-export const NEW_FIFTY_WITHDRAWAL_TASK = '[FiftyWithdrawal] New FiftyWithdrawal';
 export const RELOAD_FIFTY_WITHDRAWAL_PAGE = '[FiftyWithdrawal] Reload FiftyWithdrawal page';
 export const LOAD_FIFTY_WITHDRAWAL = '[FiftyWithdrawal] Load FiftyWithdrawal';
 export const RESET_FIFTY_WITHDRAWAL = '[FiftyWithdrawal] Reset FiftyWithdrawal';
@@ -117,24 +110,6 @@ export const findFiftyWithdrawalByReferenceNoErrorAction = createAction(
     FIND_FIFTY_WITHDRAWAL_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordFiftyWithdrawalsAction = createAction(
-    FIND_RECORD_FIFTY_WITHDRAWALS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordFiftyWithdrawalsSuccessAction = createAction(
-    FIND_RECORD_FIFTY_WITHDRAWALS_SUCCESS,
-    props<FiftyWithdrawalRecordSummaryResult>());
-
-export const findRecordFiftyWithdrawalsErrorAction = createAction(
-    FIND_RECORD_FIFTY_WITHDRAWALS_ERROR,
-    props<ApplicationError>());
-
 export const findAssignedFiftyWithdrawalsAction = createAction(
     FIND_ASSIGNED_FIFTY_WITHDRAWALS,
     props<{ filter?: string, page?: number }>());
@@ -161,7 +136,7 @@ export const findPooledFiftyWithdrawalsErrorAction = createAction(
 
 export const findArchivedFiftyWithdrawalsAction = createAction(
     FIND_ARCHIVED_FIFTY_WITHDRAWALS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
 
 export const findArchivedFiftyWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_FIFTY_WITHDRAWALS_SUCCESS,
@@ -171,27 +146,18 @@ export const findArchivedFiftyWithdrawalsErrorAction = createAction(
     FIND_ARCHIVED_FIFTY_WITHDRAWALS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedFiftyWithdrawalAction = createAction(
-    COUNT_ASSIGNED_FIFTY_WITHDRAWAL);
+export const countFiftyWithdrawalTaskAction = createAction(
+    COUNT_FIFTY_WITHDRAWAL_TASK);
 
-export const countAssignedFiftyWithdrawalSuccessAction = createAction(
-    COUNT_ASSIGNED_FIFTY_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
+export const countFiftyWithdrawalTaskSuccessAction = createAction(
+    COUNT_FIFTY_WITHDRAWAL_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedFiftyWithdrawalErrorAction = createAction(
-    COUNT_ASSIGNED_FIFTY_WITHDRAWAL_ERROR,
+export const countFiftyWithdrawalTaskErrorAction = createAction(
+    COUNT_FIFTY_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
 
-export const countPooledFiftyWithdrawalAction = createAction(
-    COUNT_POOLED_FIFTY_WITHDRAWAL);
 
-export const countPooledFiftyWithdrawalSuccessAction = createAction(
-    COUNT_POOLED_FIFTY_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledFiftyWithdrawalErrorAction = createAction(
-    COUNT_POOLED_FIFTY_WITHDRAWAL_ERROR,
-    props<ApplicationError>());
 
 export const findPagedFiftyWithdrawalsAction = createAction(
     FIND_PAGED_FIFTY_WITHDRAWALS,
@@ -312,9 +278,6 @@ export const QueryFiftyWithdrawalTaskSuccessAction = createAction(
 export const queryFiftyWithdrawalTaskErrorAction = createAction(
     QUERY_FIFTY_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
-
-export const newFiftyWithdrawalTaskAction = createAction(
-    NEW_FIFTY_WITHDRAWAL_TASK);
 
 export const reloadFiftyWithdrawalPageAction = createAction(
     RELOAD_FIFTY_WITHDRAWAL_PAGE);

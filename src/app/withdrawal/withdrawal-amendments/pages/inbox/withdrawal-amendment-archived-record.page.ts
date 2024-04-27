@@ -12,7 +12,7 @@ import {
 } from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.selector";
 import {WithdrawalAmendmentState} from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.state";
 import {
-    findRecordWithdrawalAmendmentsAction
+    findArchivedWithdrawalAmendmentsAction
 } from "@app/withdrawal/withdrawal-amendments/store/withdrawal-amendment.action";
 
 @UntilDestroy()
@@ -48,20 +48,21 @@ export class WithdrawalAmendmentArchivedRecordPage implements OnInit, OnDestroy 
         this.withdrawalAmendmentRecordResult$ = this.store.pipe(select(selectWithdrawalAmendmentRecordResult));
         this.withdrawalAmendmentRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
     }
+
     ngAfterViewInit() {
         this.focusOnInput();
     }
 
-    viewRecord(evt:any) {
+    viewRecord(evt: any) {
         this.router.navigate(['/withdrawal/withdrawal-amendments/records', evt.data.referenceNo]);
     }
 
     search() {
-        this.store.dispatch(findRecordWithdrawalAmendmentsAction({
+        this.store.dispatch(findArchivedWithdrawalAmendmentsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
@@ -92,11 +93,11 @@ export class WithdrawalAmendmentArchivedRecordPage implements OnInit, OnDestroy 
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordWithdrawalAmendmentsAction({
+        this.store.dispatch(findArchivedWithdrawalAmendmentsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
         // }

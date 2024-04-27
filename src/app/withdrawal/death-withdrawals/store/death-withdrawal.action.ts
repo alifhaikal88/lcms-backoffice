@@ -18,6 +18,7 @@ import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {DeathWithdrawalBeneficiary} from "@app/shared/models/death-withdrawal-beneficiary.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_DEATH_WITHDRAWALS = '[DeathWithdrawal] Find Assigned DeathWithdrawals';
 export const FIND_ASSIGNED_DEATH_WITHDRAWALS_SUCCESS = '[DeathWithdrawal] Find Assigned DeathWithdrawals Success';
@@ -32,13 +33,9 @@ export const FIND_RECORD_DEATH_WITHDRAWALS_ERROR = '[DeathWithdrawal] Find Archi
 export const FIND_ARCHIVED_DEATH_WITHDRAWALS = '[DeathWithdrawal] Find Archived DeathWithdrawals';
 export const FIND_ARCHIVED_DEATH_WITHDRAWALS_SUCCESS = '[DeathWithdrawal] Find Archived DeathWithdrawals Success';
 export const FIND_ARCHIVED_DEATH_WITHDRAWALS_ERROR = '[DeathWithdrawal] Find Archived DeathWithdrawals Error';
-
-export const COUNT_ASSIGNED_DEATH_WITHDRAWAL = '[DeathWithdrawal] Count Assigned DeathWithdrawals';
-export const COUNT_ASSIGNED_DEATH_WITHDRAWAL_SUCCESS = '[DeathWithdrawal] Count Assigned DeathWithdrawals Success';
-export const COUNT_ASSIGNED_DEATH_WITHDRAWAL_ERROR = '[DeathWithdrawal] Count Assigned DeathWithdrawals Error';
-export const COUNT_POOLED_DEATH_WITHDRAWAL = '[DeathWithdrawal] Count Pooled DeathWithdrawals';
-export const COUNT_POOLED_DEATH_WITHDRAWAL_SUCCESS = '[DeathWithdrawal] Count Pooled DeathWithdrawals Success';
-export const COUNT_POOLED_DEATH_WITHDRAWAL_ERROR = '[DeathWithdrawal] Count Pooled DeathWithdrawals Error';
+export const COUNT_DEATH_WITHDRAWAL_TASK = '[DeathWithdrawal] Count DeathWithdrawal Task';
+export const COUNT_DEATH_WITHDRAWAL_TASK_SUCCESS = '[DeathWithdrawal] Count  DeathWithdrawal Task Success';
+export const COUNT_DEATH_WITHDRAWAL_TASK_ERROR = '[DeathWithdrawal] Count DeathWithdrawal Task Error';
 
 export const FIND_DEATH_WITHDRAWAL_TASK_BY_TASK_ID = '[DeathWithdrawal] Find DeathWithdrawal Task By Task Id';
 export const FIND_DEATH_WITHDRAWAL_TASK_BY_TASK_ID_SUCCESS = '[DeathWithdrawal] Find DeathWithdrawal Task By Task Id Success';
@@ -76,7 +73,6 @@ export const UPDATE_DEATH_WITHDRAWAL_ERROR = '[DeathWithdrawal] Update DeathWith
 export const QUERY_DEATH_WITHDRAWAL_TASK = '[DeathWithdrawal] Query DeathWithdrawal task';
 export const QUERY_DEATH_WITHDRAWAL_TASK_SUCCESS = '[DeathWithdrawal] Query DeathWithdrawal task success';
 export const QUERY_DEATH_WITHDRAWAL_TASK_ERROR = '[DeathWithdrawal] Query DeathWithdrawal task error';
-export const NEW_DEATH_WITHDRAWAL_TASK = '[DeathWithdrawal] New DeathWithdrawal';
 export const RELOAD_DEATH_WITHDRAWAL_PAGE = '[DeathWithdrawal] Reload DeathWithdrawal page';
 export const LOAD_DEATH_WITHDRAWAL = '[DeathWithdrawal] Load DeathWithdrawal';
 export const RESET_DEATH_WITHDRAWAL = '[DeathWithdrawal] Reset DeathWithdrawal';
@@ -132,24 +128,6 @@ export const findDeathWithdrawalByReferenceNoErrorAction = createAction(
     FIND_DEATH_WITHDRAWAL_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordDeathWithdrawalsAction = createAction(
-    FIND_RECORD_DEATH_WITHDRAWALS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordDeathWithdrawalsSuccessAction = createAction(
-    FIND_RECORD_DEATH_WITHDRAWALS_SUCCESS,
-    props<DeathWithdrawalRecordSummaryResult>());
-
-export const findRecordDeathWithdrawalsErrorAction = createAction(
-    FIND_RECORD_DEATH_WITHDRAWALS_ERROR,
-    props<ApplicationError>());
-
 export const findAssignedDeathWithdrawalsAction = createAction(
     FIND_ASSIGNED_DEATH_WITHDRAWALS,
     props<{ filter?: string, page?: number }>());
@@ -176,7 +154,12 @@ export const findPooledDeathWithdrawalsErrorAction = createAction(
 
 export const findArchivedDeathWithdrawalsAction = createAction(
     FIND_ARCHIVED_DEATH_WITHDRAWALS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{
+        filter: string,
+        fromDate: Date, toDate: Date,
+        flowState: FlowState,
+        page: number,
+    }>());
 
 export const findArchivedDeathWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_DEATH_WITHDRAWALS_SUCCESS,
@@ -186,26 +169,15 @@ export const findArchivedDeathWithdrawalsErrorAction = createAction(
     FIND_ARCHIVED_DEATH_WITHDRAWALS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedDeathWithdrawalAction = createAction(
-    COUNT_ASSIGNED_DEATH_WITHDRAWAL);
+export const countDeathWithdrawalTaskAction = createAction(
+    COUNT_DEATH_WITHDRAWAL_TASK);
 
-export const countAssignedDeathWithdrawalSuccessAction = createAction(
-    COUNT_ASSIGNED_DEATH_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
+export const countDeathWithdrawalTaskSuccessAction = createAction(
+    COUNT_DEATH_WITHDRAWAL_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedDeathWithdrawalErrorAction = createAction(
-    COUNT_ASSIGNED_DEATH_WITHDRAWAL_ERROR,
-    props<ApplicationError>());
-
-export const countPooledDeathWithdrawalAction = createAction(
-    COUNT_POOLED_DEATH_WITHDRAWAL);
-
-export const countPooledDeathWithdrawalSuccessAction = createAction(
-    COUNT_POOLED_DEATH_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledDeathWithdrawalErrorAction = createAction(
-    COUNT_POOLED_DEATH_WITHDRAWAL_ERROR,
+export const countDeathWithdrawalTaskErrorAction = createAction(
+    COUNT_DEATH_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
 
 export const findPagedDeathWithdrawalsAction = createAction(
@@ -328,8 +300,6 @@ export const queryDeathWithdrawalTaskErrorAction = createAction(
     QUERY_DEATH_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
 
-export const newDeathWithdrawalTaskAction = createAction(
-    NEW_DEATH_WITHDRAWAL_TASK);
 
 export const reloadDeathWithdrawalPageAction = createAction(
     RELOAD_DEATH_WITHDRAWAL_PAGE);

@@ -4,9 +4,7 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {
-    selectWithdrawalCancellationPooledCountTask,
     selectWithdrawalCancellationPooledTaskResult
 } from '../../store/withdrawal-cancellation.selector';
 import {LIMIT} from '@app/app.constants';
@@ -14,7 +12,6 @@ import {WithdrawalCancellationTaskSummaryResult} from '@app/shared/models/withdr
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {
     claimWithdrawalCancellationTaskAction, completeWithdrawalCancellationTaskAction,
-    countPooledWithdrawalCancellationAction,
     findPooledWithdrawalCancellationsAction
 } from '@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.action';
 import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
@@ -46,15 +43,10 @@ export class WithdrawalCancellationPooledTaskPage implements OnInit, OnDestroy {
     ngOnInit() {
         this.withdrawalCancellationPooledTaskResult$ = this.store.pipe(select(selectWithdrawalCancellationPooledTaskResult));
         this.store.dispatch(findPooledWithdrawalCancellationsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledWithdrawalCancellationAction());
-    }
-
-    createTask() {
-        this.router.navigate(['WithdrawalCancellation/WithdrawalCancellation-tasks/pooled/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['WithdrawalCancellation/WithdrawalCancellation-tasks/pooled', taskId]);
+        this.router.navigate(['/withdrawal/withdrawal-cancellations/inbox/pooled', taskId]);
     }
 
     claimTask(taskId: string) {

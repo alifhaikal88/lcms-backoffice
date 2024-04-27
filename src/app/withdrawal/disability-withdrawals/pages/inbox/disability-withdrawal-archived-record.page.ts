@@ -12,7 +12,7 @@ import {
     selectDisabilityWithdrawalRecordResult
 } from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.selector";
 import {
-    findRecordDisabilityWithdrawalsAction
+    findArchivedDisabilityWithdrawalsAction
 } from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.action";
 
 @UntilDestroy()
@@ -55,11 +55,11 @@ export class DisabilityWithdrawalArchivedRecordPage implements OnInit, OnDestroy
     }
 
     search() {
-        this.store.dispatch(findRecordDisabilityWithdrawalsAction({
+        this.store.dispatch(findArchivedDisabilityWithdrawalsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
@@ -90,7 +90,7 @@ export class DisabilityWithdrawalArchivedRecordPage implements OnInit, OnDestroy
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordDisabilityWithdrawalsAction({
+        this.store.dispatch(findArchivedDisabilityWithdrawalsAction({
             filter: this.searchForm.controls['filter'].value,
             flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,

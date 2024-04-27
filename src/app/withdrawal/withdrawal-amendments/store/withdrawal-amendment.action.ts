@@ -13,6 +13,7 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {WithdrawalAmendmentTaskStarter} from "@app/shared/models/withdrawal-amendment-task-starter.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_WITHDRAWAL_AMENDMENTS = '[WithdrawalAmendment] Find Assigned WithdrawalAmendments';
 export const FIND_ASSIGNED_WITHDRAWAL_AMENDMENTS_SUCCESS = '[WithdrawalAmendment] Find Assigned WithdrawalAmendments Success';
@@ -20,21 +21,13 @@ export const FIND_ASSIGNED_WITHDRAWAL_AMENDMENTS_ERROR = '[WithdrawalAmendment] 
 export const FIND_POOLED_WITHDRAWAL_AMENDMENTS = '[WithdrawalAmendment] Find Pooled WithdrawalAmendments';
 export const FIND_POOLED_WITHDRAWAL_AMENDMENTS_SUCCESS = '[WithdrawalAmendment] Find Pooled WithdrawalAmendments Success';
 export const FIND_POOLED_WITHDRAWAL_AMENDMENTS_ERROR = '[WithdrawalAmendment] Find Pooled WithdrawalAmendments Error';
-
-export const FIND_RECORD_WITHDRAWAL_AMENDMENTS = '[WithdrawalAmendment] Find Archived WithdrawalAmendments';
-export const FIND_RECORD_WITHDRAWAL_AMENDMENTS_SUCCESS = '[WithdrawalAmendment] Find Archived WithdrawalAmendments Success';
-export const FIND_RECORD_WITHDRAWAL_AMENDMENTS_ERROR = '[WithdrawalAmendment] Find Archived WithdrawalAmendments Error';
-
 export const FIND_ARCHIVED_WITHDRAWAL_AMENDMENTS = '[WithdrawalAmendment] Find Archived WithdrawalAmendments';
 export const FIND_ARCHIVED_WITHDRAWAL_AMENDMENTS_SUCCESS = '[WithdrawalAmendment] Find Archived WithdrawalAmendments Success';
 export const FIND_ARCHIVED_WITHDRAWAL_AMENDMENTS_ERROR = '[WithdrawalAmendment] Find Archived WithdrawalAmendments Error';
+export const COUNT_WITHDRAWAL_AMENDMENT_TASK = '[WithdrawalAmendment] Count  WithdrawalAmendment Task';
+export const COUNT_WITHDRAWAL_AMENDMENT_TASK_SUCCESS = '[WithdrawalAmendment] Count  WithdrawalAmendment Task Success';
+export const COUNT_WITHDRAWAL_AMENDMENT_TASK_ERROR = '[WithdrawalAmendment] Count  WithdrawalAmendment Task Error';
 
-export const COUNT_ASSIGNED_WITHDRAWAL_AMENDMENT = '[WithdrawalAmendment] Count Assigned WithdrawalAmendments';
-export const COUNT_ASSIGNED_WITHDRAWAL_AMENDMENT_SUCCESS = '[WithdrawalAmendment] Count Assigned WithdrawalAmendments Success';
-export const COUNT_ASSIGNED_WITHDRAWAL_AMENDMENT_ERROR = '[WithdrawalAmendment] Count Assigned WithdrawalAmendments Error';
-export const COUNT_POOLED_WITHDRAWAL_AMENDMENT = '[WithdrawalAmendment] Count Pooled WithdrawalAmendments';
-export const COUNT_POOLED_WITHDRAWAL_AMENDMENT_SUCCESS = '[WithdrawalAmendment] Count Pooled WithdrawalAmendments Success';
-export const COUNT_POOLED_WITHDRAWAL_AMENDMENT_ERROR = '[WithdrawalAmendment] Count Pooled WithdrawalAmendments Error';
 
 export const FIND_WITHDRAWAL_AMENDMENT_TASK_BY_TASK_ID = '[WithdrawalAmendment] Find WithdrawalAmendment Task By Task Id';
 export const FIND_WITHDRAWAL_AMENDMENT_TASK_BY_TASK_ID_SUCCESS = '[WithdrawalAmendment] Find WithdrawalAmendment Task By Task Id Success';
@@ -73,7 +66,6 @@ export const UPDATE_WITHDRAWAL_AMENDMENT_ERROR = '[WithdrawalAmendment] Update W
 export const QUERY_WITHDRAWAL_AMENDMENT_TASK = '[WithdrawalAmendment] Query WithdrawalAmendment task';
 export const QUERY_WITHDRAWAL_AMENDMENT_TASK_SUCCESS = '[WithdrawalAmendment] Query WithdrawalAmendment task success';
 export const QUERY_WITHDRAWAL_AMENDMENT_TASK_ERROR = '[WithdrawalAmendment] Query WithdrawalAmendment task error';
-export const NEW_WITHDRAWAL_AMENDMENT_TASK = '[WithdrawalAmendment] New WithdrawalAmendment';
 export const RELOAD_WITHDRAWAL_AMENDMENT_PAGE = '[WithdrawalAmendment] Reload WithdrawalAmendment page';
 export const LOAD_WITHDRAWAL_AMENDMENT = '[WithdrawalAmendment] Load WithdrawalAmendment';
 export const RESET_WITHDRAWAL_AMENDMENT = '[WithdrawalAmendment] Reset WithdrawalAmendment';
@@ -90,24 +82,6 @@ export const findWithdrawalAmendmentByReferenceNoSuccessAction = createAction(
 
 export const findWithdrawalAmendmentByReferenceNoErrorAction = createAction(
     FIND_WITHDRAWAL_AMENDMENT_BY_REFERENCE_NO_ERROR,
-    props<ApplicationError>());
-
-export const findRecordWithdrawalAmendmentsAction = createAction(
-    FIND_RECORD_WITHDRAWAL_AMENDMENTS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordWithdrawalAmendmentsSuccessAction = createAction(
-    FIND_RECORD_WITHDRAWAL_AMENDMENTS_SUCCESS,
-    props<WithdrawalAmendmentRecordSummaryResult>());
-
-export const findRecordWithdrawalAmendmentsErrorAction = createAction(
-    FIND_RECORD_WITHDRAWAL_AMENDMENTS_ERROR,
     props<ApplicationError>());
 
 export const findAssignedWithdrawalAmendmentsAction = createAction(
@@ -136,7 +110,7 @@ export const findPooledWithdrawalAmendmentsErrorAction = createAction(
 
 export const findArchivedWithdrawalAmendmentsAction = createAction(
     FIND_ARCHIVED_WITHDRAWAL_AMENDMENTS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
 
 export const findArchivedWithdrawalAmendmentsSuccessAction = createAction(
     FIND_ARCHIVED_WITHDRAWAL_AMENDMENTS_SUCCESS,
@@ -146,27 +120,19 @@ export const findArchivedWithdrawalAmendmentsErrorAction = createAction(
     FIND_ARCHIVED_WITHDRAWAL_AMENDMENTS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedWithdrawalAmendmentAction = createAction(
-    COUNT_ASSIGNED_WITHDRAWAL_AMENDMENT);
+export const countWithdrawalAmendmentTaskAction = createAction(
+    COUNT_WITHDRAWAL_AMENDMENT_TASK);
 
-export const countAssignedWithdrawalAmendmentSuccessAction = createAction(
-    COUNT_ASSIGNED_WITHDRAWAL_AMENDMENT_SUCCESS,
-    props<{ count: number }>());
+export const countWithdrawalAmendmentTaskSuccessAction = createAction(
+    COUNT_WITHDRAWAL_AMENDMENT_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedWithdrawalAmendmentErrorAction = createAction(
-    COUNT_ASSIGNED_WITHDRAWAL_AMENDMENT_ERROR,
+export const countWithdrawalAmendmentTaskErrorAction = createAction(
+    COUNT_WITHDRAWAL_AMENDMENT_TASK_ERROR,
     props<ApplicationError>());
 
-export const countPooledWithdrawalAmendmentAction = createAction(
-    COUNT_POOLED_WITHDRAWAL_AMENDMENT);
 
-export const countPooledWithdrawalAmendmentSuccessAction = createAction(
-    COUNT_POOLED_WITHDRAWAL_AMENDMENT_SUCCESS,
-    props<{ count: number }>());
 
-export const countPooledWithdrawalAmendmentErrorAction = createAction(
-    COUNT_POOLED_WITHDRAWAL_AMENDMENT_ERROR,
-    props<ApplicationError>());
 
 export const findPagedWithdrawalAmendmentsAction = createAction(
     FIND_PAGED_WITHDRAWAL_AMENDMENTS,
@@ -287,9 +253,6 @@ export const QueryWithdrawalAmendmentTaskSuccessAction = createAction(
 export const queryWithdrawalAmendmentTaskErrorAction = createAction(
     QUERY_WITHDRAWAL_AMENDMENT_TASK_ERROR,
     props<ApplicationError>());
-
-export const newWithdrawalAmendmentTaskAction = createAction(
-    NEW_WITHDRAWAL_AMENDMENT_TASK);
 
 export const reloadWithdrawalAmendmentPageAction = createAction(
     RELOAD_WITHDRAWAL_AMENDMENT_PAGE);

@@ -10,12 +10,10 @@ import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {FiftyWithdrawalTaskSummaryResult} from "@app/shared/models/fifty-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {
-    selectFiftyWithdrawalPooledCountTask,
     selectFiftyWithdrawalPooledTaskResult
 } from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.selector";
 import {
-    countAssignedFiftyWithdrawalAction,
-    countPooledFiftyWithdrawalAction,
+    claimFiftyWithdrawalTaskAction, completeFiftyWithdrawalTaskAction,
     findPooledFiftyWithdrawalsAction
 } from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
 import {LIMIT} from "@app/app.constants";
@@ -27,7 +25,6 @@ import {LIMIT} from "@app/app.constants";
 })
 export class FiftyWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     fiftyWithdrawalPooledTaskResult$!: Observable<FiftyWithdrawalTaskSummaryResult>;
-    fiftyWithdrawalPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,29 +43,15 @@ export class FiftyWithdrawalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.fiftyWithdrawalPooledTaskResult$ = this.store.pipe(select(selectFiftyWithdrawalPooledTaskResult));
-        this.fiftyWithdrawalPooledCountTask$ = this.store.pipe(select(selectFiftyWithdrawalPooledCountTask));
         this.store.dispatch(findPooledFiftyWithdrawalsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledFiftyWithdrawalAction());
     }
 
     claimTask(taskId: string) {
-        this.withdrawalService.claimFiftyWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedFiftyWithdrawalAction());
-                this.store.dispatch(countPooledFiftyWithdrawalAction());
-            });
+        this.store.dispatch(claimFiftyWithdrawalTaskAction({taskId: taskId}));
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeFiftyWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedFiftyWithdrawalAction());
-                this.store.dispatch(countPooledFiftyWithdrawalAction());
-            });
+        this.store.dispatch(completeFiftyWithdrawalTaskAction({taskId: taskId}));
     }
 
     resetForm() {

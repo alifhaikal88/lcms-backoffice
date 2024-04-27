@@ -17,6 +17,7 @@ import {
     initWithdrawalDocumentChecklists,
     WithdrawalDocumentChecklist
 } from "@app/shared/models/withdrawal-document-checklist.model";
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface DisabilityWithdrawalState {
     disabilityWithdrawalTaskResult: DisabilityWithdrawalTaskSummaryResult;
@@ -24,8 +25,7 @@ export interface DisabilityWithdrawalState {
     disabilityWithdrawalRecordResult: DisabilityWithdrawalRecordSummaryResult;
     disabilityWithdrawalResult: DisabilityWithdrawalResult;
     disabilityWithdrawal: DisabilityWithdrawal;
-    disabilityWithdrawalAssignedTaskCount: number;
-    disabilityWithdrawalPooledTaskCount: number;
+    disabilityWithdrawalTaskCount: TaskCount;
     disabilityWithdrawalDocuments: WithdrawalDocument[];
     disabilityWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     disabilityWithdrawalTransactions: WithdrawalTransaction[];
@@ -38,8 +38,7 @@ export const initState: DisabilityWithdrawalState = {
     disabilityWithdrawalRecordResult: initDisabilityWithdrawalRecordResult,
     disabilityWithdrawalResult: initDisabilityWithdrawalResult,
     disabilityWithdrawal: initDisabilityWithdrawal,
-    disabilityWithdrawalAssignedTaskCount: 0,
-    disabilityWithdrawalPooledTaskCount: 0,
+    disabilityWithdrawalTaskCount: initTaskCount,
     disabilityWithdrawalDocuments: initWithdrawalDocuments,
     disabilityWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     disabilityWithdrawalTransactions: initWithdrawalTransactions,

@@ -21,6 +21,7 @@ import {
     DeathWithdrawalBeneficiary,
     initDeathWithdrawalBeneficiaries
 } from "@app/shared/models/death-withdrawal-beneficiary.model";
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface DeathWithdrawalState {
     deathWithdrawalTaskResult: DeathWithdrawalTaskSummaryResult;
@@ -28,8 +29,7 @@ export interface DeathWithdrawalState {
     deathWithdrawalRecordResult: DeathWithdrawalRecordSummaryResult;
     deathWithdrawalResult: DeathWithdrawalResult;
     deathWithdrawal: DeathWithdrawal;
-    deathWithdrawalAssignedTaskCount: number;
-    deathWithdrawalPooledTaskCount: number;
+    deathWithdrawalTaskCount: TaskCount;
     deathWithdrawalDocuments: WithdrawalDocument[];
     deathWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     deathWithdrawalTransactions: WithdrawalTransaction[];
@@ -43,8 +43,7 @@ export const initState: DeathWithdrawalState = {
     deathWithdrawalRecordResult: initDeathWithdrawalRecordResult,
     deathWithdrawalResult: initDeathWithdrawalResult,
     deathWithdrawal: initDeathWithdrawal,
-    deathWithdrawalAssignedTaskCount: 0,
-    deathWithdrawalPooledTaskCount: 0,
+    deathWithdrawalTaskCount: initTaskCount,
     deathWithdrawalDocuments: initWithdrawalDocuments,
     deathWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     deathWithdrawalTransactions: initWithdrawalTransactions,

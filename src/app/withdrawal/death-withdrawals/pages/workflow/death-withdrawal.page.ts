@@ -184,7 +184,7 @@ export class DeathWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
     back() {
-        this.router.navigate(['withdrawal/death-withdrawals/inbox/assigned']);
+        this.router.navigate(['/withdrawal/death-withdrawals/inbox/assigned']);
     }
 
     ngAfterViewInit() {

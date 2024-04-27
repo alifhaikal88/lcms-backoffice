@@ -98,11 +98,11 @@ export class WithdrawalBudgetDetailPage implements OnInit, OnDestroy {
     }
 
     viewWithdrawal(withdrawal: Withdrawal) {
-        this.router.navigate(['withdrawal/program-withdrawals/', withdrawal.uuid]);
+        this.router.navigate(['/withdrawal/program-withdrawals/', withdrawal.uuid]);
     }
 
     back() {
-        this.router.navigate(['withdrawal/withdrawal-budgets']);
+        this.router.navigate(['/withdrawal/withdrawal-budgets']);
     }
 
     ngOnDestroy(): void {

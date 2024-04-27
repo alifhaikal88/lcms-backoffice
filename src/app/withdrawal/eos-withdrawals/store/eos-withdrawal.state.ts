@@ -17,15 +17,15 @@ import {
     initWithdrawalDocumentChecklists,
     WithdrawalDocumentChecklist
 } from "@app/shared/models/withdrawal-document-checklist.model";
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface EosWithdrawalState {
+    eosWithdrawalTaskCount: TaskCount;
     eosWithdrawalTaskResult: EosWithdrawalTaskSummaryResult;
     eosWithdrawalTask: EosWithdrawalTaskSummary;
     eosWithdrawalRecordResult: EosWithdrawalRecordSummaryResult;
     eosWithdrawalResult: EosWithdrawalResult;
     eosWithdrawal: EosWithdrawal;
-    eosWithdrawalAssignedTaskCount: number;
-    eosWithdrawalPooledTaskCount: number;
     eosWithdrawalDocuments: WithdrawalDocument[];
     eosWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     eosWithdrawalTransactions: WithdrawalTransaction[];
@@ -33,13 +33,12 @@ export interface EosWithdrawalState {
 }
 
 export const initState: EosWithdrawalState = {
+    eosWithdrawalTaskCount: initTaskCount,
     eosWithdrawalTaskResult: initEosWithdrawalTaskResult,
     eosWithdrawalTask: initEosWithdrawalTaskSummary,
     eosWithdrawalRecordResult: initEosWithdrawalRecordResult,
     eosWithdrawalResult: initEosWithdrawalResult,
     eosWithdrawal: initEosWithdrawal,
-    eosWithdrawalAssignedTaskCount: 0,
-    eosWithdrawalPooledTaskCount: 0,
     eosWithdrawalDocuments: initWithdrawalDocuments,
     eosWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     eosWithdrawalTransactions: initWithdrawalTransactions,

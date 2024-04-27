@@ -11,12 +11,10 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
-    countAssignedDisabilityWithdrawalAction,
-    countPooledDisabilityWithdrawalAction,
+    completeDisabilityWithdrawalTaskAction,
     findAssignedDisabilityWithdrawalsAction
 } from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.action";
 import {
-    selectDisabilityWithdrawalAssignedCountTask,
     selectDisabilityWithdrawalAssignedTaskResult
 } from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.selector";
 
@@ -27,7 +25,6 @@ import {
 })
 export class DisabilityWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     disabilityWithdrawalAssignedTaskResult$!: Observable<DisabilityWithdrawalTaskSummaryResult>;
-    disabilityWithdrawalAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,26 +43,15 @@ export class DisabilityWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.disabilityWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectDisabilityWithdrawalAssignedTaskResult));
-        this.disabilityWithdrawalAssignedCountTask$ = this.store.pipe(select(selectDisabilityWithdrawalAssignedCountTask));
         this.store.dispatch(findAssignedDisabilityWithdrawalsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedDisabilityWithdrawalAction());
-    }
-
-    createTask() {
-        this.router.navigate(['withdrawal/disability-withdrawals/workflow/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['withdrawal/disability-withdrawals/workflow/task', taskId]);
+        this.router.navigate(['/withdrawal/disability-withdrawals/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeDisabilityWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.store.dispatch(countAssignedDisabilityWithdrawalAction());
-                this.store.dispatch(countPooledDisabilityWithdrawalAction());
-            });
+        this.store.dispatch(completeDisabilityWithdrawalTaskAction({taskId:taskId}))
     }
 
     loadTasks() {

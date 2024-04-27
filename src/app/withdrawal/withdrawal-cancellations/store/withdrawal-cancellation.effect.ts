@@ -16,18 +16,14 @@ import {
     claimWithdrawalCancellationTaskSuccessAction,
     completeWithdrawalCancellationTaskAction,
     completeWithdrawalCancellationTaskSuccessAction,
-    countAssignedWithdrawalCancellationAction,
-    countAssignedWithdrawalCancellationSuccessAction,
-    countPooledWithdrawalCancellationAction,
-    countPooledWithdrawalCancellationSuccessAction,
+    findArchivedWithdrawalCancellationsAction,
+    findArchivedWithdrawalCancellationsSuccessAction,
     findAssignedWithdrawalCancellationsAction,
     findAssignedWithdrawalCancellationsSuccessAction,
     findPagedWithdrawalCancellationsAction,
     findPagedWithdrawalCancellationsSuccessAction,
     findPooledWithdrawalCancellationsAction,
     findPooledWithdrawalCancellationsSuccessAction,
-    findRecordWithdrawalCancellationsAction,
-    findRecordWithdrawalCancellationsSuccessAction,
     findWithdrawalCancellationByReferenceNoAction,
     findWithdrawalCancellationByReferenceNoErrorAction,
     findWithdrawalCancellationByReferenceNoSuccessAction,
@@ -104,6 +100,30 @@ export class WithdrawalCancellationEffects {
             ))
     );
 
+    findArchivedWithdrawalCancellations$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedWithdrawalCancellationsAction),
+            switchMap(action =>
+                this.withdrawalService.findArchivedWithdrawalCancellations(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page,
+                ).pipe(
+                    map(result => findArchivedWithdrawalCancellationsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
     findWithdrawalCancellationTaskByTaskId = createEffect(() =>
         this.action$.pipe(
             ofType(findWithdrawalCancellationTaskByTaskIdAction),
@@ -141,30 +161,6 @@ export class WithdrawalCancellationEffects {
             )
         ));
 
-    findRecordWithdrawalCancellations$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordWithdrawalCancellationsAction),
-            switchMap(action =>
-                this.withdrawalService.findRecordWithdrawalCancellations(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordWithdrawalCancellationsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-            )
-        ));
-
     findPagedWithdrawalCancellations$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedWithdrawalCancellationsAction),
@@ -191,7 +187,7 @@ export class WithdrawalCancellationEffects {
             switchMap(starter => this.withdrawalService.startWithdrawalCancellationTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/withdrawal-cancellations/workflow/task', success.result]);
+                        this.router.navigate(['/withdrawal/withdrawal-cancellations/workflow/task', success.result]);
                         return startWithdrawalCancellationTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -212,7 +208,7 @@ export class WithdrawalCancellationEffects {
             switchMap(action => this.withdrawalService.completeWithdrawalCancellationTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/withdrawal-cancellations/inbox/assigned']);
+                        this.router.navigate(['/withdrawal/withdrawal-cancellations/inbox/assigned']);
                         return completeWithdrawalCancellationTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -235,7 +231,7 @@ export class WithdrawalCancellationEffects {
                 this.withdrawalService.claimWithdrawalCancellationTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/withdrawal-cancellations/inbox/assigned']);
+                            this.router.navigate(['/withdrawal/withdrawal-cancellations/inbox/assigned']);
                             return claimWithdrawalCancellationTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -257,7 +253,7 @@ export class WithdrawalCancellationEffects {
                 this.withdrawalService.releaseWithdrawalCancellationTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['withdrawal/withdrawal-cancellation-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/withdrawal-cancellation-tasks/assigned']);
                             return releaseWithdrawalCancellationTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -279,7 +275,7 @@ export class WithdrawalCancellationEffects {
             switchMap(action => this.withdrawalService.removeWithdrawalCancellationTask(action.taskId, action.body)
                 .pipe(
                     map(success => {
-                        this.router.navigate(['withdrawal/withdrawal-cancellation-tasks/assigned']);
+                        this.router.navigate(['/withdrawal/withdrawal-cancellation-tasks/assigned']);
                         return removeWithdrawalCancellationTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

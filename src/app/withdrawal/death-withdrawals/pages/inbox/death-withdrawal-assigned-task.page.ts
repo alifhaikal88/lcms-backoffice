@@ -4,19 +4,16 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {LIMIT} from '@app/app.constants';
 import {DeathWithdrawalTaskSummaryResult} from '@app/shared/models/death-withdrawal.model';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
-    countAssignedDeathWithdrawalAction,
-    countPooledDeathWithdrawalAction,
+    completeDeathWithdrawalTaskAction,
     findAssignedDeathWithdrawalsAction
 } from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
 import {
-    selectDeathWithdrawalAssignedCountTask,
     selectDeathWithdrawalAssignedTaskResult
 } from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
 
@@ -27,7 +24,6 @@ import {
 })
 export class DeathWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     deathWithdrawalAssignedTaskResult$!: Observable<DeathWithdrawalTaskSummaryResult>;
-    deathWithdrawalAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,26 +42,15 @@ export class DeathWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.deathWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectDeathWithdrawalAssignedTaskResult));
-        this.deathWithdrawalAssignedCountTask$ = this.store.pipe(select(selectDeathWithdrawalAssignedCountTask));
         this.store.dispatch(findAssignedDeathWithdrawalsAction({filter: '', page: 1}));
-        // this.store.dispatch(countAssignedDeathWithdrawalAction());
-    }
-
-    createTask() {
-        this.router.navigate(['withdrawal/death-withdrawals/workflow/new']);
     }
 
     viewTask(taskId: string) {
-        this.router.navigate(['withdrawal/death-withdrawals/workflow/task', taskId]);
+        this.router.navigate(['/withdrawal/death-withdrawals/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeDeathWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.store.dispatch(countAssignedDeathWithdrawalAction());
-                this.store.dispatch(countPooledDeathWithdrawalAction());
-            });
+        this.store.dispatch(completeDeathWithdrawalTaskAction({taskId: taskId}));
     }
 
     loadTasks() {

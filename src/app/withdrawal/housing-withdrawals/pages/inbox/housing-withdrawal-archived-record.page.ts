@@ -11,7 +11,9 @@ import {HousingWithdrawalState} from "@app/withdrawal/housing-withdrawals/store/
 import {
     selectHousingWithdrawalRecordResult
 } from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.selector";
-import {findRecordHousingWithdrawalsAction} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action";
+import {
+    findArchivedHousingWithdrawalsAction
+} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -53,11 +55,11 @@ export class HousingWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
     }
 
     search() {
-        this.store.dispatch(findRecordHousingWithdrawalsAction({
+        this.store.dispatch(findArchivedHousingWithdrawalsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
@@ -88,11 +90,11 @@ export class HousingWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordHousingWithdrawalsAction({
+        this.store.dispatch(findArchivedHousingWithdrawalsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
         // }

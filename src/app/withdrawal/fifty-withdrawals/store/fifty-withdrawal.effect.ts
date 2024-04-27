@@ -5,7 +5,6 @@ import {Router} from '@angular/router';
 import {AppState} from '@app/core/core.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {FiftyWithdrawal} from '@app/shared/models/fifty-withdrawal.model';
-import {selectFiftyWithdrawal} from '@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/store/toast.action';
@@ -14,10 +13,8 @@ import {
     claimFiftyWithdrawalTaskSuccessAction,
     completeFiftyWithdrawalTaskAction,
     completeFiftyWithdrawalTaskSuccessAction,
-    countAssignedFiftyWithdrawalAction,
-    countAssignedFiftyWithdrawalSuccessAction,
-    countPooledFiftyWithdrawalAction,
-    countPooledFiftyWithdrawalSuccessAction,
+    findArchivedFiftyWithdrawalsAction,
+    findArchivedFiftyWithdrawalsSuccessAction,
     findAssignedFiftyWithdrawalsAction,
     findAssignedFiftyWithdrawalsSuccessAction,
     findFiftyWithdrawalByReferenceNoAction,
@@ -31,8 +28,6 @@ import {
     findPagedFiftyWithdrawalsSuccessAction,
     findPooledFiftyWithdrawalsAction,
     findPooledFiftyWithdrawalsSuccessAction,
-    findRecordFiftyWithdrawalsAction,
-    findRecordFiftyWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetAction,
     findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsAction,
@@ -55,6 +50,7 @@ import {
 } from '@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
+import {selectFiftyWithdrawal} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.selector";
 
 @Injectable()
 export class FiftyWithdrawalEffects {
@@ -113,6 +109,31 @@ export class FiftyWithdrawalEffects {
             ))
     );
 
+
+    findArchivedFiftyWithdrawals$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedFiftyWithdrawalsAction),
+            switchMap(action =>
+                this.withdrawalService.findArchivedFiftyWithdrawals(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page,
+                ).pipe(
+                    map(result => findArchivedFiftyWithdrawalsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
     findFiftyWithdrawalTaskByTaskId = createEffect(() =>
         this.action$.pipe(
             ofType(findFiftyWithdrawalTaskByTaskIdAction),
@@ -150,30 +171,6 @@ export class FiftyWithdrawalEffects {
             )
         ));
 
-    findRecordFiftyWithdrawals$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordFiftyWithdrawalsAction),
-            switchMap(action =>
-                this.withdrawalService.findRecordFiftyWithdrawals(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordFiftyWithdrawalsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-            )
-        ));
-
     findPagedFiftyWithdrawals$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedFiftyWithdrawalsAction),
@@ -200,7 +197,7 @@ export class FiftyWithdrawalEffects {
             switchMap(starter => this.withdrawalService.startFiftyWithdrawalTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/fifty-withdrawals/workflow/task', success.result]);
+                        this.router.navigate(['/withdrawal/fifty-withdrawals/workflow/task', success.result]);
                         return startFiftyWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -221,7 +218,7 @@ export class FiftyWithdrawalEffects {
             switchMap(action => this.withdrawalService.completeFiftyWithdrawalTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/fifty-withdrawals/inbox/assigned']);
+                        this.router.navigate(['/withdrawal/fifty-withdrawals/inbox/assigned']);
                         return completeFiftyWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -244,7 +241,7 @@ export class FiftyWithdrawalEffects {
                 this.withdrawalService.claimFiftyWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/fifty-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/fifty-withdrawal-tasks/assigned']);
                             return claimFiftyWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -266,7 +263,7 @@ export class FiftyWithdrawalEffects {
                 this.withdrawalService.releaseFiftyWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/fifty-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/fifty-withdrawal-tasks/assigned']);
                             return releaseFiftyWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -288,7 +285,7 @@ export class FiftyWithdrawalEffects {
             switchMap(action => this.withdrawalService.removeFiftyWithdrawalTask(action.taskId, action.body)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/fifty-withdrawal-tasks/assigned']);
+                        this.router.navigate(['/withdrawal/fifty-withdrawal-tasks/assigned']);
                         return removeFiftyWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

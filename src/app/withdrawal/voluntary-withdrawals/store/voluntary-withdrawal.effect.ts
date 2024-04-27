@@ -14,18 +14,14 @@ import {
     claimVoluntaryWithdrawalTaskSuccessAction,
     completeVoluntaryWithdrawalTaskAction,
     completeVoluntaryWithdrawalTaskSuccessAction,
-    countAssignedVoluntaryWithdrawalAction,
-    countAssignedVoluntaryWithdrawalSuccessAction,
-    countPooledVoluntaryWithdrawalAction,
-    countPooledVoluntaryWithdrawalSuccessAction,
+    findArchivedVoluntaryWithdrawalsAction,
+    findArchivedVoluntaryWithdrawalsSuccessAction,
     findAssignedVoluntaryWithdrawalsAction,
     findAssignedVoluntaryWithdrawalsSuccessAction,
     findPagedVoluntaryWithdrawalsAction,
     findPagedVoluntaryWithdrawalsSuccessAction,
     findPooledVoluntaryWithdrawalsAction,
     findPooledVoluntaryWithdrawalsSuccessAction,
-    findRecordVoluntaryWithdrawalsAction,
-    findRecordVoluntaryWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetAction,
     findTodayWithdrawalBudgetSuccessAction,
     findVoluntaryWithdrawalByReferenceNoAction,
@@ -113,6 +109,30 @@ export class VoluntaryWithdrawalEffects {
             ))
     );
 
+    findArchivedVoluntaryWithdrawals$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedVoluntaryWithdrawalsAction),
+            switchMap(action =>
+                this.withdrawalService.findArchivedVoluntaryWithdrawals(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page,
+                ).pipe(
+                    map(result => findArchivedVoluntaryWithdrawalsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
     findVoluntaryWithdrawalTaskByTaskId = createEffect(() =>
         this.action$.pipe(
             ofType(findVoluntaryWithdrawalTaskByTaskIdAction),
@@ -150,30 +170,6 @@ export class VoluntaryWithdrawalEffects {
             )
         ));
 
-    findRecordVoluntaryWithdrawals$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordVoluntaryWithdrawalsAction),
-            switchMap(action =>
-                this.withdrawalService.findRecordVoluntaryWithdrawals(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordVoluntaryWithdrawalsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-            )
-        ));
-
     findPagedVoluntaryWithdrawals$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedVoluntaryWithdrawalsAction),
@@ -200,7 +196,7 @@ export class VoluntaryWithdrawalEffects {
             switchMap(starter => this.withdrawalService.startVoluntaryWithdrawalTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/voluntary-withdrawals/workflow/task', success.result]);
+                        this.router.navigate(['/withdrawal/voluntary-withdrawals/workflow/task', success.result]);
                         return startVoluntaryWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -221,7 +217,7 @@ export class VoluntaryWithdrawalEffects {
             switchMap(action => this.withdrawalService.completeVoluntaryWithdrawalTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/voluntary-withdrawals/inbox/assigned']);
+                        this.router.navigate(['/withdrawal/voluntary-withdrawals/inbox/assigned']);
                         return completeVoluntaryWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -244,7 +240,7 @@ export class VoluntaryWithdrawalEffects {
                 this.withdrawalService.claimVoluntaryWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/voluntary-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/voluntary-withdrawal-tasks/assigned']);
                             return claimVoluntaryWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -266,7 +262,7 @@ export class VoluntaryWithdrawalEffects {
                 this.withdrawalService.releaseVoluntaryWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/voluntary-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/voluntary-withdrawal-tasks/assigned']);
                             return releaseVoluntaryWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -288,7 +284,7 @@ export class VoluntaryWithdrawalEffects {
             switchMap(action => this.withdrawalService.removeVoluntaryWithdrawalTask(action.taskId, action.body)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/voluntary-withdrawal-tasks/assigned']);
+                        this.router.navigate(['/withdrawal/voluntary-withdrawal-tasks/assigned']);
                         return removeVoluntaryWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

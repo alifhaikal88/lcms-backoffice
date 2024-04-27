@@ -13,11 +13,9 @@ import {
     claimEducationWithdrawalTaskAction,
     claimEducationWithdrawalTaskSuccessAction,
     completeEducationWithdrawalTaskAction,
-    completeEducationWithdrawalTaskSuccessAction,
-    countAssignedEducationWithdrawalAction,
-    countAssignedEducationWithdrawalSuccessAction,
-    countPooledEducationWithdrawalAction,
-    countPooledEducationWithdrawalSuccessAction,
+    completeEducationWithdrawalTaskSuccessAction, countEducationWithdrawalTaskAction, countEducationWithdrawalTaskSuccessAction,
+    findArchivedEducationWithdrawalsAction,
+    findArchivedEducationWithdrawalsSuccessAction,
     findAssignedEducationWithdrawalsAction,
     findAssignedEducationWithdrawalsSuccessAction,
     findEducationWithdrawalByReferenceNoAction,
@@ -31,8 +29,6 @@ import {
     findPagedEducationWithdrawalsSuccessAction,
     findPooledEducationWithdrawalsAction,
     findPooledEducationWithdrawalsSuccessAction,
-    findRecordEducationWithdrawalsAction,
-    findRecordEducationWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetAction,
     findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsAction,
@@ -113,6 +109,30 @@ export class EducationWithdrawalEffects {
             ))
     );
 
+    findArchivedEducationWithdrawals$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findArchivedEducationWithdrawalsAction),
+            switchMap(action =>
+                this.withdrawalService.findArchivedEducationWithdrawals(
+                    action.filter,
+                    action.fromDate,
+                    action.toDate,
+                    action.flowState,
+                    action.page,
+                ).pipe(
+                    map(result => findArchivedEducationWithdrawalsSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+            )
+        ));
+
     findEducationWithdrawalTaskByTaskId = createEffect(() =>
         this.action$.pipe(
             ofType(findEducationWithdrawalTaskByTaskIdAction),
@@ -150,29 +170,6 @@ export class EducationWithdrawalEffects {
             )
         ));
 
-    findRecordEducationWithdrawals$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findRecordEducationWithdrawalsAction),
-            switchMap(action =>
-                this.withdrawalService.findRecordEducationWithdrawals(
-                    action.filter,
-                    action.page,
-                    action.flowState,
-                    action.fromDate,
-                    action.toDate
-                ).pipe(
-                    map(result => findRecordEducationWithdrawalsSuccessAction(result)),
-                    catchError(err => of(toastErrorAction({
-                        payload: {
-                            life: 5000,
-                            severity: 'error',
-                            summary: 'Fail',
-                            detail: err.error.message
-                        }
-                    })))
-                )
-            )
-        ));
 
     findPagedEducationWithdrawals$ = createEffect(() =>
         this.action$.pipe(
@@ -200,7 +197,7 @@ export class EducationWithdrawalEffects {
             switchMap(starter => this.withdrawalService.startEducationWithdrawalTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/education-withdrawals/workflow/task', success.result]);
+                        this.router.navigate(['/withdrawal/education-withdrawals/workflow/task', success.result]);
                         return startEducationWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -221,7 +218,7 @@ export class EducationWithdrawalEffects {
             switchMap(action => this.withdrawalService.completeEducationWithdrawalTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/education-withdrawals/inbox/assigned']);
+                        this.router.navigate(['/withdrawal/education-withdrawals/inbox/assigned']);
                         return completeEducationWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -244,7 +241,7 @@ export class EducationWithdrawalEffects {
                 this.withdrawalService.claimEducationWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/education-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/education-withdrawal-tasks/assigned']);
                             return claimEducationWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -266,7 +263,7 @@ export class EducationWithdrawalEffects {
                 this.withdrawalService.releaseEducationWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['withdrawal/education-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/education-withdrawal-tasks/assigned']);
                             return releaseEducationWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -288,7 +285,7 @@ export class EducationWithdrawalEffects {
             switchMap(action => this.withdrawalService.removeEducationWithdrawalTask(action.taskId, action.body)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['withdrawal/education-withdrawal-tasks/assigned']);
+                        this.router.navigate(['/withdrawal/education-withdrawal-tasks/assigned']);
                         return removeEducationWithdrawalTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -327,23 +324,23 @@ export class EducationWithdrawalEffects {
         ));
 
 
-    // countAssignedEducationWithdrawalTask = createEffect(() => this.action$.pipe(
-    //     ofType(countAssignedEducationWithdrawalAction),
-    //     switchMap(action =>
-    //         this.withdrawalService.countAssignedEducationWithdrawalTask()
-    //             .pipe(
-    //                 map(result => countAssignedEducationWithdrawalSuccessAction({count: result})),
-    //                 catchError(err => of(toastErrorAction({
-    //                     payload: {
-    //                         life: 5000,
-    //                         severity: 'error',
-    //                         summary: 'Fail',
-    //                         detail: err.error.message
-    //                     }
-    //                 })))
-    //             )
-    //     )
-    // ));
+    countEducationWithdrawalTask = createEffect(() => this.action$.pipe(
+        ofType(countEducationWithdrawalTaskAction),
+        switchMap(action =>
+            this.withdrawalService.countEducationWithdrawalTask()
+                .pipe(
+                    map(result => countEducationWithdrawalTaskSuccessAction(result)),
+                    catchError(err => of(toastErrorAction({
+                        payload: {
+                            life: 5000,
+                            severity: 'error',
+                            summary: 'Fail',
+                            detail: err.error.message
+                        }
+                    })))
+                )
+        )
+    ));
 
     // related
     // transactions

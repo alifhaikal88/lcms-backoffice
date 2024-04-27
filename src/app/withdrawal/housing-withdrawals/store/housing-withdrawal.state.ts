@@ -17,15 +17,15 @@ import {
     initWithdrawalDocumentChecklists,
     WithdrawalDocumentChecklist
 } from "@app/shared/models/withdrawal-document-checklist.model";
+import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
 
 export interface HousingWithdrawalState {
+    housingWithdrawalTaskCount: TaskCount;
     housingWithdrawalTaskResult: HousingWithdrawalTaskSummaryResult;
     housingWithdrawalTask: HousingWithdrawalTaskSummary;
     housingWithdrawalRecordResult: HousingWithdrawalRecordSummaryResult;
     housingWithdrawalResult: HousingWithdrawalResult;
     housingWithdrawal: HousingWithdrawal;
-    housingWithdrawalAssignedTaskCount: number;
-    housingWithdrawalPooledTaskCount: number;
     housingWithdrawalDocuments: WithdrawalDocument[];
     housingWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     housingWithdrawalTransactions: WithdrawalTransaction[];
@@ -33,13 +33,12 @@ export interface HousingWithdrawalState {
 }
 
 export const initState: HousingWithdrawalState = {
+    housingWithdrawalTaskCount: initTaskCount,
     housingWithdrawalTaskResult: initHousingWithdrawalTaskResult,
     housingWithdrawalTask: initHousingWithdrawalTaskSummary,
     housingWithdrawalRecordResult: initHousingWithdrawalRecordResult,
     housingWithdrawalResult: initHousingWithdrawalResult,
     housingWithdrawal: initHousingWithdrawal,
-    housingWithdrawalAssignedTaskCount: 0,
-    housingWithdrawalPooledTaskCount: 0,
     housingWithdrawalDocuments: initWithdrawalDocuments,
     housingWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     housingWithdrawalTransactions: initWithdrawalTransactions,

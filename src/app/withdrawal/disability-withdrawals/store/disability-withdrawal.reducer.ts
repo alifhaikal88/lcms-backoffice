@@ -1,20 +1,18 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initDisabilityWithdrawalTaskSummary,} from '@app/shared/models/disability-withdrawal.model';
 import {
-    countAssignedDisabilityWithdrawalSuccessAction,
-    countPooledDisabilityWithdrawalSuccessAction,
+    countDisabilityWithdrawalTaskSuccessAction,
+    findArchivedDisabilityWithdrawalsSuccessAction,
     findAssignedDisabilityWithdrawalsSuccessAction,
     findDisabilityWithdrawalByReferenceNoSuccessAction,
     findDisabilityWithdrawalTaskByTaskIdSuccessAction,
     findPagedDisabilityWithdrawalsSuccessAction,
     findPooledDisabilityWithdrawalsSuccessAction,
-    findRecordDisabilityWithdrawalsSuccessAction,
     findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
     loadDisabilityWithdrawalAction,
-    newDisabilityWithdrawalTaskAction
 } from '@app/withdrawal/disability-withdrawals/store/disability-withdrawal.action';
 import {
     DisabilityWithdrawalState,
@@ -33,23 +31,17 @@ const reducer = createReducer(
     on(findPooledDisabilityWithdrawalsSuccessAction, (state, result) => {
         return {...state, disabilityWithdrawalTaskResult: result};
     }),
-    on(countAssignedDisabilityWithdrawalSuccessAction, (state, {count}) => {
-        return {...state, disabilityWithdrawalAssignedTaskCount: count};
+    on(findArchivedDisabilityWithdrawalsSuccessAction, (state, result) => {
+        return {...state, disabilityWithdrawalRecordResult: result};
     }),
-    on(countPooledDisabilityWithdrawalSuccessAction, (state, {count}) => {
-        return {...state, disabilityWithdrawalPooledTaskCount: count};
+    on(countDisabilityWithdrawalTaskSuccessAction, (state, count) => {
+        return {...state, disabilityWithdrawalTaskCount: count};
     }),
     on(findDisabilityWithdrawalTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, disabilityWithdrawalTask: result};
     }),
     on(loadDisabilityWithdrawalAction, (state, result) => {
         return {...state, disabilityWithdrawal: result};
-    }),
-    on(newDisabilityWithdrawalTaskAction, (state, result) => {
-        return {...state, disabilityWithdrawalTask: initDisabilityWithdrawalTaskSummary};
-    }),
-    on(findRecordDisabilityWithdrawalsSuccessAction, (state, result) => {
-        return {...state, disabilityWithdrawalRecordResult: result};
     }),
     on(findDisabilityWithdrawalByReferenceNoSuccessAction, (state, result) => {
         return {...state, disabilityWithdrawal: result};

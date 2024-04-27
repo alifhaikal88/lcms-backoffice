@@ -127,7 +127,7 @@ export class VoluntaryWithdrawalPage implements OnInit, OnDestroy, AfterViewInit
     }
 
     back() {
-        this.router.navigate(['withdrawal/voluntary-withdrawals/inbox/assigned']);
+        this.router.navigate(['/withdrawal/voluntary-withdrawals/inbox/assigned']);
     }
 
     ngAfterViewInit() {

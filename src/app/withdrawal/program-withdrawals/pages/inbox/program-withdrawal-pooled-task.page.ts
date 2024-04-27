@@ -13,6 +13,7 @@ import {
     selectProgramWithdrawalPooledTaskResult
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 import {
+    claimProgramWithdrawalTaskAction, completeProgramWithdrawalTaskAction,
     countProgramWithdrawalTaskAction,
     findPooledProgramWithdrawalsAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
@@ -47,21 +48,11 @@ export class ProgramWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     }
 
     claimTask(taskId: string) {
-        this.withdrawalService.claimProgramWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countProgramWithdrawalTaskAction());
-            });
+        this.store.dispatch(claimProgramWithdrawalTaskAction({taskId: taskId}));
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeProgramWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countProgramWithdrawalTaskAction());
-            });
+        this.store.dispatch(completeProgramWithdrawalTaskAction({taskId: taskId}));
     }
 
     resetForm() {

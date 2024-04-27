@@ -17,6 +17,7 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_EOS_WITHDRAWALS = '[EosWithdrawal] Find Assigned EosWithdrawals';
 export const FIND_ASSIGNED_EOS_WITHDRAWALS_SUCCESS = '[EosWithdrawal] Find Assigned EosWithdrawals Success';
@@ -24,20 +25,13 @@ export const FIND_ASSIGNED_EOS_WITHDRAWALS_ERROR = '[EosWithdrawal] Find Assigne
 export const FIND_POOLED_EOS_WITHDRAWALS = '[EosWithdrawal] Find Pooled EosWithdrawals';
 export const FIND_POOLED_EOS_WITHDRAWALS_SUCCESS = '[EosWithdrawal] Find Pooled EosWithdrawals Success';
 export const FIND_POOLED_EOS_WITHDRAWALS_ERROR = '[EosWithdrawal] Find Pooled EosWithdrawals Error';
-
-export const FIND_RECORD_EOS_WITHDRAWALS = '[EosWithdrawal] Find Archived EosWithdrawals';
-export const FIND_RECORD_EOS_WITHDRAWALS_SUCCESS = '[EosWithdrawal] Find Archived EosWithdrawals Success';
-export const FIND_RECORD_EOS_WITHDRAWALS_ERROR = '[EosWithdrawal] Find Archived EosWithdrawals Error';
 export const FIND_ARCHIVED_EOS_WITHDRAWALS = '[EosWithdrawal] Find Archived EosWithdrawals';
 export const FIND_ARCHIVED_EOS_WITHDRAWALS_SUCCESS = '[EosWithdrawal] Find Archived EosWithdrawals Success';
 export const FIND_ARCHIVED_EOS_WITHDRAWALS_ERROR = '[EosWithdrawal] Find Archived EosWithdrawals Error';
+export const COUNT_EOS_WITHDRAWAL_TASK = '[EosWithdrawal] Count  EosWithdrawal Task';
+export const COUNT_EOS_WITHDRAWAL_TASK_SUCCESS = '[EosWithdrawal] Count  EosWithdrawal Task Success';
+export const COUNT_EOS_WITHDRAWAL_TASK_ERROR = '[EosWithdrawal] Count  EosWithdrawal Task Error';
 
-export const COUNT_ASSIGNED_EOS_WITHDRAWAL = '[EosWithdrawal] Count Assigned EosWithdrawals';
-export const COUNT_ASSIGNED_EOS_WITHDRAWAL_SUCCESS = '[EosWithdrawal] Count Assigned EosWithdrawals Success';
-export const COUNT_ASSIGNED_EOS_WITHDRAWAL_ERROR = '[EosWithdrawal] Count Assigned EosWithdrawals Error';
-export const COUNT_POOLED_EOS_WITHDRAWAL = '[EosWithdrawal] Count Pooled EosWithdrawals';
-export const COUNT_POOLED_EOS_WITHDRAWAL_SUCCESS = '[EosWithdrawal] Count Pooled EosWithdrawals Success';
-export const COUNT_POOLED_EOS_WITHDRAWAL_ERROR = '[EosWithdrawal] Count Pooled EosWithdrawals Error';
 
 export const FIND_EOS_WITHDRAWAL_TASK_BY_TASK_ID = '[EosWithdrawal] Find EosWithdrawal Task By Task Id';
 export const FIND_EOS_WITHDRAWAL_TASK_BY_TASK_ID_SUCCESS = '[EosWithdrawal] Find EosWithdrawal Task By Task Id Success';
@@ -75,7 +69,6 @@ export const UPDATE_EOS_WITHDRAWAL_ERROR = '[EosWithdrawal] Update EosWithdrawal
 export const QUERY_EOS_WITHDRAWAL_TASK = '[EosWithdrawal] Query EosWithdrawal task';
 export const QUERY_EOS_WITHDRAWAL_TASK_SUCCESS = '[EosWithdrawal] Query EosWithdrawal task success';
 export const QUERY_EOS_WITHDRAWAL_TASK_ERROR = '[EosWithdrawal] Query EosWithdrawal task error';
-export const NEW_EOS_WITHDRAWAL_TASK = '[EosWithdrawal] New EosWithdrawal';
 export const RELOAD_EOS_WITHDRAWAL_PAGE = '[EosWithdrawal] Reload EosWithdrawal page';
 export const LOAD_EOS_WITHDRAWAL = '[EosWithdrawal] Load EosWithdrawal';
 export const RESET_EOS_WITHDRAWAL = '[EosWithdrawal] Reset EosWithdrawal';
@@ -117,24 +110,6 @@ export const findEosWithdrawalByReferenceNoErrorAction = createAction(
     FIND_EOS_WITHDRAWAL_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordEosWithdrawalsAction = createAction(
-    FIND_RECORD_EOS_WITHDRAWALS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordEosWithdrawalsSuccessAction = createAction(
-    FIND_RECORD_EOS_WITHDRAWALS_SUCCESS,
-    props<EosWithdrawalRecordSummaryResult>());
-
-export const findRecordEosWithdrawalsErrorAction = createAction(
-    FIND_RECORD_EOS_WITHDRAWALS_ERROR,
-    props<ApplicationError>());
-
 export const findAssignedEosWithdrawalsAction = createAction(
     FIND_ASSIGNED_EOS_WITHDRAWALS,
     props<{ filter?: string, page?: number }>());
@@ -161,7 +136,7 @@ export const findPooledEosWithdrawalsErrorAction = createAction(
 
 export const findArchivedEosWithdrawalsAction = createAction(
     FIND_ARCHIVED_EOS_WITHDRAWALS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
 
 export const findArchivedEosWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_EOS_WITHDRAWALS_SUCCESS,
@@ -171,27 +146,17 @@ export const findArchivedEosWithdrawalsErrorAction = createAction(
     FIND_ARCHIVED_EOS_WITHDRAWALS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedEosWithdrawalAction = createAction(
-    COUNT_ASSIGNED_EOS_WITHDRAWAL);
+export const countEosWithdrawalTaskAction = createAction(
+    COUNT_EOS_WITHDRAWAL_TASK);
 
-export const countAssignedEosWithdrawalSuccessAction = createAction(
-    COUNT_ASSIGNED_EOS_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
+export const countEosWithdrawalTaskSuccessAction = createAction(
+    COUNT_EOS_WITHDRAWAL_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedEosWithdrawalErrorAction = createAction(
-    COUNT_ASSIGNED_EOS_WITHDRAWAL_ERROR,
+export const countEosWithdrawalTaskErrorAction = createAction(
+    COUNT_EOS_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
 
-export const countPooledEosWithdrawalAction = createAction(
-    COUNT_POOLED_EOS_WITHDRAWAL);
-
-export const countPooledEosWithdrawalSuccessAction = createAction(
-    COUNT_POOLED_EOS_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledEosWithdrawalErrorAction = createAction(
-    COUNT_POOLED_EOS_WITHDRAWAL_ERROR,
-    props<ApplicationError>());
 
 export const findPagedEosWithdrawalsAction = createAction(
     FIND_PAGED_EOS_WITHDRAWALS,
@@ -312,9 +277,6 @@ export const QueryEosWithdrawalTaskSuccessAction = createAction(
 export const queryEosWithdrawalTaskErrorAction = createAction(
     QUERY_EOS_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
-
-export const newEosWithdrawalTaskAction = createAction(
-    NEW_EOS_WITHDRAWAL_TASK);
 
 export const reloadEosWithdrawalPageAction = createAction(
     RELOAD_EOS_WITHDRAWAL_PAGE);

@@ -127,7 +127,7 @@ export class EosWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
     back() {
-        this.router.navigate(['withdrawal/eos-withdrawals/inbox/assigned']);
+        this.router.navigate(['/withdrawal/eos-withdrawals/inbox/assigned']);
     }
 
     ngAfterViewInit() {

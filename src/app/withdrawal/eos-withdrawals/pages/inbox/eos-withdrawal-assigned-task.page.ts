@@ -11,12 +11,10 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {
-    countAssignedEosWithdrawalAction,
-    countPooledEosWithdrawalAction,
+    completeEosWithdrawalTaskAction,
     findAssignedEosWithdrawalsAction
 } from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
 import {
-    selectEosWithdrawalAssignedCountTask,
     selectEosWithdrawalAssignedTaskResult
 } from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.selector";
 
@@ -27,7 +25,6 @@ import {
 })
 export class EosWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     eosWithdrawalAssignedTaskResult$!: Observable<EosWithdrawalTaskSummaryResult>;
-    eosWithdrawalAssignedCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,26 +43,16 @@ export class EosWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.eosWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectEosWithdrawalAssignedTaskResult));
-        this.eosWithdrawalAssignedCountTask$ = this.store.pipe(select(selectEosWithdrawalAssignedCountTask));
         this.store.dispatch(findAssignedEosWithdrawalsAction({filter: '', page: 1}));
         // this.store.dispatch(countAssignedEosWithdrawalAction());
     }
 
-    createTask() {
-        this.router.navigate(['withdrawal/eos-withdrawals/workflow/new']);
-    }
-
     viewTask(taskId: string) {
-        this.router.navigate(['withdrawal/eos-withdrawals/workflow/task', taskId]);
+        this.router.navigate(['/withdrawal/eos-withdrawals/workflow/task', taskId]);
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeEosWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.store.dispatch(countAssignedEosWithdrawalAction());
-                this.store.dispatch(countPooledEosWithdrawalAction());
-            });
+        this.store.dispatch(completeEosWithdrawalTaskAction({taskId: taskId}));
     }
 
     loadTasks() {

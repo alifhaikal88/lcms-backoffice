@@ -5,10 +5,9 @@ export const selectDeathWithdrawalState = createSelector(selectWithdrawalModuleS
 export const selectDeathWithdrawalResult = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalResult);
 export const selectDeathWithdrawalCount = createSelector(selectDeathWithdrawalResult, state => state.totalSize);
 export const selectDeathWithdrawal = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawal);
+export const selectDeathWithdrawalTaskCount = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalTaskCount);
 export const selectDeathWithdrawalAssignedTaskResult = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalTaskResult);
-export const selectDeathWithdrawalAssignedCountTask = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalAssignedTaskCount);
 export const selectDeathWithdrawalPooledTaskResult = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalTaskResult);
-export const selectDeathWithdrawalPooledCountTask = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalPooledTaskCount);
 export const selectDeathWithdrawalTask = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalTask);
 export const selectDeathWithdrawalRecordResult = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalRecordResult);
 export const selectDeathWithdrawalDocuments = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalDocuments);

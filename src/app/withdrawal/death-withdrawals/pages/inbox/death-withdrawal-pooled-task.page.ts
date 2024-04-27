@@ -4,18 +4,15 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {DeathWithdrawalTaskSummaryResult} from "@app/shared/models/death-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
 import {
-    selectDeathWithdrawalPooledCountTask,
     selectDeathWithdrawalPooledTaskResult
 } from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
 import {
-    countAssignedDeathWithdrawalAction,
-    countPooledDeathWithdrawalAction,
+    claimDeathWithdrawalTaskAction, completeDeathWithdrawalTaskAction,
     findPooledDeathWithdrawalsAction
 } from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
 import {LIMIT} from "@app/app.constants";
@@ -27,7 +24,6 @@ import {LIMIT} from "@app/app.constants";
 })
 export class DeathWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     deathWithdrawalPooledTaskResult$!: Observable<DeathWithdrawalTaskSummaryResult>;
-    deathWithdrawalPooledCountTask$!: Observable<number>;
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
@@ -46,29 +42,15 @@ export class DeathWithdrawalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.deathWithdrawalPooledTaskResult$ = this.store.pipe(select(selectDeathWithdrawalPooledTaskResult));
-        this.deathWithdrawalPooledCountTask$ = this.store.pipe(select(selectDeathWithdrawalPooledCountTask));
         this.store.dispatch(findPooledDeathWithdrawalsAction({filter: '', page: 1}));
-        this.store.dispatch(countPooledDeathWithdrawalAction());
     }
 
     claimTask(taskId: string) {
-        this.withdrawalService.claimDeathWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedDeathWithdrawalAction());
-                this.store.dispatch(countPooledDeathWithdrawalAction());
-            });
+        this.store.dispatch(claimDeathWithdrawalTaskAction({taskId: taskId}));
     }
 
     completeTask(taskId: string) {
-        this.withdrawalService.completeDeathWithdrawalTask(taskId)
-            .pipe(take(1))
-            .subscribe(() => {
-                this.filterPoolData();
-                this.store.dispatch(countAssignedDeathWithdrawalAction());
-                this.store.dispatch(countPooledDeathWithdrawalAction());
-            });
+        this.store.dispatch(completeDeathWithdrawalTaskAction({taskId: taskId}));
     }
 
     resetForm() {

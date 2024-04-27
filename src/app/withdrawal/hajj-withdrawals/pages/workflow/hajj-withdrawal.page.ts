@@ -127,7 +127,7 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
     back() {
-        this.router.navigate(['withdrawal/hajj-withdrawals/inbox/assigned']);
+        this.router.navigate(['/withdrawal/hajj-withdrawals/inbox/assigned']);
     }
 
     ngAfterViewInit() {

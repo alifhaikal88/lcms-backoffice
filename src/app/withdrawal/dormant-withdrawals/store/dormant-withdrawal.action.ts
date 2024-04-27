@@ -17,6 +17,7 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_DORMANT_WITHDRAWALS = '[DormantWithdrawal] Find Assigned DormantWithdrawals';
 export const FIND_ASSIGNED_DORMANT_WITHDRAWALS_SUCCESS = '[DormantWithdrawal] Find Assigned DormantWithdrawals Success';
@@ -24,20 +25,12 @@ export const FIND_ASSIGNED_DORMANT_WITHDRAWALS_ERROR = '[DormantWithdrawal] Find
 export const FIND_POOLED_DORMANT_WITHDRAWALS = '[DormantWithdrawal] Find Pooled DormantWithdrawals';
 export const FIND_POOLED_DORMANT_WITHDRAWALS_SUCCESS = '[DormantWithdrawal] Find Pooled DormantWithdrawals Success';
 export const FIND_POOLED_DORMANT_WITHDRAWALS_ERROR = '[DormantWithdrawal] Find Pooled DormantWithdrawals Error';
-
-export const FIND_RECORD_DORMANT_WITHDRAWALS = '[DormantWithdrawal] Find Archived DormantWithdrawals';
-export const FIND_RECORD_DORMANT_WITHDRAWALS_SUCCESS = '[DormantWithdrawal] Find Archived DormantWithdrawals Success';
-export const FIND_RECORD_DORMANT_WITHDRAWALS_ERROR = '[DormantWithdrawal] Find Archived DormantWithdrawals Error';
 export const FIND_ARCHIVED_DORMANT_WITHDRAWALS = '[DormantWithdrawal] Find Archived DormantWithdrawals';
 export const FIND_ARCHIVED_DORMANT_WITHDRAWALS_SUCCESS = '[DormantWithdrawal] Find Archived DormantWithdrawals Success';
 export const FIND_ARCHIVED_DORMANT_WITHDRAWALS_ERROR = '[DormantWithdrawal] Find Archived DormantWithdrawals Error';
-
-export const COUNT_ASSIGNED_DORMANT_WITHDRAWAL = '[DormantWithdrawal] Count Assigned DormantWithdrawals';
-export const COUNT_ASSIGNED_DORMANT_WITHDRAWAL_SUCCESS = '[DormantWithdrawal] Count Assigned DormantWithdrawals Success';
-export const COUNT_ASSIGNED_DORMANT_WITHDRAWAL_ERROR = '[DormantWithdrawal] Count Assigned DormantWithdrawals Error';
-export const COUNT_POOLED_DORMANT_WITHDRAWAL = '[DormantWithdrawal] Count Pooled DormantWithdrawals';
-export const COUNT_POOLED_DORMANT_WITHDRAWAL_SUCCESS = '[DormantWithdrawal] Count Pooled DormantWithdrawals Success';
-export const COUNT_POOLED_DORMANT_WITHDRAWAL_ERROR = '[DormantWithdrawal] Count Pooled DormantWithdrawals Error';
+export const COUNT_DORMANT_WITHDRAWAL_TASK = '[DormantWithdrawal] Count  DormantWithdrawals Task';
+export const COUNT_DORMANT_WITHDRAWAL_TASK_SUCCESS = '[DormantWithdrawal] Count  DormantWithdrawals Task Success';
+export const COUNT_DORMANT_WITHDRAWAL_TASK_ERROR = '[DormantWithdrawal] Count  DormantWithdrawals Task Error';
 
 export const FIND_DORMANT_WITHDRAWAL_TASK_BY_TASK_ID = '[DormantWithdrawal] Find DormantWithdrawal Task By Task Id';
 export const FIND_DORMANT_WITHDRAWAL_TASK_BY_TASK_ID_SUCCESS = '[DormantWithdrawal] Find DormantWithdrawal Task By Task Id Success';
@@ -75,8 +68,6 @@ export const UPDATE_DORMANT_WITHDRAWAL_ERROR = '[DormantWithdrawal] Update Dorma
 export const QUERY_DORMANT_WITHDRAWAL_TASK = '[DormantWithdrawal] Query DormantWithdrawal task';
 export const QUERY_DORMANT_WITHDRAWAL_TASK_SUCCESS = '[DormantWithdrawal] Query DormantWithdrawal task success';
 export const QUERY_DORMANT_WITHDRAWAL_TASK_ERROR = '[DormantWithdrawal] Query DormantWithdrawal task error';
-export const NEW_DORMANT_WITHDRAWAL_TASK = '[DormantWithdrawal] New DormantWithdrawal';
-export const RELOAD_DORMANT_WITHDRAWAL_PAGE = '[DormantWithdrawal] Reload DormantWithdrawal page';
 export const LOAD_DORMANT_WITHDRAWAL = '[DormantWithdrawal] Load DormantWithdrawal';
 export const RESET_DORMANT_WITHDRAWAL = '[DormantWithdrawal] Reset DormantWithdrawal';
 
@@ -117,24 +108,6 @@ export const findDormantWithdrawalByReferenceNoErrorAction = createAction(
     FIND_DORMANT_WITHDRAWAL_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordDormantWithdrawalsAction = createAction(
-    FIND_RECORD_DORMANT_WITHDRAWALS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordDormantWithdrawalsSuccessAction = createAction(
-    FIND_RECORD_DORMANT_WITHDRAWALS_SUCCESS,
-    props<DormantWithdrawalRecordSummaryResult>());
-
-export const findRecordDormantWithdrawalsErrorAction = createAction(
-    FIND_RECORD_DORMANT_WITHDRAWALS_ERROR,
-    props<ApplicationError>());
-
 export const findAssignedDormantWithdrawalsAction = createAction(
     FIND_ASSIGNED_DORMANT_WITHDRAWALS,
     props<{ filter?: string, page?: number }>());
@@ -161,7 +134,7 @@ export const findPooledDormantWithdrawalsErrorAction = createAction(
 
 export const findArchivedDormantWithdrawalsAction = createAction(
     FIND_ARCHIVED_DORMANT_WITHDRAWALS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState:FlowState, page: number}>());
 
 export const findArchivedDormantWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_DORMANT_WITHDRAWALS_SUCCESS,
@@ -171,26 +144,15 @@ export const findArchivedDormantWithdrawalsErrorAction = createAction(
     FIND_ARCHIVED_DORMANT_WITHDRAWALS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedDormantWithdrawalAction = createAction(
-    COUNT_ASSIGNED_DORMANT_WITHDRAWAL);
+export const countDormantWithdrawalTaskAction = createAction(
+    COUNT_DORMANT_WITHDRAWAL_TASK);
 
-export const countAssignedDormantWithdrawalSuccessAction = createAction(
-    COUNT_ASSIGNED_DORMANT_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
+export const countDormantWithdrawalTaskSuccessAction = createAction(
+    COUNT_DORMANT_WITHDRAWAL_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedDormantWithdrawalErrorAction = createAction(
-    COUNT_ASSIGNED_DORMANT_WITHDRAWAL_ERROR,
-    props<ApplicationError>());
-
-export const countPooledDormantWithdrawalAction = createAction(
-    COUNT_POOLED_DORMANT_WITHDRAWAL);
-
-export const countPooledDormantWithdrawalSuccessAction = createAction(
-    COUNT_POOLED_DORMANT_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledDormantWithdrawalErrorAction = createAction(
-    COUNT_POOLED_DORMANT_WITHDRAWAL_ERROR,
+export const countDormantWithdrawalTaskErrorAction = createAction(
+    COUNT_DORMANT_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
 
 export const findPagedDormantWithdrawalsAction = createAction(
@@ -312,12 +274,6 @@ export const QueryDormantWithdrawalTaskSuccessAction = createAction(
 export const queryDormantWithdrawalTaskErrorAction = createAction(
     QUERY_DORMANT_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
-
-export const newDormantWithdrawalTaskAction = createAction(
-    NEW_DORMANT_WITHDRAWAL_TASK);
-
-export const reloadDormantWithdrawalPageAction = createAction(
-    RELOAD_DORMANT_WITHDRAWAL_PAGE);
 
 export const loadDormantWithdrawalAction = createAction(
     LOAD_DORMANT_WITHDRAWAL,

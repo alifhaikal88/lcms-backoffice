@@ -13,6 +13,7 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {WithdrawalCancellationTaskStarter} from "@app/shared/models/withdrawal-cancellation-task-starter.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_WITHDRAWAL_CANCELLATIONS = '[WithdrawalCancellation] Find Assigned WithdrawalCancellations';
 export const FIND_ASSIGNED_WITHDRAWAL_CANCELLATIONS_SUCCESS = '[WithdrawalCancellation] Find Assigned WithdrawalCancellations Success';
@@ -20,21 +21,13 @@ export const FIND_ASSIGNED_WITHDRAWAL_CANCELLATIONS_ERROR = '[WithdrawalCancella
 export const FIND_POOLED_WITHDRAWAL_CANCELLATIONS = '[WithdrawalCancellation] Find Pooled WithdrawalCancellations';
 export const FIND_POOLED_WITHDRAWAL_CANCELLATIONS_SUCCESS = '[WithdrawalCancellation] Find Pooled WithdrawalCancellations Success';
 export const FIND_POOLED_WITHDRAWAL_CANCELLATIONS_ERROR = '[WithdrawalCancellation] Find Pooled WithdrawalCancellations Error';
-
-export const FIND_RECORD_WITHDRAWAL_CANCELLATIONS = '[WithdrawalCancellation] Find Archived WithdrawalCancellations';
-export const FIND_RECORD_WITHDRAWAL_CANCELLATIONS_SUCCESS = '[WithdrawalCancellation] Find Archived WithdrawalCancellations Success';
-export const FIND_RECORD_WITHDRAWAL_CANCELLATIONS_ERROR = '[WithdrawalCancellation] Find Archived WithdrawalCancellations Error';
-
 export const FIND_ARCHIVED_WITHDRAWAL_CANCELLATIONS = '[WithdrawalCancellation] Find Archived WithdrawalCancellations';
 export const FIND_ARCHIVED_WITHDRAWAL_CANCELLATIONS_SUCCESS = '[WithdrawalCancellation] Find Archived WithdrawalCancellations Success';
 export const FIND_ARCHIVED_WITHDRAWAL_CANCELLATIONS_ERROR = '[WithdrawalCancellation] Find Archived WithdrawalCancellations Error';
+export const COUNT_WITHDRAWAL_CANCELLATION_TASK = '[WithdrawalCancellation] Count  WithdrawalCancellation Task';
+export const COUNT_WITHDRAWAL_CANCELLATION_TASK_SUCCESS = '[WithdrawalCancellation] Count  WithdrawalCancellation Task Success';
+export const COUNT_WITHDRAWAL_CANCELLATION_TASK_ERROR = '[WithdrawalCancellation] Count  WithdrawalCancellation Task Error';
 
-export const COUNT_ASSIGNED_WITHDRAWAL_CANCELLATION = '[WithdrawalCancellation] Count Assigned WithdrawalCancellations';
-export const COUNT_ASSIGNED_WITHDRAWAL_CANCELLATION_SUCCESS = '[WithdrawalCancellation] Count Assigned WithdrawalCancellations Success';
-export const COUNT_ASSIGNED_WITHDRAWAL_CANCELLATION_ERROR = '[WithdrawalCancellation] Count Assigned WithdrawalCancellations Error';
-export const COUNT_POOLED_WITHDRAWAL_CANCELLATION = '[WithdrawalCancellation] Count Pooled WithdrawalCancellations';
-export const COUNT_POOLED_WITHDRAWAL_CANCELLATION_SUCCESS = '[WithdrawalCancellation] Count Pooled WithdrawalCancellations Success';
-export const COUNT_POOLED_WITHDRAWAL_CANCELLATION_ERROR = '[WithdrawalCancellation] Count Pooled WithdrawalCancellations Error';
 
 export const FIND_WITHDRAWAL_CANCELLATION_TASK_BY_TASK_ID = '[WithdrawalCancellation] Find WithdrawalCancellation Task By Task Id';
 export const FIND_WITHDRAWAL_CANCELLATION_TASK_BY_TASK_ID_SUCCESS = '[WithdrawalCancellation] Find WithdrawalCancellation Task By Task Id Success';
@@ -73,7 +66,6 @@ export const UPDATE_WITHDRAWAL_CANCELLATION_ERROR = '[WithdrawalCancellation] Up
 export const QUERY_WITHDRAWAL_CANCELLATION_TASK = '[WithdrawalCancellation] Query WithdrawalCancellation task';
 export const QUERY_WITHDRAWAL_CANCELLATION_TASK_SUCCESS = '[WithdrawalCancellation] Query WithdrawalCancellation task success';
 export const QUERY_WITHDRAWAL_CANCELLATION_TASK_ERROR = '[WithdrawalCancellation] Query WithdrawalCancellation task error';
-export const NEW_WITHDRAWAL_CANCELLATION_TASK = '[WithdrawalCancellation] New WithdrawalCancellation';
 export const RELOAD_WITHDRAWAL_CANCELLATION_PAGE = '[WithdrawalCancellation] Reload WithdrawalCancellation page';
 export const LOAD_WITHDRAWAL_CANCELLATION = '[WithdrawalCancellation] Load WithdrawalCancellation';
 export const RESET_WITHDRAWAL_CANCELLATION = '[WithdrawalCancellation] Reset WithdrawalCancellation';
@@ -90,24 +82,6 @@ export const findWithdrawalCancellationByReferenceNoSuccessAction = createAction
 
 export const findWithdrawalCancellationByReferenceNoErrorAction = createAction(
     FIND_WITHDRAWAL_CANCELLATION_BY_REFERENCE_NO_ERROR,
-    props<ApplicationError>());
-
-export const findRecordWithdrawalCancellationsAction = createAction(
-    FIND_RECORD_WITHDRAWAL_CANCELLATIONS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordWithdrawalCancellationsSuccessAction = createAction(
-    FIND_RECORD_WITHDRAWAL_CANCELLATIONS_SUCCESS,
-    props<WithdrawalCancellationRecordSummaryResult>());
-
-export const findRecordWithdrawalCancellationsErrorAction = createAction(
-    FIND_RECORD_WITHDRAWAL_CANCELLATIONS_ERROR,
     props<ApplicationError>());
 
 export const findAssignedWithdrawalCancellationsAction = createAction(
@@ -136,7 +110,7 @@ export const findPooledWithdrawalCancellationsErrorAction = createAction(
 
 export const findArchivedWithdrawalCancellationsAction = createAction(
     FIND_ARCHIVED_WITHDRAWAL_CANCELLATIONS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
 
 export const findArchivedWithdrawalCancellationsSuccessAction = createAction(
     FIND_ARCHIVED_WITHDRAWAL_CANCELLATIONS_SUCCESS,
@@ -146,27 +120,17 @@ export const findArchivedWithdrawalCancellationsErrorAction = createAction(
     FIND_ARCHIVED_WITHDRAWAL_CANCELLATIONS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedWithdrawalCancellationAction = createAction(
-    COUNT_ASSIGNED_WITHDRAWAL_CANCELLATION);
+export const countWithdrawalCancellationTaskAction = createAction(
+    COUNT_WITHDRAWAL_CANCELLATION_TASK);
 
-export const countAssignedWithdrawalCancellationSuccessAction = createAction(
-    COUNT_ASSIGNED_WITHDRAWAL_CANCELLATION_SUCCESS,
-    props<{ count: number }>());
+export const countWithdrawalCancellationTaskSuccessAction = createAction(
+    COUNT_WITHDRAWAL_CANCELLATION_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedWithdrawalCancellationErrorAction = createAction(
-    COUNT_ASSIGNED_WITHDRAWAL_CANCELLATION_ERROR,
+export const countWithdrawalCancellationTaskErrorAction = createAction(
+    COUNT_WITHDRAWAL_CANCELLATION_TASK_ERROR,
     props<ApplicationError>());
 
-export const countPooledWithdrawalCancellationAction = createAction(
-    COUNT_POOLED_WITHDRAWAL_CANCELLATION);
-
-export const countPooledWithdrawalCancellationSuccessAction = createAction(
-    COUNT_POOLED_WITHDRAWAL_CANCELLATION_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledWithdrawalCancellationErrorAction = createAction(
-    COUNT_POOLED_WITHDRAWAL_CANCELLATION_ERROR,
-    props<ApplicationError>());
 
 export const findPagedWithdrawalCancellationsAction = createAction(
     FIND_PAGED_WITHDRAWAL_CANCELLATIONS,
@@ -287,9 +251,6 @@ export const QueryWithdrawalCancellationTaskSuccessAction = createAction(
 export const queryWithdrawalCancellationTaskErrorAction = createAction(
     QUERY_WITHDRAWAL_CANCELLATION_TASK_ERROR,
     props<ApplicationError>());
-
-export const newWithdrawalCancellationTaskAction = createAction(
-    NEW_WITHDRAWAL_CANCELLATION_TASK);
 
 export const reloadWithdrawalCancellationPageAction = createAction(
     RELOAD_WITHDRAWAL_CANCELLATION_PAGE);

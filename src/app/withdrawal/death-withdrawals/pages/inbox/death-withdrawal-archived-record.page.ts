@@ -9,7 +9,9 @@ import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {DeathWithdrawalState} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.state";
 import {selectDeathWithdrawalRecordResult} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
-import {findRecordDeathWithdrawalsAction} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
+import {
+    findArchivedDeathWithdrawalsAction,
+} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -40,22 +42,26 @@ export class DeathWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.deathWithdrawalRecordResult$ = this.store.pipe(select(selectDeathWithdrawalRecordResult));
-        this.deathWithdrawalRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
+        this.deathWithdrawalRecordResult$.pipe(
+            untilDestroyed(this))
+            .subscribe(result =>
+                this.totalRecords = result.totalSize);
     }
+
     ngAfterViewInit() {
         this.focusOnInput();
     }
 
-    viewRecord(evt:any) {
+    viewRecord(evt: any) {
         this.router.navigate(['/withdrawal/death-withdrawals/records', evt.data.referenceNo]);
     }
 
     search() {
-        this.store.dispatch(findRecordDeathWithdrawalsAction({
+        this.store.dispatch(findArchivedDeathWithdrawalsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: 1,
         }));
     }
@@ -63,8 +69,8 @@ export class DeathWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
     resetSearchForm() {
         this.searchForm.reset({
             filter: '',
-            flowState: ' ',
             fromDate: new Date(new Date().getFullYear(), 0),
+            flowState: ' ',
             toDate: new Date()
         });
         this.focusOnInput();
@@ -86,11 +92,11 @@ export class DeathWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findRecordDeathWithdrawalsAction({
+        this.store.dispatch(findArchivedDeathWithdrawalsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
         // }

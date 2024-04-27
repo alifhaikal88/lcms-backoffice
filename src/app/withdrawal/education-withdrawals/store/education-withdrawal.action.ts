@@ -17,6 +17,7 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_EDUCATION_WITHDRAWALS = '[EducationWithdrawal] Find Assigned EducationWithdrawals';
 export const FIND_ASSIGNED_EDUCATION_WITHDRAWALS_SUCCESS = '[EducationWithdrawal] Find Assigned EducationWithdrawals Success';
@@ -24,20 +25,13 @@ export const FIND_ASSIGNED_EDUCATION_WITHDRAWALS_ERROR = '[EducationWithdrawal] 
 export const FIND_POOLED_EDUCATION_WITHDRAWALS = '[EducationWithdrawal] Find Pooled EducationWithdrawals';
 export const FIND_POOLED_EDUCATION_WITHDRAWALS_SUCCESS = '[EducationWithdrawal] Find Pooled EducationWithdrawals Success';
 export const FIND_POOLED_EDUCATION_WITHDRAWALS_ERROR = '[EducationWithdrawal] Find Pooled EducationWithdrawals Error';
-
-export const FIND_RECORD_EDUCATION_WITHDRAWALS = '[EducationWithdrawal] Find Archived EducationWithdrawals';
-export const FIND_RECORD_EDUCATION_WITHDRAWALS_SUCCESS = '[EducationWithdrawal] Find Archived EducationWithdrawals Success';
-export const FIND_RECORD_EDUCATION_WITHDRAWALS_ERROR = '[EducationWithdrawal] Find Archived EducationWithdrawals Error';
 export const FIND_ARCHIVED_EDUCATION_WITHDRAWALS = '[EducationWithdrawal] Find Archived EducationWithdrawals';
 export const FIND_ARCHIVED_EDUCATION_WITHDRAWALS_SUCCESS = '[EducationWithdrawal] Find Archived EducationWithdrawals Success';
 export const FIND_ARCHIVED_EDUCATION_WITHDRAWALS_ERROR = '[EducationWithdrawal] Find Archived EducationWithdrawals Error';
+export const COUNT_EDUCATION_WITHDRAWAL_TASK = '[EducationWithdrawal] Count EducationWithdrawals Task';
+export const COUNT_EDUCATION_WITHDRAWAL_TASK_SUCCESS = '[EducationWithdrawal] Count  EducationWithdrawals TaskSuccess';
+export const COUNT_EDUCATION_WITHDRAWAL_TASK_ERROR = '[EducationWithdrawal] Count  EducationWithdrawals TaskError';
 
-export const COUNT_ASSIGNED_EDUCATION_WITHDRAWAL = '[EducationWithdrawal] Count Assigned EducationWithdrawals';
-export const COUNT_ASSIGNED_EDUCATION_WITHDRAWAL_SUCCESS = '[EducationWithdrawal] Count Assigned EducationWithdrawals Success';
-export const COUNT_ASSIGNED_EDUCATION_WITHDRAWAL_ERROR = '[EducationWithdrawal] Count Assigned EducationWithdrawals Error';
-export const COUNT_POOLED_EDUCATION_WITHDRAWAL = '[EducationWithdrawal] Count Pooled EducationWithdrawals';
-export const COUNT_POOLED_EDUCATION_WITHDRAWAL_SUCCESS = '[EducationWithdrawal] Count Pooled EducationWithdrawals Success';
-export const COUNT_POOLED_EDUCATION_WITHDRAWAL_ERROR = '[EducationWithdrawal] Count Pooled EducationWithdrawals Error';
 
 export const FIND_EDUCATION_WITHDRAWAL_TASK_BY_TASK_ID = '[EducationWithdrawal] Find EducationWithdrawal Task By Task Id';
 export const FIND_EDUCATION_WITHDRAWAL_TASK_BY_TASK_ID_SUCCESS = '[EducationWithdrawal] Find EducationWithdrawal Task By Task Id Success';
@@ -75,7 +69,6 @@ export const UPDATE_EDUCATION_WITHDRAWAL_ERROR = '[EducationWithdrawal] Update E
 export const QUERY_EDUCATION_WITHDRAWAL_TASK = '[EducationWithdrawal] Query EducationWithdrawal task';
 export const QUERY_EDUCATION_WITHDRAWAL_TASK_SUCCESS = '[EducationWithdrawal] Query EducationWithdrawal task success';
 export const QUERY_EDUCATION_WITHDRAWAL_TASK_ERROR = '[EducationWithdrawal] Query EducationWithdrawal task error';
-export const NEW_EDUCATION_WITHDRAWAL_TASK = '[EducationWithdrawal] New EducationWithdrawal';
 export const RELOAD_EDUCATION_WITHDRAWAL_PAGE = '[EducationWithdrawal] Reload EducationWithdrawal page';
 export const LOAD_EDUCATION_WITHDRAWAL = '[EducationWithdrawal] Load EducationWithdrawal';
 export const RESET_EDUCATION_WITHDRAWAL = '[EducationWithdrawal] Reset EducationWithdrawal';
@@ -117,23 +110,6 @@ export const findEducationWithdrawalByReferenceNoErrorAction = createAction(
     FIND_EDUCATION_WITHDRAWAL_BY_REFERENCE_NO_ERROR,
     props<ApplicationError>());
 
-export const findRecordEducationWithdrawalsAction = createAction(
-    FIND_RECORD_EDUCATION_WITHDRAWALS,
-    props<{
-        filter: string,
-        page: number,
-        flowState: FlowState,
-        fromDate: Date,
-        toDate: Date
-    }>());
-
-export const findRecordEducationWithdrawalsSuccessAction = createAction(
-    FIND_RECORD_EDUCATION_WITHDRAWALS_SUCCESS,
-    props<EducationWithdrawalRecordSummaryResult>());
-
-export const findRecordEducationWithdrawalsErrorAction = createAction(
-    FIND_RECORD_EDUCATION_WITHDRAWALS_ERROR,
-    props<ApplicationError>());
 
 export const findAssignedEducationWithdrawalsAction = createAction(
     FIND_ASSIGNED_EDUCATION_WITHDRAWALS,
@@ -161,7 +137,7 @@ export const findPooledEducationWithdrawalsErrorAction = createAction(
 
 export const findArchivedEducationWithdrawalsAction = createAction(
     FIND_ARCHIVED_EDUCATION_WITHDRAWALS,
-    props<{ filter: string, page: number, fromDate: Date, toDate: Date }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
 
 export const findArchivedEducationWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_EDUCATION_WITHDRAWALS_SUCCESS,
@@ -171,27 +147,17 @@ export const findArchivedEducationWithdrawalsErrorAction = createAction(
     FIND_ARCHIVED_EDUCATION_WITHDRAWALS_ERROR,
     props<ApplicationError>());
 
-export const countAssignedEducationWithdrawalAction = createAction(
-    COUNT_ASSIGNED_EDUCATION_WITHDRAWAL);
+export const countEducationWithdrawalTaskAction = createAction(
+    COUNT_EDUCATION_WITHDRAWAL_TASK);
 
-export const countAssignedEducationWithdrawalSuccessAction = createAction(
-    COUNT_ASSIGNED_EDUCATION_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
+export const countEducationWithdrawalTaskSuccessAction = createAction(
+    COUNT_EDUCATION_WITHDRAWAL_TASK_SUCCESS,
+    props<TaskCount>());
 
-export const countAssignedEducationWithdrawalErrorAction = createAction(
-    COUNT_ASSIGNED_EDUCATION_WITHDRAWAL_ERROR,
+export const countEducationWithdrawalTaskErrorAction = createAction(
+    COUNT_EDUCATION_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
 
-export const countPooledEducationWithdrawalAction = createAction(
-    COUNT_POOLED_EDUCATION_WITHDRAWAL);
-
-export const countPooledEducationWithdrawalSuccessAction = createAction(
-    COUNT_POOLED_EDUCATION_WITHDRAWAL_SUCCESS,
-    props<{ count: number }>());
-
-export const countPooledEducationWithdrawalErrorAction = createAction(
-    COUNT_POOLED_EDUCATION_WITHDRAWAL_ERROR,
-    props<ApplicationError>());
 
 export const findPagedEducationWithdrawalsAction = createAction(
     FIND_PAGED_EDUCATION_WITHDRAWALS,
@@ -312,9 +278,6 @@ export const QueryEducationWithdrawalTaskSuccessAction = createAction(
 export const queryEducationWithdrawalTaskErrorAction = createAction(
     QUERY_EDUCATION_WITHDRAWAL_TASK_ERROR,
     props<ApplicationError>());
-
-export const newEducationWithdrawalTaskAction = createAction(
-    NEW_EDUCATION_WITHDRAWAL_TASK);
 
 export const reloadEducationWithdrawalPageAction = createAction(
     RELOAD_EDUCATION_WITHDRAWAL_PAGE);
