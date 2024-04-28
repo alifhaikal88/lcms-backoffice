@@ -1,6 +1,6 @@
 export enum Marital {
-    MARRIED = 'MARRIED',
     SINGLE = 'SINGLE',
+    MARRIED = 'MARRIED',
     DIVORCED = 'DIVORCED',
     WIDOWED = 'WIDOWED',
 }
