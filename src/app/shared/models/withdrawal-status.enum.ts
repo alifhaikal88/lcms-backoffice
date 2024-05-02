@@ -1,8 +1,5 @@
 export enum WithdrawalStatus {
-    SUBMITTED = 'SUBMITTED',
-    PROCESSING = 'PROCESSING',
+    REQUESTED = 'REQUESTED',
     APPROVED = 'APPROVED',
-    SUBMITTED_TO_BANK = 'SUBMITTED_TO_BANK', // to bank
-    PAID = 'PAID',
     REJECTED = 'REJECTED',
 }

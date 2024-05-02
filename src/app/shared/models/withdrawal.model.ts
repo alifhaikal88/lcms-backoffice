@@ -10,6 +10,7 @@ import {PaymentMethod} from "@app/shared/models/payment-method.enum";
 import {WithdrawalType} from "@app/shared/models/withdrawal-type.enum";
 import {WithdrawalSource} from "@app/shared/models/withdrawal-source.enum";
 import {WithdrawalStatus} from "@app/shared/models/withdrawal-status.enum";
+import {WithdrawalCategory} from "@app/shared/models/withdrawal-category.enum";
 
 export interface Withdrawal extends FlowObject {
     militaryId: string;
@@ -18,9 +19,10 @@ export interface Withdrawal extends FlowObject {
     contributionPortion: number;
     dividendPortion: number;
     paymentMethod: PaymentMethod;
-    withdrawalStatus: WithdrawalStatus;
+    withdrawalCategory: WithdrawalCategory;
     withdrawalType: WithdrawalType;
     withdrawalSource: WithdrawalSource;
+    withdrawalStatus: WithdrawalStatus;
     contributor: Contributor | null;
     account: ContributorAccount | null;
     budget: WithdrawalBudget | null;
@@ -75,6 +77,7 @@ export const initWithdrawalRecordResult: WithdrawalRecordSummaryResult = {
 };
 
 export const initWithdrawal: Withdrawal = {
+    withdrawalCategory: undefined,
     contributionPortion: 0,
     dividendPortion: 0,
     withdrawalStatus: undefined,
