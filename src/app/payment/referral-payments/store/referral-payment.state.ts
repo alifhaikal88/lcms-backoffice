@@ -14,11 +14,12 @@ import {
     initReferralPaymentRecipients,
     ReferralPaymentRecipient
 } from "@app/shared/models/referral-payment-recipient.model";
-import {
-    initReferralPaymentRecipientTransactions,
-    ReferralPaymentTransaction
-} from "@app/shared/models/referral-payment-transaction.model";
 import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
+import {
+    initPaymentTransactions,
+    PaymentTransaction
+} from "@app/shared/models/payment-transaction.model";
+import {initPaymentDocuments, PaymentDocument} from "@app/shared/models/payment-document.model";
 
 export interface ReferralPaymentState {
     referralPaymentTaskCount: TaskCount;
@@ -28,7 +29,8 @@ export interface ReferralPaymentState {
     referralPaymentResult: ReferralPaymentResult;
     referralPayment: ReferralPayment;
     referralPaymentRecipients: ReferralPaymentRecipient[];
-    referralPaymentTransactions: ReferralPaymentTransaction[];
+    referralPaymentTransactions: PaymentTransaction[];
+    referralPaymentDocuments: PaymentDocument[];
 }
 
 export const initState: ReferralPaymentState = {
@@ -39,5 +41,6 @@ export const initState: ReferralPaymentState = {
     referralPaymentResult: initReferralPaymentResult,
     referralPayment: initReferralPayment,
     referralPaymentRecipients: initReferralPaymentRecipients,
-    referralPaymentTransactions: initReferralPaymentRecipientTransactions,
+    referralPaymentTransactions: initPaymentTransactions,
+    referralPaymentDocuments: initPaymentDocuments,
 };

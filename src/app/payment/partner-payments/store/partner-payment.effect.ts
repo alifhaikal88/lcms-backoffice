@@ -8,17 +8,11 @@ import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/store/toast.action';
 import {
-    addPartnerPaymentTransactionAction,
-    addPartnerPaymentTransactionErrorAction,
-    addPartnerPaymentTransactionSuccessAction,
     claimPartnerPaymentTaskAction,
     claimPartnerPaymentTaskSuccessAction,
     completePartnerPaymentTaskAction,
     completePartnerPaymentTaskSuccessAction, countPartnerPaymentTaskAction,
     countPartnerPaymentTaskSuccessAction,
-    deletePartnerPaymentTransactionAction,
-    deletePartnerPaymentTransactionErrorAction,
-    deletePartnerPaymentTransactionSuccessAction,
     findArchivedPartnerPaymentsAction,
     findArchivedPartnerPaymentsSuccessAction,
     findAssignedPartnerPaymentsAction,
@@ -32,9 +26,6 @@ import {
     findPartnerPaymentRecordByRecordIdSuccessAction,
     findPartnerPaymentTaskByTaskIdAction,
     findPartnerPaymentTaskByTaskIdSuccessAction,
-    findPartnerPaymentTransactionsAction,
-    findPartnerPaymentTransactionsErrorAction,
-    findPartnerPaymentTransactionsSuccessAction,
     findPartnerPaymentWithdrawalsAction,
     findPartnerPaymentWithdrawalsErrorAction,
     findPartnerPaymentWithdrawalsSuccessAction,
@@ -54,15 +45,29 @@ import {
     startPartnerPaymentTaskSuccessAction,
     updatePartnerPaymentAction,
     updatePartnerPaymentSuccessAction,
-    updatePartnerPaymentTransactionAction,
-    updatePartnerPaymentTransactionErrorAction,
-    updatePartnerPaymentTransactionSuccessAction,
 } from '@app/payment/partner-payments/store/partner-payment.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {selectPartnerPayment} from "@app/payment/partner-payments/store/partner-payment.selector";
 import {PartnerPayment} from "@app/shared/models/partner-payment.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
+import {
+    addPaymentTransactionAction,
+    addPaymentTransactionErrorAction,
+    addPaymentTransactionSuccessAction,
+    deletePaymentTransactionAction,
+    deletePaymentTransactionErrorAction,
+    deletePaymentTransactionSuccessAction, findPaymentDocumentsAction, findPaymentDocumentsSuccessAction,
+    findPaymentTransactionsAction,
+    findPaymentTransactionsErrorAction,
+    findPaymentTransactionsSuccessAction,
+    findReferralPaymentByReferenceNoAction,
+    updatePaymentTransactionAction,
+    updatePaymentTransactionErrorAction,
+    updatePaymentTransactionSuccessAction
+} from "@app/payment/referral-payments/store/referral-payment.action";
+import {selectReferralPayment} from "@app/payment/referral-payments/store/referral-payment.selector";
+import {Payment} from "@app/shared/models/payment.model";
 
 @Injectable()
 export class PartnerPaymentEffects {
@@ -369,59 +374,79 @@ export class PartnerPaymentEffects {
 
 
     // transactions
-    findPartnerPaymentTransactions$ = createEffect(() =>
+    findPaymentTransactions$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findPartnerPaymentTransactionsAction),
-            switchMap(payment => this.paymentService.findPartnerPaymentTransactions(payment)
+            ofType(findPaymentTransactionsAction),
+            switchMap(payment => this.paymentService.findPaymentTransactions(payment)
                 .pipe(
-                    map((result) => findPartnerPaymentTransactionsSuccessAction({transactions: result})),
-                    catchError(error => of(findPartnerPaymentTransactionsErrorAction(error))))),
+                    map((result) => findPaymentTransactionsSuccessAction({transactions: result})),
+                    catchError(error => of(findPaymentTransactionsErrorAction(error))))),
         ));
 
 
-    addPartnerPaymentTransaction$ = createEffect(() =>
+    addPaymentTransaction$ = createEffect(() =>
         this.action$.pipe(
-            ofType(addPartnerPaymentTransactionAction),
-            switchMap(action => this.paymentService.addPartnerPaymentTransaction(action.payment, action.transaction)
+            ofType(addPaymentTransactionAction),
+            switchMap(action => this.paymentService.addPaymentTransaction(action.payment, action.transaction)
                 .pipe(
-                    map(success => addPartnerPaymentTransactionSuccessAction(success)),
-                    catchError(error => of(addPartnerPaymentTransactionErrorAction(error)))
+                    map(success => addPaymentTransactionSuccessAction(success)),
+                    catchError(error => of(addPaymentTransactionErrorAction(error)))
                 )
             ),
-            withLatestFrom(this.store.pipe(select(selectPartnerPayment))),
-            concatMap(([action, partnerPayment]: [TypedAction<any>, PartnerPayment]) => [
-                findPartnerPaymentByReferenceNoAction({referenceNo: partnerPayment.referenceNo})
+            withLatestFrom(this.store.pipe(select(selectReferralPayment))),
+            concatMap(([action, payment]: [TypedAction<any>, Payment]) => [
+                findReferralPaymentByReferenceNoAction({referenceNo: payment.referenceNo})
             ])
         ));
 
-    updatePartnerPaymentTransaction$ = createEffect(() =>
+    updatePaymentTransaction$ = createEffect(() =>
         this.action$.pipe(
-            ofType(updatePartnerPaymentTransactionAction),
-            switchMap(action => this.paymentService.updatePartnerPaymentTransaction(action.payment, action.transaction)
+            ofType(updatePaymentTransactionAction),
+            switchMap(action => this.paymentService.updatePaymentTransaction(action.payment, action.transaction)
                 .pipe(
-                    map(success => updatePartnerPaymentTransactionSuccessAction(success)),
-                    catchError(error => of(updatePartnerPaymentTransactionErrorAction(error)))
+                    map(success => updatePaymentTransactionSuccessAction(success)),
+                    catchError(error => of(updatePaymentTransactionErrorAction(error)))
                 )
             ),
-            withLatestFrom(this.store.pipe(select(selectPartnerPayment))),
-            concatMap(([action, partnerPayment]: [TypedAction<any>, PartnerPayment]) => [
-                findPartnerPaymentByReferenceNoAction({referenceNo: partnerPayment.referenceNo})
+            withLatestFrom(this.store.pipe(select(selectReferralPayment))),
+            concatMap(([action, payment]: [TypedAction<any>, Payment]) => [
+                findReferralPaymentByReferenceNoAction({referenceNo: payment.referenceNo})
             ])
         ));
 
-    deletePartnerPaymentTransaction$ = createEffect(() =>
+    deletePaymentTransaction$ = createEffect(() =>
         this.action$.pipe(
-            ofType(deletePartnerPaymentTransactionAction),
-            switchMap(action => this.paymentService.deletePartnerPaymentTransaction(action.payment, action.transaction)
+            ofType(deletePaymentTransactionAction),
+            switchMap(action => this.paymentService.deletePaymentTransaction(action.payment, action.transaction)
                 .pipe(
-                    map(success => deletePartnerPaymentTransactionSuccessAction(success)),
-                    catchError(error => of(deletePartnerPaymentTransactionErrorAction(error)))
+                    map(success => deletePaymentTransactionSuccessAction(success)),
+                    catchError(error => of(deletePaymentTransactionErrorAction(error)))
                 )
             ),
-            withLatestFrom(this.store.pipe(select(selectPartnerPayment))),
-            concatMap(([action, partnerPayment]: [TypedAction<any>, PartnerPayment]) => [
-                findPartnerPaymentByReferenceNoAction({referenceNo: partnerPayment.referenceNo})
+            withLatestFrom(this.store.pipe(select(selectReferralPayment))),
+            concatMap(([action, payment]: [TypedAction<any>, Payment]) => [
+                findReferralPaymentByReferenceNoAction({referenceNo: payment.referenceNo})
             ])
+        ));
+
+    // documents
+    findPaymentDocuments$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findPaymentDocumentsAction),
+            switchMap(payment =>
+                this.paymentService.findPaymentDocuments(payment)
+                    .pipe(
+                        map(result => findPaymentDocumentsSuccessAction({documents: result})),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
         ));
 
 

@@ -1,8 +1,8 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {ReferralPaymentPage} from '@app/payment/referral-payments/pages/workflow/referral-payment.page';
 import {
-    completeReferralPaymentTaskAction,
-    findReferralPaymentRecipientsAction, findReferralPaymentTransactionsAction,
+    completeReferralPaymentTaskAction, findPaymentTransactionsAction,
+    findReferralPaymentRecipientsAction,
     removeReferralPaymentTaskAction
 } from '@app/payment/referral-payments/store/referral-payment.action';
 import {TaskRemover} from '@app/shared/models/task-remover.model';
@@ -32,7 +32,7 @@ export class ReferralPaymentDraftPage extends ReferralPaymentPage implements OnI
             this.referralPayment = journal;
             if (this.referralPayment && this.referralPayment.referenceNo) {
                 this.store.dispatch(findReferralPaymentRecipientsAction(this.referralPayment));
-                this.store.dispatch(findReferralPaymentTransactionsAction(this.referralPayment));
+                this.store.dispatch(findPaymentTransactionsAction(this.referralPayment));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
             }

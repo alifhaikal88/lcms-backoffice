@@ -23,7 +23,6 @@ import {
 } from "@app/shared/models/referral-payment.model";
 import {ReferralPaymentTaskStarter} from "@app/shared/models/referral-payment-task-starter.model";
 import {ReferralPaymentRecipient} from "@app/shared/models/referral-payment-recipient.model";
-import {ReferralPaymentTransaction,} from "@app/shared/models/referral-payment-transaction.model";
 import {Partner, PartnerResult} from "@app/shared/models/partner.model";
 import {
     PartnerPayment,
@@ -34,11 +33,13 @@ import {
     PartnerPaymentTaskSummaryResult
 } from "@app/shared/models/partner-payment.model";
 import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task-starter.model";
-import {PartnerPaymentTransaction} from "@app/shared/models/partner-payment-transaction.model";
 import {SequenceGenerator} from "@app/shared/models/sequence-generator.model";
 import {PartnerPaymentWithdrawal} from "@app/shared/models/partner-payment-withdrawal.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
 import {ReferralPaymentRecipientEntry} from "@app/shared/models/referral-payment-recipient-entry.model";
+import {PaymentDocument} from "@app/shared/models/payment-document.model";
+import {Payment} from "@app/shared/models/payment.model";
+import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
 
 @Injectable()
 export class PaymentService {
@@ -81,6 +82,55 @@ export class PaymentService {
         const url = `${this.ENDPOINT_API}/partners/${partner.uuid}`;
         return this.http.put<ApplicationSuccess>(url, partner);
     }
+
+    // =================================================================================================================
+    //  PAYMENT
+    // =================================================================================================================
+    lookupPayments(filter: string): Observable<Payment[]> {
+        const url = `${this.ENDPOINT_API}/payments/lookup?filter=${filter}`;
+        return this.http.get<Payment[]>(url);
+    }
+
+    findPaymentByUuid(uuid: string): Observable<Payment> {
+        const url = `${this.ENDPOINT_API}/payments/${uuid}`;
+        return this.http.get<Payment>(url);
+    }
+
+    findPaymentByReferenceNo(referenceNo: string): Observable<Payment> {
+        const url = `${this.ENDPOINT_API}/payments/${referenceNo}`;
+        return this.http.get<Payment>(url);
+    }
+
+    updatePayment(payment: Payment): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/payments/${payment.referenceNo}`;
+        return this.http.put<ApplicationSuccess>(url, payment);
+    }
+
+    findPaymentDocuments(payment: Payment): Observable<PaymentDocument[]> {
+        const url = `${this.ENDPOINT_API}/payments/${payment.uuid}/payment-documents`;
+        return this.http.get<PaymentDocument[]>(url);
+    }
+
+    findPaymentTransactions(payment: Payment): Observable<PaymentTransaction[]> {
+        const url = `${this.ENDPOINT_API}/payments/${payment.uuid}/payment-transactions`;
+        return this.http.get<PaymentTransaction[]>(url);
+    }
+
+    addPaymentTransaction(payment: Payment, transaction: PaymentTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/payments/${payment.uuid}/payment-transactions`;
+        return this.http.post<ApplicationSuccess>(url, transaction);
+    }
+
+    updatePaymentTransaction(payment: Payment, transaction: PaymentTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/payments/${payment.uuid}/payment-transactions/${transaction.id}`;
+        return this.http.put<ApplicationSuccess>(url, transaction);
+    }
+
+    deletePaymentTransaction(payment: Payment, transaction: PaymentTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/payments/${payment.uuid}/payment-transactions/${transaction.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
 
     // =================================================================================================================
     // PARTNER PAYMENT
@@ -177,27 +227,6 @@ export class PaymentService {
         return this.http.get<PartnerPaymentWithdrawal[]>(url);
     }
 
-    // transactions
-    findPartnerPaymentTransactions(payment: PartnerPayment): Observable<PartnerPaymentTransaction[]> {
-        const url = `${this.ENDPOINT_API}/partner-payments/${payment.uuid}/partner-payment-transactions`;
-        return this.http.get<PartnerPaymentTransaction[]>(url);
-    }
-
-    addPartnerPaymentTransaction(payment: PartnerPayment, transaction: PartnerPaymentTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/partner-payments/${payment.uuid}/partner-payment-transactions`;
-        return this.http.post<ApplicationSuccess>(url, transaction);
-    }
-
-    updatePartnerPaymentTransaction(payment: PartnerPayment, transaction: PartnerPaymentTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/partner-payments/${payment.uuid}/partner-payment-transactions/${transaction.id}`;
-        return this.http.put<ApplicationSuccess>(url, transaction);
-    }
-
-    deletePartnerPaymentTransaction(payment: PartnerPayment, transaction: PartnerPaymentTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/partner-payments/${payment.uuid}/partner-payment-transactions/${transaction.id}`;
-        return this.http.delete<ApplicationSuccess>(url);
-    }
-
     // =================================================================================================================
     // REFERRAL PAYMENT
     // =================================================================================================================
@@ -292,7 +321,8 @@ export class PaymentService {
         const url = `${this.ENDPOINT_API}/referral-payments/${payment.uuid}/referral-payment-recipients`;
         return this.http.get<ReferralPaymentRecipient[]>(url);
     }
-        findReferralPaymentRecipientEntries(payment: ReferralPayment, recipient: ReferralPaymentRecipient): Observable<ReferralPaymentRecipientEntry[]> {
+
+    findReferralPaymentRecipientEntries(payment: ReferralPayment, recipient: ReferralPaymentRecipient): Observable<ReferralPaymentRecipientEntry[]> {
         const url = `${this.ENDPOINT_API}/referral-payments/${payment.uuid}/referral-payment-recipients/${recipient.id}/referral-payment-recipient-entries`;
         return this.http.get<ReferralPaymentRecipientEntry[]>(url);
     }
@@ -317,32 +347,11 @@ export class PaymentService {
         return this.http.post<ApplicationSuccess>(url, entry);
     }
 
-    deleteReferralPaymentRecipientEntry(payment: ReferralPayment, recipient: ReferralPaymentRecipient, entry:ReferralPaymentRecipientEntry): Observable<ApplicationSuccess> {
+    deleteReferralPaymentRecipientEntry(payment: ReferralPayment, recipient: ReferralPaymentRecipient, entry: ReferralPaymentRecipientEntry): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/referral-payments/${payment.uuid}/referral-payment-recipients/${recipient.id}/referral-payment-recipient-entries/{}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 
-
-    // transactions
-    findReferralPaymentTransactions(payment: ReferralPayment): Observable<ReferralPaymentTransaction[]> {
-        const url = `${this.ENDPOINT_API}/referral-payments/${payment.uuid}/referral-payment-transactions`;
-        return this.http.get<ReferralPaymentTransaction[]>(url);
-    }
-
-    addReferralPaymentTransaction(payment: ReferralPayment, transaction: ReferralPaymentTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/referral-payments/${payment.uuid}/referral-payment-transactions`;
-        return this.http.post<ApplicationSuccess>(url, transaction);
-    }
-
-    updateReferralPaymentTransaction(payment: ReferralPayment, transaction: ReferralPaymentTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/referral-payments/${payment.uuid}/referral-payment-transactions/${transaction.id}`;
-        return this.http.put<ApplicationSuccess>(url, transaction);
-    }
-
-    deleteReferralPaymentTransaction(payment: ReferralPayment, transaction: ReferralPaymentTransaction): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/referral-payments/${payment.uuid}/referral-payment-s/${transaction.id}`;
-        return this.http.delete<ApplicationSuccess>(url);
-    }
 
     // ============================================================================================
     // VOUCHER

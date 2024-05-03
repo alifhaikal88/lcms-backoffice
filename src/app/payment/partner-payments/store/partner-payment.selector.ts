@@ -11,4 +11,5 @@ export const selectPartnerPaymentTask = createSelector(selectPartnerPaymentState
 export const selectPartnerPaymentRecordResult = createSelector(selectPartnerPaymentState, state => state.partnerPaymentRecordResult);
 export const selectPartnerPaymentWithdrawals = createSelector(selectPartnerPaymentState, state => state.partnerPaymentWithdrawals);
 export const selectPartnerPaymentTransactions = createSelector(selectPartnerPaymentState, state => state.partnerPaymentTransactions);
+export const selectPartnerPaymentDocuments = createSelector(selectPartnerPaymentState, state => state.partnerPaymentDocuments);
 export const selectUndisbursedWithdrawals = createSelector(selectPartnerPaymentState, state => state.undisbursedWithdrawals);

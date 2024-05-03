@@ -58,6 +58,7 @@ export const initEosWithdrawalRecordResult: EosWithdrawalRecordSummaryResult = {
 };
 
 export const initEosWithdrawal: EosWithdrawal = {
+    withdrawalCategory: undefined,
     account: undefined,
     approvedAmount: 0,
     budget: undefined,

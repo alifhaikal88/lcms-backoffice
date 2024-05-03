@@ -4,10 +4,12 @@ import {
     findArchivedReferralPaymentsSuccessAction,
     findAssignedReferralPaymentsSuccessAction,
     findPagedReferralPaymentsSuccessAction,
+    findPaymentDocumentsSuccessAction,
+    findPaymentTransactionsSuccessAction,
     findPooledReferralPaymentsSuccessAction,
     findReferralPaymentByReferenceNoSuccessAction,
     findReferralPaymentRecipientsSuccessAction,
-    findReferralPaymentTaskByTaskIdSuccessAction, findReferralPaymentTransactionsSuccessAction,
+    findReferralPaymentTaskByTaskIdSuccessAction,
     loadReferralPaymentAction,
 } from '@app/payment/referral-payments/store/referral-payment.action';
 import {initState, ReferralPaymentState} from '@app/payment/referral-payments/store/referral-payment.state';
@@ -42,8 +44,11 @@ const reducer = createReducer(
     on(findReferralPaymentRecipientsSuccessAction, (state, {recipients}) => {
         return {...state, referralPaymentRecipients: recipients};
     }),
-    on(findReferralPaymentTransactionsSuccessAction, (state, {transactions}) => {
+    on(findPaymentTransactionsSuccessAction, (state, {transactions}) => {
         return {...state, referralPaymentTransactions: transactions};
+    }),
+    on(findPaymentDocumentsSuccessAction, (state, {documents}) => {
+        return {...state, referralPaymentDocuments: documents};
     }),
 );
 

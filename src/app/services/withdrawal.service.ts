@@ -490,9 +490,9 @@ export class WithdrawalService {
         return this.http.get<Withdrawal[]>(url);
     }
 
-    findWithdrawalByReferenceNo(referenceNo: string): Observable<ProgramWithdrawal> {
-        const url = `${this.ENDPOINT_API}/withdrawals/${referenceNo}`;
-        return this.http.get<ProgramWithdrawal>(url);
+    findWithdrawalByUuid(uuid: string): Observable<Withdrawal> {
+        const url = `${this.ENDPOINT_API}/withdrawals/${uuid}`;
+        return this.http.get<Withdrawal>(url);
     }
 
     updateWithdrawal(withdrawal: Withdrawal): Observable<ApplicationSuccess> {

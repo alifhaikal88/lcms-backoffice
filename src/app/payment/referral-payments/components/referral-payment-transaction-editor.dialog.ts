@@ -2,7 +2,7 @@ import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} fr
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
 import {ReferralPayment} from '@app/shared/models/referral-payment.model';
-import {ReferralPaymentTransaction} from '@app/shared/models/referral-payment-transaction.model';
+import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
 
 @Component({
     selector: 'lcms-referral-payment-transaction-editor-dialog',
@@ -17,10 +17,10 @@ export class ReferralPaymentTransactionEditorDialog implements OnInit, OnDestroy
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() referralPayment!: ReferralPayment;
-    @Input() referralPaymentTransaction!: ReferralPaymentTransaction | null;
-    @Output() onAdd: EventEmitter<ReferralPaymentTransaction> = new EventEmitter<ReferralPaymentTransaction>();
-    @Output() onUpdate: EventEmitter<ReferralPaymentTransaction> = new EventEmitter<ReferralPaymentTransaction>();
-    @Output() onDelete: EventEmitter<ReferralPaymentTransaction> = new EventEmitter<ReferralPaymentTransaction>();
+    @Input() paymentTransaction!: PaymentTransaction | null;
+    @Output() onAdd: EventEmitter<PaymentTransaction> = new EventEmitter<PaymentTransaction>();
+    @Output() onUpdate: EventEmitter<PaymentTransaction> = new EventEmitter<PaymentTransaction>();
+    @Output() onDelete: EventEmitter<PaymentTransaction> = new EventEmitter<PaymentTransaction>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
@@ -35,8 +35,8 @@ export class ReferralPaymentTransactionEditorDialog implements OnInit, OnDestroy
     }
 
     updateTransaction() {
-        const value: ReferralPaymentTransaction = {
-            ...this.referralPaymentTransaction,
+        const value: PaymentTransaction = {
+            ...this.paymentTransaction,
             ...this.editorForm.value
         };
         this.onUpdate.emit(value);
@@ -44,7 +44,7 @@ export class ReferralPaymentTransactionEditorDialog implements OnInit, OnDestroy
     }
 
     addTransaction() {
-        const tag: ReferralPaymentTransaction = {
+        const tag: PaymentTransaction = {
             ...this.editorForm.value
         };
         this.onAdd.emit(tag);
@@ -52,10 +52,10 @@ export class ReferralPaymentTransactionEditorDialog implements OnInit, OnDestroy
     }
 
     show() {
-        this.isEdit = this.referralPaymentTransaction != null;
+        this.isEdit = this.paymentTransaction != null;
         if (this.isEdit) {
-            if (this.referralPaymentTransaction) {
-                this.editorForm.patchValue(this.referralPaymentTransaction);
+            if (this.paymentTransaction) {
+                this.editorForm.patchValue(this.paymentTransaction);
             } else {
                 this.editorForm.reset();
             }

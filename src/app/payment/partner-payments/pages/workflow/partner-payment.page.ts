@@ -10,18 +10,14 @@ import {PartnerPayment, PartnerPaymentTaskSummary} from '@app/shared/models/part
 import {PaymentService} from '@app/services/payment.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
-import {
-    addPartnerPaymentTransactionAction, deletePartnerPaymentTransactionAction,
-    updatePartnerPaymentAction, updatePartnerPaymentTransactionAction,
-} from '@app/payment/partner-payments/store/partner-payment.action';
-import {PartnerPaymentTransaction} from "@app/shared/models/partner-payment-transaction.model";
-import {selectPartnerPaymentTransactions} from "@app/payment/partner-payments/store/partner-payment.selector";
 import {PartnerPaymentWithdrawal} from "@app/shared/models/partner-payment-withdrawal.model";
-import {ReferralPaymentTransaction} from "@app/shared/models/referral-payment-transaction.model";
+import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
 import {
-    addReferralPaymentTransactionAction, deleteReferralPaymentTransactionAction,
-    updateReferralPaymentTransactionAction
-} from "@app/payment/referral-payments/store/referral-payment.action";
+    addPaymentTransactionAction,
+    deletePaymentTransactionAction,
+    updatePartnerPaymentAction, updatePaymentTransactionAction
+} from "@app/payment/partner-payments/store/partner-payment.action";
+import {selectPartnerPaymentTransactions} from "@app/payment/partner-payments/store/partner-payment.selector";
 
 @UntilDestroy()
 @Component({
@@ -35,13 +31,13 @@ export class PartnerPaymentPage implements OnInit, OnDestroy, AfterViewInit {
     partnerPayment$!: Observable<PartnerPayment>;
     partnerPayment: PartnerPayment | null;
     partnerPaymentWithdrawals$!: Observable<PartnerPaymentWithdrawal[]>;
-    partnerPaymentTransactions$!: Observable<PartnerPaymentTransaction[]>;
+    partnerPaymentTransactions$!: Observable<PaymentTransaction[]>;
     displayEditorDialog = false;
     displayTransactionEditorDialog = false;
     displayAboutDialog = false;
     displayRemoveDialog = false;
     displayQueryDialog = false;
-    selectedTransaction: PartnerPaymentTransaction | null = null;
+    selectedTransaction: PaymentTransaction | null = null;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
     states: any[] = [];
@@ -119,7 +115,7 @@ export class PartnerPaymentPage implements OnInit, OnDestroy, AfterViewInit {
         this.showTransactionEditor();
     }
 
-    editTransaction(transaction: PartnerPaymentTransaction) {
+    editTransaction(transaction: PaymentTransaction) {
         this.selectedTransaction = transaction;
         this.showTransactionEditor();
     }
@@ -132,26 +128,26 @@ export class PartnerPaymentPage implements OnInit, OnDestroy, AfterViewInit {
         this.displayTransactionEditorDialog = false;
     }
 
-    onAddTransaction(transaction: PartnerPaymentTransaction): void {
-        this.store.dispatch(addPartnerPaymentTransactionAction({
+    onAddTransaction(transaction: PaymentTransaction): void {
+        this.store.dispatch(addPaymentTransactionAction({
             payment: this.partnerPayment,
             transaction: transaction
         }));
     }
 
-    onUpdateTransaction(transaction: PartnerPaymentTransaction): void {
-        this.store.dispatch(updatePartnerPaymentTransactionAction({
+    onUpdateTransaction(transaction: PaymentTransaction): void {
+        this.store.dispatch(updatePaymentTransactionAction({
             payment: this.partnerPayment,
             transaction: transaction
         }));
     }
 
-    onDeleteTransaction(transaction: PartnerPaymentTransaction): void {
+    onDeleteTransaction(transaction: PaymentTransaction): void {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
             header: 'Delete transaction',
             accept: () => {
-                this.store.dispatch(deletePartnerPaymentTransactionAction({
+                this.store.dispatch(deletePaymentTransactionAction({
                     payment: this.partnerPayment,
                     transaction: transaction
                 }));

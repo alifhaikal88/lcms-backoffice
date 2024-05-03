@@ -58,6 +58,7 @@ export const initDormantWithdrawalRecordResult: DormantWithdrawalRecordSummaryRe
 };
 
 export const initDormantWithdrawal: DormantWithdrawal = {
+    withdrawalCategory: undefined,
     account: undefined,
     approvedAmount: 0,
     budget: undefined,

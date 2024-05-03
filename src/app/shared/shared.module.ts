@@ -127,6 +127,7 @@ import {MilitaryForcePipe} from "@app/shared/pipes/military-force.pipe";
 import {RacePipe} from "@app/shared/pipes/race.pipe";
 import {MaritalPipe} from "@app/shared/pipes/marital.pipe";
 import {ToastService} from "@app/services/toast.service";
+import {PaymentTypePipe} from "@app/shared/pipes/payment-type.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -252,6 +253,7 @@ const CUSTOM_PIPES: Pipe[] = [
     BusinessDayTypePipePipe,
     WithdrawalSourcePipe,
     WithdrawalReasonPipe,
+    PaymentTypePipe,
     PartnerPaymentTypePipe,
     ReferralPaymentTypePipe,
     EventTypePipe,

@@ -58,6 +58,7 @@ export const initEducationWithdrawalRecordResult: EducationWithdrawalRecordSumma
 };
 
 export const initEducationWithdrawal: EducationWithdrawal = {
+    withdrawalCategory: undefined,
     account: undefined,
     approvedAmount: 0,
     budget: undefined,

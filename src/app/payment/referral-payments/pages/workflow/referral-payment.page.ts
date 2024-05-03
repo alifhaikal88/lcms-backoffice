@@ -13,21 +13,20 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
     addReferralPaymentRecipientAction,
     addReferralPaymentRecipientEntryAction,
-    addReferralPaymentTransactionAction,
+    addPaymentTransactionAction,
     deleteReferralPaymentRecipientAction,
     deleteReferralPaymentRecipientEntryAction,
-    deleteReferralPaymentTransactionAction,
+    deletePaymentTransactionAction,
     updateReferralPaymentAction,
     updateReferralPaymentRecipientAction,
-    updateReferralPaymentTransactionAction
+    updatePaymentTransactionAction
 } from '@app/payment/referral-payments/store/referral-payment.action';
 import {ReferralPaymentRecipient} from '@app/shared/models/referral-payment-recipient.model';
 import {
-    selectReferralPaymentRecipients,
-    selectReferralPaymentTransactions
+    selectReferralPaymentRecipients, selectReferralPaymentTransactions,
 } from "@app/payment/referral-payments/store/referral-payment.selector";
-import {ReferralPaymentTransaction} from "@app/shared/models/referral-payment-transaction.model";
 import {ReferralPaymentRecipientEntry} from "@app/shared/models/referral-payment-recipient-entry.model";
+import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
 
 @UntilDestroy()
 @Component({
@@ -41,7 +40,7 @@ export class ReferralPaymentPage implements OnInit, OnDestroy, AfterViewInit {
     referralPayment$!: Observable<ReferralPayment>;
     referralPayment: ReferralPayment | null;
     referralPaymentRecipients$!: Observable<ReferralPaymentRecipient[]>;
-    referralPaymentTransactions$!: Observable<ReferralPaymentTransaction[]>;
+    referralPaymentTransactions$!: Observable<PaymentTransaction[]>;
     displayEditorDialog = false;
     displayRecipientEditorDialog = false;
     displayRecipientEntryEditorDialog = false;
@@ -50,7 +49,7 @@ export class ReferralPaymentPage implements OnInit, OnDestroy, AfterViewInit {
     displayRemoveDialog = false;
     displayQueryDialog = false;
     selectedRecipient: ReferralPaymentRecipient | null = null;
-    selectedTransaction: ReferralPaymentTransaction | null = null;
+    selectedTransaction: PaymentTransaction | null = null;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
     states: any[] = [];
@@ -209,7 +208,7 @@ export class ReferralPaymentPage implements OnInit, OnDestroy, AfterViewInit {
         this.showTransactionEditor();
     }
 
-    editTransaction(transaction: ReferralPaymentTransaction) {
+    editTransaction(transaction: PaymentTransaction) {
         this.selectedTransaction = transaction;
         this.showTransactionEditor();
     }
@@ -222,26 +221,26 @@ export class ReferralPaymentPage implements OnInit, OnDestroy, AfterViewInit {
         this.displayTransactionEditorDialog = false;
     }
 
-    onAddTransaction(transaction: ReferralPaymentTransaction): void {
-        this.store.dispatch(addReferralPaymentTransactionAction({
+    onAddTransaction(transaction: PaymentTransaction): void {
+        this.store.dispatch(addPaymentTransactionAction({
             payment: this.referralPayment,
             transaction: transaction
         }));
     }
 
-    onUpdateTransaction(transaction: ReferralPaymentTransaction): void {
-        this.store.dispatch(updateReferralPaymentTransactionAction({
+    onUpdateTransaction(transaction: PaymentTransaction): void {
+        this.store.dispatch(updatePaymentTransactionAction({
             payment: this.referralPayment,
             transaction: transaction
         }));
     }
 
-    onDeleteTransaction(transaction: ReferralPaymentTransaction): void {
+    onDeleteTransaction(transaction: PaymentTransaction): void {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
             header: 'Delete transaction',
             accept: () => {
-                this.store.dispatch(deleteReferralPaymentTransactionAction({
+                this.store.dispatch(deletePaymentTransactionAction({
                     payment: this.referralPayment,
                     transaction: transaction
                 }));

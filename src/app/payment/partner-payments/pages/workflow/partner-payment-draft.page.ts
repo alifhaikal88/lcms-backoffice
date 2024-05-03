@@ -2,7 +2,7 @@ import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {PartnerPaymentPage} from '@app/payment/partner-payments/pages/workflow/partner-payment.page';
 import {
     completePartnerPaymentTaskAction,
-    findPartnerPaymentTransactionsAction, findPartnerPaymentWithdrawalsAction,
+    findPartnerPaymentWithdrawalsAction, findPaymentTransactionsAction,
     removePartnerPaymentTaskAction
 } from '@app/payment/partner-payments/store/partner-payment.action';
 import {TaskRemover} from '@app/shared/models/task-remover.model';
@@ -31,7 +31,7 @@ export class PartnerPaymentDraftPage extends PartnerPaymentPage implements OnIni
             this.partnerPayment = journal;
             if (this.partnerPayment && this.partnerPayment.referenceNo) {
                 this.store.dispatch(findPartnerPaymentWithdrawalsAction(this.partnerPayment));
-                this.store.dispatch(findPartnerPaymentTransactionsAction(this.partnerPayment));
+                this.store.dispatch(findPaymentTransactionsAction(this.partnerPayment));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
             }

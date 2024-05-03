@@ -14,9 +14,11 @@ import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {ReferralPaymentTaskStarter} from "@app/shared/models/referral-payment-task-starter.model";
 import {ReferralPaymentRecipient} from "@app/shared/models/referral-payment-recipient.model";
-import {ReferralPaymentTransaction} from "@app/shared/models/referral-payment-transaction.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
 import {ReferralPaymentRecipientEntry} from "@app/shared/models/referral-payment-recipient-entry.model";
+import {Payment} from "@app/shared/models/payment.model";
+import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
+import {PaymentDocument} from "@app/shared/models/payment-document.model";
 
 export const FIND_ASSIGNED_REFERRAL_PAYMENTS = '[ReferralPayment] Find Assigned ReferralPayments';
 export const FIND_ASSIGNED_REFERRAL_PAYMENTS_SUCCESS = '[ReferralPayment] Find Assigned ReferralPayments Success';
@@ -72,6 +74,7 @@ export const RELOAD_REFERRAL_PAYMENT_PAGE = '[ReferralPayment] Reload ReferralPa
 export const LOAD_REFERRAL_PAYMENT = '[ReferralPayment] Load ReferralPayment';
 export const RESET_REFERRAL_PAYMENT = '[ReferralPayment] Reset ReferralPayment';
 
+// related
 // recipient
 export const FIND_REFERRAL_PAYMENT_RECIPIENTS = '[ReferralPayment] Find ReferralPayment Recipient';
 export const FIND_REFERRAL_PAYMENT_RECIPIENTS_SUCCESS = '[ReferralPayment] Find ReferralPayment Recipient  Success';
@@ -95,20 +98,25 @@ export const DELETE_REFERRAL_PAYMENT_RECIPIENT_ENTRY = '[ReferralPayment] Delete
 export const DELETE_REFERRAL_PAYMENT_RECIPIENT_ENTRY_SUCCESS = '[ReferralPayment] Delete ReferralPayment Recipient_Entry  Success';
 export const DELETE_REFERRAL_PAYMENT_RECIPIENT_ENTRY_ERROR = '[ReferralPayment] Delete ReferralPayment Recipient_Entry  Error';
 
+// transactions
+export const FIND_PAYMENT_TRANSACTIONS = '[ReferralPayment] Find Payment Transactions';
+export const FIND_PAYMENT_TRANSACTIONS_SUCCESS = '[ReferralPayment] Find Payment TransactionsSuccess';
+export const FIND_PAYMENT_TRANSACTIONS_ERROR = '[ReferralPayment] Find Payment Transactions Error';
+export const ADD_PAYMENT_TRANSACTION = '[ReferralPayment] Add Payment Transaction';
+export const ADD_PAYMENT_TRANSACTION_SUCCESS = '[ReferralPayment] Add Payment Transaction Success';
+export const ADD_PAYMENT_TRANSACTION_ERROR = '[ReferralPayment] Add Payment Transaction Error';
+export const UPDATE_PAYMENT_TRANSACTION = '[ReferralPayment] Update Payment Transaction';
+export const UPDATE_PAYMENT_TRANSACTION_SUCCESS = '[ReferralPayment] Update Payment Transaction Success';
+export const UPDATE_PAYMENT_TRANSACTION_ERROR = '[ReferralPayment] Update Payment Transaction Error';
+export const DELETE_PAYMENT_TRANSACTION = '[ReferralPayment] Delete Payment Transaction';
+export const DELETE_PAYMENT_TRANSACTION_SUCCESS = '[ReferralPayment] Delete Payment Transaction Success';
+export const DELETE_PAYMENT_TRANSACTION_ERROR = '[ReferralPayment] Delete Payment Transaction Error';
 
-// transaction
-export const FIND_REFERRAL_PAYMENT_TRANSACTIONS = '[ReferralPayment] Find ReferralPayment Transaction';
-export const FIND_REFERRAL_PAYMENT_TRANSACTIONS_SUCCESS = '[ReferralPayment] Find ReferralPayment Transaction  Success';
-export const FIND_REFERRAL_PAYMENT_TRANSACTIONS_ERROR = '[ReferralPayment] Find ReferralPayment Transaction  Error';
-export const ADD_REFERRAL_PAYMENT_TRANSACTION = '[ReferralPayment] Add ReferralPayment Transaction';
-export const ADD_REFERRAL_PAYMENT_TRANSACTION_SUCCESS = '[ReferralPayment] Add ReferralPayment Transaction  Success';
-export const ADD_REFERRAL_PAYMENT_TRANSACTION_ERROR = '[ReferralPayment] Add ReferralPayment Transaction  Error';
-export const UPDATE_REFERRAL_PAYMENT_TRANSACTION = '[ReferralPayment] Update ReferralPayment Transaction';
-export const UPDATE_REFERRAL_PAYMENT_TRANSACTION_SUCCESS = '[ReferralPayment] Update ReferralPayment Transaction  Success';
-export const UPDATE_REFERRAL_PAYMENT_TRANSACTION_ERROR = '[ReferralPayment] Update ReferralPayment Transaction  Error';
-export const DELETE_REFERRAL_PAYMENT_TRANSACTION = '[ReferralPayment] Delete ReferralPayment Transaction';
-export const DELETE_REFERRAL_PAYMENT_TRANSACTION_SUCCESS = '[ReferralPayment] Delete ReferralPayment Transaction  Success';
-export const DELETE_REFERRAL_PAYMENT_TRANSACTION_ERROR = '[ReferralPayment] Delete ReferralPayment Transaction  Error';
+// documents
+export const FIND_PAYMENT_DOCUMENTS = '[ReferralPayment] Find  Payment Doc';
+export const FIND_PAYMENT_DOCUMENTS_SUCCESS = '[ReferralPayment] Find  Payment Doc By Id Success';
+export const FIND_PAYMENT_DOCUMENTS_ERROR = '[ReferralPayment] Find  Payment Doc By Id Error';
+// todo: add, delete
 
 export const findReferralPaymentByReferenceNoAction = createAction(
     FIND_REFERRAL_PAYMENT_BY_REFERENCE_NO,
@@ -300,6 +308,9 @@ export const loadReferralPaymentAction = createAction(
 export const resetReferralPaymentAction = createAction(
     RESET_REFERRAL_PAYMENT);
 
+
+
+// related
 //  recipient
 
 export const findReferralPaymentRecipientsAction = createAction(
@@ -385,62 +396,75 @@ export const deleteReferralPaymentRecipientEntryErrorAction = createAction(
     DELETE_REFERRAL_PAYMENT_RECIPIENT_ENTRY_ERROR,
     props<ApplicationError>());
 
+
 //  transaction
+export const findPaymentTransactionsAction = createAction(
+    FIND_PAYMENT_TRANSACTIONS,
+    props<Payment>());
 
-export const findReferralPaymentTransactionsAction = createAction(
-    FIND_REFERRAL_PAYMENT_TRANSACTIONS,
-    props<ReferralPayment>());
+export const findPaymentTransactionsSuccessAction = createAction(
+    FIND_PAYMENT_TRANSACTIONS_SUCCESS,
+    props<{ transactions: PaymentTransaction[] }>());
 
-export const findReferralPaymentTransactionsSuccessAction = createAction(
-    FIND_REFERRAL_PAYMENT_TRANSACTIONS_SUCCESS,
-    props<{ transactions: ReferralPaymentTransaction[] }>());
-
-export const findReferralPaymentTransactionsErrorAction = createAction(
-    FIND_REFERRAL_PAYMENT_TRANSACTIONS_ERROR,
+export const findPaymentTransactionsErrorAction = createAction(
+    FIND_PAYMENT_TRANSACTIONS_ERROR,
     props<ApplicationError>());
 
-export const addReferralPaymentTransactionAction = createAction(
-    ADD_REFERRAL_PAYMENT_TRANSACTION,
+export const addPaymentTransactionAction = createAction(
+    ADD_PAYMENT_TRANSACTION,
     props<{
-        payment: ReferralPayment,
-        transaction: ReferralPaymentTransaction
+        payment: Payment,
+        transaction: PaymentTransaction
     }>());
 
-export const addReferralPaymentTransactionSuccessAction = createAction(
-    ADD_REFERRAL_PAYMENT_TRANSACTION_SUCCESS,
+export const addPaymentTransactionSuccessAction = createAction(
+    ADD_PAYMENT_TRANSACTION_SUCCESS,
     props<ApplicationSuccess>());
 
-export const addReferralPaymentTransactionErrorAction = createAction(
-    ADD_REFERRAL_PAYMENT_TRANSACTION_ERROR,
+export const addPaymentTransactionErrorAction = createAction(
+    ADD_PAYMENT_TRANSACTION_ERROR,
     props<ApplicationError>());
 
-export const updateReferralPaymentTransactionAction = createAction(
-    UPDATE_REFERRAL_PAYMENT_TRANSACTION,
+export const updatePaymentTransactionAction = createAction(
+    UPDATE_PAYMENT_TRANSACTION,
     props<{
-        payment: ReferralPayment,
-        transaction: ReferralPaymentTransaction
+        payment: Payment,
+        transaction: PaymentTransaction
     }>());
 
-export const updateReferralPaymentTransactionSuccessAction = createAction(
-    UPDATE_REFERRAL_PAYMENT_TRANSACTION_SUCCESS,
+export const updatePaymentTransactionSuccessAction = createAction(
+    UPDATE_PAYMENT_TRANSACTION_SUCCESS,
     props<ApplicationSuccess>());
 
-export const updateReferralPaymentTransactionErrorAction = createAction(
-    UPDATE_REFERRAL_PAYMENT_TRANSACTION_ERROR,
+export const updatePaymentTransactionErrorAction = createAction(
+    UPDATE_PAYMENT_TRANSACTION_ERROR,
     props<ApplicationError>());
 
-export const deleteReferralPaymentTransactionAction = createAction(
-    DELETE_REFERRAL_PAYMENT_TRANSACTION,
+export const deletePaymentTransactionAction = createAction(
+    DELETE_PAYMENT_TRANSACTION,
     props<{
-        payment: ReferralPayment,
-        transaction: ReferralPaymentTransaction
+        payment: Payment,
+        transaction: PaymentTransaction
     }>());
 
-export const deleteReferralPaymentTransactionSuccessAction = createAction(
-    DELETE_REFERRAL_PAYMENT_TRANSACTION_SUCCESS,
+export const deletePaymentTransactionSuccessAction = createAction(
+    DELETE_PAYMENT_TRANSACTION_SUCCESS,
     props<ApplicationSuccess>());
 
-export const deleteReferralPaymentTransactionErrorAction = createAction(
-    DELETE_REFERRAL_PAYMENT_TRANSACTION_ERROR,
+export const deletePaymentTransactionErrorAction = createAction(
+    DELETE_PAYMENT_TRANSACTION_ERROR,
     props<ApplicationError>());
 
+
+// documents
+export const findPaymentDocumentsAction = createAction(
+    FIND_PAYMENT_DOCUMENTS,
+    props<Payment>());
+
+export const findPaymentDocumentsSuccessAction = createAction(
+    FIND_PAYMENT_DOCUMENTS_SUCCESS,
+    props<{ documents: PaymentDocument[] }>());
+
+export const findPaymentDocumentsErrorAction = createAction(
+    FIND_PAYMENT_DOCUMENTS_ERROR,
+    props<ApplicationError>());

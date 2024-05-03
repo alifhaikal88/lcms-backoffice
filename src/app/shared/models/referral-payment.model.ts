@@ -4,10 +4,9 @@ import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
 import {ReferralPaymentType} from "@app/shared/models/referral-payment-type.enum";
+import {Payment} from "@app/shared/models/payment.model";
 
-export interface ReferralPayment extends FlowObject {
-    totalAmount:number;
-    paymentType: ReferralPaymentType;
+export interface ReferralPayment extends Payment {
 }
 
 export interface ReferralPaymentResult {

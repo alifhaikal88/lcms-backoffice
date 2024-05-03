@@ -58,6 +58,7 @@ export const initFiftyWithdrawalRecordResult: FiftyWithdrawalRecordSummaryResult
 };
 
 export const initFiftyWithdrawal: FiftyWithdrawal = {
+    withdrawalCategory: undefined,
     account: undefined,
     approvedAmount: 0,
     budget: undefined,

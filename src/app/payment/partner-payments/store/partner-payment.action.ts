@@ -13,10 +13,12 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task-starter.model";
-import {PartnerPaymentTransaction} from "@app/shared/models/partner-payment-transaction.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 import {PartnerPaymentWithdrawal} from "@app/shared/models/partner-payment-withdrawal.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
+import {Payment} from "@app/shared/models/payment.model";
+import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
+import {PaymentDocument} from "@app/shared/models/payment-document.model";
 
 export const FIND_ASSIGNED_PARTNER_PAYMENTS = '[PartnerPayment] Find Assigned PartnerPayments';
 export const FIND_ASSIGNED_PARTNER_PAYMENTS_SUCCESS = '[PartnerPayment] Find Assigned PartnerPayments Success';
@@ -71,24 +73,32 @@ export const QUERY_PARTNER_PAYMENT_TASK_ERROR = '[PartnerPayment] Query PartnerP
 export const LOAD_PARTNER_PAYMENT = '[PartnerPayment] Load PartnerPayment';
 export const RESET_PARTNER_PAYMENT = '[PartnerPayment] Reset PartnerPayment';
 
+// related
 // withdrawal
 export const FIND_PARTNER_PAYMENT_WITHDRAWALS = '[PartnerPayment] Find PartnerPayment Withdrawal';
 export const FIND_PARTNER_PAYMENT_WITHDRAWALS_SUCCESS = '[PartnerPayment] Find PartnerPayment Withdrawal  Success';
 export const FIND_PARTNER_PAYMENT_WITHDRAWALS_ERROR = '[PartnerPayment] Find PartnerPayment Withdrawal  Error';
 
-// transaction
-export const FIND_PARTNER_PAYMENT_TRANSACTIONS = '[PartnerPayment] Find PartnerPayment Transaction';
-export const FIND_PARTNER_PAYMENT_TRANSACTIONS_SUCCESS = '[PartnerPayment] Find PartnerPayment Transaction  Success';
-export const FIND_PARTNER_PAYMENT_TRANSACTIONS_ERROR = '[PartnerPayment] Find PartnerPayment Transaction  Error';
-export const ADD_PARTNER_PAYMENT_TRANSACTION = '[PartnerPayment] Add PartnerPayment Transaction';
-export const ADD_PARTNER_PAYMENT_TRANSACTION_SUCCESS = '[PartnerPayment] Add PartnerPayment Transaction  Success';
-export const ADD_PARTNER_PAYMENT_TRANSACTION_ERROR = '[PartnerPayment] Add PartnerPayment Transaction  Error';
-export const UPDATE_PARTNER_PAYMENT_TRANSACTION = '[PartnerPayment] Update PartnerPayment Transaction';
-export const UPDATE_PARTNER_PAYMENT_TRANSACTION_SUCCESS = '[PartnerPayment] Update PartnerPayment Transaction  Success';
-export const UPDATE_PARTNER_PAYMENT_TRANSACTION_ERROR = '[PartnerPayment] Update PartnerPayment Transaction  Error';
-export const DELETE_PARTNER_PAYMENT_TRANSACTION = '[PartnerPayment] Delete PartnerPayment Transaction';
-export const DELETE_PARTNER_PAYMENT_TRANSACTION_SUCCESS = '[PartnerPayment] Delete PartnerPayment Transaction  Success';
-export const DELETE_PARTNER_PAYMENT_TRANSACTION_ERROR = '[PartnerPayment] Delete PartnerPayment Transaction  Error';
+// transactions
+export const FIND_PAYMENT_TRANSACTIONS = '[PartnerPayment] Find Payment Transactions';
+export const FIND_PAYMENT_TRANSACTIONS_SUCCESS = '[PartnerPayment] Find Payment TransactionsSuccess';
+export const FIND_PAYMENT_TRANSACTIONS_ERROR = '[PartnerPayment] Find Payment Transactions Error';
+export const ADD_PAYMENT_TRANSACTION = '[PartnerPayment] Add Payment Transaction';
+export const ADD_PAYMENT_TRANSACTION_SUCCESS = '[PartnerPayment] Add Payment Transaction Success';
+export const ADD_PAYMENT_TRANSACTION_ERROR = '[PartnerPayment] Add Payment Transaction Error';
+export const UPDATE_PAYMENT_TRANSACTION = '[PartnerPayment] Update Payment Transaction';
+export const UPDATE_PAYMENT_TRANSACTION_SUCCESS = '[PartnerPayment] Update Payment Transaction Success';
+export const UPDATE_PAYMENT_TRANSACTION_ERROR = '[PartnerPayment] Update Payment Transaction Error';
+export const DELETE_PAYMENT_TRANSACTION = '[PartnerPayment] Delete Payment Transaction';
+export const DELETE_PAYMENT_TRANSACTION_SUCCESS = '[PartnerPayment] Delete Payment Transaction Success';
+export const DELETE_PAYMENT_TRANSACTION_ERROR = '[PartnerPayment] Delete Payment Transaction Error';
+
+// documents
+export const FIND_PAYMENT_DOCUMENTS = '[PartnerPayment] Find  Payment Doc';
+export const FIND_PAYMENT_DOCUMENTS_SUCCESS = '[PartnerPayment] Find  Payment Doc By Id Success';
+export const FIND_PAYMENT_DOCUMENTS_ERROR = '[PartnerPayment] Find  Payment Doc By Id Error';
+// todo: add, delete
+
 
 // undisbursed
 export const FIND_UNDISBURSED_KWDS_WITHDRAWALS = '[PartnerPayment] Find undisbursed KWDS withdrawals';
@@ -304,55 +314,76 @@ export const findPartnerPaymentWithdrawalsErrorAction = createAction(
     props<ApplicationError>());
 
 //  transaction
+export const findPaymentTransactionsAction = createAction(
+    FIND_PAYMENT_TRANSACTIONS,
+    props<Payment>());
 
-export const findPartnerPaymentTransactionsAction = createAction(
-    FIND_PARTNER_PAYMENT_TRANSACTIONS,
-    props<PartnerPayment>());
+export const findPaymentTransactionsSuccessAction = createAction(
+    FIND_PAYMENT_TRANSACTIONS_SUCCESS,
+    props<{ transactions: PaymentTransaction[] }>());
 
-export const findPartnerPaymentTransactionsSuccessAction = createAction(
-    FIND_PARTNER_PAYMENT_TRANSACTIONS_SUCCESS,
-    props<{ transactions: PartnerPaymentTransaction[] }>());
-
-export const findPartnerPaymentTransactionsErrorAction = createAction(
-    FIND_PARTNER_PAYMENT_TRANSACTIONS_ERROR,
+export const findPaymentTransactionsErrorAction = createAction(
+    FIND_PAYMENT_TRANSACTIONS_ERROR,
     props<ApplicationError>());
 
-export const addPartnerPaymentTransactionAction = createAction(
-    ADD_PARTNER_PAYMENT_TRANSACTION,
-    props<{ payment: PartnerPayment, transaction: PartnerPaymentTransaction }>());
+export const addPaymentTransactionAction = createAction(
+    ADD_PAYMENT_TRANSACTION,
+    props<{
+        payment: Payment,
+        transaction: PaymentTransaction
+    }>());
 
-export const addPartnerPaymentTransactionSuccessAction = createAction(
-    ADD_PARTNER_PAYMENT_TRANSACTION_SUCCESS,
+export const addPaymentTransactionSuccessAction = createAction(
+    ADD_PAYMENT_TRANSACTION_SUCCESS,
     props<ApplicationSuccess>());
 
-export const addPartnerPaymentTransactionErrorAction = createAction(
-    ADD_PARTNER_PAYMENT_TRANSACTION_ERROR,
+export const addPaymentTransactionErrorAction = createAction(
+    ADD_PAYMENT_TRANSACTION_ERROR,
     props<ApplicationError>());
 
-export const updatePartnerPaymentTransactionAction = createAction(
-    UPDATE_PARTNER_PAYMENT_TRANSACTION,
-    props<{ payment: PartnerPayment, transaction: PartnerPaymentTransaction }>());
+export const updatePaymentTransactionAction = createAction(
+    UPDATE_PAYMENT_TRANSACTION,
+    props<{
+        payment: Payment,
+        transaction: PaymentTransaction
+    }>());
 
-export const updatePartnerPaymentTransactionSuccessAction = createAction(
-    UPDATE_PARTNER_PAYMENT_TRANSACTION_SUCCESS,
+export const updatePaymentTransactionSuccessAction = createAction(
+    UPDATE_PAYMENT_TRANSACTION_SUCCESS,
     props<ApplicationSuccess>());
 
-export const updatePartnerPaymentTransactionErrorAction = createAction(
-    UPDATE_PARTNER_PAYMENT_TRANSACTION_ERROR,
+export const updatePaymentTransactionErrorAction = createAction(
+    UPDATE_PAYMENT_TRANSACTION_ERROR,
     props<ApplicationError>());
 
-export const deletePartnerPaymentTransactionAction = createAction(
-    DELETE_PARTNER_PAYMENT_TRANSACTION,
-    props<{ payment: PartnerPayment, transaction: PartnerPaymentTransaction }>());
+export const deletePaymentTransactionAction = createAction(
+    DELETE_PAYMENT_TRANSACTION,
+    props<{
+        payment: Payment,
+        transaction: PaymentTransaction
+    }>());
 
-export const deletePartnerPaymentTransactionSuccessAction = createAction(
-    DELETE_PARTNER_PAYMENT_TRANSACTION_SUCCESS,
+export const deletePaymentTransactionSuccessAction = createAction(
+    DELETE_PAYMENT_TRANSACTION_SUCCESS,
     props<ApplicationSuccess>());
 
-export const deletePartnerPaymentTransactionErrorAction = createAction(
-    DELETE_PARTNER_PAYMENT_TRANSACTION_ERROR,
+export const deletePaymentTransactionErrorAction = createAction(
+    DELETE_PAYMENT_TRANSACTION_ERROR,
     props<ApplicationError>());
 
+
+// documents
+export const findPaymentDocumentsAction = createAction(
+    FIND_PAYMENT_DOCUMENTS,
+    props<Payment>());
+
+export const findPaymentDocumentsSuccessAction = createAction(
+    FIND_PAYMENT_DOCUMENTS_SUCCESS,
+    props<{ documents: PaymentDocument[] }>());
+
+export const findPaymentDocumentsErrorAction = createAction(
+    FIND_PAYMENT_DOCUMENTS_ERROR,
+    props<ApplicationError>());
 
 // undisbursed kwds,atm101
 export const findUndisbursedKwdsWithdrawalsAction = createAction(

@@ -84,15 +84,15 @@ import {PartnerPaymentReportPage} from "@app/payment/partner-payments/pages/inbo
 import {PartnerPaymentTypePipe} from "@app/shared/pipes/partner-payment-type.pipe";
 import {PartnerPaymentTypeSelect} from "@app/payment/partner-payments/components/partner-payment-type.select";
 import {
-    PartnerPaymentTransactionEditorDialog
-} from "@app/payment/partner-payments/components/partner-payment-transaction-editor.dialog";
-import {
     ReferralPaymentTransactionEditorDialog
 } from "@app/payment/referral-payments/components/referral-payment-transaction-editor.dialog";
 import {
     ReferralPaymentRecipientEntryEditorDialog
 } from "@app/payment/referral-payments/components/referral-payment-recipient-entry-editor.dialog";
 import {RegistryModule} from "@app/registry/registry.module";
+import {
+    PartnerPaymentTransactionEditorDialog
+} from "@app/payment/partner-payments/components/partner-payment-transaction-editor.dialog";
 
 @NgModule({
     imports: [

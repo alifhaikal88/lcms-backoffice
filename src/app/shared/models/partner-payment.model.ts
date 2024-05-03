@@ -1,15 +1,12 @@
 import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Task} from '@app/shared/models/task.model';
-import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
 import {Partner} from "@app/shared/models/partner.model";
-import {PartnerPaymentType} from "@app/shared/models/partner-payment-type.enum";
+import {Payment} from "@app/shared/models/payment.model";
 
-export interface PartnerPayment extends FlowObject {
-    totalAmount: number;
+export interface PartnerPayment extends Payment {
     partner: Partner;
-    paymentType: PartnerPaymentType;
 }
 
 export interface PartnerPaymentResult {

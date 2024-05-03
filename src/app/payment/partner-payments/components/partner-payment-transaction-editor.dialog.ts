@@ -2,7 +2,7 @@ import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} fr
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
 import {PartnerPayment} from '@app/shared/models/partner-payment.model';
-import {PartnerPaymentTransaction} from '@app/shared/models/partner-payment-transaction.model';
+import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
 
 @Component({
     selector: 'lcms-partner-payment-transaction-editor-dialog',
@@ -17,10 +17,10 @@ export class PartnerPaymentTransactionEditorDialog implements OnInit, OnDestroy 
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() partnerPayment!: PartnerPayment;
-    @Input() partnerPaymentTransaction!: PartnerPaymentTransaction | null;
-    @Output() onAdd: EventEmitter<PartnerPaymentTransaction> = new EventEmitter<PartnerPaymentTransaction>();
-    @Output() onUpdate: EventEmitter<PartnerPaymentTransaction> = new EventEmitter<PartnerPaymentTransaction>();
-    @Output() onDelete: EventEmitter<PartnerPaymentTransaction> = new EventEmitter<PartnerPaymentTransaction>();
+    @Input() paymentTransaction!: PaymentTransaction | null;
+    @Output() onAdd: EventEmitter<PaymentTransaction> = new EventEmitter<PaymentTransaction>();
+    @Output() onUpdate: EventEmitter<PaymentTransaction> = new EventEmitter<PaymentTransaction>();
+    @Output() onDelete: EventEmitter<PaymentTransaction> = new EventEmitter<PaymentTransaction>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
@@ -35,8 +35,8 @@ export class PartnerPaymentTransactionEditorDialog implements OnInit, OnDestroy 
     }
 
     updateTransaction() {
-        const value: PartnerPaymentTransaction = {
-            ...this.partnerPaymentTransaction,
+        const value: PaymentTransaction = {
+            ...this.paymentTransaction,
             ...this.editorForm.value
         };
         this.onUpdate.emit(value);
@@ -44,7 +44,7 @@ export class PartnerPaymentTransactionEditorDialog implements OnInit, OnDestroy 
     }
 
     addTransaction() {
-        const tag: PartnerPaymentTransaction = {
+        const tag: PaymentTransaction = {
             ...this.editorForm.value
         };
         this.onAdd.emit(tag);
@@ -52,10 +52,10 @@ export class PartnerPaymentTransactionEditorDialog implements OnInit, OnDestroy 
     }
 
     show() {
-        this.isEdit = this.partnerPaymentTransaction != null;
+        this.isEdit = this.paymentTransaction != null;
         if (this.isEdit) {
-            if (this.partnerPaymentTransaction) {
-                this.editorForm.patchValue(this.partnerPaymentTransaction);
+            if (this.paymentTransaction) {
+                this.editorForm.patchValue(this.paymentTransaction);
             } else {
                 this.editorForm.reset();
             }
