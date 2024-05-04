@@ -89,14 +89,16 @@
                                           [icon]="'pi pi-pencil'"
                                           (click)="editRecipient(rowData)">
                                 </p-button>
+                                <p-button pRipple
+                                          class="ml-1"
+                                          [pTooltip]="'Delete'"
+                                          [icon]="'pi pi-trash'"
+                                          (click)="deleteRecipient(rowData)">
+                                </p-button>
                             </td>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="rowexpansion" let-rowData>
-                        <button (click)="addRecipientEntry(rowData)"
-                                icon="pi pi-plus"
-                                label="Add"
-                                pButton pRipple></button>
                         <tr>
                             <td colspan="6">
                                 <div class="formgrid grid">
@@ -130,13 +132,24 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="6">
+                            <td colspan="6" class="px-8 py-2">
                                 <p-table
                                     [value]="(rowData?.entries) || []"
-                                    dataKey="id">
+                                    dataKey="id"
+                                    [ngClass]="'px-8 py-8'"
+                                >
+                                    <ng-template pTemplate="caption">
+                                        <div class="flex align-items-center justify-content-between">
+                                            <h5></h5>
+                                            <button (click)="addRecipientEntry(rowData)"
+                                                    icon="pi pi-plus"
+                                                    label="Add"
+                                                    pButton pRipple></button>
+                                        </div>
+                                    </ng-template>
                                     <ng-template pTemplate="header">
                                         <tr>
-                                            <th class="col-2 text-left">Account</th>
+                                            <th class="col-6 text-left">Account</th>
                                             <th class="col-2 text-center">Allocation</th>
                                             <th class="col-2 text-right">Employee</th>
                                             <th class="col-2 text-right">Employer</th>
@@ -145,13 +158,16 @@
                                     <ng-template let-entryData pTemplate="body">
                                         <tr>
                                             <td class="text-left">
-                                                {{ entryData?.account?.accountNo }}
+                                                {{ entryData?.account?.accountNo }} -
+                                                {{ entryData?.account?.contributor?.name }}
                                             </td>
                                             <td class="text-center">
                                                 {{ entryData?.accountAllocation | contributorAccountAllocationPipe }}
                                             </td>
-                                            <td class="text-left">
+                                            <td class="text-right">
                                                 {{ entryData?.employeeAmount | number:'1.1-2' }}
+                                            </td>
+                                            <td class="text-right">
                                                 {{ entryData?.employerAmount | number:'1.1-2' }}
                                             </td>
                                         </tr>

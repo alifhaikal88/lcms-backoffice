@@ -61,6 +61,7 @@ export const initPartnerPaymentRecordResult: PartnerPaymentRecordSummaryResult =
 };
 
 export const initPartnerPayment: PartnerPayment = {
+    registeredDate: undefined,
     paymentType: undefined,
     partner: undefined,
     totalAmount: 0,

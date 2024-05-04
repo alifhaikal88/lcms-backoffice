@@ -72,8 +72,11 @@ import {
 } from '@app/payment/referral-payments/store/referral-payment.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
-import {selectReferralPayment} from "@app/payment/referral-payments/store/referral-payment.selector";
-import {ReferralPayment} from "@app/shared/models/referral-payment.model";
+import {
+    selectReferralPayment,
+    selectReferralPaymentTask
+} from "@app/payment/referral-payments/store/referral-payment.selector";
+import {ReferralPayment, ReferralPaymentTaskSummary} from "@app/shared/models/referral-payment.model";
 import {Payment} from "@app/shared/models/payment.model";
 
 @Injectable()
@@ -390,9 +393,9 @@ export class ReferralPaymentEffects {
                     catchError(error => of(addReferralPaymentRecipientErrorAction(error)))
                 )
             ),
-            withLatestFrom(this.store.pipe(select(selectReferralPayment))),
-            concatMap(([, payment]: [TypedAction<any>, ReferralPayment]) => [
-                findReferralPaymentByReferenceNoAction({referenceNo: payment.referenceNo})
+            withLatestFrom(this.store.pipe(select(selectReferralPaymentTask))),
+            concatMap(([action, task]: [TypedAction<any>, ReferralPaymentTaskSummary]) => [
+                findReferralPaymentRecipientsAction(task.document)
             ])
         ));
 
@@ -405,9 +408,9 @@ export class ReferralPaymentEffects {
                     catchError(error => of(updateReferralPaymentRecipientErrorAction(error)))
                 )
             ),
-            withLatestFrom(this.store.pipe(select(selectReferralPayment))),
-            concatMap(([, payment]: [TypedAction<any>, ReferralPayment]) => [
-                findReferralPaymentByReferenceNoAction({referenceNo: payment.referenceNo})
+            withLatestFrom(this.store.pipe(select(selectReferralPaymentTask))),
+            concatMap(([action, task]: [TypedAction<any>, ReferralPaymentTaskSummary]) => [
+                findReferralPaymentRecipientsAction(task.document)
             ])
         ));
 
@@ -420,9 +423,9 @@ export class ReferralPaymentEffects {
                     catchError(error => of(deleteReferralPaymentRecipientErrorAction(error)))
                 )
             ),
-            withLatestFrom(this.store.pipe(select(selectReferralPayment))),
-            concatMap(([action, payment]: [TypedAction<any>, ReferralPayment]) => [
-                findReferralPaymentByReferenceNoAction({referenceNo: payment.referenceNo})
+            withLatestFrom(this.store.pipe(select(selectReferralPaymentTask))),
+            concatMap(([action, task]: [TypedAction<any>, ReferralPaymentTaskSummary]) => [
+                findReferralPaymentRecipientsAction(task.document)
             ])
         ));
 
@@ -486,9 +489,9 @@ export class ReferralPaymentEffects {
                     catchError(error => of(addPaymentTransactionErrorAction(error)))
                 )
             ),
-            withLatestFrom(this.store.pipe(select(selectReferralPayment))),
-            concatMap(([action, payment]: [TypedAction<any>, Payment]) => [
-                findReferralPaymentByReferenceNoAction({referenceNo: payment.referenceNo})
+            withLatestFrom(this.store.pipe(select(selectReferralPaymentTask))),
+            concatMap(([action, task]: [TypedAction<any>, ReferralPaymentTaskSummary]) => [
+                findPaymentTransactionsAction(task.document)
             ])
         ));
 

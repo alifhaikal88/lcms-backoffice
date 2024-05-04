@@ -133,6 +133,11 @@ export class ReferralPaymentPage implements OnInit, OnDestroy, AfterViewInit {
         this.showRecipientEditor();
     }
 
+    deleteRecipient(recipient: ReferralPaymentRecipient) {
+        this.selectedRecipient = recipient;
+        this.showRecipientEditor();
+    }
+
     showRecipientEditor(): void {
         this.displayRecipientEditorDialog = true;
     }

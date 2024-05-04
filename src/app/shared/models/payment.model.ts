@@ -7,6 +7,7 @@ import {PaymentType} from "@app/shared/models/payment-type.enum";
 
 export interface Payment extends FlowObject {
     totalAmount:number;
+    registeredDate:Date;
     paymentType: PaymentType;
 }
 
@@ -62,6 +63,7 @@ export const initPaymentRecordResult: PaymentRecordSummaryResult = {
 };
 
 export const initPayment: Payment = {
+    registeredDate: undefined,
     totalAmount: 0,
     uuid: "",
     cancelComment: "",

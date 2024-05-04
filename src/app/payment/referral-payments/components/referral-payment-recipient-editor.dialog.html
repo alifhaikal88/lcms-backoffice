@@ -6,17 +6,26 @@
           [focusOnShow]="false"
           [header]="isEdit? 'Edit Entry' : 'Add Entry'"
           [modal]="true"
-          [style]="{width: '720px',height: '620px'}"
+          [style]="{width: '720px',height: '720px'}"
           styleClass="p-fluid">
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">
             <div class="formgrid grid">
-                <div class="field col-12">
+                <div class="field col-9">
                     <label for="name">Name</label>
                     <input autofocus pInputText required
                            formControlName="name"
                            id="name"
                            type="text"/>
+                </div>
+                <div class="field col-3">
+                    <label for="amount">Amount</label>
+                    <p-inputNumber autofocus
+                                   formControlName="amount"
+                                   id="amount"
+                                   [minFractionDigits]="2"
+                                   [maxFractionDigits]="2">
+                    </p-inputNumber>
                 </div>
                 <div class="field col-6">
                     <label for="identityNo">Identity No</label>
@@ -33,13 +42,6 @@
                     </lcms-payment-method-select>
                 </div>
                 <div class="field col-6">
-                    <label for="bankAccountNo">Account No</label>
-                    <input autofocus pInputText required
-                           formControlName="bankAccountNo"
-                           id="bankAccountNo"
-                           type="text"/>
-                </div>
-                <div class="field col-6">
                     <label for="bankCode">Bank</label>
                     <lcms-bank-code-autocomplete
                         id="bankCode"
@@ -47,20 +49,27 @@
                     </lcms-bank-code-autocomplete>
                 </div>
                 <div class="field col-6">
+                    <label for="bankAccountNo">Account No</label>
+                    <input autofocus pInputText required
+                           formControlName="bankAccountNo"
+                           id="bankAccountNo"
+                           type="text"/>
+                </div>
+                <div class="field col-12">
                     <label for="address1">Address1</label>
                     <input autofocus pInputText required
                            formControlName="address1"
                            id="address1"
                            type="text"/>
                 </div>
-                <div class="field col-6">
+                <div class="field col-12">
                     <label for="address2">Address2</label>
                     <input autofocus pInputText required
                            formControlName="address2"
                            id="address2"
                            type="text"/>
                 </div>
-                <div class="field col-6">
+                <div class="field col-12">
                     <label for="address3">Address3</label>
                     <input autofocus pInputText required
                            formControlName="address3"
@@ -82,15 +91,6 @@
                     ></lcms-state-code-autocomplete>
                 </div>
                 <div class="field col-6"></div>
-                <div class="field col-6">
-                    <label for="amount">Amount</label>
-                    <p-inputNumber autofocus
-                                   formControlName="amount"
-                                   id="amount"
-                                   [minFractionDigits]="2"
-                                   [maxFractionDigits]="2">
-                    </p-inputNumber>
-                </div>
             </div>
         </form>
     </ng-template>
