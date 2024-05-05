@@ -1,36 +1,35 @@
 import {Component, EventEmitter, forwardRef, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
-import {PartnerPaymentType} from "@app/shared/models/partner-payment-type.enum";
-import {PartnerPaymentTypePipe} from "@app/shared/pipes/partner-payment-type.pipe";
+import {PaymentTypePipe} from "@app/shared/pipes/payment-type.pipe";
+import {PaymentType} from "@app/shared/models/payment-type.enum";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
-    useExisting: forwardRef(() => PartnerPaymentTypeSelect),
+    useExisting: forwardRef(() => PaymentTypeSelect),
     multi: true
 };
 
 @Component({
-    selector: 'lcms-partner-payment-type-select',
-    templateUrl: './partner-payment-type.select.html',
+    selector: 'lcms-payment-type-select',
+    templateUrl: './payment-type.select.html',
     providers: [CONTROL_VALUE_ACCESSOR]
 })
-
-export class PartnerPaymentTypeSelect implements ControlValueAccessor, OnInit, OnDestroy {
+export class PaymentTypeSelect implements ControlValueAccessor, OnInit, OnDestroy {
 
     @Input() forceSelection = true;
     @Input() hideFloatLabel = true;
-    @Output() onSelect: EventEmitter<PartnerPaymentType> = new EventEmitter<PartnerPaymentType>();
+    @Output() onSelect: EventEmitter<PaymentType> = new EventEmitter<PaymentType>();
     options: any[] = [];
     option: any;
 
-    constructor(private pipe: PartnerPaymentTypePipe) {
+    constructor(private pipe: PaymentTypePipe) {
     }
 
     ngOnInit(): void {
-        for (let val in PartnerPaymentType) {
+        for (let val in PaymentType) {
             this.options.push({
                 value: val,
-                label: this.pipe.transform(PartnerPaymentType[val.toString() as keyof typeof PartnerPaymentType])
+                label: this.pipe.transform(PaymentType[val.toString() as keyof typeof PaymentType])
             })
         }
     }

@@ -4,19 +4,17 @@ import {select, Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {
     findUndisbursedAtm101WithdrawalsAction, findUndisbursedKwdsWithdrawalsAction,
-    findUndisbursedKwdsWithdrawalsSuccessAction,
     startPartnerPaymentTaskAction
 } from '@app/payment/partner-payments/store/partner-payment.action';
 import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {PartnerPaymentType} from "@app/shared/models/partner-payment-type.enum";
 import {Observable} from "rxjs";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 import {
     selectUndisbursedWithdrawals
 } from "@app/payment/partner-payments/store/partner-payment.selector";
-import {Voucher} from "@app/shared/models/voucher.model";
 import {take} from "rxjs/operators";
+import {PaymentType} from "@app/shared/models/payment-type.enum";
 
 @Component({
     selector: 'lcms-partner-payment-task-starter-page',
@@ -49,10 +47,10 @@ export class PartnerPaymentTaskStarterPage implements OnInit {
         this.editorForm.get('paymentType').valueChanges.subscribe(selectedValue => {
             console.log(selectedValue);
             switch (selectedValue) {
-                case PartnerPaymentType.KWDS:
+                case PaymentType.KWDS:
                     this.store.dispatch(findUndisbursedKwdsWithdrawalsAction({cappedAmount: 100000.00}));
                     break;
-                case PartnerPaymentType.ATM101:
+                case PaymentType.ATM101:
                     this.store.dispatch(findUndisbursedAtm101WithdrawalsAction({cappedAmount: 100000.00}));
                     break;
                 default:

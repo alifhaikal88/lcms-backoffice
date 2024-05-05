@@ -5,6 +5,7 @@ import {AppState} from '@app/core/core.state';
 import {startReferralPaymentTaskAction} from '@app/payment/referral-payments/store/referral-payment.action';
 import {ReferralPaymentTaskStarter} from "@app/shared/models/referral-payment-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {PaymentType} from "@app/shared/models/payment-type.enum";
 
 @Component({
     selector: 'lcms-referral-payment-task-starter-page',
@@ -19,7 +20,7 @@ export class ReferralPaymentTaskStarterPage implements OnInit {
                 public fb: FormBuilder,
                 public store: Store<AppState>) {
         this.editorForm = this.fb.group({
-            paymentType: [null, Validators.required],
+            paymentType: [PaymentType.DND, Validators.required],
         });
 
     }

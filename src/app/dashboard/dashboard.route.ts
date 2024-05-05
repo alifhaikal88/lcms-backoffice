@@ -12,6 +12,7 @@ import {
     ApplicationNotificationListPage
 } from "@app/dashboard/application-notifications/pages/application-notification-list.page";
 import {MyUserProfilePage} from "@app/dashboard/users/pages/my-user-profile.page.";
+import {SupersetMsdDashboardPage} from "@app/dashboard/pages/superset-msd-dashboard.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -30,6 +31,11 @@ import {MyUserProfilePage} from "@app/dashboard/users/pages/my-user-profile.page
             data: {breadcrumb: 'Dashboard'},
             component: DashboardViewPage,
             children: [
+                {
+                    path: 'superset-msd',
+                    data: {breadcrumb: 'MSD'},
+                    component: SupersetMsdDashboardPage
+                },
                 {
                     path: 'msd',
                     data: {breadcrumb: 'MSD'},

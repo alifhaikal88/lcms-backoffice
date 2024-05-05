@@ -28,6 +28,8 @@ import {
     ApplicationNotificationListPage
 } from "@app/dashboard/application-notifications/pages/application-notification-list.page";
 import {MyUserProfilePage} from "@app/dashboard/users/pages/my-user-profile.page.";
+import {SupersetMsdDashboardPage} from "@app/dashboard/pages/superset-msd-dashboard.page";
+import {SupersetService} from "@app/services/superset.service";
 
 @NgModule({
     imports: [
@@ -56,11 +58,13 @@ import {MyUserProfilePage} from "@app/dashboard/users/pages/my-user-profile.page
         FdDashboardPage,
         ItmdDashboardPage,
         FrontdeskDashboardPage,
+        SupersetMsdDashboardPage,
 
     ],
     exports: [],
     providers: [
         DashboardService,
+        SupersetService,
         DummyService,
     ]
 })

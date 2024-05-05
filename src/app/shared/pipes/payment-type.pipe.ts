@@ -1,5 +1,5 @@
 import {Pipe, PipeTransform} from '@angular/core';
-import {PaymentType} from "@app/shared/models/payment-type.enum";
+import {PaymentType} from '@app/shared/models/payment-type.enum';
 
 @Pipe({name: 'paymentTypePipe'})
 export class PaymentTypePipe implements PipeTransform {
@@ -10,11 +10,17 @@ export class PaymentTypePipe implements PipeTransform {
         }
 
         switch (PaymentType[value.toString() as keyof typeof PaymentType]) {
-            case PaymentType[PaymentType.IN_SERVICE] : {
-                return 'IN SERVICE';
+            case PaymentType[PaymentType.KWDS] : {
+                return 'KWDS';
             }
-            case PaymentType[PaymentType.END_OF_SERVICE] : {
-                return 'END OF SERVICE';
+            case PaymentType[PaymentType.ATM101] : {
+                return 'ATM101';
+            }
+            case PaymentType[PaymentType.DND] : {
+                return 'DND';
+            }
+            case PaymentType[PaymentType.DIVIDEND] : {
+                return 'DIVIDEND';
             }
             default: {
 

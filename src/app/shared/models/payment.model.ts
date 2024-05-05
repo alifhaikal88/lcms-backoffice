@@ -4,10 +4,12 @@ import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
 import {PaymentType} from "@app/shared/models/payment-type.enum";
+import {PaymentCategory} from "@app/shared/models/payment-category.enum";
 
 export interface Payment extends FlowObject {
     totalAmount:number;
     registeredDate:Date;
+    paymentCategory: PaymentCategory;
     paymentType: PaymentType;
 }
 
@@ -41,7 +43,7 @@ export interface PaymentTaskSummary extends Task {
     document: Payment;
     referenceNo: string;
     description: string;
-    paymentType:PaymentType;
+    paymentType:PaymentCategory;
     totalAmount: number;
 }
 
@@ -63,6 +65,7 @@ export const initPaymentRecordResult: PaymentRecordSummaryResult = {
 };
 
 export const initPayment: Payment = {
+    paymentCategory: undefined,
     registeredDate: undefined,
     totalAmount: 0,
     uuid: "",

@@ -1,9 +1,9 @@
-import {ReferralPaymentType} from "@app/shared/models/referral-payment-type.enum";
+import {PaymentType} from "@app/shared/models/payment-type.enum";
 
 
 export interface ReferralPaymentTaskStarter {
     description: string;
-    paymentType: ReferralPaymentType;
+    paymentType: PaymentType;
 }
 
 

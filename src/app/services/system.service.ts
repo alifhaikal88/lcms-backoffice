@@ -3,7 +3,6 @@ import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Configuration, ConfigurationResult} from '../shared/models/configuration.model';
 import {ApplicationSuccess} from '../shared/models/application-success.model';
-import {EmailQueueResult} from '../shared/models/email-queue.model';
 import {environment} from "@app/environments/environment";
 import {SequenceGenerator, SequenceGeneratorResult} from "@app/shared/models/sequence-generator.model";
 import {GrantedModule} from "@app/shared/models/granted-module.model";

@@ -114,20 +114,19 @@ import {ContributionRevisionTypePipe} from "@app/shared/pipes/contribution-revis
 import {ConvertToKilobytePipe} from "@app/shared/pipes/convert-to-kilobyte.pipe";
 import {WithdrawalSourcePipe} from "@app/shared/pipes/withdrawal-source.pipe";
 import {ContributorAccountAllocationPipe} from "@app/shared/pipes/contributor-account-allocation.pipe";
-import {ReferralPaymentTypePipe} from "@app/shared/pipes/referral-payment-type.pipe";
 import {PaymentMethodPipe} from "@app/shared/pipes/payment-method.pipe";
 import {PaymentMethodSelect} from "@app/shared/components/payment-method.select";
 import {WithdrawalReasonPipe} from "@app/shared/pipes/withdrawal-reason.pipe";
 import {ClipboardCopyComponent} from "@app/shared/components/clipboard-copy-component";
 import {NavigateLinkComponent} from "@app/shared/components/navigate-link.component";
 import {LoaderComponent} from "@app/shared/components/loader.component";
-import {PartnerPaymentTypePipe} from "@app/shared/pipes/partner-payment-type.pipe";
 import {ContributorAccountTypePipe} from "@app/shared/pipes/contributor-account-type.pipe";
 import {MilitaryForcePipe} from "@app/shared/pipes/military-force.pipe";
 import {RacePipe} from "@app/shared/pipes/race.pipe";
 import {MaritalPipe} from "@app/shared/pipes/marital.pipe";
 import {ToastService} from "@app/services/toast.service";
 import {PaymentTypePipe} from "@app/shared/pipes/payment-type.pipe";
+import {PaymentCategoryPipe} from "@app/shared/pipes/payment-category,pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -253,9 +252,8 @@ const CUSTOM_PIPES: Pipe[] = [
     BusinessDayTypePipePipe,
     WithdrawalSourcePipe,
     WithdrawalReasonPipe,
+    PaymentCategoryPipe,
     PaymentTypePipe,
-    PartnerPaymentTypePipe,
-    ReferralPaymentTypePipe,
     EventTypePipe,
     ConvertToKilobytePipe,
 ];

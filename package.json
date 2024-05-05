@@ -32,6 +32,7 @@
         "@ngrx/entity": "^17.0.1",
         "@ngrx/store": "^17.0.1",
         "@ngrx/store-devtools": "^17.0.1",
+        "@superset-ui/embedded-sdk": "^0.1.0-alpha.11",
         "buffer": "^6.0.3",
         "chart.js": "^3.3.2",
         "date-fns": "^3.2.0",

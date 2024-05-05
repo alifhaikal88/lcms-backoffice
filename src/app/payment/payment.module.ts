@@ -53,8 +53,7 @@ import {
     ReferralPaymentRecipientEditorDialog
 } from "@app/payment/referral-payments/components/referral-payment-recipient-editor.dialog";
 import {ReferralPaymentEditorDialog} from "@app/payment/referral-payments/components/referral-payment-editor.dialog";
-import {ReferralPaymentTypeSelect} from "@app/payment/referral-payments/components/referral-payment-type.select";
-import {ReferralPaymentTypePipe} from "@app/shared/pipes/referral-payment-type.pipe";
+import {PaymentTypeSelect} from "@app/payment/payments/components/payment-type.select";
 import {PartnerPaymentEffects} from "@app/payment/partner-payments/store/partner-payment.effect";
 import {PartnerPaymentEditorDialog} from "@app/payment/partner-payments/components/partner-payment-editor.dialog";
 import {PartnerPaymentSidebar} from "@app/payment/partner-payments/components/partner-payment.sidebar";
@@ -81,8 +80,6 @@ import {
 } from "@app/payment/partner-payments/pages/archive/partner-payment-record-detail.page";
 import {DisbursementSettingsPage} from "@app/payment/disbursements/pages/disbursement-settings.page";
 import {PartnerPaymentReportPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-report.page";
-import {PartnerPaymentTypePipe} from "@app/shared/pipes/partner-payment-type.pipe";
-import {PartnerPaymentTypeSelect} from "@app/payment/partner-payments/components/partner-payment-type.select";
 import {
     ReferralPaymentTransactionEditorDialog
 } from "@app/payment/referral-payments/components/referral-payment-transaction-editor.dialog";
@@ -93,6 +90,8 @@ import {RegistryModule} from "@app/registry/registry.module";
 import {
     PartnerPaymentTransactionEditorDialog
 } from "@app/payment/partner-payments/components/partner-payment-transaction-editor.dialog";
+import {PaymentTypePipe} from "@app/shared/pipes/payment-type.pipe";
+import {PaymentCategoryPipe} from "@app/shared/pipes/payment-category,pipe";
 
 @NgModule({
     imports: [
@@ -114,10 +113,11 @@ import {
         PartnerListPage,
         PartnerDetailPage,
         PartnerLookup,
+        // payment
+        PaymentTypeSelect,
         // partner payment
         PartnerPaymentTransactionEditorDialog,
         PartnerPaymentEditorDialog,
-        PartnerPaymentTypeSelect,
         PartnerPaymentSidebar,
         PartnerPaymentInboxPage,
         PartnerPaymentWorkflowPage,
@@ -136,7 +136,6 @@ import {
         ReferralPaymentRecipientEditorDialog,
         ReferralPaymentRecipientEntryEditorDialog,
         ReferralPaymentEditorDialog,
-        ReferralPaymentTypeSelect,
         ReferralPaymentSidebar,
         ReferralPaymentInboxPage,
         ReferralPaymentWorkflowPage,
@@ -163,8 +162,8 @@ import {
     exports: [],
     providers: [
         PaymentMethodPipe,
-        PartnerPaymentTypePipe,
-        ReferralPaymentTypePipe,
+        PaymentCategoryPipe,
+        PaymentTypePipe,
         PaymentService
     ]
 })
