@@ -122,19 +122,6 @@
     </div>
     <div class="col-3 flex">
         <div>
-            <div class="p-card flex-column flex-grow-1 flex-shrink-1 flex-auto px-3 py-3 lcms-budget-card">
-                <h6 class="text-white">{{ (housingWithdrawalBudget$|async)?.code }}</h6>
-                <div class="formgrid grid">
-                    <div class="field col-12">
-                        <label class="text-gray-500">Daily Budget</label>
-                        <p>{{ (housingWithdrawalBudget$|async)?.budgetedAmount | number:'1.2-2' }}</p>
-                    </div>
-                    <div class="field col-12">
-                        <label class="text-gray-500">Accumulated </label>
-                        <p>{{ (housingWithdrawalBudget$|async)?.accumulatedAmount | number:'1.2-2' }}</p>
-                    </div>
-                </div>
-            </div>
             <div class="p-card flex-column flex-grow-1 flex-shrink-1 flex-auto mt-2 px-3 py-3 lcms-number-card">
                 <div class="formgrid grid">
                     <div class="field col-12">

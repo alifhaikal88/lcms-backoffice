@@ -10,7 +10,6 @@ import {
     initFiftyWithdrawalTaskResult,
     initFiftyWithdrawalTaskSummary
 } from '@app/shared/models/fifty-withdrawal.model';
-import {initWithdrawalBudget, WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {initWithdrawalDocuments, WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {initWithdrawalTransactions, WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {
@@ -29,7 +28,6 @@ export interface FiftyWithdrawalState {
     fiftyWithdrawalDocuments: WithdrawalDocument[];
     fiftyWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     fiftyWithdrawalTransactions: WithdrawalTransaction[];
-    fiftyWithdrawalBudget: WithdrawalBudget;
 }
 
 export const initState: FiftyWithdrawalState = {
@@ -42,5 +40,4 @@ export const initState: FiftyWithdrawalState = {
     fiftyWithdrawalDocuments: initWithdrawalDocuments,
     fiftyWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     fiftyWithdrawalTransactions: initWithdrawalTransactions,
-    fiftyWithdrawalBudget: initWithdrawalBudget,
 };

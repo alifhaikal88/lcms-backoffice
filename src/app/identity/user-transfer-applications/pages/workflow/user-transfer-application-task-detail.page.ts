@@ -4,9 +4,13 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
-import {selectUserTransferApplicationTask} from '@app/identity/user-transfer-applications/store/user-transfer-application.selector';
+import {
+    selectUserTransferApplicationTask
+} from '@app/identity/user-transfer-applications/store/user-transfer-application.selector';
 import {UserTransferApplicationTaskSummary} from '@app/shared/models/user-transfer-application.model';
-import {findUserTransferApplicationTaskByTaskIdAction} from '@app/identity/user-transfer-applications/store/user-transfer-application.action';
+import {
+    findUserTransferApplicationTaskByTaskIdAction
+} from '@app/identity/user-transfer-applications/store/user-transfer-application.action';
 
 @Component({
     selector: 'lcms-user-transfer-application-task-detail-page',

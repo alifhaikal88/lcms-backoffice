@@ -12,4 +12,3 @@ export const selectDisabilityWithdrawalRecordResult = createSelector(selectDisab
 export const selectDisabilityWithdrawalDocuments = createSelector(selectDisabilityWithdrawalState, state => state.disabilityWithdrawalDocuments);
 export const selectDisabilityWithdrawalDocumentChecklists = createSelector(selectDisabilityWithdrawalState, state => state.disabilityWithdrawalDocumentChecklists);
 export const selectDisabilityWithdrawalTransactions = createSelector(selectDisabilityWithdrawalState, state => state.disabilityWithdrawalTransactions);
-export const selectDisabilityWithdrawalBudget = createSelector(selectDisabilityWithdrawalState, state => state.disabilityWithdrawalBudget);

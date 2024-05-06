@@ -3,9 +3,13 @@ import {MenuItem} from 'primeng/api';
 import {NavigationEnd, Router} from '@angular/router';
 import {filter, interval, Observable, startWith, Subscription} from 'rxjs';
 import {select, Store} from "@ngrx/store";
-import {selectContributionChannelProcessorTaskCount} from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";
+import {
+    selectContributionChannelProcessorTaskCount
+} from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";
 import {TaskCount} from "@app/shared/models/task-count.model";
-import {countContributionChannelProcessorTaskAction} from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
+import {
+    countContributionChannelProcessorTaskAction
+} from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
 
 @Component({
     selector: 'lcms-contribution-channel-processor-sidebar',

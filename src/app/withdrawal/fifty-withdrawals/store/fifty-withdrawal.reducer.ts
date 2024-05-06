@@ -1,12 +1,12 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
-    countFiftyWithdrawalTaskSuccessAction, findArchivedFiftyWithdrawalsSuccessAction,
+    countFiftyWithdrawalTaskSuccessAction,
+    findArchivedFiftyWithdrawalsSuccessAction,
     findAssignedFiftyWithdrawalsSuccessAction,
     findFiftyWithdrawalByReferenceNoSuccessAction,
     findFiftyWithdrawalTaskByTaskIdSuccessAction,
     findPagedFiftyWithdrawalsSuccessAction,
     findPooledFiftyWithdrawalsSuccessAction,
-    findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
@@ -49,9 +49,6 @@ const reducer = createReducer(
     }),
     on(findWithdrawalTransactionsSuccessAction, (state, {transactions}) => {
         return {...state, fiftyWithdrawalTransactions: transactions};
-    }),
-    on(findTodayWithdrawalBudgetSuccessAction, (state, result) => {
-        return {...state, fiftyWithdrawalBudget: result};
     }),
 );
 

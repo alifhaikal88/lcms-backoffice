@@ -1,6 +1,6 @@
 import {MetaObject} from '@app/shared/models/meta-object.model';
 
-export interface WithdrawalBudget extends MetaObject {
+export interface PaymentBudget extends MetaObject {
     uuid: string;
     code: string;
     description: string;
@@ -11,21 +11,21 @@ export interface WithdrawalBudget extends MetaObject {
     thresholdAmount: number;
 }
 
-export interface WithdrawalBudgetResult {
-    data: WithdrawalBudget[];
+export interface PaymentBudgetResult {
+    data: PaymentBudget[];
     totalSize: number;
     page: number;
 }
 
-export const initWithdrawalBudget: WithdrawalBudget = {
+export const initPaymentBudget: PaymentBudget = {
     balanceAmount: 0,
     thresholdAmount: 0,
     uuid: "",
     accumulatedAmount: 0, budgetDate: undefined, budgetedAmount: 0, code: "", description: ""
 };
 
-export const initWithdrawalBudgets: WithdrawalBudget[] = [];
+export const initPaymentBudgets: PaymentBudget[] = [];
 
-export const initWithdrawalBudgetResult: WithdrawalBudgetResult = {
+export const initPaymentBudgetResult: PaymentBudgetResult = {
     data: [], totalSize: 0, page: 0
 };

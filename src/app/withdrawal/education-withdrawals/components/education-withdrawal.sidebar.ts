@@ -3,9 +3,13 @@ import {MenuItem} from 'primeng/api';
 import {NavigationEnd, Router} from '@angular/router';
 import {filter, interval, Observable, startWith, Subscription} from 'rxjs';
 import {select, Store} from "@ngrx/store";
-import {selectEducationWithdrawalTaskCount} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
+import {
+    selectEducationWithdrawalTaskCount
+} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
 import {TaskCount} from "@app/shared/models/task-count.model";
-import {countEducationWithdrawalTaskAction} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
+import {
+    countEducationWithdrawalTaskAction
+} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
 
 @Component({
     selector: 'lcms-education-withdrawal-sidebar',

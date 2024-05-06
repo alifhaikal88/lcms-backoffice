@@ -12,4 +12,3 @@ export const selectProgramWithdrawalRecordResult = createSelector(selectProgramW
 export const selectProgramWithdrawalDocuments = createSelector(selectProgramWithdrawalState, state => state.programWithdrawalDocuments);
 export const selectProgramWithdrawalDocumentChecklists = createSelector(selectProgramWithdrawalState, state => state.programWithdrawalDocumentChecklists);
 export const selectProgramWithdrawalTransactions = createSelector(selectProgramWithdrawalState, state => state.programWithdrawalTransactions);
-export const selectProgramWithdrawalBudget = createSelector(selectProgramWithdrawalState, state => state.programWithdrawalBudget);

@@ -13,7 +13,6 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
     updateDisabilityWithdrawalAction
 } from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.action";
-import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
@@ -34,7 +33,6 @@ export class DisabilityWithdrawalPage implements OnInit, OnDestroy, AfterViewIni
     totalAmount = 0;
     disabilityWithdrawal$!: Observable<DisabilityWithdrawal>;
     disabilityWithdrawal: DisabilityWithdrawal | null;
-    disabilityWithdrawalBudget$: Observable<WithdrawalBudget>;
     disabilityWithdrawalDocuments$: Observable<WithdrawalDocument[]>;
     disabilityWithdrawalDocumentChecklists$: Observable<WithdrawalDocumentChecklist[]>;
     disabilityWithdrawalTransactions$: Observable<WithdrawalTransaction[]>;

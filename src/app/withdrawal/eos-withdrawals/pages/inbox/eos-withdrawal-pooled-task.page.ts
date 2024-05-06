@@ -4,16 +4,14 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {EosWithdrawalTaskSummaryResult} from "@app/shared/models/eos-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
+import {selectEosWithdrawalPooledTaskResult} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.selector";
 import {
-    selectEosWithdrawalPooledTaskResult
-} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.selector";
-import {
-    claimEosWithdrawalTaskAction, completeEosWithdrawalTaskAction,
+    claimEosWithdrawalTaskAction,
+    completeEosWithdrawalTaskAction,
     findPooledEosWithdrawalsAction
 } from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
 import {LIMIT} from "@app/app.constants";

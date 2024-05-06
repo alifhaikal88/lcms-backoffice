@@ -40,6 +40,8 @@ import {ReferralPaymentRecipientEntry} from "@app/shared/models/referral-payment
 import {PaymentDocument} from "@app/shared/models/payment-document.model";
 import {Payment} from "@app/shared/models/payment.model";
 import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
+import {PaymentBudget} from "@app/shared/models/payment-budget.model";
+import {Withdrawal} from "@app/shared/models/withdrawal.model";
 
 @Injectable()
 export class PaymentService {
@@ -350,6 +352,31 @@ export class PaymentService {
     deleteReferralPaymentRecipientEntry(payment: ReferralPayment, recipient: ReferralPaymentRecipient, entry: ReferralPaymentRecipientEntry): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/referral-payments/${payment.uuid}/referral-payment-recipients/${recipient.id}/referral-payment-recipient-entries/{}`;
         return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // =================================================================================================================
+    //  PAYMENT BUDGET
+    // =================================================================================================================
+
+    findPaymentBudgets(year: number): Observable<PaymentBudget[]> {
+        const url = `${this.ENDPOINT_API}/payment-budgets?year=${year}`;
+        return this.http.get<PaymentBudget[]>(url);
+    }
+
+    findPaymentBudgetByUuid(uuid: string): Observable<PaymentBudget> {
+        console.log(uuid);
+        const url = `${this.ENDPOINT_API}/payment-budgets/${uuid}`;
+        return this.http.get<PaymentBudget>(url);
+    }
+
+    findTodayPaymentBudget(): Observable<PaymentBudget> {
+        const url = `${this.ENDPOINT_API}/payment-budgets/today`;
+        return this.http.get<PaymentBudget>(url);
+    }
+
+    findVouchers(budget: PaymentBudget): Observable<Voucher[]> {
+        const url = `${this.ENDPOINT_API}/payment-budgets/${budget.uuid}/vouchers`;
+        return this.http.get<Voucher[]>(url);
     }
 
 

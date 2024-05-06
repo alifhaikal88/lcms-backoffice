@@ -4,14 +4,11 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {
-    selectDividendCalculationAssignedTaskResult,
-} from '../../store/dividend-calculation.selector';
+import {selectDividendCalculationAssignedTaskResult,} from '../../store/dividend-calculation.selector';
 import {LIMIT} from '@app/app.constants';
 import {DividendCalculationTaskSummaryResult} from '@app/shared/models/dividend-calculation.model';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {DividendModuleState} from '@app/dividend/dividend.state';
-import {DividendService} from '@app/services/dividend.service';
 import {
     completeDividendCalculationTaskAction,
     findAssignedDividendCalculationsAction

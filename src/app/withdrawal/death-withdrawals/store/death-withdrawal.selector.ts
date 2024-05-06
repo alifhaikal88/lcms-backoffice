@@ -3,7 +3,6 @@ import {selectWithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 
 export const selectDeathWithdrawalState = createSelector(selectWithdrawalModuleState, state => state.deathWithdrawalState);
 export const selectDeathWithdrawalResult = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalResult);
-export const selectDeathWithdrawalCount = createSelector(selectDeathWithdrawalResult, state => state.totalSize);
 export const selectDeathWithdrawal = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawal);
 export const selectDeathWithdrawalTaskCount = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalTaskCount);
 export const selectDeathWithdrawalAssignedTaskResult = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalTaskResult);
@@ -14,4 +13,3 @@ export const selectDeathWithdrawalDocuments = createSelector(selectDeathWithdraw
 export const selectDeathWithdrawalDocumentChecklists = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalDocumentChecklists);
 export const selectDeathWithdrawalTransactions = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalTransactions);
 export const selectDeathWithdrawalBeneficiaries = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalBeneficiaries);
-export const selectDeathWithdrawalBudget = createSelector(selectDeathWithdrawalState, state => state.deathWithdrawalBudget);

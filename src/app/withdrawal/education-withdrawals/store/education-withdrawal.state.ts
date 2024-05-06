@@ -10,7 +10,6 @@ import {
     initEducationWithdrawalTaskResult,
     initEducationWithdrawalTaskSummary
 } from '@app/shared/models/education-withdrawal.model';
-import {initWithdrawalBudget, WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {initWithdrawalDocuments, WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {initWithdrawalTransactions, WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {
@@ -29,7 +28,6 @@ export interface EducationWithdrawalState {
     educationWithdrawalDocuments: WithdrawalDocument[];
     educationWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     educationWithdrawalTransactions: WithdrawalTransaction[];
-    educationWithdrawalBudget: WithdrawalBudget;
 }
 
 export const initState: EducationWithdrawalState = {
@@ -42,5 +40,4 @@ export const initState: EducationWithdrawalState = {
     educationWithdrawalDocuments: initWithdrawalDocuments,
     educationWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     educationWithdrawalTransactions: initWithdrawalTransactions,
-    educationWithdrawalBudget: initWithdrawalBudget,
 };

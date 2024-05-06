@@ -1,13 +1,12 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initEducationWithdrawalTaskSummary,} from '@app/shared/models/education-withdrawal.model';
 import {
-    countEducationWithdrawalTaskSuccessAction, findArchivedEducationWithdrawalsSuccessAction,
+    countEducationWithdrawalTaskSuccessAction,
+    findArchivedEducationWithdrawalsSuccessAction,
     findAssignedEducationWithdrawalsSuccessAction,
     findEducationWithdrawalByReferenceNoSuccessAction,
     findEducationWithdrawalTaskByTaskIdSuccessAction,
     findPagedEducationWithdrawalsSuccessAction,
     findPooledEducationWithdrawalsSuccessAction,
-    findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
@@ -53,9 +52,6 @@ const reducer = createReducer(
     }),
     on(findWithdrawalTransactionsSuccessAction, (state, {transactions}) => {
         return {...state, educationWithdrawalTransactions: transactions};
-    }),
-    on(findTodayWithdrawalBudgetSuccessAction, (state, result) => {
-        return {...state, educationWithdrawalBudget: result};
     }),
 );
 

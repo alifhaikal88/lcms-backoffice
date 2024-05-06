@@ -15,7 +15,8 @@ import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
 import {
     addPaymentTransactionAction,
     deletePaymentTransactionAction,
-    updatePartnerPaymentAction, updatePaymentTransactionAction
+    updatePartnerPaymentAction,
+    updatePaymentTransactionAction
 } from "@app/payment/partner-payments/store/partner-payment.action";
 import {selectPartnerPaymentTransactions} from "@app/payment/partner-payments/store/partner-payment.selector";
 

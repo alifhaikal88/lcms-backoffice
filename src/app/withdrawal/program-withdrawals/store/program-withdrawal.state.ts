@@ -10,7 +10,6 @@ import {
     ProgramWithdrawalTaskSummary,
     ProgramWithdrawalTaskSummaryResult
 } from '@app/shared/models/program-withdrawal.model';
-import {initWithdrawalBudget, WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {initWithdrawalDocuments, WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {initWithdrawalTransactions, WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {
@@ -29,7 +28,6 @@ export interface ProgramWithdrawalState {
     programWithdrawalDocuments: WithdrawalDocument[];
     programWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     programWithdrawalTransactions: WithdrawalTransaction[];
-    programWithdrawalBudget: WithdrawalBudget;
 }
 
 export const initState: ProgramWithdrawalState = {
@@ -42,5 +40,4 @@ export const initState: ProgramWithdrawalState = {
     programWithdrawalDocuments: initWithdrawalDocuments,
     programWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     programWithdrawalTransactions: initWithdrawalTransactions,
-    programWithdrawalBudget: initWithdrawalBudget,
 };

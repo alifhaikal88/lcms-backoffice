@@ -6,7 +6,6 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {VoluntaryWithdrawalPage} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal.page";
 import {
     completeVoluntaryWithdrawalTaskAction,
-    findTodayWithdrawalBudgetAction,
     findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
@@ -15,7 +14,6 @@ import {
 } from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action";
 import {
     selectVoluntaryWithdrawal,
-    selectVoluntaryWithdrawalBudget,
 } from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
@@ -28,12 +26,10 @@ export class VoluntaryWithdrawalDraftPage extends VoluntaryWithdrawalPage implem
 
     override ngOnInit() {
         this.voluntaryWithdrawal$ = this.store.pipe(select(selectVoluntaryWithdrawal));
-        this.voluntaryWithdrawalBudget$ = this.store.pipe(select(selectVoluntaryWithdrawalBudget));
         this.voluntaryWithdrawal$.pipe(untilDestroyed(this)).subscribe(withdrawal => {
             console.log(this.voluntaryWithdrawal);
             this.voluntaryWithdrawal = withdrawal;
             if (this.voluntaryWithdrawal && this.voluntaryWithdrawal.referenceNo) {
-                this.store.dispatch(findTodayWithdrawalBudgetAction());
                 this.store.dispatch(findWithdrawalDocumentsAction(this.voluntaryWithdrawal));
                 this.store.dispatch(findWithdrawalDocumentChecklistsAction(this.voluntaryWithdrawal));
                 this.store.dispatch(findWithdrawalTransactionsAction(this.voluntaryWithdrawal));

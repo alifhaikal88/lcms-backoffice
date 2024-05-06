@@ -12,4 +12,3 @@ export const selectEducationWithdrawalRecordResult = createSelector(selectEducat
 export const selectEducationWithdrawalDocuments = createSelector(selectEducationWithdrawalState, state => state.educationWithdrawalDocuments);
 export const selectEducationWithdrawalDocumentChecklists = createSelector(selectEducationWithdrawalState, state => state.educationWithdrawalDocumentChecklists);
 export const selectEducationWithdrawalTransactions = createSelector(selectEducationWithdrawalState, state => state.educationWithdrawalTransactions);
-export const selectEducationWithdrawalBudget = createSelector(selectEducationWithdrawalState, state => state.educationWithdrawalBudget);

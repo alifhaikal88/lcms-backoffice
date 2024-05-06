@@ -1,9 +1,9 @@
 import {
+    DashboardPage,
+    DashboardPageResult,
     initDashboardPage,
     initDashboardPageResult,
-    initDashboardPages,
-    DashboardPage,
-    DashboardPageResult
+    initDashboardPages
 } from '@app/shared/models/dashboard-page.model';
 
 export interface DashboardPageState {

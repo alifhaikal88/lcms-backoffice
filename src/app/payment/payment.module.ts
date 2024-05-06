@@ -92,6 +92,10 @@ import {
 } from "@app/payment/partner-payments/components/partner-payment-transaction-editor.dialog";
 import {PaymentTypePipe} from "@app/shared/pipes/payment-type.pipe";
 import {PaymentCategoryPipe} from "@app/shared/pipes/payment-category,pipe";
+import {PaymentBudgetEffects} from "@app/payment/payment-budgets/store/payment-budget.effect";
+import {PaymentBudgetEditorDialog} from "@app/payment/payment-budgets/components/payment-budget-editor.dialog";
+import {PaymentBudgetListPage} from "@app/payment/payment-budgets/pages/payment-budget-list.page";
+import {PaymentBudgetDetailPage} from "@app/payment/payment-budgets/pages/payment-budget-detail.page";
 
 @NgModule({
     imports: [
@@ -104,6 +108,7 @@ import {PaymentCategoryPipe} from "@app/shared/pipes/payment-category,pipe";
             PartnerEffects,
             PartnerPaymentEffects,
             ReferralPaymentEffects,
+            PaymentBudgetEffects,
             VoucherEffects,
             DisbursementEffects,
         ]),
@@ -115,6 +120,11 @@ import {PaymentCategoryPipe} from "@app/shared/pipes/payment-category,pipe";
         PartnerLookup,
         // payment
         PaymentTypeSelect,
+        // payment budget
+        // Payment budgets
+        PaymentBudgetEditorDialog,
+        PaymentBudgetListPage,
+        PaymentBudgetDetailPage,
         // partner payment
         PartnerPaymentTransactionEditorDialog,
         PartnerPaymentEditorDialog,

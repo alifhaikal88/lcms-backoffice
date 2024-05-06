@@ -9,9 +9,7 @@ import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {HajjWithdrawalState} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.state";
 import {selectHajjWithdrawalRecordResult} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
-import {
-    findArchivedHajjWithdrawalsAction,
-} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
+import {findArchivedHajjWithdrawalsAction,} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()

@@ -3,9 +3,13 @@ import {MenuItem} from 'primeng/api';
 import {NavigationEnd, Router} from '@angular/router';
 import {filter, interval, Observable, startWith, Subscription} from 'rxjs';
 import {select, Store} from "@ngrx/store";
-import {selectContributionVerificationTaskCount} from "@app/deposit/contribution-verifications/store/contribution-verification.selector";
+import {
+    selectContributionVerificationTaskCount
+} from "@app/deposit/contribution-verifications/store/contribution-verification.selector";
 import {TaskCount} from "@app/shared/models/task-count.model";
-import {countContributionVerificationTaskAction} from "@app/deposit/contribution-verifications/store/contribution-verification.action";
+import {
+    countContributionVerificationTaskAction
+} from "@app/deposit/contribution-verifications/store/contribution-verification.action";
 
 @Component({
     selector: 'lcms-contribution-verification-sidebar',

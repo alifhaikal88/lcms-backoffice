@@ -1,5 +1,3 @@
-import {UnitCode} from "@app/shared/models/unit-code.model";
-
 export interface TaskCount {
     assigned: number;
     pooled: number;

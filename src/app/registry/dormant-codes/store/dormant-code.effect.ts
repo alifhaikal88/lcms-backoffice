@@ -6,12 +6,12 @@ import {of} from 'rxjs';
 import {toastErrorAction, toastSuccessAction} from '@app/shared/store/toast.action';
 import {RegistryService} from '@app/services/registry.service';
 import {
-    findPagedDormantCodesAction,
-    findPagedDormantCodesErrorAction,
-    findPagedDormantCodesSuccessAction,
     findDormantCodeByCodeAction,
     findDormantCodeByCodeErrorAction,
     findDormantCodeByCodeSuccessAction,
+    findPagedDormantCodesAction,
+    findPagedDormantCodesErrorAction,
+    findPagedDormantCodesSuccessAction,
     lookupDormantCodesAction,
     lookupDormantCodesErrorAction,
     lookupDormantCodesSuccessAction,

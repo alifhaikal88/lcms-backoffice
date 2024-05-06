@@ -6,7 +6,6 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {EosWithdrawalPage} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal.page";
 import {
     completeEosWithdrawalTaskAction,
-    findTodayWithdrawalBudgetAction,
     findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
@@ -15,7 +14,6 @@ import {
 } from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
 import {
     selectEosWithdrawal,
-    selectEosWithdrawalBudget,
 } from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
@@ -28,12 +26,10 @@ export class EosWithdrawalDraftPage extends EosWithdrawalPage implements OnInit,
 
     override ngOnInit() {
         this.eosWithdrawal$ = this.store.pipe(select(selectEosWithdrawal));
-        this.eosWithdrawalBudget$ = this.store.pipe(select(selectEosWithdrawalBudget));
         this.eosWithdrawal$.pipe(untilDestroyed(this)).subscribe(withdrawal => {
             console.log(this.eosWithdrawal);
             this.eosWithdrawal = withdrawal;
             if (this.eosWithdrawal && this.eosWithdrawal.referenceNo) {
-                this.store.dispatch(findTodayWithdrawalBudgetAction());
                 this.store.dispatch(findWithdrawalDocumentsAction(this.eosWithdrawal));
                 this.store.dispatch(findWithdrawalDocumentChecklistsAction(this.eosWithdrawal));
                 this.store.dispatch(findWithdrawalTransactionsAction(this.eosWithdrawal));

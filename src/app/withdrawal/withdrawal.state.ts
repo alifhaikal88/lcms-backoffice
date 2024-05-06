@@ -7,8 +7,6 @@ import {ProgramState} from "@app/withdrawal/programs/store/program.state";
 import {programReducer} from "@app/withdrawal/programs/store/program.reducer";
 import {programWithdrawalReducer} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.reducer";
 import {ProgramWithdrawalState} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.state";
-import {WithdrawalBudgetState} from "@app/withdrawal/withdrawal-budgets/store/withdrawal-budget.state";
-import {withdrawalBudgetReducer} from "@app/withdrawal/withdrawal-budgets/store/withdrawal-budget.reducer";
 import {WithdrawalChecklistState} from "@app/withdrawal/withdrawal-checklists/store/withdrawal-checklist.state";
 import {withdrawalChecklistReducer} from "@app/withdrawal/withdrawal-checklists/store/withdrawal-checklist.reducer";
 import {HajjWithdrawalState} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.state";
@@ -73,7 +71,6 @@ export interface WithdrawalModuleState {
     universityCodeState: UniversityCodeState;
     withdrawalConfigurationState: WithdrawalConfigurationState;
     withdrawalEscalationConfigurationState: WithdrawalEscalationConfigurationState;
-    withdrawalBudgetState: WithdrawalBudgetState;
     withdrawalChecklistState: WithdrawalChecklistState;
     programState: ProgramState;
     withdrawalState: WithdrawalState;
@@ -99,7 +96,6 @@ export const reducers: ActionReducerMap<WithdrawalModuleState> = {
     universityCodeState: universityCodeReducer,
     withdrawalConfigurationState: withdrawalConfigurationReducer,
     withdrawalEscalationConfigurationState: withdrawalEscalationConfigurationReducer,
-    withdrawalBudgetState: withdrawalBudgetReducer,
     withdrawalChecklistState: withdrawalChecklistReducer,
     programState: programReducer,
     withdrawalState: withdrawalReducer,

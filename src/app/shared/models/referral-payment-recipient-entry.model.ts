@@ -1,7 +1,5 @@
 import {MetaObject} from 'src/app/shared/models/meta-object.model';
-import {
-    ContributorAccountAllocation,
-} from "@app/shared/models/contributor-account-allocation.enum";
+import {ContributorAccountAllocation,} from "@app/shared/models/contributor-account-allocation.enum";
 import {ContributionCode} from "@app/shared/models/contribution-code.model";
 import {BusinessMonth} from "@app/shared/models/business-month.model";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";

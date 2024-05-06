@@ -4,16 +4,14 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {FiftyWithdrawalTaskSummaryResult} from "@app/shared/models/fifty-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
+import {selectFiftyWithdrawalPooledTaskResult} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.selector";
 import {
-    selectFiftyWithdrawalPooledTaskResult
-} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.selector";
-import {
-    claimFiftyWithdrawalTaskAction, completeFiftyWithdrawalTaskAction,
+    claimFiftyWithdrawalTaskAction,
+    completeFiftyWithdrawalTaskAction,
     findPooledFiftyWithdrawalsAction
 } from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
 import {LIMIT} from "@app/app.constants";

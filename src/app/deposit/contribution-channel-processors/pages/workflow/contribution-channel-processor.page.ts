@@ -18,7 +18,8 @@ import {
 import {
     generateContributionChannelProcessorAction,
     processContributionChannelProcessorAction,
-    recalculateContributionChannelProcessorAction, scrubContributionChannelProcessorAction,
+    recalculateContributionChannelProcessorAction,
+    scrubContributionChannelProcessorAction,
     updateContributionChannelProcessorAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
 import {

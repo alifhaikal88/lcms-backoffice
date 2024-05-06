@@ -12,4 +12,3 @@ export const selectEosWithdrawalRecordResult = createSelector(selectEosWithdrawa
 export const selectEosWithdrawalDocuments = createSelector(selectEosWithdrawalState, state => state.eosWithdrawalDocuments);
 export const selectEosWithdrawalDocumentChecklists = createSelector(selectEosWithdrawalState, state => state.eosWithdrawalDocumentChecklists);
 export const selectEosWithdrawalTransactions = createSelector(selectEosWithdrawalState, state => state.eosWithdrawalTransactions);
-export const selectEosWithdrawalBudget = createSelector(selectEosWithdrawalState, state => state.eosWithdrawalBudget);

@@ -15,10 +15,7 @@ import {
     ReferralPaymentRecipient
 } from "@app/shared/models/referral-payment-recipient.model";
 import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
-import {
-    initPaymentTransactions,
-    PaymentTransaction
-} from "@app/shared/models/payment-transaction.model";
+import {initPaymentTransactions, PaymentTransaction} from "@app/shared/models/payment-transaction.model";
 import {initPaymentDocuments, PaymentDocument} from "@app/shared/models/payment-document.model";
 
 export interface ReferralPaymentState {

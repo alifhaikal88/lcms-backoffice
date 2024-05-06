@@ -3,16 +3,15 @@ import {ActivatedRoute} from '@angular/router';
 import {select, Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {
-    findUndisbursedAtm101WithdrawalsAction, findUndisbursedKwdsWithdrawalsAction,
+    findUndisbursedAtm101WithdrawalsAction,
+    findUndisbursedKwdsWithdrawalsAction,
     startPartnerPaymentTaskAction
 } from '@app/payment/partner-payments/store/partner-payment.action';
 import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Observable} from "rxjs";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
-import {
-    selectUndisbursedWithdrawals
-} from "@app/payment/partner-payments/store/partner-payment.selector";
+import {selectUndisbursedWithdrawals} from "@app/payment/partner-payments/store/partner-payment.selector";
 import {take} from "rxjs/operators";
 import {PaymentType} from "@app/shared/models/payment-type.enum";
 

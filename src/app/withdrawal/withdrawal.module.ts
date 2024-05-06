@@ -61,12 +61,6 @@ import {
 import {
     ProgramWithdrawalCheckPage
 } from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-check.page";
-import {WithdrawalBudgetEffects} from "@app/withdrawal/withdrawal-budgets/store/withdrawal-budget.effect";
-import {WithdrawalBudgetListPage} from "@app/withdrawal/withdrawal-budgets/pages/withdrawal-budget-list.page";
-import {WithdrawalBudgetDetailPage} from "@app/withdrawal/withdrawal-budgets/pages/withdrawal-budget-detail.page";
-import {
-    WithdrawalBudgetEditorDialog
-} from "@app/withdrawal/withdrawal-budgets/components/withdrawal-budget-editor.dialog";
 import {
     ProgramWithdrawalDocumentTable
 } from "@app/withdrawal/program-withdrawals/components/program-withdrawal-document.table";
@@ -516,12 +510,8 @@ import {
     DisabilityWithdrawalEditorDialog
 } from "@app/withdrawal/disability-withdrawals/components/disability-withdrawal-editor.dialog";
 import {HajjWithdrawalReportPage} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-report.page";
-import {
-    DischargeCodeEditorDialog
-} from "@app/withdrawal/discharge-codes/components/discharge-code-editor.dialog";
-import {
-    DischargeCodeListPage
-} from "@app/withdrawal/discharge-codes/pages/discharge-code-list.page";
+import {DischargeCodeEditorDialog} from "@app/withdrawal/discharge-codes/components/discharge-code-editor.dialog";
+import {DischargeCodeListPage} from "@app/withdrawal/discharge-codes/pages/discharge-code-list.page";
 import {DischargeCodeEffects} from "@app/withdrawal/discharge-codes/store/discharge-code.effect";
 import {
     DeathWithdrawalBeneficiaryEditorDialog
@@ -543,7 +533,6 @@ import {
             WithdrawalChecklistEffects,
             WithdrawalEscalationConfigurationEffects,
             ProgramEffects,
-            WithdrawalBudgetEffects,
             WithdrawalChecklistEffects,
             WithdrawalEffects,
             ProgramWithdrawalEffects,
@@ -570,10 +559,6 @@ import {
         // withdrawal checklist
         WithdrawalChecklistListPage,
         WithdrawalChecklistEditorDialog,
-        // withdrawal budgets
-        WithdrawalBudgetEditorDialog,
-        WithdrawalBudgetListPage,
-        WithdrawalBudgetDetailPage,
         // withdrawal escalation configuration
         WithdrawalEscalationConfigurationListPage,
         WithdrawalEscalationConfigurationEditorDialog,

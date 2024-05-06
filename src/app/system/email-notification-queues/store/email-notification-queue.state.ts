@@ -1,7 +1,9 @@
 import {
     EmailNotificationQueue,
     EmailNotificationQueueResult,
-    initEmailNotificationQueue, initEmailNotificationQueueResult, initEmailNotificationQueues
+    initEmailNotificationQueue,
+    initEmailNotificationQueueResult,
+    initEmailNotificationQueues
 } from "@app/shared/models/email-notification-queue.model";
 
 export interface EmailNotificationQueueState {

@@ -1,8 +1,9 @@
 import {
+    DischargeCode,
+    DischargeCodeResult,
     initDischargeCode,
     initDischargeCodeResult,
-    initDischargeCodes,
-    DischargeCode, DischargeCodeResult
+    initDischargeCodes
 } from '@app/shared/models/discharge-code.model';
 
 export interface DischargeCodeState {

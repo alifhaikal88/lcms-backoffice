@@ -1,5 +1,4 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initUserTransferApplicationTaskSummary,} from '@app/shared/models/user-transfer-application.model';
 import {
     countUserTransferApplicationTaskSuccessAction,
     findArchivedUserTransferApplicationsSuccessAction,
@@ -10,7 +9,10 @@ import {
     findUserTransferApplicationTaskByTaskIdSuccessAction,
     loadUserTransferApplicationAction,
 } from '@app/identity/user-transfer-applications/store/user-transfer-application.action';
-import {initState, UserTransferApplicationState} from '@app/identity/user-transfer-applications/store/user-transfer-application.state';
+import {
+    initState,
+    UserTransferApplicationState
+} from '@app/identity/user-transfer-applications/store/user-transfer-application.state';
 
 
 const reducer = createReducer(

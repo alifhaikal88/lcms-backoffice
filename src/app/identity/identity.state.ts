@@ -5,8 +5,12 @@ import {UserState} from '@app/identity/users/store/user.state';
 import {userReducer} from '@app/identity/users/store/user.reducer';
 import {staffReducer} from '@app/identity/staffs/store/staff.reducer';
 import {StaffState} from '@app/identity/staffs/store/staff.state';
-import {userOnboardingApplicationReducer} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.reducer";
-import {UserOnboardingApplicationState} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.state";
+import {
+    userOnboardingApplicationReducer
+} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.reducer";
+import {
+    UserOnboardingApplicationState
+} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.state";
 import {GroupState} from "@app/identity/groups/store/group.state";
 import {groupReducer} from "@app/identity/groups/store/group.reducer";
 import {

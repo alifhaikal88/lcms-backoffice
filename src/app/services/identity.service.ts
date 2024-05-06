@@ -31,14 +31,12 @@ import {TaskCount} from "@app/shared/models/task-count.model";
 import {
     UserTransferApplication,
     UserTransferApplicationRecordSummary,
-    UserTransferApplicationRecordSummaryResult, UserTransferApplicationResult,
+    UserTransferApplicationRecordSummaryResult,
+    UserTransferApplicationResult,
     UserTransferApplicationTaskSummary,
     UserTransferApplicationTaskSummaryResult
 } from "@app/shared/models/user-transfer-application.model";
 import {UserOnboardingApplicationTaskStarter} from "@app/shared/models/user-onboarding-application-task-starter.model";
-import {
-    UserTransferApplicationTaskPage
-} from "@app/identity/user-transfer-applications/pages/workflow/user-transfer-application-task.page";
 import {UserTransferApplicationTaskStarter} from "@app/shared/models/user-transfer-application-task-starter.model";
 
 @Injectable()

@@ -4,9 +4,13 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
-import {selectUserOnboardingApplicationTask} from '@app/identity/user-onboarding-applications/store/user-onboarding-application.selector';
+import {
+    selectUserOnboardingApplicationTask
+} from '@app/identity/user-onboarding-applications/store/user-onboarding-application.selector';
 import {UserOnboardingApplicationTaskSummary} from '@app/shared/models/user-onboarding-application.model';
-import {findUserOnboardingApplicationTaskByTaskIdAction} from '@app/identity/user-onboarding-applications/store/user-onboarding-application.action';
+import {
+    findUserOnboardingApplicationTaskByTaskIdAction
+} from '@app/identity/user-onboarding-applications/store/user-onboarding-application.action';
 
 @Component({
     selector: 'lcms-user-onboarding-application-task-detail-page',

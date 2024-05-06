@@ -208,6 +208,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         routerLink: ['/payment/referral-payments/inbox']
                     },
                     {
+                        label: 'Payment Budget',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/payment/payment-budgets']
+                    },
+                    {
                         label: 'Voucher',
                         icon: 'pi pi-fw pi-folder',
                         routerLink: ['/payment/vouchers']
@@ -246,11 +251,6 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                 label: 'Accounting',
                 icon: 'pi pi-fw pi-calculator',
                 items: [
-                    {
-                        label: 'Withdrawal Budget',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['/withdrawal/withdrawal-budgets']
-                    },
                     {
                         label: 'Withdrawal Configuration',
                         icon: 'pi pi-fw pi-list',

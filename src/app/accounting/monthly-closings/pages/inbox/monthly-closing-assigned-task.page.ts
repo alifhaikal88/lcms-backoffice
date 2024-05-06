@@ -5,18 +5,13 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
-import {
-    selectMonthlyClosingAssignedTaskResult,
-} from '../../store/monthly-closing.selector';
+import {selectMonthlyClosingAssignedTaskResult,} from '../../store/monthly-closing.selector';
 import {LIMIT} from '@app/app.constants';
 import {MonthlyClosingTaskSummaryResult} from '@app/shared/models/monthly-closing.model';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {AccountingModuleState} from '@app/accounting/accounting.state';
 import {AccountingService} from '@app/services/accounting.service';
-import {
-    countMonthlyClosingTaskAction,
-    findAssignedMonthlyClosingsAction
-} from '../../store/monthly-closing.action';
+import {countMonthlyClosingTaskAction, findAssignedMonthlyClosingsAction} from '../../store/monthly-closing.action';
 
 @UntilDestroy()
 @Component({

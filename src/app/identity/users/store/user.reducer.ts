@@ -3,7 +3,8 @@ import {initState, UserState} from '@app/identity/users/store/user.state';
 import {
     findPagedUsersSuccessAction,
     findUserByUsernameSuccessAction,
-    findUserFormByUsernameSuccessAction, lookupUsersAction, lookupUsersSuccessAction,
+    findUserFormByUsernameSuccessAction,
+    lookupUsersSuccessAction,
 } from '@app/identity/users/store/user.action';
 
 

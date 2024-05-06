@@ -2,8 +2,10 @@ import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {DividendCalculationPage} from '@app/dividend/dividend-calculations/pages/workflow/dividend-calculation.page';
 import {
     findDividendCalculationCandidateSummariesAction,
-    findDividendCalculationOptionsAction, findDividendCalculationPayoutSummariesAction,
-    runDividendCalculationOptionAction, selectDividendCalculationOptionAction
+    findDividendCalculationOptionsAction,
+    findDividendCalculationPayoutSummariesAction,
+    runDividendCalculationOptionAction,
+    selectDividendCalculationOptionAction
 } from '@app/dividend/dividend-calculations/store/dividend-calculation.action';
 import {ContextMenu} from 'primeng/contextmenu';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';

@@ -1,6 +1,7 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
-    countWithdrawalCancellationTaskSuccessAction, findArchivedWithdrawalCancellationsSuccessAction,
+    countWithdrawalCancellationTaskSuccessAction,
+    findArchivedWithdrawalCancellationsSuccessAction,
     findAssignedWithdrawalCancellationsSuccessAction,
     findPagedWithdrawalCancellationsSuccessAction,
     findPooledWithdrawalCancellationsSuccessAction,

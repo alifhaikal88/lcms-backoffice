@@ -1,5 +1,7 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
-import {UserOnboardingApplicationPage} from '@app/identity/user-onboarding-applications/pages/workflow/user-onboarding-application.page';
+import {
+    UserOnboardingApplicationPage
+} from '@app/identity/user-onboarding-applications/pages/workflow/user-onboarding-application.page';
 import {
     completeUserOnboardingApplicationTaskAction,
     removeUserOnboardingApplicationTaskAction
@@ -7,7 +9,9 @@ import {
 import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
-import {selectUserOnboardingApplication,} from '@app/identity/user-onboarding-applications/store/user-onboarding-application.selector';
+import {
+    selectUserOnboardingApplication,
+} from '@app/identity/user-onboarding-applications/store/user-onboarding-application.selector';
 import {untilDestroyed} from '@ngneat/until-destroy';
 
 @Component({

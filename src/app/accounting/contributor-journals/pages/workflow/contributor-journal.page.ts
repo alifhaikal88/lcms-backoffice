@@ -10,10 +10,13 @@ import {ContributorJournal, ContributorJournalTaskSummary} from '@app/shared/mod
 import {AccountingService} from '@app/services/accounting.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {
-    addContributorJournalEntryAction, addContributorJournalTransactionAction,
-    deleteContributorJournalEntryAction, deleteContributorJournalTransactionAction,
+    addContributorJournalEntryAction,
+    addContributorJournalTransactionAction,
+    deleteContributorJournalEntryAction,
+    deleteContributorJournalTransactionAction,
     updateContributorJournalAction,
-    updateContributorJournalEntryAction, updateContributorJournalTransactionAction
+    updateContributorJournalEntryAction,
+    updateContributorJournalTransactionAction
 } from '@app/accounting/contributor-journals/store/contributor-journal.action';
 import {ContributorJournalEntry} from '@app/shared/models/contributor-journal-entry.model';
 import {

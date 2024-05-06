@@ -4,14 +4,13 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {
-    selectWithdrawalCancellationPooledTaskResult
-} from '../../store/withdrawal-cancellation.selector';
+import {selectWithdrawalCancellationPooledTaskResult} from '../../store/withdrawal-cancellation.selector';
 import {LIMIT} from '@app/app.constants';
 import {WithdrawalCancellationTaskSummaryResult} from '@app/shared/models/withdrawal-cancellation.model';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {
-    claimWithdrawalCancellationTaskAction, completeWithdrawalCancellationTaskAction,
+    claimWithdrawalCancellationTaskAction,
+    completeWithdrawalCancellationTaskAction,
     findPooledWithdrawalCancellationsAction
 } from '@app/withdrawal/withdrawal-cancellations/store/withdrawal-cancellation.action';
 import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";

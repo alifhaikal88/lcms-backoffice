@@ -5,18 +5,13 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
-import {
-    selectPartnerPaymentAssignedTaskResult,
-} from '../../store/partner-payment.selector';
+import {selectPartnerPaymentAssignedTaskResult,} from '../../store/partner-payment.selector';
 import {LIMIT} from '@app/app.constants';
 import {PartnerPaymentTaskSummaryResult} from '@app/shared/models/partner-payment.model';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {PaymentModuleState} from '@app/payment/payment.state';
 import {PaymentService} from '@app/services/payment.service';
-import {
-    countPartnerPaymentTaskAction,
-    findAssignedPartnerPaymentsAction
-} from '../../store/partner-payment.action';
+import {countPartnerPaymentTaskAction, findAssignedPartnerPaymentsAction} from '../../store/partner-payment.action';
 
 @UntilDestroy()
 @Component({

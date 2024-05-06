@@ -5,9 +5,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
-import {
-    selectReferralPaymentPooledTaskResult
-} from '../../store/referral-payment.selector';
+import {selectReferralPaymentPooledTaskResult} from '../../store/referral-payment.selector';
 import {UntilDestroy} from "@ngneat/until-destroy";
 import {ReferralPaymentTaskSummaryResult} from "@app/shared/models/referral-payment.model";
 import {PaymentModuleState} from "@app/payment/payment.state";

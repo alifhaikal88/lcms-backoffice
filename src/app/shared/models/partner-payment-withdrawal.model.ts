@@ -1,5 +1,4 @@
 import {MetaObject} from "@app/shared/models/meta-object.model";
-import {AccountCode} from "@app/shared/models/account-code.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 
 export interface PartnerPaymentWithdrawal extends MetaObject {

@@ -5,7 +5,10 @@ import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
-import {ApplicationNotificationQueue, ApplicationNotificationQueueResult} from "@app/shared/models/application-notification-queue.model";
+import {
+    ApplicationNotificationQueue,
+    ApplicationNotificationQueueResult
+} from "@app/shared/models/application-notification-queue.model";
 import {
     findPagedApplicationNotificationQueuesAction,
     removeApplicationNotificationQueueAction,

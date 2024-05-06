@@ -3,9 +3,13 @@ import {MenuItem} from 'primeng/api';
 import {NavigationEnd, Router} from '@angular/router';
 import {filter, interval, Observable, startWith, Subscription} from 'rxjs';
 import {select, Store} from "@ngrx/store";
-import {selectDividendCalculationTaskCount} from "@app/dividend/dividend-calculations/store/dividend-calculation.selector";
+import {
+    selectDividendCalculationTaskCount
+} from "@app/dividend/dividend-calculations/store/dividend-calculation.selector";
 import {TaskCount} from "@app/shared/models/task-count.model";
-import {countDividendCalculationTaskAction} from "@app/dividend/dividend-calculations/store/dividend-calculation.action";
+import {
+    countDividendCalculationTaskAction
+} from "@app/dividend/dividend-calculations/store/dividend-calculation.action";
 
 @Component({
     selector: 'lcms-dividend-calculation-sidebar',

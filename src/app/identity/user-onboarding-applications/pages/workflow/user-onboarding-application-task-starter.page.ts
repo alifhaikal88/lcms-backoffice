@@ -3,9 +3,7 @@ import {ActivatedRoute} from '@angular/router';
 import {Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {
-    UserOnboardingApplicationTaskStarter
-} from "@app/shared/models/user-onboarding-application-task-starter.model";
+import {UserOnboardingApplicationTaskStarter} from "@app/shared/models/user-onboarding-application-task-starter.model";
 import {
     startUserOnboardingApplicationTaskAction
 } from "@app/identity/user-onboarding-applications/store/user-onboarding-application.action";

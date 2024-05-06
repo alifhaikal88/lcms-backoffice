@@ -14,9 +14,7 @@ import {
     countHajjWithdrawalTaskAction,
     findAssignedHajjWithdrawalsAction
 } from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
-import {
-    selectHajjWithdrawalAssignedTaskResult
-} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
+import {selectHajjWithdrawalAssignedTaskResult} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
 
 @UntilDestroy()
 @Component({

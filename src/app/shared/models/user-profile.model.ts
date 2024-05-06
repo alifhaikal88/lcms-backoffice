@@ -1,5 +1,3 @@
-import {UserDetail} from "@app/shared/models/user-detail.model";
-
 export interface UserProfile {
     colorScheme: string;
     menuMode: string;

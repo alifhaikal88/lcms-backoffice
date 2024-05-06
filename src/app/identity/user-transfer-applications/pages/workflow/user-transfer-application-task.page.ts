@@ -9,10 +9,14 @@ import {
     ViewContainerRef
 } from '@angular/core';
 import {FlowState} from '@app/shared/models/flow-state.enum';
-import {UserTransferApplicationDraftPage} from '@app/identity/user-transfer-applications/pages/workflow/user-transfer-application-draft.page';
+import {
+    UserTransferApplicationDraftPage
+} from '@app/identity/user-transfer-applications/pages/workflow/user-transfer-application-draft.page';
 import {Store} from '@ngrx/store';
 import {UserTransferApplicationTaskSummary} from '@app/shared/models/user-transfer-application.model';
-import {UserTransferApplicationState} from '@app/identity/user-transfer-applications/store/user-transfer-application.state';
+import {
+    UserTransferApplicationState
+} from '@app/identity/user-transfer-applications/store/user-transfer-application.state';
 import {
     loadUserTransferApplicationAction,
     resetUserTransferApplicationAction

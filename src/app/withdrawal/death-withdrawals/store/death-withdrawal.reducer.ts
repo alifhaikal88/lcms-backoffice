@@ -1,14 +1,13 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initDeathWithdrawalTaskSummary,} from '@app/shared/models/death-withdrawal.model';
 import {
-    countDeathWithdrawalTaskSuccessAction, findArchivedDeathWithdrawalsSuccessAction,
+    countDeathWithdrawalTaskSuccessAction,
+    findArchivedDeathWithdrawalsSuccessAction,
     findAssignedDeathWithdrawalsSuccessAction,
     findDeathWithdrawalBeneficiariesSuccessAction,
     findDeathWithdrawalByReferenceNoSuccessAction,
     findDeathWithdrawalTaskByTaskIdSuccessAction,
     findPagedDeathWithdrawalsSuccessAction,
     findPooledDeathWithdrawalsSuccessAction,
-    findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
@@ -54,9 +53,6 @@ const reducer = createReducer(
     }),
     on(findDeathWithdrawalBeneficiariesSuccessAction, (state, {beneficiaries}) => {
         return {...state, deathWithdrawalBeneficiaries: beneficiaries};
-    }),
-    on(findTodayWithdrawalBudgetSuccessAction, (state, result) => {
-        return {...state, deathWithdrawalBudget: result};
     }),
 );
 

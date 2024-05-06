@@ -4,9 +4,7 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {
-    selectContributorJournalAssignedTaskResult,
-} from '../../store/contributor-journal.selector';
+import {selectContributorJournalAssignedTaskResult,} from '../../store/contributor-journal.selector';
 import {LIMIT} from '@app/app.constants';
 import {ContributorJournalTaskSummaryResult} from '@app/shared/models/contributor-journal.model';
 import {UntilDestroy} from '@ngneat/until-destroy';

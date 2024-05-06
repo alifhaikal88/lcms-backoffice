@@ -1,5 +1,4 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initUserOnboardingApplicationTaskSummary,} from '@app/shared/models/user-onboarding-application.model';
 import {
     countUserOnboardingApplicationTaskSuccessAction,
     findArchivedUserOnboardingApplicationsSuccessAction,
@@ -10,7 +9,10 @@ import {
     findUserOnboardingApplicationTaskByTaskIdSuccessAction,
     loadUserOnboardingApplicationAction,
 } from '@app/identity/user-onboarding-applications/store/user-onboarding-application.action';
-import {initState, UserOnboardingApplicationState} from '@app/identity/user-onboarding-applications/store/user-onboarding-application.state';
+import {
+    initState,
+    UserOnboardingApplicationState
+} from '@app/identity/user-onboarding-applications/store/user-onboarding-application.state';
 
 
 const reducer = createReducer(

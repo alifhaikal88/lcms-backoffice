@@ -1,7 +1,8 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initYearlyClosingTaskSummary,} from '@app/shared/models/yearly-closing.model';
 import {
-    countYearlyClosingTaskSuccessAction, findArchivedYearlyClosingsSuccessAction,
+    countYearlyClosingTaskSuccessAction,
+    findArchivedYearlyClosingsSuccessAction,
     findAssignedYearlyClosingsSuccessAction,
     findPagedYearlyClosingsSuccessAction,
     findPooledYearlyClosingsSuccessAction,

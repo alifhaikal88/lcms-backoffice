@@ -16,7 +16,6 @@ import {ContributorJournalEntry} from '@app/shared/models/contributor-journal-en
 import {ContributorJournalTaskStarter} from "@app/shared/models/contributor-journal-task-starter.model";
 import {ContributorJournalTransaction} from "@app/shared/models/contributor-journal-transaction.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
-import {NAVIGATE_TO_USERS_LIST} from "@app/identity/staffs/store/staff.action";
 
 export const FIND_ASSIGNED_CONTRIBUTOR_JOURNALS = '[ContributorJournal] Find Assigned ContributorJournals';
 export const FIND_ASSIGNED_CONTRIBUTOR_JOURNALS_SUCCESS = '[ContributorJournal] Find Assigned ContributorJournals Success';

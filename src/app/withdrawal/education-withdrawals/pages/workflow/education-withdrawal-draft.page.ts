@@ -6,7 +6,6 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {EducationWithdrawalPage} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal.page";
 import {
     completeEducationWithdrawalTaskAction,
-    findTodayWithdrawalBudgetAction,
     findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
@@ -15,7 +14,6 @@ import {
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
 import {
     selectEducationWithdrawal,
-    selectEducationWithdrawalBudget,
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
@@ -28,12 +26,10 @@ export class EducationWithdrawalDraftPage extends EducationWithdrawalPage implem
 
     override ngOnInit() {
         this.educationWithdrawal$ = this.store.pipe(select(selectEducationWithdrawal));
-        this.educationWithdrawalBudget$ = this.store.pipe(select(selectEducationWithdrawalBudget));
         this.educationWithdrawal$.pipe(untilDestroyed(this)).subscribe(withdrawal => {
             console.log(this.educationWithdrawal);
             this.educationWithdrawal = withdrawal;
             if (this.educationWithdrawal && this.educationWithdrawal.referenceNo) {
-                this.store.dispatch(findTodayWithdrawalBudgetAction());
                 this.store.dispatch(findWithdrawalDocumentsAction(this.educationWithdrawal));
                 this.store.dispatch(findWithdrawalDocumentChecklistsAction(this.educationWithdrawal));
                 this.store.dispatch(findWithdrawalTransactionsAction(this.educationWithdrawal));

@@ -11,7 +11,6 @@ import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {updateVoluntaryWithdrawalAction} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action";
-import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
@@ -32,7 +31,6 @@ export class VoluntaryWithdrawalPage implements OnInit, OnDestroy, AfterViewInit
     totalAmount = 0;
     voluntaryWithdrawal$!: Observable<VoluntaryWithdrawal>;
     voluntaryWithdrawal: VoluntaryWithdrawal | null;
-    voluntaryWithdrawalBudget$: Observable<WithdrawalBudget>;
     voluntaryWithdrawalDocuments$: Observable<WithdrawalDocument[]>;
     voluntaryWithdrawalDocumentChecklists$: Observable<WithdrawalDocumentChecklist[]>;
     voluntaryWithdrawalTransactions$: Observable<WithdrawalTransaction[]>;

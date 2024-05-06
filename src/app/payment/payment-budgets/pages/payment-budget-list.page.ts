@@ -3,21 +3,21 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
-import {WithdrawalBudget} from '@app/shared/models/withdrawal-budget.model';
+import {PaymentBudget} from '@app/shared/models/payment-budget.model';
 import {
-    findWithdrawalBudgetsAction,
-    updateWithdrawalBudgetAction
-} from '@app/withdrawal/withdrawal-budgets/store/withdrawal-budget.action';
-import {selectWithdrawalBudgets} from '@app/withdrawal/withdrawal-budgets/store/withdrawal-budget.selector';
+    findPaymentBudgetsAction,
+    updatePaymentBudgetAction
+} from '@app/payment/payment-budgets/store/payment-budget.action';
+import {selectPaymentBudgets} from '@app/payment/payment-budgets/store/payment-budget.selector';
 import {FormBuilder, FormGroup} from "@angular/forms";
 
 @Component({
-    selector: 'lcms-withdrawal-budget-list-page',
-    templateUrl: './withdrawal-budget-list.page.html'
+    selector: 'lcms-payment-budget-list-page',
+    templateUrl: './payment-budget-list.page.html'
 })
-export class WithdrawalBudgetListPage implements OnInit {
-    withdrawalBudgets$: Observable<WithdrawalBudget[]>;
-    selected: WithdrawalBudget | null = null;
+export class PaymentBudgetListPage implements OnInit {
+    paymentBudgets$: Observable<PaymentBudget[]>;
+    selected: PaymentBudget | null = null;
     display: boolean = false;
     searchForm: FormGroup;
 
@@ -26,7 +26,7 @@ export class WithdrawalBudgetListPage implements OnInit {
         private fb: FormBuilder,
         private confirmationService: ConfirmationService,
         private router: Router) {
-        this.withdrawalBudgets$ = this.store.pipe(select(selectWithdrawalBudgets));
+        this.paymentBudgets$ = this.store.pipe(select(selectPaymentBudgets));
 
         this.searchForm = this.fb.group({
             filter: [''],
@@ -38,19 +38,19 @@ export class WithdrawalBudgetListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findWithdrawalBudgetsAction({
+        this.store.dispatch(findPaymentBudgetsAction({
             year: 2024
         }));
     }
 
     reset() {
-        this.store.dispatch(findWithdrawalBudgetsAction({
+        this.store.dispatch(findPaymentBudgetsAction({
             year: 2024
         }));
     }
 
-    loadWithdrawalBudgets($event: any) {
-        this.store.dispatch(findWithdrawalBudgetsAction({
+    loadPaymentBudgets($event: any) {
+        this.store.dispatch(findPaymentBudgetsAction({
             year: 2024
         }));
     }
@@ -68,23 +68,23 @@ export class WithdrawalBudgetListPage implements OnInit {
         this.show();
     }
 
-    update(withdrawalBudget: WithdrawalBudget) {
-        this.selected = withdrawalBudget;
+    update(paymentBudget: PaymentBudget) {
+        this.selected = paymentBudget;
         this.show();
     }
 
-    onUpdate(withdrawalBudget: WithdrawalBudget): void {
+    onUpdate(paymentBudget: PaymentBudget): void {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
             header: 'Update Business Year',
             accept: () => {
-                this.store.dispatch(updateWithdrawalBudgetAction(withdrawalBudget));
+                this.store.dispatch(updatePaymentBudgetAction(paymentBudget));
             }
         });
     }
 
-    view(withdrawalBudget: WithdrawalBudget) {
-        this.router.navigate(['/withdrawal/withdrawal-budgets', withdrawalBudget.uuid]);
+    view(paymentBudget: PaymentBudget) {
+        this.router.navigate(['/payment/payment-budgets', paymentBudget.uuid]);
     }
 
     onGlobalFilter(event: Event) {

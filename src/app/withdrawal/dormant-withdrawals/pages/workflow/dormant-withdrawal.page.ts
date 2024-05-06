@@ -11,7 +11,6 @@ import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {updateDormantWithdrawalAction} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
-import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
@@ -32,7 +31,6 @@ export class DormantWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     totalAmount = 0;
     dormantWithdrawal$!: Observable<DormantWithdrawal>;
     dormantWithdrawal: DormantWithdrawal | null;
-    dormantWithdrawalBudget$: Observable<WithdrawalBudget>;
     dormantWithdrawalDocuments$: Observable<WithdrawalDocument[]>;
     dormantWithdrawalDocumentChecklists$: Observable<WithdrawalDocumentChecklist[]>;
     dormantWithdrawalTransactions$: Observable<WithdrawalTransaction[]>;

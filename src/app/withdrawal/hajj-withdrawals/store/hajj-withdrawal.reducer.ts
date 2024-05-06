@@ -1,13 +1,12 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initHajjWithdrawalTaskSummary,} from '@app/shared/models/hajj-withdrawal.model';
 import {
-    countHajjWithdrawalTaskSuccessAction, findArchivedHajjWithdrawalsSuccessAction,
+    countHajjWithdrawalTaskSuccessAction,
+    findArchivedHajjWithdrawalsSuccessAction,
     findAssignedHajjWithdrawalsSuccessAction,
     findHajjWithdrawalByReferenceNoSuccessAction,
     findHajjWithdrawalTaskByTaskIdSuccessAction,
     findPagedHajjWithdrawalsSuccessAction,
     findPooledHajjWithdrawalsSuccessAction,
-    findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
@@ -50,9 +49,6 @@ const reducer = createReducer(
     }),
     on(findWithdrawalTransactionsSuccessAction, (state, {transactions}) => {
         return {...state, hajjWithdrawalTransactions: transactions};
-    }),
-    on(findTodayWithdrawalBudgetSuccessAction, (state, result) => {
-        return {...state, hajjWithdrawalBudget: result};
     }),
 );
 

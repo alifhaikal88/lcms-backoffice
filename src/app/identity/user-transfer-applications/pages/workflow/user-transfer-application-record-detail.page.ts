@@ -8,9 +8,13 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {UserTransferApplication} from "@app/shared/models/user-transfer-application.model";
 import {AppState} from "@app/core/core.state";
-import {selectUserTransferApplication} from "@app/identity/user-transfer-applications/store/user-transfer-application.selector";
+import {
+    selectUserTransferApplication
+} from "@app/identity/user-transfer-applications/store/user-transfer-application.selector";
 import {IdentityService} from "@app/services/identity.service";
-import {findUserTransferApplicationByReferenceNoAction} from "@app/identity/user-transfer-applications/store/user-transfer-application.action";
+import {
+    findUserTransferApplicationByReferenceNoAction
+} from "@app/identity/user-transfer-applications/store/user-transfer-application.action";
 
 @UntilDestroy()
 @Component({

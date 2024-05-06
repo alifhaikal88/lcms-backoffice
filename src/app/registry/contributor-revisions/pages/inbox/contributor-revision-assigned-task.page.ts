@@ -5,16 +5,14 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
-import {
-    selectContributorRevisionAssignedTaskResult,
-} from '../../store/contributor-revision.selector';
+import {selectContributorRevisionAssignedTaskResult,} from '../../store/contributor-revision.selector';
 import {LIMIT} from '@app/app.constants';
 import {ContributorRevisionTaskSummaryResult} from '@app/shared/models/contributor-revision.model';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {RegistryModuleState} from '@app/registry/registry.state';
 import {RegistryService} from '@app/services/registry.service';
 import {
-     countContributorRevisionTaskAction,
+    countContributorRevisionTaskAction,
     findAssignedContributorRevisionsAction
 } from '../../store/contributor-revision.action';
 

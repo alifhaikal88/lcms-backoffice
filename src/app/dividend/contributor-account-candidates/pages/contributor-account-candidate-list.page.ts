@@ -3,7 +3,7 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
-import {ContributorAccount, ContributorAccountResult} from '@app/shared/models/contributor-account.model';
+import {ContributorAccount} from '@app/shared/models/contributor-account.model';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {

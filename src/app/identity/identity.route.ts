@@ -31,15 +31,6 @@ import {
     UserTransferApplicationArchivedRecordPage
 } from "@app/identity/user-transfer-applications/pages/inbox/user-transfer-application-archived-record.page";
 import {
-    DividendCalculationWorkflowPage
-} from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-workflow.page";
-import {
-    DividendCalculationTaskStarterPage
-} from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-task-starter.page";
-import {
-    DividendCalculationTaskDetailPage
-} from "@app/dividend/dividend-calculations/pages/workflow/dividend-calculation-task-detail.page";
-import {
     UserOnboardingApplicationWorkflowPage
 } from "@app/identity/user-onboarding-applications/pages/workflow/user-onboarding-application-workflow.page";
 import {

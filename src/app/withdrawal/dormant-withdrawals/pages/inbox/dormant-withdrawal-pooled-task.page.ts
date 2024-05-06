@@ -12,7 +12,8 @@ import {
     selectDormantWithdrawalPooledTaskResult
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.selector";
 import {
-    claimDormantWithdrawalTaskAction, completeDormantWithdrawalTaskAction,
+    claimDormantWithdrawalTaskAction,
+    completeDormantWithdrawalTaskAction,
     findPooledDormantWithdrawalsAction
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
 import {LIMIT} from "@app/app.constants";

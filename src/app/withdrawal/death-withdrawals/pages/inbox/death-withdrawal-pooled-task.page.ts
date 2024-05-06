@@ -8,11 +8,10 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {DeathWithdrawalTaskSummaryResult} from "@app/shared/models/death-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
+import {selectDeathWithdrawalPooledTaskResult} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
 import {
-    selectDeathWithdrawalPooledTaskResult
-} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
-import {
-    claimDeathWithdrawalTaskAction, completeDeathWithdrawalTaskAction,
+    claimDeathWithdrawalTaskAction,
+    completeDeathWithdrawalTaskAction,
     findPooledDeathWithdrawalsAction
 } from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
 import {LIMIT} from "@app/app.constants";

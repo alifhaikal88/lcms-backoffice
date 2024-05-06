@@ -9,16 +9,18 @@ import {
     selectContributions,
     selectContributor,
     selectContributorAccounts,
-    selectContributorAudits, selectContributorBeneficiaries,
+    selectContributorAudits,
+    selectContributorBeneficiaries,
 } from '@app/registry/contributors/store/contributor.selector';
 import {
     findContributionsAction,
     findContributorAccountsAction,
-    findContributorAuditsAction, findContributorBeneficiariesAction,
+    findContributorAuditsAction,
+    findContributorBeneficiariesAction,
     findContributorByUuidAction,
     updateContributorAction
 } from '@app/registry/contributors/store/contributor.action';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {FormBuilder, FormGroup} from '@angular/forms';
 import {filter} from 'rxjs/operators';
 import {ContextMenu} from 'primeng/contextmenu';
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";

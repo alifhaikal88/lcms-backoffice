@@ -3,7 +3,6 @@ import {selectWithdrawalModuleState} from '@app/withdrawal/withdrawal.state';
 
 export const selectHajjWithdrawalState = createSelector(selectWithdrawalModuleState, state => state.hajjWithdrawalState);
 export const selectHajjWithdrawalResult = createSelector(selectHajjWithdrawalState, state => state.hajjWithdrawalResult);
-export const selectHajjWithdrawalCount = createSelector(selectHajjWithdrawalResult, state => state.totalSize);
 export const selectHajjWithdrawal = createSelector(selectHajjWithdrawalState, state => state.hajjWithdrawal);
 export const selectHajjWithdrawalTaskCount = createSelector(selectHajjWithdrawalState, state => state.hajjWithdrawalTaskCount);
 export const selectHajjWithdrawalAssignedTaskResult = createSelector(selectHajjWithdrawalState, state => state.hajjWithdrawalTaskResult);
@@ -13,4 +12,3 @@ export const selectHajjWithdrawalRecordResult = createSelector(selectHajjWithdra
 export const selectHajjWithdrawalDocuments = createSelector(selectHajjWithdrawalState, state => state.hajjWithdrawalDocuments);
 export const selectHajjWithdrawalDocumentChecklists = createSelector(selectHajjWithdrawalState, state => state.hajjWithdrawalDocumentChecklists);
 export const selectHajjWithdrawalTransactions = createSelector(selectHajjWithdrawalState, state => state.hajjWithdrawalTransactions);
-export const selectHajjWithdrawalBudget = createSelector(selectHajjWithdrawalState, state => state.hajjWithdrawalBudget);

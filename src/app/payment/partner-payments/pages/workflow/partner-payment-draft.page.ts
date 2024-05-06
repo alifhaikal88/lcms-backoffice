@@ -2,7 +2,8 @@ import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {PartnerPaymentPage} from '@app/payment/partner-payments/pages/workflow/partner-payment.page';
 import {
     completePartnerPaymentTaskAction,
-    findPartnerPaymentWithdrawalsAction, findPaymentTransactionsAction,
+    findPartnerPaymentWithdrawalsAction,
+    findPaymentTransactionsAction,
     removePartnerPaymentTaskAction
 } from '@app/payment/partner-payments/store/partner-payment.action';
 import {TaskRemover} from '@app/shared/models/task-remover.model';
@@ -10,7 +11,8 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {
     selectPartnerPayment,
-    selectPartnerPaymentTransactions, selectPartnerPaymentWithdrawals,
+    selectPartnerPaymentTransactions,
+    selectPartnerPaymentWithdrawals,
 } from '@app/payment/partner-payments/store/partner-payment.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 

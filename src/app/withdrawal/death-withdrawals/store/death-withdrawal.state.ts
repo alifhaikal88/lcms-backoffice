@@ -10,7 +10,6 @@ import {
     initDeathWithdrawalTaskResult,
     initDeathWithdrawalTaskSummary
 } from '@app/shared/models/death-withdrawal.model';
-import {initWithdrawalBudget, WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {initWithdrawalDocuments, WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {initWithdrawalTransactions, WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {
@@ -34,7 +33,6 @@ export interface DeathWithdrawalState {
     deathWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     deathWithdrawalTransactions: WithdrawalTransaction[];
     deathWithdrawalBeneficiaries: DeathWithdrawalBeneficiary[];
-    deathWithdrawalBudget: WithdrawalBudget;
 }
 
 export const initState: DeathWithdrawalState = {
@@ -48,5 +46,4 @@ export const initState: DeathWithdrawalState = {
     deathWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     deathWithdrawalTransactions: initWithdrawalTransactions,
     deathWithdrawalBeneficiaries: initDeathWithdrawalBeneficiaries,
-    deathWithdrawalBudget: initWithdrawalBudget,
 };

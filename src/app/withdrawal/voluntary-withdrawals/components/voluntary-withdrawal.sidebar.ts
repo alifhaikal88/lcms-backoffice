@@ -3,9 +3,13 @@ import {MenuItem} from 'primeng/api';
 import {NavigationEnd, Router} from '@angular/router';
 import {filter, interval, Observable, startWith, Subscription} from 'rxjs';
 import {select, Store} from "@ngrx/store";
-import {selectVoluntaryWithdrawalTaskCount} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.selector";
+import {
+    selectVoluntaryWithdrawalTaskCount
+} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.selector";
 import {TaskCount} from "@app/shared/models/task-count.model";
-import {countVoluntaryWithdrawalTaskAction} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action";
+import {
+    countVoluntaryWithdrawalTaskAction
+} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action";
 
 @Component({
     selector: 'lcms-voluntary-withdrawal-sidebar',

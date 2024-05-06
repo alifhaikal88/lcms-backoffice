@@ -4,10 +4,7 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
-import {
-    selectWithdrawalCancellationAssignedTaskResult,
-} from '../../store/withdrawal-cancellation.selector';
+import {selectWithdrawalCancellationAssignedTaskResult,} from '../../store/withdrawal-cancellation.selector';
 import {LIMIT} from '@app/app.constants';
 import {WithdrawalCancellationTaskSummaryResult} from '@app/shared/models/withdrawal-cancellation.model';
 import {UntilDestroy} from '@ngneat/until-destroy';

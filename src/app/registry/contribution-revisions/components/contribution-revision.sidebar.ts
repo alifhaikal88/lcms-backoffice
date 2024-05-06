@@ -3,9 +3,13 @@ import {MenuItem} from 'primeng/api';
 import {NavigationEnd, Router} from '@angular/router';
 import {filter, interval, Observable, startWith, Subscription} from 'rxjs';
 import {select, Store} from "@ngrx/store";
-import {selectContributionRevisionTaskCount} from "@app/registry/contribution-revisions/store/contribution-revision.selector";
+import {
+    selectContributionRevisionTaskCount
+} from "@app/registry/contribution-revisions/store/contribution-revision.selector";
 import {TaskCount} from "@app/shared/models/task-count.model";
-import {countContributionRevisionTaskAction} from "@app/registry/contribution-revisions/store/contribution-revision.action";
+import {
+    countContributionRevisionTaskAction
+} from "@app/registry/contribution-revisions/store/contribution-revision.action";
 
 @Component({
     selector: 'lcms-contribution-revision-sidebar',

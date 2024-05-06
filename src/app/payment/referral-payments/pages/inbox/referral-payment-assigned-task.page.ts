@@ -5,18 +5,13 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
-import {
-    selectReferralPaymentAssignedTaskResult,
-} from '../../store/referral-payment.selector';
+import {selectReferralPaymentAssignedTaskResult,} from '../../store/referral-payment.selector';
 import {LIMIT} from '@app/app.constants';
 import {ReferralPaymentTaskSummaryResult} from '@app/shared/models/referral-payment.model';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {PaymentModuleState} from '@app/payment/payment.state';
 import {PaymentService} from '@app/services/payment.service';
-import {
-    countReferralPaymentTaskAction,
-    findAssignedReferralPaymentsAction
-} from '../../store/referral-payment.action';
+import {countReferralPaymentTaskAction, findAssignedReferralPaymentsAction} from '../../store/referral-payment.action';
 
 @UntilDestroy()
 @Component({

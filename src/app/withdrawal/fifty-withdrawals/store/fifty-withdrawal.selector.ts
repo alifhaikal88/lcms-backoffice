@@ -12,4 +12,3 @@ export const selectFiftyWithdrawalRecordResult = createSelector(selectFiftyWithd
 export const selectFiftyWithdrawalDocuments = createSelector(selectFiftyWithdrawalState, state => state.fiftyWithdrawalDocuments);
 export const selectFiftyWithdrawalDocumentChecklists = createSelector(selectFiftyWithdrawalState, state => state.fiftyWithdrawalDocumentChecklists);
 export const selectFiftyWithdrawalTransactions = createSelector(selectFiftyWithdrawalState, state => state.fiftyWithdrawalTransactions);
-export const selectFiftyWithdrawalBudget = createSelector(selectFiftyWithdrawalState, state => state.fiftyWithdrawalBudget);

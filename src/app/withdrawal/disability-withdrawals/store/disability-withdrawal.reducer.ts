@@ -1,5 +1,4 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initDisabilityWithdrawalTaskSummary,} from '@app/shared/models/disability-withdrawal.model';
 import {
     countDisabilityWithdrawalTaskSuccessAction,
     findArchivedDisabilityWithdrawalsSuccessAction,
@@ -8,7 +7,6 @@ import {
     findDisabilityWithdrawalTaskByTaskIdSuccessAction,
     findPagedDisabilityWithdrawalsSuccessAction,
     findPooledDisabilityWithdrawalsSuccessAction,
-    findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
@@ -54,9 +52,6 @@ const reducer = createReducer(
     }),
     on(findWithdrawalTransactionsSuccessAction, (state, {transactions}) => {
         return {...state, disabilityWithdrawalTransactions: transactions};
-    }),
-    on(findTodayWithdrawalBudgetSuccessAction, (state, result) => {
-        return {...state, disabilityWithdrawalBudget: result};
     }),
 );
 

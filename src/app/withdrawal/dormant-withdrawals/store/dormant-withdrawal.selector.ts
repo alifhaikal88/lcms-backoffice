@@ -12,4 +12,3 @@ export const selectDormantWithdrawalRecordResult = createSelector(selectDormantW
 export const selectDormantWithdrawalDocuments = createSelector(selectDormantWithdrawalState, state => state.dormantWithdrawalDocuments);
 export const selectDormantWithdrawalDocumentChecklists = createSelector(selectDormantWithdrawalState, state => state.dormantWithdrawalDocumentChecklists);
 export const selectDormantWithdrawalTransactions = createSelector(selectDormantWithdrawalState, state => state.dormantWithdrawalTransactions);
-export const selectDormantWithdrawalBudget = createSelector(selectDormantWithdrawalState, state => state.dormantWithdrawalBudget);

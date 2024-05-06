@@ -8,9 +8,13 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {UserOnboardingApplication} from "@app/shared/models/user-onboarding-application.model";
 import {AppState} from "@app/core/core.state";
-import {selectUserOnboardingApplication} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.selector";
+import {
+    selectUserOnboardingApplication
+} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.selector";
 import {IdentityService} from "@app/services/identity.service";
-import {findUserOnboardingApplicationByReferenceNoAction} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.action";
+import {
+    findUserOnboardingApplicationByReferenceNoAction
+} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.action";
 
 @UntilDestroy()
 @Component({

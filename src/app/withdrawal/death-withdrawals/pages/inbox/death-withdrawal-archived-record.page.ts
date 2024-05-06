@@ -9,9 +9,7 @@ import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {DeathWithdrawalState} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.state";
 import {selectDeathWithdrawalRecordResult} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
-import {
-    findArchivedDeathWithdrawalsAction,
-} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
+import {findArchivedDeathWithdrawalsAction,} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
 
 @UntilDestroy()
 @Component({

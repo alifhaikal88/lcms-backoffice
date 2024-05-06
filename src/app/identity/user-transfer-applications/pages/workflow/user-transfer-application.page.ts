@@ -6,10 +6,15 @@ import {AppState} from '@app/core/core.state';
 import {Store} from '@ngrx/store';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {Router} from '@angular/router';
-import {UserTransferApplication, UserTransferApplicationTaskSummary} from '@app/shared/models/user-transfer-application.model';
+import {
+    UserTransferApplication,
+    UserTransferApplicationTaskSummary
+} from '@app/shared/models/user-transfer-application.model';
 import {IdentityService} from '@app/services/identity.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
-import {updateUserTransferApplicationAction,} from '@app/identity/user-transfer-applications/store/user-transfer-application.action';
+import {
+    updateUserTransferApplicationAction,
+} from '@app/identity/user-transfer-applications/store/user-transfer-application.action';
 
 @UntilDestroy()
 @Component({

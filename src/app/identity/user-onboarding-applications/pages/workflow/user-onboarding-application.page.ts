@@ -6,10 +6,15 @@ import {AppState} from '@app/core/core.state';
 import {Store} from '@ngrx/store';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {Router} from '@angular/router';
-import {UserOnboardingApplication, UserOnboardingApplicationTaskSummary} from '@app/shared/models/user-onboarding-application.model';
+import {
+    UserOnboardingApplication,
+    UserOnboardingApplicationTaskSummary
+} from '@app/shared/models/user-onboarding-application.model';
 import {IdentityService} from '@app/services/identity.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
-import {updateUserOnboardingApplicationAction,} from '@app/identity/user-onboarding-applications/store/user-onboarding-application.action';
+import {
+    updateUserOnboardingApplicationAction,
+} from '@app/identity/user-onboarding-applications/store/user-onboarding-application.action';
 
 @UntilDestroy()
 @Component({

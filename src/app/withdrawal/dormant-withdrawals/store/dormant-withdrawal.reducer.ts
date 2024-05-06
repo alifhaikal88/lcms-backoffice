@@ -1,13 +1,12 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initDormantWithdrawalTaskSummary,} from '@app/shared/models/dormant-withdrawal.model';
 import {
-    countDormantWithdrawalTaskSuccessAction, findArchivedDormantWithdrawalsSuccessAction,
+    countDormantWithdrawalTaskSuccessAction,
+    findArchivedDormantWithdrawalsSuccessAction,
     findAssignedDormantWithdrawalsSuccessAction,
     findDormantWithdrawalByReferenceNoSuccessAction,
     findDormantWithdrawalTaskByTaskIdSuccessAction,
     findPagedDormantWithdrawalsSuccessAction,
     findPooledDormantWithdrawalsSuccessAction,
-    findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
@@ -50,9 +49,6 @@ const reducer = createReducer(
     }),
     on(findWithdrawalTransactionsSuccessAction, (state, {transactions}) => {
         return {...state, dormantWithdrawalTransactions: transactions};
-    }),
-    on(findTodayWithdrawalBudgetSuccessAction, (state, result) => {
-        return {...state, dormantWithdrawalBudget: result};
     }),
 );
 

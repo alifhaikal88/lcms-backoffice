@@ -1,9 +1,8 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {catchError, map, mergeMap, switchMap} from 'rxjs/operators';
+import {catchError, map, switchMap} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {of} from 'rxjs';
-import {toastErrorAction, toastSuccessAction} from '@app/shared/store/toast.action';
 import {SystemService} from '@app/services/system.service';
 import {
     findApplicationNotificationQueueByUuidAction,
@@ -14,7 +13,6 @@ import {
     findPagedApplicationNotificationQueuesSuccessAction,
 } from './application-notification-queue.action';
 import {Router} from "@angular/router";
-import {ApplicationNotificationQueue} from "@app/shared/models/application-notification-queue.model";
 
 @Injectable()
 export class ApplicationNotificationQueueEffects {

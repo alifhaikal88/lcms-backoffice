@@ -11,7 +11,6 @@ import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {updateEducationWithdrawalAction} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
-import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
@@ -32,7 +31,6 @@ export class EducationWithdrawalPage implements OnInit, OnDestroy, AfterViewInit
     totalAmount = 0;
     educationWithdrawal$!: Observable<EducationWithdrawal>;
     educationWithdrawal: EducationWithdrawal | null;
-    educationWithdrawalBudget$: Observable<WithdrawalBudget>;
     educationWithdrawalDocuments$: Observable<WithdrawalDocument[]>;
     educationWithdrawalDocumentChecklists$: Observable<WithdrawalDocumentChecklist[]>;
     educationWithdrawalTransactions$: Observable<WithdrawalTransaction[]>;

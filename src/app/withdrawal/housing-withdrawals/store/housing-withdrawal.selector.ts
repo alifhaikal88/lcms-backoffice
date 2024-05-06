@@ -12,4 +12,3 @@ export const selectHousingWithdrawalRecordResult = createSelector(selectHousingW
 export const selectHousingWithdrawalDocuments = createSelector(selectHousingWithdrawalState, state => state.housingWithdrawalDocuments);
 export const selectHousingWithdrawalDocumentChecklists = createSelector(selectHousingWithdrawalState, state => state.housingWithdrawalDocumentChecklists);
 export const selectHousingWithdrawalTransactions = createSelector(selectHousingWithdrawalState, state => state.housingWithdrawalTransactions);
-export const selectHousingWithdrawalBudget = createSelector(selectHousingWithdrawalState, state => state.housingWithdrawalBudget);

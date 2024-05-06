@@ -12,7 +12,8 @@ import {
     selectHousingWithdrawalPooledTaskResult
 } from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.selector";
 import {
-    claimHousingWithdrawalTaskAction, completeHousingWithdrawalTaskAction,
+    claimHousingWithdrawalTaskAction,
+    completeHousingWithdrawalTaskAction,
     findPooledHousingWithdrawalsAction
 } from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action";
 import {LIMIT} from "@app/app.constants";

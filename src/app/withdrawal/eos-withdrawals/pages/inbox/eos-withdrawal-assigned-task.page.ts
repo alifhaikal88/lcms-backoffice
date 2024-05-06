@@ -4,7 +4,6 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {LIMIT} from '@app/app.constants';
 import {EosWithdrawalTaskSummaryResult} from '@app/shared/models/eos-withdrawal.model';
 import {UntilDestroy} from '@ngneat/until-destroy';
@@ -14,9 +13,7 @@ import {
     completeEosWithdrawalTaskAction,
     findAssignedEosWithdrawalsAction
 } from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
-import {
-    selectEosWithdrawalAssignedTaskResult
-} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.selector";
+import {selectEosWithdrawalAssignedTaskResult} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.selector";
 
 @UntilDestroy()
 @Component({

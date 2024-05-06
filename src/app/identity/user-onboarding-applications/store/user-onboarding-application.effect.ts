@@ -5,7 +5,9 @@ import {Router} from '@angular/router';
 import {AppState} from '@app/core/core.state';
 import {IdentityService} from '@app/services/identity.service';
 import {UserOnboardingApplication} from '@app/shared/models/user-onboarding-application.model';
-import {selectUserOnboardingApplication} from '@app/identity/user-onboarding-applications/store/user-onboarding-application.selector';
+import {
+    selectUserOnboardingApplication
+} from '@app/identity/user-onboarding-applications/store/user-onboarding-application.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/store/toast.action';
@@ -13,7 +15,9 @@ import {
     claimUserOnboardingApplicationTaskAction,
     claimUserOnboardingApplicationTaskSuccessAction,
     completeUserOnboardingApplicationTaskAction,
-    completeUserOnboardingApplicationTaskSuccessAction, countUserOnboardingApplicationTaskAction, countUserOnboardingApplicationTaskSuccessAction,
+    completeUserOnboardingApplicationTaskSuccessAction,
+    countUserOnboardingApplicationTaskAction,
+    countUserOnboardingApplicationTaskSuccessAction,
     findArchivedUserOnboardingApplicationsAction,
     findArchivedUserOnboardingApplicationsSuccessAction,
     findAssignedUserOnboardingApplicationsAction,
@@ -35,7 +39,8 @@ import {
     removeUserOnboardingApplicationTaskSuccessAction,
     startUserOnboardingApplicationTaskAction,
     startUserOnboardingApplicationTaskSuccessAction,
-    updateUserOnboardingApplicationAction, updateUserOnboardingApplicationErrorAction,
+    updateUserOnboardingApplicationAction,
+    updateUserOnboardingApplicationErrorAction,
     updateUserOnboardingApplicationSuccessAction,
 } from '@app/identity/user-onboarding-applications/store/user-onboarding-application.action';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";

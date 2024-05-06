@@ -12,7 +12,8 @@ import {
     selectVoluntaryWithdrawalPooledTaskResult
 } from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.selector";
 import {
-    claimVoluntaryWithdrawalTaskAction, completeVoluntaryWithdrawalTaskAction,
+    claimVoluntaryWithdrawalTaskAction,
+    completeVoluntaryWithdrawalTaskAction,
     findPooledVoluntaryWithdrawalsAction
 } from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action";
 import {LIMIT} from "@app/app.constants";

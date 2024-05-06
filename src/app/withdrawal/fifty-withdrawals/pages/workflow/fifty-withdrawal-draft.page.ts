@@ -6,7 +6,6 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {FiftyWithdrawalPage} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal.page";
 import {
     completeFiftyWithdrawalTaskAction,
-    findTodayWithdrawalBudgetAction,
     findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
@@ -15,7 +14,6 @@ import {
 } from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
 import {
     selectFiftyWithdrawal,
-    selectFiftyWithdrawalBudget,
 } from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
@@ -28,12 +26,10 @@ export class FiftyWithdrawalDraftPage extends FiftyWithdrawalPage implements OnI
 
     override ngOnInit() {
         this.fiftyWithdrawal$ = this.store.pipe(select(selectFiftyWithdrawal));
-        this.fiftyWithdrawalBudget$ = this.store.pipe(select(selectFiftyWithdrawalBudget));
         this.fiftyWithdrawal$.pipe(untilDestroyed(this)).subscribe(withdrawal => {
             console.log(this.fiftyWithdrawal);
             this.fiftyWithdrawal = withdrawal;
             if (this.fiftyWithdrawal && this.fiftyWithdrawal.referenceNo) {
-                this.store.dispatch(findTodayWithdrawalBudgetAction());
                 this.store.dispatch(findWithdrawalDocumentsAction(this.fiftyWithdrawal));
                 this.store.dispatch(findWithdrawalDocumentChecklistsAction(this.fiftyWithdrawal));
                 this.store.dispatch(findWithdrawalTransactionsAction(this.fiftyWithdrawal));

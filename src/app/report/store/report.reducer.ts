@@ -1,8 +1,6 @@
-import {
-    downloadPdfReportAction, downloadPdfReportSuccessAction
-} from "@app/report/store/report.action";
-import {Action, createReducer, on} from "@ngrx/store";
-import {initState, ReportState} from "@app/report/store/report.state";
+import {downloadPdfReportAction, downloadPdfReportSuccessAction} from "@app/report/store/report.action";
+import {createReducer, on} from "@ngrx/store";
+import {initState} from "@app/report/store/report.state";
 
 const reducer = createReducer(
     initState,

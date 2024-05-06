@@ -7,9 +7,15 @@ import {Router} from '@angular/router';
 import {LIMIT} from "@app/app.constants";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {UserOnboardingApplicationRecordSummaryResult} from "@app/shared/models/user-onboarding-application.model";
-import {UserOnboardingApplicationState} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.state";
-import {selectUserOnboardingApplicationRecordResult} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.selector";
-import {findArchivedUserOnboardingApplicationsAction} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.action";
+import {
+    UserOnboardingApplicationState
+} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.state";
+import {
+    selectUserOnboardingApplicationRecordResult
+} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.selector";
+import {
+    findArchivedUserOnboardingApplicationsAction
+} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.action";
 
 @UntilDestroy()
 @Component({

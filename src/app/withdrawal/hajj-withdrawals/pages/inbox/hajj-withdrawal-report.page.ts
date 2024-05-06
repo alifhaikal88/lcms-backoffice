@@ -4,7 +4,6 @@ import {Store} from "@ngrx/store";
 import {PaymentModuleState} from "@app/payment/payment.state";
 import {ActivatedRoute, Router} from "@angular/router";
 import {ConfirmationService} from "primeng/api";
-import {PaymentService} from "@app/services/payment.service";
 import {ReportModel, ReportOutputTarget, ReportOutputType, ReportParamType} from "@app/shared/models/report.model";
 import {Observable} from "rxjs";
 import {IdentityService} from "@app/services/identity.service";

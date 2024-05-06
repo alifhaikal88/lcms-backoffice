@@ -13,7 +13,8 @@ import {
 } from "@app/shared/models/contributor.model";
 import {
     ContributionRevisionTracker,
-    initContributionRevisionTracker, initContributionRevisionTrackers
+    initContributionRevisionTracker,
+    initContributionRevisionTrackers
 } from "@app/shared/models/contribution-revision-tracker.model";
 
 export interface RegistryState {

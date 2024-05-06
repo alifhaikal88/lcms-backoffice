@@ -1,7 +1,5 @@
-import {AfterViewInit, Component, EventEmitter, forwardRef, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, forwardRef, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
-import {ContributionChannelCategoryPipe} from "@app/shared/pipes/contribution-channel-category.pipe";
-import {ContributionChannelCategory} from "@app/shared/models/contribution-channel-category.enum";
 import {DashboardPage} from "@app/shared/models/dashboard-page.model";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {select, Store} from "@ngrx/store";

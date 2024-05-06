@@ -15,7 +15,8 @@ import {
     completeHajjWithdrawalTaskAction,
     completeHajjWithdrawalTaskSuccessAction,
     countHajjWithdrawalTaskAction,
-    countHajjWithdrawalTaskSuccessAction, findArchivedHajjWithdrawalsAction,
+    countHajjWithdrawalTaskSuccessAction,
+    findArchivedHajjWithdrawalsAction,
     findArchivedHajjWithdrawalsSuccessAction,
     findAssignedHajjWithdrawalsAction,
     findAssignedHajjWithdrawalsSuccessAction,
@@ -30,8 +31,6 @@ import {
     findPagedHajjWithdrawalsSuccessAction,
     findPooledHajjWithdrawalsAction,
     findPooledHajjWithdrawalsSuccessAction,
-    findTodayWithdrawalBudgetAction,
-    findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsAction,
@@ -412,26 +411,6 @@ export class HajjWithdrawalEffects {
                 this.withdrawalService.findWithdrawalDocumentChecklists(withdrawal)
                     .pipe(
                         map(result => findWithdrawalDocumentChecklistsSuccessAction({checklists: result})),
-                        catchError(err => of(toastErrorAction({
-                            payload: {
-                                life: 5000,
-                                severity: 'error',
-                                summary: 'Fail',
-                                detail: err.error.message
-                            }
-                        })))
-                    )
-            )
-        ));
-
-    // budget
-    findWithdrawalBudgets$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findTodayWithdrawalBudgetAction),
-            switchMap(todayWithdrawal =>
-                this.withdrawalService.findTodayWithdrawalBudget()
-                    .pipe(
-                        map(result => findTodayWithdrawalBudgetSuccessAction(result)),
                         catchError(err => of(toastErrorAction({
                             payload: {
                                 life: 5000,

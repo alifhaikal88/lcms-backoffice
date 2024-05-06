@@ -4,7 +4,6 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {LIMIT} from '@app/app.constants';
 import {DormantWithdrawalTaskSummaryResult} from '@app/shared/models/dormant-withdrawal.model';
 import {UntilDestroy} from '@ngneat/until-destroy';

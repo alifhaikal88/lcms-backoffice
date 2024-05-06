@@ -31,8 +31,6 @@ import {
     findProgramWithdrawalRecordByRecordIdSuccessAction,
     findProgramWithdrawalTaskByTaskIdAction,
     findProgramWithdrawalTaskByTaskIdSuccessAction,
-    findTodayWithdrawalBudgetAction,
-    findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsAction,
@@ -425,25 +423,4 @@ export class ProgramWithdrawalEffects {
                     )
             )
         ));
-
-    // budget
-    findWithdrawalBudgets$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findTodayWithdrawalBudgetAction),
-            switchMap(todayWithdrawal =>
-                this.withdrawalService.findTodayWithdrawalBudget()
-                    .pipe(
-                        map(result => findTodayWithdrawalBudgetSuccessAction(result)),
-                        catchError(err => of(toastErrorAction({
-                            payload: {
-                                life: 5000,
-                                severity: 'error',
-                                summary: 'Fail',
-                                detail: err.error.message
-                            }
-                        })))
-                    )
-            )
-        ));
-
 }

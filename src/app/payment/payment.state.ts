@@ -11,6 +11,8 @@ import {partnerReducer} from "@app/payment/partners/store/partner.reducer";
 import {referralPaymentReducer} from "@app/payment/referral-payments/store/referral-payment.reducer";
 import {partnerPaymentReducer} from "@app/payment/partner-payments/store/partner-payment.reducer";
 import {PartnerPaymentState} from "@app/payment/partner-payments/store/partner-payment.state";
+import {PaymentBudgetState} from "@app/payment/payment-budgets/store/payment-budget.state";
+import {paymentBudgetReducer} from "@app/payment/payment-budgets/store/payment-budget.reducer";
 
 export const FEATURE_NAME = 'payment';
 export const selectPaymentModuleState = createFeatureSelector<PaymentModuleState>(
@@ -22,6 +24,7 @@ export interface PaymentModuleState {
     partnerPaymentState: PartnerPaymentState;
     referralPaymentState: ReferralPaymentState;
     disbursementState: DisbursementState;
+    paymentBudgetState: PaymentBudgetState
     voucherState: VoucherState;
 }
 
@@ -30,6 +33,7 @@ export const reducers: ActionReducerMap<PaymentModuleState> = {
     partnerPaymentState: partnerPaymentReducer,
     referralPaymentState: referralPaymentReducer,
     disbursementState: disbursementReducer,
+    paymentBudgetState: paymentBudgetReducer,
     voucherState: voucherReducer,
 };
 

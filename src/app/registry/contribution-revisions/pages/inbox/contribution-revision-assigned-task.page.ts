@@ -5,9 +5,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
-import {
-    selectContributionRevisionAssignedTaskResult,
-} from '../../store/contribution-revision.selector';
+import {selectContributionRevisionAssignedTaskResult,} from '../../store/contribution-revision.selector';
 import {LIMIT} from '@app/app.constants';
 import {ContributionRevisionTaskSummaryResult} from '@app/shared/models/contribution-revision.model';
 import {UntilDestroy} from '@ngneat/until-destroy';

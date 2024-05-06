@@ -3,9 +3,7 @@ import {ActivatedRoute} from '@angular/router';
 import {Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {
-    UserTransferApplicationTaskStarter
-} from "@app/shared/models/user-transfer-application-task-starter.model";
+import {UserTransferApplicationTaskStarter} from "@app/shared/models/user-transfer-application-task-starter.model";
 import {
     startUserTransferApplicationTaskAction
 } from "@app/identity/user-transfer-applications/store/user-transfer-application.action";

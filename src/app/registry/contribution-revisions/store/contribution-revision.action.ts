@@ -13,10 +13,6 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {ContributionRevisionTaskStarter} from "@app/shared/models/contribution-revision-task-starter.model";
-import {
-    COUNT_CONTRIBUTOR_REVISION_TASK, COUNT_CONTRIBUTOR_REVISION_TASK_ERROR,
-    COUNT_CONTRIBUTOR_REVISION_TASK_SUCCESS
-} from "@app/registry/contributor-revisions/store/contributor-revision.action";
 
 export const FIND_ASSIGNED_CONTRIBUTION_REVISIONS = '[ContributionRevision] Find Assigned ContributionRevisions';
 export const FIND_ASSIGNED_CONTRIBUTION_REVISIONS_SUCCESS = '[ContributionRevision] Find Assigned ContributionRevisions Success';

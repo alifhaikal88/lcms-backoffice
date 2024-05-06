@@ -3,9 +3,13 @@ import {MenuItem} from 'primeng/api';
 import {NavigationEnd, Router} from '@angular/router';
 import {filter, interval, Observable, startWith, Subscription} from 'rxjs';
 import {select, Store} from "@ngrx/store";
-import {selectUserOnboardingApplicationTaskCount} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.selector";
+import {
+    selectUserOnboardingApplicationTaskCount
+} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.selector";
 import {TaskCount} from "@app/shared/models/task-count.model";
-import {countUserOnboardingApplicationTaskAction} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.action";
+import {
+    countUserOnboardingApplicationTaskAction
+} from "@app/identity/user-onboarding-applications/store/user-onboarding-application.action";
 
 @Component({
     selector: 'lcms-user-onboarding-application-sidebar',

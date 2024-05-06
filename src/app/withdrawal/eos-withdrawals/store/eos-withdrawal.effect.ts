@@ -13,7 +13,9 @@ import {
     claimEosWithdrawalTaskAction,
     claimEosWithdrawalTaskSuccessAction,
     completeEosWithdrawalTaskAction,
-    completeEosWithdrawalTaskSuccessAction, findArchivedEosWithdrawalsAction, findArchivedEosWithdrawalsSuccessAction,
+    completeEosWithdrawalTaskSuccessAction,
+    findArchivedEosWithdrawalsAction,
+    findArchivedEosWithdrawalsSuccessAction,
     findAssignedEosWithdrawalsAction,
     findAssignedEosWithdrawalsSuccessAction,
     findEosWithdrawalByReferenceNoAction,
@@ -27,8 +29,6 @@ import {
     findPagedEosWithdrawalsSuccessAction,
     findPooledEosWithdrawalsAction,
     findPooledEosWithdrawalsSuccessAction,
-    findTodayWithdrawalBudgetAction,
-    findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsAction,
@@ -418,25 +418,4 @@ export class EosWithdrawalEffects {
                     )
             )
         ));
-
-    // budget
-    findWithdrawalBudgets$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findTodayWithdrawalBudgetAction),
-            switchMap(todayWithdrawal =>
-                this.withdrawalService.findTodayWithdrawalBudget()
-                    .pipe(
-                        map(result => findTodayWithdrawalBudgetSuccessAction(result)),
-                        catchError(err => of(toastErrorAction({
-                            payload: {
-                                life: 5000,
-                                severity: 'error',
-                                summary: 'Fail',
-                                detail: err.error.message
-                            }
-                        })))
-                    )
-            )
-        ));
-
 }

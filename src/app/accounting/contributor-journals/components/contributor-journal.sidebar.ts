@@ -3,7 +3,9 @@ import {MenuItem} from 'primeng/api';
 import {NavigationEnd, Router} from '@angular/router';
 import {filter, interval, Observable, startWith, Subscription} from 'rxjs';
 import {select, Store} from "@ngrx/store";
-import {selectContributorJournalTaskCount} from "@app/accounting/contributor-journals/store/contributor-journal.selector";
+import {
+    selectContributorJournalTaskCount
+} from "@app/accounting/contributor-journals/store/contributor-journal.selector";
 import {TaskCount} from "@app/shared/models/task-count.model";
 import {countContributorJournalTaskAction} from "@app/accounting/contributor-journals/store/contributor-journal.action";
 

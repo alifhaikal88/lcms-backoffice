@@ -1,7 +1,8 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initMonthlyClosingTaskSummary,} from '@app/shared/models/monthly-closing.model';
 import {
-    countMonthlyClosingTaskSuccessAction, findArchivedMonthlyClosingsSuccessAction,
+    countMonthlyClosingTaskSuccessAction,
+    findArchivedMonthlyClosingsSuccessAction,
     findAssignedMonthlyClosingsSuccessAction,
     findMonthlyClosingByReferenceNoSuccessAction,
     findMonthlyClosingTaskByTaskIdSuccessAction,

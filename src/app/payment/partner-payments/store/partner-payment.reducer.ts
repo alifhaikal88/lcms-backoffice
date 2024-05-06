@@ -1,12 +1,14 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initPartnerPaymentTaskSummary,} from '@app/shared/models/partner-payment.model';
 import {
-    countPartnerPaymentTaskAction, countPartnerPaymentTaskSuccessAction, findArchivedPartnerPaymentsSuccessAction,
+    countPartnerPaymentTaskSuccessAction,
+    findArchivedPartnerPaymentsSuccessAction,
     findAssignedPartnerPaymentsSuccessAction,
     findPagedPartnerPaymentsSuccessAction,
     findPartnerPaymentByReferenceNoSuccessAction,
     findPartnerPaymentTaskByTaskIdSuccessAction,
-    findPartnerPaymentWithdrawalsSuccessAction, findPaymentDocumentsSuccessAction, findPaymentTransactionsSuccessAction,
+    findPartnerPaymentWithdrawalsSuccessAction,
+    findPaymentDocumentsSuccessAction,
+    findPaymentTransactionsSuccessAction,
     findPooledPartnerPaymentsSuccessAction,
     findUndisbursedAtm101WithdrawalsSuccessAction,
     findUndisbursedKwdsWithdrawalsSuccessAction,

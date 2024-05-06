@@ -6,7 +6,6 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {HajjWithdrawalPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal.page";
 import {
     completeHajjWithdrawalTaskAction,
-    findTodayWithdrawalBudgetAction,
     findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
@@ -15,7 +14,6 @@ import {
 } from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 import {
     selectHajjWithdrawal,
-    selectHajjWithdrawalBudget,
 } from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
@@ -28,12 +26,10 @@ export class HajjWithdrawalDraftPage extends HajjWithdrawalPage implements OnIni
 
     override ngOnInit() {
         this.hajjWithdrawal$ = this.store.pipe(select(selectHajjWithdrawal));
-        this.hajjWithdrawalBudget$ = this.store.pipe(select(selectHajjWithdrawalBudget));
         this.hajjWithdrawal$.pipe(untilDestroyed(this)).subscribe(withdrawal => {
             console.log(this.hajjWithdrawal);
             this.hajjWithdrawal = withdrawal;
             if (this.hajjWithdrawal && this.hajjWithdrawal.referenceNo) {
-                this.store.dispatch(findTodayWithdrawalBudgetAction());
                 this.store.dispatch(findWithdrawalDocumentsAction(this.hajjWithdrawal));
                 this.store.dispatch(findWithdrawalDocumentChecklistsAction(this.hajjWithdrawal));
                 this.store.dispatch(findWithdrawalTransactionsAction(this.hajjWithdrawal));

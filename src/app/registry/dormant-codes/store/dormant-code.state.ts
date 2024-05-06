@@ -1,9 +1,9 @@
 import {
+    DormantCode,
+    DormantCodeResult,
     initDormantCode,
     initDormantCodeResult,
-    initDormantCodes,
-    DormantCode,
-    DormantCodeResult
+    initDormantCodes
 } from '@app/shared/models/dormant-code.model';
 
 export interface DormantCodeState {

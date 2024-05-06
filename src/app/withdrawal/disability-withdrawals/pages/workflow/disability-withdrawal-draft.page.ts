@@ -8,7 +8,6 @@ import {
 } from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal.page";
 import {
     completeDisabilityWithdrawalTaskAction,
-    findTodayWithdrawalBudgetAction,
     findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
@@ -17,7 +16,6 @@ import {
 } from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.action";
 import {
     selectDisabilityWithdrawal,
-    selectDisabilityWithdrawalBudget,
 } from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
@@ -30,12 +28,10 @@ export class DisabilityWithdrawalDraftPage extends DisabilityWithdrawalPage impl
 
     override ngOnInit() {
         this.disabilityWithdrawal$ = this.store.pipe(select(selectDisabilityWithdrawal));
-        this.disabilityWithdrawalBudget$ = this.store.pipe(select(selectDisabilityWithdrawalBudget));
         this.disabilityWithdrawal$.pipe(untilDestroyed(this)).subscribe(withdrawal => {
             console.log(this.disabilityWithdrawal);
             this.disabilityWithdrawal = withdrawal;
             if (this.disabilityWithdrawal && this.disabilityWithdrawal.referenceNo) {
-                this.store.dispatch(findTodayWithdrawalBudgetAction());
                 this.store.dispatch(findWithdrawalDocumentsAction(this.disabilityWithdrawal));
                 this.store.dispatch(findWithdrawalDocumentChecklistsAction(this.disabilityWithdrawal));
                 this.store.dispatch(findWithdrawalTransactionsAction(this.disabilityWithdrawal));

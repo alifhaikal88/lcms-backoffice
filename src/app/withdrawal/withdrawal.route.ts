@@ -25,8 +25,6 @@ import {
 import {
     ProgramWithdrawalTaskDetailPage
 } from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-task-detail.page";
-import {WithdrawalBudgetListPage} from "@app/withdrawal/withdrawal-budgets/pages/withdrawal-budget-list.page";
-import {WithdrawalBudgetDetailPage} from "@app/withdrawal/withdrawal-budgets/pages/withdrawal-budget-detail.page";
 import {WithdrawalChecklistListPage} from "@app/withdrawal/withdrawal-checklists/pages/withdrawal-checklist-list.page";
 import {
     EducationWithdrawalArchivedRecordPage
@@ -255,9 +253,7 @@ import {
     DisabilityWithdrawalTaskDetailPage
 } from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-task-detail.page";
 import {HajjWithdrawalReportPage} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-report.page";
-import {
-    DischargeCodeListPage
-} from "@app/withdrawal/discharge-codes/pages/discharge-code-list.page";
+import {DischargeCodeListPage} from "@app/withdrawal/discharge-codes/pages/discharge-code-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -305,16 +301,6 @@ import {
             path: 'withdrawal-checklists',
             data: {breadcrumb: 'Withdrawal Checklist'},
             component: WithdrawalChecklistListPage,
-        },
-        {
-            path: 'withdrawal-budgets',
-            data: {breadcrumb: 'Withdrawal Budgets'},
-            component: WithdrawalBudgetListPage,
-        },
-        {
-            path: 'withdrawal-budgets/:uuid',
-            data: {breadcrumb: 'Withdrawal Budget'},
-            component: WithdrawalBudgetDetailPage,
         },
         {
             path: 'program-withdrawals/inbox',

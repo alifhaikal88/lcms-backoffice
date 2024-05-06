@@ -6,7 +6,6 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {HousingWithdrawalPage} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal.page";
 import {
     completeHousingWithdrawalTaskAction,
-    findTodayWithdrawalBudgetAction,
     findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
@@ -15,7 +14,6 @@ import {
 } from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action";
 import {
     selectHousingWithdrawal,
-    selectHousingWithdrawalBudget,
 } from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
@@ -28,12 +26,10 @@ export class HousingWithdrawalDraftPage extends HousingWithdrawalPage implements
 
     override ngOnInit() {
         this.housingWithdrawal$ = this.store.pipe(select(selectHousingWithdrawal));
-        this.housingWithdrawalBudget$ = this.store.pipe(select(selectHousingWithdrawalBudget));
         this.housingWithdrawal$.pipe(untilDestroyed(this)).subscribe(withdrawal => {
             console.log(this.housingWithdrawal);
             this.housingWithdrawal = withdrawal;
             if (this.housingWithdrawal && this.housingWithdrawal.referenceNo) {
-                this.store.dispatch(findTodayWithdrawalBudgetAction());
                 this.store.dispatch(findWithdrawalDocumentsAction(this.housingWithdrawal));
                 this.store.dispatch(findWithdrawalDocumentChecklistsAction(this.housingWithdrawal));
                 this.store.dispatch(findWithdrawalTransactionsAction(this.housingWithdrawal));

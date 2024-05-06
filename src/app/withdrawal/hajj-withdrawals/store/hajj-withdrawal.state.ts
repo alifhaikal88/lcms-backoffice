@@ -10,7 +10,6 @@ import {
     initHajjWithdrawalTaskResult,
     initHajjWithdrawalTaskSummary
 } from '@app/shared/models/hajj-withdrawal.model';
-import {initWithdrawalBudget, WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {initWithdrawalDocuments, WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {initWithdrawalTransactions, WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {
@@ -29,7 +28,6 @@ export interface HajjWithdrawalState {
     hajjWithdrawalDocuments: WithdrawalDocument[];
     hajjWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     hajjWithdrawalTransactions: WithdrawalTransaction[];
-    hajjWithdrawalBudget: WithdrawalBudget;
 }
 
 export const initState: HajjWithdrawalState = {
@@ -42,5 +40,4 @@ export const initState: HajjWithdrawalState = {
     hajjWithdrawalDocuments: initWithdrawalDocuments,
     hajjWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     hajjWithdrawalTransactions: initWithdrawalTransactions,
-    hajjWithdrawalBudget: initWithdrawalBudget,
 };

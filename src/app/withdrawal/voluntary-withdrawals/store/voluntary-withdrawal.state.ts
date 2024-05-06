@@ -10,7 +10,6 @@ import {
     VoluntaryWithdrawalTaskSummary,
     VoluntaryWithdrawalTaskSummaryResult
 } from '@app/shared/models/voluntary-withdrawal.model';
-import {initWithdrawalBudget, WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {initWithdrawalDocuments, WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {initWithdrawalTransactions, WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {
@@ -29,7 +28,6 @@ export interface VoluntaryWithdrawalState {
     voluntaryWithdrawalDocuments: WithdrawalDocument[];
     voluntaryWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     voluntaryWithdrawalTransactions: WithdrawalTransaction[];
-    voluntaryWithdrawalBudget: WithdrawalBudget;
 }
 
 export const initState: VoluntaryWithdrawalState = {
@@ -42,5 +40,4 @@ export const initState: VoluntaryWithdrawalState = {
     voluntaryWithdrawalDocuments: initWithdrawalDocuments,
     voluntaryWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     voluntaryWithdrawalTransactions: initWithdrawalTransactions,
-    voluntaryWithdrawalBudget: initWithdrawalBudget,
 };

@@ -5,7 +5,8 @@ import {
     findContributorAccountYearlyClosingBalancesSuccessAction,
     findCurrentContributorAccountEntriesSuccessAction,
     findPagedContributorAccountsSuccessAction,
-    findPagedDormantContributorAccountsSuccessAction, findPagedPredormantContributorAccountsSuccessAction,
+    findPagedDormantContributorAccountsSuccessAction,
+    findPagedPredormantContributorAccountsSuccessAction,
     findYearlyContributorAccountEntriesSuccessAction,
     lookupContributorAccountsSuccessAction
 } from '@app/registry/contributor-accounts/store/contributor-account.action';

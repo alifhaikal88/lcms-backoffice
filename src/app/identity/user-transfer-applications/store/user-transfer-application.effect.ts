@@ -5,7 +5,9 @@ import {Router} from '@angular/router';
 import {AppState} from '@app/core/core.state';
 import {IdentityService} from '@app/services/identity.service';
 import {UserTransferApplication} from '@app/shared/models/user-transfer-application.model';
-import {selectUserTransferApplication} from '@app/identity/user-transfer-applications/store/user-transfer-application.selector';
+import {
+    selectUserTransferApplication
+} from '@app/identity/user-transfer-applications/store/user-transfer-application.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/store/toast.action';
@@ -13,7 +15,9 @@ import {
     claimUserTransferApplicationTaskAction,
     claimUserTransferApplicationTaskSuccessAction,
     completeUserTransferApplicationTaskAction,
-    completeUserTransferApplicationTaskSuccessAction, countUserTransferApplicationTaskAction, countUserTransferApplicationTaskSuccessAction,
+    completeUserTransferApplicationTaskSuccessAction,
+    countUserTransferApplicationTaskAction,
+    countUserTransferApplicationTaskSuccessAction,
     findArchivedUserTransferApplicationsAction,
     findArchivedUserTransferApplicationsSuccessAction,
     findAssignedUserTransferApplicationsAction,
@@ -35,7 +39,8 @@ import {
     removeUserTransferApplicationTaskSuccessAction,
     startUserTransferApplicationTaskAction,
     startUserTransferApplicationTaskSuccessAction,
-    updateUserTransferApplicationAction, updateUserTransferApplicationErrorAction,
+    updateUserTransferApplicationAction,
+    updateUserTransferApplicationErrorAction,
     updateUserTransferApplicationSuccessAction,
 } from '@app/identity/user-transfer-applications/store/user-transfer-application.action';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";

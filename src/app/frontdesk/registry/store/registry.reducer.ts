@@ -4,7 +4,8 @@ import {
     findContributorAccountByUuidSuccessAction,
     findContributorByIdSuccessAction,
     findContributorByUuidSuccessAction,
-    findPagedContributorsSuccessAction, lookupContributionRevisionTrackerByRevisionNoSuccessAction,
+    findPagedContributorsSuccessAction,
+    lookupContributionRevisionTrackerByRevisionNoSuccessAction,
     lookupContributionRevisionTrackersByMilitaryIdSuccessAction
 } from "@app/frontdesk/registry/store/registry.action";
 import {findContributorAccountsSuccessAction} from "@app/registry/contributors/store/contributor.action";

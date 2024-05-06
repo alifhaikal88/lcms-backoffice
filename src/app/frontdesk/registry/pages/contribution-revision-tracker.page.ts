@@ -2,7 +2,6 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {Store} from '@ngrx/store';
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {ConfirmationService} from 'primeng/api';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Observable} from "rxjs";
 import {filter} from "rxjs/operators";

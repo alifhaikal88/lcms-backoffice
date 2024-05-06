@@ -43,6 +43,8 @@ import {
 } from "@app/payment/partner-payments/pages/workflow/partner-payment-task-detail.page";
 import {DisbursementSettingsPage} from "@app/payment/disbursements/pages/disbursement-settings.page";
 import {PartnerPaymentReportPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-report.page";
+import {PaymentBudgetListPage} from "@app/payment/payment-budgets/pages/payment-budget-list.page";
+import {PaymentBudgetDetailPage} from "@app/payment/payment-budgets/pages/payment-budget-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -155,7 +157,16 @@ import {PartnerPaymentReportPage} from "@app/payment/partner-payments/pages/inbo
                     component: ReferralPaymentTaskDetailPage,
                 },
             ]
-
+        },
+        {
+            path: 'Payment-budgets',
+            data: {breadcrumb: 'Payment Budgets'},
+            component: PaymentBudgetListPage,
+        },
+        {
+            path: 'Payment-budgets/:uuid',
+            data: {breadcrumb: 'Payment Budget'},
+            component: PaymentBudgetDetailPage,
         },
         {
             path: 'vouchers',

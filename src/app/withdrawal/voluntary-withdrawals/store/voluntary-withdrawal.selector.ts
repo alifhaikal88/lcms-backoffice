@@ -12,4 +12,3 @@ export const selectVoluntaryWithdrawalRecordResult = createSelector(selectVolunt
 export const selectVoluntaryWithdrawalDocuments = createSelector(selectVoluntaryWithdrawalState, state => state.voluntaryWithdrawalDocuments);
 export const selectVoluntaryWithdrawalDocumentChecklists = createSelector(selectVoluntaryWithdrawalState, state => state.voluntaryWithdrawalDocumentChecklists);
 export const selectVoluntaryWithdrawalTransactions = createSelector(selectVoluntaryWithdrawalState, state => state.voluntaryWithdrawalTransactions);
-export const selectVoluntaryWithdrawalBudget = createSelector(selectVoluntaryWithdrawalState, state => state.voluntaryWithdrawalBudget);

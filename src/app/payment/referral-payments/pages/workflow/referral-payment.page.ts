@@ -11,19 +11,20 @@ import {PaymentService} from '@app/services/payment.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
+    addPaymentTransactionAction,
     addReferralPaymentRecipientAction,
     addReferralPaymentRecipientEntryAction,
-    addPaymentTransactionAction,
+    deletePaymentTransactionAction,
     deleteReferralPaymentRecipientAction,
     deleteReferralPaymentRecipientEntryAction,
-    deletePaymentTransactionAction,
+    updatePaymentTransactionAction,
     updateReferralPaymentAction,
-    updateReferralPaymentRecipientAction,
-    updatePaymentTransactionAction
+    updateReferralPaymentRecipientAction
 } from '@app/payment/referral-payments/store/referral-payment.action';
 import {ReferralPaymentRecipient} from '@app/shared/models/referral-payment-recipient.model';
 import {
-    selectReferralPaymentRecipients, selectReferralPaymentTransactions,
+    selectReferralPaymentRecipients,
+    selectReferralPaymentTransactions,
 } from "@app/payment/referral-payments/store/referral-payment.selector";
 import {ReferralPaymentRecipientEntry} from "@app/shared/models/referral-payment-recipient-entry.model";
 import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";

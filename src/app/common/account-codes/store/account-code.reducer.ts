@@ -1,7 +1,8 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
     findAccountCodeByCodeSuccessAction,
-    findPagedAccountCodesSuccessAction, lookupAccountCodesSuccessAction
+    findPagedAccountCodesSuccessAction,
+    lookupAccountCodesSuccessAction
 } from '@app/common/account-codes/store/account-code.action';
 import {AccountCodeState, initState} from '@app/common/account-codes/store/account-code.state';
 

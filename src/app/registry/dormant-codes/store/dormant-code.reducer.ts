@@ -1,10 +1,10 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
-    findPagedDormantCodesSuccessAction,
     findDormantCodeByCodeSuccessAction,
+    findPagedDormantCodesSuccessAction,
     lookupDormantCodesSuccessAction
 } from '@app/registry/dormant-codes/store/dormant-code.action';
-import {initState, DormantCodeState} from '@app/registry/dormant-codes/store/dormant-code.state';
+import {DormantCodeState, initState} from '@app/registry/dormant-codes/store/dormant-code.state';
 
 
 const reducer = createReducer(

@@ -1,7 +1,9 @@
 import {
     ApplicationNotificationQueue,
     ApplicationNotificationQueueResult,
-    initApplicationNotificationQueue, initApplicationNotificationQueueResult, initApplicationNotificationQueues
+    initApplicationNotificationQueue,
+    initApplicationNotificationQueueResult,
+    initApplicationNotificationQueues
 } from "@app/shared/models/application-notification-queue.model";
 
 export interface ApplicationNotificationQueueState {

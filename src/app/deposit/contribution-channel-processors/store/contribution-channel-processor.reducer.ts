@@ -1,6 +1,5 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
-    countContributionChannelProcessorTaskAction,
     countContributionChannelProcessorTaskSuccessAction,
     findArchivedContributionChannelProcessorsSuccessAction,
     findAssignedContributionChannelProcessorsSuccessAction,
@@ -20,7 +19,6 @@ import {
     initState
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.state";
 import {initContributionChannelProcessorTaskSummary} from "@app/shared/models/contribution-channel-processor.model";
-import {count} from "rxjs";
 
 
 const reducer = createReducer(

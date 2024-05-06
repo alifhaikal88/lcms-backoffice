@@ -20,10 +20,7 @@ import {DividendCalculationOption} from "@app/shared/models/dividend-calculation
 import {DividendCalculationCandidate} from "@app/shared/models/dividend-calculation-candidate.model";
 import {DividendCalculationCandidateSummary} from "@app/shared/models/dividend-calculation-candidate-summary.model";
 import {DividendCalculationPayoutSummary} from "@app/shared/models/dividend-calculation-payout-summary.model";
-import {
-    ContributorAccountCandidate,
-    ContributorAccountCandidateResult
-} from "@app/shared/models/contributor-account-candidate.model";
+import {ContributorAccountCandidateResult} from "@app/shared/models/contributor-account-candidate.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
 
 @Injectable()

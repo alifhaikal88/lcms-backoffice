@@ -1,11 +1,13 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
-    countDividendCalculationTaskSuccessAction, findArchivedDividendCalculationsSuccessAction,
+    countDividendCalculationTaskSuccessAction,
+    findArchivedDividendCalculationsSuccessAction,
     findAssignedDividendCalculationsSuccessAction,
     findDividendCalculationByReferenceNoSuccessAction,
     findDividendCalculationCandidatesSuccessAction,
     findDividendCalculationCandidateSummariesSuccessAction,
-    findDividendCalculationOptionsSuccessAction, findDividendCalculationPayoutSummariesSuccessAction,
+    findDividendCalculationOptionsSuccessAction,
+    findDividendCalculationPayoutSummariesSuccessAction,
     findDividendCalculationTaskByTaskIdSuccessAction,
     findPagedDividendCalculationsSuccessAction,
     findPooledDividendCalculationsSuccessAction,

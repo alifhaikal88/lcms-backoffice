@@ -22,7 +22,6 @@ import {AccountingModule} from "@app/accounting/accounting.module";
 import {FrontdeskModule} from "@app/frontdesk/frontdesk.module";
 import {LoaderService} from "@app/services/loader.service";
 import {DashboardModule} from "@app/dashboard/dashboard.module";
-import {ToastService} from "@app/services/toast.service";
 
 @NgModule({
     declarations: [

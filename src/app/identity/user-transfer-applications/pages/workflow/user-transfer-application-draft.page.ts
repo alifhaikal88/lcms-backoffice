@@ -1,5 +1,7 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
-import {UserTransferApplicationPage} from '@app/identity/user-transfer-applications/pages/workflow/user-transfer-application.page';
+import {
+    UserTransferApplicationPage
+} from '@app/identity/user-transfer-applications/pages/workflow/user-transfer-application.page';
 import {
     completeUserTransferApplicationTaskAction,
     removeUserTransferApplicationTaskAction
@@ -7,7 +9,9 @@ import {
 import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
-import {selectUserTransferApplication,} from '@app/identity/user-transfer-applications/store/user-transfer-application.selector';
+import {
+    selectUserTransferApplication,
+} from '@app/identity/user-transfer-applications/store/user-transfer-application.selector';
 import {untilDestroyed} from '@ngneat/until-destroy';
 
 @Component({

@@ -1,6 +1,7 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
-    countContributorJournalTaskSuccessAction, findArchivedContributorJournalsSuccessAction,
+    countContributorJournalTaskSuccessAction,
+    findArchivedContributorJournalsSuccessAction,
     findAssignedContributorJournalsSuccessAction,
     findContributorJournalByReferenceNoSuccessAction,
     findContributorJournalEntriesSuccessAction,

@@ -13,7 +13,9 @@ import {
     claimEducationWithdrawalTaskAction,
     claimEducationWithdrawalTaskSuccessAction,
     completeEducationWithdrawalTaskAction,
-    completeEducationWithdrawalTaskSuccessAction, countEducationWithdrawalTaskAction, countEducationWithdrawalTaskSuccessAction,
+    completeEducationWithdrawalTaskSuccessAction,
+    countEducationWithdrawalTaskAction,
+    countEducationWithdrawalTaskSuccessAction,
     findArchivedEducationWithdrawalsAction,
     findArchivedEducationWithdrawalsSuccessAction,
     findAssignedEducationWithdrawalsAction,
@@ -29,8 +31,6 @@ import {
     findPagedEducationWithdrawalsSuccessAction,
     findPooledEducationWithdrawalsAction,
     findPooledEducationWithdrawalsSuccessAction,
-    findTodayWithdrawalBudgetAction,
-    findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsAction,
@@ -420,25 +420,4 @@ export class EducationWithdrawalEffects {
                     )
             )
         ));
-
-    // budget
-    findWithdrawalBudgets$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(findTodayWithdrawalBudgetAction),
-            switchMap(todayWithdrawal =>
-                this.withdrawalService.findTodayWithdrawalBudget()
-                    .pipe(
-                        map(result => findTodayWithdrawalBudgetSuccessAction(result)),
-                        catchError(err => of(toastErrorAction({
-                            payload: {
-                                life: 5000,
-                                severity: 'error',
-                                summary: 'Fail',
-                                detail: err.error.message
-                            }
-                        })))
-                    )
-            )
-        ));
-
 }

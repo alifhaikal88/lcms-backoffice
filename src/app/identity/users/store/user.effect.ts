@@ -5,15 +5,18 @@ import {Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {IdentityService} from '@app/services/identity.service';
 import {
-    findPagedUsersErrorAction,
     findPagedUsersAction,
+    findPagedUsersErrorAction,
     findPagedUsersSuccessAction,
     findUserByUsernameAction,
     findUserByUsernameErrorAction,
     findUserByUsernameSuccessAction,
     findUserFormByUsernameAction,
     findUserFormByUsernameErrorAction,
-    findUserFormByUsernameSuccessAction, lookupUsersAction, lookupUsersErrorAction, lookupUsersSuccessAction,
+    findUserFormByUsernameSuccessAction,
+    lookupUsersAction,
+    lookupUsersErrorAction,
+    lookupUsersSuccessAction,
     registerUserAction,
     registerUserErrorAction,
     registerUserSuccessAction,

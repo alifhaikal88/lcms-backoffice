@@ -1,11 +1,10 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initVoluntaryWithdrawalTaskSummary,} from '@app/shared/models/voluntary-withdrawal.model';
 import {
-    countVoluntaryWithdrawalTaskSuccessAction, findArchivedVoluntaryWithdrawalsSuccessAction,
+    countVoluntaryWithdrawalTaskSuccessAction,
+    findArchivedVoluntaryWithdrawalsSuccessAction,
     findAssignedVoluntaryWithdrawalsSuccessAction,
     findPagedVoluntaryWithdrawalsSuccessAction,
     findPooledVoluntaryWithdrawalsSuccessAction,
-    findTodayWithdrawalBudgetSuccessAction,
     findVoluntaryWithdrawalByReferenceNoSuccessAction,
     findVoluntaryWithdrawalTaskByTaskIdSuccessAction,
     findWithdrawalDocumentChecklistsSuccessAction,
@@ -53,9 +52,6 @@ const reducer = createReducer(
     }),
     on(findWithdrawalTransactionsSuccessAction, (state, {transactions}) => {
         return {...state, voluntaryWithdrawalTransactions: transactions};
-    }),
-    on(findTodayWithdrawalBudgetSuccessAction, (state, result) => {
-        return {...state, voluntaryWithdrawalBudget: result};
     }),
 );
 

@@ -3,9 +3,13 @@ import {MenuItem} from 'primeng/api';
 import {NavigationEnd, Router} from '@angular/router';
 import {filter, interval, Observable, startWith, Subscription} from 'rxjs';
 import {select, Store} from "@ngrx/store";
-import {selectUserTransferApplicationTaskCount} from "@app/identity/user-transfer-applications/store/user-transfer-application.selector";
+import {
+    selectUserTransferApplicationTaskCount
+} from "@app/identity/user-transfer-applications/store/user-transfer-application.selector";
 import {TaskCount} from "@app/shared/models/task-count.model";
-import {countUserTransferApplicationTaskAction} from "@app/identity/user-transfer-applications/store/user-transfer-application.action";
+import {
+    countUserTransferApplicationTaskAction
+} from "@app/identity/user-transfer-applications/store/user-transfer-application.action";
 
 @Component({
     selector: 'lcms-user-transfer-application-sidebar',

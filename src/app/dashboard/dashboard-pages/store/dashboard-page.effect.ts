@@ -4,14 +4,13 @@ import {catchError, map, mergeMap, switchMap} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {toastErrorAction, toastSuccessAction} from '@app/shared/store/toast.action';
-import {CommonService} from '@app/services/common.service';
 import {
-    findPagedDashboardPagesAction,
-    findPagedDashboardPagesErrorAction,
-    findPagedDashboardPagesSuccessAction,
     findDashboardPageByCodeAction,
     findDashboardPageByCodeErrorAction,
     findDashboardPageByCodeSuccessAction,
+    findPagedDashboardPagesAction,
+    findPagedDashboardPagesErrorAction,
+    findPagedDashboardPagesSuccessAction,
     lookupDashboardPagesAction,
     lookupDashboardPagesErrorAction,
     lookupDashboardPagesSuccessAction,

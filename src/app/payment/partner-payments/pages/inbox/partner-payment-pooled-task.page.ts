@@ -5,9 +5,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
-import {
-    selectPartnerPaymentPooledTaskResult
-} from '../../store/partner-payment.selector';
+import {selectPartnerPaymentPooledTaskResult} from '../../store/partner-payment.selector';
 import {UntilDestroy} from "@ngneat/until-destroy";
 import {PartnerPaymentTaskSummaryResult} from "@app/shared/models/partner-payment.model";
 import {PaymentModuleState} from "@app/payment/payment.state";

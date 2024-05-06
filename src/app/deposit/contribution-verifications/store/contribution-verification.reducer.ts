@@ -1,5 +1,4 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initContributionVerificationTaskSummary,} from '@app/shared/models/contribution-verification.model';
 import {
     countContributionVerificationTaskSuccessAction,
     findArchivedContributionVerificationsSuccessAction,

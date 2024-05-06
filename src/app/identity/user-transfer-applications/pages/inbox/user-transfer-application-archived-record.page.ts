@@ -7,9 +7,15 @@ import {Router} from '@angular/router';
 import {LIMIT} from "@app/app.constants";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {UserTransferApplicationRecordSummaryResult} from "@app/shared/models/user-transfer-application.model";
-import {UserTransferApplicationState} from "@app/identity/user-transfer-applications/store/user-transfer-application.state";
-import {selectUserTransferApplicationRecordResult} from "@app/identity/user-transfer-applications/store/user-transfer-application.selector";
-import {findArchivedUserTransferApplicationsAction} from "@app/identity/user-transfer-applications/store/user-transfer-application.action";
+import {
+    UserTransferApplicationState
+} from "@app/identity/user-transfer-applications/store/user-transfer-application.state";
+import {
+    selectUserTransferApplicationRecordResult
+} from "@app/identity/user-transfer-applications/store/user-transfer-application.selector";
+import {
+    findArchivedUserTransferApplicationsAction
+} from "@app/identity/user-transfer-applications/store/user-transfer-application.action";
 
 @UntilDestroy()
 @Component({

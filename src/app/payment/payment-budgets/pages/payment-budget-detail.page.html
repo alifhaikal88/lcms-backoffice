@@ -2,9 +2,9 @@
     <div class="col-12">
         <div class="p-card px-3 py-3">
             <div class="flex align-items-center justify-content-between">
-                <h5>{{ withdrawalBudget?.code }}: Withdrawal Budget</h5>
+                <h5>{{ paymentBudget?.code }}: Payment Budget</h5>
                 <div>
-                    <p-chip label="{{withdrawalBudget?.code}}" styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-chip label="{{paymentBudget?.code}}" styleClass="status-chip-approved mr-2"></p-chip>
                     <p-button
                         icon="pi pi-print"
                         styleClass="p-button-rounded p-button-text p-button-md"
@@ -28,27 +28,27 @@
             <div class="formgrid grid">
                 <div class="field col-4">
                     <label class="text-gray-500">Code</label>
-                    <p>{{ withdrawalBudget?.code }}</p>
+                    <p>{{ paymentBudget?.code }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Description</label>
-                    <p>{{ withdrawalBudget?.description }}</p>
+                    <p>{{ paymentBudget?.description }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Budgeted</label>
-                    <p>{{ withdrawalBudget?.budgetedAmount | number:'1.2-2' }}</p>
+                    <p>{{ paymentBudget?.budgetedAmount | number:'1.2-2' }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Accumulated</label>
-                    <p>{{ withdrawalBudget?.accumulatedAmount | number:'1.2-2' }}</p>
+                    <p>{{ paymentBudget?.accumulatedAmount | number:'1.2-2' }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Balance</label>
-                    <p>{{ withdrawalBudget?.balanceAmount | number:'1.2-2' }}</p>
+                    <p>{{ paymentBudget?.balanceAmount | number:'1.2-2' }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Threshold</label>
-                    <p>{{ withdrawalBudget?.thresholdAmount | number:'1.2-2' }}</p>
+                    <p>{{ paymentBudget?.thresholdAmount | number:'1.2-2' }}</p>
                 </div>
             </div>
             <div class="p-card-footer flex justify-content-end flex-wrap">
@@ -61,15 +61,14 @@
 
     <div class="col-12">
         <p-tabView>
-            <p-tabPanel header="Approved Withdrawals">
+            <p-tabPanel header="Approved Vouchers">
                 <p-table
-                    [value]="(withdrawals$|async) || []"
+                    [value]="(vouchers$|async) || []"
                     dataKey="id">
                     <ng-template pTemplate="header">
                         <tr>
                             <th class="col-1 text-left">Ref No</th>
-                            <th class="col-2 text-left">Account No</th>
-                            <th class="col-1 text-left">Account Type</th>
+                            <th class="col-2 text-left">Identity No</th>
                             <th class="col-3 text-left">Name</th>
                             <th class="col-1 text-center">Type</th>
                             <th class="col-2 text-right">Approved Amount</th>
@@ -79,29 +78,26 @@
                     <ng-template let-rowData pTemplate="body">
                         <tr>
                             <td class="text-left">
-                                {{ rowData?.referenceNo }}
+                                {{ rowData?.voucherNo }}
                             </td>
                             <td class="text-left">
-                                {{ rowData?.account?.accountNo }}
+                                {{ rowData?.identityNo }}
                             </td>
                             <td class="text-left">
-                                {{ rowData?.account?.accountType }}
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.contributor?.name }}
+                                {{ rowData?.name }}
                             </td>
                             <td class="text-center">
-                                {{ rowData?.withdrawalType }}
+                                {{ rowData?.voucherType }}
                             </td>
                             <td class="text-right">
-                                {{ rowData?.approvedAmount | number:'1.2-2' }}
+                                {{ rowData?.amount | number:'1.2-2' }}
                             </td>
                             <td class="text-center">
                                 <p-button pRipple
                                           class="ml-1"
                                           [pTooltip]="'View'"
                                           [icon]="'pi pi-eye'"
-                                          (click)="viewWithdrawal(rowData)">
+                                          (click)="viewVoucher(rowData)">
                                 </p-button>
                             </td>
                         </tr>

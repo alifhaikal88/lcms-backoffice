@@ -28,7 +28,7 @@ import {ProgramWithdrawalTaskStarter} from "@app/shared/models/program-withdrawa
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
-import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
+import {PaymentBudget} from "@app/shared/models/payment-budget.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {WithdrawalChecklist, WithdrawalChecklistResult} from "@app/shared/models/withdrawal-checklist.model";
 import {
@@ -455,31 +455,6 @@ export class WithdrawalService {
     updateWithdrawalChecklist(program: WithdrawalChecklist): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/withdrawal-checklists/${program.id}`;
         return this.http.put<ApplicationSuccess>(url, program);
-    }
-
-    // =================================================================================================================
-    //  WITHDRAWAL BUDGET
-    // =================================================================================================================
-
-    findWithdrawalBudgets(year: number): Observable<WithdrawalBudget[]> {
-        const url = `${this.ENDPOINT_API}/withdrawal-budgets?year=${year}`;
-        return this.http.get<WithdrawalBudget[]>(url);
-    }
-
-    findWithdrawalBudgetByUuid(uuid: string): Observable<WithdrawalBudget> {
-        console.log(uuid);
-        const url = `${this.ENDPOINT_API}/withdrawal-budgets/${uuid}`;
-        return this.http.get<WithdrawalBudget>(url);
-    }
-
-    findTodayWithdrawalBudget(): Observable<WithdrawalBudget> {
-        const url = `${this.ENDPOINT_API}/withdrawal-budgets/today`;
-        return this.http.get<WithdrawalBudget>(url);
-    }
-
-    findWithdrawals(budget: WithdrawalBudget): Observable<Withdrawal[]> {
-        const url = `${this.ENDPOINT_API}/withdrawal-budgets/${budget.uuid}/withdrawals`;
-        return this.http.get<Withdrawal[]>(url);
     }
 
     // =================================================================================================================

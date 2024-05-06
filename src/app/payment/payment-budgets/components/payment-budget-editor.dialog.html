@@ -32,7 +32,7 @@
                 pButton
                 pRipple>
         </button>
-        <button (click)="isEdit? updateWithdrawalBudget(): addWithdrawalBudget()"
+        <button (click)="isEdit? updatePaymentBudget(): addPaymentBudget()"
                 [label]="isEdit? 'Update':'Save'"
                 [disabled]="editorForm.invalid"
                 icon="pi pi-check"

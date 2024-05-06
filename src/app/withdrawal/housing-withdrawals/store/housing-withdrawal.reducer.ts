@@ -8,7 +8,6 @@ import {
     findHousingWithdrawalTaskByTaskIdSuccessAction,
     findPagedHousingWithdrawalsSuccessAction,
     findPooledHousingWithdrawalsSuccessAction,
-    findTodayWithdrawalBudgetSuccessAction,
     findWithdrawalDocumentChecklistsSuccessAction,
     findWithdrawalDocumentsSuccessAction,
     findWithdrawalTransactionsSuccessAction,
@@ -51,9 +50,6 @@ const reducer = createReducer(
     }),
     on(findWithdrawalTransactionsSuccessAction, (state, {transactions}) => {
         return {...state, housingWithdrawalTransactions: transactions};
-    }),
-    on(findTodayWithdrawalBudgetSuccessAction, (state, result) => {
-        return {...state, housingWithdrawalBudget: result};
     }),
 );
 

@@ -4,7 +4,6 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {
     selectUserTransferApplicationPooledTaskResult
 } from '@app/identity/user-transfer-applications/store/user-transfer-application.selector';

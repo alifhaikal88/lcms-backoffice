@@ -9,10 +9,14 @@ import {
     ViewContainerRef
 } from '@angular/core';
 import {FlowState} from '@app/shared/models/flow-state.enum';
-import {UserOnboardingApplicationDraftPage} from '@app/identity/user-onboarding-applications/pages/workflow/user-onboarding-application-draft.page';
+import {
+    UserOnboardingApplicationDraftPage
+} from '@app/identity/user-onboarding-applications/pages/workflow/user-onboarding-application-draft.page';
 import {Store} from '@ngrx/store';
 import {UserOnboardingApplicationTaskSummary} from '@app/shared/models/user-onboarding-application.model';
-import {UserOnboardingApplicationState} from '@app/identity/user-onboarding-applications/store/user-onboarding-application.state';
+import {
+    UserOnboardingApplicationState
+} from '@app/identity/user-onboarding-applications/store/user-onboarding-application.state';
 import {
     loadUserOnboardingApplicationAction,
     resetUserOnboardingApplicationAction

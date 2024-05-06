@@ -6,13 +6,13 @@ import {Router} from '@angular/router';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 import {
-    findPagedDischargeCodesAction, removeDischargeCodeAction,
-    saveDischargeCodeAction, updateDischargeCodeAction
+    findPagedDischargeCodesAction,
+    removeDischargeCodeAction,
+    saveDischargeCodeAction,
+    updateDischargeCodeAction
 } from "@app/withdrawal/discharge-codes/store/discharge-code.action";
 import {DischargeCode, DischargeCodeResult} from "@app/shared/models/discharge-code.model";
-import {
-    selectDischargeCodeResult
-} from "@app/withdrawal/discharge-codes/store/discharge-code.selector";
+import {selectDischargeCodeResult} from "@app/withdrawal/discharge-codes/store/discharge-code.selector";
 
 @Component({
     selector: 'lcms-discharge-code-list-page',

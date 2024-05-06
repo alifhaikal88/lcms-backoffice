@@ -6,7 +6,6 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {DormantWithdrawalPage} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal.page";
 import {
     completeDormantWithdrawalTaskAction,
-    findTodayWithdrawalBudgetAction,
     findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
@@ -15,7 +14,6 @@ import {
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
 import {
     selectDormantWithdrawal,
-    selectDormantWithdrawalBudget,
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
@@ -28,12 +26,10 @@ export class DormantWithdrawalDraftPage extends DormantWithdrawalPage implements
 
     override ngOnInit() {
         this.dormantWithdrawal$ = this.store.pipe(select(selectDormantWithdrawal));
-        this.dormantWithdrawalBudget$ = this.store.pipe(select(selectDormantWithdrawalBudget));
         this.dormantWithdrawal$.pipe(untilDestroyed(this)).subscribe(withdrawal => {
             console.log(this.dormantWithdrawal);
             this.dormantWithdrawal = withdrawal;
             if (this.dormantWithdrawal && this.dormantWithdrawal.referenceNo) {
-                this.store.dispatch(findTodayWithdrawalBudgetAction());
                 this.store.dispatch(findWithdrawalDocumentsAction(this.dormantWithdrawal));
                 this.store.dispatch(findWithdrawalDocumentChecklistsAction(this.dormantWithdrawal));
                 this.store.dispatch(findWithdrawalTransactionsAction(this.dormantWithdrawal));

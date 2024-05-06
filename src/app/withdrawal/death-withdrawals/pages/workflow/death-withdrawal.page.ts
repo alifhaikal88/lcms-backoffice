@@ -11,10 +11,11 @@ import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
-    addDeathWithdrawalBeneficiaryAction, deleteDeathWithdrawalBeneficiaryAction,
-    updateDeathWithdrawalAction, updateDeathWithdrawalBeneficiaryAction
+    addDeathWithdrawalBeneficiaryAction,
+    deleteDeathWithdrawalBeneficiaryAction,
+    updateDeathWithdrawalAction,
+    updateDeathWithdrawalBeneficiaryAction
 } from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
-import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
@@ -37,7 +38,6 @@ export class DeathWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     totalAmount = 0;
     deathWithdrawal$!: Observable<DeathWithdrawal>;
     deathWithdrawal: DeathWithdrawal | null;
-    deathWithdrawalBudget$: Observable<WithdrawalBudget>;
     deathWithdrawalDocuments$: Observable<WithdrawalDocument[]>;
     deathWithdrawalDocumentChecklists$: Observable<WithdrawalDocumentChecklist[]>;
     deathWithdrawalTransactions$: Observable<WithdrawalTransaction[]>;

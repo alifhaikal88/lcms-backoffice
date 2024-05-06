@@ -4,30 +4,27 @@ import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ConfirmationService, MenuItem} from 'primeng/api';
-import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
+import {PaymentBudget} from "@app/shared/models/payment-budget.model";
 import {FormBuilder, FormGroup} from "@angular/forms";
+import {selectPaymentBudget, selectVouchers} from "@app/payment/payment-budgets/store/payment-budget.selector";
 import {
-    selectWithdrawalBudget,
-    selectWithdrawals
-} from "@app/withdrawal/withdrawal-budgets/store/withdrawal-budget.selector";
-import {
-    findWithdrawalBudgetByUuidAction,
-    findWithdrawalsAction,
-    updateWithdrawalBudgetAction
-} from "@app/withdrawal/withdrawal-budgets/store/withdrawal-budget.action";
+    findPaymentBudgetByUuidAction, findVouchersAction,
+    updatePaymentBudgetAction
+} from "@app/payment/payment-budgets/store/payment-budget.action";
 import {filter} from "rxjs/operators";
 import {ContextMenu} from "primeng/contextmenu";
-import {Withdrawal} from "@app/shared/models/withdrawal.model";
+import {Payment} from "@app/shared/models/payment.model";
+import {Voucher} from "@app/shared/models/voucher.model";
 
 @UntilDestroy()
 @Component({
-    selector: 'lcms-withdrawal-budget-detail-page',
-    templateUrl: './withdrawal-budget-detail.page.html',
+    selector: 'lcms-payment-budget-detail-page',
+    templateUrl: './payment-budget-detail.page.html',
 })
-export class WithdrawalBudgetDetailPage implements OnInit, OnDestroy {
-    withdrawalBudget$: Observable<WithdrawalBudget>;
-    withdrawalBudget!: WithdrawalBudget;
-    withdrawals$: Observable<Withdrawal[]>;
+export class PaymentBudgetDetailPage implements OnInit, OnDestroy {
+    paymentBudget$: Observable<PaymentBudget>;
+    paymentBudget!: PaymentBudget;
+    vouchers$: Observable<Voucher[]>;
     editorForm: FormGroup;
     actionMenuItems!: MenuItem[];
     printMenuItems!: MenuItem[];
@@ -38,8 +35,8 @@ export class WithdrawalBudgetDetailPage implements OnInit, OnDestroy {
         public router: Router,
         private fb: FormBuilder,
         private confirmationService: ConfirmationService) {
-        this.withdrawalBudget$ = this.store.pipe(select(selectWithdrawalBudget));
-        this.withdrawals$ = this.store.pipe(select(selectWithdrawals));
+        this.paymentBudget$ = this.store.pipe(select(selectPaymentBudget));
+        this.vouchers$ = this.store.pipe(select(selectVouchers));
         this.editorForm = this.fb.group({});
     }
 
@@ -50,15 +47,15 @@ export class WithdrawalBudgetDetailPage implements OnInit, OnDestroy {
         this.route.params.subscribe((params) => {
             const uuid = params['uuid'];
             console.log(`${uuid}`);
-            this.store.dispatch(findWithdrawalBudgetByUuidAction({uuid: uuid}));
+            this.store.dispatch(findPaymentBudgetByUuidAction({uuid: uuid}));
         });
 
-        this.withdrawalBudget$.pipe(
+        this.paymentBudget$.pipe(
             untilDestroyed(this),
             filter(budget => budget.id != null))
             .subscribe(budget => {
-                this.withdrawalBudget = budget;
-                this.store.dispatch(findWithdrawalsAction(budget));
+                this.paymentBudget = budget;
+                this.store.dispatch(findVouchersAction(budget));
 
                 // menu
                 this.initializeActionMenu();
@@ -67,13 +64,13 @@ export class WithdrawalBudgetDetailPage implements OnInit, OnDestroy {
     }
 
     update() {
-        const payload = {...this.withdrawalBudget, ...this.editorForm.value};
+        const payload = {...this.paymentBudget, ...this.editorForm.value};
         this.confirmationService.confirm({
             message: 'Are sure you want to perform this action?',
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(updateWithdrawalBudgetAction(payload));
+                this.store.dispatch(updatePaymentBudgetAction(payload));
             }
         });
     }
@@ -97,12 +94,12 @@ export class WithdrawalBudgetDetailPage implements OnInit, OnDestroy {
         }
     }
 
-    viewWithdrawal(withdrawal: Withdrawal) {
-        this.router.navigate(['/withdrawal/program-withdrawals/', withdrawal.uuid]);
+    viewVoucher(voucher: Voucher) {
+        this.router.navigate(['/payment/vouchers/', voucher.uuid]);
     }
 
     back() {
-        this.router.navigate(['/withdrawal/withdrawal-budgets']);
+        this.router.navigate(['/payment/payment-budgets']);
     }
 
     ngOnDestroy(): void {

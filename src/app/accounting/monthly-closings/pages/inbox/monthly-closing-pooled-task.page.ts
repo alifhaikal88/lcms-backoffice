@@ -5,9 +5,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
-import {
-    selectMonthlyClosingPooledTaskResult
-} from '../../store/monthly-closing.selector';
+import {selectMonthlyClosingPooledTaskResult} from '../../store/monthly-closing.selector';
 import {UntilDestroy} from "@ngneat/until-destroy";
 import {MonthlyClosingTaskSummaryResult} from "@app/shared/models/monthly-closing.model";
 import {AccountingModuleState} from "@app/accounting/accounting.state";

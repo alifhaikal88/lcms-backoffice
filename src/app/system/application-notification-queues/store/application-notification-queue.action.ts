@@ -1,7 +1,10 @@
 import {createAction, props} from '@ngrx/store';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
-import {ApplicationNotificationQueue, ApplicationNotificationQueueResult} from "@app/shared/models/application-notification-queue.model";
+import {
+    ApplicationNotificationQueue,
+    ApplicationNotificationQueueResult
+} from "@app/shared/models/application-notification-queue.model";
 
 export const FIND_PAGED_APPLICATION_NOTIFICATION_QUEUES = '[ApplicationNotificationQueue] Find Paged Application Notification Queue';
 export const FIND_PAGED_APPLICATION_NOTIFICATION_QUEUES_SUCCESS = '[ApplicationNotificationQueue] Find Paged Application Notification Queue Success';

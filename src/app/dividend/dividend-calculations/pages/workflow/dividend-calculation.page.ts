@@ -21,7 +21,8 @@ import {DividendCalculationOption} from "@app/shared/models/dividend-calculation
 import {
     selectDividendCalculation,
     selectDividendCalculationCandidateSummaries,
-    selectDividendCalculationOptions, selectDividendCalculationPayoutSummaries
+    selectDividendCalculationOptions,
+    selectDividendCalculationPayoutSummaries
 } from "@app/dividend/dividend-calculations/store/dividend-calculation.selector";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
 import {DividendCalculationCandidateSummary} from "@app/shared/models/dividend-calculation-candidate-summary.model";

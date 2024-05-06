@@ -1,21 +1,21 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
-import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
+import {PaymentBudget} from "@app/shared/models/payment-budget.model";
 
 @Component({
-    selector: 'lcms-withdrawal-budget-editor-dialog',
-    templateUrl: './withdrawal-budget-editor.dialog.html'
+    selector: 'lcms-payment-budget-editor-dialog',
+    templateUrl: './payment-budget-editor.dialog.html'
 })
-export class WithdrawalBudgetEditorDialog implements OnInit, OnDestroy {
+export class PaymentBudgetEditorDialog implements OnInit, OnDestroy {
 
     editorForm: FormGroup;
     isEdit: boolean = false;
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
-    @Input() withdrawalBudget: WithdrawalBudget | null = null;
-    @Output() onAdd: EventEmitter<WithdrawalBudget> = new EventEmitter<WithdrawalBudget>();
-    @Output() onUpdate: EventEmitter<WithdrawalBudget> = new EventEmitter<WithdrawalBudget>();
+    @Input() paymentBudget: PaymentBudget | null = null;
+    @Output() onAdd: EventEmitter<PaymentBudget> = new EventEmitter<PaymentBudget>();
+    @Output() onUpdate: EventEmitter<PaymentBudget> = new EventEmitter<PaymentBudget>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
@@ -28,17 +28,17 @@ export class WithdrawalBudgetEditorDialog implements OnInit, OnDestroy {
     ngOnInit() {
     }
 
-    updateWithdrawalBudget() {
-        const value: WithdrawalBudget = {
-            ...this.withdrawalBudget,
+    updatePaymentBudget() {
+        const value: PaymentBudget = {
+            ...this.paymentBudget,
             ...this.editorForm.value
         };
         this.onUpdate.emit(value);
         this.hide();
     }
 
-    addWithdrawalBudget() {
-        const tag: WithdrawalBudget = {
+    addPaymentBudget() {
+        const tag: PaymentBudget = {
             ...this.editorForm.value
         };
         this.onAdd.emit(tag);
@@ -46,9 +46,9 @@ export class WithdrawalBudgetEditorDialog implements OnInit, OnDestroy {
     }
 
     show() {
-        this.isEdit = this.withdrawalBudget != null;
+        this.isEdit = this.paymentBudget != null;
         if (this.isEdit) {
-            this.editorForm.patchValue({withdrawalBudget: this.withdrawalBudget}); // todo
+            this.editorForm.patchValue({paymentBudget: this.paymentBudget}); // todo
         }
     }
 

@@ -11,7 +11,6 @@ import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {updateEosWithdrawalAction} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
-import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
@@ -32,7 +31,6 @@ export class EosWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     totalAmount = 0;
     eosWithdrawal$!: Observable<EosWithdrawal>;
     eosWithdrawal: EosWithdrawal | null;
-    eosWithdrawalBudget$: Observable<WithdrawalBudget>;
     eosWithdrawalDocuments$: Observable<WithdrawalDocument[]>;
     eosWithdrawalDocumentChecklists$: Observable<WithdrawalDocumentChecklist[]>;
     eosWithdrawalTransactions$: Observable<WithdrawalTransaction[]>;

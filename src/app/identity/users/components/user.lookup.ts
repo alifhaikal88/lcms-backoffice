@@ -16,9 +16,8 @@ import {Dialog} from 'primeng/dialog';
 import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
 import {User} from "@app/shared/models/user.model";
-import {findPagedUsersAction, lookupUsersAction} from "@app/identity/users/store/user.action";
+import {lookupUsersAction} from "@app/identity/users/store/user.action";
 import {selectUserChoices} from "@app/identity/users/store/user.selector";
-import {Contributor} from "@app/shared/models/contributor.model";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,

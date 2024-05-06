@@ -1,6 +1,8 @@
 import {
     ApplicationNotification,
-    ApplicationNotificationResult, initApplicationNotificationResult, initApplicationNotifications
+    ApplicationNotificationResult,
+    initApplicationNotificationResult,
+    initApplicationNotifications
 } from "@app/shared/models/application-notification.model";
 
 export interface ApplicationNotificationState {

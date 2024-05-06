@@ -3,10 +3,9 @@ import {Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {DashboardService} from "@app/services/dashboard.service";
 import {FrontdeskDashboardMetric} from "@app/shared/models/frontdesk-dashboard-model";
-import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
+import {UntilDestroy} from "@ngneat/until-destroy";
 import {embedDashboard} from "@superset-ui/embedded-sdk";
 import {SupersetService} from "@app/services/superset.service";
-import {bo} from "@fullcalendar/core/internal-common";
 
 @UntilDestroy()
 @Component({

@@ -9,9 +9,7 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {HajjWithdrawalTaskSummaryResult} from "@app/shared/models/hajj-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
-import {
-    selectHajjWithdrawalPooledTaskResult, selectHajjWithdrawalTaskCount
-} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
+import {selectHajjWithdrawalPooledTaskResult} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
 import {
     countHajjWithdrawalTaskAction,
     findPooledHajjWithdrawalsAction

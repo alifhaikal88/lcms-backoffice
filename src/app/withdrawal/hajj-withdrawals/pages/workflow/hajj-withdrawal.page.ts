@@ -11,7 +11,6 @@ import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {updateHajjWithdrawalAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
-import {WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
@@ -32,7 +31,6 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     totalAmount = 0;
     hajjWithdrawal$!: Observable<HajjWithdrawal>;
     hajjWithdrawal: HajjWithdrawal | null;
-    hajjWithdrawalBudget$: Observable<WithdrawalBudget>;
     hajjWithdrawalDocuments$: Observable<WithdrawalDocument[]>;
     hajjWithdrawalDocumentChecklists$: Observable<WithdrawalDocumentChecklist[]>;
     hajjWithdrawalTransactions$: Observable<WithdrawalTransaction[]>;

@@ -4,10 +4,7 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
-import {
-    selectWithdrawalAmendmentAssignedTaskResult,
-} from '../../store/withdrawal-amendment.selector';
+import {selectWithdrawalAmendmentAssignedTaskResult,} from '../../store/withdrawal-amendment.selector';
 import {LIMIT} from '@app/app.constants';
 import {WithdrawalAmendmentTaskSummaryResult} from '@app/shared/models/withdrawal-amendment.model';
 import {UntilDestroy} from '@ngneat/until-destroy';

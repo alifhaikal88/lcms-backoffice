@@ -14,13 +14,15 @@ import {toastErrorAction} from '@app/shared/store/toast.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {
-    selectContributionChannelProcessor, selectContributionChannelProcessorTask
+    selectContributionChannelProcessor,
+    selectContributionChannelProcessorTask
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";
 import {
     claimContributionChannelProcessorTaskAction,
     claimContributionChannelProcessorTaskSuccessAction,
     completeContributionChannelProcessorTaskAction,
-    completeContributionChannelProcessorTaskSuccessAction, countContributionChannelProcessorTaskAction,
+    completeContributionChannelProcessorTaskSuccessAction,
+    countContributionChannelProcessorTaskAction,
     countContributionChannelProcessorTaskSuccessAction,
     draftContributionChannelProcessorAction,
     findArchivedContributionChannelProcessorsAction,

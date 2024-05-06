@@ -1,9 +1,9 @@
 import {Injectable} from '@angular/core';
 import {Observable} from "rxjs";
-import {SequenceGeneratorResult} from "@app/shared/models/sequence-generator.model";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {environment} from "@app/environments/environment";
 import {HttpClient} from "@angular/common/http";
+
 // import {Superset} from '@superset-ui/embedded-sdk';
 
 @Injectable({

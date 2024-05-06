@@ -2,7 +2,8 @@ import {Action, createReducer, on} from '@ngrx/store';
 import {DashboardPageState, initState} from "@app/dashboard/dashboard-pages/store/dashboard-page.state";
 import {
     findDashboardPageByCodeSuccessAction,
-    findPagedDashboardPagesSuccessAction, lookupDashboardPagesSuccessAction
+    findPagedDashboardPagesSuccessAction,
+    lookupDashboardPagesSuccessAction
 } from "@app/dashboard/dashboard-pages/store/dashboard-page.action";
 
 

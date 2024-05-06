@@ -4,7 +4,6 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {ProgramWithdrawalTaskSummaryResult} from "@app/shared/models/program-withdrawal.model";
@@ -13,8 +12,8 @@ import {
     selectProgramWithdrawalPooledTaskResult
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 import {
-    claimProgramWithdrawalTaskAction, completeProgramWithdrawalTaskAction,
-    countProgramWithdrawalTaskAction,
+    claimProgramWithdrawalTaskAction,
+    completeProgramWithdrawalTaskAction,
     findPooledProgramWithdrawalsAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {LIMIT} from "@app/app.constants";

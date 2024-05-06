@@ -10,7 +10,6 @@ import {
     initDisabilityWithdrawalTaskResult,
     initDisabilityWithdrawalTaskSummary
 } from '@app/shared/models/disability-withdrawal.model';
-import {initWithdrawalBudget, WithdrawalBudget} from "@app/shared/models/withdrawal-budget.model";
 import {initWithdrawalDocuments, WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {initWithdrawalTransactions, WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {
@@ -29,7 +28,6 @@ export interface DisabilityWithdrawalState {
     disabilityWithdrawalDocuments: WithdrawalDocument[];
     disabilityWithdrawalDocumentChecklists: WithdrawalDocumentChecklist[];
     disabilityWithdrawalTransactions: WithdrawalTransaction[];
-    disabilityWithdrawalBudget: WithdrawalBudget;
 }
 
 export const initState: DisabilityWithdrawalState = {
@@ -42,5 +40,4 @@ export const initState: DisabilityWithdrawalState = {
     disabilityWithdrawalDocuments: initWithdrawalDocuments,
     disabilityWithdrawalDocumentChecklists: initWithdrawalDocumentChecklists,
     disabilityWithdrawalTransactions: initWithdrawalTransactions,
-    disabilityWithdrawalBudget: initWithdrawalBudget,
 };
