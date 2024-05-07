@@ -161,9 +161,10 @@
                         <tr>
                             <td class="text-left">
                                 {{ rowData?.dividendRate | number:'1.2-2' }}
+                                /{{ rowData?.dividendApplied | number:'1.2-2' }}
                             </td>
                             <td class="text-left">
-                                {{ rowData?.bonusRate | number:'1.2-2' }}
+                                {{ rowData?.bonusRate | number:'1.2-2' }}/{{ rowData?.bonusApplied | number:'1.2-2' }}
                             </td>
                             <td class="text-right">
                                 {{ rowData?.totalDividendAmount  | number:'1.2-2' }}

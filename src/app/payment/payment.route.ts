@@ -159,12 +159,12 @@ import {PaymentBudgetDetailPage} from "@app/payment/payment-budgets/pages/paymen
             ]
         },
         {
-            path: 'Payment-budgets',
+            path: 'payment-budgets',
             data: {breadcrumb: 'Payment Budgets'},
             component: PaymentBudgetListPage,
         },
         {
-            path: 'Payment-budgets/:uuid',
+            path: 'payment-budgets/:uuid',
             data: {breadcrumb: 'Payment Budget'},
             component: PaymentBudgetDetailPage,
         },

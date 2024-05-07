@@ -12,7 +12,7 @@
         <form [formGroup]="editorForm">
             <div class="formgrid grid">
                 <div class="field col-6">
-                    <label for="dividendRate">Rate</label>
+                    <label for="dividendRate">Dividend Rate</label>
                     <p-inputNumber autofocus
                                    formControlName="dividendRate"
                                    id="dividendRate"
@@ -21,10 +21,28 @@
                     </p-inputNumber>
                 </div>
                 <div class="field col-6">
-                    <label for="bonusRate">Rate</label>
+                    <label for="dividendApplied">Dividend Applied %</label>
+                    <p-inputNumber autofocus
+                                   formControlName="dividendApplied"
+                                   id="dividendApplied"
+                                   [minFractionDigits]="2"
+                                   [maxFractionDigits]="2">
+                    </p-inputNumber>
+                </div>
+                <div class="field col-6">
+                    <label for="bonusRate">Bonus Rate</label>
                     <p-inputNumber autofocus
                                    formControlName="bonusRate"
                                    id="bonusRate"
+                                   [minFractionDigits]="2"
+                                   [maxFractionDigits]="2">
+                    </p-inputNumber>
+                </div>
+                <div class="field col-6">
+                    <label for="bonusApplied">Bonus Applied %</label>
+                    <p-inputNumber autofocus
+                                   formControlName="bonusApplied"
+                                   id="bonusApplied"
                                    [minFractionDigits]="2"
                                    [maxFractionDigits]="2">
                     </p-inputNumber>
