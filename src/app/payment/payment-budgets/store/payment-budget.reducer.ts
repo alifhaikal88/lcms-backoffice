@@ -1,7 +1,7 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
     findPaymentBudgetByUuidSuccessAction,
-    findPaymentBudgetsSuccessAction, findVouchersSuccessAction,
+    findPaymentBudgetsSuccessAction, findTodayPaymentBudgetSuccessAction, findVouchersSuccessAction,
 } from '@app/payment/payment-budgets/store/payment-budget.action';
 import {initState, PaymentBudgetState} from '@app/payment/payment-budgets/store/payment-budget.state';
 
@@ -16,6 +16,9 @@ const reducer = createReducer(
     }),
     on(findVouchersSuccessAction, (state, {vouchers}) => {
         return {...state, vouchers: vouchers};
+    }),
+    on(findTodayPaymentBudgetSuccessAction, (state, today) => {
+        return {...state, todayPaymentBudget: today};
     }),
 );
 

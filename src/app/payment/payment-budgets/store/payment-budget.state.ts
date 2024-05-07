@@ -6,11 +6,13 @@ export interface PaymentBudgetState {
     paymentBudget: PaymentBudget;
     paymentBudgetChoices: PaymentBudget[];
     vouchers: Voucher[];
+    todayPaymentBudget: PaymentBudget;
 }
 
 export const initState: PaymentBudgetState = {
     paymentBudgets: initPaymentBudgets,
     paymentBudget: initPaymentBudget,
     paymentBudgetChoices: initPaymentBudgets,
-    vouchers: initVouchers
+    vouchers: initVouchers,
+    todayPaymentBudget: initPaymentBudget
 };

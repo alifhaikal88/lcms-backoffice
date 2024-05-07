@@ -11,8 +11,13 @@ import {
     findPaymentBudgetByUuidSuccessAction,
     findPaymentBudgetsAction,
     findPaymentBudgetsErrorAction,
-    findPaymentBudgetsSuccessAction, findVouchersAction, findVouchersErrorAction, findVouchersSuccessAction,
+    findPaymentBudgetsSuccessAction,
+    findTodayPaymentBudgetAction, findTodayPaymentBudgetSuccessAction,
+    findVouchersAction,
+    findVouchersErrorAction,
+    findVouchersSuccessAction,
 } from "@app/payment/payment-budgets/store/payment-budget.action";
+import {toastErrorAction} from "@app/shared/store/toast.action";
 
 @Injectable()
 export class PaymentBudgetEffects {
@@ -81,6 +86,27 @@ export class PaymentBudgetEffects {
                     map((vouchers) => findVouchersSuccessAction({vouchers: vouchers})),
                     catchError(error => of(findVouchersErrorAction(error)))
                 )
+            )
+        ));
+
+
+    // budget
+    findTodayPaymentBudgets$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findTodayPaymentBudgetAction),
+            switchMap(todayPayment =>
+                this.paymentService.findTodayPaymentBudget()
+                    .pipe(
+                        map(result => findTodayPaymentBudgetSuccessAction(result)),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
             )
         ));
 }

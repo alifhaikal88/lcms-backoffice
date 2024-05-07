@@ -15,6 +15,9 @@ import {VoucherType} from "@app/shared/models/voucher-type.enum";
 import {Voucher} from "@app/shared/models/voucher.model";
 import {take} from "rxjs/operators";
 import {toastErrorWithSummaryAction} from "@app/shared/store/toast.action";
+import {PaymentBudget} from "@app/shared/models/payment-budget.model";
+import {selectTodayPaymentBudget} from "@app/payment/payment-budgets/store/payment-budget.selector";
+import {findTodayPaymentBudgetAction} from "@app/payment/payment-budgets/store/payment-budget.action";
 
 @UntilDestroy()
 @Component({
@@ -23,8 +26,10 @@ import {toastErrorWithSummaryAction} from "@app/shared/store/toast.action";
 })
 export class DisbursementGeneratorPage implements OnInit {
     undisbursedVouchers$: Observable<Voucher[]>;
+    todayPaymentBudget$: Observable<PaymentBudget>;
     vouchers: Voucher[] = [];
     totalAmount: number = 0;
+    totalSelected: number = 0;
     menuItems: MenuItem[] = [];
     searchForm: FormGroup;
 
@@ -34,6 +39,7 @@ export class DisbursementGeneratorPage implements OnInit {
         private fb: FormBuilder,
         private confirmationService: ConfirmationService) {
         this.undisbursedVouchers$ = this.store.pipe(select(selectUndisbursedVouchers));
+        this.todayPaymentBudget$ = this.store.pipe(select(selectTodayPaymentBudget));
 
         this.searchForm = this.fb.group({
             keyword: [null, Validators.required],
@@ -58,6 +64,8 @@ export class DisbursementGeneratorPage implements OnInit {
             paymentMethod: PaymentMethod.EFT,
             voucherType: VoucherType.WITHDRAWAL, // todo
         }));
+
+        this.store.dispatch(findTodayPaymentBudgetAction());
     }
 
     reset() {
@@ -90,8 +98,20 @@ export class DisbursementGeneratorPage implements OnInit {
 
     calculateTotalPayable() {
         this.totalAmount = this.vouchers.reduce((total, curr) => total += curr.amount, 0);
+        this.totalSelected = this.vouchers.length;
     }
 
+    onHeaderCheckboxToggle(checked: boolean) {
+        console.log('Header Checkbox Toggled:', checked);
+        if (checked) {
+            this.undisbursedVouchers$.pipe(take(1)).subscribe(v => {
+                this.vouchers = v;
+            });
+        } else {
+            this.vouchers = [];
+        }
+        this.calculateTotalPayable();
+    }
 
     generateDisbursement() {
         if (this.vouchers.length === 0) {
@@ -102,7 +122,7 @@ export class DisbursementGeneratorPage implements OnInit {
 
         if (this.vouchers.length !== 0) {
             this.confirmationService.confirm({
-                message: `You are generating ${this.searchForm.value.paymentMethod}<br>With ${this.vouchers.length} vouche(s) <br> with total of RM ${this.totalAmount.toLocaleString()}`,
+                message: `You are generating ${this.searchForm.value.paymentMethod}<br>With ${this.vouchers.length} voucher(s) <br> with total of RM ${this.totalAmount.toLocaleString()}`,
                 accept: () => {
                     this.store.dispatch(generateDisbursementAction(
                         {
