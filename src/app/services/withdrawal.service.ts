@@ -603,8 +603,14 @@ export class WithdrawalService {
     // HAJJ WITHDRAWAL
     // =================================================================================================================
 
+    // Deprecated
     findHajjWithdrawalByReferenceNo(referenceNo: string): Observable<HajjWithdrawal> {
         const url = `${this.ENDPOINT_API}/hajj-withdrawals/${referenceNo}`;
+        return this.http.get<HajjWithdrawal>(url);
+    }
+
+    findHajjWithdrawalByUuid(uuid: string): Observable<HajjWithdrawal> {
+        const url = `${this.ENDPOINT_API}/hajj-withdrawals/${uuid}`;
         return this.http.get<HajjWithdrawal>(url);
     }
 

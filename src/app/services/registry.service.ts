@@ -313,12 +313,12 @@ export class RegistryService {
     }
 
     updateContributorBeneficiary(contributor: Contributor, beneficiary: ContributorBeneficiary): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-beneficiaries`;
+        const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-beneficiaries/${beneficiary.id}`;
         return this.http.put<ApplicationSuccess>(url, beneficiary);
     }
 
     deleteContributorBeneficiary(contributor: Contributor, beneficiary: ContributorBeneficiary): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-beneficiaries`;
+        const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-beneficiaries/${beneficiary.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 

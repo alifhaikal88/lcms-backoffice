@@ -1,0 +1,58 @@
+# ==============================================================================================
+# LOGIN
+# ==============================================================================================
+
+POST http://159.223.47.172:8080/lcms-platform/oauth/token
+Content-Type: application/x-www-form-urlencoded
+Authorization: Basic bHRhdC1sY21zLWJhY2tvZmZpY2UtY2xpZW50OmVwODk4dVBhelZoN1Bjdjc=
+
+username = staff.itmd.01@ltat.gov.my &
+password = abc123 &
+grant_type = password
+
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
+
+
+### ============================================================================================
+### CONTRIBUTORS
+### ============================================================================================
+
+GET http://159.223.47.172:8080/lcms-platform/api/registry/contributors?filter=&page=1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+
+GET http://159.223.47.172:8080/lcms-platform/api/registry/contributors/74d2c84e-3a1c-4138-affa-7283830d7585
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+
+### ============================================================================================
+### CONTRIBUTORS
+### ============================================================================================
+
+GET http://159.223.47.172:8080/lcms-platform/api/registry/contributors?filter=&page=1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+
+GET http://159.223.47.172:8080/lcms-platform/api/registry/contributor-accounts?filter=&page=1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+
+GET http://159.223.47.172:8080/lcms-platform/api/registry/contributor-accounts/7251f475-ea45-4628-95f9-ee4d013981f7
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+
+GET http://159.223.47.172:8080/lcms-platform/api/registry/rank-codes?filter=&page=1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
