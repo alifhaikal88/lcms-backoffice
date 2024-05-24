@@ -16,6 +16,7 @@ import {ContributorJournalEntry} from '@app/shared/models/contributor-journal-en
 import {ContributorJournalTaskStarter} from "@app/shared/models/contributor-journal-task-starter.model";
 import {ContributorJournalTransaction} from "@app/shared/models/contributor-journal-transaction.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
+import {ContributorJournalDocument} from "@app/shared/models/contributor-journal-document.model";
 
 export const FIND_ASSIGNED_CONTRIBUTOR_JOURNALS = '[ContributorJournal] Find Assigned ContributorJournals';
 export const FIND_ASSIGNED_CONTRIBUTOR_JOURNALS_SUCCESS = '[ContributorJournal] Find Assigned ContributorJournals Success';
@@ -23,10 +24,6 @@ export const FIND_ASSIGNED_CONTRIBUTOR_JOURNALS_ERROR = '[ContributorJournal] Fi
 export const FIND_POOLED_CONTRIBUTOR_JOURNALS = '[ContributorJournal] Find Pooled ContributorJournals';
 export const FIND_POOLED_CONTRIBUTOR_JOURNALS_SUCCESS = '[ContributorJournal] Find Pooled ContributorJournals Success';
 export const FIND_POOLED_CONTRIBUTOR_JOURNALS_ERROR = '[ContributorJournal] Find Pooled ContributorJournals Error';
-
-export const FIND_RECORD_CONTRIBUTOR_JOURNALS = '[ContributorJournal] Find Archived ContributorJournals';
-export const FIND_RECORD_CONTRIBUTOR_JOURNALS_SUCCESS = '[ContributorJournal] Find Archived ContributorJournals Success';
-export const FIND_RECORD_CONTRIBUTOR_JOURNALS_ERROR = '[ContributorJournal] Find Archived ContributorJournals Error';
 export const FIND_ARCHIVED_CONTRIBUTOR_JOURNALS = '[ContributorJournal] Find Archived ContributorJournals';
 export const FIND_ARCHIVED_CONTRIBUTOR_JOURNALS_SUCCESS = '[ContributorJournal] Find Archived ContributorJournals Success';
 export const FIND_ARCHIVED_CONTRIBUTOR_JOURNALS_ERROR = '[ContributorJournal] Find Archived ContributorJournals Error';
@@ -91,7 +88,7 @@ export const UPDATE_CONTRIBUTOR_JOURNAL_ENTRY_ERROR = '[ContributorJournal] Upda
 export const DELETE_CONTRIBUTOR_JOURNAL_ENTRY = '[ContributorJournal] Delete ContributorJournal Entry';
 export const DELETE_CONTRIBUTOR_JOURNAL_ENTRY_SUCCESS = '[ContributorJournal] Delete ContributorJournal Entry  Success';
 export const DELETE_CONTRIBUTOR_JOURNAL_ENTRY_ERROR = '[ContributorJournal] Delete ContributorJournal Entry  Error';
-// entry
+// transaction
 export const FIND_CONTRIBUTOR_JOURNAL_TRANSACTIONS = '[ContributorJournal] Find ContributorJournal Transaction';
 export const FIND_CONTRIBUTOR_JOURNAL_TRANSACTIONS_SUCCESS = '[ContributorJournal] Find ContributorJournal Transaction  Success';
 export const FIND_CONTRIBUTOR_JOURNAL_TRANSACTIONS_ERROR = '[ContributorJournal] Find ContributorJournal Transaction  Error';
@@ -104,6 +101,19 @@ export const UPDATE_CONTRIBUTOR_JOURNAL_TRANSACTION_ERROR = '[ContributorJournal
 export const DELETE_CONTRIBUTOR_JOURNAL_TRANSACTION = '[ContributorJournal] Delete ContributorJournal Transaction';
 export const DELETE_CONTRIBUTOR_JOURNAL_TRANSACTION_SUCCESS = '[ContributorJournal] Delete ContributorJournal Transaction  Success';
 export const DELETE_CONTRIBUTOR_JOURNAL_TRANSACTION_ERROR = '[ContributorJournal] Delete ContributorJournal Transaction  Error';
+// document
+export const FIND_CONTRIBUTOR_JOURNAL_DOCUMENTS = '[ContributorJournal] Find ContributorJournal Document';
+export const FIND_CONTRIBUTOR_JOURNAL_DOCUMENTS_SUCCESS = '[ContributorJournal] Find ContributorJournal Document  Success';
+export const FIND_CONTRIBUTOR_JOURNAL_DOCUMENTS_ERROR = '[ContributorJournal] Find ContributorJournal Document  Error';
+export const ADD_CONTRIBUTOR_JOURNAL_DOCUMENT = '[ContributorJournal] Add ContributorJournal Document';
+export const ADD_CONTRIBUTOR_JOURNAL_DOCUMENT_SUCCESS = '[ContributorJournal] Add ContributorJournal Document  Success';
+export const ADD_CONTRIBUTOR_JOURNAL_DOCUMENT_ERROR = '[ContributorJournal] Add ContributorJournal Document  Error';
+export const UPDATE_CONTRIBUTOR_JOURNAL_DOCUMENT = '[ContributorJournal] Update ContributorJournal Document';
+export const UPDATE_CONTRIBUTOR_JOURNAL_DOCUMENT_SUCCESS = '[ContributorJournal] Update ContributorJournal Document  Success';
+export const UPDATE_CONTRIBUTOR_JOURNAL_DOCUMENT_ERROR = '[ContributorJournal] Update ContributorJournal Document  Error';
+export const DELETE_CONTRIBUTOR_JOURNAL_DOCUMENT = '[ContributorJournal] Delete ContributorJournal Document';
+export const DELETE_CONTRIBUTOR_JOURNAL_DOCUMENT_SUCCESS = '[ContributorJournal] Delete ContributorJournal Document  Success';
+export const DELETE_CONTRIBUTOR_JOURNAL_DOCUMENT_ERROR = '[ContributorJournal] Delete ContributorJournal Document  Error';
 
 // navigation
 export const NAVIGATE_TO_ASSIGNED_INBOX = '[ContributorJournal] Navigate to Assigned Inbox';
@@ -406,6 +416,56 @@ export const deleteContributorJournalTransactionSuccessAction = createAction(
 
 export const deleteContributorJournalTransactionErrorAction = createAction(
     DELETE_CONTRIBUTOR_JOURNAL_TRANSACTION_ERROR,
+    props<ApplicationError>());
+
+//  document
+
+export const findContributorJournalDocumentsAction = createAction(
+    FIND_CONTRIBUTOR_JOURNAL_DOCUMENTS,
+    props<ContributorJournal>());
+
+export const findContributorJournalDocumentsSuccessAction = createAction(
+    FIND_CONTRIBUTOR_JOURNAL_DOCUMENTS_SUCCESS,
+    props<{ documents: ContributorJournalDocument[] }>());
+
+export const findContributorJournalDocumentsErrorAction = createAction(
+    FIND_CONTRIBUTOR_JOURNAL_DOCUMENTS_ERROR,
+    props<ApplicationError>());
+
+export const addContributorJournalDocumentAction = createAction(
+    ADD_CONTRIBUTOR_JOURNAL_DOCUMENT,
+    props<{ journal: ContributorJournal, document: ContributorJournalDocument }>());
+
+export const addContributorJournalDocumentSuccessAction = createAction(
+    ADD_CONTRIBUTOR_JOURNAL_DOCUMENT_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const addContributorJournalDocumentErrorAction = createAction(
+    ADD_CONTRIBUTOR_JOURNAL_DOCUMENT_ERROR,
+    props<ApplicationError>());
+
+export const updateContributorJournalDocumentAction = createAction(
+    UPDATE_CONTRIBUTOR_JOURNAL_DOCUMENT,
+    props<{ journal: ContributorJournal, document: ContributorJournalDocument }>());
+
+export const updateContributorJournalDocumentSuccessAction = createAction(
+    UPDATE_CONTRIBUTOR_JOURNAL_DOCUMENT_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const updateContributorJournalDocumentErrorAction = createAction(
+    UPDATE_CONTRIBUTOR_JOURNAL_DOCUMENT_ERROR,
+    props<ApplicationError>());
+
+export const deleteContributorJournalDocumentAction = createAction(
+    DELETE_CONTRIBUTOR_JOURNAL_DOCUMENT,
+    props<{ journal: ContributorJournal, document: ContributorJournalDocument }>());
+
+export const deleteContributorJournalDocumentSuccessAction = createAction(
+    DELETE_CONTRIBUTOR_JOURNAL_DOCUMENT_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const deleteContributorJournalDocumentErrorAction = createAction(
+    DELETE_CONTRIBUTOR_JOURNAL_DOCUMENT_ERROR,
     props<ApplicationError>());
 
 

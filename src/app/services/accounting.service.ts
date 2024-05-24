@@ -37,6 +37,7 @@ import {
 } from "@app/shared/models/yearly-closing.model";
 import {YearlyClosingTaskStarter} from "@app/shared/models/yearly-closing-task-starter.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
+import {ContributorJournalDocument} from "@app/shared/models/contributor-journal-document.model";
 
 @Injectable()
 export class AccountingService {
@@ -172,6 +173,27 @@ export class AccountingService {
 
     deleteContributorJournalTransaction(journal: ContributorJournal, transaction: ContributorJournalTransaction): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-transactions/${transaction.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    //  document
+    findContributorJournalDocuments(journal: ContributorJournal): Observable<ContributorJournalDocument[]> {
+        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-documents`;
+        return this.http.get<ContributorJournalDocument[]>(url);
+    }
+
+    addContributorJournalDocument(journal: ContributorJournal, document: ContributorJournalDocument): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-documents`;
+        return this.http.post<ApplicationSuccess>(url, document);
+    }
+
+    updateContributorJournalDocument(journal: ContributorJournal, document: ContributorJournalDocument): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-documents/${document.id}`;
+        return this.http.put<ApplicationSuccess>(url, document);
+    }
+
+    deleteContributorJournalDocument(journal: ContributorJournal, document: ContributorJournalDocument): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-journals/${journal.referenceNo}/contributor-journal-documents/${document.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 
