@@ -21,7 +21,7 @@ export class FrontdeskDashboardPage implements OnInit {
     }
 
     ngOnInit(): void {
-        this.dashboardService.findFrondeskDashboardMetrics().pipe(
+        this.dashboardService.findFrontdeskDashboardMetrics().pipe(
             untilDestroyed(this))
             .subscribe(metrics => {
                     this.metrics = metrics;

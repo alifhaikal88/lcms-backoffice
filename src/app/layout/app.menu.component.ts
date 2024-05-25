@@ -252,6 +252,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                 icon: 'pi pi-fw pi-calculator',
                 items: [
                     {
+                        label: 'Gazette Declaration',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/accounting/gazette-declarations/inbox']
+                    },
+                    {
                         label: 'Withdrawal Configuration',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/withdrawal/withdrawal-configurations']

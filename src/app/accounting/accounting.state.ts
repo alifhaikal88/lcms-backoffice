@@ -7,6 +7,8 @@ import {monthlyClosingReducer} from "@app/accounting/monthly-closings/store/mont
 import {MonthlyClosingState} from "@app/accounting/monthly-closings/store/monthly-closing.state";
 import {yearlyClosingReducer} from "@app/accounting/yearly-closings/store/yearly-closing.reducer";
 import {YearlyClosingState} from "@app/accounting/yearly-closings/store/yearly-closing.state";
+import {GazetteDeclarationState} from "@app/accounting/gazette-declarations/store/gazette-declaration.state";
+import {gazetteDeclarationReducer} from "@app/accounting/gazette-declarations/store/gazette-declaration.reducer";
 
 export const FEATURE_NAME = 'accounting';
 export const selectAccountingModuleState = createFeatureSelector<AccountingModuleState>(
@@ -14,15 +16,17 @@ export const selectAccountingModuleState = createFeatureSelector<AccountingModul
 );
 
 export interface AccountingModuleState {
-    contributorJournalState:ContributorJournalState;
-    yearlyClosingState:YearlyClosingState;
-    monthlyClosingState:MonthlyClosingState;
+    contributorJournalState: ContributorJournalState;
+    yearlyClosingState: YearlyClosingState;
+    monthlyClosingState: MonthlyClosingState;
+    gazetteDeclarationState: GazetteDeclarationState;
 }
 
 export const reducers: ActionReducerMap<AccountingModuleState> = {
     contributorJournalState: contributorJournalReducer,
     yearlyClosingState: yearlyClosingReducer,
     monthlyClosingState: monthlyClosingReducer,
+    gazetteDeclarationState: gazetteDeclarationReducer,
 };
 
 export interface State extends AppState {

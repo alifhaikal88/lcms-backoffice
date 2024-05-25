@@ -55,6 +55,46 @@ import {YearlyClosingWorkflowPage} from "@app/accounting/yearly-closings/pages/w
 import {
     YearlyClosingTaskStarterPage
 } from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-task-starter.page";
+import {PartnerPaymentInboxPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-inbox.page";
+import {
+    PartnerPaymentAssignedTaskPage
+} from "@app/payment/partner-payments/pages/inbox/partner-payment-assigned-task.page";
+import {PartnerPaymentPooledTaskPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-pooled-task.page";
+import {
+    PartnerPaymentArchivedRecordPage
+} from "@app/payment/partner-payments/pages/inbox/partner-payment-archived-record.page";
+import {PartnerPaymentReportPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-report.page";
+import {PartnerPaymentWorkflowPage} from "@app/payment/partner-payments/pages/workflow/partner-payment-workflow.page";
+import {
+    PartnerPaymentTaskStarterPage
+} from "@app/payment/partner-payments/pages/workflow/partner-payment-task-starter.page";
+import {
+    PartnerPaymentTaskDetailPage
+} from "@app/payment/partner-payments/pages/workflow/partner-payment-task-detail.page";
+import {
+    GazetteDeclarationInboxPage
+} from "@app/accounting/gazette-declarations/pages/inbox/gazette-declaration-inbox.page";
+import {
+    GazetteDeclarationAssignedTaskPage
+} from "@app/accounting/gazette-declarations/pages/inbox/gazette-declaration-assigned-task.page";
+import {
+    GazetteDeclarationPooledTaskPage
+} from "@app/accounting/gazette-declarations/pages/inbox/gazette-declaration-pooled-task.page";
+import {
+    GazetteDeclarationArchivedRecordPage
+} from "@app/accounting/gazette-declarations/pages/inbox/gazette-declaration-archived-record.page";
+import {
+    GazetteDeclarationReportPage
+} from "@app/accounting/gazette-declarations/pages/inbox/gazette-declaration-report.page";
+import {
+    GazetteDeclarationWorkflowPage
+} from "@app/accounting/gazette-declarations/pages/workflow/gazette-declaration-workflow.page";
+import {
+    GazetteDeclarationTaskStarterPage
+} from "@app/accounting/gazette-declarations/pages/workflow/gazette-declaration-task-starter.page";
+import {
+    GazetteDeclarationTaskDetailPage
+} from "@app/accounting/gazette-declarations/pages/workflow/gazette-declaration-task-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -192,6 +232,55 @@ import {
                         path: 'task/:taskId',
                         data: {breadcrumb: 'Task Detail'},
                         component: MonthlyClosingTaskDetailPage,
+                    },
+                ]
+            },
+            {
+                path: 'gazette-declarations/inbox',
+                data: {breadcrumb: 'Gazette Declaration'},
+                component: GazetteDeclarationInboxPage,
+                children: [
+                    {
+                        path: '',
+                        redirectTo: 'assigned',
+                        pathMatch: 'full'
+                    },
+                    {
+                        path: 'assigned',
+                        data: {breadcrumb: 'My Tasks'},
+                        component: GazetteDeclarationAssignedTaskPage,
+                    },
+                    {
+                        path: 'pooled',
+                        data: {breadcrumb: 'Open Tasks'},
+                        component: GazetteDeclarationPooledTaskPage,
+                    },
+                    {
+                        path: 'archived',
+                        data: {breadcrumb: 'Archived Tasks'},
+                        component: GazetteDeclarationArchivedRecordPage,
+                    },
+                    {
+                        path: 'report',
+                        data: {breadcrumb: 'Reports'},
+                        component: GazetteDeclarationReportPage,
+                    },
+                ]
+            },
+            {
+                path: 'gazette-declarations/workflow',
+                data: {breadcrumb: 'Gazette Declaration'},
+                component: GazetteDeclarationWorkflowPage,
+                children: [
+                    {
+                        path: 'new',
+                        data: {breadcrumb: 'Start Task'},
+                        component: GazetteDeclarationTaskStarterPage,
+                    },
+                    {
+                        path: 'task/:taskId',
+                        data: {breadcrumb: 'Task Detail'},
+                        component: GazetteDeclarationTaskDetailPage,
                     },
                 ]
 

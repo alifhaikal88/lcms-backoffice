@@ -38,6 +38,23 @@ import {
 import {YearlyClosingTaskStarter} from "@app/shared/models/yearly-closing-task-starter.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
 import {ContributorJournalDocument} from "@app/shared/models/contributor-journal-document.model";
+import {
+    PartnerPayment, PartnerPaymentRecordSummary,
+    PartnerPaymentRecordSummaryResult, PartnerPaymentResult, PartnerPaymentTaskSummary,
+    PartnerPaymentTaskSummaryResult
+} from "@app/shared/models/partner-payment.model";
+import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task-starter.model";
+import {PartnerPaymentWithdrawal} from "@app/shared/models/partner-payment-withdrawal.model";
+import {
+    GazetteDeclaration, GazetteDeclarationRecordSummary,
+    GazetteDeclarationRecordSummaryResult, GazetteDeclarationResult, GazetteDeclarationTaskSummary,
+    GazetteDeclarationTaskSummaryResult
+} from "@app/shared/models/gazette-declaration.model";
+import {GazetteDeclarationTaskStarter} from "@app/shared/models/gazette-declaration-task-starter.model";
+import {GazetteDeclarationAccount} from "@app/shared/models/gazette-declaration-account.model";
+import {GazetteDeclarationVoucher} from "@app/shared/models/gazette-declaration-voucher.model";
+import {GazetteDeclarationTransaction} from "@app/shared/models/gazette-declaration-transaction.model";
+import {GazetteDeclarationDocument} from "@app/shared/models/gazette-declaration-document.model";
 
 @Injectable()
 export class AccountingService {
@@ -425,4 +442,135 @@ export class AccountingService {
     // }
 
     // business
+
+
+    // =================================================================================================================
+    // PARTNER PAYMENT
+    // =================================================================================================================
+
+    findGazetteDeclarationByReferenceNo(referenceNo: string): Observable<GazetteDeclaration> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/${referenceNo}`;
+        return this.http.get<GazetteDeclaration>(url);
+    }
+
+    findAssignedGazetteDeclarations(filter: string, page: number): Observable<GazetteDeclarationTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<GazetteDeclarationTaskSummaryResult>(url);
+    }
+
+    findPooledGazetteDeclarations(filter: string, page: number): Observable<GazetteDeclarationTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<GazetteDeclarationTaskSummaryResult>(url);
+    }
+
+    findArchivedGazetteDeclarations(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<GazetteDeclarationRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/gazette-declarations/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<GazetteDeclarationRecordSummaryResult>(url);
+    }
+
+    findGazetteDeclarationTaskByTaskId(taskId: string): Observable<GazetteDeclarationTaskSummary> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<GazetteDeclarationTaskSummary>(url);
+    }
+
+    findGazetteDeclarationRecordByRecordId(recordId: string): Observable<GazetteDeclarationRecordSummary> {
+        return this.http.get<GazetteDeclarationRecordSummary>(
+            this.ENDPOINT_API + '/gazette-declarations/view-record/' + recordId
+        );
+    }
+
+    findPagedGazetteDeclarations(filter: string, page: number): Observable<GazetteDeclarationResult> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/gazette-declarations?filter=${filter}&page=${page}`;
+        return this.http.get<GazetteDeclarationResult>(url);
+    }
+
+    startGazetteDeclarationTask(drafter: GazetteDeclarationTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/start-task`;
+        return this.http.post<ApplicationSuccess>(url, drafter);
+    }
+
+    completeGazetteDeclarationTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseGazetteDeclarationTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/release-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    claimGazetteDeclarationTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/claim-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    removeGazetteDeclarationTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/remove-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, remover);
+    }
+
+    updateGazetteDeclaration(payment: GazetteDeclaration): Observable<GazetteDeclaration> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/${payment.uuid}`;
+        return this.http.put<GazetteDeclaration>(url, payment);
+    }
+
+    queryGazetteDeclarationTask(taskId: string, task: TaskQuerier): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/query/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
+    }
+
+    countGazetteDeclarationTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/task-count`;
+        return this.http.get<TaskCount>(url);
+    }
+
+    //  account
+    findGazetteDeclarationAccounts(payment: GazetteDeclaration): Observable<GazetteDeclarationAccount[]> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/${payment.uuid}/gazette-declaration-accounts`;
+        return this.http.get<GazetteDeclarationAccount[]>(url);
+    }
+
+    //  voucher
+    findGazetteDeclarationVouchers(payment: GazetteDeclaration): Observable<GazetteDeclarationVoucher[]> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/${payment.uuid}/gazette-declaration-vouchers`;
+        return this.http.get<GazetteDeclarationVoucher[]>(url);
+    }
+
+    //  transaction
+    findGazetteDeclarationTransactions(closing: GazetteDeclaration): Observable<GazetteDeclarationTransaction[]> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/${closing.referenceNo}/gazette-declaration-transactions`;
+        return this.http.get<GazetteDeclarationTransaction[]>(url);
+    }
+
+    addGazetteDeclarationTransaction(closing: GazetteDeclaration, transaction: GazetteDeclarationTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/${closing.referenceNo}/gazette-declaration-transactions`;
+        return this.http.post<ApplicationSuccess>(url, transaction);
+    }
+
+    updateGazetteDeclarationTransaction(closing: GazetteDeclaration, transaction: GazetteDeclarationTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/${closing.referenceNo}/gazette-declaration-transactions/${transaction.id}`;
+        return this.http.put<ApplicationSuccess>(url, transaction);
+    }
+
+    deleteGazetteDeclarationTransaction(closing: GazetteDeclaration, transaction: GazetteDeclarationTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/${closing.referenceNo}/gazette-declaration-transactions/${transaction.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    //  document
+    findGazetteDeclarationDocuments(closing: GazetteDeclaration): Observable<GazetteDeclarationDocument[]> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/${closing.referenceNo}/gazette-declaration-documents`;
+        return this.http.get<GazetteDeclarationDocument[]>(url);
+    }
+
+
 }

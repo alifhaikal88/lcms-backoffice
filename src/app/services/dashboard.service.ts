@@ -11,6 +11,7 @@ import {
     ApplicationNotificationResult
 } from "@app/shared/models/application-notification.model";
 import {UserProfile} from "@app/shared/models/user-profile.model";
+import {MsdDashboardMetric} from "@app/shared/models/msd-dashboard-model";
 
 @Injectable()
 export class DashboardService {
@@ -24,13 +25,22 @@ export class DashboardService {
     // FRONTDESK
     // ============================================================================================
 
-    findFrondeskDashboardMetrics(): Observable<FrontdeskDashboardMetric[]> {
+    findFrontdeskDashboardMetrics(): Observable<FrontdeskDashboardMetric[]> {
         const url = `${this.ENDPOINT_API}/frontdesk-dashboard-metrics`;
         return this.http.get<FrontdeskDashboardMetric[]>(url);
     }
 
     // ============================================================================================
-    // USER PROFLE
+    // MSD
+    // ============================================================================================
+
+    findMsdDashboardMetrics(): Observable<MsdDashboardMetric[]> {
+        const url = `${this.ENDPOINT_API}/msd-dashboard-metrics`;
+        return this.http.get<MsdDashboardMetric[]>(url);
+    }
+
+    // ============================================================================================
+    // USER PROFILE
     // ============================================================================================
 
     findMyUserProfile(): Observable<UserProfile> {

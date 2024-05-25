@@ -114,6 +114,74 @@ import {YearlyClosingCheckPage} from "@app/accounting/yearly-closings/pages/work
 import {
     ContributorJournalTransactionEditorDialog
 } from "@app/accounting/contributor-journals/components/contributor-journal-transaction-editor.dialog";
+import {
+    PartnerPaymentTransactionEditorDialog
+} from "@app/payment/partner-payments/components/partner-payment-transaction-editor.dialog";
+import {PartnerPaymentEditorDialog} from "@app/payment/partner-payments/components/partner-payment-editor.dialog";
+import {PartnerPaymentSidebar} from "@app/payment/partner-payments/components/partner-payment.sidebar";
+import {PartnerPaymentInboxPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-inbox.page";
+import {PartnerPaymentWorkflowPage} from "@app/payment/partner-payments/pages/workflow/partner-payment-workflow.page";
+import {
+    PartnerPaymentAssignedTaskPage
+} from "@app/payment/partner-payments/pages/inbox/partner-payment-assigned-task.page";
+import {PartnerPaymentPooledTaskPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-pooled-task.page";
+import {
+    PartnerPaymentArchivedRecordPage
+} from "@app/payment/partner-payments/pages/inbox/partner-payment-archived-record.page";
+import {
+    PartnerPaymentTaskStarterPage
+} from "@app/payment/partner-payments/pages/workflow/partner-payment-task-starter.page";
+import {PartnerPaymentPage} from "@app/payment/partner-payments/pages/workflow/partner-payment.page";
+import {PartnerPaymentTaskPage} from "@app/payment/partner-payments/pages/workflow/partner-payment-task.page";
+import {
+    PartnerPaymentTaskDetailPage
+} from "@app/payment/partner-payments/pages/workflow/partner-payment-task-detail.page";
+import {PartnerPaymentDraftPage} from "@app/payment/partner-payments/pages/workflow/partner-payment-draft.page";
+import {
+    PartnerPaymentRecordDetailPage
+} from "@app/payment/partner-payments/pages/archive/partner-payment-record-detail.page";
+import {PartnerPaymentReportPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-report.page";
+import {
+    GazetteDeclarationTransactionEditorDialog
+} from "@app/accounting/gazette-declarations/components/gazette-declaration-transaction-editor.dialog";
+import {
+    GazetteDeclarationEditorDialog
+} from "@app/accounting/gazette-declarations/components/gazette-declaration-editor.dialog";
+import {GazetteDeclarationSidebar} from "@app/accounting/gazette-declarations/components/gazette-declaration.sidebar";
+import {
+    GazetteDeclarationInboxPage
+} from "@app/accounting/gazette-declarations/pages/inbox/gazette-declaration-inbox.page";
+import {
+    GazetteDeclarationWorkflowPage
+} from "@app/accounting/gazette-declarations/pages/workflow/gazette-declaration-workflow.page";
+import {
+    GazetteDeclarationAssignedTaskPage
+} from "@app/accounting/gazette-declarations/pages/inbox/gazette-declaration-assigned-task.page";
+import {
+    GazetteDeclarationPooledTaskPage
+} from "@app/accounting/gazette-declarations/pages/inbox/gazette-declaration-pooled-task.page";
+import {
+    GazetteDeclarationArchivedRecordPage
+} from "@app/accounting/gazette-declarations/pages/inbox/gazette-declaration-archived-record.page";
+import {
+    GazetteDeclarationTaskStarterPage
+} from "@app/accounting/gazette-declarations/pages/workflow/gazette-declaration-task-starter.page";
+import {GazetteDeclarationPage} from "@app/accounting/gazette-declarations/pages/workflow/gazette-declaration.page";
+import {
+    GazetteDeclarationTaskPage
+} from "@app/accounting/gazette-declarations/pages/workflow/gazette-declaration-task.page";
+import {
+    GazetteDeclarationTaskDetailPage
+} from "@app/accounting/gazette-declarations/pages/workflow/gazette-declaration-task-detail.page";
+import {
+    GazetteDeclarationDraftPage
+} from "@app/accounting/gazette-declarations/pages/workflow/gazette-declaration-draft.page";
+import {
+    GazetteDeclarationRecordDetailPage
+} from "@app/accounting/gazette-declarations/pages/archive/gazette-declaration-record-detail.page";
+import {
+    GazetteDeclarationReportPage
+} from "@app/accounting/gazette-declarations/pages/inbox/gazette-declaration-report.page";
 
 @NgModule({
     imports: [
@@ -179,6 +247,22 @@ import {
         MonthlyClosingDraftPage,
         MonthlyClosingCheckPage,
         MonthlyClosingRecordDetailPage,
+        // gazette declaration
+        GazetteDeclarationTransactionEditorDialog,
+        GazetteDeclarationEditorDialog,
+        GazetteDeclarationSidebar,
+        GazetteDeclarationInboxPage,
+        GazetteDeclarationWorkflowPage,
+        GazetteDeclarationAssignedTaskPage,
+        GazetteDeclarationPooledTaskPage,
+        GazetteDeclarationArchivedRecordPage,
+        GazetteDeclarationTaskStarterPage,
+        GazetteDeclarationPage,
+        GazetteDeclarationTaskPage,
+        GazetteDeclarationTaskDetailPage,
+        GazetteDeclarationDraftPage,
+        GazetteDeclarationRecordDetailPage,
+        GazetteDeclarationReportPage,
 
     ],
     exports: [],

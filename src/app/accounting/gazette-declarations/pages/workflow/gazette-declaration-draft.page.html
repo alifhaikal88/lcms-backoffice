@@ -1,0 +1,168 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="p-card px-3 py-3">
+            <div class="flex justify-content-between">
+                <div>
+                    <h5> {{ gazetteDeclarationTask?.referenceNo }}: {{ gazetteDeclarationTask?.description }} </h5>
+                </div>
+                <div class="flex">
+                    <div class="badge-container">
+                        <ng-container *ngFor="let state of states; let i = index; let last = last;">
+                            <div class="badge-item">
+                                <p-badge [value]="state.status"
+                                         [ngClass]="{'state-badge-on': state.current, 'state-badge-off': !state.current}"></p-badge>
+                            </div>
+                            <!-- Display the arrow icon for all items except the last one -->
+                            <i *ngIf="!last" class="pi pi-chevron-right arrow-icon"></i>
+                        </ng-container>
+                    </div>
+                    <p-button
+                        icon="pi pi-ellipsis-v"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="onShowMenu($event,actionContextMenu)">
+                    </p-button>
+                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+                </div>
+            </div>
+            <p-divider></p-divider>
+            <div class="formgrid grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Description</label>
+                    <p>{{ gazetteDeclarationTask.document.description }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <p-tabView>
+            <p-tabPanel header="Accounts">
+                <p-table
+                    [value]="(gazetteDeclarationAccounts$|async) || []"
+                    dataKey="id">
+                    <ng-template pTemplate="caption">
+                        <div class="flex align-items-center justify-content-between">
+                            <h5>Withdrawals</h5>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-2 text-left">Reference No</th>
+                            <th class="col-2 text-left">Military Id</th>
+                            <th class="col-4 text-left">Name</th>
+                            <th class="col-2 text-center">Type</th>
+                            <th class="col-2 text-right">Amount</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body">
+                        <tr>
+                            <td class="text-left">
+                                {{ rowData?.withdrawal?.referenceNo }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.withdrawal?.militaryId }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.withdrawal?.contributor?.name }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.withdrawal?.withdrawalType }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.withdrawal?.approvedAmount | number:'1.2-2' }}
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </p-tabPanel>
+            <p-tabPanel header="SPBL Journal">
+                <p-table
+                    [value]="(gazetteDeclarationTransactions$|async) || []"
+                    dataKey="id">
+                    <ng-template pTemplate="caption">
+                        <div class="flex align-items-center justify-content-between">
+                            <h5>Journal Entries</h5>
+                            <button (click)="addTransaction()"
+                                    icon="pi pi-plus"
+                                    label="Add"
+                                    pButton pRipple></button>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-8 text-left">Code</th>
+                            <th class="col-2 text-right">Debit</th>
+                            <th class="col-2 text-right">Credit</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body">
+                        <tr>
+                            <td class="text-left">
+                                {{ rowData?.accountCode?.code }} {{ rowData?.accountCode?.description }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.debit | number:'1.2-2' }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.credit | number:'1.2-2' }}
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </p-tabPanel>
+        </p-tabView>
+    </div>
+</div>
+<div class="grid">
+    <div class="col-12">
+        <div class="flex justify-content-end py-3">
+            <button pButton pRipple
+                    (click)="goBack()"
+                    label="Back"
+                    class="lcms-button-back mr-2"></button>
+            <button pButton pRipple
+                    (click)="completeTask()"
+                    label="Register"
+                    class="lcms-button-workflow mr-2"></button>
+        </div>
+    </div>
+</div>
+
+<ng-container *ngIf="gazetteDeclaration">
+    <lcms-about-dialog
+        (onClose)="hideAboutDialog()"
+        [display]="displayAboutDialog"
+        [flowData]="gazetteDeclaration.flowData">
+    </lcms-about-dialog>
+</ng-container>
+
+<lcms-gazette-declaration-editor-dialog
+    (hideDialog)="hideEditorDialog()"
+    [showDialog]="displayEditorDialog"
+    [gazetteDeclaration]="gazetteDeclaration"
+    (update)="onUpdate($event)">
+</lcms-gazette-declaration-editor-dialog>
+
+<lcms-gazette-declaration-transaction-editor-dialog
+    (onAdd)="onAddTransaction($event)"
+    (onUpdate)="onUpdateTransaction($event)"
+    (onDelete)="onDeleteTransaction($event)"
+    (hideDialog)="hideTransactionEditor()"
+    [gazetteDeclaration]="gazetteDeclarationTask.document"
+    [gazetteDeclarationTransaction]="selectedTransaction"
+    [showDialog]="displayTransactionEditorDialog">
+</lcms-gazette-declaration-transaction-editor-dialog>
