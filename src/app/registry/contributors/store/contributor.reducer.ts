@@ -6,7 +6,7 @@ import {
     findContributorAuditsSuccessAction,
     findContributorBeneficiariesSuccessAction,
     findContributorByIdSuccessAction,
-    findContributorByUuidSuccessAction,
+    findContributorByUuidSuccessAction, findContributorServicesSuccessAction,
     findPagedContributorsSuccessAction,
     lookupContributorsSuccessAction
 } from "@app/registry/contributors/store/contributor.action";
@@ -28,6 +28,9 @@ const reducer = createReducer(
     }),
     on(findContributorAccountsSuccessAction, (state, {accounts}) => {
         return {...state, contributorAccounts: accounts};
+    }),
+    on(findContributorServicesSuccessAction, (state, {services}) => {
+        return {...state, contributorServices: services};
     }),
     on(findContributorAuditsSuccessAction, (state, {audits}) => {
         return {...state, contributorAudits: audits};

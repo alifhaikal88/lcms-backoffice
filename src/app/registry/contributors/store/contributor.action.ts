@@ -6,6 +6,7 @@ import {ContributorBeneficiary} from "@app/shared/models/contributor-beneficiary
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {Contribution} from "@app/shared/models/contribution.model";
 import {ContributorAudit} from "@app/shared/models/contributor-audit.model";
+import {ContributorService} from "@app/shared/models/contributor-service.model";
 
 export const FIND_PAGED_CONTRIBUTORS = '[Contributor] Find Paged Contributors';
 export const FIND_PAGED_CONTRIBUTORS_SUCCESS = '[Contributor] Find Paged Contributors Success';
@@ -27,6 +28,11 @@ export const UPDATE_CONTRIBUTOR_ERROR = '[Contributor] Update Contributor Error'
 export const FIND_CONTRIBUTOR_ACCOUNTS = '[Contributor] Find Contributor Account';
 export const FIND_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[Contributor] Find Contributor Account  Success';
 export const FIND_CONTRIBUTOR_ACCOUNTS_ERROR = '[Contributor] Find Contributor Account  Error';
+
+// services
+export const FIND_CONTRIBUTOR_SERVICES = '[Contributor] Find Contributor Service';
+export const FIND_CONTRIBUTOR_SERVICES_SUCCESS = '[Contributor] Find Contributor Service  Success';
+export const FIND_CONTRIBUTOR_SERVICES_ERROR = '[Contributor] Find Contributor Service  Error';
 
 // contributions
 export const FIND_CONTRIBUTIONS = '[Contributor] Find Contribution';
@@ -51,7 +57,6 @@ export const UPDATE_CONTRIBUTOR_BENEFICIARY_ERROR = '[Contributor] Update Contri
 export const DELETE_CONTRIBUTOR_BENEFICIARY = '[Contributor] Delete Contributor Beneficiary';
 export const DELETE_CONTRIBUTOR_BENEFICIARY_SUCCESS = '[Contributor] Delete Contributor Beneficiary  Success';
 export const DELETE_CONTRIBUTOR_BENEFICIARY_ERROR = '[Contributor] Delete Contributor Beneficiary  Error';
-
 
 
 // business
@@ -134,6 +139,20 @@ export const findContributorAccountsErrorAction = createAction(
     FIND_CONTRIBUTOR_ACCOUNTS_ERROR,
     props<ApplicationError>());
 
+// services
+
+export const findContributorServicesAction = createAction(
+    FIND_CONTRIBUTOR_SERVICES,
+    props<Contributor>());
+
+export const findContributorServicesSuccessAction = createAction(
+    FIND_CONTRIBUTOR_SERVICES_SUCCESS,
+    props<{ services: ContributorService[] }>());
+
+export const findContributorServicesErrorAction = createAction(
+    FIND_CONTRIBUTOR_SERVICES_ERROR,
+    props<ApplicationError>());
+
 // audits
 
 export const findContributorAuditsAction = createAction(
@@ -212,7 +231,6 @@ export const deleteContributorBeneficiarySuccessAction = createAction(
 export const deleteContributorBeneficiaryErrorAction = createAction(
     DELETE_CONTRIBUTOR_BENEFICIARY_ERROR,
     props<ApplicationError>());
-
 
 
 // navigate

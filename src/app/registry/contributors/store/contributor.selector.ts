@@ -8,5 +8,6 @@ export const selectContributorChoices = createSelector(selectContributorState, s
 
 export const selectContributorAudits = createSelector(selectContributorState, state => state.contributorAudits);
 export const selectContributorAccounts = createSelector(selectContributorState, state => state.contributorAccounts);
+export const selectContributorServices = createSelector(selectContributorState, state => state.contributorServices);
 export const selectContributorBeneficiaries = createSelector(selectContributorState, state => state.contributorBeneficiaries);
 export const selectContributions = createSelector(selectContributorState, state => state.contributions);

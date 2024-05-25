@@ -89,6 +89,67 @@
 
     <div class="col-12">
         <p-tabView>
+            <p-tabPanel header="Services ({{(contributorServices$|async).length}})">
+                <p-table
+                    [value]="(contributorServices$|async) || []"
+                    dataKey="id">
+                    <ng-template pTemplate="caption">
+                        <div class="flex align-items-center justify-content-between">
+                            <h5>Services</h5>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th style="width: 3rem"></th>
+                            <th class="col-2 text-left">MilitaryId</th>
+                            <th class="col-2 text-center">Force</th>
+                            <th class="col-4 text-center">Service</th>
+                            <th class="col-2 text-center">Status</th>
+                            <th class="col-2 text-center">Action</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body" let-expanded="expanded">
+                        <tr>
+                            <td>
+                                <button type="button" pButton pRipple [pRowToggler]="rowData"
+                                        class="p-button-text p-button-rounded p-button-plain"
+                                        [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.militaryId }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.militaryForce | militaryForcePipe }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.militaryService | militaryServicePipe }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.serviceStatus }}
+                            </td>
+                            <td class="text-center">
+                                <p-button pRipple
+                                          class="ml-1"
+                                          [pTooltip]="'View'"
+                                          [icon]="'pi pi-eye'">
+                                </p-button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="rowexpansion" let-rowData>
+                        <tr>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </p-tabPanel>
+
             <p-tabPanel header="Accounts ({{(contributorAccounts$|async).length}})">
                 <p-table
                     [value]="(contributorAccounts$|async) || []"

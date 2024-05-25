@@ -30,6 +30,9 @@ import {
     findContributorByUuidAction,
     findContributorByUuidErrorAction,
     findContributorByUuidSuccessAction,
+    findContributorServicesAction,
+    findContributorServicesErrorAction,
+    findContributorServicesSuccessAction,
     findPagedContributorsAction,
     findPagedContributorsErrorAction,
     findPagedContributorsSuccessAction,
@@ -129,6 +132,17 @@ export class ContributorEffects {
                 .pipe(
                     map((accounts) => findContributorAccountsSuccessAction({accounts})),
                     catchError(error => of(findContributorAccountsErrorAction(error))))),
+        ));
+
+    // services
+
+    findContributorServices$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributorServicesAction),
+            switchMap(contributor => this.registryService.findContributorServices(contributor)
+                .pipe(
+                    map((services) => findContributorServicesSuccessAction({services})),
+                    catchError(error => of(findContributorServicesErrorAction(error))))),
         ));
 
     // audits

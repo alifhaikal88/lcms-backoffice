@@ -43,6 +43,7 @@ import {
 } from "@app/shared/models/contributor-account-yearly-closing-balance.model";
 import {DormantCode, DormantCodeResult} from "@app/shared/models/dormant-code.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
+import {ContributorService} from "@app/shared/models/contributor-service.model";
 
 @Injectable()
 export class RegistryService {
@@ -286,6 +287,12 @@ export class RegistryService {
     findContributorAccounts(contributor: Contributor): Observable<ContributorAccount[]> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-accounts`);
         return this.http.get<ContributorAccount[]>(url);
+    }
+
+    // contributor services
+    findContributorServices(contributor: Contributor): Observable<ContributorService[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-services`);
+        return this.http.get<ContributorService[]>(url);
     }
 
     // audits

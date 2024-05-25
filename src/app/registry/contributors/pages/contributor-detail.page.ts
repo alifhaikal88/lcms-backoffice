@@ -10,14 +10,14 @@ import {
     selectContributor,
     selectContributorAccounts,
     selectContributorAudits,
-    selectContributorBeneficiaries,
+    selectContributorBeneficiaries, selectContributorServices,
 } from '@app/registry/contributors/store/contributor.selector';
 import {
     findContributionsAction,
     findContributorAccountsAction,
     findContributorAuditsAction,
     findContributorBeneficiariesAction,
-    findContributorByUuidAction,
+    findContributorByUuidAction, findContributorServicesAction,
     updateContributorAction
 } from '@app/registry/contributors/store/contributor.action';
 import {FormBuilder, FormGroup} from '@angular/forms';
@@ -27,6 +27,7 @@ import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {Contribution} from "@app/shared/models/contribution.model";
 import {ContributorAudit} from "@app/shared/models/contributor-audit.model";
 import {ContributorBeneficiary} from "@app/shared/models/contributor-beneficiary.model";
+import {ContributorService} from "@app/shared/models/contributor-service.model";
 
 @UntilDestroy()
 @Component({
@@ -37,6 +38,7 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
     contributor$: Observable<Contributor>;
     contributor!: Contributor;
     contributorAccounts$: Observable<ContributorAccount[]>;
+    contributorServices$: Observable<ContributorService[]>;
     contributorBeneficiaries$: Observable<ContributorBeneficiary[]>;
     contributorAudits$: Observable<ContributorAudit[]>;
     contributions$: Observable<Contribution[]>;
@@ -52,6 +54,7 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
         private confirmationService: ConfirmationService) {
         this.contributor$ = this.store.pipe(select(selectContributor));
         this.contributorAccounts$ = this.store.pipe(select(selectContributorAccounts));
+        this.contributorServices$ = this.store.pipe(select(selectContributorServices));
         this.contributorBeneficiaries$ = this.store.pipe(select(selectContributorBeneficiaries));
         this.contributorAudits$ = this.store.pipe(select(selectContributorAudits));
         this.contributions$ = this.store.pipe(select(selectContributions));
@@ -75,6 +78,7 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
                 console.log(contributor);
                 this.contributor = contributor;
                 this.store.dispatch(findContributorAccountsAction(contributor));
+                this.store.dispatch(findContributorServicesAction(contributor));
                 this.store.dispatch(findContributorBeneficiariesAction(contributor));
                 this.store.dispatch(findContributorAuditsAction(contributor));
                 this.store.dispatch(findContributionsAction(contributor));
