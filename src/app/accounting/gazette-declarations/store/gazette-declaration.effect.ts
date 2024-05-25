@@ -55,30 +55,31 @@ import {
     deleteGazetteDeclarationTransactionAction,
     deleteGazetteDeclarationTransactionSuccessAction,
     deleteGazetteDeclarationTransactionErrorAction,
-    findGazetteDeclarationDocumentsAction, findGazetteDeclarationDocumentsSuccessAction,
+    findGazetteDeclarationDocumentsAction,
+    findGazetteDeclarationDocumentsSuccessAction,
+    findDormantContributorAccountsAction,
+    findDormantContributorAccountsSuccessAction,
+    findDormantContributorAccountsErrorAction,
+    findDormantVouchersAction,
+    findDormantVouchersSuccessAction,
+    findDormantVouchersErrorAction,
 } from '@app/accounting/gazette-declarations/store/gazette-declaration.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {selectGazetteDeclaration} from "@app/accounting/gazette-declarations/store/gazette-declaration.selector";
 import {GazetteDeclaration} from "@app/shared/models/gazette-declaration.model";
-import {selectReferralPayment} from "@app/payment/referral-payments/store/referral-payment.selector";
-import {Payment} from "@app/shared/models/payment.model";
 import {findReferralPaymentByReferenceNoAction} from "@app/payment/referral-payments/store/referral-payment.action";
-import {
-    findUndisbursedAtm101WithdrawalsAction,
-    findUndisbursedAtm101WithdrawalsErrorAction,
-    findUndisbursedAtm101WithdrawalsSuccessAction,
-    findUndisbursedKwdsWithdrawalsAction,
-    findUndisbursedKwdsWithdrawalsErrorAction,
-    findUndisbursedKwdsWithdrawalsSuccessAction
-} from "@app/payment/partner-payments/store/partner-payment.action";
+import {PaymentService} from "@app/services/payment.service";
+import {RegistryService} from "@app/services/registry.service";
 
 @Injectable()
 export class GazetteDeclarationEffects {
     constructor(private action$: Actions,
                 private router: Router,
                 private store: Store<AppState>,
-                private accountingService: AccountingService) {
+                private accountingService: AccountingService,
+                private registryService: RegistryService,
+                private paymentService: PaymentService) {
     }
 
     findGazetteDeclarationByReferenceNo$ = createEffect(() =>
@@ -406,10 +407,6 @@ export class GazetteDeclarationEffects {
                     catchError(error => of(addGazetteDeclarationTransactionErrorAction(error)))
                 )
             ),
-            withLatestFrom(this.store.pipe(select(selectReferralPayment))),
-            concatMap(([action, declaration]: [TypedAction<any>, GazetteDeclaration]) => [
-                findReferralPaymentByReferenceNoAction({referenceNo: declaration.referenceNo})
-            ])
         ));
 
     updateGazetteDeclarationTransaction$ = createEffect(() =>
@@ -421,10 +418,6 @@ export class GazetteDeclarationEffects {
                     catchError(error => of(updateGazetteDeclarationTransactionErrorAction(error)))
                 )
             ),
-            withLatestFrom(this.store.pipe(select(selectReferralPayment))),
-            concatMap(([action, declaration]: [TypedAction<any>, GazetteDeclaration]) => [
-                findReferralPaymentByReferenceNoAction({referenceNo: declaration.referenceNo})
-            ])
         ));
 
     deleteGazetteDeclarationTransaction$ = createEffect(() =>
@@ -436,10 +429,6 @@ export class GazetteDeclarationEffects {
                     catchError(error => of(deleteGazetteDeclarationTransactionErrorAction(error)))
                 )
             ),
-            withLatestFrom(this.store.pipe(select(selectReferralPayment))),
-            concatMap(([action, declaration]: [TypedAction<any>, GazetteDeclaration]) => [
-                findReferralPaymentByReferenceNoAction({referenceNo: declaration.referenceNo})
-            ])
         ));
 
     // documents
@@ -460,27 +449,28 @@ export class GazetteDeclarationEffects {
                         })))
                     )
             )
-        ));
+        )
+    );
 
 
     // dormant accounts, vouchers
-    // findUndisbursedKwdsWithdrawals$ = createEffect(() =>
-    //     this.action$.pipe(
-    //         ofType(findUndisbursedKwdsWithdrawalsAction),
-    //         switchMap(action => this.withdrawalService.findUndisbursedKwdsWithdrawals(action.cappedAmount)
-    //             .pipe(
-    //                 map((result) => findUndisbursedKwdsWithdrawalsSuccessAction({withdrawals: result})),
-    //                 catchError(error => of(findUndisbursedKwdsWithdrawalsErrorAction(error))))),
-    //     ));
-    //
-    // findUndisbursedAtm101Withdrawals$ = createEffect(() =>
-    //     this.action$.pipe(
-    //         ofType(findUndisbursedAtm101WithdrawalsAction),
-    //         switchMap(action => this.withdrawalService.findUndisbursedAtm101Withdrawals(action.cappedAmount)
-    //             .pipe(
-    //                 map((result) => findUndisbursedAtm101WithdrawalsSuccessAction({withdrawals: result})),
-    //                 catchError(error => of(findUndisbursedAtm101WithdrawalsErrorAction(error))))),
-    //     ));
-    //
+    findDormantContributorAccounts$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findDormantContributorAccountsAction),
+            switchMap(action => this.registryService.findDormantContributorAccounts(action.declarationDate)
+                .pipe(
+                    map((accounts) => findDormantContributorAccountsSuccessAction({accounts: accounts})),
+                    catchError(error => of(findDormantContributorAccountsErrorAction(error))))),
+        )
+    );
+
+    findDormantVouchers$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findDormantVouchersAction),
+            switchMap(action => this.paymentService.findDormantVouchers(action.declarationDate)
+                .pipe(
+                    map((vouchers) => findDormantVouchersSuccessAction({vouchers: vouchers})),
+                    catchError(error => of(findDormantVouchersErrorAction(error))))),
+        ));
 
 }

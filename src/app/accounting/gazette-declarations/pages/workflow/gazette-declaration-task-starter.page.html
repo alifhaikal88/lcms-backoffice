@@ -2,10 +2,15 @@
     <div class="col-12">
         <div class="card p-fluid">
             <h5>Draft a Gazette Declaration</h5>
-            <form [formGroup]="editorForm">
+            <form [formGroup]="searchForm">
                 <div class="field grid">
-                    <label for="declarationDate" class="col-6 mb-2 md:col-2 md:mb-0">Date</label>
+                    <label for="declarationDate" class="col-6 mb-2 md:col-2 md:mb-0">Declaration Date</label>
                     <div class="col-6 md:col-10">
+                        <p-calendar
+                            id="declarationDate"
+                            formControlName="declarationDate"
+                            selectionMode="single"
+                            [showIcon]="true"></p-calendar>
                     </div>
                 </div>
             </form>
@@ -14,6 +19,7 @@
                 dataKey="id"
                 (onRowSelect)="onRowSelect($event.data)"
                 (onRowUnselect)="onRowUnselect($event.data)"
+                (onHeaderCheckboxToggle)="onHeaderCheckboxToggle($event.checked)"
                 [value]="(dormantContributorAccounts$|async) || []"
                 [totalRecords]="(dormantContributorAccounts$|async)?.length || 0"
                 [paginator]="false"
@@ -21,7 +27,10 @@
                 [globalFilterFields]="['voucherNo']"
                 [rowHover]="true"
                 [showCurrentPageReport]="true"
-                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'"
+                [scrollable]="true"
+                scrollHeight="400px"
+                scrollWidth="100%">
                 <ng-template pTemplate="caption">
                     <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
                         <h5 class="m-0">Dormant Accounts</h5>
@@ -54,10 +63,10 @@
                             {{ rowData?.contributor?.name }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.withdrawalType }}
+                            {{ rowData?.accountType | contributorAccountTypePipe }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.withdrawalStatus }}
+                            {{ rowData?.accountStatus | contributorAccountStatusPipe }}
                         </td>
                     </tr>
                 </ng-template>

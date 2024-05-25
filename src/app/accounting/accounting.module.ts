@@ -182,6 +182,9 @@ import {
 import {
     GazetteDeclarationReportPage
 } from "@app/accounting/gazette-declarations/pages/inbox/gazette-declaration-report.page";
+import {GazetteDeclarationEffects} from "@app/accounting/gazette-declarations/store/gazette-declaration.effect";
+import {PaymentService} from "@app/services/payment.service";
+import {RegistryService} from "@app/services/registry.service";
 
 @NgModule({
     imports: [
@@ -194,6 +197,7 @@ import {
             ContributorJournalEffects,
             YearlyClosingEffects,
             MonthlyClosingEffects,
+            GazetteDeclarationEffects,
         ]),
     ],
     declarations: [
@@ -268,7 +272,9 @@ import {
     exports: [],
     providers: [
         ContributorJournalCategoryPipe,
-        AccountingService
+        AccountingService,
+        PaymentService,
+        RegistryService,
     ]
 })
 export class AccountingModule {

@@ -3,11 +3,12 @@ import {ActivatedRoute} from '@angular/router';
 import {select, Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {
+    findDormantContributorAccountsAction, findDormantVouchersAction,
     startGazetteDeclarationTaskAction
 } from '@app/accounting/gazette-declarations/store/gazette-declaration.action';
 import {GazetteDeclarationTaskStarter} from "@app/shared/models/gazette-declaration-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {Observable} from "rxjs";
+import {debounceTime, Observable} from "rxjs";
 import {take} from "rxjs/operators";
 import {
     selectDormantContributorAccounts, selectDormantVouchers
@@ -21,7 +22,7 @@ import {Voucher} from "@app/shared/models/voucher.model";
 })
 
 export class GazetteDeclarationTaskStarterPage implements OnInit {
-    editorForm: FormGroup;
+    searchForm: FormGroup;
     dormantContributorAccounts$: Observable<ContributorAccount[]>;
     dormantContributorVouchers$: Observable<Voucher[]>;
     contributorAccounts: ContributorAccount[] = [];
@@ -33,12 +34,21 @@ export class GazetteDeclarationTaskStarterPage implements OnInit {
                 public store: Store<AppState>) {
         this.dormantContributorAccounts$ = this.store.pipe(select(selectDormantContributorAccounts))
         this.dormantContributorVouchers$ = this.store.pipe(select(selectDormantVouchers))
-        this.editorForm = this.fb.group({
+        this.searchForm = this.fb.group({
             declarationDate: [new Date(), Validators.required],
         });
     }
 
     ngOnInit(): void {
+        this.searchForm.valueChanges.pipe(
+            debounceTime(300) // debounce for 300 ms
+        ).subscribe(() => {
+            if (this.searchForm.valid) {
+                const date = this.searchForm.controls['declarationDate'].value;
+                this.store.dispatch(findDormantContributorAccountsAction({declarationDate: date}));
+                this.store.dispatch(findDormantVouchersAction({declarationDate: date}));
+            }
+        });
     }
 
     onRowSelect(account: ContributorAccount) {
@@ -62,7 +72,20 @@ export class GazetteDeclarationTaskStarterPage implements OnInit {
         // }, 0);
     }
 
-    private clearSelection() {
+    onHeaderCheckboxToggle(checked: boolean) {
+        console.log('Header Checkbox Toggled:', checked);
+        if (checked) {
+            this.dormantContributorAccounts$.pipe(take(1)).subscribe(v => {
+                this.contributorAccounts = v;
+            });
+        } else {
+            this.contributorAccounts = [];
+        }
+        this.calculateTotalPayable();
+    }
+
+
+    clearSelection() {
         this.contributorAccounts = [];
     }
 
@@ -74,7 +97,7 @@ export class GazetteDeclarationTaskStarterPage implements OnInit {
 
     doDraft() {
         const value: GazetteDeclarationTaskStarter = {
-            ...this.editorForm.value,
+            ...this.searchForm.value,
             accounts: this.contributorAccounts,
             vouchers: this.vouchers
         };

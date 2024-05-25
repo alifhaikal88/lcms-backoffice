@@ -107,13 +107,13 @@ export const FIND_GAZETTE_DECLARATION_DOCUMENTS_SUCCESS = '[GazetteDeclaration] 
 export const FIND_GAZETTE_DECLARATION_DOCUMENTS_ERROR = '[GazetteDeclaration] Find  Gazette Declaration Doc By Id Error';
 // todo: add, delete
 
-// dormant
-export const FIND_DORMANT_CONTRIBUTOR_ACCOUNTS = '[GazetteDeclaration] Find dormant CONTRIBUTOR accounts';
-export const FIND_DORMANT_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[GazetteDeclaration] Find KWDS withdrawals success';
-export const FIND_DORMANT_CONTRIBUTOR_ACCOUNTS_ERROR = '[GazetteDeclaration] Find dormant CONTRIBUTOR accounts error';
-export const FIND_DORMANT_VOUCHERS = '[GazetteDeclaration] Find dormant VOUCHERS';
-export const FIND_DORMANT_VOUCHERS_SUCCESS = '[GazetteDeclaration] Find ATM101 withdrawals success';
-export const FIND_DORMANT_VOUCHERS_ERROR = '[GazetteDeclaration] Find dormant VOUCHERS error';
+// dormant accounts and vouchers
+export const FIND_DORMANT_CONTRIBUTOR_ACCOUNTS = '[GazetteDeclaration] Find dormant contributor accounts';
+export const FIND_DORMANT_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[GazetteDeclaration] Find dormant contributor accounts success';
+export const FIND_DORMANT_CONTRIBUTOR_ACCOUNTS_ERROR = '[GazetteDeclaration] Find dormant contributor accounts error';
+export const FIND_DORMANT_VOUCHERS = '[GazetteDeclaration] Find dormant vouchers';
+export const FIND_DORMANT_VOUCHERS_SUCCESS = '[GazetteDeclaration] Find dormant vouchers success';
+export const FIND_DORMANT_VOUCHERS_ERROR = '[GazetteDeclaration] Find dormant vouchers error';
 
 
 export const findGazetteDeclarationByReferenceNoAction = createAction(

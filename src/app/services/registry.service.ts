@@ -194,7 +194,6 @@ export class RegistryService {
         return this.http.get<DormantCode>(url);
     }
 
-
     saveDormantCode(dormantCode: DormantCode): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/dormant-codes`;
         return this.http.post<ApplicationSuccess>(url, dormantCode);
@@ -346,6 +345,11 @@ export class RegistryService {
     findPagedDormantContributorAccounts(filter: string, page: number): Observable<ContributorAccountResult> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/dormant?filter=${filter}&page=${page}`);
         return this.http.get<ContributorAccountResult>(url);
+    }
+
+    findDormantContributorAccounts(declarationDate: Date): Observable<ContributorAccount[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/dormant-by-date?declarationDate=${formatDate(declarationDate)}`);
+        return this.http.get<ContributorAccount[]>(url);
     }
 
     lookupContributorAccounts(filter: string): Observable<ContributorAccount[]> {

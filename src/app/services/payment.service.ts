@@ -389,6 +389,12 @@ export class PaymentService {
         return this.http.get<VoucherResult>(url);
     }
 
+    findDormantVouchers(declarationDate: Date): Observable<Voucher[]> {
+        console.log(`Declared ${declarationDate}`);
+        let url = `${this.ENDPOINT_API}/vouchers/dormant-by-date?declarationDate=${formatDate(declarationDate)}`;
+        return this.http.get<Voucher[]>(url);
+    }
+
     findVoucherByUuid(uuid: string): Observable<Voucher> {
         let url = `${this.ENDPOINT_API}/vouchers/${uuid}`;
         return this.http.get<Voucher>(url);

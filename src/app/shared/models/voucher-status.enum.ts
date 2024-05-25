@@ -4,4 +4,6 @@ export enum VoucherStatus {
     PAID = 'PAID',
     REPLACED = 'REPLACED',
     CANCELLED = 'CANCELLED',
+    DORMANT = 'DORMANT',
+    GAZETTED = 'GAZETTED',
 }
