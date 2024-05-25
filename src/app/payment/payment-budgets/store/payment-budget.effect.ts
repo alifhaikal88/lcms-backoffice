@@ -31,7 +31,7 @@ export class PaymentBudgetEffects {
     findPagedPaymentBudget$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPaymentBudgetsAction),
-            switchMap(action => this.paymentService.findPaymentBudgets(action.year)
+            switchMap(action => this.paymentService.findPaymentBudgets(action.month, action.year)
                 .pipe(
                     map((budgets) => findPaymentBudgetsSuccessAction({budgets: budgets})),
                     catchError(error => of(findPaymentBudgetsErrorAction(error)))

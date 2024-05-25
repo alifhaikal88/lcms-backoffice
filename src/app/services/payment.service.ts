@@ -358,8 +358,8 @@ export class PaymentService {
     //  PAYMENT BUDGET
     // =================================================================================================================
 
-    findPaymentBudgets(year: number): Observable<PaymentBudget[]> {
-        const url = `${this.ENDPOINT_API}/payment-budgets?year=${year}`;
+    findPaymentBudgets(month: number, year: number): Observable<PaymentBudget[]> {
+        const url = `${this.ENDPOINT_API}/payment-budgets?year=${year}&month=${month}`;
         return this.http.get<PaymentBudget[]>(url);
     }
 

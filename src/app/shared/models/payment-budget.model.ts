@@ -9,6 +9,7 @@ export interface PaymentBudget extends MetaObject {
     accumulatedAmount: number;
     balanceAmount: number;
     thresholdAmount: number;
+    today:boolean;
 }
 
 export interface PaymentBudgetResult {
@@ -18,6 +19,7 @@ export interface PaymentBudgetResult {
 }
 
 export const initPaymentBudget: PaymentBudget = {
+    today: false,
     balanceAmount: 0,
     thresholdAmount: 0,
     uuid: "",

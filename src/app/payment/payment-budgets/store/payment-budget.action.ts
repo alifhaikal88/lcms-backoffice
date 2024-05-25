@@ -27,7 +27,7 @@ export const FIND_TODAY_PAYMENT_BUDGET_ERROR = '[PaymentBudget] Find Payment Bud
 
 export const findPaymentBudgetsAction = createAction(
     FIND_PAYMENT_BUDGETS,
-    props<{ year: number }>());
+    props<{ month: number, year: number }>());
 
 export const findPaymentBudgetsSuccessAction = createAction(
     FIND_PAYMENT_BUDGETS_SUCCESS,
