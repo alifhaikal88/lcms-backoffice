@@ -99,6 +99,7 @@ export class DisbursementGeneratorPage implements OnInit {
 
     private clearSelection() {
         this.vouchers = [];
+        this.totalAmount = 0;
     }
 
     calculateTotalPayable() {
