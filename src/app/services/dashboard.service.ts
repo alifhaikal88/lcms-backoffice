@@ -1,17 +1,15 @@
 import {Observable} from 'rxjs';
 import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {DashboardMetric} from '../shared/models/dashboard-model';
 import {environment} from "@app/environments/environment";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {DashboardPage, DashboardPageResult} from "@app/shared/models/dashboard-page.model";
-import {FrontdeskDashboardMetric} from "@app/shared/models/frontdesk-dashboard-model";
 import {
     ApplicationNotification,
     ApplicationNotificationResult
 } from "@app/shared/models/application-notification.model";
 import {UserProfile} from "@app/shared/models/user-profile.model";
-import {MsdDashboardMetric} from "@app/shared/models/msd-dashboard-model";
+import {TaskSummaryMetric} from "@app/shared/models/task-summary-metric.model";
 
 @Injectable()
 export class DashboardService {
@@ -25,18 +23,18 @@ export class DashboardService {
     // FRONTDESK
     // ============================================================================================
 
-    findFrontdeskDashboardMetrics(): Observable<FrontdeskDashboardMetric[]> {
-        const url = `${this.ENDPOINT_API}/frontdesk-dashboard-metrics`;
-        return this.http.get<FrontdeskDashboardMetric[]>(url);
+    findFrontdeskTaskSummaryMetrics(): Observable<TaskSummaryMetric[]> {
+        const url = `${this.ENDPOINT_API}/frontdesk-task-summary-metrics`;
+        return this.http.get<TaskSummaryMetric[]>(url);
     }
 
     // ============================================================================================
     // MSD
     // ============================================================================================
 
-    findMsdDashboardMetrics(): Observable<MsdDashboardMetric[]> {
-        const url = `${this.ENDPOINT_API}/msd-dashboard-metrics`;
-        return this.http.get<MsdDashboardMetric[]>(url);
+    findMsdTaskSummaryMetrics(): Observable<TaskSummaryMetric[]> {
+        const url = `${this.ENDPOINT_API}/msd-task-summary-metrics`;
+        return this.http.get<TaskSummaryMetric[]>(url);
     }
 
     // ============================================================================================
@@ -87,11 +85,9 @@ export class DashboardService {
         return this.http.delete<ApplicationSuccess>(url);
     }
 
-    getDashboard(): Observable<DashboardMetric> {
-        console.log('getDashboard');
-        const url = `${this.ENDPOINT_API}/dashboard`;
-        return this.http.get<DashboardMetric>(url);
-    }
+    // ============================================================================================
+    // NOTIFICATION
+    // ============================================================================================
 
     findLatestApplicationNotifications(): Observable<ApplicationNotification[]> {
         const url = encodeURI(`${this.ENDPOINT_API}/application-notifications/latest`);

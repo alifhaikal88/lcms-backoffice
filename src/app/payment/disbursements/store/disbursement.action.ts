@@ -147,7 +147,8 @@ export const deleteDisbursementItemErrorAction = createAction(
 export const findUndisbursedVouchersAction = createAction(
     FIND_UNDISBURSED_VOUCHERS,
     props<{
-        filter: string,
+        cappedAmount: number,
+        voucherDate: Date,
         paymentMethod: PaymentMethod,
         voucherType: VoucherType
     }>());

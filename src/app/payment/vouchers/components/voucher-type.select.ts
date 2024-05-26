@@ -1,0 +1,60 @@
+import {Component, EventEmitter, forwardRef, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
+import {VoucherType} from "@app/shared/models/voucher-type.enum";
+import {VoucherTypePipe} from "@app/shared/pipes/voucher-type.pipe";
+
+export const CONTROL_VALUE_ACCESSOR: any = {
+    provide: NG_VALUE_ACCESSOR,
+    useExisting: forwardRef(() => VoucherTypeSelect),
+    multi: true
+};
+
+@Component({
+    selector: 'lcms-voucher-type-select',
+    templateUrl: './voucher-type.select.html',
+    providers: [CONTROL_VALUE_ACCESSOR]
+})
+
+export class VoucherTypeSelect implements ControlValueAccessor, OnInit, OnDestroy {
+
+    @Input() forceSelection = true;
+    @Input() hideFloatLabel = true;
+    @Output() onSelect: EventEmitter<VoucherType> = new EventEmitter<VoucherType>();
+    options: any[] = [];
+    option: any;
+
+    constructor(private pipe: VoucherTypePipe) {
+    }
+
+    ngOnInit(): void {
+        for (let val in VoucherType) {
+            this.options.push({
+                value: val,
+                label: this.pipe.transform(VoucherType[val.toString() as keyof typeof VoucherType])
+            })
+        }
+    }
+
+    private onChange(val) {
+
+    }
+
+    registerOnChange(fn: any): void {
+        this.onChange = fn;
+    }
+
+    registerOnTouched(fn: any): void {
+    }
+
+    setDisabledState(isDisabled: boolean): void {
+    }
+
+    writeValue(obj: any): void {
+        this.option = obj;
+        this.onChange(this.option);
+        this.onSelect.emit(obj);
+    }
+
+    ngOnDestroy(): void {
+    }
+}

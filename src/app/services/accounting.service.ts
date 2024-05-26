@@ -483,9 +483,8 @@ export class AccountingService {
     }
 
     findGazetteDeclarationRecordByRecordId(recordId: string): Observable<GazetteDeclarationRecordSummary> {
-        return this.http.get<GazetteDeclarationRecordSummary>(
-            this.ENDPOINT_API + '/gazette-declarations/view-record/' + recordId
-        );
+        const url = `${this.ENDPOINT_API}/gazette-declarations/view-record/${recordId}`;
+        return this.http.get<GazetteDeclarationRecordSummary>(url);
     }
 
     findPagedGazetteDeclarations(filter: string, page: number): Observable<GazetteDeclarationResult> {
@@ -493,9 +492,9 @@ export class AccountingService {
         return this.http.get<GazetteDeclarationResult>(url);
     }
 
-    startGazetteDeclarationTask(drafter: GazetteDeclarationTaskStarter): Observable<ApplicationSuccess> {
+    startGazetteDeclarationTask(starter: GazetteDeclarationTaskStarter): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/gazette-declarations/start-task`;
-        return this.http.post<ApplicationSuccess>(url, drafter);
+        return this.http.post<ApplicationSuccess>(url, starter);
     }
 
     completeGazetteDeclarationTask(taskId: string): Observable<ApplicationSuccess> {

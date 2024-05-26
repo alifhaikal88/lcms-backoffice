@@ -4,20 +4,34 @@
             <p-toolbar styleClass="mb-4">
                 <ng-template pTemplate="left">
                 </ng-template>
-
                 <ng-template pTemplate="right">
-                    <div class="my-2">
-                        <button pButton pRipple
-                                (click)="search()"
-                                label="Search"
-                                icon="pi pi-eye"
-                                class="p-button-success mr-2"></button>
-                        <button pButton pRipple
-                                (click)="generateDisbursement()"
-                                label="Generate"
-                                icon="pi pi-plus"
-                                class="p-button-success mr-2"></button>
-                    </div>
+                    <form [formGroup]="searchForm">
+                        <div class="my-2">
+                            <p-calendar
+                                id="voucherDate"
+                                formControlName="voucherDate"
+                                selectionMode="single"
+                                placeholder="Voucher Date"
+                                class="mr-2"
+                                [showIcon]="false">
+                            </p-calendar>
+                            <p-inputNumber autofocus
+                                           id="cappedAmount"
+                                           placeholder="Capped Amount"
+                                           formControlName="cappedAmount"
+                                           class="mr-2"
+                                           [minFractionDigits]="0"
+                                           [maxFractionDigits]="0">
+                            </p-inputNumber>
+                            <lcms-voucher-type-select
+                                formControlName="voucherType"
+                                class="mr-2">
+                            </lcms-voucher-type-select>
+                            <lcms-payment-method-select
+                                formControlName="paymentMethod">
+                            </lcms-payment-method-select>
+                        </div>
+                    </form>
                 </ng-template>
             </p-toolbar>
 
@@ -50,6 +64,7 @@
                             <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
                         </th>
                         <th class="col-1 text-left">Voucher No</th>
+                        <th class="col-1 text-left">Date</th>
                         <th class="col-2 text-left">Identity No</th>
                         <th class="col-4 text-left">Name</th>
                         <th class="col-1 text-center">Payment Method</th>
@@ -64,6 +79,9 @@
                         </td>
                         <td class="text-left">
                             <a [routerLink]="['/payment/vouchers/{{rowData.voucherNo}}']">{{ rowData?.voucherNo }}</a>
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.voucherDate | date:'yyyy-MM-dd' }}
                         </td>
                         <td class="text-left">
                             {{ rowData?.identityNo }}
@@ -104,6 +122,14 @@
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="p-card-footer flex justify-content-end flex-wrap">
+            <button (click)="doGenerate()"
+                    class="p-button-plain"
+                    icon="pi pi-check"
+                    label="Generate"
+                    pButton
+                    pRipple></button>
         </div>
     </div>
 </div>

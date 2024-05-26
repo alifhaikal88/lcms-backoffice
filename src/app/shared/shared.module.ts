@@ -127,6 +127,7 @@ import {MaritalPipe} from "@app/shared/pipes/marital.pipe";
 import {ToastService} from "@app/services/toast.service";
 import {PaymentTypePipe} from "@app/shared/pipes/payment-type.pipe";
 import {PaymentCategoryPipe} from "@app/shared/pipes/payment-category,pipe";
+import {VoucherTypePipe} from "@app/shared/pipes/voucher-type.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -254,6 +255,7 @@ const CUSTOM_PIPES: Pipe[] = [
     WithdrawalReasonPipe,
     PaymentCategoryPipe,
     PaymentTypePipe,
+    VoucherTypePipe,
     EventTypePipe,
     ConvertToKilobytePipe,
 ];

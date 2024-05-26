@@ -143,7 +143,8 @@ export class DisbursementEffects {
         this.action$.pipe(
             ofType(findUndisbursedVouchersAction),
             switchMap(action => this.paymentService.findUndisbursedVouchers(
-                action.filter,
+                action.cappedAmount,
+                action.voucherDate,
                 action.paymentMethod,
                 action.voucherType)
                 .pipe(

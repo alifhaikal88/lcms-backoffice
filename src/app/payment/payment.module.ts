@@ -96,6 +96,8 @@ import {PaymentBudgetEffects} from "@app/payment/payment-budgets/store/payment-b
 import {PaymentBudgetEditorDialog} from "@app/payment/payment-budgets/components/payment-budget-editor.dialog";
 import {PaymentBudgetListPage} from "@app/payment/payment-budgets/pages/payment-budget-list.page";
 import {PaymentBudgetDetailPage} from "@app/payment/payment-budgets/pages/payment-budget-detail.page";
+import {VoucherTypeSelect} from "@app/payment/vouchers/components/voucher-type.select";
+import {VoucherTypePipe} from "@app/shared/pipes/voucher-type.pipe";
 
 @NgModule({
     imports: [
@@ -161,6 +163,7 @@ import {PaymentBudgetDetailPage} from "@app/payment/payment-budgets/pages/paymen
         ReferralPaymentCheckPage,
         ReferralPaymentRecordDetailPage,
         // voucher
+        VoucherTypeSelect,
         VoucherListPage,
         VoucherDetailPage,
         // disbursement
@@ -171,6 +174,7 @@ import {PaymentBudgetDetailPage} from "@app/payment/payment-budgets/pages/paymen
     ],
     exports: [],
     providers: [
+        VoucherTypePipe,
         PaymentMethodPipe,
         PaymentCategoryPipe,
         PaymentTypePipe,

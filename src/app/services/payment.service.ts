@@ -400,8 +400,8 @@ export class PaymentService {
         return this.http.get<Voucher>(url);
     }
 
-    findUndisbursedVouchers(filter: string, paymentMethod: PaymentMethod, voucherType: VoucherType): Observable<Voucher[]> {
-        let url = `${this.ENDPOINT_API}/vouchers/undisbursed?filter=${filter}&paymentMethod=${paymentMethod}&voucherType=${voucherType}`;
+    findUndisbursedVouchers(cappedAmount: number, voucherDate: Date, paymentMethod: PaymentMethod, voucherType: VoucherType): Observable<Voucher[]> {
+        let url = `${this.ENDPOINT_API}/vouchers/undisbursed?cappedAmount=${cappedAmount}&voucherDate=${formatDate(voucherDate)}&voucherType=${voucherType}&paymentMethod=${paymentMethod}`;
         return this.http.get<Voucher[]>(url);
     }
 

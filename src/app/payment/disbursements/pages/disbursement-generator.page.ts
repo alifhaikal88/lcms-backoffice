@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
-import {Observable} from 'rxjs';
+import {debounceTime, Observable} from 'rxjs';
 import {Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {UntilDestroy} from '@ngneat/until-destroy';
@@ -18,6 +18,10 @@ import {toastErrorWithSummaryAction} from "@app/shared/store/toast.action";
 import {PaymentBudget} from "@app/shared/models/payment-budget.model";
 import {selectTodayPaymentBudget} from "@app/payment/payment-budgets/store/payment-budget.selector";
 import {findTodayPaymentBudgetAction} from "@app/payment/payment-budgets/store/payment-budget.action";
+import {
+    findDormantContributorAccountsAction,
+    findDormantVouchersAction
+} from "@app/accounting/gazette-declarations/store/gazette-declaration.action";
 
 @UntilDestroy()
 @Component({
@@ -30,7 +34,6 @@ export class DisbursementGeneratorPage implements OnInit {
     vouchers: Voucher[] = [];
     totalAmount: number = 0;
     totalSelected: number = 0;
-    menuItems: MenuItem[] = [];
     searchForm: FormGroup;
 
     constructor(
@@ -42,27 +45,29 @@ export class DisbursementGeneratorPage implements OnInit {
         this.todayPaymentBudget$ = this.store.pipe(select(selectTodayPaymentBudget));
 
         this.searchForm = this.fb.group({
-            keyword: [null, Validators.required],
-            paymentMethod: [PaymentMethod.EFT, Validators.required]
+            voucherDate: [new Date(), Validators.required],
+            cappedAmount: [100000, Validators.required],
+            paymentMethod: [PaymentMethod.EFT, Validators.required],
+            voucherType: [VoucherType.WITHDRAWAL, Validators.required]
         });
     }
 
     ngOnInit(): void {
-        this.menuItems = [
-            {label: 'Remove', icon: 'pi pi-fw pi-ban', command: () => this.doSomething()},
-            {label: 'Delete', icon: 'pi pi-fw pi-trash', command: () => this.doSomething()},
-        ];
-    }
-
-    doSomething(): void {
-
+        this.searchForm.valueChanges.pipe(
+            debounceTime(300) // debounce for 300 ms
+        ).subscribe(() => {
+            if (this.searchForm.valid) {
+                this.search()
+            }
+        });
     }
 
     search() {
         this.store.dispatch(findUndisbursedVouchersAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            cappedAmount: this.searchForm.controls['cappedAmount'].value,
+            voucherDate: this.searchForm.controls['voucherDate'].value,
+            voucherType: VoucherType.WITHDRAWAL,
             paymentMethod: PaymentMethod.EFT,
-            voucherType: VoucherType.WITHDRAWAL, // todo
         }));
 
         this.store.dispatch(findTodayPaymentBudgetAction());
@@ -113,7 +118,7 @@ export class DisbursementGeneratorPage implements OnInit {
         this.calculateTotalPayable();
     }
 
-    generateDisbursement() {
+    doGenerate() {
         if (this.vouchers.length === 0) {
             this.store.dispatch(toastErrorWithSummaryAction({summary: 'Please select voucher'}));
             return;
@@ -135,7 +140,6 @@ export class DisbursementGeneratorPage implements OnInit {
             });
         }
     }
-
 
     onGlobalFilter(event: Event) {
         // var filter = (event.target as HTMLInputElement).value;

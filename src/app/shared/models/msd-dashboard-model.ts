@@ -1,4 +1,4 @@
-export interface MsdDashboardMetric {
+export interface TaskSummaryMetricCard {
     title: string,
     icon: string,
     color_light: string,
