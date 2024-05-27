@@ -16,6 +16,7 @@ $gutter: 1rem; //for primeflex grid system
 /*LCMS*/
 @import "assets/lcms/styles/badges.scss";
 @import "assets/lcms/styles/colors.scss";
+@import "assets/layout/styles/layout/_fonts.scss";
 
 /* Demos */
 @import "assets/demo/styles/flags/flags.css";
@@ -27,12 +28,61 @@ $gutter: 1rem; //for primeflex grid system
     border-radius: 10px; /* Adjust the border-radius value as desired */
 }
 
-//.p-button {
-//    background-color: $lcms-dark-blue;
-//    &:hover {
-//        background-color: darken($lcms-dark-blue, 10%);
-//    }
-//}
+body {
+    background-color: #D9D9D9;
+}
+
+
+/* Sidebar Start */
+
+.layout-sidebar{
+    background: linear-gradient(181deg, #000 0%, #212765 100%);
+    filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
+}
+
+.layout-wrapper.layout-compact .layout-menu .layout-root-menuitem {
+    margin-bottom: 2em;
+}
+
+/* Sidebar End */
+
+/* Icons Start */
+
+.pi-camera{
+    content: url('/assets/icons/money-in.svg');
+    display: inline-block;
+    width: 1.5em;
+}
+
+.pi-shield{
+    content: url('/assets/icons/money-out.svg');
+    display: inline-block;
+    width: 1.5em;
+}
+
+.pi-dollar{
+    font-size: 1.5em !important; /* Adjust the size as needed */
+}
+
+.pi-percentage {
+    font-size: 1.1em !important; /* Adjust the size as needed */
+}
+
+.pi-home {
+    font-size: 1.5em !important; /* Adjust the size as needed */
+}
+
+/* Icons End */
+
+/* Card Start */
+
+.card {
+    border-radius: 20px;
+}
+
+/* Card End */
+
+
 
 .lcms-budget-card {
     color: $neutral-1;

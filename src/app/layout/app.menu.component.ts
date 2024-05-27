@@ -96,7 +96,7 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
             {separator: true},
             {
                 label: 'Deposit',
-                icon: 'pi pi-fw pi-percentage',
+                icon: 'pi pi-fw pi-camera',
                 items: [
                     {
                         label: 'Contributions',
@@ -123,7 +123,7 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
             {separator: true},
             {
                 label: 'Withdrawals',
-                icon: 'pi pi-fw pi-file',
+                icon: 'pi pi-fw pi-shield',
                 items: [
                     {
                         label: 'Perumahan',
@@ -190,7 +190,7 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
             {separator: true},
             {
                 label: 'Payment',
-                icon: 'pi pi-fw pi-check-square',
+                icon: 'pi pi-fw pi-dollar',
                 items: [
                     {
                         label: 'Partners',
@@ -232,7 +232,7 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
             {separator: true},
             {
                 label: 'Pengiraan Dividen',
-                icon: 'pi pi-fw pi-dollar',
+                icon: 'pi pi-fw pi-percentage',
                 items: [
                     {
                         label: 'Dividend Candidates',

@@ -3,7 +3,7 @@ import {LayoutService} from './service/app.layout.service';
 
 @Component({
     selector: 'lcms-sidebar',
-    templateUrl: './app.sidebar.component.html',
+    templateUrl: './app.sidebar.component.html'
 })
 export class AppSidebarComponent implements OnDestroy {
     timeout: any = null;
