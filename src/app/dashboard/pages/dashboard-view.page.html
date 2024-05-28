@@ -1,13 +1,15 @@
 <div class="layout-dashboard">
     <p-toolbar styleClass="mb-3">
         <ng-template pTemplate="left">
+            <div class="dashboard-view-header">{{ currentDashboardView }}</div>
         </ng-template>
         <ng-template pTemplate="right">
             <div class="my-2">
-                <lcms-dashboard-page-select
-                    (onSelect)="navigateToSelectedPage($event)"></lcms-dashboard-page-select>
+                <lcms-dashboard-page-select (onSelect)="navigateToSelectedPage($event)"></lcms-dashboard-page-select>
             </div>
         </ng-template>
     </p-toolbar>
     <router-outlet></router-outlet>
 </div>
+
+
