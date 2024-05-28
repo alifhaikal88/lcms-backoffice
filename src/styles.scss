@@ -37,11 +37,28 @@ body {
 }
 
 .layout-content {
-    padding-left: 1rem;
+    padding-left: 3rem;
     padding-right: 1rem;
     padding-top: 5rem;
     flex: 1 1 auto;
 }
+
+
+
+
+/* Topbar Start */
+
+@media screen and (min-width: 992px) {
+    .layout-wrapper.layout-compact .layout-topbar {
+        width: calc(100% - 5rem);
+        margin-left: 7rem;
+    }
+}
+
+/* Topbar End */
+
+
+
 
 
 /* Sidebar Start */
@@ -55,7 +72,20 @@ body {
     margin-bottom: 2em;
 }
 
+@media screen and (min-width: $breakpoint) {
+    .layout-wrapper {
+        &.layout-compact {
+            .layout-sidebar {
+                width: 7rem;
+            }
+        }
+    }
+}
+
 /* Sidebar End */
+
+
+
 
 
 /* Icons Start */
