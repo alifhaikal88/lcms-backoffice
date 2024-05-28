@@ -33,7 +33,11 @@
                             "src/styles.scss",
                             "node_modules/primeflex/primeflex.css"
                         ],
-                        "scripts": []
+                        "scripts": [],
+                        "allowedCommonJsDependencies": [
+                            "quill",
+                            "@superset-ui/embedded-sdk"
+                        ]
                     },
                     "configurations": {
                         "production": {
@@ -125,6 +129,6 @@
         }
     },
     "cli": {
-      "analytics": "1b0523af-3c60-445d-a9f9-3d2070d827de"
+        "analytics": "1b0523af-3c60-445d-a9f9-3d2070d827de"
     }
 }

@@ -8,6 +8,7 @@ $gutter: 1rem; //for primeflex grid system
 @import "../node_modules/primeflex/primeflex.scss";
 @import "../node_modules/primeicons/primeicons.css";
 
+
 /* Quill Text Editor for p-editor */
 @import "../node_modules/quill/dist/quill.core.css";
 @import "../node_modules/quill/dist/quill.snow.css";
@@ -24,18 +25,28 @@ $gutter: 1rem; //for primeflex grid system
 @import "assets/demo/styles/code.scss";
 
 /* branding */
+
+
 .p-component {
     border-radius: 10px; /* Adjust the border-radius value as desired */
 }
 
 body {
     background-color: #D9D9D9;
+    font-family: 'Inter', sans-serif;
+}
+
+.layout-content {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 5rem;
+    flex: 1 1 auto;
 }
 
 
 /* Sidebar Start */
 
-.layout-sidebar{
+.layout-sidebar {
     background: linear-gradient(181deg, #000 0%, #212765 100%);
     filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
 }
@@ -46,21 +57,22 @@ body {
 
 /* Sidebar End */
 
+
 /* Icons Start */
 
-.pi-camera{
+.pi-camera {
     content: url('/assets/icons/money-in.svg');
     display: inline-block;
     width: 1.5em;
 }
 
-.pi-shield{
+.pi-shield {
     content: url('/assets/icons/money-out.svg');
     display: inline-block;
     width: 1.5em;
 }
 
-.pi-dollar{
+.pi-dollar {
     font-size: 1.5em !important; /* Adjust the size as needed */
 }
 
@@ -74,24 +86,54 @@ body {
 
 /* Icons End */
 
+
+/* Dashboard View Toolbar Start */
+
+.p-toolbar {
+    border-radius: 20px;
+    background-color: #fff;
+    border: none;
+}
+
+.my-2.ng-star-inserted {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Dashboard View Toolbar End */
+
+
 /* Card Start */
 
 .card {
+    border: 0 !important;
+    border-radius: 20px;
+}
+
+.card .pi-dollar:before {
+    font-size: 1.0rem !important;
+}
+
+.card .pi-dollar {
+    font-size: 1.0rem !important;
+}
+
+.p-card {
+    border: 0 !important;
     border-radius: 20px;
 }
 
 /* Card End */
 
 
-
 .lcms-budget-card {
     color: $neutral-1;
-    background-color: $neutral-8 ;
+    background-color: $neutral-8;
 }
 
 .lcms-number-card {
     color: $neutral-1;
-    background-color: $lcms-dark-blue-500 ;
+    background-color: $lcms-dark-blue-500;
 }
 
 
@@ -116,8 +158,8 @@ body {
     justify-content: center; /* Ensure the badges and icons are centered */
     border: 2px solid $neutral-3; /* Set border style */
     border-radius: 20px; /* Adjust the border-radius value as desired */
-    padding-left:10px;
-    padding-right:10px;
+    padding-left: 10px;
+    padding-right: 10px;
 }
 
 .state-badge-off .p-badge {
