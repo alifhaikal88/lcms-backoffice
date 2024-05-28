@@ -128,6 +128,8 @@ import {ToastService} from "@app/services/toast.service";
 import {PaymentTypePipe} from "@app/shared/pipes/payment-type.pipe";
 import {PaymentCategoryPipe} from "@app/shared/pipes/payment-category,pipe";
 import {VoucherTypePipe} from "@app/shared/pipes/voucher-type.pipe";
+import {VoucherStatusPipe} from "@app/shared/pipes/voucher-status.pipe";
+import {PaymentMethodMultiselect} from "@app/shared/components/payment-method.multiselect";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -256,6 +258,7 @@ const CUSTOM_PIPES: Pipe[] = [
     PaymentCategoryPipe,
     PaymentTypePipe,
     VoucherTypePipe,
+    VoucherStatusPipe,
     EventTypePipe,
     ConvertToKilobytePipe,
 ];
@@ -265,6 +268,7 @@ const SHARED_COMPONENTS: any[] = [
     YearSelect,
     MonthSelect,
     PaymentMethodSelect,
+    PaymentMethodMultiselect,
     ClipboardCopyComponent,
     NavigateLinkComponent,
     LoaderComponent,

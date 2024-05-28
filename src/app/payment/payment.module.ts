@@ -98,6 +98,10 @@ import {PaymentBudgetListPage} from "@app/payment/payment-budgets/pages/payment-
 import {PaymentBudgetDetailPage} from "@app/payment/payment-budgets/pages/payment-budget-detail.page";
 import {VoucherTypeSelect} from "@app/payment/vouchers/components/voucher-type.select";
 import {VoucherTypePipe} from "@app/shared/pipes/voucher-type.pipe";
+import {VoucherStatusPipe} from "@app/shared/pipes/voucher-status.pipe";
+import {VoucherStatusSelect} from "@app/payment/vouchers/components/voucher-status.select";
+import {VoucherTypeMultiselect} from "@app/payment/vouchers/components/voucher-type.multiselect";
+import {VoucherStatusMultiselect} from "@app/payment/vouchers/components/voucher-status.multiselect";
 
 @NgModule({
     imports: [
@@ -164,6 +168,9 @@ import {VoucherTypePipe} from "@app/shared/pipes/voucher-type.pipe";
         ReferralPaymentRecordDetailPage,
         // voucher
         VoucherTypeSelect,
+        VoucherStatusSelect,
+        VoucherTypeMultiselect,
+        VoucherStatusMultiselect,
         VoucherListPage,
         VoucherDetailPage,
         // disbursement
@@ -175,6 +182,7 @@ import {VoucherTypePipe} from "@app/shared/pipes/voucher-type.pipe";
     exports: [],
     providers: [
         VoucherTypePipe,
+        VoucherStatusPipe,
         PaymentMethodPipe,
         PaymentCategoryPipe,
         PaymentTypePipe,

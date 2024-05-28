@@ -1,0 +1,60 @@
+import {Component, EventEmitter, forwardRef, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
+import {VoucherStatus} from "@app/shared/models/voucher-status.enum";
+import {VoucherStatusPipe} from "@app/shared/pipes/voucher-status.pipe";
+
+export const CONTROL_VALUE_ACCESSOR: any = {
+    provide: NG_VALUE_ACCESSOR,
+    useExisting: forwardRef(() => VoucherStatusSelect),
+    multi: true
+};
+
+@Component({
+    selector: 'lcms-voucher-status-select',
+    templateUrl: './voucher-status.select.html',
+    providers: [CONTROL_VALUE_ACCESSOR]
+})
+
+export class VoucherStatusSelect implements ControlValueAccessor, OnInit, OnDestroy {
+
+    @Input() forceSelection = true;
+    @Input() hideFloatLabel = true;
+    @Output() onSelect: EventEmitter<VoucherStatus> = new EventEmitter<VoucherStatus>();
+    options: any[] = [];
+    option: any;
+
+    constructor(private pipe: VoucherStatusPipe) {
+    }
+
+    ngOnInit(): void {
+        for (let val in VoucherStatus) {
+            this.options.push({
+                value: val,
+                label: this.pipe.transform(VoucherStatus[val.toString() as keyof typeof VoucherStatus])
+            })
+        }
+    }
+
+    private onChange(val) {
+
+    }
+
+    registerOnChange(fn: any): void {
+        this.onChange = fn;
+    }
+
+    registerOnTouched(fn: any): void {
+    }
+
+    setDisabledState(isDisabled: boolean): void {
+    }
+
+    writeValue(obj: any): void {
+        this.option = obj;
+        this.onChange(this.option);
+        this.onSelect.emit(obj);
+    }
+
+    ngOnDestroy(): void {
+    }
+}
