@@ -46,6 +46,47 @@ body {
 
 
 
+
+/* Font Start */
+
+.layout-breadcrumb ol li {
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.layout-breadcrumb ol {
+    gap: 0.5rem;
+}
+
+.layout-topbar .topbar-menu > li.profile-item > a {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.card .text-xl {
+    font-size: 1rem !important;
+    text-transform: uppercase;
+}
+
+.card .font-semibold {
+    font-weight: 600 !important;
+    text-transform: uppercase;
+}
+
+.card .text-2xl {
+    font-weight: 900 !important;
+    text-transform: uppercase;
+}
+
+.card .p-3 {
+    gap: 1rem;
+}
+
+/* Font Start */
+
+
+
+
 /* Topbar Start */
 
 @media screen and (min-width: 992px) {
