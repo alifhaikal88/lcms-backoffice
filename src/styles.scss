@@ -50,6 +50,7 @@ body {
 /* Font Start */
 
 .layout-breadcrumb ol li {
+    font-family: 'Inter', sans-serif;
     font-size: 1rem;
     font-weight: 900;
 }
@@ -59,21 +60,25 @@ body {
 }
 
 .layout-topbar .topbar-menu > li.profile-item > a {
+    font-family: 'Inter', sans-serif;
     font-size: 1rem;
     font-weight: 600;
 }
 
 .card .text-xl {
+    font-family: 'Inter', sans-serif;
     font-size: 1rem !important;
     text-transform: uppercase;
 }
 
 .card .font-semibold {
+    font-family: 'Inter', sans-serif;
     font-weight: 600 !important;
     text-transform: uppercase;
 }
 
 .card .text-2xl {
+    font-family: 'Inter', sans-serif;
     font-weight: 900 !important;
     text-transform: uppercase;
 }
@@ -204,16 +209,61 @@ body {
 }
 
 .card .pi-dollar:before {
+    font-family: 'Inter', sans-serif;
     font-size: 1.0rem !important;
 }
 
 .card .pi-dollar {
+    font-family: 'Inter', sans-serif;
     font-size: 1.0rem !important;
 }
 
 .p-card {
     border: 0 !important;
     border-radius: 15px;
+}
+
+.p-card H4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.25rem !important;
+    text-transform: uppercase;
+    //font-weight: 900;
+}
+
+.p-card .p-datatable .p-datatable-thead {
+    background: #9BC2E6 !important;
+    width: 100%;
+    height: 50px;
+    border-top-left-radius: 10px !important;
+    border-top-right-radius: 10px !important;
+    overflow: hidden; // Add this line
+}
+
+.p-card .p-datatable {
+    border-top-left-radius: 10px !important;
+    border-top-right-radius: 10px !important;
+    overflow: hidden;
+}
+
+.p-card .p-datatable .p-datatable-thead > tr > th {
+    font-family: 'Inter', sans-serif;
+    background: none;
+    padding: 1rem 1.5rem;
+    color: #fff;
+    //font-weight: 900;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.p-card .p-datatable .p-datatable-thead > tr {
+    width: 100%;
+}
+
+.p-card .p-datatable .p-datatable-tbody > tr > td {
+    font-family: 'Inter', sans-serif;
+    height: 50px !important;
+    padding: 0 1.5rem;
+    font-size: 1rem !important;
 }
 
 /* Card End */
