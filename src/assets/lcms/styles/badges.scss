@@ -441,27 +441,28 @@
 // **************************************8*********************************************************
 
 .withdrawal-badge {
-    border-radius: var(--border-radius);
-    padding: .25em .5rem;
+    //border-radius: var(--border-radius);
+    border-radius: 15px;
+    padding: .5rem 1rem;
     text-transform: uppercase;
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: .3px;
+    font-weight: 900;
+    font-size: 10px;
+    letter-spacing: .5px;
 
     // type
     &.type-hajj {
-        background: var(--yellow-200);
-        color: var(--yellow-800);
+        background: var(--green-900);
+        color: var(--gray-100);
     }
 
     &.type-housing {
-        background: var(--yellow-200);
-        color: var(--yellow-800);
+        background: var(--green-900);
+        color: var(--gray-100);
     }
 
     &.type-education {
-        background: var(--yellow-200);
-        color: var(--yellow-800);
+        background: var(--green-900);
+        color: var(--gray-100);
     }
 
     &.type-dormant {
@@ -510,7 +511,6 @@
     text-transform: uppercase;
     font-weight: 700;
     font-size: 12px;
-    letter-spacing: .3px;
 
     // type
     &.status-requested {

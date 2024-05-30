@@ -252,6 +252,16 @@ body {
     text-transform: uppercase;
 }
 
+p-table th:nth-child(3),
+p-table th:nth-child(4) {
+    text-align: center;
+}
+
+p-table td:nth-child(3),
+p-table td:nth-child(4) {
+    text-align: center;
+}
+
 .p-card .p-datatable .p-datatable-thead > tr {
     width: 100%;
 }
