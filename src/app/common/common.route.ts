@@ -8,6 +8,7 @@ import {AccountCodeListPage} from "@app/common/account-codes/pages/account-code-
 import {BusinessMonthListPage} from "@app/common/business-months/pages/business-month-list.page";
 import {BusinessYearListPage} from "@app/common/business-years/pages/business-year-list.page";
 import {BusinessYearDetailPage} from "@app/common/business-years/pages/business-year-detail.page";
+import {PositionCodeListPage} from "@app/common/position-codes/pages/position-code-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -35,6 +36,11 @@ import {BusinessYearDetailPage} from "@app/common/business-years/pages/business-
             path: 'departments',
             data: {breadcrumb: 'Department List'},
             component: DepartmentListPage
+        },
+        {
+            path: 'position-codes',
+            data: {breadcrumb: 'Position Code List'},
+            component: PositionCodeListPage
         },
         {
             path: 'business-years',

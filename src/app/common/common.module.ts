@@ -37,6 +37,11 @@ import {BusinessYearAutocomplete} from "@app/common/business-years/components/bu
 import {BusinessYearListPage} from "@app/common/business-years/pages/business-year-list.page";
 import {BusinessYearEffects} from "@app/common/business-years/store/business-year.effect";
 import {BusinessYearDetailPage} from "@app/common/business-years/pages/business-year-detail.page";
+import {PositionCodeEffects} from "@app/common/position-codes/store/position-code.effect";
+import {PositionCodeListPage} from "@app/common/position-codes/pages/position-code-list.page";
+import {PositionCodeAutocomplete} from "@app/common/position-codes/components/position-code.autocomplete";
+import {PositionCodeLookup} from "@app/common/position-codes/components/position-code.lookup";
+import {PositionCodeEditorDialog} from "@app/common/position-codes/components/position-code-editor.dialog";
 
 @NgModule({
     imports: [
@@ -49,6 +54,7 @@ import {BusinessYearDetailPage} from "@app/common/business-years/pages/business-
             BankCodeEffects,
             AccountCodeEffects,
             DepartmentEffects,
+            PositionCodeEffects,
             BusinessYearEffects,
             BusinessMonthEffects,
         ])
@@ -79,6 +85,11 @@ import {BusinessYearDetailPage} from "@app/common/business-years/pages/business-
         DepartmentListPage,
         DepartmentLookup,
         DepartmentEditorDialog,
+        // position code
+        PositionCodeAutocomplete,
+        PositionCodeListPage,
+        PositionCodeLookup,
+        PositionCodeEditorDialog,
         // business year
         BusinessYearAutocomplete,
         BusinessYearListPage,
