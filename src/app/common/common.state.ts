@@ -13,6 +13,8 @@ import {BusinessMonthState} from "@app/common/business-months/store/business-mon
 import {businessMonthReducer} from "@app/common/business-months/store/business-month.reducer";
 import {BusinessYearState} from "@app/common/business-years/store/business-year.state";
 import {businessYearReducer} from "@app/common/business-years/store/business-year.reducer";
+import {PositionCodeState} from "@app/common/position-codes/store/position-code.state";
+import {positionCodeReducer} from "@app/common/position-codes/store/position-code.reducer";
 
 export const FEATURE_NAME = 'common';
 export const selectCommonModuleState = createFeatureSelector<CommonState>(
@@ -26,6 +28,7 @@ export interface CommonState {
     bankCodeState: BankCodeState;
     accountCodeState: AccountCodeState;
     departmentState: DepartmentState;
+    positionCodeState: PositionCodeState;
     businessYearState: BusinessYearState;
     businessMonthState: BusinessMonthState;
 }
@@ -36,6 +39,7 @@ export const reducers: ActionReducerMap<CommonState> = {
     bankCodeState: bankCodeReducer,
     accountCodeState: accountCodeReducer,
     departmentState: departmentReducer,
+    positionCodeState: positionCodeReducer,
     businessYearState:businessYearReducer,
     businessMonthState:businessMonthReducer,
 };

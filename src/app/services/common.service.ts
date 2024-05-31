@@ -10,6 +10,7 @@ import {BankCode, BankCodeResult} from "@app/shared/models/bank-code.model";
 import {AccountCode, AccountCodeResult} from "@app/shared/models/account-code.model";
 import {BusinessMonth, BusinessMonthResult} from "@app/shared/models/business-month.model";
 import {BusinessYear, BusinessYearResult} from "@app/shared/models/business-year.model";
+import {PositionCode, PositionCodeResult} from "@app/shared/models/position-code.model";
 
 @Injectable()
 export class CommonService {
@@ -55,6 +56,41 @@ export class CommonService {
 
     removeDepartment(department: Department): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/departments/${department.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+
+    // ============================================================================================
+    // POSITION CODE
+    // ============================================================================================
+
+    findPagedPositionCodes(filter: string, page: number): Observable<PositionCodeResult> {
+        const url = `${this.ENDPOINT_API}/position-codes?filter=${filter}&page=${page}`;
+        return this.http.get<PositionCodeResult>(url);
+    }
+
+    findPositionCodeByCode(id: number): Observable<PositionCode> {
+        const url = `${this.ENDPOINT_API}/position-codes/${id}`;
+        return this.http.get<PositionCode>(url);
+    }
+
+    lookupPositionCodes(filter: string): Observable<PositionCode[]> {
+        const url = `${this.ENDPOINT_API}/position-codes/lookup?filter=${filter}`;
+        return this.http.get<PositionCode[]>(url);
+    }
+
+    savePositionCode(positionCode: PositionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/position-codes`;
+        return this.http.post<ApplicationSuccess>(url, positionCode);
+    }
+
+    updatePositionCode(positionCode: PositionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/position-codes/${positionCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, positionCode);
+    }
+
+    removePositionCode(positionCode: PositionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/position-codes/${positionCode.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 

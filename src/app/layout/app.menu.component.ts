@@ -396,6 +396,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         routerLink: ['/common/departments']
                     },
                     {
+                        label: 'Position Codes',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/common/position-codes']
+                    },
+                    {
                         label: 'University Codes',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/common/university-codes']
