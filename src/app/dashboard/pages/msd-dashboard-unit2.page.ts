@@ -3,21 +3,24 @@ import {Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {DashboardService} from "@app/services/dashboard.service";
-import {DummyTask} from "@app/shared/models/dummy-task.model";
 import {DummyService} from "@app/services/dummy.service";
+import {DashboardWithdrawal} from "@app/shared/models/dashboard-withdrawal.model";
+import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
+import {TaskSummaryMetric} from "@app/shared/models/task-summary-metric.model";
 
+@UntilDestroy()
 @Component({
     selector: 'lcms-msd-dashboard-unit2',
     templateUrl: './msd-dashboard-unit2.page.html'
 })
 export class MsdDashboardUnit2Page implements OnInit {
-    display = false;
+    taskMetrics: TaskSummaryMetric[] = [];
+    withdrawals: DashboardWithdrawal[] = []
     metrics: any[] = [];
-    tasks: DummyTask[] = [];
+    display = false;
     retentionBarData: any;
     retentionBarOptions: any;
     participationBarData: any;
-    participationBarOptions: any;
 
     constructor(
         private store: Store<any>,
@@ -28,6 +31,21 @@ export class MsdDashboardUnit2Page implements OnInit {
     }
 
     ngOnInit(): void {
+
+        this.dashboardService.findMsdTaskSummaryMetrics().pipe(
+            untilDestroyed(this))
+            .subscribe(metrics => {
+                    this.taskMetrics = metrics;
+                }
+            );
+
+        this.dashboardService.findRecentDashboardWithdrawals().pipe(
+            untilDestroyed(this))
+            .subscribe(withdrawals => {
+                    this.withdrawals = withdrawals;
+                }
+            );
+
         this.metrics = [
             {
                 title: 'Contribution',
@@ -35,8 +53,8 @@ export class MsdDashboardUnit2Page implements OnInit {
                 color_light: '#64B5F6',
                 color_dark: '#1976D2',
                 textContent: [
-                    { amount: '40', text: 'Pending' },
-                    { amount: '120', text: 'Completed' },
+                    {amount: '40', text: 'Pending'},
+                    {amount: '120', text: 'Completed'},
                 ],
             },
             {
@@ -45,8 +63,8 @@ export class MsdDashboardUnit2Page implements OnInit {
                 color_light: '#7986CB',
                 color_dark: '#303F9F',
                 textContent: [
-                    { amount: '130', text: 'Pending' },
-                    { amount: '64', text: 'Completed' },
+                    {amount: '130', text: 'Pending'},
+                    {amount: '64', text: 'Completed'},
                 ],
             },
             {
@@ -55,8 +73,8 @@ export class MsdDashboardUnit2Page implements OnInit {
                 color_light: '#4DB6AC',
                 color_dark: '#00796B',
                 textContent: [
-                    { amount: 872, text: 'Pending' },
-                    { amount: 25402, text: 'Completed' },
+                    {amount: 872, text: 'Pending'},
+                    {amount: 25402, text: 'Completed'},
                 ],
             },
             {
@@ -65,15 +83,11 @@ export class MsdDashboardUnit2Page implements OnInit {
                 color_light: '#4DD0E1',
                 color_dark: '#0097A7',
                 textContent: [
-                    { amount: 3, text: 'Pending' },
-                    { amount: 85, text: 'Completed' },
+                    {amount: 3, text: 'Pending'},
+                    {amount: 85, text: 'Completed'},
                 ],
             },
         ];
-
-        this.dummyService.getTasks().then((data) => {
-            this.tasks = data;
-        });
 
         const documentStyle = getComputedStyle(document.documentElement);
         const textColor = documentStyle.getPropertyValue('--text-color');
@@ -92,14 +106,14 @@ export class MsdDashboardUnit2Page implements OnInit {
                         documentStyle.getPropertyValue('--primary-500'),
                     barThickness: 15,
                     borderRadius: 15,
-                    data: [65, 59, 80, 81, 56, 55, 40, 59, 39, 70 ,60, 40],
+                    data: [65, 59, 80, 81, 56, 55, 40, 59, 39, 70, 60, 40],
                 },
                 {
                     label: 'Withdrawal',
                     backgroundColor: '#D52225',
                     barThickness: 15,
                     borderRadius: 15,
-                    data: [35, 19, 40, 61, 16, 45, 30, 20, 15, 30 ,40, 10],
+                    data: [35, 19, 40, 61, 16, 45, 30, 20, 15, 30, 40, 10],
                 },
             ],
         };
@@ -113,14 +127,14 @@ export class MsdDashboardUnit2Page implements OnInit {
                         documentStyle.getPropertyValue('--primary-500'),
                     barThickness: 15,
                     borderRadius: 15,
-                    data: [650, 590, 800, 810, 560, 550, 400, 600, 300, 400 ,700, 200],
+                    data: [650, 590, 800, 810, 560, 550, 400, 600, 300, 400, 700, 200],
                 },
                 {
                     label: 'Voluntary',
                     backgroundColor: '#FAB918',
                     barThickness: 15,
                     borderRadius: 15,
-                    data: [5, 7, 6, 5, 8, 3, 9, 7, 6, 5 ,4, 2],
+                    data: [5, 7, 6, 5, 8, 3, 9, 7, 6, 5, 4, 2],
                 },
             ],
         };

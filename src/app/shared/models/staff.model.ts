@@ -1,5 +1,6 @@
 import {User} from '@app/shared/models/user.model';
 import {StaffStatus} from "@app/shared/models/staff-status.enum";
+import {PositionCode} from "@app/shared/models/position-code.model";
 
 export interface Staff {
     staffNo: string;
@@ -9,7 +10,8 @@ export interface Staff {
     phone: string;
     role: number;
     user?: User | null;
-    staffStatus: StaffStatus ;
+    staffStatus: StaffStatus;
+    positionCode: PositionCode;
 }
 
 export interface StaffResult {
@@ -28,6 +30,7 @@ export const initStaffResult: StaffResult = {
 };
 
 export const initStaff: Staff = {
+    positionCode: undefined,
     email: "",
     name: "",
     realName: "",

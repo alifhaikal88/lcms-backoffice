@@ -5,7 +5,9 @@ import {ConfirmationService} from 'primeng/api';
 import {DashboardService} from "@app/services/dashboard.service";
 import {DummyTask} from "@app/shared/models/dummy-task.model";
 import {DummyService} from "@app/services/dummy.service";
+import {UntilDestroy} from "@ngneat/until-destroy";
 
+@UntilDestroy()
 @Component({
     selector: 'lcms-itmd-dashboard-page',
     templateUrl: './itmd-dashboard.page.html'
