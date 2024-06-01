@@ -254,9 +254,15 @@ import {
 } from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-task-detail.page";
 import {HajjWithdrawalReportPage} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-report.page";
 import {DischargeCodeListPage} from "@app/withdrawal/discharge-codes/pages/discharge-code-list.page";
+import {WithdrawalLandingPage} from "@app/withdrawal/withdrawals/pages/withdrawal-landing.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
+        {
+            path: 'landing',
+            data: {breadcrumb: 'Withdrawals'},
+            component: WithdrawalLandingPage,
+        },
         {
             path: 'eligibility-codes',
             data: {breadcrumb: 'Eligibility Codes'},

@@ -11,7 +11,7 @@ import {TaskSummaryMetric} from "@app/shared/models/task-summary-metric.model";
     templateUrl: './msd-dashboard.page.html'
 })
 export class MsdDashboardPage implements OnInit {
-    taskMetrics: TaskSummaryMetric[] = [];
+    taskSummaryMetrics: TaskSummaryMetric[] = [];
 
     constructor(
         private store: Store<any>,
@@ -23,7 +23,7 @@ export class MsdDashboardPage implements OnInit {
         this.dashboardService.findMsdTaskSummaryMetrics().pipe(
             untilDestroyed(this))
             .subscribe(metrics => {
-                    this.taskMetrics = metrics;
+                    this.taskSummaryMetrics = metrics;
                 }
             );
     }

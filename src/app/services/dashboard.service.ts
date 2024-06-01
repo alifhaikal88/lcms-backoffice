@@ -11,6 +11,7 @@ import {
 import {UserProfile} from "@app/shared/models/user-profile.model";
 import {TaskSummaryMetric} from "@app/shared/models/task-summary-metric.model";
 import {DashboardWithdrawal} from "@app/shared/models/dashboard-withdrawal.model";
+import {TaskMetric} from "@app/shared/models/task-metric.model";
 
 @Injectable()
 export class DashboardService {
@@ -36,6 +37,11 @@ export class DashboardService {
     findMsdTaskSummaryMetrics(): Observable<TaskSummaryMetric[]> {
         const url = `${this.ENDPOINT_API}/msd-task-summary-metrics`;
         return this.http.get<TaskSummaryMetric[]>(url);
+    }
+
+    findMsdTaskMetrics(): Observable<TaskMetric[]> {
+        const url = `${this.ENDPOINT_API}/msd-task-metrics`;
+        return this.http.get<TaskMetric[]>(url);
     }
 
     findRecentDashboardWithdrawals(): Observable<DashboardWithdrawal[]> {

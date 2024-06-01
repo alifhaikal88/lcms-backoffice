@@ -516,6 +516,7 @@ import {DischargeCodeEffects} from "@app/withdrawal/discharge-codes/store/discha
 import {
     DeathWithdrawalBeneficiaryEditorDialog
 } from "@app/withdrawal/death-withdrawals/components/death-withdrawal-beneficiary-editor.dialog";
+import {WithdrawalLandingPage} from "@app/withdrawal/withdrawals/pages/withdrawal-landing.page";
 
 @NgModule({
     imports: [
@@ -551,6 +552,7 @@ import {
     ],
     declarations: [
         // withdrawal
+        WithdrawalLandingPage,
         WithdrawalLookup,
         WithdrawalSourceSelect,
         // withdrawal configuration

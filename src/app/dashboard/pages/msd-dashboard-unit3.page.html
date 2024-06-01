@@ -1,58 +1,66 @@
 <div class="grid">
-    <div class="col-12 md:col-6 xl:col-3" *ngFor="let metric of metrics">
-        <div class="card shadow-1 flex flex-column" [style.borderColor]="metric.color_light"
-             [style]="{'border-color': metric.color_light, 'border-left': '4px solid'}">
+    <div class="col-12 md:col-6 xl:col-3" *ngFor="let metric of taskMetrics">
+        <div class="card shadow-1 flex flex-column" [style.borderColor]="'#64b5f6'"
+             [style]="{'border-color': '#64b5f6', 'border-left': '4px solid'}">
             <div class="flex align-items-center">
                 <div class="flex justify-content-center align-items-center p-2 border-round"
-                     [style.backgroundColor]="metric.color_light">
-                    <i [class]="metric.icon" [style.color]="metric.color_dark"></i>
+                     [style.backgroundColor]="'#64b5f6'">
+                    <i [class]="'pi pi-file'" [style.color]="'#64b5f6'"></i>
                 </div>
-                <span class="text-xl ml-2 font-semibold" [style.color]="metric.color_light">{{ metric.title }}</span>
+                <span class="text-xl ml-2 font-semibold" [style.color]="'#64b5f6'">{{ metric.title }}</span>
             </div>
 
             <div class="grid mt-3">
                 <div class="col-6 flex flex-column p-3 text-center"
-                     *ngFor="let content of metric.textContent; let i = index"
-                     [class]="i === 0 ? 'border-right-1 surface-border' : '' ">
-                    <span class="text-color text-2xl font-semibold">{{ content.amount }}</span>
-                    <span class="text-color font-semibold">{{ content.text }}</span>
+                     [class]="'border-right-1 surface-border'">
+                    <span class="text-color text-2xl font-semibold">{{ metric.pendingCount }}</span>
+                    <span class="text-color font-semibold">Pending</span>
+                </div>
+                <div class="col-6 flex flex-column p-3 text-center"
+                     [class]="''">
+                    <span class="text-color text-2xl font-semibold">{{ metric.completedCount }}</span>
+                    <span class="text-color font-semibold">Completed</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-12 xl:col-6">
+    <div class="col-12 xl:col-12">
         <div class="p-card px-3 py-3">
             <div class="flex justify-content-between">
                 <h4>Recent Withdrawal Tasks</h4>
                 <button pButton pRipple type="button" label="See All Withdrawals" class="p-button-text"></button>
             </div>
             <p>Your withdrawal tasks</p>
-
-            <p-table [value]="tasks" [paginator]="true" [rows]="5" responsiveLayout="scroll">
+            <p-table
+                [value]="withdrawals"
+                [paginator]="false"
+                [rows]="5"
+                responsiveLayout="scroll">
                 <ng-template pTemplate="header">
                     <tr>
                         <th>ID</th>
-                        <th>#</th>
                         <th>Name</th>
                         <th>Type</th>
-                        <th>Status</th>
+                        <th>Action</th>
                     </tr>
                 </ng-template>
-                <ng-template pTemplate="body" let-task>
+                <ng-template pTemplate="body" let-withdrawal>
                     <tr>
-                        <td>{{ task.id }}</td>
-                        <td>{{ task.militaryId }}</td>
-                        <td>{{ task.name }}</td>
+                        <td>{{ withdrawal.withdrawalNo }}</td>
+                        <td>{{ withdrawal.name }}</td>
                         <td>
-                            <span [class]="'product-badge status-lowstock'">{{ task.taskType }}</span>
+                            <span [class]="'withdrawal-badge type-' + withdrawal.withdrawalType.toLowerCase()">
+                                {{ withdrawal.withdrawalType }}
+                            </span>
                         </td>
-                        <td style="text-align: center">
-                            <button pButton type="button" icon="pi pi-search"></button>
+                        <td>
+                            <button pButton type="button" icon="pi pi-eye"></button>
                         </td>
                     </tr>
                 </ng-template>
             </p-table>
+
         </div>
     </div>
 </div>

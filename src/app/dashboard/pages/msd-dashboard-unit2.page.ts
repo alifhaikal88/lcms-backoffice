@@ -14,7 +14,7 @@ import {TaskSummaryMetric} from "@app/shared/models/task-summary-metric.model";
     templateUrl: './msd-dashboard-unit2.page.html'
 })
 export class MsdDashboardUnit2Page implements OnInit {
-    taskMetrics: TaskSummaryMetric[] = [];
+    taskSummaryMetrics: TaskSummaryMetric[] = [];
     withdrawals: DashboardWithdrawal[] = []
     metrics: any[] = [];
     display = false;
@@ -26,8 +26,7 @@ export class MsdDashboardUnit2Page implements OnInit {
         private store: Store<any>,
         private router: Router,
         private confirmationService: ConfirmationService,
-        private dashboardService: DashboardService,
-        private dummyService: DummyService) {
+        private dashboardService: DashboardService) {
     }
 
     ngOnInit(): void {
@@ -35,7 +34,7 @@ export class MsdDashboardUnit2Page implements OnInit {
         this.dashboardService.findMsdTaskSummaryMetrics().pipe(
             untilDestroyed(this))
             .subscribe(metrics => {
-                    this.taskMetrics = metrics;
+                    this.taskSummaryMetrics = metrics;
                 }
             );
 
