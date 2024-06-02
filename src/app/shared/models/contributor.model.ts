@@ -2,10 +2,10 @@ import {MetaObject} from 'src/app/shared/models/meta-object.model';
 import {ContributorStatus} from "@app/shared/models/contributor-status.enum";
 import {Religion} from "@app/shared/models/religion.enum";
 import {Gender} from "@app/shared/models/gender.enum";
-import {MilitaryService} from "@app/shared/models/military-service.enum";
-import {MilitaryForce} from "@app/shared/models/military-force.enum";
 import {Race} from "@app/shared/models/race.enum";
 import {Marital} from "@app/shared/models/marital.enum";
+import {ContributorService} from "@app/shared/models/contributor-service.model";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 
 export interface Contributor extends MetaObject {
     uuid: string | null;
@@ -25,15 +25,14 @@ export interface Contributor extends MetaObject {
     personalAddress2: string;
     personalAddress3: string;
     birthDate: Date | null;
-    startServiceDate: Date | null;
-    endServiceDate: Date | null;
-    contributorStatus: ContributorStatus;
-    militaryForce: MilitaryForce;
-    militaryService: MilitaryService;
+    registeredDate: Date | null;
     gender: Gender;
     marital: Marital;
     race: Race;
     religion: Religion;
+    currentService: ContributorService;
+    currentAccount: ContributorAccount;
+    contributorStatus: ContributorStatus;
 }
 
 export interface ContributorResult {
@@ -45,10 +44,10 @@ export interface ContributorResult {
 export const initContributors: Contributor[] = [];
 
 export const initContributor: Contributor = {
+    currentAccount: undefined, currentService: undefined,
+    registeredDate: undefined,
     birthDate: undefined,
-    endServiceDate: undefined,
     marital: undefined,
-    militaryForce: undefined,
     militaryId: "",
     name: "",
     nricNo: "",
@@ -65,9 +64,7 @@ export const initContributor: Contributor = {
     personalMobile: "",
     personalPhone: "",
     race: undefined,
-    startServiceDate: undefined,
     uuid: "",
-    militaryService: MilitaryService.TLDM,
     contributorStatus: ContributorStatus.INACTIVE,
     gender: Gender.MALE,
     religion: Religion.OTHER

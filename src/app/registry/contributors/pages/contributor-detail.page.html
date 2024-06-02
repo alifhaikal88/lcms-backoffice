@@ -5,7 +5,7 @@
                 <h5>Contributor</h5>
                 <div>
                     <p-chip label="{{contributor?.contributorStatus}}" styleClass="status-chip-approved mr-2"></p-chip>
-                    <p-chip label="{{contributor?.militaryService}}" styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-chip label="{{contributor?.currentService?.militaryService}}" styleClass="status-chip-approved mr-2"></p-chip>
                     <p-button
                         icon="pi pi-print"
                         styleClass="p-button-rounded p-button-text p-button-md"
@@ -46,24 +46,12 @@
                     <p>{{ contributor?.birthDate | date:'yyyy-mm-dd' }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Start Service</label>
-                    <p>{{ contributor?.startServiceDate | date:'yyyy-mm-dd' }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">End Service</label>
-                    <p>{{ contributor?.endServiceDate | date:'yyyy-mm-dd' }}</p>
+                    <label class="text-gray-500">Registered Date</label>
+                    <p>{{ contributor?.registeredDate | date:'yyyy-mm-dd' }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Current Military Id</label>
                     <p>{{ contributor?.militaryId }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Force</label>
-                    <p>{{ contributor?.militaryForce | militaryForcePipe }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Service</label>
-                    <p>{{ contributor?.militaryService | militaryServicePipe }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Gender</label>
@@ -207,15 +195,6 @@
                         <tr>
                             <td colspan="6">
                                 <div class="formgrid grid">
-                                    <div class="field col-6">
-                                        <label class="text-gray-500">Service</label>
-                                        <p>{{ rowData?.rankCode?.militaryService }}</p>
-                                    </div>
-                                    <div class="field col-6">
-                                        <label class="text-gray-500">Position</label>
-                                        <p>{{ rowData?.rankCode?.code }}
-                                            -{{ rowData?.rankCode?.description }}</p>
-                                    </div>
                                     <div class="field col-6">
                                         <label class="text-gray-500">Opening Balance</label>
                                         <p>{{ rowData?.openingBalance }}</p>
@@ -408,12 +387,8 @@
                         <p>{{ contributor?.birthDate | date:'yyyy-mm-dd' }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Start Service</label>
-                        <p>{{ contributor?.startServiceDate | date:'yyyy-mm-dd' }}</p>
-                    </div>
-                    <div class="field col-4">
-                        <label class="text-gray-500">End Service</label>
-                        <p>{{ contributor?.endServiceDate | date:'yyyy-mm-dd' }}</p>
+                        <label class="text-gray-500">Registered Date</label>
+                        <p>{{ contributor?.registeredDate | date:'yyyy-mm-dd' }}</p>
                     </div>
                     <div class="field col-4">
                         <label class="text-gray-500">Current Military Id</label>
@@ -421,7 +396,7 @@
                     </div>
                     <div class="field col-4">
                         <label class="text-gray-500">Service</label>
-                        <p>{{ contributor?.militaryService | militaryServicePipe }}</p>
+                        <p>{{ contributor?.currentService?.militaryService | militaryServicePipe }}</p>
                     </div>
                     <div class="field col-4">
                         <label class="text-gray-500">Gender</label>

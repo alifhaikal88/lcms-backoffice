@@ -39,8 +39,8 @@
                         <th class="col-2 text-left">Military Id</th>
                         <th class="col-1 text-center">Service</th>
                         <th class="col-2 text-left">Name</th>
-                        <th class="col-2 text-center">Start Service</th>
-                        <th class="col-2 text-center">End Service</th>
+                        <th class="col-2 text-left">Start</th>
+                        <th class="col-2 text-left">End</th>
                         <th class="col-1 text-center">Status</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
@@ -51,18 +51,18 @@
                             <lcms-clipboard-copy [textToCopy]="rowData?.militaryId"></lcms-clipboard-copy>
                         </td>
                         <td class="text-center">
-                            <span [class]="'contributor-badge military-service-' + rowData?.militaryService.toLowerCase()">
-                            {{ rowData?.militaryService | militaryServicePipe}}
+                            <span [class]="'contributor-badge military-service-' + rowData?.currentService?.militaryService.toLowerCase()">
+                            {{ rowData?.currentService?.militaryService | militaryServicePipe}}
                             </span>
                         </td>
                         <td class="text-left">
                             {{ rowData?.name }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.startServiceDate | date:'yyyy-MM-dd' }}
+                            {{ rowData?.currentService?.startDate | date:'yyyy-MM-dd' }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.endServiceDate | date:'yyyy-MM-dd' }}
+                            {{ rowData?.currentService?.endDate | date:'yyyy-MM-dd' }}
                         </td>
                         <td class="text-center">
                             <span [class]="'contributor-badge status-' + rowData?.contributorStatus.toLowerCase()">
