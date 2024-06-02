@@ -12,9 +12,7 @@ import {
     pickupWithdrawalDocumentAction,
     removeFiftyWithdrawalTaskAction
 } from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
-import {
-    selectFiftyWithdrawal,
-} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.selector";
+import {selectFiftyWithdrawal,} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
 @UntilDestroy()

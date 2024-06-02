@@ -11,8 +11,10 @@ import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {
-    selectGazetteDeclaration, selectGazetteDeclarationAccounts,
-    selectGazetteDeclarationTransactions, selectGazetteDeclarationVouchers,
+    selectGazetteDeclaration,
+    selectGazetteDeclarationAccounts,
+    selectGazetteDeclarationTransactions,
+    selectGazetteDeclarationVouchers,
 } from '@app/accounting/gazette-declarations/store/gazette-declaration.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 

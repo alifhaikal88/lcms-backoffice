@@ -39,11 +39,15 @@
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Force</label>
-                    <p>{{ contributor?.currentService?.militaryForce | militaryForcePipe }}</p>
+                    <span [class]="'contributor-service-badge military-force-' + contributor?.currentService?.militaryForce.toLowerCase()">
+                        {{ contributor?.currentService?.militaryForce}}
+                    </span>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Service</label>
-                    <p>{{ contributor?.currentService?.militaryService | militaryServicePipe }}</p>
+                    <span [class]="'contributor-service-badge military-service-' + contributor?.currentService?.militaryService.toLowerCase()">
+                        {{ contributor?.currentService?.militaryService}}
+                    </span>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Marital</label>

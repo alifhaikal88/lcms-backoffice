@@ -9,7 +9,9 @@ import {
     ViewContainerRef
 } from '@angular/core';
 import {FlowState} from '@app/shared/models/flow-state.enum';
-import {GazetteDeclarationDraftPage} from '@app/accounting/gazette-declarations/pages/workflow/gazette-declaration-draft.page';
+import {
+    GazetteDeclarationDraftPage
+} from '@app/accounting/gazette-declarations/pages/workflow/gazette-declaration-draft.page';
 import {Store} from '@ngrx/store';
 import {GazetteDeclarationTaskSummary} from '@app/shared/models/gazette-declaration.model';
 import {GazetteDeclarationState} from '@app/accounting/gazette-declarations/store/gazette-declaration.state';

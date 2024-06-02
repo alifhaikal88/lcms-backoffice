@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { DashboardPage } from "@app/shared/models/dashboard-page.model";
+import {Component, OnInit} from '@angular/core';
+import {Router} from '@angular/router';
+import {DashboardPage} from "@app/shared/models/dashboard-page.model";
 
 @Component({
     selector: 'lcms-dashboard-view-page',

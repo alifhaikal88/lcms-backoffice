@@ -39,15 +39,11 @@ import {YearlyClosingTaskStarter} from "@app/shared/models/yearly-closing-task-s
 import {TaskCount} from "@app/shared/models/task-count.model";
 import {ContributorJournalDocument} from "@app/shared/models/contributor-journal-document.model";
 import {
-    PartnerPayment, PartnerPaymentRecordSummary,
-    PartnerPaymentRecordSummaryResult, PartnerPaymentResult, PartnerPaymentTaskSummary,
-    PartnerPaymentTaskSummaryResult
-} from "@app/shared/models/partner-payment.model";
-import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task-starter.model";
-import {PartnerPaymentWithdrawal} from "@app/shared/models/partner-payment-withdrawal.model";
-import {
-    GazetteDeclaration, GazetteDeclarationRecordSummary,
-    GazetteDeclarationRecordSummaryResult, GazetteDeclarationResult, GazetteDeclarationTaskSummary,
+    GazetteDeclaration,
+    GazetteDeclarationRecordSummary,
+    GazetteDeclarationRecordSummaryResult,
+    GazetteDeclarationResult,
+    GazetteDeclarationTaskSummary,
     GazetteDeclarationTaskSummaryResult
 } from "@app/shared/models/gazette-declaration.model";
 import {GazetteDeclarationTaskStarter} from "@app/shared/models/gazette-declaration-task-starter.model";

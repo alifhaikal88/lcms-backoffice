@@ -3,12 +3,10 @@ import {Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {DashboardService} from "@app/services/dashboard.service";
-import {DummyTask} from "@app/shared/models/dummy-task.model";
-import {DummyService} from "@app/services/dummy.service";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
-import {TaskSummaryMetric} from "@app/shared/models/task-summary-metric.model";
 import {DashboardWithdrawal} from "@app/shared/models/dashboard-withdrawal.model";
 import {TaskMetric} from "@app/shared/models/task-metric.model";
+import {WithdrawalType} from "@app/shared/models/withdrawal-type.enum";
 
 @UntilDestroy()
 @Component({
@@ -24,8 +22,7 @@ export class MsdDashboardUnit3Page implements OnInit {
         private store: Store<any>,
         private router: Router,
         private confirmationService: ConfirmationService,
-        private dashboardService: DashboardService,
-        private dummyService: DummyService) {
+        private dashboardService: DashboardService) {
     }
 
     ngOnInit(): void {
@@ -42,5 +39,14 @@ export class MsdDashboardUnit3Page implements OnInit {
                     this.withdrawals = withdrawals;
                 }
             );
+    }
+
+    viewWithdrawalTask(withdrawal: DashboardWithdrawal) {
+        console.log("viewWithdrawalTask", withdrawal);
+        switch (WithdrawalType[withdrawal.withdrawalType.toString() as keyof typeof WithdrawalType]) {
+            case WithdrawalType[WithdrawalType.EDUCATION] : {
+                this.router.navigate(['/withdrawal/education-withdrawals/workflow/task/', withdrawal.taskId]);
+            }
+        }
     }
 }

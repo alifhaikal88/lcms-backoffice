@@ -4,7 +4,6 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
-import {take} from 'rxjs/operators';
 import {
     selectContributorJournalPooledTaskResult
 } from '@app/accounting/contributor-journals/store/contributor-journal.selector';
@@ -13,13 +12,11 @@ import {ContributorJournalTaskSummaryResult} from '@app/shared/models/contributo
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {
     claimContributorJournalTaskAction,
-    claimContributorJournalTaskSuccessAction, completeContributorJournalTaskAction,
-    countContributorJournalTaskAction,
+    completeContributorJournalTaskAction,
     findPooledContributorJournalsAction
 } from '../../store/contributor-journal.action';
 import {AccountingModuleState} from "@app/accounting/accounting.state";
 import {AccountingService} from "@app/services/accounting.service";
-import {cl} from "@fullcalendar/core/internal-common";
 
 @UntilDestroy()
 @Component({

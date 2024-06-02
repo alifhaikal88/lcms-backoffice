@@ -17,7 +17,10 @@ import {Observable} from 'rxjs';
 import {select, Store} from '@ngrx/store';
 import {selectPositionCodesChoices} from '@app/common/position-codes/store/position-code.selector';
 import {PositionCode} from '@app/shared/models/position-code.model';
-import {findPagedPositionCodesAction, lookupPositionCodesAction} from '@app/common/position-codes/store/position-code.action';
+import {
+    findPagedPositionCodesAction,
+    lookupPositionCodesAction
+} from '@app/common/position-codes/store/position-code.action';
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,

@@ -1,10 +1,10 @@
-import { Component, EventEmitter, forwardRef, Input, OnDestroy, OnInit, Output } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { DashboardPage } from "@app/shared/models/dashboard-page.model";
-import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
-import { select, Store } from "@ngrx/store";
-import { selectDashboardPageChoices } from "@app/dashboard/dashboard-pages/store/dashboard-page.selector";
-import { lookupDashboardPagesAction } from "@app/dashboard/dashboard-pages/store/dashboard-page.action";
+import {Component, EventEmitter, forwardRef, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
+import {DashboardPage} from "@app/shared/models/dashboard-page.model";
+import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
+import {select, Store} from "@ngrx/store";
+import {selectDashboardPageChoices} from "@app/dashboard/dashboard-pages/store/dashboard-page.selector";
+import {lookupDashboardPagesAction} from "@app/dashboard/dashboard-pages/store/dashboard-page.action";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,

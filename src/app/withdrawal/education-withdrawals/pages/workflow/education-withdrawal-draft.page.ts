@@ -12,9 +12,7 @@ import {
     pickupWithdrawalDocumentAction,
     removeEducationWithdrawalTaskAction
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
-import {
-    selectEducationWithdrawal,
-} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
+import {selectEducationWithdrawal,} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
 @UntilDestroy()

@@ -3,7 +3,9 @@ import {MenuItem} from 'primeng/api';
 import {NavigationEnd, Router} from '@angular/router';
 import {filter, interval, Observable, startWith, Subscription} from 'rxjs';
 import {select, Store} from "@ngrx/store";
-import {selectGazetteDeclarationTaskCount} from "@app/accounting/gazette-declarations/store/gazette-declaration.selector";
+import {
+    selectGazetteDeclarationTaskCount
+} from "@app/accounting/gazette-declarations/store/gazette-declaration.selector";
 import {TaskCount} from "@app/shared/models/task-count.model";
 import {countGazetteDeclarationTaskAction} from "@app/accounting/gazette-declarations/store/gazette-declaration.action";
 

@@ -14,9 +14,7 @@ import {
     pickupWithdrawalDocumentAction,
     removeDisabilityWithdrawalTaskAction
 } from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.action";
-import {
-    selectDisabilityWithdrawal,
-} from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.selector";
+import {selectDisabilityWithdrawal,} from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
 @UntilDestroy()

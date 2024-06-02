@@ -13,9 +13,7 @@ import {
     pickupWithdrawalDocumentAction,
     removeDeathWithdrawalTaskAction
 } from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
-import {
-    selectDeathWithdrawal,
-} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
+import {selectDeathWithdrawal,} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {filter} from "rxjs/operators";
 

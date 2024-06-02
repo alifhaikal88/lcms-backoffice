@@ -1,7 +1,8 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {ReferralPaymentPage} from '@app/payment/referral-payments/pages/workflow/referral-payment.page';
 import {
-    completeReferralPaymentTaskAction, findPaymentTransactionsAction,
+    completeReferralPaymentTaskAction,
+    findPaymentTransactionsAction,
     findReferralPaymentRecipientsAction,
     removeReferralPaymentTaskAction
 } from '@app/payment/referral-payments/store/referral-payment.action';

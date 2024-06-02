@@ -12,9 +12,7 @@ import {
     pickupWithdrawalDocumentAction,
     removeProgramWithdrawalTaskAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
-import {
-    selectProgramWithdrawal,
-} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
+import {selectProgramWithdrawal,} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
 @UntilDestroy()

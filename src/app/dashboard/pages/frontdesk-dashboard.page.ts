@@ -2,7 +2,6 @@ import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {DashboardService} from "@app/services/dashboard.service";
-import {FrontdeskDashboardMetric} from "@app/shared/models/frontdesk-dashboard-model";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {TaskSummaryMetric} from "@app/shared/models/task-summary-metric.model";
 

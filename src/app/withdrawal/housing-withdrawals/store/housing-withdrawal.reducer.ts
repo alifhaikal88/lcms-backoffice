@@ -1,5 +1,4 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {initHousingWithdrawalTaskSummary,} from '@app/shared/models/housing-withdrawal.model';
 import {
     countHousingWithdrawalTaskSuccessAction,
     findArchivedHousingWithdrawalsSuccessAction,

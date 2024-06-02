@@ -12,9 +12,7 @@ import {
     pickupWithdrawalDocumentAction,
     removeVoluntaryWithdrawalTaskAction
 } from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action";
-import {
-    selectVoluntaryWithdrawal,
-} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.selector";
+import {selectVoluntaryWithdrawal,} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
 @UntilDestroy()

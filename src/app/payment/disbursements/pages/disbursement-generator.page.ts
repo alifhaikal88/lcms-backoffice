@@ -4,7 +4,7 @@ import {debounceTime, Observable} from 'rxjs';
 import {Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {UntilDestroy} from '@ngneat/until-destroy';
-import {ConfirmationService, MenuItem} from 'primeng/api';
+import {ConfirmationService} from 'primeng/api';
 import {selectUndisbursedVouchers} from "@app/payment/disbursements/store/disbursement.selector";
 import {
     findUndisbursedVouchersAction,
@@ -18,10 +18,6 @@ import {toastErrorWithSummaryAction} from "@app/shared/store/toast.action";
 import {PaymentBudget} from "@app/shared/models/payment-budget.model";
 import {selectTodayPaymentBudget} from "@app/payment/payment-budgets/store/payment-budget.selector";
 import {findTodayPaymentBudgetAction} from "@app/payment/payment-budgets/store/payment-budget.action";
-import {
-    findDormantContributorAccountsAction,
-    findDormantVouchersAction
-} from "@app/accounting/gazette-declarations/store/gazette-declaration.action";
 
 @UntilDestroy()
 @Component({

@@ -12,9 +12,7 @@ import {
     pickupWithdrawalDocumentAction,
     removeHajjWithdrawalTaskAction
 } from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
-import {
-    selectHajjWithdrawal,
-} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
+import {selectHajjWithdrawal,} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
 @UntilDestroy()

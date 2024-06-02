@@ -10,9 +10,7 @@ import {
     findWithdrawalTransactionsAction,
     removeProgramWithdrawalTaskAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
-import {
-    selectProgramWithdrawal,
-} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
+import {selectProgramWithdrawal,} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 
 @UntilDestroy()
 @Component({

@@ -11,7 +11,10 @@ import {GazetteDeclarationTaskSummaryResult} from '@app/shared/models/gazette-de
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {AccountingModuleState} from '@app/accounting/accounting.state';
 import {AccountingService} from '@app/services/accounting.service';
-import {countGazetteDeclarationTaskAction, findAssignedGazetteDeclarationsAction} from '../../store/gazette-declaration.action';
+import {
+    countGazetteDeclarationTaskAction,
+    findAssignedGazetteDeclarationsAction
+} from '../../store/gazette-declaration.action';
 
 @UntilDestroy()
 @Component({

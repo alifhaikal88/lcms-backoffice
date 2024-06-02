@@ -3,7 +3,8 @@ import {ActivatedRoute} from '@angular/router';
 import {select, Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {
-    findDormantContributorAccountsAction, findDormantVouchersAction,
+    findDormantContributorAccountsAction,
+    findDormantVouchersAction,
     startGazetteDeclarationTaskAction
 } from '@app/accounting/gazette-declarations/store/gazette-declaration.action';
 import {GazetteDeclarationTaskStarter} from "@app/shared/models/gazette-declaration-task-starter.model";
@@ -11,7 +12,8 @@ import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {debounceTime, Observable} from "rxjs";
 import {take} from "rxjs/operators";
 import {
-    selectDormantContributorAccounts, selectDormantVouchers
+    selectDormantContributorAccounts,
+    selectDormantVouchers
 } from "@app/accounting/gazette-declarations/store/gazette-declaration.selector";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {Voucher} from "@app/shared/models/voucher.model";

@@ -3,19 +3,19 @@ import {
     countGazetteDeclarationTaskSuccessAction,
     findArchivedGazetteDeclarationsSuccessAction,
     findAssignedGazetteDeclarationsSuccessAction,
-    findPagedGazetteDeclarationsSuccessAction,
+    findDormantContributorAccountsSuccessAction,
+    findDormantVouchersSuccessAction,
+    findGazetteDeclarationAccountsSuccessAction,
     findGazetteDeclarationByReferenceNoSuccessAction,
+    findGazetteDeclarationDocumentsSuccessAction,
     findGazetteDeclarationTaskByTaskIdSuccessAction,
+    findGazetteDeclarationTransactionsSuccessAction,
+    findGazetteDeclarationVouchersSuccessAction,
+    findPagedGazetteDeclarationsSuccessAction,
     findPooledGazetteDeclarationsSuccessAction,
     loadGazetteDeclarationAction,
-    findGazetteDeclarationAccountsSuccessAction,
-    findGazetteDeclarationTransactionsSuccessAction,
-    findDormantVouchersSuccessAction,
-    findDormantContributorAccountsSuccessAction,
-    findGazetteDeclarationDocumentsSuccessAction,
-    findGazetteDeclarationVouchersSuccessAction,
 } from '@app/accounting/gazette-declarations/store/gazette-declaration.action';
-import {initState, GazetteDeclarationState} from '@app/accounting/gazette-declarations/store/gazette-declaration.state';
+import {GazetteDeclarationState, initState} from '@app/accounting/gazette-declarations/store/gazette-declaration.state';
 
 
 const reducer = createReducer(

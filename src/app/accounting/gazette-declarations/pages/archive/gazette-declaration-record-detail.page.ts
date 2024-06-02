@@ -10,7 +10,9 @@ import {GazetteDeclaration} from "@app/shared/models/gazette-declaration.model";
 import {AppState} from "@app/core/core.state";
 import {selectGazetteDeclaration} from "@app/accounting/gazette-declarations/store/gazette-declaration.selector";
 import {AccountingService} from "@app/services/accounting.service";
-import {findGazetteDeclarationByReferenceNoAction} from "@app/accounting/gazette-declarations/store/gazette-declaration.action";
+import {
+    findGazetteDeclarationByReferenceNoAction
+} from "@app/accounting/gazette-declarations/store/gazette-declaration.action";
 
 @UntilDestroy()
 @Component({

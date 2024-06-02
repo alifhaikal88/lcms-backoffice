@@ -6,7 +6,9 @@ import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
 import {selectGazetteDeclarationTask} from '@app/accounting/gazette-declarations/store/gazette-declaration.selector';
 import {GazetteDeclarationTaskSummary} from '@app/shared/models/gazette-declaration.model';
-import {findGazetteDeclarationTaskByTaskIdAction} from '@app/accounting/gazette-declarations/store/gazette-declaration.action';
+import {
+    findGazetteDeclarationTaskByTaskIdAction
+} from '@app/accounting/gazette-declarations/store/gazette-declaration.action';
 
 @Component({
     selector: 'lcms-gazette-declaration-task-detail-page',

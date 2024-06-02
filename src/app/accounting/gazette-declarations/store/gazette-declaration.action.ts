@@ -17,10 +17,7 @@ import {TaskCount} from "@app/shared/models/task-count.model";
 import {GazetteDeclarationAccount} from "@app/shared/models/gazette-declaration-account.model";
 import {GazetteDeclarationVoucher} from "@app/shared/models/gazette-declaration-voucher.model";
 import {GazetteDeclarationTransaction} from "@app/shared/models/gazette-declaration-transaction.model";
-import {
-    GazetteDeclarationDocument,
-    GazetteDeclarationDocumentResult
-} from "@app/shared/models/gazette-declaration-document.model";
+import {GazetteDeclarationDocument} from "@app/shared/models/gazette-declaration-document.model";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {Voucher} from "@app/shared/models/voucher.model";
 

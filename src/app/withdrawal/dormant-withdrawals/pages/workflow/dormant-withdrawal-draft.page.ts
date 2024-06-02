@@ -12,9 +12,7 @@ import {
     pickupWithdrawalDocumentAction,
     removeDormantWithdrawalTaskAction
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
-import {
-    selectDormantWithdrawal,
-} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.selector";
+import {selectDormantWithdrawal,} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
 @UntilDestroy()

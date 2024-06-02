@@ -13,16 +13,15 @@ import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
     addGazetteDeclarationTransactionAction,
     deleteGazetteDeclarationTransactionAction,
-    updateGazetteDeclarationAction, updateGazetteDeclarationTransactionAction,
+    updateGazetteDeclarationAction,
+    updateGazetteDeclarationTransactionAction,
 } from "@app/accounting/gazette-declarations/store/gazette-declaration.action";
 import {
     selectGazetteDeclarationTransactions
 } from "@app/accounting/gazette-declarations/store/gazette-declaration.selector";
 import {GazetteDeclarationAccount} from "@app/shared/models/gazette-declaration-account.model";
 import {GazetteDeclarationVoucher} from "@app/shared/models/gazette-declaration-voucher.model";
-import {
-    GazetteDeclarationTransaction
-} from "@app/shared/models/gazette-declaration-transaction.model";
+import {GazetteDeclarationTransaction} from "@app/shared/models/gazette-declaration-transaction.model";
 
 @UntilDestroy()
 @Component({

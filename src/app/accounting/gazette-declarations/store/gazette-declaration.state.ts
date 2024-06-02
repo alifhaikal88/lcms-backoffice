@@ -1,18 +1,17 @@
 import {
+    GazetteDeclaration,
+    GazetteDeclarationRecordSummaryResult,
+    GazetteDeclarationResult,
+    GazetteDeclarationTaskSummary,
+    GazetteDeclarationTaskSummaryResult,
     initGazetteDeclaration,
     initGazetteDeclarationRecordResult,
     initGazetteDeclarationResult,
     initGazetteDeclarations,
     initGazetteDeclarationTaskResult,
-    initGazetteDeclarationTaskSummary,
-    GazetteDeclaration,
-    GazetteDeclarationRecordSummaryResult,
-    GazetteDeclarationResult,
-    GazetteDeclarationTaskSummary,
-    GazetteDeclarationTaskSummaryResult
+    initGazetteDeclarationTaskSummary
 } from '@app/shared/models/gazette-declaration.model';
 import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
-import {initWithdrawals, Withdrawal} from "@app/shared/models/withdrawal.model";
 import {
     GazetteDeclarationAccount,
     initGazetteDeclarationAccounts

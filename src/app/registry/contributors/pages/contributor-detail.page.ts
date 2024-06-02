@@ -10,14 +10,16 @@ import {
     selectContributor,
     selectContributorAccounts,
     selectContributorAudits,
-    selectContributorBeneficiaries, selectContributorServices,
+    selectContributorBeneficiaries,
+    selectContributorServices,
 } from '@app/registry/contributors/store/contributor.selector';
 import {
     findContributionsAction,
     findContributorAccountsAction,
     findContributorAuditsAction,
     findContributorBeneficiariesAction,
-    findContributorByUuidAction, findContributorServicesAction,
+    findContributorByUuidAction,
+    findContributorServicesAction,
     updateContributorAction
 } from '@app/registry/contributors/store/contributor.action';
 import {FormBuilder, FormGroup} from '@angular/forms';

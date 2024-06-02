@@ -51,7 +51,7 @@
                             <lcms-clipboard-copy [textToCopy]="rowData?.militaryId"></lcms-clipboard-copy>
                         </td>
                         <td class="text-center">
-                            <span [class]="'contributor-badge military-service-' + rowData?.currentService?.militaryService.toLowerCase()">
+                            <span [class]="'contributor-service-badge military-service-' + rowData?.currentService?.militaryService.toLowerCase()">
                             {{ rowData?.currentService?.militaryService | militaryServicePipe}}
                             </span>
                         </td>

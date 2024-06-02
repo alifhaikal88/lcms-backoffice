@@ -115,33 +115,6 @@ import {
     ContributorJournalTransactionEditorDialog
 } from "@app/accounting/contributor-journals/components/contributor-journal-transaction-editor.dialog";
 import {
-    PartnerPaymentTransactionEditorDialog
-} from "@app/payment/partner-payments/components/partner-payment-transaction-editor.dialog";
-import {PartnerPaymentEditorDialog} from "@app/payment/partner-payments/components/partner-payment-editor.dialog";
-import {PartnerPaymentSidebar} from "@app/payment/partner-payments/components/partner-payment.sidebar";
-import {PartnerPaymentInboxPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-inbox.page";
-import {PartnerPaymentWorkflowPage} from "@app/payment/partner-payments/pages/workflow/partner-payment-workflow.page";
-import {
-    PartnerPaymentAssignedTaskPage
-} from "@app/payment/partner-payments/pages/inbox/partner-payment-assigned-task.page";
-import {PartnerPaymentPooledTaskPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-pooled-task.page";
-import {
-    PartnerPaymentArchivedRecordPage
-} from "@app/payment/partner-payments/pages/inbox/partner-payment-archived-record.page";
-import {
-    PartnerPaymentTaskStarterPage
-} from "@app/payment/partner-payments/pages/workflow/partner-payment-task-starter.page";
-import {PartnerPaymentPage} from "@app/payment/partner-payments/pages/workflow/partner-payment.page";
-import {PartnerPaymentTaskPage} from "@app/payment/partner-payments/pages/workflow/partner-payment-task.page";
-import {
-    PartnerPaymentTaskDetailPage
-} from "@app/payment/partner-payments/pages/workflow/partner-payment-task-detail.page";
-import {PartnerPaymentDraftPage} from "@app/payment/partner-payments/pages/workflow/partner-payment-draft.page";
-import {
-    PartnerPaymentRecordDetailPage
-} from "@app/payment/partner-payments/pages/archive/partner-payment-record-detail.page";
-import {PartnerPaymentReportPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-report.page";
-import {
     GazetteDeclarationTransactionEditorDialog
 } from "@app/accounting/gazette-declarations/components/gazette-declaration-transaction-editor.dialog";
 import {

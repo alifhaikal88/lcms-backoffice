@@ -101,13 +101,19 @@
                                 {{ rowData?.militaryId }}
                             </td>
                             <td class="text-center">
-                                {{ rowData?.militaryForce | militaryForcePipe }}
+                                <span [class]="'contributor-service-badge military-force-' + rowData?.militaryForce.toLowerCase()">
+                                    {{ rowData?.militaryForce}}
+                                </span>
                             </td>
                             <td class="text-center">
-                                {{ rowData?.militaryService | militaryServicePipe }}
+                                <span [class]="'contributor-service-badge military-service-' + rowData?.militaryService.toLowerCase()">
+                                    {{ rowData?.militaryService}}
+                                </span>
                             </td>
                             <td class="text-center">
-                                {{ rowData?.serviceStatus }}
+                                <span [class]="'contributor-service-badge status-' + rowData?.serviceStatus.toLowerCase()">
+                                    {{ rowData?.serviceStatus}}
+                                </span>
                             </td>
                             <td class="text-center">
                                 <p-button pRipple
@@ -120,6 +126,18 @@
                     </ng-template>
                     <ng-template pTemplate="rowexpansion" let-rowData>
                         <tr>
+                            <td colspan="5">
+                                <div class="formgrid grid">
+                                    <div class="field col-6">
+                                        <label class="text-gray-500">Start</label>
+                                        <p>{{ rowData?.startDate }}</p>
+                                    </div>
+                                    <div class="field col-6">
+                                        <label class="text-gray-500">End</label>
+                                        <p>{{ rowData?.endDate }}</p>
+                                    </div>
+                                </div>
+                            </td>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="summary">

@@ -12,9 +12,7 @@ import {
     pickupWithdrawalDocumentAction,
     removeEosWithdrawalTaskAction
 } from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
-import {
-    selectEosWithdrawal,
-} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.selector";
+import {selectEosWithdrawal,} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
 @UntilDestroy()

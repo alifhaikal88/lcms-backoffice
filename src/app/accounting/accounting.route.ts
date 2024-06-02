@@ -55,22 +55,6 @@ import {YearlyClosingWorkflowPage} from "@app/accounting/yearly-closings/pages/w
 import {
     YearlyClosingTaskStarterPage
 } from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-task-starter.page";
-import {PartnerPaymentInboxPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-inbox.page";
-import {
-    PartnerPaymentAssignedTaskPage
-} from "@app/payment/partner-payments/pages/inbox/partner-payment-assigned-task.page";
-import {PartnerPaymentPooledTaskPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-pooled-task.page";
-import {
-    PartnerPaymentArchivedRecordPage
-} from "@app/payment/partner-payments/pages/inbox/partner-payment-archived-record.page";
-import {PartnerPaymentReportPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-report.page";
-import {PartnerPaymentWorkflowPage} from "@app/payment/partner-payments/pages/workflow/partner-payment-workflow.page";
-import {
-    PartnerPaymentTaskStarterPage
-} from "@app/payment/partner-payments/pages/workflow/partner-payment-task-starter.page";
-import {
-    PartnerPaymentTaskDetailPage
-} from "@app/payment/partner-payments/pages/workflow/partner-payment-task-detail.page";
 import {
     GazetteDeclarationInboxPage
 } from "@app/accounting/gazette-declarations/pages/inbox/gazette-declaration-inbox.page";

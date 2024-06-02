@@ -28,7 +28,6 @@ import {ProgramWithdrawalTaskStarter} from "@app/shared/models/program-withdrawa
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
-import {PaymentBudget} from "@app/shared/models/payment-budget.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {WithdrawalChecklist, WithdrawalChecklistResult} from "@app/shared/models/withdrawal-checklist.model";
 import {

@@ -12,9 +12,7 @@ import {
     pickupWithdrawalDocumentAction,
     removeHousingWithdrawalTaskAction
 } from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action";
-import {
-    selectHousingWithdrawal,
-} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.selector";
+import {selectHousingWithdrawal,} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
 @UntilDestroy()

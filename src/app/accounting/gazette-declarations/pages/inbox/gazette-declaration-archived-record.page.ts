@@ -9,7 +9,9 @@ import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {selectGazetteDeclarationRecordResult} from "../../store/gazette-declaration.selector";
 import {GazetteDeclarationState} from "@app/accounting/gazette-declarations/store/gazette-declaration.state";
-import {findArchivedGazetteDeclarationsAction} from "@app/accounting/gazette-declarations/store/gazette-declaration.action";
+import {
+    findArchivedGazetteDeclarationsAction
+} from "@app/accounting/gazette-declarations/store/gazette-declaration.action";
 
 @UntilDestroy()
 @Component({

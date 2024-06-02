@@ -139,6 +139,60 @@
         background: var(--pink-200);
         color: var(--pink-800);
     }
+}
+
+.contributor-badge-text {
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.status-shadow {
+        color: var(--gray-500);
+    }
+    &.status-active {
+        color: var(--green-500);
+    }
+    &.status-inactive {
+        color: var(--pink-500);
+    }
+}
+
+
+// ************************************************************************************************
+// CONTRIBUTOR SERVICE
+// ************************************************************************************************
+.contributor-service-badge {
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    // status
+    &.status-enlisted {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+    &.status-commissioned {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
+    &.status-discharged {
+        background: var(--pink-200);
+        color: var(--pink-800);
+    }
+
+    // military force
+    &.military-force-regular_forces {
+        background: var(--orange-200);
+        color: var(--orange-800);
+    }
+
+    &.military-force-volunteer_forces {
+        background: var(--green-200);
+        color: var(--green-800);
+    }
 
     // military service
     &.military-service-tdm {
@@ -157,20 +211,30 @@
     }
 }
 
-.contributor-badge-text {
+.contributor-service-badge-text {
     font-weight: 700;
     font-size: 12px;
     letter-spacing: .3px;
 
-    &.status-shadow {
+    &.status-enlisted {
         color: var(--gray-500);
     }
-    &.status-active {
+    &.status-commissioned {
         color: var(--green-500);
     }
-    &.status-inactive {
+    &.status-discharged {
         color: var(--pink-500);
     }
+
+    // force
+    &.military-force-regular_forces {
+        color: var(--orange-500);
+    }
+
+    &.military-force-volunteer_forces {
+        color: var(--green-500);
+    }
+
 
     // service
     &.military-service-tdm {

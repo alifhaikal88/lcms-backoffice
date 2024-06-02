@@ -6,7 +6,8 @@ import {
     findContributorAuditsSuccessAction,
     findContributorBeneficiariesSuccessAction,
     findContributorByIdSuccessAction,
-    findContributorByUuidSuccessAction, findContributorServicesSuccessAction,
+    findContributorByUuidSuccessAction,
+    findContributorServicesSuccessAction,
     findPagedContributorsSuccessAction,
     lookupContributorsSuccessAction
 } from "@app/registry/contributors/store/contributor.action";
