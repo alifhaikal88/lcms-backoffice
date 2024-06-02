@@ -28,18 +28,16 @@
             <p-divider></p-divider>
             <div class="formgrid grid">
                 <div class="field col-4">
-                    <label class="text-gray-500">Military Id</label>
-                    <p>
-                        <lcms-clipboard-copy [textToCopy]="contributor?.militaryId"></lcms-clipboard-copy>
-                    </p>
+                    <label class="text-gray-500">NRIC</label>
+                    <p><lcms-clipboard-copy [textToCopy]="contributor?.nricNo"></lcms-clipboard-copy></p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Name</label>
                     <p>{{ contributor?.name }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">NRIC</label>
-                    <p>{{ contributor?.nricNo }}</p>
+                    <label class="text-gray-500">Current Military Id</label>
+                    <p><lcms-clipboard-copy [textToCopy]="contributor?.currentService?.militaryId"></lcms-clipboard-copy></p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">BirthDate</label>
@@ -48,10 +46,6 @@
                 <div class="field col-4">
                     <label class="text-gray-500">Registered Date</label>
                     <p>{{ contributor?.registeredDate | date:'yyyy-mm-dd' }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Current Military Id</label>
-                    <p>{{ contributor?.militaryId }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Gender</label>
@@ -152,7 +146,8 @@
                             <th style="width: 3rem"></th>
                             <th class="col-2 text-left">Account No</th>
                             <th class="col-2 text-center">Type</th>
-                            <th class="col-4 text-center">Position</th>
+                            <th class="col-2 text-center">Start</th>
+                            <th class="col-2 text-center">End</th>
                             <th class="col-2 text-center">Status</th>
                             <th class="col-2 text-center">Action</th>
                         </tr>
@@ -173,7 +168,10 @@
                                 </span>
                             </td>
                             <td class="text-center">
-                                {{ rowData?.rankCode?.description }}
+                                {{ rowData?.startDate | date:'yyyy-MM-dd' }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.endDate | date:'yyyy-MM-dd' }}
                             </td>
                             <td class="text-center">
                                 <span
@@ -202,6 +200,18 @@
                                     <div class="field col-6">
                                         <label class="text-gray-500">Current Balance</label>
                                         <p>{{ rowData?.currentBalance }}</p>
+                                    </div>
+                                    <div class="field col-6">
+                                        <label class="text-gray-500">Start</label>
+                                        <p>{{ rowData?.startDate }}</p>
+                                    </div>
+                                    <div class="field col-6">
+                                        <label class="text-gray-500">Dormant</label>
+                                        <p>{{ rowData?.dormantDate }}</p>
+                                    </div>
+                                    <div class="field col-6">
+                                        <label class="text-gray-500">End</label>
+                                        <p>{{ rowData?.endDate }}</p>
                                     </div>
                                 </div>
                             </td>

@@ -82,9 +82,11 @@
                         <tr>
                             <th style="width: 3rem"></th>
                             <th class="col-2 text-left">Account No</th>
-                            <th class="col-2 text-center">Type</th>
-                            <th class="col-4 text-center">Position</th>
-                            <th class="col-2 text-center">Status</th>
+                            <th class="col-1 text-center">Type</th>
+                            <th class="col-2 text-center">Start</th>
+                            <th class="col-2 text-center">Dormant</th>
+                            <th class="col-2 text-center">End</th>
+                            <th class="col-1 text-center">Status</th>
                             <th class="col-2 text-center">Action</th>
                         </tr>
                     </ng-template>
@@ -102,9 +104,6 @@
                                 <span [class]="'contributor-account-badge type-' + rowData?.accountType.toLowerCase()">
                                     {{ rowData?.accountType}}
                                 </span>
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.rankCode?.description }}
                             </td>
                             <td class="text-center">
                            <span [class]="'contributor-account-badge status-' + rowData?.accountStatus.toLowerCase()">
@@ -126,21 +125,24 @@
                             <td colspan="6">
                                 <div class="formgrid grid">
                                     <div class="field col-6">
-                                        <label class="text-gray-500">Service</label>
-                                        <p>{{ rowData?.rankCode?.militaryService }}</p>
-                                    </div>
-                                    <div class="field col-6">
-                                        <label class="text-gray-500">Position</label>
-                                        <p>{{ rowData?.rankCode?.code }}
-                                            -{{ rowData?.rankCode?.description }}</p>
-                                    </div>
-                                    <div class="field col-6">
                                         <label class="text-gray-500">Opening Balance</label>
                                         <p>{{ rowData?.openingBalance }}</p>
                                     </div>
                                     <div class="field col-6">
                                         <label class="text-gray-500">Current Balance</label>
                                         <p>{{ rowData?.currentBalance }}</p>
+                                    </div>
+                                    <div class="field col-6">
+                                        <label class="text-gray-500">Start</label>
+                                        <p>{{ rowData?.startDate }}</p>
+                                    </div>
+                                    <div class="field col-6">
+                                        <label class="text-gray-500">Dormant</label>
+                                        <p>{{ rowData?.dormantDate }}</p>
+                                    </div>
+                                    <div class="field col-6">
+                                        <label class="text-gray-500">End</label>
+                                        <p>{{ rowData?.endDate }}</p>
                                     </div>
                                 </div>
                             </td>
