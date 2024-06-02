@@ -26,11 +26,10 @@
                 </ng-template>
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="col-2 text-left">Military Id</th>
-                        <th class="col-1 text-center">Service</th>
+                        <th class="col-2 text-left">NRIC</th>
                         <th class="col-2 text-left">Name</th>
-                        <th class="col-2 text-center">Start Service</th>
-                        <th class="col-2 text-center">End Service</th>
+                        <th class="col-2 text-center">Birth Date</th>
+                        <th class="col-2 text-center">Registered Date</th>
                         <th class="col-1 text-center">Status</th>
                         <th class="col-2 text-center">Action</th>
                     </tr>
@@ -38,22 +37,16 @@
                 <ng-template pTemplate="body" let-rowData>
                     <tr>
                         <td class="text-left">
-                            <lcms-clipboard-copy [textToCopy]="rowData?.militaryId"></lcms-clipboard-copy>
-                        </td>
-                        <td class="text-center">
-                            <span
-                                [class]="'contributor-badge military-service-' + rowData?.militaryService.toLowerCase()">
-                            {{ rowData?.militaryService | militaryServicePipe }}
-                            </span>
+                            <lcms-clipboard-copy [textToCopy]="rowData?.nricNo"></lcms-clipboard-copy>
                         </td>
                         <td class="text-left">
                             {{ rowData?.name }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.startServiceDate | date:'yyyy-MM-dd' }}
+                            {{ rowData?.birthDate | date:'yyyy-MM-dd' }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.endServiceDate | date:'yyyy-MM-dd' }}
+                            {{ rowData?.registeredDate | date:'yyyy-MM-dd' }}
                         </td>
                         <td class="text-center">
                             <span [class]="'contributor-badge status-' + rowData?.contributorStatus.toLowerCase()">
