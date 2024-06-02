@@ -12,6 +12,7 @@ import {UserProfile} from "@app/shared/models/user-profile.model";
 import {TaskSummaryMetric} from "@app/shared/models/task-summary-metric.model";
 import {DashboardWithdrawal} from "@app/shared/models/dashboard-withdrawal.model";
 import {TaskMetric} from "@app/shared/models/task-metric.model";
+import {DashboardPayment} from "@app/shared/models/dashboard-payment.model";
 
 @Injectable()
 export class DashboardService {
@@ -47,6 +48,25 @@ export class DashboardService {
     findRecentDashboardWithdrawals(): Observable<DashboardWithdrawal[]> {
         const url = `${this.ENDPOINT_API}/recent-withdrawals`;
         return this.http.get<DashboardWithdrawal[]>(url);
+    }
+
+    // ============================================================================================
+    // FD
+    // ============================================================================================
+
+    findFdTaskSummaryMetrics(): Observable<TaskSummaryMetric[]> {
+        const url = `${this.ENDPOINT_API}/fd-task-summary-metrics`;
+        return this.http.get<TaskSummaryMetric[]>(url);
+    }
+
+    findFdTaskMetrics(): Observable<TaskMetric[]> {
+        const url = `${this.ENDPOINT_API}/fd-task-metrics`;
+        return this.http.get<TaskMetric[]>(url);
+    }
+
+    findRecentDashboardPayments(): Observable<DashboardPayment[]> {
+        const url = `${this.ENDPOINT_API}/recent-payments`;
+        return this.http.get<DashboardPayment[]>(url);
     }
 
     // ============================================================================================

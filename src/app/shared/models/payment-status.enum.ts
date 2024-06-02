@@ -1,0 +1,6 @@
+export enum PaymentStatus {
+    REGISTERED = 'REGISTERED',
+    PROCESSING = 'PROCESSING',
+    APPROVED = 'APPROVED',
+    REJECTED = 'REJECTED',
+}
