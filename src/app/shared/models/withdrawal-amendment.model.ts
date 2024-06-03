@@ -6,6 +6,7 @@ import {initFlowData} from "@app/shared/models/flow-data.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 
 export interface WithdrawalAmendment extends FlowObject {
+    requestedDate:Date;
     withdrawal: Withdrawal;
     remarks: string;
 }
@@ -62,6 +63,7 @@ export const initWithdrawalAmendmentRecordResult: WithdrawalAmendmentRecordSumma
 };
 
 export const initWithdrawalAmendment: WithdrawalAmendment = {
+    requestedDate: undefined,
     remarks: "", withdrawal: undefined,
     uuid: "",
     cancelComment: "",
