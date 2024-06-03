@@ -58,6 +58,7 @@ export const initVoluntaryWithdrawalRecordResult: VoluntaryWithdrawalRecordSumma
 };
 
 export const initVoluntaryWithdrawal: VoluntaryWithdrawal = {
+    maturedDate: undefined, requestedDate: undefined,
     withdrawalCategory: undefined,
     account: undefined,
     approvedAmount: 0,

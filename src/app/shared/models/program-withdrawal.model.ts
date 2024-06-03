@@ -58,6 +58,7 @@ export const initProgramWithdrawalRecordResult: ProgramWithdrawalRecordSummaryRe
 };
 
 export const initProgramWithdrawal: ProgramWithdrawal = {
+    maturedDate: undefined, requestedDate: undefined,
     withdrawalCategory: undefined,
     contributionPortion: 0,
     dividendPortion: 0,

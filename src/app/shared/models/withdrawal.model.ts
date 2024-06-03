@@ -16,6 +16,8 @@ export interface Withdrawal extends FlowObject {
     militaryId: string;
     entitledAmount: number;
     approvedAmount: number;
+    requestedDate: Date;
+    maturedDate: Date | null;
     contributionPortion: number;
     dividendPortion: number;
     paymentMethod: PaymentMethod;
@@ -77,6 +79,7 @@ export const initWithdrawalRecordResult: WithdrawalRecordSummaryResult = {
 };
 
 export const initWithdrawal: Withdrawal = {
+    maturedDate: undefined, requestedDate: undefined,
     withdrawalCategory: undefined,
     contributionPortion: 0,
     dividendPortion: 0,

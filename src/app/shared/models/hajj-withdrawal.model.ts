@@ -59,6 +59,7 @@ export const initHajjWithdrawalRecordResult: HajjWithdrawalRecordSummaryResult =
 };
 
 export const initHajjWithdrawal: HajjWithdrawal = {
+    maturedDate: undefined, requestedDate: undefined,
     withdrawalCategory: undefined,
     account: undefined,
     approvedAmount: 0,

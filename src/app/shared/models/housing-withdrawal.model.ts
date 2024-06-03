@@ -55,6 +55,7 @@ export const initHousingWithdrawalRecordResult: HousingWithdrawalRecordSummaryRe
 };
 
 export const initHousingWithdrawal: HousingWithdrawal = {
+    maturedDate: undefined, requestedDate: undefined,
     withdrawalCategory: undefined,
     account: undefined,
     approvedAmount: 0,

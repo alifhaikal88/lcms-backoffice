@@ -58,6 +58,7 @@ export const initDeathWithdrawalRecordResult: DeathWithdrawalRecordSummaryResult
 };
 
 export const initDeathWithdrawal: DeathWithdrawal = {
+    maturedDate: undefined, requestedDate: undefined,
     withdrawalCategory: undefined,
     account: undefined,
     approvedAmount: 0,

@@ -58,6 +58,7 @@ export const initDisabilityWithdrawalRecordResult: DisabilityWithdrawalRecordSum
 };
 
 export const initDisabilityWithdrawal: DisabilityWithdrawal = {
+    maturedDate: undefined, requestedDate: undefined,
     withdrawalCategory: undefined,
     account: undefined,
     approvedAmount: 0,
