@@ -32,6 +32,7 @@ import {SupersetMsdDashboardPage} from "@app/dashboard/pages/superset-msd-dashbo
 import {SupersetService} from "@app/services/superset.service";
 import {ClockCard} from "@app/dashboard/components/clock.card";
 import {TodayPaymentBudgetCard} from "@app/dashboard/components/today-payment-budget.card";
+import {RecentPaymentBudgetCard} from "@app/dashboard/components/recent-payment-budget.card";
 
 @NgModule({
     imports: [
@@ -48,6 +49,7 @@ import {TodayPaymentBudgetCard} from "@app/dashboard/components/today-payment-bu
         // comoonents
         ClockCard,
         TodayPaymentBudgetCard,
+        RecentPaymentBudgetCard,
         // pages
         MyUserProfilePage,
         ApplicationNotificationListPage,

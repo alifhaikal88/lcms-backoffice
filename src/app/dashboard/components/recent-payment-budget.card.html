@@ -1,0 +1,31 @@
+<div class="p-card px-3 py-3">
+    <div class="flex justify-content-between">
+        <h4>Recent Payment Budgets</h4>
+        <button pButton pRipple type="button" label="See All Budgets" class="p-button-text"
+                (click)="goToPaymentBudgets()"></button>
+    </div>
+    <p>Recent payment budgets</p>
+    <p-table
+        [value]="budgets"
+        [paginator]="false">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Code</th>
+                <th>Budgeted</th>
+                <th>Accumulated</th>
+                <th>Action</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-budget>
+            <tr>
+                <td>{{ budget.code }}</td>
+                <td>{{ budget.budgetedAmount | number: '1.2-2' }}</td>
+                <td>{{ budget.accumulatedAmount | number: '1.2-2' }}</td>
+                <td>
+                    <button pButton type="button" icon="pi pi-eye" (click)="viewPaymentBudget(budget)"></button>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+</div>
