@@ -14,6 +14,8 @@ import {DashboardWithdrawal} from "@app/shared/models/dashboard-withdrawal.model
 import {TaskMetric} from "@app/shared/models/task-metric.model";
 import {DashboardPayment} from "@app/shared/models/dashboard-payment.model";
 import {NumberMetric} from "@app/shared/models/number-metric.model";
+import {PaymentBudgetMetric} from "@app/shared/models/payment-budget-metric.model";
+import {PaymentBudget} from "@app/shared/models/payment-budget.model";
 
 @Injectable()
 export class DashboardService {
@@ -54,6 +56,16 @@ export class DashboardService {
     // ============================================================================================
     // MSD
     // ============================================================================================
+
+    findMsdTodayPaymentBudget(): Observable<PaymentBudgetMetric> {
+        const url = `${this.ENDPOINT_API}/msd-today-payment-budget-metric`;
+        return this.http.get<PaymentBudgetMetric>(url);
+    }
+
+    findMsdRecentPaymentBudgets(): Observable<PaymentBudget[]> {
+        const url = `${this.ENDPOINT_API}/msd-recent-payment-budgets`;
+        return this.http.get<PaymentBudget[]>(url);
+    }
 
     findMsdNumberMetrics(): Observable<NumberMetric[]> {
         const url = `${this.ENDPOINT_API}/msd-number-metrics`;

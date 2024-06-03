@@ -1,0 +1,22 @@
+<div class="card shadow-1 flex flex-column" [style.borderColor]="'#64b5f6'"
+     [style]="{'border-color': '#64b5f6', 'border-left': '4px solid'}">
+    <div class="flex align-items-center">
+        <div class="flex justify-content-center align-items-center p-2 border-round"
+             [style.backgroundColor]="'#64b5f6'">
+            <i [class]="'pi pi-file'" [style.color]="'#64b5f6'"></i>
+        </div>
+        <span class="text-xl ml-2 font-semibold" [style.color]="'#64b5f6'">Today's Payment Budget</span>
+    </div>
+
+    <div class="grid mt-3">
+        <div class="col-6 flex flex-column p-3 text-center"
+             [class]="'border-right-1 surface-border'">
+            <span class="text-color text-2xl font-semibold">{{ metric.budgetedAmount | number:'1.2-2' }}</span>
+            <span class="text-color font-semibold">Budgeted</span>
+        </div>
+        <div class="col-6 flex flex-column p-3 text-center"
+             [class]="''">
+            <span class="text-color text-2xl font-semibold">{{ metric.accumulatedAmount | number:'1.2-2' }}</span>
+            <span class="text-color font-semibold">Accumulated</span>
+        </div>
+    </div>
