@@ -30,6 +30,7 @@ import {
 import {MyUserProfilePage} from "@app/dashboard/users/pages/my-user-profile.page.";
 import {SupersetMsdDashboardPage} from "@app/dashboard/pages/superset-msd-dashboard.page";
 import {SupersetService} from "@app/services/superset.service";
+import {ClockCard} from "@app/dashboard/components/clock.card";
 
 @NgModule({
     imports: [
@@ -43,6 +44,9 @@ import {SupersetService} from "@app/services/superset.service";
         ]),
     ],
     declarations: [
+        // comoonents
+        ClockCard,
+        // pages
         MyUserProfilePage,
         ApplicationNotificationListPage,
         DashboardPageLookup,
