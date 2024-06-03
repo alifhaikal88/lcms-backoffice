@@ -33,6 +33,25 @@ export class DashboardService {
     }
 
     // ============================================================================================
+    // ITMD
+    // ============================================================================================
+
+    findItmdNumberMetrics(): Observable<NumberMetric[]> {
+        const url = `${this.ENDPOINT_API}/itmd-number-metrics`;
+        return this.http.get<NumberMetric[]>(url);
+    }
+
+    findItmdTaskSummaryMetrics(): Observable<TaskSummaryMetric[]> {
+        const url = `${this.ENDPOINT_API}/itmd-task-summary-metrics`;
+        return this.http.get<TaskSummaryMetric[]>(url);
+    }
+
+    findItmdTaskMetrics(): Observable<TaskMetric[]> {
+        const url = `${this.ENDPOINT_API}/itmd-task-metrics`;
+        return this.http.get<TaskMetric[]>(url);
+    }
+
+    // ============================================================================================
     // MSD
     // ============================================================================================
 
