@@ -9,7 +9,7 @@ export interface PaymentBudget extends MetaObject {
     accumulatedAmount: number;
     balanceAmount: number;
     thresholdAmount: number;
-    today:boolean;
+    today: boolean;
 }
 
 export interface PaymentBudgetResult {

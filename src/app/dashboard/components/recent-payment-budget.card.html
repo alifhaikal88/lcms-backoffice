@@ -17,7 +17,7 @@
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-budget>
-            <tr>
+            <tr [class.bg-today]="budget?.today">
                 <td>{{ budget.code }}</td>
                 <td>{{ budget.budgetedAmount | number: '1.2-2' }}</td>
                 <td>{{ budget.accumulatedAmount | number: '1.2-2' }}</td>

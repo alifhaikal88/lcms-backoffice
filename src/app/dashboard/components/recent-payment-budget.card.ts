@@ -8,6 +8,9 @@ import {Router} from "@angular/router";
 @Component({
     selector: 'lcms-recent-payment-budget',
     templateUrl: './recent-payment-budget.card.html',
+    styles: [`.bg-today {
+        background-color: #f8d7da;
+    }`]
 })
 export class RecentPaymentBudgetCard implements OnInit, OnDestroy {
 
