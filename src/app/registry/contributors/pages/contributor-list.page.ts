@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
-import {Observable} from 'rxjs';
+import {debounceTime, Observable} from 'rxjs';
 import {LIMIT} from '@app/app.constants';
 import {Router} from '@angular/router';
 import {findPagedContributorsAction} from '@app/registry/contributors/store/contributor.action';
@@ -9,6 +9,7 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {selectContributorResult} from '@app/registry/contributors/store/contributor.selector';
+import {ContributorStatus} from "@app/shared/models/contributor-status.enum";
 
 @UntilDestroy()
 @Component({
@@ -17,7 +18,6 @@ import {selectContributorResult} from '@app/registry/contributors/store/contribu
 })
 export class ContributorListPage implements OnInit {
     contributors$: Observable<ContributorResult>;
-    menuItems: MenuItem[] = [];
     searchForm: FormGroup;
 
     constructor(
@@ -28,20 +28,21 @@ export class ContributorListPage implements OnInit {
         this.contributors$ = this.store.pipe(select(selectContributorResult));
 
         this.searchForm = this.fb.group({
-            keyword: [null, Validators.required],
-            year: [null, Validators.required],
+            filter: [null],
+            contributorStatus: [ContributorStatus.ACTIVE, Validators.required],
         });
     }
 
     ngOnInit(): void {
-        this.menuItems = [
-            {label: 'Remove', icon: 'pi pi-fw pi-ban', command: () => this.doSomething()},
-            {label: 'Delete', icon: 'pi pi-fw pi-trash', command: () => this.doSomething()},
-        ];
-    }
+        this.search();
 
-    doSomething(): void {
-
+        this.searchForm.valueChanges.pipe(
+            debounceTime(300) // debounce for 300 ms
+        ).subscribe(() => {
+            if (this.searchForm.valid) {
+                this.search();
+            }
+        });
     }
 
     loadContributors($event: any) {
@@ -50,21 +51,24 @@ export class ContributorListPage implements OnInit {
         const currentPage = (offset / limit) + 1;
 
         this.store.dispatch(findPagedContributorsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
+            contributorStatus: this.searchForm.controls['contributorStatus'].value,
             page: currentPage
         }));
     }
 
     search() {
         this.store.dispatch(findPagedContributorsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
+            contributorStatus: this.searchForm.controls['contributorStatus'].value,
             page: 1
         }));
     }
 
     reset() {
         this.store.dispatch(findPagedContributorsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
+            contributorStatus: this.searchForm.controls['contributorStatus'].value,
             page: 1
         }));
     }

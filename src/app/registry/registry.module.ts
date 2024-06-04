@@ -140,6 +140,8 @@ import {
     ContributorAccountAllocationSelect
 } from "@app/registry/contributor-accounts/components/contributor-account-allocation.select";
 import {ContributorAccountAllocationPipe} from "@app/shared/pipes/contributor-account-allocation.pipe";
+import {ContributorStatusSelect} from "@app/registry/contributors/components/contributor-status.select";
+import {ContributorStatusPipe} from "@app/shared/pipes/contributor-status.pipe";
 
 @NgModule({
     imports: [
@@ -182,6 +184,7 @@ import {ContributorAccountAllocationPipe} from "@app/shared/pipes/contributor-ac
         ContributionCodeLookup,
         ContributionCodeEditorDialog,
         // contributor
+        ContributorStatusSelect,
         ContributorLookup,
         ContributorListPage,
         ContributorDetailPage,
@@ -236,6 +239,7 @@ import {ContributorAccountAllocationPipe} from "@app/shared/pipes/contributor-ac
         ContributorAccountAllocationSelect,
     ],
     providers: [
+        ContributorStatusPipe,
         ContributorAccountAllocationPipe,
         ContributorJournalCategoryPipe,
         ContributorRevisionTypePipe,
