@@ -6,6 +6,7 @@ import {DashboardService} from "@app/services/dashboard.service";
 import {DashboardWithdrawal} from "@app/shared/models/dashboard-withdrawal.model";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {TaskSummaryMetric} from "@app/shared/models/task-summary-metric.model";
+import {Subscription} from "rxjs";
 
 @UntilDestroy()
 @Component({
@@ -15,11 +16,11 @@ import {TaskSummaryMetric} from "@app/shared/models/task-summary-metric.model";
 export class MsdDashboardUnit2Page implements OnInit {
     taskSummaryMetrics: TaskSummaryMetric[] = [];
     withdrawals: DashboardWithdrawal[] = []
-    metrics: any[] = [];
-    display = false;
-    retentionBarData: any;
-    retentionBarOptions: any;
-    participationBarData: any;
+    contributionStats: number[] = [];
+    withdrawalStats: number[] = [];
+    contributionVsWithdrawal: any;
+    barOptions: any;
+    subscriptions = new Subscription();
 
     constructor(
         private store: Store<any>,
@@ -44,49 +45,28 @@ export class MsdDashboardUnit2Page implements OnInit {
                 }
             );
 
-        this.metrics = [
-            {
-                title: 'Contribution',
-                icon: 'pi pi-shopping-cart',
-                color_light: '#64B5F6',
-                color_dark: '#1976D2',
-                textContent: [
-                    {amount: '40', text: 'Pending'},
-                    {amount: '120', text: 'Completed'},
-                ],
-            },
-            {
-                title: 'Rejection',
-                icon: 'pi pi-dollar',
-                color_light: '#7986CB',
-                color_dark: '#303F9F',
-                textContent: [
-                    {amount: '130', text: 'Pending'},
-                    {amount: '64', text: 'Completed'},
-                ],
-            },
-            {
-                title: 'Withdrawal',
-                icon: 'pi pi-users',
-                color_light: '#4DB6AC',
-                color_dark: '#00796B',
-                textContent: [
-                    {amount: 872, text: 'Pending'},
-                    {amount: 25402, text: 'Completed'},
-                ],
-            },
-            {
-                title: 'Cancellation',
-                icon: 'pi pi-users',
-                color_light: '#4DD0E1',
-                color_dark: '#0097A7',
-                textContent: [
-                    {amount: 3, text: 'Pending'},
-                    {amount: 85, text: 'Completed'},
-                ],
-            },
-        ];
+        this.subscriptions.add(
+            this.dashboardService.findMonthlyContributionStatistic().subscribe({
+                next: (stats) => {
+                    this.contributionStats = stats;
+                    this.updateChartData();
+                },
+                error: (err) => console.error('Error fetching contribution stats:', err)
+            })
+        );
 
+        // Similarly for withdrawals, assuming another service function exists
+        this.subscriptions.add(
+            this.dashboardService.findMonthlyWithdrawalStatistic().subscribe({
+                next: (stats) => {
+                    this.withdrawalStats = stats;
+                    this.updateChartData();
+                },
+                error: (err) => console.error('Error fetching withdrawal stats:', err)
+            })
+        );
+
+        // chart options
         const documentStyle = getComputedStyle(document.documentElement);
         const textColor = documentStyle.getPropertyValue('--text-color');
         const textColorSecondary = documentStyle.getPropertyValue(
@@ -95,49 +75,8 @@ export class MsdDashboardUnit2Page implements OnInit {
         const surfaceBorder =
             documentStyle.getPropertyValue('--surface-border');
 
-        this.retentionBarData = {
-            labels: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
-            datasets: [
-                {
-                    label: 'Contribution',
-                    backgroundColor:
-                        documentStyle.getPropertyValue('--primary-500'),
-                    barThickness: 15,
-                    borderRadius: 15,
-                    data: [65, 59, 80, 81, 56, 55, 40, 59, 39, 70, 60, 40],
-                },
-                {
-                    label: 'Withdrawal',
-                    backgroundColor: '#D52225',
-                    barThickness: 15,
-                    borderRadius: 15,
-                    data: [35, 19, 40, 61, 16, 45, 30, 20, 15, 30, 40, 10],
-                },
-            ],
-        };
 
-        this.participationBarData = {
-            labels: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
-            datasets: [
-                {
-                    label: 'Compulsory',
-                    backgroundColor:
-                        documentStyle.getPropertyValue('--primary-500'),
-                    barThickness: 15,
-                    borderRadius: 15,
-                    data: [650, 590, 800, 810, 560, 550, 400, 600, 300, 400, 700, 200],
-                },
-                {
-                    label: 'Voluntary',
-                    backgroundColor: '#FAB918',
-                    barThickness: 15,
-                    borderRadius: 15,
-                    data: [5, 7, 6, 5, 8, 3, 9, 7, 6, 5, 4, 2],
-                },
-            ],
-        };
-
-        this.retentionBarOptions = {
+        this.barOptions = {
             animation: {
                 duration: 0,
             },
@@ -170,7 +109,7 @@ export class MsdDashboardUnit2Page implements OnInit {
                 y: {
                     ticks: {
                         callback(value: number) {
-                            return '$' + value + 'k';
+                            return '$' + value ;
                         },
                         color: textColorSecondary,
                     },
@@ -181,8 +120,33 @@ export class MsdDashboardUnit2Page implements OnInit {
                 },
             },
         };
+    }
 
+    updateChartData(): void {
+        const documentStyle = getComputedStyle(document.documentElement);
+        this.contributionVsWithdrawal = {
+            labels: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
+            datasets: [
+                {
+                    label: 'Contribution',
+                    backgroundColor: documentStyle.getPropertyValue('--primary-500'),
+                    barThickness: 15,
+                    borderRadius: 15,
+                    data: this.contributionStats,
+                },
+                {
+                    label: 'Withdrawal',
+                    backgroundColor: '#D52225',
+                    barThickness: 15,
+                    borderRadius: 15,
+                    data: this.withdrawalStats,
+                },
+            ],
+        };
+    }
 
+    ngOnDestroy(): void {
+        this.subscriptions.unsubscribe();
     }
 }
 

@@ -98,16 +98,16 @@
                                         [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
                             </td>
                             <td class="text-left">
-                                {{ rowData?.militaryId }}
+                                <p><lcms-clipboard-copy [textToCopy]="rowData?.militaryId"></lcms-clipboard-copy></p>
                             </td>
                             <td class="text-center">
                                 <span [class]="'contributor-service-badge military-force-' + rowData?.militaryForce.toLowerCase()">
-                                    {{ rowData?.militaryForce}}
+                                    {{ rowData?.militaryForce | militaryForcePipe}}
                                 </span>
                             </td>
                             <td class="text-center">
                                 <span [class]="'contributor-service-badge military-service-' + rowData?.militaryService.toLowerCase()">
-                                    {{ rowData?.militaryService}}
+                                    {{ rowData?.militaryService | militaryServicePipe}}
                                 </span>
                             </td>
                             <td class="text-center">

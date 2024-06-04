@@ -107,6 +107,20 @@ export class DashboardService {
     }
 
     // ============================================================================================
+    // STATISTIC
+    // ============================================================================================
+    findMonthlyWithdrawalStatistic(): Observable<number[]> {
+        const url = `${this.ENDPOINT_API}/monthly-withdrawal-statistic`;
+        return this.http.get<number[]>(url);
+    }
+
+    findMonthlyContributionStatistic(): Observable<number[]> {
+        const url = `${this.ENDPOINT_API}/monthly-contribution-statistic`;
+        return this.http.get<number[]>(url);
+    }
+
+
+    // ============================================================================================
     // USER PROFILE
     // ============================================================================================
 
