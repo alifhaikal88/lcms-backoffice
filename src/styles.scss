@@ -16,6 +16,7 @@ $gutter: 1rem; //for primeflex grid system
 
 /*LCMS*/
 @import "assets/lcms/styles/badges.scss";
+@import "assets/lcms/styles/columns.scss";
 @import "assets/lcms/styles/colors.scss";
 @import "assets/layout/styles/layout/_fonts.scss";
 
@@ -43,7 +44,13 @@ body {
     flex: 1 1 auto;
 }
 
+.p-datatable .p-datatable-tbody > tr > td {
+    font-size: 1rem;
+}
 
+.p-datatable .p-datatable-thead > tr > th {
+    font-size: 1rem;
+}
 
 
 
@@ -280,6 +287,43 @@ p-table td:nth-child(4) {
     height: 50px !important;
     padding: 0 1.5rem;
     font-size: 1rem !important;
+}
+
+.p-datatable-thead > tr > th:first-child {
+    border-top-left-radius: 10px;
+}
+
+.p-datatable-thead > tr > th:last-child {
+    border-top-right-radius: 10px;
+}
+
+.p-datatable-thead > tr > th {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    font-weight: 800;
+    //font-size: 1rem !important;
+    color: var(--gray-600);
+}
+
+.p-datatable-thead .p-component {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Ensure the toolbar fills the width of its container */
+p-toolbar .p-toolbar {
+    width: 100%;  /* Adjusting if necessary */
+}
+
+/* Optionally ensure margins/paddings are to your liking */
+p-toolbar .p-button {
+    margin-right: 0.5em; /* Space between buttons */
+}
+
+p-toolbar h5 {
+    font-family: 'Inter', sans-serif;
+    color: white;
+    font-weight: 800;
+    text-transform: uppercase;
 }
 
 /* Card End */
