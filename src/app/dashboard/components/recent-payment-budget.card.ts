@@ -6,7 +6,7 @@ import {Router} from "@angular/router";
 
 @UntilDestroy()
 @Component({
-    selector: 'lcms-recent-payment-budget',
+    selector: 'lcms-recent-payment-budget-card',
     templateUrl: './recent-payment-budget.card.html',
     styles: [`.bg-today {
         background-color: #f8d7da;

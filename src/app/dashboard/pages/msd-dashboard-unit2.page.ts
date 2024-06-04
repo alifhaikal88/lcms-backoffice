@@ -16,11 +16,6 @@ import {Subscription} from "rxjs";
 export class MsdDashboardUnit2Page implements OnInit {
     taskSummaryMetrics: TaskSummaryMetric[] = [];
     withdrawals: DashboardWithdrawal[] = []
-    contributionStats: number[] = [];
-    withdrawalStats: number[] = [];
-    contributionVsWithdrawal: any;
-    barOptions: any;
-    subscriptions = new Subscription();
 
     constructor(
         private store: Store<any>,
@@ -45,108 +40,9 @@ export class MsdDashboardUnit2Page implements OnInit {
                 }
             );
 
-        this.subscriptions.add(
-            this.dashboardService.findMonthlyContributionStatistic().subscribe({
-                next: (stats) => {
-                    this.contributionStats = stats;
-                    this.updateChartData();
-                },
-                error: (err) => console.error('Error fetching contribution stats:', err)
-            })
-        );
-
-        // Similarly for withdrawals, assuming another service function exists
-        this.subscriptions.add(
-            this.dashboardService.findMonthlyWithdrawalStatistic().subscribe({
-                next: (stats) => {
-                    this.withdrawalStats = stats;
-                    this.updateChartData();
-                },
-                error: (err) => console.error('Error fetching withdrawal stats:', err)
-            })
-        );
-
-        // chart options
-        const documentStyle = getComputedStyle(document.documentElement);
-        const textColor = documentStyle.getPropertyValue('--text-color');
-        const textColorSecondary = documentStyle.getPropertyValue(
-            '--text-color-secondary'
-        );
-        const surfaceBorder =
-            documentStyle.getPropertyValue('--surface-border');
-
-
-        this.barOptions = {
-            animation: {
-                duration: 0,
-            },
-            plugins: {
-                legend: {
-                    labels: {
-                        color: textColor,
-                        usePointStyle: true,
-                        font: {
-                            weight: 700,
-                        },
-                        padding: 28,
-                    },
-                    position: 'top',
-                },
-            },
-            scales: {
-                x: {
-                    ticks: {
-                        color: textColorSecondary,
-                        font: {
-                            weight: 500,
-                        },
-                    },
-                    grid: {
-                        display: false,
-                        drawBorder: false,
-                    },
-                },
-                y: {
-                    ticks: {
-                        callback(value: number) {
-                            return '$' + value ;
-                        },
-                        color: textColorSecondary,
-                    },
-                    grid: {
-                        color: surfaceBorder,
-                        drawBorder: false,
-                    },
-                },
-            },
-        };
-    }
-
-    updateChartData(): void {
-        const documentStyle = getComputedStyle(document.documentElement);
-        this.contributionVsWithdrawal = {
-            labels: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
-            datasets: [
-                {
-                    label: 'Contribution',
-                    backgroundColor: documentStyle.getPropertyValue('--primary-500'),
-                    barThickness: 15,
-                    borderRadius: 15,
-                    data: this.contributionStats,
-                },
-                {
-                    label: 'Withdrawal',
-                    backgroundColor: '#D52225',
-                    barThickness: 15,
-                    borderRadius: 15,
-                    data: this.withdrawalStats,
-                },
-            ],
-        };
     }
 
     ngOnDestroy(): void {
-        this.subscriptions.unsubscribe();
     }
 }
 

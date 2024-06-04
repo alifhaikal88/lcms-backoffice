@@ -33,6 +33,9 @@ import {SupersetService} from "@app/services/superset.service";
 import {ClockCard} from "@app/dashboard/components/clock.card";
 import {TodayPaymentBudgetCard} from "@app/dashboard/components/today-payment-budget.card";
 import {RecentPaymentBudgetCard} from "@app/dashboard/components/recent-payment-budget.card";
+import {RecentWithdrawalCard} from "@app/dashboard/components/recent-withdrawal-task.card";
+import {ContributionVsWithdrawalBarchartCard} from "@app/dashboard/components/contribution-vs-withdrawal-barchart.card";
+import {TaskSummaryMetricCard} from "@app/dashboard/components/task-summary-metric.card";
 
 @NgModule({
     imports: [
@@ -50,6 +53,9 @@ import {RecentPaymentBudgetCard} from "@app/dashboard/components/recent-payment-
         ClockCard,
         TodayPaymentBudgetCard,
         RecentPaymentBudgetCard,
+        RecentWithdrawalCard,
+        ContributionVsWithdrawalBarchartCard,
+        TaskSummaryMetricCard,
         // pages
         MyUserProfilePage,
         ApplicationNotificationListPage,

@@ -41,12 +41,4 @@ export class MsdDashboardUnit3Page implements OnInit {
             );
     }
 
-    viewWithdrawalTask(withdrawal: DashboardWithdrawal) {
-        console.log("viewWithdrawalTask", withdrawal);
-        switch (WithdrawalType[withdrawal.withdrawalType.toString() as keyof typeof WithdrawalType]) {
-            case WithdrawalType[WithdrawalType.EDUCATION] : {
-                this.router.navigate(['/withdrawal/education-withdrawals/workflow/task/', withdrawal.taskId]);
-            }
-        }
-    }
 }
