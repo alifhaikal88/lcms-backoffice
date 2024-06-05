@@ -44,13 +44,6 @@ body {
     flex: 1 1 auto;
 }
 
-.p-datatable .p-datatable-tbody > tr > td {
-    font-size: 1rem;
-}
-
-.p-datatable .p-datatable-thead > tr > th {
-    font-size: 1rem;
-}
 
 
 
@@ -101,7 +94,15 @@ h2 {
     text-transform: uppercase;
 }
 
-/* Font Start */
+.p-datatable .p-datatable-tbody > tr > td {
+    font-size: 1rem;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+    font-size: 1rem;
+}
+
+/* Font End */
 
 
 
@@ -309,12 +310,10 @@ p-table td:nth-child(4) {
     font-family: 'Inter', sans-serif;
 }
 
-/* Ensure the toolbar fills the width of its container */
 p-toolbar .p-toolbar {
     width: 100%;  /* Adjusting if necessary */
 }
 
-/* Optionally ensure margins/paddings are to your liking */
 p-toolbar .p-button {
     margin-right: 0.5em; /* Space between buttons */
 }
@@ -324,6 +323,16 @@ p-toolbar h5 {
     color: white;
     font-weight: 800;
     text-transform: uppercase;
+}
+
+.p-tabview-nav {
+    border-top-left-radius: 15px !important;
+    border-top-right-radius: 15px !important;
+}
+
+.p-tabview .p-tabview-nav li .p-tabview-nav-link {
+    border-top-left-radius: 15px !important;
+    border-top-right-radius: 15px !important;
 }
 
 /* Card End */
