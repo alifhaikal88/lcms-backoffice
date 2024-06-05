@@ -1,5 +1,6 @@
 <div class="grid">
 
+    <!-- Widget Card -->
     <div class="col-12 md:col-6 xl:col-3" *ngFor="let metric of taskSummaryMetrics">
         <lcms-task-summary-metric-card
             [metric]="metric">
@@ -20,6 +21,7 @@
         </lcms-recent-withdrawal-task-card>
     </div>
 
+    <!-- Recent Payment Budget Card -->
     <div class="col-12 xl:col-12">
         <lcms-recent-payment-budget-card/>
     </div>
