@@ -139,6 +139,11 @@ h2 {
 
 /* Sidebar Start */
 
+.layout-wrapper.layout-compact .layout-sidebar .layout-menu .layout-root-menuitem > ul {
+    max-height: none;
+    overflow: visible;
+}
+
 .layout-sidebar {
     background: linear-gradient(181deg, #000 0%, #212765 100%);
     filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
