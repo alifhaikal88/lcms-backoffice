@@ -140,6 +140,7 @@ h2 {
 /* Sidebar Start */
 
 .layout-wrapper.layout-compact .layout-sidebar .layout-menu .layout-root-menuitem > ul {
+    min-width: 23rem;
     max-height: none;
     overflow: visible;
     border-radius: 15px;
