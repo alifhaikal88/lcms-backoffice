@@ -13,6 +13,7 @@ import {PaymentBudgetMetric} from "@app/shared/models/payment-budget-metric.mode
 export class TodayPaymentBudgetProgressBarCard implements OnInit, OnDestroy {
 
     metric: PaymentBudgetMetric = null;
+    percentage: number = 0;
 
     constructor(
         private dashboardService: DashboardService) {
@@ -23,6 +24,9 @@ export class TodayPaymentBudgetProgressBarCard implements OnInit, OnDestroy {
             untilDestroyed(this))
             .subscribe(metric => {
                     this.metric = metric;
+                    console.log(this.metric);
+                    this.percentage = (metric.accumulatedAmount / metric.budgetedAmount) * 100;
+                    console.log(this.percentage);
                 }
             );
     }

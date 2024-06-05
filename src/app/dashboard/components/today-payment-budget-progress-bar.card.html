@@ -11,9 +11,10 @@
               [style.color]="'#1976D2'">Today's Budget</span>
     </div>
 
-    <div class="grid mt-3">
+    <div class="grid mt-3 mb-1">
         <div class="col-12 flex flex-column p-3 text-center">
-            <p-progressBar [value]="(metric.accumulatedAmount / metric.budgetedAmount) * 100"></p-progressBar>
+            <p-progressBar [value]="percentage"></p-progressBar>
+            <span class="text-color font-semibold">Usage</span>
         </div>
     </div>
 </div>
