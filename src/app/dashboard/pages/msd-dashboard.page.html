@@ -2,42 +2,29 @@
 <!--    <div class="col-12 xl:col-3 md:col-6">-->
 <!--        <lcms-clock-card/>-->
 <!--    </div>-->
+
+    <!-- Dashboard Widget Title-->
+    <div class="col-12 mt-7">
+        <h3>Today's Widget</h3>
+    </div>
+
     <div class="col-12 xl:col-3 md:col-6">
         <lcms-today-payment-budget/>
     </div>
-    <div class="col-12 xl:col-3 md:col-6" *ngFor="let metric of numberMetrics">
-        <div class="card shadow-1 flex flex-column" [style.borderColor]="'#64B5F6'" [style]="{'border-color': '#1976D2', 'border-left': '4px solid'}">
-            <div class="flex align-items-center">
-                <div class="flex justify-content-center align-items-center p-2 border-round" [style.backgroundColor]="'#1976D2'">
-                    <i [class]="'pi pi-file'" [style.color]="'#64B5F6'"></i>
-                </div>
-                <span class="text-xl ml-2 font-semibold" [style.color]="'#1976D2'">{{metric.title}}</span>
-            </div>
 
-            <div class="grid mt-3">
-                <div class="col-12 flex flex-column p-3 text-center">
-                    <span class="text-color text-2xl font-semibold">{{metric.unit}}</span>
-                    <span class="text-color font-semibold">{{metric.label}}</span>
-                </div>
-            </div>
-        </div>
+    <!-- Number Widget Card-->
+    <div class="col-12 md:col-6 xl:col-3" *ngFor="let metric of numberMetrics">
+        <lcms-number-metric-card [metric]="metric"></lcms-number-metric-card>
     </div>
-    <div class="col-12 xl:col-3 md:col-6" *ngFor="let metric of taskSummaryMetrics">
-        <div class="card shadow-1 flex flex-column" [style.borderColor]="'#64B5F6'" [style]="{'border-color': '#1976D2', 'border-left': '4px solid'}">
-            <div class="flex align-items-center">
-                <div class="flex justify-content-center align-items-center p-2 border-round" [style.backgroundColor]="'#1976D2'">
-                    <i [class]="'pi pi-file'" [style.color]="'#64B5F6'"></i>
-                </div>
-                <span class="text-xl ml-2 font-semibold" [style.color]="'#1976D2'">{{metric.title}}</span>
-            </div>
 
-            <div class="grid mt-3">
-                <div class="col-12 flex flex-column p-3 text-center">
-                    <span class="text-color text-2xl font-semibold">{{metric.count}}</span>
-                    <span class="text-color font-semibold">{{metric.label}}</span>
-                </div>
-            </div>
-        </div>
+    <!-- Task Summery Widget Card-->
+    <div class="col-12 md:col-6 xl:col-3" *ngFor="let metric of taskSummaryMetrics">
+        <lcms-task-summary-metric-card [metric]="metric"></lcms-task-summary-metric-card>
+    </div>
+
+    <!-- Graph Widget Title-->
+    <div class="col-12 mt-7">
+        <h3>Graph Widget</h3>
     </div>
 
     <!-- Contribution vs Withdrawal Chart -->
