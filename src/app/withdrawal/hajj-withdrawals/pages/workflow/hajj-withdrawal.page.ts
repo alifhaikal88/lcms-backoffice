@@ -84,13 +84,13 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
 
-    onUpdate(verification: HajjWithdrawal) {
+    onUpdate(withdrawal: HajjWithdrawal) {
         this.confirmationService.confirm({
             message: 'Are sure you want to perform this action?',
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(updateHajjWithdrawalAction(verification));
+                this.store.dispatch(updateHajjWithdrawalAction(withdrawal));
             }
         });
     }
