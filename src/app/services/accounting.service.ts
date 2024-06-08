@@ -51,6 +51,18 @@ import {GazetteDeclarationAccount} from "@app/shared/models/gazette-declaration-
 import {GazetteDeclarationVoucher} from "@app/shared/models/gazette-declaration-voucher.model";
 import {GazetteDeclarationTransaction} from "@app/shared/models/gazette-declaration-transaction.model";
 import {GazetteDeclarationDocument} from "@app/shared/models/gazette-declaration-document.model";
+import {
+    ContributorAccountRollover,
+    ContributorAccountRolloverRecordSummary,
+    ContributorAccountRolloverRecordSummaryResult, ContributorAccountRolloverResult,
+    ContributorAccountRolloverTaskSummary,
+    ContributorAccountRolloverTaskSummaryResult
+} from "@app/shared/models/contributor-account-rollover.model";
+import {
+    ContributorAccountRolloverTaskStarter
+} from "@app/shared/models/contributor-account-rollover-task-starter.model";
+import {ContributorAccountRolloverTransaction} from "@app/shared/models/contributor-account-rollover-transaction.model";
+import {ContributorAccountRolloverDocument} from "@app/shared/models/contributor-account-rollover-document.model";
 
 @Injectable()
 export class AccountingService {
@@ -59,6 +71,138 @@ export class AccountingService {
 
     constructor(public http: HttpClient) {
     }
+
+    // =================================================================================================================
+    // CONTRIBUTOR JOURNAL
+    // =================================================================================================================
+
+    findContributorAccountRolloverByReferenceNo(referenceNo: string): Observable<ContributorAccountRollover> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/${referenceNo}`;
+        return this.http.get<ContributorAccountRollover>(url);
+    }
+
+    findAssignedContributorAccountRollovers(filter: string, page: number): Observable<ContributorAccountRolloverTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ContributorAccountRolloverTaskSummaryResult>(url);
+    }
+
+    findPooledContributorAccountRollovers(filter: string, page: number): Observable<ContributorAccountRolloverTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<ContributorAccountRolloverTaskSummaryResult>(url);
+    }
+
+    findArchivedRecordContributorAccountRollovers(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ContributorAccountRolloverRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/contributor-account-rollovers/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<ContributorAccountRolloverRecordSummaryResult>(url);
+    }
+
+    findContributorAccountRolloverTaskByTaskId(taskId: string): Observable<ContributorAccountRolloverTaskSummary> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/view-task/${taskId}`;
+        return this.http.get<ContributorAccountRolloverTaskSummary>(url);
+    }
+
+    findContributorAccountRolloverRecordByRecordId(recordId: string): Observable<ContributorAccountRolloverRecordSummary> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/view-record/${recordId}`;
+        return this.http.get<ContributorAccountRolloverRecordSummary>(url);
+    }
+
+    findPagedContributorAccountRollovers(filter: string, page: number): Observable<ContributorAccountRolloverResult> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers?filter=${filter}&page=${page}`;
+        return this.http.get<ContributorAccountRolloverResult>(url);
+    }
+
+    startContributorAccountRolloverTask(drafter: ContributorAccountRolloverTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/start-task`;
+        return this.http.post<ApplicationSuccess>(url, drafter);
+    }
+
+    completeContributorAccountRolloverTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releaseContributorAccountRolloverTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/release-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    claimContributorAccountRolloverTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/claim-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    removeContributorAccountRolloverTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/remove-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, remover);
+    }
+
+    updateContributorAccountRollover(journal: ContributorAccountRollover): Observable<ContributorAccountRollover> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/${journal.referenceNo}`;
+        return this.http.put<ContributorAccountRollover>(url, journal);
+    }
+
+    queryContributorAccountRolloverTask(taskId: string, task: TaskQuerier): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/query/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
+    }
+
+    countContributorAccountRolloverTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/task-count`;
+        return this.http.get<TaskCount>(url);
+    }
+
+    //  transaction
+    findContributorAccountRolloverTransactions(journal: ContributorAccountRollover): Observable<ContributorAccountRolloverTransaction[]> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/${journal.referenceNo}/contributor-account-rollover-transactions`;
+        return this.http.get<ContributorAccountRolloverTransaction[]>(url);
+    }
+
+    addContributorAccountRolloverTransaction(journal: ContributorAccountRollover, transaction: ContributorAccountRolloverTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/${journal.referenceNo}/contributor-account-rollover-transactions`;
+        return this.http.post<ApplicationSuccess>(url, transaction);
+    }
+
+    updateContributorAccountRolloverTransaction(journal: ContributorAccountRollover, transaction: ContributorAccountRolloverTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/${journal.referenceNo}/contributor-account-rollover-transactions/${transaction.id}`;
+        return this.http.put<ApplicationSuccess>(url, transaction);
+    }
+
+    deleteContributorAccountRolloverTransaction(journal: ContributorAccountRollover, transaction: ContributorAccountRolloverTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/${journal.referenceNo}/contributor-account-rollover-transactions/${transaction.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    //  document
+    findContributorAccountRolloverDocuments(journal: ContributorAccountRollover): Observable<ContributorAccountRolloverDocument[]> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/${journal.referenceNo}/contributor-account-rollover-documents`;
+        return this.http.get<ContributorAccountRolloverDocument[]>(url);
+    }
+
+    addContributorAccountRolloverDocument(journal: ContributorAccountRollover, document: ContributorAccountRolloverDocument): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/${journal.referenceNo}/contributor-account-rollover-documents`;
+        return this.http.post<ApplicationSuccess>(url, document);
+    }
+
+    updateContributorAccountRolloverDocument(journal: ContributorAccountRollover, document: ContributorAccountRolloverDocument): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/${journal.referenceNo}/contributor-account-rollover-documents/${document.id}`;
+        return this.http.put<ApplicationSuccess>(url, document);
+    }
+
+    deleteContributorAccountRolloverDocument(journal: ContributorAccountRollover, document: ContributorAccountRolloverDocument): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/${journal.referenceNo}/contributor-account-rollover-documents/${document.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // business
+
 
     // =================================================================================================================
     // CONTRIBUTOR JOURNAL

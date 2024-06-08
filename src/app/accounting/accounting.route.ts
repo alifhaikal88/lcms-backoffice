@@ -79,9 +79,76 @@ import {
 import {
     GazetteDeclarationTaskDetailPage
 } from "@app/accounting/gazette-declarations/pages/workflow/gazette-declaration-task-detail.page";
+import {
+    ContributorAccountRolloverTaskStarterPage
+} from "@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover-task-starter.page";
+import {
+    ContributorAccountRolloverInboxPage
+} from "@app/accounting/contributor-account-rollovers/pages/inbox/contributor-account-rollover-inbox.page";
+import {
+    ContributorAccountRolloverAssignedTaskPage
+} from "@app/accounting/contributor-account-rollovers/pages/inbox/contributor-account-rollover-assigned-task.page";
+import {
+    ContributorAccountRolloverPooledTaskPage
+} from "@app/accounting/contributor-account-rollovers/pages/inbox/contributor-account-rollover-pooled-task.page";
+import {
+    ContributorAccountRolloverArchivedRecordPage
+} from "@app/accounting/contributor-account-rollovers/pages/inbox/contributor-account-rollover-archived-record.page";
+import {
+    ContributorAccountRolloverWorkflowPage
+} from "@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover-workflow.page";
+import {
+    ContributorAccountRolloverTaskDetailPage
+} from "@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover-task-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
+        {
+            path: 'contributor-account-rollovers/inbox',
+            data: {breadcrumb: 'Contributor Account Rollovers'},
+            component: ContributorAccountRolloverInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'My Tasks'},
+                    component: ContributorAccountRolloverAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Open Tasks'},
+                    component: ContributorAccountRolloverPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: ContributorAccountRolloverArchivedRecordPage,
+                },
+            ]
+
+        },
+        {
+            path: 'contributor-account-rollovers/workflow',
+            data: {breadcrumb: 'Contributor Journals'},
+            component: ContributorAccountRolloverWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: ContributorAccountRolloverTaskStarterPage,
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: ContributorAccountRolloverTaskDetailPage,
+                },
+            ]
+
+        },
             {
                 path: 'contributor-journals/inbox',
                 data: {breadcrumb: 'Contributor Journals'},

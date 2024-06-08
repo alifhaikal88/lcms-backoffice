@@ -130,6 +130,8 @@ import {PaymentCategoryPipe} from "@app/shared/pipes/payment-category,pipe";
 import {VoucherTypePipe} from "@app/shared/pipes/voucher-type.pipe";
 import {VoucherStatusPipe} from "@app/shared/pipes/voucher-status.pipe";
 import {PaymentMethodMultiselect} from "@app/shared/components/payment-method.multiselect";
+import {ContributorAccountRolloverCategory} from "@app/shared/models/contributor-account-rollover-category.enum";
+import {ContributorAccountRolloverCategoryPipe} from "@app/shared/pipes/contributor-account-rollover-category.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -243,6 +245,7 @@ const CUSTOM_PIPES: Pipe[] = [
     ContributorStatusPipe,
     MilitaryForcePipe,
     MilitaryServicePipe,
+    ContributorAccountRolloverCategoryPipe,
     ContributorAccountStatusPipe,
     ContributorAccountTypePipe,
     ContributorAccountAllocationPipe,

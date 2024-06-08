@@ -158,6 +158,61 @@ import {
 import {GazetteDeclarationEffects} from "@app/accounting/gazette-declarations/store/gazette-declaration.effect";
 import {PaymentService} from "@app/services/payment.service";
 import {RegistryService} from "@app/services/registry.service";
+import {
+    ContributorAccountRolloverEffects
+} from "@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.effect";
+import {
+    ContributorAccountRolloverAssignedTaskPage
+} from "@app/accounting/contributor-account-rollovers/pages/inbox/contributor-account-rollover-assigned-task.page";
+import {
+    ContributorAccountRolloverCategorySelect
+} from "@app/accounting/contributor-account-rollovers/components/contributor-account-rollover-category.select";
+import {
+    ContributorAccountRolloverEditorDialog
+} from "@app/accounting/contributor-account-rollovers/components/contributor-account-rollover-editor.dialog";
+import {
+    ContributorAccountRolloverTransactionEditorDialog
+} from "@app/accounting/contributor-account-rollovers/components/contributor-account-rollover-transaction-editor.dialog";
+import {
+    ContributorAccountRolloverSidebar
+} from "@app/accounting/contributor-account-rollovers/components/contributor-account-rollover.sidebar";
+import {
+    ContributorAccountRolloverInboxPage
+} from "@app/accounting/contributor-account-rollovers/pages/inbox/contributor-account-rollover-inbox.page";
+import {
+    ContributorAccountRolloverWorkflowPage
+} from "@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover-workflow.page";
+import {
+    ContributorAccountRolloverPooledTaskPage
+} from "@app/accounting/contributor-account-rollovers/pages/inbox/contributor-account-rollover-pooled-task.page";
+import {
+    ContributorAccountRolloverArchivedRecordPage
+} from "@app/accounting/contributor-account-rollovers/pages/inbox/contributor-account-rollover-archived-record.page";
+import {
+    ContributorAccountRolloverTaskStarterPage
+} from "@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover-task-starter.page";
+import {
+    ContributorAccountRolloverPage
+} from "@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover.page";
+import {
+    ContributorAccountRolloverTaskPage
+} from "@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover-task.page";
+import {
+    ContributorAccountRolloverTaskDetailPage
+} from "@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover-task-detail.page";
+import {
+    ContributorAccountRolloverDraftPage
+} from "@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover-draft.page";
+import {
+    ContributorAccountRolloverRegisterPage
+} from "@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover-register.page";
+import {
+    ContributorAccountRolloverCheckPage
+} from "@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover-check.page";
+import {
+    ContributorAccountRolloverRecordDetailPage
+} from "@app/accounting/contributor-account-rollovers/pages/archive/contributor-account-rollover-record-detail.page";
+import {ContributorAccountRolloverCategoryPipe} from "@app/shared/pipes/contributor-account-rollover-category.pipe";
 
 @NgModule({
     imports: [
@@ -168,12 +223,31 @@ import {RegistryService} from "@app/services/registry.service";
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
             ContributorJournalEffects,
+            ContributorAccountRolloverEffects,
             YearlyClosingEffects,
             MonthlyClosingEffects,
             GazetteDeclarationEffects,
         ]),
     ],
     declarations: [
+        // contributor accountRollover
+        ContributorAccountRolloverCategorySelect,
+        ContributorAccountRolloverEditorDialog,
+        ContributorAccountRolloverTransactionEditorDialog,
+        ContributorAccountRolloverSidebar,
+        ContributorAccountRolloverInboxPage,
+        ContributorAccountRolloverWorkflowPage,
+        ContributorAccountRolloverAssignedTaskPage,
+        ContributorAccountRolloverPooledTaskPage,
+        ContributorAccountRolloverArchivedRecordPage,
+        ContributorAccountRolloverTaskStarterPage,
+        ContributorAccountRolloverPage,
+        ContributorAccountRolloverTaskPage,
+        ContributorAccountRolloverTaskDetailPage,
+        ContributorAccountRolloverDraftPage,
+        ContributorAccountRolloverRegisterPage,
+        ContributorAccountRolloverCheckPage,
+        ContributorAccountRolloverRecordDetailPage,
         // contributor journal
         ContributorJournalCategorySelect,
         ContributorJournalEditorDialog,
@@ -245,6 +319,7 @@ import {RegistryService} from "@app/services/registry.service";
     exports: [],
     providers: [
         ContributorJournalCategoryPipe,
+        ContributorAccountRolloverCategoryPipe,
         AccountingService,
         PaymentService,
         RegistryService,
