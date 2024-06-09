@@ -6,16 +6,10 @@
                     <h5> {{ contributorAccountRolloverTask?.referenceNo }}: {{ contributorAccountRolloverTask?.description }} </h5>
                 </div>
                 <div class="flex">
-                    <div class="badge-container">
-                        <ng-container *ngFor="let state of states; let i = index; let last = last;">
-                            <div class="badge-item">
-                                <p-badge [value]="state.status"
-                                         [ngClass]="{'state-badge-on': state.current, 'state-badge-off': !state.current}"></p-badge>
-                            </div>
-                            <!-- Display the arrow icon for all items except the last one -->
-                            <i *ngIf="!last" class="pi pi-chevron-right arrow-icon"></i>
-                        </ng-container>
-                    </div>
+                    <lcms-flow-state-badge
+                        [states]="states"
+                        [currentState]="contributorAccountRollover?.flowState">
+                    </lcms-flow-state-badge>
                     <p-button
                         icon="pi pi-ellipsis-v"
                         styleClass="p-button-rounded p-button-text  p-button-md"

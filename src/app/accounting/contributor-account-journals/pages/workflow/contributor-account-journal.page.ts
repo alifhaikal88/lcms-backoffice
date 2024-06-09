@@ -24,6 +24,7 @@ import {
     selectContributorAccountJournalTransactions
 } from "@app/accounting/contributor-account-journals/store/contributor-account-journal.selector";
 import {ContributorAccountJournalTransaction} from "@app/shared/models/contributor-account-journal-transaction.model";
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -48,7 +49,7 @@ export class ContributorAccountJournalPage implements OnInit, OnDestroy, AfterVi
     selectedTransaction: ContributorAccountJournalTransaction | null = null;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
-    states: any[] = [];
+    states = [FlowState.DRAFTED, FlowState.REGISTERED, FlowState.VERIFIED, FlowState.APPROVED];
 
     constructor(public confirmationService: ConfirmationService,
                 public accountingService: AccountingService,

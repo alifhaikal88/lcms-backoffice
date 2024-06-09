@@ -132,6 +132,8 @@ import {VoucherStatusPipe} from "@app/shared/pipes/voucher-status.pipe";
 import {PaymentMethodMultiselect} from "@app/shared/components/payment-method.multiselect";
 import {ContributorAccountRolloverCategory} from "@app/shared/models/contributor-account-rollover-category.enum";
 import {ContributorAccountRolloverCategoryPipe} from "@app/shared/pipes/contributor-account-rollover-category.pipe";
+import {FlowStateBadge} from "@app/shared/components/flow-state.badge";
+import {FlowStateToActionPipe} from "@app/shared/pipes/flow-state-to-action.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -235,6 +237,7 @@ const ANGULAR_MODULES: any[] = [
 const CUSTOM_PIPES: Pipe[] = [
     FlowStatePipe,
     FlowStateBadgePipe,
+    FlowStateToActionPipe,
     UuidTruncatePipe,
     GenderPipe,
     ReligionPipe,
@@ -267,6 +270,7 @@ const CUSTOM_PIPES: Pipe[] = [
 ];
 
 const SHARED_COMPONENTS: any[] = [
+    FlowStateBadge,
     AboutDialog,
     YearSelect,
     MonthSelect,

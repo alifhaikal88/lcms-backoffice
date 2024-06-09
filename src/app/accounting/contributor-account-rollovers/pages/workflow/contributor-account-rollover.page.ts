@@ -6,7 +6,10 @@ import {AppState} from '@app/core/core.state';
 import {select, Store} from '@ngrx/store';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {Router} from '@angular/router';
-import {ContributorAccountRollover, ContributorAccountRolloverTaskSummary} from '@app/shared/models/contributor-account-rollover.model';
+import {
+    ContributorAccountRollover,
+    ContributorAccountRolloverTaskSummary
+} from '@app/shared/models/contributor-account-rollover.model';
 import {AccountingService} from '@app/services/accounting.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {
@@ -19,6 +22,7 @@ import {
     selectContributorAccountRolloverTransactions
 } from "@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.selector";
 import {ContributorAccountRolloverTransaction} from "@app/shared/models/contributor-account-rollover-transaction.model";
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -41,7 +45,7 @@ export class ContributorAccountRolloverPage implements OnInit, OnDestroy, AfterV
     selectedTransaction: ContributorAccountRolloverTransaction | null = null;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
-    states: any[] = [];
+    states = [FlowState.DRAFTED, FlowState.REGISTERED, FlowState.VERIFIED, FlowState.APPROVED];
 
     constructor(public confirmationService: ConfirmationService,
                 public accountingService: AccountingService,
@@ -121,11 +125,17 @@ export class ContributorAccountRolloverPage implements OnInit, OnDestroy, AfterV
     }
 
     onAddTransaction(transaction: ContributorAccountRolloverTransaction): void {
-        this.store.dispatch(addContributorAccountRolloverTransactionAction({rollover: this.contributorAccountRollover, transaction: transaction}));
+        this.store.dispatch(addContributorAccountRolloverTransactionAction({
+            rollover: this.contributorAccountRollover,
+            transaction: transaction
+        }));
     }
 
     onUpdateTransaction(transaction: ContributorAccountRolloverTransaction): void {
-        this.store.dispatch(updateContributorAccountRolloverTransactionAction({rollover: this.contributorAccountRollover, transaction: transaction}));
+        this.store.dispatch(updateContributorAccountRolloverTransactionAction({
+            rollover: this.contributorAccountRollover,
+            transaction: transaction
+        }));
     }
 
     onDeleteTransaction(transaction: ContributorAccountRolloverTransaction): void {

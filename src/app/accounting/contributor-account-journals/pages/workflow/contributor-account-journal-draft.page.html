@@ -3,19 +3,14 @@
         <div class="p-card px-3 py-3">
             <div class="flex justify-content-between">
                 <div>
-                    <h5> {{ contributorAccountJournalTask?.referenceNo }}: {{ contributorAccountJournalTask?.description }} </h5>
+                    <h5> {{ contributorAccountJournalTask?.referenceNo }}
+                        : {{ contributorAccountJournalTask?.description }} </h5>
                 </div>
                 <div class="flex">
-                    <div class="badge-container">
-                        <ng-container *ngFor="let state of states; let i = index; let last = last;">
-                            <div class="badge-item">
-                                <p-badge [value]="state.status"
-                                         [ngClass]="{'state-badge-on': state.current, 'state-badge-off': !state.current}"></p-badge>
-                            </div>
-                            <!-- Display the arrow icon for all items except the last one -->
-                            <i *ngIf="!last" class="pi pi-chevron-right arrow-icon"></i>
-                        </ng-container>
-                    </div>
+                    <lcms-flow-state-badge
+                        [states]="states"
+                        [currentState]="contributorAccountJournal?.flowState">
+                    </lcms-flow-state-badge>
                     <p-button
                         icon="pi pi-ellipsis-v"
                         styleClass="p-button-rounded p-button-text  p-button-md"
@@ -79,8 +74,8 @@
                                 {{ rowData?.contributionCode?.code }} -
                                 {{ rowData?.contributionCode?.description }}
                                 <!--                                <span pTooltip="{{rowData?.contributionCode?.description}}" tooltipPosition="bottom">-->
-<!--                                    {{ rowData?.contributionCode?.code }}-->
-<!--                                </span>-->
+                                <!--                                    {{ rowData?.contributionCode?.code }}-->
+                                <!--                                </span>-->
                             </td>
                             <td class="text-right">
                                 {{ rowData?.employeeAmount | number:'1.2-2' }}

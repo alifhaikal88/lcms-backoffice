@@ -1,0 +1,14 @@
+<!-- flow-state.badge.html -->
+<div class="badge-container">
+    <ng-container *ngFor="let state of states; let i = index; let last = last;">
+        <div class="badge-item">
+            <!-- Apply 'state-badge-on' if 'state' is the 'currentState', otherwise apply 'state-badge-off' -->
+            <p-badge [value]="state | flowStateToActionPipe"
+                     [ngClass]="{'state-badge-on': state === currentState,
+                     'state-badge-off': state !== currentState}">
+            </p-badge>
+        </div>
+        <!-- Add an arrow icon between the badges except after the last one -->
+        <i *ngIf="!last" class="pi pi-chevron-right arrow-icon"></i>
+    </ng-container>
+</div>

@@ -151,7 +151,7 @@ import {
         },
             {
                 path: 'contributor-account-journals/inbox',
-                data: {breadcrumb: 'Contributor Journals'},
+                data: {breadcrumb: 'Contributor Account Journals'},
                 component: ContributorAccountJournalInboxPage,
                 children: [
                     {
@@ -179,7 +179,7 @@ import {
             },
             {
                 path: 'contributor-account-journals/workflow',
-                data: {breadcrumb: 'Contributor Journals'},
+                data: {breadcrumb: 'Contributor Account Journals'},
                 component: ContributorAccountJournalWorkflowPage,
                 children: [
                     {

@@ -19,27 +19,23 @@
     </ng-template>
     <ng-template let-columns pTemplate="header">
         <tr>
-            <th class="col-1 text-center">Ref No</th>
-            <th class="col-1 text-center">Period</th>
-            <th class="col-1 text-center">Category</th>
-            <th class="col-6 text-left">Description</th>
-            <th class="col-1 text-center">Status</th>
+            <th class="col-2 text-left">Ref No</th>
+            <th class="col-4 text-left">Contributor</th>
+            <th class="col-2 text-center">Category</th>
+            <th class="col-2 text-center">Status</th>
             <th class="col-2 text-center">Action</th>
         </tr>
     </ng-template>
     <ng-template let-rowData pTemplate="body">
-        <tr [pSelectableRow]="rowData">
+        <tr>
             <td class="text-left">
                 {{rowData?.referenceNo}}
             </td>
+            <td class="text-left">
+                {{rowData?.contributor?.name}}
+            </td>
             <td class="text-center">
-                {{rowData?.month.code}}
-            </td>
-            <td class="text-left">
                 {{rowData?.rolloverCategory | contributorAccountRolloverCategoryPipe}}
-            </td>
-            <td class="text-left">
-                {{rowData?.description}}
             </td>
             <td class="text-center">
                 <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">

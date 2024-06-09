@@ -1,5 +1,7 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
-import {ContributorAccountRolloverPage} from '@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover.page';
+import {
+    ContributorAccountRolloverPage
+} from '@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover.page';
 import {
     completeContributorAccountRolloverTaskAction,
     findContributorAccountRolloverTransactionsAction,
@@ -13,6 +15,7 @@ import {
     selectContributorAccountRolloverTransactions,
 } from '@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -26,20 +29,12 @@ export class ContributorAccountRolloverDraftPage extends ContributorAccountRollo
         this.contributorAccountRolloverTransactions$ = this.store.pipe(select(selectContributorAccountRolloverTransactions));
 
         this.contributorAccountRollover$.pipe(untilDestroyed(this)).subscribe(rollover => {
-            console.log(this.contributorAccountRollover);
-            this.contributorAccountRollover = rollover;
-            if (this.contributorAccountRollover && this.contributorAccountRollover.referenceNo) {
+            this.contributorAccountRollover = rollover;if (this.contributorAccountRollover && this.contributorAccountRollover.referenceNo) {
                 this.store.dispatch(findContributorAccountRolloverTransactionsAction(this.contributorAccountRollover));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
             }
         });
-
-        this.states = [
-            {status: 'DRAFT', current: false},
-            {status: 'REGISTER', current: true},
-            {status: 'APPROVE', current: false}
-        ];
     }
 
     override ngAfterViewInit() {
@@ -102,7 +97,10 @@ export class ContributorAccountRolloverDraftPage extends ContributorAccountRollo
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(removeContributorAccountRolloverTaskAction({taskId: this.contributorAccountRolloverTask.taskId, body: val}));
+                this.store.dispatch(removeContributorAccountRolloverTaskAction({
+                    taskId: this.contributorAccountRolloverTask.taskId,
+                    body: val
+                }));
             }
         });
     }

@@ -38,12 +38,6 @@ export class ContributorAccountJournalCheckPage extends ContributorAccountJourna
                 this.initializePrintMenu();
             }
         });
-
-        this.states = [
-            {status: 'DRAFT', current: false},
-            {status: 'REGISTER', current: false},
-            {status: 'APPROVE', current: true}
-        ];
     }
 
     override ngAfterViewInit() {
