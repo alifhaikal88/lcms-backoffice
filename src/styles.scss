@@ -405,7 +405,7 @@ p-toolbar h5 {
     display: flex;
     align-items: center;
     justify-content: center; /* Ensure the badges and icons are centered */
-    border: 2px solid #2e378e; /* Set border style */
+    border: 2px solid #6a73cc; /* Set border style */
     border-radius: 50px; /* Adjust the border-radius value as desired */
     padding: 1rem;
     gap: 10px;
@@ -445,4 +445,14 @@ p-toolbar h5 {
 .arrow-icon {
     margin: 0 5px; /* Adjust the spacing around the arrow icon */
     color: $neutral-8; /* Match the arrow color with the badge outline */
+}
+
+h2 {
+    margin: 0;
+    padding: 0;
+}
+
+h5 {
+    margin: 0;
+    padding: 0;
 }
