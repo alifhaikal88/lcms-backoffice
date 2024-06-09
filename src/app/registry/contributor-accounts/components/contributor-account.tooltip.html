@@ -1,0 +1,15 @@
+<div class="hover-container" (mouseenter)="showCard = true" (mouseleave)="showCard = false">
+    <span class="text-container">{{ account.accountNo }}</span>
+    <i class="pi pi-info-circle" style="cursor: pointer;"></i>
+    <div *ngIf="showCard" class="info-card">
+        <p-card styleClass="ui-card-shadow" [style]="{'width':'300px'}">
+            <ul>
+                <li>Account No: {{ account.accountNo }}</li>
+                <li>Account Type: {{ account.accountType }}</li>
+                <li>Account Status: {{ account.accountStatus }}</li>
+                <li>Current Balance: {{ account.currentBalance | currency }}</li>
+                <!-- Add more details as necessary -->
+            </ul>
+        </p-card>
+    </div>
+</div>

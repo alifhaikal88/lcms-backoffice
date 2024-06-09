@@ -1,0 +1,16 @@
+<div class="hover-container" (mouseenter)="showCard = true" (mouseleave)="showCard = false">
+    <span class="text-container">{{ contributor.nricNo }} - {{ contributor.name }}</span>
+    <i class="pi pi-info-circle" style="cursor: pointer;"></i>
+    <div *ngIf="showCard" class="info-card">
+        <p-card styleClass="ui-card-shadow" [style]="{'width':'300px'}">
+            <ul>
+                <li>Name: {{ contributor.name }}</li>
+                <li>NRIC: {{ contributor.nricNo }}</li>
+                <li>BirthDate: {{ contributor.birthDate | date:'yyyy-mm-dd'}}</li>
+                <li>Gender: {{ contributor.gender | genderPipe}}</li>
+                <li>Race: {{ contributor.race | racePipe }}</li>
+                <!-- Add more details as necessary -->
+            </ul>
+        </p-card>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+.text-container {
+    margin-right: 5px;
+}
+/* contributor-account-tooltip.component.css */
+.hover-container {
+    position: relative;
+    display: inline-block; /* Makes the container fit the content */
+}
+
+.info-card {
+    position: absolute;
+    z-index: 100; /* Ensure it's on top of other content */
+    top: 20px; /* Adjust as needed */
+    left: 100%; /* Adjust as needed */
+    width: 300px; /* Match the card width */
+    display: block;
+}

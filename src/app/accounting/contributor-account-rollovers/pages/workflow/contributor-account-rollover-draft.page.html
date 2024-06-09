@@ -3,7 +3,8 @@
         <div class="p-card px-3 py-3">
             <div class="flex justify-content-between">
                 <div>
-                    <h5> {{ contributorAccountRolloverTask?.referenceNo }}: {{ contributorAccountRolloverTask?.description }} </h5>
+                    <h5> {{ contributorAccountRolloverTask?.referenceNo }}
+                        : {{ contributorAccountRolloverTask?.description }} </h5>
                 </div>
                 <div class="flex">
                     <div class="badge-container">
@@ -29,12 +30,17 @@
                 <div class="field col-4">
                     <label class="text-gray-500">Nric</label>
                     <p>
-                        <lcms-clipboard-copy [textToCopy]="contributorAccountRolloverTask.contributor?.nricNo"></lcms-clipboard-copy>
+                        <lcms-clipboard-copy
+                            [textToCopy]="contributorAccountRolloverTask.contributor?.nricNo"></lcms-clipboard-copy>
                     </p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Contributor</label>
-                    <p>{{ contributorAccountRolloverTask.contributor?.name }}</p>
+                    <p>
+                        <lcms-contributor-tooltip
+                            [contributor]="contributorAccountRolloverTask.document.contributor">
+                        </lcms-contributor-tooltip>
+                    </p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Category</label>
@@ -46,11 +52,19 @@
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Source Account</label>
-                    <p>{{ contributorAccountRolloverTask.document.source?.accountNo }}</p>
+                    <p>
+                        <lcms-contributor-account-tooltip
+                            [account]="contributorAccountRolloverTask.document.source">
+                        </lcms-contributor-account-tooltip>
+                    </p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Target Account</label>
-                    <p>{{ contributorAccountRolloverTask.document.target?.accountNo }}</p>
+                    <p>
+                        <lcms-contributor-account-tooltip
+                            [account]="contributorAccountRolloverTask.document.target">
+                        </lcms-contributor-account-tooltip>
+                    </p>
                 </div>
             </div>
         </div>

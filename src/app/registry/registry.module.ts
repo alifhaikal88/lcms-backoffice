@@ -142,6 +142,10 @@ import {
 import {ContributorAccountAllocationPipe} from "@app/shared/pipes/contributor-account-allocation.pipe";
 import {ContributorStatusSelect} from "@app/registry/contributors/components/contributor-status.select";
 import {ContributorStatusPipe} from "@app/shared/pipes/contributor-status.pipe";
+import {
+    ContributorAccountTooltip
+} from "@app/registry/contributor-accounts/components/contributor-account.tooltip";
+import {ContributorTooltip} from "@app/registry/contributors/components/contributor.tooltip";
 
 @NgModule({
     imports: [
@@ -184,6 +188,7 @@ import {ContributorStatusPipe} from "@app/shared/pipes/contributor-status.pipe";
         ContributionCodeLookup,
         ContributionCodeEditorDialog,
         // contributor
+        ContributorTooltip,
         ContributorStatusSelect,
         ContributorLookup,
         ContributorListPage,
@@ -191,6 +196,7 @@ import {ContributorStatusPipe} from "@app/shared/pipes/contributor-status.pipe";
         ContributorAccountPredormantListPage,
         ContributorAccountDormantListPage,
         // contributor account
+        ContributorAccountTooltip,
         ContributorAccountAllocationSelect,
         ContributorAccountEntryTable,
         ContributorAccountAutocomplete,
@@ -237,6 +243,8 @@ import {ContributorStatusPipe} from "@app/shared/pipes/contributor-status.pipe";
         DormantCodeAutocomplete,
         ContributorAccountAutocomplete,
         ContributorAccountAllocationSelect,
+        ContributorAccountTooltip,
+        ContributorTooltip,
     ],
     providers: [
         ContributorStatusPipe,
