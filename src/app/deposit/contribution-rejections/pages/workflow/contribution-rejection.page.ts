@@ -17,6 +17,7 @@ import {
     updateContributionRejectionAction
 } from "@app/deposit/contribution-rejections/store/contribution-rejection.action";
 import {ContributionRejectionItem} from "@app/shared/models/contribution-rejection-item.model";
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -38,6 +39,7 @@ export class ContributionRejectionPage implements OnInit, OnDestroy, AfterViewIn
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
+    states = [FlowState.DRAFTED, FlowState.REGISTERED, FlowState.VERIFIED, FlowState.APPROVED];
 
     constructor(public confirmationService: ConfirmationService,
                 public depositService: DepositService,

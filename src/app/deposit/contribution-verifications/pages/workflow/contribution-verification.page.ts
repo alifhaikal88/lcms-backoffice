@@ -23,6 +23,7 @@ import {
     unlinkContributionVerificationAction,
     updateContributionVerificationAction
 } from "@app/deposit/contribution-verifications/store/contribution-verification.action";
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -43,7 +44,7 @@ export class ContributionVerificationPage implements OnInit, OnDestroy, AfterVie
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
-    states: any[] = [];
+    states = [FlowState.DRAFTED, FlowState.REGISTERED, FlowState.VERIFIED, FlowState.APPROVED];
 
     constructor(public confirmationService: ConfirmationService,
                 public depositService: DepositService,
@@ -54,13 +55,6 @@ export class ContributionVerificationPage implements OnInit, OnDestroy, AfterVie
                 public router: Router) {
         this.contributionVerification = null;
         this.contributionVerificationTransactions$ = this.store.pipe(select(selectContributionVerificationTransactions));
-        this.states = [
-            {status: 'DRAFT', current: false},
-            {status: 'VALIDATE', current: false},
-            {status: 'VERIFY', current: true},
-            {status: 'CHECK', current: false},
-            {status: 'APPROVE', current: false}
-        ];
     }
 
     ngOnInit() {

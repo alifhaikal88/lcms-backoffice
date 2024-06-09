@@ -28,6 +28,7 @@ import {
 import {Contribution} from "@app/shared/models/contribution.model";
 import {ContributionChannelProcessorSummary} from "@app/shared/models/contribution-channel-processor-summary.model";
 import {ContributionChannelProcessorLog} from "@app/shared/models/contribution-channel-processor-log.model";
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -54,7 +55,7 @@ export class ContributionChannelProcessorPage implements OnInit, OnDestroy, Afte
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
-    states: any[] = [];
+    states = [FlowState.DRAFTED, FlowState.REGISTERED, FlowState.VERIFIED, FlowState.APPROVED];
 
     constructor(public confirmationService: ConfirmationService,
                 public depositService: DepositService,
@@ -65,13 +66,6 @@ export class ContributionChannelProcessorPage implements OnInit, OnDestroy, Afte
                 public router: Router) {
         this.contributionChannelProcessor = null;
         this.contributionChannelProcessorTransactions$ = this.store.pipe(select(selectContributionChannelProcessorTransactions));
-        this.states = [
-            {status: 'DRAFT', current: false},
-            {status: 'VALIDATE', current: false},
-            {status: 'VERIFY', current: true},
-            {status: 'CHECK', current: false},
-            {status: 'APPROVE', current: false}
-        ];
     }
 
     ngOnInit() {
