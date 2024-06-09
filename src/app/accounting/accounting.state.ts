@@ -1,8 +1,8 @@
 import {ActionReducerMap, createFeatureSelector} from '@ngrx/store';
 
 import {AppState} from '@app/core/core.state';
-import {ContributorJournalState} from "@app/accounting/contributor-journals/store/contributor-journal.state";
-import {contributorJournalReducer} from "@app/accounting/contributor-journals/store/contributor-journal.reducer";
+import {ContributorAccountJournalState} from "@app/accounting/contributor-account-journals/store/contributor-account-journal.state";
+import {contributorAccountJournalReducer} from "@app/accounting/contributor-account-journals/store/contributor-account-journal.reducer";
 import {monthlyClosingReducer} from "@app/accounting/monthly-closings/store/monthly-closing.reducer";
 import {MonthlyClosingState} from "@app/accounting/monthly-closings/store/monthly-closing.state";
 import {yearlyClosingReducer} from "@app/accounting/yearly-closings/store/yearly-closing.reducer";
@@ -22,7 +22,7 @@ export const selectAccountingModuleState = createFeatureSelector<AccountingModul
 );
 
 export interface AccountingModuleState {
-    contributorJournalState: ContributorJournalState;
+    contributorAccountJournalState: ContributorAccountJournalState;
     contributorAccountRolloverState: ContributorAccountRolloverState;
     yearlyClosingState: YearlyClosingState;
     monthlyClosingState: MonthlyClosingState;
@@ -30,7 +30,7 @@ export interface AccountingModuleState {
 }
 
 export const reducers: ActionReducerMap<AccountingModuleState> = {
-    contributorJournalState: contributorJournalReducer,
+    contributorAccountJournalState: contributorAccountJournalReducer,
     contributorAccountRolloverState: contributorAccountRolloverReducer,
     yearlyClosingState: yearlyClosingReducer,
     monthlyClosingState: monthlyClosingReducer,

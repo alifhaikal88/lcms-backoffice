@@ -89,7 +89,7 @@ import {
     ContributionRevisionActionSelect,
 } from "@app/registry/contribution-revisions/components/contribution-revision-action.select";
 import {ContributionRevisionPage} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision.page";
-import {ContributorJournalCategoryPipe} from "@app/shared/pipes/contributor-journal-category.pipe";
+import {ContributorAccountJournalCategoryPipe} from "@app/shared/pipes/contributor-account-journal-category.pipe";
 import {ContributorLookup} from "@app/registry/contributors/components/contributor.lookup";
 import {
     ContributorRevisionTypeSelect
@@ -249,7 +249,7 @@ import {ContributorTooltip} from "@app/registry/contributors/components/contribu
     providers: [
         ContributorStatusPipe,
         ContributorAccountAllocationPipe,
-        ContributorJournalCategoryPipe,
+        ContributorAccountJournalCategoryPipe,
         ContributorRevisionTypePipe,
         ContributorRevisionActionPipe,
         ContributionRevisionTypePipe,

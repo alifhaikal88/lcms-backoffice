@@ -24,7 +24,7 @@ import {
     completeContributionChannelProcessorTaskSuccessAction,
     countContributionChannelProcessorTaskAction,
     countContributionChannelProcessorTaskSuccessAction,
-    draftContributionChannelProcessorAction,
+    draftContributionChannelProcessorAction, draftContributionChannelProcessorSuccessAction,
     findArchivedContributionChannelProcessorsAction,
     findArchivedContributionChannelProcessorsSuccessAction,
     findAssignedContributionChannelProcessorsAction,
@@ -75,9 +75,6 @@ import {
     validateContributionChannelProcessorAction,
     validateContributionChannelProcessorSuccessAction,
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
-import {
-    startContributorJournalTaskSuccessAction
-} from "@app/accounting/contributor-journals/store/contributor-journal.action";
 import {lookupContributorsErrorAction} from "@app/registry/contributors/store/contributor.action";
 
 @Injectable()
@@ -432,7 +429,7 @@ export class ContributionChannelProcessorEffects {
                 .pipe(
                     map((success: ApplicationSuccess) => {
                         this.router.navigate(['deposit/contribution-channel-processors', success.result]);
-                        return startContributorJournalTaskSuccessAction(success);
+                        return draftContributionChannelProcessorSuccessAction(success);
                     }),
                     catchError(error => of(lookupContributorsErrorAction(error)))
                 )

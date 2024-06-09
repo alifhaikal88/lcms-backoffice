@@ -288,12 +288,12 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         routerLink: ['/accounting/yearly-closings/inbox']
                     },
                     {
-                        label: 'Pelarasan Caruman',
+                        label: 'Account Adjustment',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/accounting/contributor-journals/inbox']
+                        routerLink: ['/accounting/contributor-account-journals/inbox']
                     },
                     {
-                        label: 'Rollover Account',
+                        label: 'Account Rollover',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/accounting/contributor-account-rollovers/inbox']
                     },

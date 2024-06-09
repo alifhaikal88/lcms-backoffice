@@ -1,26 +1,26 @@
 import {NgModule} from '@angular/core';
 import {RouterModule} from '@angular/router';
 import {
-    ContributorJournalInboxPage
-} from "@app/accounting/contributor-journals/pages/inbox/contributor-journal-inbox.page";
+    ContributorAccountJournalInboxPage
+} from "@app/accounting/contributor-account-journals/pages/inbox/contributor-account-journal-inbox.page";
 import {
-    ContributorJournalAssignedTaskPage
-} from "@app/accounting/contributor-journals/pages/inbox/contributor-journal-assigned-task.page";
+    ContributorAccountJournalAssignedTaskPage
+} from "@app/accounting/contributor-account-journals/pages/inbox/contributor-account-journal-assigned-task.page";
 import {
-    ContributorJournalPooledTaskPage
-} from "@app/accounting/contributor-journals/pages/inbox/contributor-journal-pooled-task.page";
+    ContributorAccountJournalPooledTaskPage
+} from "@app/accounting/contributor-account-journals/pages/inbox/contributor-account-journal-pooled-task.page";
 import {
-    ContributorJournalArchivedRecordPage
-} from "@app/accounting/contributor-journals/pages/inbox/contributor-journal-archived-record.page";
+    ContributorAccountJournalArchivedRecordPage
+} from "@app/accounting/contributor-account-journals/pages/inbox/contributor-account-journal-archived-record.page";
 import {
-    ContributorJournalWorkflowPage
-} from "@app/accounting/contributor-journals/pages/workflow/contributor-journal-workflow.page";
+    ContributorAccountJournalWorkflowPage
+} from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal-workflow.page";
 import {
-    ContributorJournalTaskStarterPage
-} from "@app/accounting/contributor-journals/pages/workflow/contributor-journal-task-starter.page";
+    ContributorAccountJournalTaskStarterPage
+} from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal-task-starter.page";
 import {
-    ContributorJournalTaskDetailPage
-} from "@app/accounting/contributor-journals/pages/workflow/contributor-journal-task-detail.page";
+    ContributorAccountJournalTaskDetailPage
+} from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal-task-detail.page";
 import {MonthlyClosingInboxPage} from "@app/accounting/monthly-closings/pages/inbox/monthly-closing-inbox.page";
 import {
     MonthlyClosingAssignedTaskPage
@@ -150,9 +150,9 @@ import {
 
         },
             {
-                path: 'contributor-journals/inbox',
+                path: 'contributor-account-journals/inbox',
                 data: {breadcrumb: 'Contributor Journals'},
-                component: ContributorJournalInboxPage,
+                component: ContributorAccountJournalInboxPage,
                 children: [
                     {
                         path: '',
@@ -162,35 +162,35 @@ import {
                     {
                         path: 'assigned',
                         data: {breadcrumb: 'My Tasks'},
-                        component: ContributorJournalAssignedTaskPage,
+                        component: ContributorAccountJournalAssignedTaskPage,
                     },
                     {
                         path: 'pooled',
                         data: {breadcrumb: 'Open Tasks'},
-                        component: ContributorJournalPooledTaskPage,
+                        component: ContributorAccountJournalPooledTaskPage,
                     },
                     {
                         path: 'archived',
                         data: {breadcrumb: 'Archived Tasks'},
-                        component: ContributorJournalArchivedRecordPage,
+                        component: ContributorAccountJournalArchivedRecordPage,
                     },
                 ]
 
             },
             {
-                path: 'contributor-journals/workflow',
+                path: 'contributor-account-journals/workflow',
                 data: {breadcrumb: 'Contributor Journals'},
-                component: ContributorJournalWorkflowPage,
+                component: ContributorAccountJournalWorkflowPage,
                 children: [
                     {
                         path: 'new',
                         data: {breadcrumb: 'Start Task'},
-                        component: ContributorJournalTaskStarterPage,
+                        component: ContributorAccountJournalTaskStarterPage,
                     },
                     {
                         path: 'task/:taskId',
                         data: {breadcrumb: 'Task Detail'},
-                        component: ContributorJournalTaskDetailPage,
+                        component: ContributorAccountJournalTaskDetailPage,
                     },
                 ]
 

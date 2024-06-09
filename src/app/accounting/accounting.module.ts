@@ -7,47 +7,47 @@ import {FEATURE_NAME, reducers} from '@app/accounting/accounting.state';
 import {AccountingService} from "@app/services/accounting.service";
 import {AccountingRoutingModule} from "@app/accounting/accounting.route";
 import {
-    ContributorJournalRecordDetailPage
-} from "@app/accounting/contributor-journals/pages/archive/contributor-journal-record-detail.page";
+    ContributorAccountJournalRecordDetailPage
+} from "@app/accounting/contributor-account-journals/pages/archive/contributor-account-journal-record-detail.page";
 import {
-    ContributorJournalCategorySelect
-} from "@app/accounting/contributor-journals/components/contributor-journal-category.select";
+    ContributorAccountJournalCategorySelect
+} from "@app/accounting/contributor-account-journals/components/contributor-account-journal-category.select";
 import {
-    ContributorJournalEditorDialog
-} from "@app/accounting/contributor-journals/components/contributor-journal-editor.dialog";
+    ContributorAccountJournalEditorDialog
+} from "@app/accounting/contributor-account-journals/components/contributor-account-journal-editor.dialog";
 import {
-    ContributorJournalEntryEditorDialog
-} from "@app/accounting/contributor-journals/components/contributor-journal-entry-editor.dialog";
-import {ContributorJournalSidebar} from "@app/accounting/contributor-journals/components/contributor-journal.sidebar";
+    ContributorAccountJournalEntryEditorDialog
+} from "@app/accounting/contributor-account-journals/components/contributor-account-journal-entry-editor.dialog";
+import {ContributorAccountJournalSidebar} from "@app/accounting/contributor-account-journals/components/contributor-account-journal.sidebar";
 import {
-    ContributorJournalInboxPage
-} from "@app/accounting/contributor-journals/pages/inbox/contributor-journal-inbox.page";
+    ContributorAccountJournalInboxPage
+} from "@app/accounting/contributor-account-journals/pages/inbox/contributor-account-journal-inbox.page";
 import {
-    ContributorJournalWorkflowPage
-} from "@app/accounting/contributor-journals/pages/workflow/contributor-journal-workflow.page";
+    ContributorAccountJournalWorkflowPage
+} from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal-workflow.page";
 import {
-    ContributorJournalAssignedTaskPage
-} from "@app/accounting/contributor-journals/pages/inbox/contributor-journal-assigned-task.page";
+    ContributorAccountJournalAssignedTaskPage
+} from "@app/accounting/contributor-account-journals/pages/inbox/contributor-account-journal-assigned-task.page";
 import {
-    ContributorJournalPooledTaskPage
-} from "@app/accounting/contributor-journals/pages/inbox/contributor-journal-pooled-task.page";
+    ContributorAccountJournalPooledTaskPage
+} from "@app/accounting/contributor-account-journals/pages/inbox/contributor-account-journal-pooled-task.page";
 import {
-    ContributorJournalArchivedRecordPage
-} from "@app/accounting/contributor-journals/pages/inbox/contributor-journal-archived-record.page";
+    ContributorAccountJournalArchivedRecordPage
+} from "@app/accounting/contributor-account-journals/pages/inbox/contributor-account-journal-archived-record.page";
 import {
-    ContributorJournalTaskStarterPage
-} from "@app/accounting/contributor-journals/pages/workflow/contributor-journal-task-starter.page";
-import {ContributorJournalPage} from "@app/accounting/contributor-journals/pages/workflow/contributor-journal.page";
+    ContributorAccountJournalTaskStarterPage
+} from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal-task-starter.page";
+import {ContributorAccountJournalPage} from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal.page";
 import {
-    ContributorJournalTaskPage
-} from "@app/accounting/contributor-journals/pages/workflow/contributor-journal-task.page";
+    ContributorAccountJournalTaskPage
+} from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal-task.page";
 import {
-    ContributorJournalTaskDetailPage
-} from "@app/accounting/contributor-journals/pages/workflow/contributor-journal-task-detail.page";
+    ContributorAccountJournalTaskDetailPage
+} from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal-task-detail.page";
 import {
-    ContributorJournalDraftPage
-} from "@app/accounting/contributor-journals/pages/workflow/contributor-journal-draft.page";
-import {ContributorJournalEffects} from "@app/accounting/contributor-journals/store/contributor-journal.effect";
+    ContributorAccountJournalDraftPage
+} from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal-draft.page";
+import {ContributorAccountJournalEffects} from "@app/accounting/contributor-account-journals/store/contributor-account-journal.effect";
 import {MonthlyClosingEditorDialog} from "@app/accounting/monthly-closings/components/monthly-closing-editor.dialog";
 import {MonthlyClosingSidebar} from "@app/accounting/monthly-closings/components/monthly-closing.sidebar";
 import {MonthlyClosingInboxPage} from "@app/accounting/monthly-closings/pages/inbox/monthly-closing-inbox.page";
@@ -101,19 +101,19 @@ import {
     YearlyClosingRecordDetailPage
 } from "@app/accounting/yearly-closings/pages/archive/yearly-closing-record-detail.page";
 import {YearlyClosingEffects} from "@app/accounting/yearly-closings/store/yearly-closing.effect";
-import {ContributorJournalCategoryPipe} from "@app/shared/pipes/contributor-journal-category.pipe";
+import {ContributorAccountJournalCategoryPipe} from "@app/shared/pipes/contributor-account-journal-category.pipe";
 import {
-    ContributorJournalRegisterPage
-} from "@app/accounting/contributor-journals/pages/workflow/contributor-journal-register.page";
+    ContributorAccountJournalRegisterPage
+} from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal-register.page";
 import {
-    ContributorJournalCheckPage
-} from "@app/accounting/contributor-journals/pages/workflow/contributor-journal-check.page";
+    ContributorAccountJournalCheckPage
+} from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal-check.page";
 import {MonthlyClosingCheckPage} from "@app/accounting/monthly-closings/pages/workflow/monthly-closing-check.page";
 import {YearlyClosingRegisterPage} from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-register.page";
 import {YearlyClosingCheckPage} from "@app/accounting/yearly-closings/pages/workflow/yearly-closing-check.page";
 import {
-    ContributorJournalTransactionEditorDialog
-} from "@app/accounting/contributor-journals/components/contributor-journal-transaction-editor.dialog";
+    ContributorAccountJournalTransactionEditorDialog
+} from "@app/accounting/contributor-account-journals/components/contributor-account-journal-transaction-editor.dialog";
 import {
     GazetteDeclarationTransactionEditorDialog
 } from "@app/accounting/gazette-declarations/components/gazette-declaration-transaction-editor.dialog";
@@ -222,7 +222,7 @@ import {ContributorAccountRolloverCategoryPipe} from "@app/shared/pipes/contribu
         AccountingRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
-            ContributorJournalEffects,
+            ContributorAccountJournalEffects,
             ContributorAccountRolloverEffects,
             YearlyClosingEffects,
             MonthlyClosingEffects,
@@ -249,24 +249,24 @@ import {ContributorAccountRolloverCategoryPipe} from "@app/shared/pipes/contribu
         ContributorAccountRolloverCheckPage,
         ContributorAccountRolloverRecordDetailPage,
         // contributor journal
-        ContributorJournalCategorySelect,
-        ContributorJournalEditorDialog,
-        ContributorJournalEntryEditorDialog,
-        ContributorJournalTransactionEditorDialog,
-        ContributorJournalSidebar,
-        ContributorJournalInboxPage,
-        ContributorJournalWorkflowPage,
-        ContributorJournalAssignedTaskPage,
-        ContributorJournalPooledTaskPage,
-        ContributorJournalArchivedRecordPage,
-        ContributorJournalTaskStarterPage,
-        ContributorJournalPage,
-        ContributorJournalTaskPage,
-        ContributorJournalTaskDetailPage,
-        ContributorJournalDraftPage,
-        ContributorJournalRegisterPage,
-        ContributorJournalCheckPage,
-        ContributorJournalRecordDetailPage,
+        ContributorAccountJournalCategorySelect,
+        ContributorAccountJournalEditorDialog,
+        ContributorAccountJournalEntryEditorDialog,
+        ContributorAccountJournalTransactionEditorDialog,
+        ContributorAccountJournalSidebar,
+        ContributorAccountJournalInboxPage,
+        ContributorAccountJournalWorkflowPage,
+        ContributorAccountJournalAssignedTaskPage,
+        ContributorAccountJournalPooledTaskPage,
+        ContributorAccountJournalArchivedRecordPage,
+        ContributorAccountJournalTaskStarterPage,
+        ContributorAccountJournalPage,
+        ContributorAccountJournalTaskPage,
+        ContributorAccountJournalTaskDetailPage,
+        ContributorAccountJournalDraftPage,
+        ContributorAccountJournalRegisterPage,
+        ContributorAccountJournalCheckPage,
+        ContributorAccountJournalRecordDetailPage,
         // yearly closing
         YearlyClosingEditorDialog,
         YearlyClosingSidebar,
@@ -318,7 +318,7 @@ import {ContributorAccountRolloverCategoryPipe} from "@app/shared/pipes/contribu
     ],
     exports: [],
     providers: [
-        ContributorJournalCategoryPipe,
+        ContributorAccountJournalCategoryPipe,
         ContributorAccountRolloverCategoryPipe,
         AccountingService,
         PaymentService,

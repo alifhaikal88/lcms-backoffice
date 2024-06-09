@@ -101,7 +101,7 @@ import {ContributorStatusPipe} from "@app/shared/pipes/contributor-status.pipe";
 import {NationalityPipe} from "@app/shared/pipes/nationality.pipe";
 import {MilitaryServicePipe} from "@app/shared/pipes/military-service.pipe";
 import {ContributionStatusPipe} from "@app/shared/pipes/contribution-status.pipe";
-import {ContributorJournalCategoryPipe} from "@app/shared/pipes/contributor-journal-category.pipe";
+import {ContributorAccountJournalCategoryPipe} from "@app/shared/pipes/contributor-account-journal-category.pipe";
 import {ContributorRevisionTypePipe} from "@app/shared/pipes/contributor-revision-type.pipe";
 import {ContributorAccountStatusPipe} from "@app/shared/pipes/contributor-account-status.pipe";
 import {BusinessDayTypePipePipe} from "@app/shared/pipes/business-day-type.pipe";
@@ -250,7 +250,7 @@ const CUSTOM_PIPES: Pipe[] = [
     ContributorAccountTypePipe,
     ContributorAccountAllocationPipe,
     ContributionStatusPipe,
-    ContributorJournalCategoryPipe,
+    ContributorAccountJournalCategoryPipe,
     ContributionRevisionTypePipe,
     ContributionRevisionActionPipe,
     ContributorRevisionTypePipe,
