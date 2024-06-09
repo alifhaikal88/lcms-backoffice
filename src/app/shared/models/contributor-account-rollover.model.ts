@@ -3,8 +3,6 @@ import {Task} from '@app/shared/models/task.model';
 import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
-import {BusinessMonth} from "@app/shared/models/business-month.model";
-import {BusinessYear} from "@app/shared/models/business-year.model";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {Contributor} from "@app/shared/models/contributor.model";
 import {ContributorAccountRolloverCategory} from "@app/shared/models/contributor-account-rollover-category.enum";
@@ -22,14 +20,14 @@ export interface ContributorAccountRolloverResult {
 }
 
 export interface ContributorAccountRolloverRecordSummary extends Record {
-    title: string;
+    contributor: Contributor;
     flowState: FlowState;
 }
 
 export interface ContributorAccountRolloverSearchSummary {
     referenceNo: string;
     description: string;
-    title: string;
+    contributor: Contributor;
 }
 
 export interface ContributorAccountRolloverSearchSummaryResult {
@@ -46,8 +44,7 @@ export interface ContributorAccountRolloverTaskSummary extends Task {
     document: ContributorAccountRollover;
     referenceNo: string;
     description: string;
-    month: BusinessMonth;
-    year: BusinessYear;
+    contributor: Contributor;
 }
 
 export interface ContributorAccountRolloverTaskSummaryResult {
@@ -111,6 +108,6 @@ export const initContributorAccountRolloverTaskSummary: ContributorAccountRollov
     flowData: initFlowData,
     flowState: FlowState.DRAFTED,
     // extended
-    month:undefined,
-    year:undefined
+    contributor: undefined,
+
 };

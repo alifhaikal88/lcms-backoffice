@@ -4,9 +4,10 @@
             <h5>Draft a Contributor Rollover</h5>
             <form [formGroup]="editorForm">
                 <div class="field grid">
-                    <label for="month" class="col-6 mb-2 md:col-2 md:mb-0">Month</label>
+                    <label for="contributor" class="col-6 mb-2 md:col-2 md:mb-0">Contributor</label>
                     <div class="col-6 md:col-10">
                         <lcms-contributor-lookup
+                            id="contributor"
                             formControlName="contributor">
                         </lcms-contributor-lookup>
                     </div>
@@ -15,6 +16,7 @@
                     <label for="source" class="col-6 mb-2 md:col-2 md:mb-0">Source</label>
                     <div class="col-6 md:col-10">
                         <lcms-contributor-account-autocomplete
+                            id="source"
                             formControlName="source">
                         </lcms-contributor-account-autocomplete>
                     </div>
@@ -23,6 +25,7 @@
                     <label for="target" class="col-6 mb-2 md:col-2 md:mb-0">Target</label>
                     <div class="col-6 md:col-10">
                         <lcms-contributor-account-autocomplete
+                            id="target"
                             formControlName="target">
                         </lcms-contributor-account-autocomplete>
                     </div>

@@ -27,12 +27,30 @@
             <p-divider></p-divider>
             <div class="formgrid grid">
                 <div class="field col-4">
+                    <label class="text-gray-500">Nric</label>
+                    <p>
+                        <lcms-clipboard-copy [textToCopy]="contributorAccountRolloverTask.contributor?.nricNo"></lcms-clipboard-copy>
+                    </p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Contributor</label>
+                    <p>{{ contributorAccountRolloverTask.contributor?.name }}</p>
+                </div>
+                <div class="field col-4">
                     <label class="text-gray-500">Category</label>
                     <p>{{ contributorAccountRolloverTask.document.rolloverCategory | contributorAccountRolloverCategoryPipe }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Description</label>
                     <p>{{ contributorAccountRolloverTask.document.description }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Source Account</label>
+                    <p>{{ contributorAccountRolloverTask.document.source?.accountNo }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Target Account</label>
+                    <p>{{ contributorAccountRolloverTask.document.target?.accountNo }}</p>
                 </div>
             </div>
         </div>

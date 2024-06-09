@@ -133,7 +133,7 @@ import {
         },
         {
             path: 'contributor-account-rollovers/workflow',
-            data: {breadcrumb: 'Contributor Journals'},
+            data: {breadcrumb: 'Contributor Account Rollover'},
             component: ContributorAccountRolloverWorkflowPage,
             children: [
                 {
