@@ -433,7 +433,7 @@ lcms-education-withdrawal-draft-page .field.col-4 p {
 
 lcms-education-withdrawal-draft-page .field.col-4 {
     display: flex;
-    flex-direction: column; /* Ensure children are stacked vertically */
+    flex-direction: column;
 }
 
 lcms-education-withdrawal-draft-page .field.col-4 p.flow-state-badge.status-requested {
