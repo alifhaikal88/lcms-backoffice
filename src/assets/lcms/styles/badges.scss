@@ -5,9 +5,10 @@
     border-radius: var(--border-radius);
     padding: .25em .5rem;
     text-transform: uppercase;
-    font-weight: 700;
+    font-weight: 900;
     font-size: 12px;
     letter-spacing: .3px;
+    display: inline-block !important;
 
     &.status-drafted {
         background: var(--green-200);
@@ -15,8 +16,8 @@
     }
 
     &.status-requested {
-        background: var(--green-200);
-        color: var(--green-800);
+        background: var(--blue-800);
+        color: var(white);
     }
 
     &.status-registered {
@@ -135,8 +136,8 @@
         color: var(--green-800);
     }
     &.status-active {
-        background: var(--green-200);
-        color: var(--green-800);
+        background: var(--green-800);
+        color: var(--green-200);
     }
     &.status-inactive {
         background: var(--pink-200);
