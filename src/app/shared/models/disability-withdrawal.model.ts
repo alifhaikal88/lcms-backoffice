@@ -4,6 +4,8 @@ import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 import {DischargeCode} from "@app/shared/models/discharge-code.model";
+import {Contributor} from "@app/shared/models/contributor.model";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 
 export interface DisabilityWithdrawal extends Withdrawal {
     dischargeCode: DischargeCode | null;
@@ -38,6 +40,8 @@ export interface DisabilityWithdrawalRecordSummaryResult {
 export interface DisabilityWithdrawalTaskSummary extends Task {
     document: DisabilityWithdrawal;
     dischargeCode: DischargeCode;
+    contributor: Contributor;
+    account: ContributorAccount;
 }
 
 export interface DisabilityWithdrawalTaskSummaryResult {
@@ -85,6 +89,7 @@ export const initDisabilityWithdrawal: DisabilityWithdrawal = {
 export const initDisabilityWithdrawals: DisabilityWithdrawal[] = [];
 
 export const initDisabilityWithdrawalTaskSummary: DisabilityWithdrawalTaskSummary = {
+    account: undefined, contributor: undefined,
     dischargeCode: undefined,
     uuid: "",
     candidate: "",

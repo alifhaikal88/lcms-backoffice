@@ -4,6 +4,8 @@ import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 import {DischargeCode} from "@app/shared/models/discharge-code.model";
+import {Contributor} from "@app/shared/models/contributor.model";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 
 export interface DeathWithdrawal extends Withdrawal {
     dischargeCode: DischargeCode | null;
@@ -38,6 +40,8 @@ export interface DeathWithdrawalRecordSummaryResult {
 export interface DeathWithdrawalTaskSummary extends Task {
     document: DeathWithdrawal;
     dischargeCode: DischargeCode;
+    contributor: Contributor;
+    account: ContributorAccount;
 }
 
 export interface DeathWithdrawalTaskSummaryResult {
@@ -85,6 +89,7 @@ export const initDeathWithdrawal: DeathWithdrawal = {
 export const initDeathWithdrawals: DeathWithdrawal[] = [];
 
 export const initDeathWithdrawalTaskSummary: DeathWithdrawalTaskSummary = {
+    account: undefined, contributor: undefined,
     dischargeCode: undefined,
     uuid: "",
     candidate: "",

@@ -4,6 +4,8 @@ import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
 import {UniversityCode} from "@app/shared/models/university-code.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
+import {Contributor} from "@app/shared/models/contributor.model";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 
 export interface FiftyWithdrawal extends Withdrawal {
     universityCode: UniversityCode | null;
@@ -37,7 +39,8 @@ export interface FiftyWithdrawalRecordSummaryResult {
 
 export interface FiftyWithdrawalTaskSummary extends Task {
     document: FiftyWithdrawal;
-    universityCode: UniversityCode;
+    contributor: Contributor;
+    account: ContributorAccount;
 }
 
 export interface FiftyWithdrawalTaskSummaryResult {
@@ -85,7 +88,7 @@ export const initFiftyWithdrawal: FiftyWithdrawal = {
 export const initFiftyWithdrawals: FiftyWithdrawal[] = [];
 
 export const initFiftyWithdrawalTaskSummary: FiftyWithdrawalTaskSummary = {
-    universityCode: undefined,
+    account: undefined, contributor: undefined,
     uuid: "",
     candidate: "",
     createdDate: undefined,

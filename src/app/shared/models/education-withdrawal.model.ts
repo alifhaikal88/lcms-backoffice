@@ -4,6 +4,8 @@ import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
 import {UniversityCode} from "@app/shared/models/university-code.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
+import {Contributor} from "@app/shared/models/contributor.model";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 
 export interface EducationWithdrawal extends Withdrawal {
     universityCode: UniversityCode | null;
@@ -38,6 +40,8 @@ export interface EducationWithdrawalRecordSummaryResult {
 export interface EducationWithdrawalTaskSummary extends Task {
     document: EducationWithdrawal;
     universityCode: UniversityCode;
+    contributor: Contributor;
+    account: ContributorAccount;
 }
 
 export interface EducationWithdrawalTaskSummaryResult {
@@ -85,6 +89,8 @@ export const initEducationWithdrawal: EducationWithdrawal = {
 export const initEducationWithdrawals: EducationWithdrawal[] = [];
 
 export const initEducationWithdrawalTaskSummary: EducationWithdrawalTaskSummary = {
+    document: undefined,
+    account: undefined, contributor: undefined,
     universityCode: undefined,
     uuid: "",
     candidate: "",
@@ -96,7 +102,6 @@ export const initEducationWithdrawalTaskSummary: EducationWithdrawalTaskSummary 
     referenceNo: "",
     sourceNo: "",
     description: "",
-    document: initEducationWithdrawal,
     flowData: initFlowData,
     flowState: FlowState.DRAFTED
 };

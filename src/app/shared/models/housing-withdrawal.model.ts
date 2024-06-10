@@ -3,6 +3,8 @@ import {Task} from '@app/shared/models/task.model';
 import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
+import {Contributor} from "@app/shared/models/contributor.model";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 
 export interface HousingWithdrawal extends Withdrawal {
 }
@@ -35,6 +37,8 @@ export interface HousingWithdrawalRecordSummaryResult {
 
 export interface HousingWithdrawalTaskSummary extends Task {
     document: HousingWithdrawal;
+    contributor: Contributor;
+    account: ContributorAccount;
 }
 
 export interface HousingWithdrawalTaskSummaryResult {
@@ -81,6 +85,7 @@ export const initHousingWithdrawal: HousingWithdrawal = {
 export const initHousingWithdrawals: HousingWithdrawal[] = [];
 
 export const initHousingWithdrawalTaskSummary: HousingWithdrawalTaskSummary = {
+    account: undefined, contributor: undefined,
     uuid: "",
     candidate: "",
     createdDate: undefined,

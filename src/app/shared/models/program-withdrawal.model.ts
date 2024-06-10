@@ -4,6 +4,8 @@ import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
 import {Program} from "@app/shared/models/program.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
+import {Contributor} from "@app/shared/models/contributor.model";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 
 export interface ProgramWithdrawal extends Withdrawal {
     program: Program;
@@ -37,7 +39,8 @@ export interface ProgramWithdrawalRecordSummaryResult {
 
 export interface ProgramWithdrawalTaskSummary extends Task {
     document: ProgramWithdrawal;
-    title: string;
+    contributor: Contributor;
+    account: ContributorAccount;
 }
 
 export interface ProgramWithdrawalTaskSummaryResult {
@@ -81,6 +84,7 @@ export const initProgramWithdrawal: ProgramWithdrawal = {
 export const initProgramWithdrawals: ProgramWithdrawal[] = [];
 
 export const initProgramWithdrawalTaskSummary: ProgramWithdrawalTaskSummary = {
+    account: undefined, contributor: undefined,
     uuid: "",
     candidate: "",
     createdDate: undefined,
@@ -91,7 +95,6 @@ export const initProgramWithdrawalTaskSummary: ProgramWithdrawalTaskSummary = {
     referenceNo: "",
     sourceNo: "",
     description: "",
-    title: "",
     document: initProgramWithdrawal,
     flowData: initFlowData,
     flowState: FlowState.DRAFTED

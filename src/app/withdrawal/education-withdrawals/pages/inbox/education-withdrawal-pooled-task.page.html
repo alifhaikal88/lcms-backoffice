@@ -19,8 +19,9 @@
     <ng-template let-columns pTemplate="header">
         <tr>
             <th class="col-1 text-left">Ref No</th>
-            <th class="col-4 text-left">Education</th>
-            <th class="col-4 text-center">Dates</th>
+            <th class="text-left">Contributor</th>
+            <th class="col-2 text-left">Account</th>
+            <th class="col-2 text-center">University</th>
             <th class="col-1 text-center">Status</th>
             <th class="col-2 text-center">Action</th>
         </tr>
@@ -31,14 +32,14 @@
                 {{ rowData?.referenceNo }}
             </td>
             <td class="text-left">
-                {{ rowData?.education?.code }}-{{ rowData?.education?.description }}
+                {{ rowData?.contributor?.name }} - {{ rowData?.contributor?.nricNo }}
+            </td>
+            <td class="text-left">
+                {{ rowData?.account?.accountNo }}
             </td>
             <td class="text-center">
-                {{ rowData?.education?.startDate | date:'yyyy-MM-dd' }}
-                to
-                {{ rowData?.education?.endDate | date:'yyyy-MM-dd' }}
+                {{ rowData?.universityCode?.code}}
             </td>
-
             <td class="text-center">
                 <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">
                     {{ rowData?.flowState | flowStatePipe }}
