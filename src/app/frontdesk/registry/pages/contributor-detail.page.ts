@@ -10,11 +10,11 @@ import {filter} from 'rxjs/operators';
 import {ContextMenu} from 'primeng/contextmenu';
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {ContributorAudit} from "@app/shared/models/contributor-audit.model";
-import {selectContributor, selectContributorAccounts} from "@app/frontdesk/registry/store/registry.selector";
 import {
-    selectContributorAudits,
+    selectContributor,
+    selectContributorAccounts,
     selectContributorServices
-} from "@app/registry/contributors/store/contributor.selector";
+} from "@app/frontdesk/registry/store/registry.selector";
 import {
     findContributorByUuidAction,
     findContributorServicesAction
@@ -24,6 +24,7 @@ import {
     findContributorAuditsAction
 } from "@app/registry/contributors/store/contributor.action";
 import {ContributorService} from "@app/shared/models/contributor-service.model";
+import {selectContributorAudits} from "@app/registry/contributors/store/contributor.selector";
 
 @UntilDestroy()
 @Component({
@@ -68,7 +69,7 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
 
         this.contributor$.pipe(
             untilDestroyed(this),
-            filter(contributor => contributor.uuid != null))
+            filter(contributor => contributor.uuid != ""))
             .subscribe(contributor => {
                 this.contributor = contributor;
                 this.store.dispatch(findContributorServicesAction(contributor));

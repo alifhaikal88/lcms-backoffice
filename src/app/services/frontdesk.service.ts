@@ -45,7 +45,7 @@ export class FrontdeskService {
     }
 
     findContributorServices(contributor: Contributor): Observable<ContributorService[]> {
-        const url = encodeURI(`${this.ENDPOINT_API}/${contributor.uuid}/contributors`);
+        const url = encodeURI(`${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-services`);
         return this.http.get<ContributorService[]>(url);
     }
 
@@ -55,7 +55,7 @@ export class FrontdeskService {
     }
 
     findContributorAccounts(contributor: Contributor): Observable<ContributorAccount[]> {
-        const url = encodeURI(`${this.ENDPOINT_API}/${contributor.uuid}/contributors`);
+        const url = encodeURI(`${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributors`);
         return this.http.get<ContributorAccount[]>(url);
     }
 

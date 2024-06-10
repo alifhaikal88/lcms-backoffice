@@ -18,18 +18,18 @@ export const FIND_CONTRIBUTOR_BY_UUID_ERROR = '[Registry] Find Contributor By Uu
 
 
 // contributor service
-export const FIND_CONTRIBUTOR_SERVICES = '[Registry] Find Paged Contributor Services';
-export const FIND_CONTRIBUTOR_SERVICES_SUCCESS = '[Registry] Find Paged Contributor Services Success';
-export const FIND_CONTRIBUTOR_SERVICES_ERROR = '[Registry] Find Paged Contributor Services Error';
+export const FIND_CONTRIBUTOR_SERVICES = '[Registry] Find  Contributor Services';
+export const FIND_CONTRIBUTOR_SERVICES_SUCCESS = '[Registry] Find Contributor Services Success';
+export const FIND_CONTRIBUTOR_SERVICES_ERROR = '[Registry] Find Contributor Services Error';
 export const FIND_CONTRIBUTOR_SERVICE_BY_UUID = '[Registry] Find Contributor Service By Code';
 export const FIND_CONTRIBUTOR_SERVICE_BY_UUID_SUCCESS = '[Registry] Find Contributor Service By Code Success';
 export const FIND_CONTRIBUTOR_SERVICE_BY_UUID_ERROR = '[Registry] Find Contributor Service By Code Error';
 
 
 // contributor account
-export const FIND_CONTRIBUTOR_ACCOUNTS = '[Registry] Find Paged Contributor Accounts';
-export const FIND_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[Registry] Find Paged Contributor Accounts Success';
-export const FIND_CONTRIBUTOR_ACCOUNTS_ERROR = '[Registry] Find Paged Contributor Accounts Error';
+export const FIND_CONTRIBUTOR_ACCOUNTS = '[Registry] Find Contributor Accounts';
+export const FIND_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[Registry] Find Contributor Accounts Success';
+export const FIND_CONTRIBUTOR_ACCOUNTS_ERROR = '[Registry] Find Contributor Accounts Error';
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID = '[Registry] Find Contributor Account By Code';
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_SUCCESS = '[Registry] Find Contributor Account By Code Success';
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_ERROR = '[Registry] Find Contributor Account By Code Error';
