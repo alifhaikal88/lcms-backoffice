@@ -16,11 +16,17 @@ import {
     initContributionRevisionTracker,
     initContributionRevisionTrackers
 } from "@app/shared/models/contribution-revision-tracker.model";
+import {
+    ContributorService,
+    initContributorService,
+    initContributorServices
+} from "@app/shared/models/contributor-service.model";
 
 export interface RegistryState {
     contributorResult: ContributorResult;
     contributor: Contributor;
-    contributorAccountResult: ContributorAccountResult;
+    contributorServices: ContributorService[];
+    contributorService: ContributorService;
     contributorAccounts: ContributorAccount[];
     contributorAccount: ContributorAccount;
     contributionRevisionTracker: ContributionRevisionTracker;
@@ -30,9 +36,10 @@ export interface RegistryState {
 export const initState: RegistryState = {
     contributorResult: initContributorResult,
     contributor: initContributor,
+    contributorService: initContributorService,
+    contributorServices: initContributorServices,
     contributorAccount: initContributorAccount,
     contributorAccounts: initContributorAccounts,
-    contributorAccountResult: initContributorAccountResult,
     contributionRevisionTracker:initContributionRevisionTracker,
     contributionRevisionTrackers:initContributionRevisionTrackers,
 };

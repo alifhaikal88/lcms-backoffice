@@ -1,14 +1,13 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initState, RegistryState} from "@app/frontdesk/registry/store/registry.state";
 import {
-    findContributorAccountByUuidSuccessAction,
+    findContributorAccountByUuidSuccessAction, findContributorAccountsSuccessAction,
     findContributorByIdSuccessAction,
-    findContributorByUuidSuccessAction,
+    findContributorByUuidSuccessAction, findContributorServiceByUuidSuccessAction, findContributorServicesSuccessAction,
     findPagedContributorsSuccessAction,
     lookupContributionRevisionTrackerByRevisionNoSuccessAction,
     lookupContributionRevisionTrackersByMilitaryIdSuccessAction
 } from "@app/frontdesk/registry/store/registry.action";
-import {findContributorAccountsSuccessAction} from "@app/registry/contributors/store/contributor.action";
 
 
 const reducer = createReducer(
@@ -21,6 +20,12 @@ const reducer = createReducer(
     }),
     on(findContributorByUuidSuccessAction, (state, contributor) => {
         return {...state, contributor: {...contributor}};
+    }),
+    on(findContributorServicesSuccessAction, (state, {services}) => {
+        return {...state, contributorServices: services};
+    }),
+    on(findContributorServiceByUuidSuccessAction, (state, contributorService) => {
+        return {...state, contributorService: contributorService};
     }),
     on(findContributorAccountsSuccessAction, (state, {accounts}) => {
         return {...state, contributorAccounts: accounts};
