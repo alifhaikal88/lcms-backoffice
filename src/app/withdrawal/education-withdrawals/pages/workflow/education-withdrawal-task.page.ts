@@ -45,22 +45,38 @@ export class EducationWithdrawalTaskPage implements OnDestroy, OnChanges {
             }
         } else {
             console.log(this.educationWithdrawalTask?.flowState)
-             if (this.educationWithdrawalTask?.flowState === FlowState.DRAFTED) {
-                 console.log(this.educationWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
+            switch (this.educationWithdrawalTask?.flowState){
+                case FlowState.NEW:
+                    break;
+                case FlowState.DRAFTED:
+                    this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
+                    break;
+                case FlowState.REQUESTED:
+                    this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
+                    break;
+                case FlowState.REGISTERED:
+                    this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
+                    break;
+                case FlowState.VERIFIED:
+                    this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
+                    break;
+                case FlowState.CHECKED:
+                    this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
+                    break;
+                case FlowState.APPROVED:
+                    break;
+                case FlowState.CANCELLED:
+                    break;
+                case FlowState.REJECTED:
+                    break;
+                case FlowState.REMOVED:
+                    break;
+                case FlowState.COMPLETED:
+                    break;
+                case FlowState.QUERIED:
+                    break;
             }
-             if (this.educationWithdrawalTask?.flowState === FlowState.REGISTERED) {
-                 console.log(this.educationWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
-            }
-             if (this.educationWithdrawalTask?.flowState === FlowState.CHECKED) {
-                 console.log(this.educationWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
-            }
-            this.componentRef.instance.educationWithdrawalTask = this.educationWithdrawalTask;
-            // if(!this.educationWithdrawalTask?.document){
-                this.store.dispatch(loadEducationWithdrawalAction(this.educationWithdrawalTask.document));
-            // }
+            this.store.dispatch(loadEducationWithdrawalAction(this.educationWithdrawalTask.document));
         }
     }
 

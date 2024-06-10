@@ -31,7 +31,7 @@
 
             <p-divider></p-divider>
 
-            <div class="formgrid grid" *ngIf="educationWithdrawalTask && educationWithdrawalTask.document as document">
+            <div class="formgrid grid" *ngIf="educationWithdrawalTask && educationWithdrawalTask?.document as document">
                 <div class="field col-4">
                     <label class="text-gray-800">Military No</label>
                     <p>
@@ -110,11 +110,10 @@
                                 <th class="col-2 text-right">Credit</th>
                             </tr>
                         </ng-template>
-                        <ng-template let-rowData
-                                     pTemplate="body">
+                        <ng-template let-rowData pTemplate="body">
                             <tr>
                                 <td class="text-left">
-                                    {{ rowData?.accountCode?.code }} {{ rowData?.accountCode?.description }}
+                                    {{ rowData?.contributionCode?.code }} {{ rowData?.contributionCode?.description }}
                                 </td>
                                 <td class="text-right">
                                     {{ rowData?.debit | number:'1.2-2' }}
@@ -142,31 +141,31 @@
                 <div class="formgrid grid">
                     <div class="field col-12">
                         <label class="text-gray-500">Entitled</label>
-                        <p>{{ educationWithdrawalTask.document.entitledAmount | number:'1.2-2' }} </p>
+                        <p>{{ educationWithdrawalTask?.document.entitledAmount | number:'1.2-2' }} </p>
                     </div>
                     <div class="field col-12">
                         <label class="text-gray-500">Approved</label>
-                        <p>{{ educationWithdrawalTask.document.approvedAmount | number:'1.2-2' }} </p>
+                        <p>{{ educationWithdrawalTask?.document.approvedAmount | number:'1.2-2' }} </p>
                     </div>
                     <div class="field col-12">
                         <label class="text-gray-500">From Contribution</label>
-                        <p>{{ educationWithdrawalTask.document.contributionPortion | number:'1.2-2' }} </p>
+                        <p>{{ educationWithdrawalTask?.document.contributionPortion | number:'1.2-2' }} </p>
                     </div>
                     <div class="field col-12">
                         <label class="text-gray-500">From Dividend</label>
-                        <p>{{ educationWithdrawalTask.document.dividendPortion | number:'1.2-2' }} </p>
+                        <p>{{ educationWithdrawalTask?.document.dividendPortion | number:'1.2-2' }} </p>
                     </div>
                     <div class="field col-12">
                         <label class="text-gray-500">Account No</label>
-                        <p>{{ educationWithdrawalTask.document.account?.accountNo }}</p>
+                        <p>{{ educationWithdrawalTask?.document.account?.accountNo }}</p>
                     </div>
                     <div class="field col-12">
                         <label class="text-gray-500">Account Status</label>
-                        <p>{{ educationWithdrawalTask.document.account?.accountStatus }}</p>
+                        <p>{{ educationWithdrawalTask?.document.account?.accountStatus }}</p>
                     </div>
                     <div class="field col-12">
                         <label class="text-gray-500">Account Type</label>
-                        <p>{{ educationWithdrawalTask.document.account?.accountType }}</p>
+                        <p>{{ educationWithdrawalTask?.document.account?.accountType }}</p>
                     </div>
                 </div>
             </div>
