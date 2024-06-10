@@ -257,8 +257,10 @@ import {ContributorServiceDetailPage} from "@app/registry/contributor-services/p
     ],
     exports: [
         ContributorLookup,
+        ContributorTooltip,
         ContributionCodeAutocomplete,
         DormantCodeAutocomplete,
+        ContributorAccountTooltip,
         ContributorAccountAutocomplete,
         ContributorAccountAllocationSelect,
         ContributorAccountTooltip,

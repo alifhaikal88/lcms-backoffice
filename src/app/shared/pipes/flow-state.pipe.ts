@@ -17,7 +17,7 @@ export class FlowStatePipe implements PipeTransform {
                 return 'Drafted';
             }
             case FlowState[FlowState.REQUESTED] : {
-                return 'Requester';
+                return 'Requested';
             }
             case FlowState[FlowState.REGISTERED] : {
                 return 'Registered';

@@ -43,17 +43,36 @@ export class HajjWithdrawalTaskPage implements OnDestroy, OnChanges {
             }
         } else {
             console.log(this.hajjWithdrawalTask?.flowState)
-             if (this.hajjWithdrawalTask?.flowState === FlowState.DRAFTED) {
-                 console.log(this.hajjWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(HajjWithdrawalDraftPage);
-            }
-             if (this.hajjWithdrawalTask?.flowState === FlowState.REGISTERED) {
-                 console.log(this.hajjWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(HajjWithdrawalDraftPage);
-            }
-             if (this.hajjWithdrawalTask?.flowState === FlowState.CHECKED) {
-                 console.log(this.hajjWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(HajjWithdrawalDraftPage);
+            switch (this.hajjWithdrawalTask?.flowState) {
+                case FlowState.NEW:
+                    break;
+                case FlowState.DRAFTED:
+                    this.componentRef = this.viewContainerRef.createComponent(HajjWithdrawalDraftPage);
+                    break;
+                case FlowState.REQUESTED:
+                    this.componentRef = this.viewContainerRef.createComponent(HajjWithdrawalDraftPage);
+                    break;
+                case FlowState.REGISTERED:
+                    this.componentRef = this.viewContainerRef.createComponent(HajjWithdrawalDraftPage);
+                    break;
+                case FlowState.VERIFIED:
+                    this.componentRef = this.viewContainerRef.createComponent(HajjWithdrawalDraftPage);
+                    break;
+                case FlowState.CHECKED:
+                    this.componentRef = this.viewContainerRef.createComponent(HajjWithdrawalDraftPage);
+                    break;
+                case FlowState.APPROVED:
+                    break;
+                case FlowState.CANCELLED:
+                    break;
+                case FlowState.REJECTED:
+                    break;
+                case FlowState.REMOVED:
+                    break;
+                case FlowState.COMPLETED:
+                    break;
+                case FlowState.QUERIED:
+                    break;
             }
             this.componentRef.instance.hajjWithdrawalTask = this.hajjWithdrawalTask;
             // if(!this.hajjWithdrawalTask?.document){

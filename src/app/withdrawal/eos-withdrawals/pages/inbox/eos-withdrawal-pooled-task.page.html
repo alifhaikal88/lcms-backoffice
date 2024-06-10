@@ -1,4 +1,4 @@
-<p-table #tbl2
+<p-table ¬
          (onLazyLoad)="loadPooledTasks($event)"
          [lazyLoadOnInit]="false"
          [autoLayout]="true"
@@ -26,7 +26,7 @@
         </tr>
     </ng-template>
     <ng-template let-rowData pTemplate="body">
-        <tr [pSelectableRow]="rowData">
+        <tr>
             <td class="text-left">
                 {{ rowData?.referenceNo }}
             </td>

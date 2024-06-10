@@ -1,12 +1,12 @@
-<p-table #tbl2
-         (onLazyLoad)="loadPooledTasks($event)"
-         [lazyLoadOnInit]="false"
-         [autoLayout]="true"
-         [lazy]="true"
-         [paginator]="true"
-         [rows]="30"
-         [totalRecords]="(deathWithdrawalPooledTaskResult$ | async)?.totalSize || 0"
-         [value]="(deathWithdrawalPooledTaskResult$ | async)?.data || []">
+<p-table
+    (onLazyLoad)="loadPooledTasks($event)"
+    [lazyLoadOnInit]="false"
+    [autoLayout]="true"
+    [lazy]="true"
+    [paginator]="true"
+    [rows]="30"
+    [totalRecords]="(deathWithdrawalPooledTaskResult$ | async)?.totalSize || 0"
+    [value]="(deathWithdrawalPooledTaskResult$ | async)?.data || []">
     <ng-template pTemplate="caption">
         <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
             <h5 class="m-0">Open Tasks</h5>
@@ -26,7 +26,7 @@
         </tr>
     </ng-template>
     <ng-template let-rowData pTemplate="body">
-        <tr [pSelectableRow]="rowData">
+        <tr>
             <td class="text-left">
                 {{ rowData?.referenceNo }}
             </td>

@@ -1,26 +1,26 @@
-<p-table #tbl
-         (onLazyLoad)="loadAssignedTasks($event)"
-         [lazyLoadOnInit]="false"
-         [lazy]="true"
-         [paginator]="true"
-         [rows]="30"
-         [totalRecords]="(hajjWithdrawalAssignedTaskResult$ | async)?.totalSize || 0"
-         [value]="(hajjWithdrawalAssignedTaskResult$ | async)?.data || []">
+<p-table
+    (onLazyLoad)="loadAssignedTasks($event)"
+    [lazyLoadOnInit]="false"
+    [lazy]="true"
+    [paginator]="true"
+    [rows]="30"
+    [totalRecords]="(hajjWithdrawalAssignedTaskResult$ | async)?.totalSize || 0"
+    [value]="(hajjWithdrawalAssignedTaskResult$ | async)?.data || []">
     <ng-template pTemplate="caption">
         <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
             <h5 class="m-0">My Tasks</h5>
             <span class="block mt-2 md:mt-0 p-input-icon-left">
 <!--                <i class="pi pi-search"></i>-->
-<!--                <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."-->
-<!--                       class="w-full sm:w-auto"/>-->
+                <!--                <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."-->
+                <!--                       class="w-full sm:w-auto"/>-->
             </span>
         </div>
     </ng-template>
     <ng-template let-columns pTemplate="header">
         <tr>
             <th class="col-2 text-left">Ref No</th>
-            <th class="col-1 text-left">Military No</th>
-            <th class="col-3 text-left">Name</th>
+            <th class="text-left">Contributor</th>
+            <th class="col-2 text-left">Account</th>
             <th class="col-2 text-center">Date</th>
             <th class="col-1 text-center">Status</th>
             <th class="col-2 text-center">Action</th>
@@ -32,10 +32,10 @@
                 {{ rowData?.referenceNo }}
             </td>
             <td class="text-left">
-                {{ rowData?.militaryNo }}
+                {{ rowData?.contributor?.name }} - {{ rowData?.contributor?.nricNo }}
             </td>
             <td class="text-left">
-                {{ rowData?.name }}
+                {{ rowData?.account?.accountNo }}
             </td>
             <td class="text-center">
                 {{ rowData?.verifiedDate | date:'yyyy-MM-dd' }}

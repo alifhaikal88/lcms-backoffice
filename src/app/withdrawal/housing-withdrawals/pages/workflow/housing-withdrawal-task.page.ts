@@ -57,6 +57,10 @@ export class HousingWithdrawalTaskPage implements OnDestroy, OnChanges {
                  console.log(this.housingWithdrawalTask);
                 this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalDraftPage);
             }
+             if (this.housingWithdrawalTask?.flowState === FlowState.VERIFIED) {
+                 console.log(this.housingWithdrawalTask);
+                this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalDraftPage);
+            }
             this.componentRef.instance.housingWithdrawalTask = this.housingWithdrawalTask;
             // if(!this.housingWithdrawalTask?.document){
                 this.store.dispatch(loadHousingWithdrawalAction(this.housingWithdrawalTask.document));

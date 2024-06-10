@@ -1,11 +1,11 @@
-<p-table #tbl
-         (onLazyLoad)="loadAssignedTasks($event)"
-         [lazyLoadOnInit]="false"
-         [lazy]="true"
-         [paginator]="true"
-         [rows]="30"
-         [totalRecords]="(dividendCalculationAssignedTaskResult$ | async)?.totalSize || 0"
-         [value]="(dividendCalculationAssignedTaskResult$ | async)?.data || []">
+<p-table
+    (onLazyLoad)="loadAssignedTasks($event)"
+    [lazyLoadOnInit]="false"
+    [lazy]="true"
+    [paginator]="true"
+    [rows]="30"
+    [totalRecords]="(dividendCalculationAssignedTaskResult$ | async)?.totalSize || 0"
+    [value]="(dividendCalculationAssignedTaskResult$ | async)?.data || []">
     <ng-template pTemplate="caption">
         <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
             <h5 class="m-0">My Tasks</h5>

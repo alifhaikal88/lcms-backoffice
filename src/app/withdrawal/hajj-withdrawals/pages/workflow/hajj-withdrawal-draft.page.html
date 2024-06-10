@@ -25,38 +25,46 @@
                 </div>
             </div>
             <p-divider></p-divider>
-            <div class="formgrid grid">
+            <div class="formgrid grid" *ngIf="hajjWithdrawalTask && hajjWithdrawalTask.document as document">
                 <div class="field col-4">
                     <label class="text-gray-500">Military No</label>
-                    <p>{{ hajjWithdrawalTask.document.militaryNo }}</p>
+                    <p>{{ document.militaryNo }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Name</label>
-                    <p>{{ hajjWithdrawalTask.document.contributor?.name }}</p>
+                    <label class="text-gray-500">Contributor</label>
+                    <p>
+                        <lcms-contributor-tooltip [contributor]="document.contributor"></lcms-contributor-tooltip>
+                    </p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Account</label>
+                    <p>
+                        <lcms-contributor-account-tooltip [account]="document.account"></lcms-contributor-account-tooltip>
+                    </p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Status</label>
-                    <p>{{ hajjWithdrawalTask.document.contributor?.contributorStatus }}</p>
+                    <p>{{ document.contributor?.contributorStatus }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Service</label>
-                    <p>{{ hajjWithdrawalTask.document.contributor?.currentService?.militaryService }}</p>
+                    <p>{{ document.contributor?.currentService?.militaryService }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Source</label>
-                    <p>{{ hajjWithdrawalTask.document.withdrawalSource }}</p>
+                    <p>{{ document.withdrawalSource }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Type</label>
-                    <p>{{ hajjWithdrawalTask.document.withdrawalType }}</p>
+                    <p>{{ document.withdrawalType }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Status</label>
-                    <p>{{ hajjWithdrawalTask.document.withdrawalStatus }}</p>
+                    <p>{{ document.withdrawalStatus }}</p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Hajj Verified Date</label>
-                    <p>{{ hajjWithdrawalTask.document.verifiedDate | date:'yyyy-MM-dd' }}</p>
+                    <p>{{ document.verifiedDate | date:'yyyy-MM-dd' }}</p>
                 </div>
             </div>
             <div class="p-card-footer flex justify-content-end flex-wrap">
@@ -117,14 +125,13 @@
                             </div>
                         </ng-template>
                     </p-table>
-
                 </p-tabPanel>
             </p-tabView>
         </div>
     </div>
     <div class="col-3 flex">
         <div>
-            <div class="p-card flex-column flex-grow-1 flex-shrink-1 flex-auto mt-2 px-3 py-3 lcms-number-card">
+            <div class="p-card flex-column flex-grow-1 flex-shrink-1 flex-auto px-3 py-3 lcms-number-card">
                 <div class="formgrid grid">
                     <div class="field col-12">
                         <label class="text-gray-500">Entitled</label>

@@ -1,19 +1,20 @@
-        <p-table #tbl2
-         (onLazyLoad)="loadPooledTasks($event)"
-         [lazyLoadOnInit]="false"
-         [autoLayout]="true"
-         [lazy]="true"
-         [paginator]="true"
-         [rows]="30"
-         [selectionMode]="'single'"
-         [totalRecords]="(dividendCalculationPooledTaskResult$ | async)?.totalSize || 0"
-         [value]="(dividendCalculationPooledTaskResult$ | async)?.data || []">
+<p-table
+    (onLazyLoad)="loadPooledTasks($event)"
+    [lazyLoadOnInit]="false"
+    [autoLayout]="true"
+    [lazy]="true"
+    [paginator]="true"
+    [rows]="30"
+    [selectionMode]="'single'"
+    [totalRecords]="(dividendCalculationPooledTaskResult$ | async)?.totalSize || 0"
+    [value]="(dividendCalculationPooledTaskResult$ | async)?.data || []">
     <ng-template pTemplate="caption">
         <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
             <h5 class="m-0">Open Tasks</h5>
             <span class="block mt-2 md:mt-0 p-input-icon-left">
                 <i class="pi pi-search"></i>
-                <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."  class="w-full sm:w-auto"/>
+                <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."
+                       class="w-full sm:w-auto"/>
             </span>
         </div>
     </ng-template>
@@ -27,19 +28,19 @@
         </tr>
     </ng-template>
     <ng-template let-rowData pTemplate="body">
-        <tr [pSelectableRow]="rowData">
+        <tr>
             <td class="text-left">
-                {{rowData?.referenceNo}}
+                {{ rowData?.referenceNo }}
             </td>
             <td class="text-center">
-                {{rowData?.year.code}}
+                {{ rowData?.year.code }}
             </td>
             <td class="text-left">
-                {{rowData?.description}}
+                {{ rowData?.description }}
             </td>
             <td class="text-center">
                 <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">
-                    {{rowData?.flowState | flowStatePipe}}
+                    {{ rowData?.flowState | flowStatePipe }}
                 </span>
             </td>
             <td class="text-center">
@@ -60,7 +61,7 @@
     <ng-template pTemplate="summary">
         <div class="p-d-flex p-ai-center p-jc-between">
             In total there are
-            {{ (dividendCalculationPooledTaskResult$|async)?.totalSize || 0}} pooled tasks
+            {{ (dividendCalculationPooledTaskResult$|async)?.totalSize || 0 }} pooled tasks
         </div>
     </ng-template>
 </p-table>
