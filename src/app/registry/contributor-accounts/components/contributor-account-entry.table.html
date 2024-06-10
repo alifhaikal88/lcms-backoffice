@@ -9,12 +9,12 @@
     <ng-template pTemplate="header">
         <tr>
             <th class="col-1 text-left">Period</th>
-            <th class="col-3 text-left">Source No</th>
-            <th class="col-1 text-left">Contribution Code</th>
+            <th class="text-left">Source No</th>
+            <th class="col-2 text-center">Contribution Code</th>
             <th class="col-1 text-center">Allocation</th>
             <th class="col-2 text-center">Posted Date</th>
-            <th class="col-2 text-right">Debit</th>
-            <th class="col-2 text-right">Credit</th>
+            <th class="col-1 text-right">Debit</th>
+            <th class="col-1 text-right">Credit</th>
         </tr>
     </ng-template>
     <ng-template let-rowData pTemplate="body">
@@ -25,7 +25,7 @@
             <td class="text-left">
                 {{ rowData?.sourceNo }}
             </td>
-            <td class="text-left">
+            <td class="text-center">
                 <span pTooltip="{{rowData?.contributionCode?.description}}"tooltipPosition="bottom">
                     {{ rowData?.contributionCode?.code }}
                 </span>
@@ -35,7 +35,7 @@
                     {{ rowData?.accountAllocation | contributorAccountAllocationPipe }}
                 </span>
             </td>
-            <td class="text-right">
+            <td class="text-center">
                 {{ rowData?.postedDate | date:'yyyy-MM-dd hh:mm:ss' }}
             </td>
             <td class="text-right">
@@ -48,7 +48,7 @@
     </ng-template>
     <ng-template pTemplate="summary">
         <tr>
-            <td colspan="4" class="text-right">Total:</td>
+            <td colspan="5" class="text-right">Total:</td>
             <td class="text-right">{{ totalDebit | currency }}</td>
             <td class="text-right">{{ totalCredit | currency }}</td>
         </tr>
