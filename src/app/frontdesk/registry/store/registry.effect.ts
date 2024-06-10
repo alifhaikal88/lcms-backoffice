@@ -14,7 +14,10 @@ import {
     findContributorAccountsSuccessAction,
     findContributorByUuidAction,
     findContributorByUuidErrorAction,
-    findContributorByUuidSuccessAction,
+    findContributorByUuidSuccessAction, findContributorServiceByUuidAction,
+    findContributorServiceByUuidErrorAction, findContributorServiceByUuidSuccessAction,
+    findContributorServicesAction, findContributorServicesErrorAction,
+    findContributorServicesSuccessAction,
     findPagedContributorsAction,
     findPagedContributorsErrorAction,
     findPagedContributorsSuccessAction,
@@ -59,6 +62,30 @@ export class RegistryEffects {
         ));
 
 
+    // contributor service
+    findContributorServices$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributorServicesAction),
+            switchMap(contributor => this.frontdeskService.findContributorServices(contributor)
+                .pipe(
+                    map((services) => findContributorServicesSuccessAction({services: services})),
+                    catchError(error => of(findContributorServicesErrorAction(error)))
+                )
+            )
+        ));
+
+    findContributorService$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributorServiceByUuidAction),
+            switchMap(action => this.frontdeskService.findContributorServiceByUuid(action.uuid)
+                .pipe(
+                    map((result) => findContributorServiceByUuidSuccessAction(result)),
+                    catchError(error => of(findContributorServiceByUuidErrorAction(error))))),
+        ));
+
+
+
+    // contributor account
     findContributorAccounts$ = createEffect(() =>
         this.action$.pipe(
             ofType(findContributorAccountsAction),
@@ -70,7 +97,6 @@ export class RegistryEffects {
             )
         ));
 
-    // contributor account
     findContributorAccount$ = createEffect(() =>
         this.action$.pipe(
             ofType(findContributorAccountByUuidAction),

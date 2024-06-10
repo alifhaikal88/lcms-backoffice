@@ -3,7 +3,7 @@ import {initState, RegistryState} from "@app/frontdesk/registry/store/registry.s
 import {
     findContributorAccountByUuidSuccessAction,
     findContributorByIdSuccessAction,
-    findContributorByUuidSuccessAction,
+    findContributorByUuidSuccessAction, findContributorServiceByUuidSuccessAction, findContributorServicesSuccessAction,
     findPagedContributorsSuccessAction,
     lookupContributionRevisionTrackerByRevisionNoSuccessAction,
     lookupContributionRevisionTrackersByMilitaryIdSuccessAction
@@ -21,6 +21,12 @@ const reducer = createReducer(
     }),
     on(findContributorByUuidSuccessAction, (state, contributor) => {
         return {...state, contributor: {...contributor}};
+    }),
+    on(findContributorServicesSuccessAction, (state, {services}) => {
+        return {...state, contributorServices: services};
+    }),
+    on(findContributorServiceByUuidSuccessAction, (state, contributorService) => {
+        return {...state, contributorService: contributorService};
     }),
     on(findContributorAccountsSuccessAction, (state, {accounts}) => {
         return {...state, contributorAccounts: accounts};

@@ -5,7 +5,8 @@
                 <h5>Contributor</h5>
                 <div>
                     <p-chip label="{{contributor?.contributorStatus}}" styleClass="status-chip-approved mr-2"></p-chip>
-                    <p-chip label="{{contributor?.currentService?.militaryService}}" styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-chip label="{{contributor?.currentService?.militaryService}}"
+                            styleClass="status-chip-approved mr-2"></p-chip>
                     <p-button
                         icon="pi pi-print"
                         styleClass="p-button-rounded p-button-text p-button-md"
@@ -39,15 +40,21 @@
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Force</label>
-                    <span [class]="'contributor-service-badge military-force-' + contributor?.currentService?.militaryForce.toLowerCase()">
-                        {{ contributor?.currentService?.militaryForce}}
+                    <p>
+                    <span
+                        [class]="'contributor-service-badge military-force-' + contributor?.currentService?.militaryForce.toLowerCase()">
+                        {{ contributor?.currentService?.militaryForce | militaryForcePipe }}
                     </span>
+                    </p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Service</label>
-                    <span [class]="'contributor-service-badge military-service-' + contributor?.currentService?.militaryService.toLowerCase()">
-                        {{ contributor?.currentService?.militaryService}}
+                    <p>
+                    <span
+                        [class]="'contributor-service-badge military-service-' + contributor?.currentService?.militaryService.toLowerCase()">
+                        {{ contributor?.currentService?.militaryService | militaryServicePipe }}
                     </span>
+                    </p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Marital</label>
@@ -73,6 +80,86 @@
 
     <div class="col-12">
         <p-tabView>
+            <p-tabPanel header="Servies ({{(contributorService$|async).length}})">
+                <p-table
+                    [value]="(contributorService$|async) || []"
+                    dataKey="id">
+                    <ng-template pTemplate="caption">
+                        <div class="flex align-items-center justify-content-between">
+                            <h5>Accounts</h5>
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th style="width: 3rem"></th>
+                            <th class="col-2 text-left">MilitaryNo</th>
+                            <th class="col-2 text-center">Force</th>
+                            <th class="col-4 text-center">Service</th>
+                            <th class="col-2 text-center">Status</th>
+                            <th class="col-2 text-center">Action</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body" let-expanded="expanded">
+                        <tr>
+                            <td>
+                                <button type="button" pButton pRipple [pRowToggler]="rowData"
+                                        class="p-button-text p-button-rounded p-button-plain"
+                                        [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
+                            </td>
+                            <td class="text-left">
+                                <p><lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy></p>
+                            </td>
+                            <td class="text-center">
+                                <span [class]="'contributor-service-badge military-force-' + rowData?.militaryForce.toLowerCase()">
+                                    {{ rowData?.militaryForce | militaryForcePipe}}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <span [class]="'contributor-service-badge military-service-' + rowData?.militaryService.toLowerCase()">
+                                    {{ rowData?.militaryService | militaryServicePipe}}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <span [class]="'contributor-service-badge status-' + rowData?.serviceStatus.toLowerCase()">
+                                    {{ rowData?.serviceStatus}}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <p-button pRipple
+                                          class="ml-1"
+                                          [pTooltip]="'View'"
+                                          [icon]="'pi pi-eye'">
+                                </p-button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="rowexpansion" let-rowData>
+                        <tr>
+                            <td colspan="5">
+                                <div class="formgrid grid">
+                                    <div class="field col-6">
+                                        <label class="text-gray-500">Start</label>
+                                        <p>{{ rowData?.startDate }}</p>
+                                    </div>
+                                    <div class="field col-6">
+                                        <label class="text-gray-500">End</label>
+                                        <p>{{ rowData?.endDate }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+
+            </p-tabPanel>
+
             <p-tabPanel header="Accounts ({{(contributorAccounts$|async).length}})">
                 <p-table
                     [value]="(contributorAccounts$|async) || []"
@@ -106,12 +193,21 @@
                             </td>
                             <td class="text-center">
                                 <span [class]="'contributor-account-badge type-' + rowData?.accountType.toLowerCase()">
-                                    {{ rowData?.accountType}}
+                                    {{ rowData?.accountType | contributorAccountTypePipe }}
                                 </span>
                             </td>
                             <td class="text-center">
+                                {{ rowData?.startDate | date:'yyyy-mm-dd' }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.dormantDate | date:'yyyy-mm-dd' }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.endDate | date:'yyyy-mm-dd' }}
+                            </td>
+                            <td class="text-center">
                            <span [class]="'contributor-account-badge status-' + rowData?.accountStatus.toLowerCase()">
-                                {{ rowData?.accountStatus | contributorAccountStatusPipe}}
+                                {{ rowData?.accountStatus | contributorAccountStatusPipe }}
                             </span>
                             </td>
                             <td class="text-center">

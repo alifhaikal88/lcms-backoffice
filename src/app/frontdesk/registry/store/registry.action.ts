@@ -3,6 +3,7 @@ import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ContributorAccount} from '@app/shared/models/contributor-account.model';
 import {Contributor, ContributorResult} from "@app/shared/models/contributor.model";
 import {ContributionRevisionTracker} from "@app/shared/models/contribution-revision-tracker.model";
+import {ContributorService} from "@app/shared/models/contributor-service.model";
 
 // contributor
 export const FIND_PAGED_CONTRIBUTORS = '[Registry] Find Paged Contributors';
@@ -14,6 +15,15 @@ export const FIND_CONTRIBUTOR_BY_ID_ERROR = '[Registry] Find Contributor By Id E
 export const FIND_CONTRIBUTOR_BY_UUID = '[Registry] Find Contributor By Uuid ';
 export const FIND_CONTRIBUTOR_BY_UUID_SUCCESS = '[Registry] Find Contributor By Uuid Success';
 export const FIND_CONTRIBUTOR_BY_UUID_ERROR = '[Registry] Find Contributor By Uuid Error';
+
+
+// contributor service
+export const FIND_CONTRIBUTOR_SERVICES = '[Registry] Find Paged Contributor Services';
+export const FIND_CONTRIBUTOR_SERVICES_SUCCESS = '[Registry] Find Paged Contributor Services Success';
+export const FIND_CONTRIBUTOR_SERVICES_ERROR = '[Registry] Find Paged Contributor Services Error';
+export const FIND_CONTRIBUTOR_SERVICE_BY_UUID = '[Registry] Find Contributor Service By Code';
+export const FIND_CONTRIBUTOR_SERVICE_BY_UUID_SUCCESS = '[Registry] Find Contributor Service By Code Success';
+export const FIND_CONTRIBUTOR_SERVICE_BY_UUID_ERROR = '[Registry] Find Contributor Service By Code Error';
 
 
 // contributor account
@@ -71,6 +81,34 @@ export const findContributorByUuidSuccessAction = createAction(
 export const findContributorByUuidErrorAction = createAction(
     FIND_CONTRIBUTOR_BY_UUID_ERROR,
     props<ApplicationError>());
+
+
+// contributor service
+
+export const findContributorServicesAction = createAction(
+    FIND_CONTRIBUTOR_SERVICES,
+    props<Contributor>());
+
+export const findContributorServicesSuccessAction = createAction(
+    FIND_CONTRIBUTOR_SERVICES_SUCCESS,
+    props<{ services: ContributorService[] }>());
+
+export const findContributorServicesErrorAction = createAction(
+    FIND_CONTRIBUTOR_SERVICES_ERROR,
+    props<ApplicationError>());
+
+export const findContributorServiceByUuidAction = createAction(
+    FIND_CONTRIBUTOR_SERVICE_BY_UUID,
+    props<{ uuid: string }>());
+
+export const findContributorServiceByUuidSuccessAction = createAction(
+    FIND_CONTRIBUTOR_SERVICE_BY_UUID_SUCCESS,
+    props<ContributorService>());
+
+export const findContributorServiceByUuidErrorAction = createAction(
+    FIND_CONTRIBUTOR_SERVICE_BY_UUID_ERROR,
+    props<ApplicationError>());
+
 
 
 // contributor account

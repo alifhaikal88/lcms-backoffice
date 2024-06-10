@@ -11,12 +11,19 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {ContributorAudit} from "@app/shared/models/contributor-audit.model";
 import {selectContributor, selectContributorAccounts} from "@app/frontdesk/registry/store/registry.selector";
-import {selectContributorAudits} from "@app/registry/contributors/store/contributor.selector";
-import {findContributorByUuidAction} from "@app/frontdesk/registry/store/registry.action";
+import {
+    selectContributorAudits,
+    selectContributorServices
+} from "@app/registry/contributors/store/contributor.selector";
+import {
+    findContributorByUuidAction,
+    findContributorServicesAction
+} from "@app/frontdesk/registry/store/registry.action";
 import {
     findContributorAccountsAction,
     findContributorAuditsAction
 } from "@app/registry/contributors/store/contributor.action";
+import {ContributorService} from "@app/shared/models/contributor-service.model";
 
 @UntilDestroy()
 @Component({
@@ -26,6 +33,7 @@ import {
 export class ContributorDetailPage implements OnInit, OnDestroy {
     contributor$: Observable<Contributor>;
     contributor!: Contributor;
+    contributorService$: Observable<ContributorService[]>;
     contributorAccounts$: Observable<ContributorAccount[]>;
     contributorAudits$: Observable<ContributorAudit[]>;
     editorForm: FormGroup;
@@ -39,6 +47,7 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
         private fb: FormBuilder,
         private confirmationService: ConfirmationService) {
         this.contributor$ = this.store.pipe(select(selectContributor));
+        this.contributorService$ = this.store.pipe(select(selectContributorServices));
         this.contributorAccounts$ = this.store.pipe(select(selectContributorAccounts));
         this.contributorAudits$ = this.store.pipe(select(selectContributorAudits));
         this.editorForm = this.fb.group({
@@ -62,6 +71,7 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
             filter(contributor => contributor.uuid != null))
             .subscribe(contributor => {
                 this.contributor = contributor;
+                this.store.dispatch(findContributorServicesAction(contributor));
                 this.store.dispatch(findContributorAccountsAction(contributor));
                 this.store.dispatch(findContributorAuditsAction(contributor));
 

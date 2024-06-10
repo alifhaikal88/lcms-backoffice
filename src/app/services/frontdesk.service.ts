@@ -20,6 +20,7 @@ import {WithdrawalEligibilityResult} from "@app/shared/models/withdrawal-eligibi
 import {ProgramWithdrawalEligibilityChecker} from "@app/shared/models/program-withdrawal-eligibility-checker.model";
 import {WithdrawalTracker} from "@app/shared/models/withdrawal-tracker.model";
 import {ContributionRevisionTracker} from "@app/shared/models/contribution-revision-tracker.model";
+import {ContributorService} from "@app/shared/models/contributor-service.model";
 
 @Injectable()
 export class FrontdeskService {
@@ -41,6 +42,16 @@ export class FrontdeskService {
     findContributorByUuid(uuid: string): Observable<Contributor> {
         const url = `${this.ENDPOINT_API}/contributors/${uuid}`;
         return this.http.get<Contributor>(url);
+    }
+
+    findContributorServices(contributor: Contributor): Observable<ContributorService[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/${contributor.uuid}/contributors`);
+        return this.http.get<ContributorService[]>(url);
+    }
+
+    findContributorServiceByUuid(uuid: string): Observable<ContributorService> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-services/${uuid}`);
+        return this.http.get<ContributorService>(url);
     }
 
     findContributorAccounts(contributor: Contributor): Observable<ContributorAccount[]> {
