@@ -27,7 +27,7 @@ export class ContributorAccountRolloverTaskStarterPage implements OnInit {
             contributor: [null, Validators.required],
             source: [null, Validators.required],
             target: [null, Validators.required],
-            rolloverCategory: [ContributorAccountRolloverCategory.CLOSING_ACCOUNT, Validators.required],
+            rolloverCategory: [ContributorAccountRolloverCategory.EXTERNAL, Validators.required],
         });
 
     }

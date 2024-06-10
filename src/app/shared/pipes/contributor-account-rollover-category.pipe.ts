@@ -10,11 +10,11 @@ export class ContributorAccountRolloverCategoryPipe implements PipeTransform {
         }
 
         switch (ContributorAccountRolloverCategory[value.toString() as keyof typeof ContributorAccountRolloverCategory]) {
-            case ContributorAccountRolloverCategory[ContributorAccountRolloverCategory.DORMANT_ACCOUNT] : {
-                return 'Dormant';
+            case ContributorAccountRolloverCategory[ContributorAccountRolloverCategory.INTERNAL] : {
+                return 'Internal';
             }
-            case ContributorAccountRolloverCategory[ContributorAccountRolloverCategory.CLOSING_ACCOUNT] : {
-                return 'Closing';
+            case ContributorAccountRolloverCategory[ContributorAccountRolloverCategory.EXTERNAL] : {
+                return 'External';
             }
             default: {
 

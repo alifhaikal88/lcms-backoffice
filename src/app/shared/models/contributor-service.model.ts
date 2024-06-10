@@ -4,6 +4,7 @@ import {MilitaryService} from "@app/shared/models/military-service.enum";
 import {MilitaryForce} from "@app/shared/models/military-force.enum";
 import {DischargeCode} from "@app/shared/models/discharge-code.model";
 import {ContributorServiceStatus} from "@app/shared/models/contributor-service-status.enum";
+import {RankCode} from "@app/shared/models/rank-code.model";
 
 export interface ContributorService extends MetaObject {
     uuid: string;
@@ -15,6 +16,7 @@ export interface ContributorService extends MetaObject {
     endDate: Date | null;
     affinLoan: boolean;
     governmentDebt: boolean;
+    rankCode: RankCode;
     serviceStatus: ContributorServiceStatus;
     contributor: Contributor | null;
 }
@@ -28,6 +30,7 @@ export interface ContributorServiceResult {
 export const initContributorServices: ContributorService[] = [];
 
 export const initContributorService: ContributorService = {
+    rankCode: undefined,
     serviceStatus: undefined,
     affinLoan: false,
     contributor: undefined,
