@@ -57,6 +57,8 @@ import {
     ContributorAccountDormantListPage
 } from "@app/registry/contributor-accounts/pages/contributor-account-dormant-list.page";
 import {DormantCodeListPage} from "@app/registry/dormant-codes/pages/dormant-code-list.page";
+import {ContributorServiceListPage} from "@app/registry/contributor-services/pages/contributor-service-list.page";
+import {ContributorServiceDetailPage} from "@app/registry/contributor-services/pages/contributor-service-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -94,6 +96,16 @@ import {DormantCodeListPage} from "@app/registry/dormant-codes/pages/dormant-cod
                 path: 'contributors/:uuid',
                 data: {breadcrumb: 'Contributor Detail'},
                 component: ContributorDetailPage
+            },
+            {
+                path: 'contributor-services',
+                data: {breadcrumb: 'Contributor Services List'},
+                component: ContributorServiceListPage
+            },
+            {
+                path: 'contributor-services/:uuid',
+                data: {breadcrumb: 'Contributor Service Detail'},
+                component: ContributorServiceDetailPage
             },
             {
                 path: 'contributor-accounts',

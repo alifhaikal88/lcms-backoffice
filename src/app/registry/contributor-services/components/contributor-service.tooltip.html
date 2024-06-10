@@ -1,0 +1,16 @@
+<div class="hover-container" (mouseenter)="showCard = true" (mouseleave)="showCard = false">
+    <span class="text-container">{{ service.militaryNo }}</span>
+    <i class="pi pi-info-circle" style="cursor: pointer;"></i>
+    <div *ngIf="showCard" class="info-card">
+        <p-card styleClass="ui-card-shadow" [style]="{'width':'300px'}">
+            <ul>
+                <li>Account No: {{ service.militaryNo }}</li>
+                <li>Account Type: {{ service.militaryForce | militaryForcePipe }}</li>
+                `
+                <li>Account Type: {{ service.militaryService | militaryServicePipe }}</li>
+                `
+                <li>Account Status: {{ service.serviceStatus }}</li>
+            </ul>
+        </p-card>
+    </div>
+</div>

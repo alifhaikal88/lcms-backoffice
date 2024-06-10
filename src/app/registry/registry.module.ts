@@ -146,6 +146,16 @@ import {
     ContributorAccountTooltip
 } from "@app/registry/contributor-accounts/components/contributor-account.tooltip";
 import {ContributorTooltip} from "@app/registry/contributors/components/contributor.tooltip";
+import {ContributorServiceEffects} from "@app/registry/contributor-services/store/contributor-service.effect";
+import {
+    ContributorServiceAutocomplete
+} from "@app/registry/contributor-services/components/contributor-service.autocomplete";
+import {ContributorServiceTooltip} from "@app/registry/contributor-services/components/contributor-service.tooltip";
+import {
+    ContributorStatusStatusSelect
+} from "@app/registry/contributor-services/components/contributor-service-status.select";
+import {ContributorServiceListPage} from "@app/registry/contributor-services/pages/contributor-service-list.page";
+import {ContributorServiceDetailPage} from "@app/registry/contributor-services/pages/contributor-service-detail.page";
 
 @NgModule({
     imports: [
@@ -160,6 +170,7 @@ import {ContributorTooltip} from "@app/registry/contributors/components/contribu
             DormantCodeEffects,
             ContributionCodeEffects,
             ContributorEffects,
+            ContributorServiceEffects,
             ContributorAccountEffects,
             ContributorRevisionEffects,
             ContributionRevisionEffects,
@@ -195,6 +206,13 @@ import {ContributorTooltip} from "@app/registry/contributors/components/contribu
         ContributorDetailPage,
         ContributorAccountPredormantListPage,
         ContributorAccountDormantListPage,
+
+        // contributor service
+        ContributorServiceAutocomplete,
+        ContributorServiceTooltip,
+        ContributorStatusStatusSelect,
+        ContributorServiceListPage,
+        ContributorServiceDetailPage,
         // contributor account
         ContributorAccountTooltip,
         ContributorAccountAllocationSelect,

@@ -134,6 +134,7 @@ import {ContributorAccountRolloverCategory} from "@app/shared/models/contributor
 import {ContributorAccountRolloverCategoryPipe} from "@app/shared/pipes/contributor-account-rollover-category.pipe";
 import {FlowStateBadge} from "@app/shared/components/flow-state.badge";
 import {FlowStateToActionPipe} from "@app/shared/pipes/flow-state-to-action.pipe";
+import {ContributorServiceStatusPipe} from "@app/shared/pipes/contributor-service-status.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -248,6 +249,7 @@ const CUSTOM_PIPES: Pipe[] = [
     ContributorStatusPipe,
     MilitaryForcePipe,
     MilitaryServicePipe,
+    ContributorServiceStatusPipe,
     ContributorAccountRolloverCategoryPipe,
     ContributorAccountStatusPipe,
     ContributorAccountTypePipe,

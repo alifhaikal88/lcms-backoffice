@@ -19,6 +19,8 @@ import {contributorRevisionReducer} from "@app/registry/contributor-revisions/st
 import {contributionRevisionReducer} from "@app/registry/contribution-revisions/store/contribution-revision.reducer";
 import {DormantCodeState} from "@app/registry/dormant-codes/store/dormant-code.state";
 import {dormantCodeReducer} from "@app/registry/dormant-codes/store/dormant-code.reducer";
+import {ContributorServiceState} from "@app/registry/contributor-services/store/contributor-service.state";
+import {contributorServiceReducer} from "@app/registry/contributor-services/store/contributor-service.reducer";
 
 export const FEATURE_NAME = 'registry';
 export const selectRegistryModuleState = createFeatureSelector<RegistryModuleState>(
@@ -32,6 +34,7 @@ export interface RegistryModuleState {
     dormantCodeState: DormantCodeState;
     contributionCodeState: ContributionCodeState;
     contributorState: ContributorState;
+    contributorServiceState: ContributorServiceState;
     contributorAccountState: ContributorAccountState;
     contributorRevisionState: ContributorRevisionState;
     contributionRevisionState: ContributionRevisionState;
@@ -44,6 +47,7 @@ export const reducers: ActionReducerMap<RegistryModuleState> = {
     dormantCodeState: dormantCodeReducer,
     contributionCodeState: contributionCodeReducer,
     contributorState: contributorReducer,
+    contributorServiceState: contributorServiceReducer,
     contributorAccountState: contributorAccountReducer,
     contributorRevisionState: contributorRevisionReducer,
     contributionRevisionState: contributionRevisionReducer,
