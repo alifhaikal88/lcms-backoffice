@@ -6,7 +6,6 @@ import {DashboardService} from "@app/services/dashboard.service";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {DashboardWithdrawal} from "@app/shared/models/dashboard-withdrawal.model";
 import {TaskMetric} from "@app/shared/models/task-metric.model";
-import {WithdrawalType} from "@app/shared/models/withdrawal-type.enum";
 
 @UntilDestroy()
 @Component({
