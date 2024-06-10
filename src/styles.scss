@@ -38,7 +38,6 @@ body {
 }
 
 .layout-content {
-    padding-left: 3rem;
     padding-right: 1rem;
     padding-top: 5rem;
     flex: 1 1 auto;
@@ -78,7 +77,7 @@ lcms-dashboard-view-page h3 {
 
 .card .text-xl {
     font-family: 'Inter', sans-serif;
-    font-size: 1rem !important;
+    font-size: 1.25rem !important;
     text-transform: uppercase;
 }
 
@@ -115,6 +114,19 @@ h2 {
 
 .p-datatable .p-datatable-thead > tr > th {
     font-size: 1rem;
+}
+
+lcms-dashboard-view-page h3 {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    font-weight: 500;
+    font-size: 2rem !important;
+}
+
+.dashboard-view-header {
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.25rem !important;
 }
 
 /* Font End */
@@ -264,7 +276,7 @@ h2 {
 
 .p-card H4 {
     font-family: 'Inter', sans-serif;
-    font-size: 1.25rem !important;
+    font-size: 1.5rem !important;
 }
 
 .p-card .p-datatable .p-datatable-thead {
@@ -370,6 +382,37 @@ p-toolbar h5 {
 }
 
 /* Action Button End */
+
+
+lcms-education-withdrawal-draft-page label {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    font-weight: 900 !important;
+    font-size: 1rem !important;
+}
+
+lcms-education-withdrawal-draft-page p {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.3rem !important;
+}
+
+lcms-education-withdrawal-draft-page .formgrid.grid {
+    margin-top: 2rem !important;
+}
+
+lcms-education-withdrawal-draft-page .p-divider.p-divider-horizontal {
+    margin: 2rem 0 !important;
+}
+
+lcms-education-withdrawal-draft-page .field {
+    margin-bottom: 2rem!important;
+}
+
+lcms-education-withdrawal-draft-page .field:last-child {
+    margin-bottom: 0 !important;
+}
+
+
 
 
 
