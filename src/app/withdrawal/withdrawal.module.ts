@@ -519,6 +519,9 @@ import {
 import {WithdrawalLandingPage} from "@app/withdrawal/withdrawals/pages/withdrawal-landing.page";
 import {RegistryModule} from "@app/registry/registry.module";
 import {HajjWithdrawalRequestPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-request.page";
+import {
+    HajjWithdrawalRegisterPage
+} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-register.page";
 
 @NgModule({
     imports: [
@@ -624,6 +627,7 @@ import {HajjWithdrawalRequestPage} from "@app/withdrawal/hajj-withdrawals/pages/
         HajjWithdrawalTaskStarterPage,
         HajjWithdrawalDraftPage,
         HajjWithdrawalRequestPage,
+        HajjWithdrawalRegisterPage,
         HajjWithdrawalTaskDetailPage,
         HajjWithdrawalWorkflowPage,
         HajjWithdrawalEditorDialog,
