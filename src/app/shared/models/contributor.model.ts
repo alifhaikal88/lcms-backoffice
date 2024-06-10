@@ -10,7 +10,7 @@ import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 export interface Contributor extends MetaObject {
     uuid: string | null;
     name: string;
-    militaryId: string;
+    militaryNo: string;
     nricNo: string;
     officialPhone: string;
     officialMobile: string;
@@ -48,7 +48,7 @@ export const initContributor: Contributor = {
     registeredDate: undefined,
     birthDate: undefined,
     marital: undefined,
-    militaryId: "",
+    militaryNo: "",
     name: "",
     nricNo: "",
     officialAddress1: "",

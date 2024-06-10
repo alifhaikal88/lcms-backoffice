@@ -106,7 +106,7 @@ export class RegistryEffects {
     lookupContributionRevisionByMilitaryId$ = createEffect(() =>
         this.action$.pipe(
             ofType(lookupContributionRevisionTrackersByMilitaryIdAction),
-            switchMap(action => this.frontdeskService.lookupContributionRevisionTrackersByMilitaryId(action.militaryId)
+            switchMap(action => this.frontdeskService.lookupContributionRevisionTrackersByMilitaryId(action.militaryNo)
                 .pipe(
                     map(result => lookupContributionRevisionTrackersByMilitaryIdSuccessAction({trackers: result})),
                     catchError(err => of(

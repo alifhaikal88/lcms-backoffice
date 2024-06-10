@@ -9,7 +9,7 @@ import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {DormantCode} from "@app/shared/models/dormant-code.model";
 
 export interface ContributorRevision extends FlowObject {
-    militaryId: string;
+    militaryNo: string;
     revisionType: ContributorRevisionType;
     dormantCode: DormantCode;
     contributor: Contributor | null;
@@ -46,7 +46,7 @@ export interface ContributorRevisionTaskSummary extends Task {
     document: ContributorRevision;
     description: string;
     revisionType: ContributorRevisionType;
-    militaryId: string;
+    militaryNo: string;
 }
 
 export interface ContributorRevisionTaskSummaryResult {
@@ -68,7 +68,7 @@ export const initContributorRevisionRecordResult: ContributorRevisionRecordSumma
 
 export const initContributorRevision: ContributorRevision = {
     account: undefined, dormantCode: undefined,
-    militaryId: "", contributor: undefined, revisionType: undefined,
+    militaryNo: "", contributor: undefined, revisionType: undefined,
     uuid: "",
     cancelComment: "",
     createdDate: undefined,
@@ -90,7 +90,7 @@ export const initContributorRevisions: ContributorRevision[] = [];
 
 export const initContributorRevisionTaskSummary: ContributorRevisionTaskSummary = {
     revisionType: undefined,
-    militaryId: "",
+    militaryNo: "",
     uuid: "",
     cancelComment: "",
     candidate: "",

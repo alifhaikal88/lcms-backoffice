@@ -45,9 +45,9 @@ export const LOOKUP_WITHDRAWAL_TRACKER_BY_WITHDRAWAL_NO = '[Withdrawal]Lookup Wi
 export const LOOKUP_WITHDRAWAL_TRACKER_BY_WITHDRAWAL_NO_SUCCESS = '[Withdrawal]Lookup Withdrawal Tracker Success';
 export const LOOKUP_WITHDRAWAL_TRACKER_BY_WITHDRAWAL_NO_ERROR = '[Withdrawal]Lookup Withdrawal Tracker Error';
 
-export const LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_ID = '[Withdrawal]Lookup Withdrawal Trackers bY military id';
-export const LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_ID_SUCCESS = '[Withdrawal]Lookup Withdrawal Trackers bY military idSuccess';
-export const LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_ID_ERROR = '[Withdrawal]Lookup Withdrawal Trackers  bY military idError';
+export const LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_NO = '[Withdrawal]Lookup Withdrawal Trackers bY military no';
+export const LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_NO_SUCCESS = '[Withdrawal]Lookup Withdrawal Trackers bY military idSuccess';
+export const LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_NO_ERROR = '[Withdrawal]Lookup Withdrawal Trackers  bY military idError';
 
 
 // program
@@ -253,16 +253,16 @@ export const lookupWithdrawalTrackerByWithdrawalNoErrorAction = createAction(
     props<ApplicationError>());
 
 export const lookupWithdrawalTrackersByMilitaryIdAction = createAction(
-    LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_ID,
-    props<{ militaryId: string }>());
+    LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_NO,
+    props<{ militaryNo: string }>());
 
 
 export const lookupWithdrawalTrackersByMilitaryIdSuccessAction = createAction(
-    LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_ID_SUCCESS,
+    LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_NO_SUCCESS,
     props<{ trackers: WithdrawalTracker[] }>());
 
 export const lookupWithdrawalTrackersByMilitaryIdErrorAction = createAction(
-    LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_ID_ERROR,
+    LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_NO_ERROR,
     props<ApplicationError>());
 
 

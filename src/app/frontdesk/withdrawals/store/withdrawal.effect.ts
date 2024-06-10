@@ -77,7 +77,7 @@ export class WithdrawalEffects {
     lookupWithdrawalByMilitaryId$ = createEffect(() =>
         this.action$.pipe(
             ofType(lookupWithdrawalTrackersByMilitaryIdAction),
-            switchMap(action => this.frontdeskService.lookupWithdrawalTrackersByMilitaryId(action.militaryId)
+            switchMap(action => this.frontdeskService.lookupWithdrawalTrackersByMilitaryId(action.militaryNo)
                 .pipe(
                     map(result => lookupWithdrawalTrackersByMilitaryIdSuccessAction({trackers:result})),
                     catchError(err => of(

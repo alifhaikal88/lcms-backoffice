@@ -61,11 +61,11 @@
             <div class="steps-content px-3 py-3">
                 <form [formGroup]="withdrawalsForm">
                     <div class="field grid">
-                        <label for="militaryId" class="col-6 mb-2 md:col-2 md:mb-0">Military Id</label>
+                        <label for="militaryNo" class="col-6 mb-2 md:col-2 md:mb-0">Military No</label>
                         <div class="col-6 md:col-10">
                             <input autofocus
-                                   formControlName="militaryId"
-                                   id="militaryId" pInputText
+                                   formControlName="militaryNo"
+                                   id="militaryNo" pInputText
                                    type="text"/>
                         </div>
                     </div>
@@ -94,7 +94,7 @@
                             <tr>
                                 <th class="col-2 text-left">Withdrawal No</th>
                                 <th class="col-2 text-center">Type</th>
-                                <th class="col-2 text-left">Military Id</th>
+                                <th class="col-2 text-left">Military No</th>
                                 <th class="col-4 text-left">Name</th>
                                 <th class="col-2 text-center">Status</th>
                             </tr>
@@ -110,7 +110,7 @@
                                     </span>
                                 </td>
                                 <td class="text-left">
-                                    <lcms-clipboard-copy [textToCopy]="rowData?.account?.militaryId"></lcms-clipboard-copy>
+                                    <lcms-clipboard-copy [textToCopy]="rowData?.account?.militaryNo"></lcms-clipboard-copy>
                                 </td>
                                 <td class="text-left">
                                     {{ rowData?.account?.contributor?.name }}

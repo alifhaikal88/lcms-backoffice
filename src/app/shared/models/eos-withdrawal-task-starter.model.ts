@@ -1,9 +1,9 @@
 export interface EosWithdrawalTaskStarter {
-    militaryId: string;
+    militaryNo: string;
 }
 
 
 export const initEosWithdrawalDrafter: EosWithdrawalTaskStarter = {
-    militaryId: ""
+    militaryNo: ""
 };
 

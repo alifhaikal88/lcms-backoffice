@@ -18,7 +18,7 @@
     <ng-template let-columns pTemplate="header">
         <tr>
             <th class="col-1 text-left">Ref No</th>
-            <th class="col-1 text-center">MilitaryId</th>
+            <th class="col-1 text-center">MilitaryNo</th>
             <th class="col-1 text-center">Type</th>
             <th class="col-6 text-left">Description</th>
             <th class="col-1 text-center">Status</th>
@@ -31,7 +31,7 @@
                 {{rowData?.referenceNo}}
             </td>
             <td class="text-left">
-                {{rowData?.militaryId}}
+                {{rowData?.militaryNo}}
             </td>
             <td class="text-left">
                 {{rowData?.revisionTypee | contributorRevisionTypePipe}}

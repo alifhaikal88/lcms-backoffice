@@ -38,7 +38,7 @@ export class WithdrawalTrackerPage implements OnInit, OnDestroy {
             withdrawalNo: [null, Validators.required],
         });
         this.withdrawalsForm = this.fb.group({
-            militaryId: [null, Validators.required],
+            militaryNo: [null, Validators.required],
         });
 
         this.withdrawalTracker$.pipe(
@@ -68,7 +68,7 @@ export class WithdrawalTrackerPage implements OnInit, OnDestroy {
 
     searchWithdrawals() {
         if (this.withdrawalsForm.valid) {
-            this.store.dispatch(lookupWithdrawalTrackersByMilitaryIdAction({militaryId: this.withdrawalsForm.controls['militaryId'].value}));
+            this.store.dispatch(lookupWithdrawalTrackersByMilitaryIdAction({militaryNo: this.withdrawalsForm.controls['militaryNo'].value}));
         }
     }
 

@@ -31,7 +31,7 @@ export class ProgramWithdrawalStepPage implements OnInit, OnDestroy {
         private fb: FormBuilder,
         private confirmationService: ConfirmationService) {
         this.eligibilityForm = this.fb.group({
-            militaryId: [null, Validators.required],
+            militaryNo: [null, Validators.required],
             withdrawalSource: [WithdrawalSource.WALK_IN, Validators.required],
             program: [null, Validators.required],
         });

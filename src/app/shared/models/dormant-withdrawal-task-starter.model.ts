@@ -1,9 +1,9 @@
 export interface DormantWithdrawalTaskStarter {
-    militaryId: string;
+    militaryNo: string;
 }
 
 
 export const initDormantWithdrawalDrafter: DormantWithdrawalTaskStarter = {
-    militaryId: ""
+    militaryNo: ""
 };
 

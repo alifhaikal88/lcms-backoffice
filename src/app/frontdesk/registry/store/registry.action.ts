@@ -29,9 +29,9 @@ export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_REVISION_NO = '[Registry]Lo
 export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_REVISION_NO_SUCCESS = '[Registry]Lookup ContributionRevision Tracker Success';
 export const LOOKUP_CONTRIBUTION_REVISION_TRACKER_BY_REVISION_NO_ERROR = '[Registry]Lookup ContributionRevision Tracker Error';
 
-export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID = '[Registry]Lookup ContributionRevision Trackers bY military id';
-export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID_SUCCESS = '[Registry]Lookup ContributionRevision Trackers bY military idSuccess';
-export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID_ERROR = '[Registry]Lookup ContributionRevision Trackers  bY military idError';
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_NO = '[Registry]Lookup ContributionRevision Trackers bY military no';
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_NO_SUCCESS = '[Registry]Lookup ContributionRevision Trackers bY military idSuccess';
+export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_NO_ERROR = '[Registry]Lookup ContributionRevision Trackers  bY military idError';
 
 
 // contributor
@@ -116,15 +116,15 @@ export const lookupContributionRevisionTrackerByRevisionNoErrorAction = createAc
     props<ApplicationError>());
 
 export const lookupContributionRevisionTrackersByMilitaryIdAction = createAction(
-    LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID,
-    props<{ militaryId: string }>());
+    LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_NO,
+    props<{ militaryNo: string }>());
 
 
 export const lookupContributionRevisionTrackersByMilitaryIdSuccessAction = createAction(
-    LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID_SUCCESS,
+    LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_NO_SUCCESS,
     props<{ trackers: ContributionRevisionTracker[] }>());
 
 export const lookupContributionRevisionTrackersByMilitaryIdErrorAction = createAction(
-    LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_ID_ERROR,
+    LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_NO_ERROR,
     props<ApplicationError>());
 

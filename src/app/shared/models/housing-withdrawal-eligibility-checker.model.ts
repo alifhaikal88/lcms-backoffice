@@ -1,9 +1,9 @@
 export interface HousingWithdrawalEligibilityChecker {
-    militaryId: string;
+    militaryNo: string;
 }
 
 
 export const initHousingWithdrawalEligibilityChecker: HousingWithdrawalEligibilityChecker = {
-    militaryId: ""
+    militaryNo: ""
 };
 

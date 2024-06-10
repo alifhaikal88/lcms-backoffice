@@ -1,9 +1,9 @@
 export interface DisabilityWithdrawalTaskStarter {
-    militaryId: string;
+    militaryNo: string;
 }
 
 
 export const initDisabilityWithdrawalDrafter: DisabilityWithdrawalTaskStarter = {
-    militaryId: ""
+    militaryNo: ""
 };
 

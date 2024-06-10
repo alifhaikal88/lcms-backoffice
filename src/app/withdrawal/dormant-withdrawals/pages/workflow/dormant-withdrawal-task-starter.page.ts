@@ -18,7 +18,7 @@ export class DormantWithdrawalTaskStarterPage implements OnInit {
                 public fb: FormBuilder,
                 public store: Store<AppState>) {
         this.editorForm = this.fb.group({
-            militaryId: [null, Validators.required],
+            militaryNo: [null, Validators.required],
             withdrawalSource: [null, Validators.required],
             terminationDate: [null, Validators.required],
         });

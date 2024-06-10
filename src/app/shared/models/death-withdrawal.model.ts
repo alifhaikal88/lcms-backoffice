@@ -67,7 +67,7 @@ export const initDeathWithdrawal: DeathWithdrawal = {
     contributor: undefined,
     dividendPortion: 0,
     entitledAmount: 0,
-    militaryId: "",
+    militaryNo: "",
     paymentMethod: undefined,
     withdrawalSource: undefined,
     withdrawalStatus: undefined,

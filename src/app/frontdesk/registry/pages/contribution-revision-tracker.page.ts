@@ -39,7 +39,7 @@ export class ContributionRevisionTrackerPage implements OnInit, OnDestroy {
             revisionNo: [null, Validators.required],
         });
         this.contributorForm = this.fb.group({
-            militaryId: [null, Validators.required],
+            militaryNo: [null, Validators.required],
         });
 
         this.contributionRevisionTracker$.pipe(
@@ -67,7 +67,7 @@ export class ContributionRevisionTrackerPage implements OnInit, OnDestroy {
 
     searchContributionRevisions() {
         if (this.contributorForm.valid) {
-            this.store.dispatch(lookupContributionRevisionTrackersByMilitaryIdAction({militaryId: this.contributorForm.controls['militaryId'].value}));
+            this.store.dispatch(lookupContributionRevisionTrackersByMilitaryIdAction({militaryNo: this.contributorForm.controls['militaryNo'].value}));
         }
     }
 

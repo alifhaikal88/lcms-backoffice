@@ -62,8 +62,8 @@ export class FrontdeskService {
         return this.http.get<ContributionRevisionTracker>(url);
     }
 
-    lookupContributionRevisionTrackersByMilitaryId(militaryId: string): Observable<ContributionRevisionTracker[]> {
-        const url = `${this.ENDPOINT_API}/contribution-revision-trackers/lookup-by-military-id?militaryId=${militaryId}`;
+    lookupContributionRevisionTrackersByMilitaryId(militaryNo: string): Observable<ContributionRevisionTracker[]> {
+        const url = `${this.ENDPOINT_API}/contribution-revision-trackers/lookup-by-military-id?militaryNo=${militaryNo}`;
         return this.http.get<ContributionRevisionTracker[]>(url);
     }
 
@@ -77,8 +77,8 @@ export class FrontdeskService {
         return this.http.get<WithdrawalTracker>(url);
     }
 
-    lookupWithdrawalTrackersByMilitaryId(militaryId: string): Observable<WithdrawalTracker[]> {
-        const url = `${this.ENDPOINT_API}/withdrawal-trackers/lookup-by-military-id?militaryId=${militaryId}`;
+    lookupWithdrawalTrackersByMilitaryId(militaryNo: string): Observable<WithdrawalTracker[]> {
+        const url = `${this.ENDPOINT_API}/withdrawal-trackers/lookup-by-military-id?militaryNo=${militaryNo}`;
         return this.http.get<WithdrawalTracker[]>(url);
     }
 

@@ -64,7 +64,7 @@ export const initHousingWithdrawal: HousingWithdrawal = {
     contributor: undefined,
     dividendPortion: 0,
     entitledAmount: 0,
-    militaryId: "",
+    militaryNo: "",
     paymentMethod: undefined,
     withdrawalSource: undefined,
     withdrawalStatus: undefined,

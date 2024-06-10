@@ -1,9 +1,9 @@
 export interface VoluntaryWithdrawalTaskStarter {
-    militaryId: string;
+    militaryNo: string;
 }
 
 
 export const initVoluntaryWithdrawalDrafter: VoluntaryWithdrawalTaskStarter = {
-    militaryId: ""
+    militaryNo: ""
 };
 

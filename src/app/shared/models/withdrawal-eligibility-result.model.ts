@@ -3,7 +3,7 @@ import {WithdrawalType} from "@app/shared/models/withdrawal-type.enum";
 
 
 export interface WithdrawalEligibilityResult {
-    militaryId: string;
+    militaryNo: string;
     accountNo: string;
     accountUuid: string;
     withdrawalType: WithdrawalType;
@@ -15,6 +15,6 @@ export interface WithdrawalEligibilityResult {
 export const initWithdrawalEligibilityResult: WithdrawalEligibilityResult = {
     accountNo: "", accountUuid: "",
     eligibilityCodes: [], eligible: false, withdrawalType: undefined,
-    militaryId: ""
+    militaryNo: ""
 };
 

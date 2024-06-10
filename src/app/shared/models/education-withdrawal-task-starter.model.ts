@@ -1,7 +1,7 @@
 import {UniversityCode} from "@app/shared/models/university-code.model";
 
 export interface EducationWithdrawalTaskStarter {
-    militaryId: string;
+    militaryNo: string;
     universityCode: UniversityCode;
     receiptDate:Date;
     receiptNo:string;
@@ -11,6 +11,6 @@ export interface EducationWithdrawalTaskStarter {
 export const initEducationWithdrawalDrafter: EducationWithdrawalTaskStarter = {
     receiptDate: undefined, receiptNo: "",
     universityCode: undefined,
-    militaryId: ""
+    militaryNo: ""
 };
 

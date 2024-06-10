@@ -1,9 +1,9 @@
 export interface FiftyWithdrawalTaskStarter {
-    militaryId: string;
+    militaryNo: string;
 }
 
 
 export const initFiftyWithdrawalDrafter: FiftyWithdrawalTaskStarter = {
-    militaryId: ""
+    militaryNo: ""
 };
 

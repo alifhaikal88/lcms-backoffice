@@ -35,7 +35,7 @@ export interface HajjWithdrawalRecordSummaryResult {
 }
 
 export interface HajjWithdrawalTaskSummary extends Task {
-    militaryId: string;
+    militaryNo: string;
     name: string;
     verifiedDate: Date;
     document: HajjWithdrawal;
@@ -68,7 +68,7 @@ export const initHajjWithdrawal: HajjWithdrawal = {
     contributor: undefined,
     dividendPortion: 0,
     entitledAmount: 0,
-    militaryId: "",
+    militaryNo: "",
     paymentMethod: undefined,
     withdrawalSource: undefined,
     withdrawalStatus: undefined,
@@ -86,7 +86,7 @@ export const initHajjWithdrawal: HajjWithdrawal = {
 export const initHajjWithdrawals: HajjWithdrawal[] = [];
 
 export const initHajjWithdrawalTaskSummary: HajjWithdrawalTaskSummary = {
-    militaryId: "", name: "",
+    militaryNo: "", name: "",
     verifiedDate: undefined,
     uuid: "",
     candidate: "",

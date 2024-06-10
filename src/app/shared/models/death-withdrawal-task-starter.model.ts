@@ -1,9 +1,9 @@
 export interface DeathWithdrawalTaskStarter {
-    militaryId: string;
+    militaryNo: string;
 }
 
 
 export const initDeathWithdrawalDrafter: DeathWithdrawalTaskStarter = {
-    militaryId: ""
+    militaryNo: ""
 };
 

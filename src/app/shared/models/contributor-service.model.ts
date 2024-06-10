@@ -7,7 +7,7 @@ import {ContributorServiceStatus} from "@app/shared/models/contributor-service-s
 
 export interface ContributorService extends MetaObject {
     uuid: string;
-    militaryId: string;
+    militaryNo: string;
     militaryForce: MilitaryForce;
     militaryService: MilitaryService;
     dischargeCode: DischargeCode | null;
@@ -35,7 +35,7 @@ export const initContributorService: ContributorService = {
     endDate: undefined,
     governmentDebt: false,
     militaryForce: undefined,
-    militaryId: "",
+    militaryNo: "",
     militaryService: undefined,
     startDate: undefined,
     uuid: ""

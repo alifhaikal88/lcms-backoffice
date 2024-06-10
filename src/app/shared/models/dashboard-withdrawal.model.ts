@@ -5,13 +5,13 @@ export interface DashboardWithdrawal {
     uuid: string;
     taskId: string;
     withdrawalNo: string;
-    militaryId: string;
+    militaryNo: string;
     withdrawalType: WithdrawalType;
     withdrawalStatus: WithdrawalStatus;
 }
 
 export const initDashboardWithdrawal: DashboardWithdrawal = {
-    militaryId: "", taskId: "", uuid: "", withdrawalNo: "", withdrawalStatus: undefined, withdrawalType: undefined
+    militaryNo: "", taskId: "", uuid: "", withdrawalNo: "", withdrawalStatus: undefined, withdrawalType: undefined
 };
 
 export const initDashboardWithdrawals: DashboardWithdrawal[] = [];

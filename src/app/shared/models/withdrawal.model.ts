@@ -13,7 +13,7 @@ import {WithdrawalStatus} from "@app/shared/models/withdrawal-status.enum";
 import {WithdrawalCategory} from "@app/shared/models/withdrawal-category.enum";
 
 export interface Withdrawal extends FlowObject {
-    militaryId: string;
+    militaryNo: string;
     entitledAmount: number;
     approvedAmount: number;
     requestedDate: Date;
@@ -91,7 +91,7 @@ export const initWithdrawal: Withdrawal = {
     uuid: "",
     description: "", account: undefined,
     referenceNo: "",
-    militaryId: "",
+    militaryNo: "",
     contributor: null,
     sourceNo: "",
     flowData: initFlowData,

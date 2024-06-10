@@ -1,9 +1,9 @@
 export interface HousingWithdrawalTaskStarter {
-    militaryId: string;
+    militaryNo: string;
 }
 
 
 export const initHousingWithdrawalDrafter: HousingWithdrawalTaskStarter = {
-    militaryId: ""
+    militaryNo: ""
 };
 

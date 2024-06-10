@@ -37,7 +37,7 @@
                 <!--Title Column-->
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="text-left col-1-25">Military Id</th>
+                        <th class="text-left col-1-25">Military No</th>
                         <th class="text-left">Name</th>
                         <th class="text-center col-1">Service</th>
                         <th class="text-center col-1">Start Date</th>
@@ -50,9 +50,9 @@
                 <!--Data Column-->
                 <ng-template pTemplate="body" let-rowData>
                     <tr>
-                        <!--Military ID-->
+                        <!--Military NO-->
                         <td class="text-left col-1-25">
-                            <lcms-clipboard-copy [textToCopy]="rowData?.militaryId"></lcms-clipboard-copy>
+                            <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
                         </td>
                         <!--Name-->
                         <td class="text-left">

@@ -1,9 +1,9 @@
 export interface EducationWithdrawalEligibilityChecker {
-    militaryId: string;
+    militaryNo: string;
 }
 
 
 export const initEducationWithdrawalEligibilityChecker: EducationWithdrawalEligibilityChecker = {
-    militaryId: ""
+    militaryNo: ""
 };
 

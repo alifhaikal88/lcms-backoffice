@@ -36,8 +36,8 @@
                     <p>{{ contributor?.name }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Current Military Id</label>
-                    <p><lcms-clipboard-copy [textToCopy]="contributor?.currentService?.militaryId"></lcms-clipboard-copy></p>
+                    <label class="text-gray-500">Current Military No</label>
+                    <p><lcms-clipboard-copy [textToCopy]="contributor?.currentService?.militaryNo"></lcms-clipboard-copy></p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">BirthDate</label>
@@ -83,7 +83,7 @@
                     <ng-template pTemplate="header">
                         <tr>
                             <th style="width: 3rem"></th>
-                            <th class="col-2 text-left">MilitaryId</th>
+                            <th class="col-2 text-left">MilitaryNo</th>
                             <th class="col-2 text-center">Force</th>
                             <th class="col-4 text-center">Service</th>
                             <th class="col-2 text-center">Status</th>
@@ -98,7 +98,7 @@
                                         [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
                             </td>
                             <td class="text-left">
-                                <p><lcms-clipboard-copy [textToCopy]="rowData?.militaryId"></lcms-clipboard-copy></p>
+                                <p><lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy></p>
                             </td>
                             <td class="text-center">
                                 <span [class]="'contributor-service-badge military-force-' + rowData?.militaryForce.toLowerCase()">
@@ -419,8 +419,8 @@
                         <p>{{ contributor?.registeredDate | date:'yyyy-mm-dd' }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Current Military Id</label>
-                        <p>{{ contributor?.militaryId }}</p>
+                        <label class="text-gray-500">Current Military No</label>
+                        <p>{{ contributor?.militaryNo }}</p>
                     </div>
                     <div class="field col-4">
                         <label class="text-gray-500">Service</label>

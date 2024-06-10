@@ -1,9 +1,9 @@
 export interface HajjWithdrawalEligibilityChecker {
-    militaryId: string;
+    militaryNo: string;
 }
 
 
 export const initHajjWithdrawalEligibilityChecker: HajjWithdrawalEligibilityChecker = {
-    militaryId: ""
+    militaryNo: ""
 };
 
