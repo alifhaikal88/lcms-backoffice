@@ -1,0 +1,83 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="p-card px-3 py-3">
+            <div class="flex align-items-center justify-content-between">
+                <h5>Contributor Account : {{ contributorService?.militaryNo }}</h5>
+                <div>
+                    <p-chip label="{{contributorService?.serviceStatus}}"
+                            styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-chip label="{{contributorService?.militaryForce}}" styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-chip label="{{contributorService?.militaryService}}" styleClass="status-chip-approved mr-2"></p-chip>
+                    <p-button
+                        icon="pi pi-print"
+                        styleClass="p-button-rounded p-button-text p-button-md"
+                        (click)="onShowMenu($event,printContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-ellipsis-v"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="onShowMenu($event,actionContextMenu)">
+                    </p-button>
+                    <p-button
+                        icon="pi pi-times"
+                        styleClass="p-button-rounded p-button-text  p-button-md"
+                        (click)="back()">
+                    </p-button>
+                    <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
+                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+                </div>
+            </div>
+            <p-divider></p-divider>
+            <div class="formgrid grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Military No</label>
+                    <p>
+                        <lcms-clipboard-copy [textToCopy]="contributorService?.militaryNo"></lcms-clipboard-copy>
+                    </p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Start Date</label>
+                    <p>{{ contributorService?.startDate }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Commissioned Date</label>
+                    <p>{{ contributorService?.commissionedDate }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">End Date</label>
+                    <p>{{ contributorService?.endDate }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Name</label>
+                    <p>{{ contributorService?.contributor?.name }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">NRIC</label>
+                    <p>
+                        <lcms-clipboard-copy
+                            [textToCopy]="contributorService?.contributor?.nricNo"></lcms-clipboard-copy>
+                    </p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Rank</label>
+                    <p>{{ contributorService?.rankCode?.code }} - {{ contributorService?.rankCode?.description }}</p>
+                </div>
+            </div>
+            <div class="p-card-footer flex justify-content-end flex-wrap">
+            </div>
+        </div>
+
+        <div class="p-card-footer flex justify-content-end flex-wrap">
+        </div>
+    </div>
+
+    <div class="col-12">
+        <p-tabView>
+            <!-- todo: account -->
+        </p-tabView>
+    </div>
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
+

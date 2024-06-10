@@ -122,6 +122,10 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
         }
     }
 
+    viewService(service: ContributorService) {
+        this.router.navigate(['registry/contributor-services/', service.uuid]);
+    }
+
     viewAccount(account: ContributorAccount) {
         this.router.navigate(['registry/contributor-accounts/', account.uuid]);
     }

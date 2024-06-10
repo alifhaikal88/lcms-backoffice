@@ -43,7 +43,7 @@ import {
 } from "@app/shared/models/contributor-account-yearly-closing-balance.model";
 import {DormantCode, DormantCodeResult} from "@app/shared/models/dormant-code.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
-import {ContributorService} from "@app/shared/models/contributor-service.model";
+import {ContributorService, ContributorServiceResult} from "@app/shared/models/contributor-service.model";
 import {ContributorStatus} from "@app/shared/models/contributor-status.enum";
 
 @Injectable()
@@ -327,6 +327,30 @@ export class RegistryService {
     deleteContributorBeneficiary(contributor: Contributor, beneficiary: ContributorBeneficiary): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-beneficiaries/${beneficiary.id}`;
         return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // =================================================================================================================
+    // CONTRIBUTOR SERVICE
+    // =================================================================================================================
+
+    findPagedContributorServices(filter: string, page: number): Observable<ContributorServiceResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-services?filter=${filter}&page=${page}`);
+        return this.http.get<ContributorServiceResult>(url);
+    }
+
+    lookupContributorServices(filter: string): Observable<ContributorService[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-services/lookup?filter=${filter}`);
+        return this.http.get<ContributorService[]>(url);
+    }
+
+    findContributorServiceByUuid(uuid: string): Observable<ContributorService> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-services/${uuid}`);
+        return this.http.get<ContributorService>(url);
+    }
+
+    findContributorAccountsByService(service: ContributorService): Observable<ContributorAccount[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-services/${service.uuid}/contributor-accounts`);
+        return this.http.get<ContributorAccount[]>(url);
     }
 
     // =================================================================================================================

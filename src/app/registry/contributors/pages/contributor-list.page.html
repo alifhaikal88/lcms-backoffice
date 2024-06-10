@@ -37,7 +37,8 @@
                 <!--Title Column-->
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="text-left col-1-25">Military No</th>
+                        <th class="text-left col-1-25">NRIC</th>
+                        <th class="text-left col-1-25">MilitaryNo</th>
                         <th class="text-left">Name</th>
                         <th class="text-center col-1">Service</th>
                         <th class="text-center col-1">Start Date</th>
@@ -46,40 +47,35 @@
                         <th class="text-center col-1">Action</th>
                     </tr>
                 </ng-template>
-
-                <!--Data Column-->
                 <ng-template pTemplate="body" let-rowData>
                     <tr>
-                        <!--Military NO-->
-                        <td class="text-left col-1-25">
+                        <td class="text-left">
+                            <lcms-clipboard-copy [textToCopy]="rowData?.nricNo"></lcms-clipboard-copy>
+                        </td>
+                        <td class="text-left">
                             <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
                         </td>
-                        <!--Name-->
                         <td class="text-left">
                             {{ rowData?.name }}
                         </td>
-                        <!--Service-->
-                        <td class="text-center col-1">
-                            <span [class]="'contributor-service-badge military-service-' + rowData?.currentService?.militaryService.toLowerCase()">
-                            {{ rowData?.currentService?.militaryService | militaryServicePipe}}
+                        <td class="text-center">
+                            <span
+                                [class]="'contributor-service-badge military-service-' + rowData?.currentService?.militaryService.toLowerCase()">
+                            {{ rowData?.currentService?.militaryService | militaryServicePipe }}
                             </span>
                         </td>
-                        <!--Start Date-->
-                        <td class="text-center col-2">
+                        <td class="text-center">
                             {{ rowData?.currentService?.startDate | date:'yyyy-MM-dd' }}
                         </td>
-                        <!--End Date-->
-                        <td class="text-center  col-2">
+                        <td class="text-center">
                             {{ rowData?.currentService?.endDate | date:'yyyy-MM-dd' }}
                         </td>
-                        <!--Status-->
-                        <td class="text-center col-1">
+                        <td class="text-center">
                             <span [class]="'contributor-badge status-' + rowData?.contributorStatus.toLowerCase()">
-                                {{ rowData?.contributorStatus | contributorStatusPipe}}
+                                {{ rowData?.contributorStatus | contributorStatusPipe }}
                             </span>
                         </td>
-                        <!--Action-->
-                        <td class="text-center col-1">
+                        <td class="text-center">
                             <p-button pRipple
                                       class="ml-1"
                                       [pTooltip]="'View'"

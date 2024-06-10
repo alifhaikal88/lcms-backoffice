@@ -1,0 +1,58 @@
+import {Component, OnInit} from '@angular/core';
+import {select, Store} from '@ngrx/store';
+import {Observable} from 'rxjs';
+import {ConfirmationService} from 'primeng/api';
+import {Router} from '@angular/router';
+import {ContributorService, ContributorServiceResult} from '@app/shared/models/contributor-service.model';
+import {findPagedContributorServicesAction,} from '@app/registry/contributor-services/store/contributor-service.action';
+import {selectContributorServiceResult} from '@app/registry/contributor-services/store/contributor-service.selector';
+import {LIMIT} from "@app/app.constants";
+import {FormBuilder, FormGroup} from "@angular/forms";
+
+@Component({
+    selector: 'lcms-contributor-service-list-page',
+    templateUrl: './contributor-service-list.page.html'
+})
+export class ContributorServiceListPage implements OnInit {
+    contributorServices$: Observable<ContributorServiceResult>;
+    selected: ContributorService | null = null;
+    searchForm: FormGroup;
+
+    constructor(
+        private store: Store<any>,
+        private fb: FormBuilder,
+        private confirmationService: ConfirmationService,
+        private router: Router) {
+        this.contributorServices$ = this.store.pipe(select(selectContributorServiceResult));
+
+        this.searchForm = this.fb.group({
+            filter: [''],
+        });
+    }
+
+    ngOnInit(): void {
+    }
+
+    search() {
+        this.store.dispatch(findPagedContributorServicesAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+    }
+
+    reset() {
+        this.store.dispatch(findPagedContributorServicesAction({filter: '', page: 1}));
+        this.searchForm.controls['filter'].setValue('');
+    }
+
+    loadContributorServices($event: any) {
+        const limit = LIMIT;
+        const offset = +$event.first;
+        const computedPage = (offset / limit) + 1;
+        this.store.dispatch(findPagedContributorServicesAction({
+            filter: this.searchForm.controls['filter'].value,
+            page: computedPage,
+        }));
+    }
+
+    view(contributorService: ContributorService) {
+        this.router.navigate(['/registry/contributor-services', contributorService.uuid]);
+    }
+}

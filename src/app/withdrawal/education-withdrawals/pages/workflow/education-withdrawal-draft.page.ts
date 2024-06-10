@@ -14,6 +14,7 @@ import {
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
 import {selectEducationWithdrawal,} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {rankCodeReducer} from "@app/registry/rank-codes/store/rank-code.reducer";
 
 @UntilDestroy()
 @Component({
@@ -145,4 +146,6 @@ export class EducationWithdrawalDraftPage extends EducationWithdrawalPage implem
 
     viewDocument(document: WithdrawalDocument): void {
     }
+
+    protected readonly rankCodeReducer = rankCodeReducer;
 }

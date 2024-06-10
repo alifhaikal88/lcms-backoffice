@@ -13,6 +13,7 @@ export interface ContributorService extends MetaObject {
     militaryService: MilitaryService;
     dischargeCode: DischargeCode | null;
     startDate: Date | null;
+    commissionedDate: Date | null;
     endDate: Date | null;
     affinLoan: boolean;
     governmentDebt: boolean;
@@ -30,6 +31,7 @@ export interface ContributorServiceResult {
 export const initContributorServices: ContributorService[] = [];
 
 export const initContributorService: ContributorService = {
+    commissionedDate: undefined,
     rankCode: undefined,
     serviceStatus: undefined,
     affinLoan: false,

@@ -1,0 +1,45 @@
+<span class="md-inputfield">
+    <p-autoComplete #p
+                    (completeMethod)="search($event)"
+                    (ngModelChange)="writeValue($event)"
+                    [dropdown]="true"
+                    [emptyMessage]="'No Record'"
+                    [forceSelection]="true"
+                    [multiple]="false"
+                    [ngModel]="option"
+                    [placeholder]="placeHolder"
+                    [suggestions]="options"
+                    [optionLabel]=""
+                    field="accountNo"
+                    appendTo="body"
+                    class="ui-autocomplete-dd"
+                    id="contributorService">
+        <ng-template let-value pTemplate="item">
+            <div class="grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Military No</label>
+                    <p>{{ value?.militaryNo }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Name</label>
+                    <p>{{ value?.contributor?.name }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Rank</label>
+                    <p>{{ value?.rankCode?.code }}-{{ value?.rankCode?.description }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Force</label>
+                    <p>{{ value?.rankCode?.militaryForce | militaryForcePipe }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Service</label>
+                    <p>{{ value?.rankCode?.militaryService | militaryServicePipe }}</p>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template let-value pTemplate="selectedItem">
+            <span>{{ value?.militaryNo }} - {{ value?.contributor?.name | titlecase }}</span>
+        </ng-template>
+    </p-autoComplete>
+</span>
