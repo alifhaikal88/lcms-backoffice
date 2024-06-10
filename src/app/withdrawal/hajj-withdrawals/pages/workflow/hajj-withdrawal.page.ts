@@ -19,6 +19,7 @@ import {
     selectHajjWithdrawalTransactions
 } from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -41,7 +42,7 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
-    states: any[] = [];
+    states = [FlowState.DRAFTED, FlowState.REQUESTED, FlowState.REGISTERED, FlowState.VERIFIED, FlowState.CHECKED, FlowState.APPROVED];
 
     constructor(public confirmationService: ConfirmationService,
                 public withdrawalService: WithdrawalService,
@@ -54,12 +55,6 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
         this.hajjWithdrawalDocuments$ = this.store.pipe(select(selectHajjWithdrawalDocuments));
         this.hajjWithdrawalDocumentChecklists$ = this.store.pipe(select(selectHajjWithdrawalDocumentChecklists));
         this.hajjWithdrawalTransactions$ = this.store.pipe(select(selectHajjWithdrawalTransactions));
-        this.states = [
-            {status: 'DRAFT', current: true},
-            {status: 'VERIFY', current: false},
-            {status: 'CHECK', current: false},
-            {status: 'APPROVE', current: false}
-        ];
     }
 
     ngOnInit() {
