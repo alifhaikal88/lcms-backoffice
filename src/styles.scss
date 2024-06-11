@@ -38,7 +38,7 @@ body {
 }
 
 .layout-content {
-    padding-left: 3rem;  // todo: should we have this?
+    padding-left: 1rem;
     padding-right: 1rem;
     padding-top: 5rem;
     flex: 1 1 auto;
@@ -491,13 +491,13 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
 
 
 
-/* Hajj Withdrawal Request Start */
+/* Withdrawal Task Start */
 
 
 
 
 
-lcms-hajj-withdrawal-request-page .p-card {
+.task-card.p-card {
     margin-bottom: 0.5rem !important;
 }
 
@@ -514,7 +514,7 @@ lcms-hajj-withdrawal-request-page h6{
 }
 
 lcms-flow-state-badge {
-    margin-right: 1rem !important;
+    margin-right: 0.75rem !important;
 }
 
 lcms-hajj-withdrawal-request-page .p-card .p-button-icon-only {
@@ -528,7 +528,8 @@ lcms-hajj-withdrawal-request-page .pi-ellipsis-v  {
 }
 
 lcms-hajj-withdrawal-request-page .p-divider.p-divider-horizontal {
-    margin: 2rem 0 !important;
+    margin-top: 1rem  !important;
+    margin-bottom: 2rem  !important;
 }
 
 lcms-hajj-withdrawal-request-page .field.col-4 {
@@ -558,6 +559,15 @@ lcms-hajj-withdrawal-request-page .p-card {
     filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
 }
 
+lcms-hajj-withdrawal-request-page .p-tabview-panels {
+    margin-top: 1rem !important;
+    padding: 0 !important;
+}
+
+lcms-hajj-withdrawal-request-page .p-card .p-datatable .p-datatable-thead{
+    background: #212765 !important;
+}
+
 
 
 
@@ -568,15 +578,9 @@ lcms-hajj-withdrawal-request-page .p-card {
 
 
 
-.lcms-budget-card {
-    color: $neutral-1;
-    background-color: $neutral-8;
-}
+/* Task Button Start */
 
-.lcms-number-card {
-    color: $neutral-1;
-    background-color: $lcms-dark-blue-500;
-}
+
 
 
 .lcms-button-workflow {
@@ -594,13 +598,32 @@ lcms-hajj-withdrawal-request-page .p-card {
     color: white;
 }
 
+
+
+
+
+/* Task Button End */
+
+
+
+
+
+.lcms-budget-card {
+    color: $neutral-1;
+    background-color: $neutral-8;
+}
+
+.lcms-number-card {
+    color: $neutral-1;
+    background-color: $lcms-dark-blue-500;
+}
+
 .badge-container {
     display: flex;
     align-items: center;
     justify-content: center; /* Ensure the badges and icons are centered */
     border: 3px dash $neutral-6; /* Set border style */
     border-radius: 50px; /* Adjust the border-radius value as desired */
-    gap: 5px;
 }
 
 .state-badge-off .p-badge {
@@ -626,11 +649,11 @@ lcms-hajj-withdrawal-request-page .p-card {
     font-family: 'Inter', sans-serif;
     font-weight: 900;
     text-transform: uppercase;
-    color: $neutral-1; /* Text color */
-    background-color: black; /* Background color (white) */
+    color: black;
+    background-color: white; /* Background color (white) */
     border-radius: 20px;
     font-size: 12px; /* Increase badge text size */
-    border: 2px;
+    border: 4px solid black;
     padding: 1rem 1rem 1rem 1rem; /* Adjust badge size */
     width: 7rem;
 }
