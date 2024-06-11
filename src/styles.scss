@@ -385,16 +385,20 @@ p-toolbar h5 {
 /* Action Button End */
 
 
+
+
+/* Education Withdrawal Draft Start */
+
 lcms-education-withdrawal-draft-page label {
-    font-family: 'Inter', sans-serif;
-    text-transform: uppercase;
-    font-weight: 900 !important;
-    font-size: 1rem !important;
+    //font-family: 'Inter', sans-serif;
+    //text-transform: uppercase;
+    //font-weight: 900 !important;
+    //font-size: 1rem !important;
 }
 
 lcms-education-withdrawal-draft-page p {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.2rem !important;
+    //font-family: 'Inter', sans-serif;
+    //font-size: 1.2rem !important;
 }
 
 lcms-education-withdrawal-draft-page .p-divider.p-divider-horizontal {
@@ -479,6 +483,82 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
 }
 
 
+
+
+
+/* Education Withdrawal Draft End */
+
+
+
+
+/* Hajj Withdrawal Request Start */
+
+
+
+
+
+lcms-hajj-withdrawal-request-page .p-card {
+    margin-bottom: 0.5rem !important;
+}
+
+lcms-hajj-withdrawal-request-page h4{
+    font-family: 'Inter', sans-serif;
+    margin: 0 !important;
+    text-transform: uppercase !important;
+    font-weight: 900 !important;
+}
+
+lcms-hajj-withdrawal-request-page h6{
+    margin: 0 !important;
+    color: #9e9e9e !important;
+}
+
+lcms-flow-state-badge {
+    margin-right: 1rem !important;
+}
+
+lcms-hajj-withdrawal-request-page .p-card .p-button-icon-only {
+    background: none !important;
+    margin-bottom: 2rem !important;
+}
+
+lcms-hajj-withdrawal-request-page .pi-ellipsis-v  {
+    color: black !important;
+    font-size: 1.5rem !important;
+}
+
+lcms-hajj-withdrawal-request-page .p-divider.p-divider-horizontal {
+    margin: 2rem 0 !important;
+}
+
+lcms-hajj-withdrawal-request-page .field.col-4 {
+    margin-bottom: 2rem !important;
+}
+
+lcms-hajj-withdrawal-request-page .field.col-4 p {
+    font-size: 1.1rem !important;
+}
+
+lcms-hajj-withdrawal-request-page .field:nth-child(7),
+lcms-hajj-withdrawal-request-page .field:nth-child(8),
+lcms-hajj-withdrawal-request-page .field:nth-child(9) {
+    margin-bottom: 0 !important; /* Remove margin-bottom */
+}
+
+lcms-hajj-withdrawal-request-page .p-card {
+    padding: 2rem !important;
+}
+
+
+
+
+
+/* Hajj Withdrawal Request Start */
+
+
+
+
+
 .lcms-budget-card {
     color: $neutral-1;
     background-color: $neutral-8;
@@ -511,7 +591,7 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
     justify-content: center; /* Ensure the badges and icons are centered */
     border: 3px dash $neutral-6; /* Set border style */
     border-radius: 50px; /* Adjust the border-radius value as desired */
-    gap: 10px;
+    gap: 5px;
 }
 
 .state-badge-off .p-badge {
@@ -527,7 +607,7 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
     border-radius: 20px;
     font-size: 12px; /* Increase badge text size */
     padding: 1rem 1rem 1rem 1rem; /* Adjust badge size */
-    width: 8rem;
+    width: 7rem;
 }
 
 .state-badge-on .p-badge {
@@ -541,8 +621,9 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
     background-color: black; /* Background color (white) */
     border-radius: 20px;
     font-size: 12px; /* Increase badge text size */
-    padding: 1.2rem 1.2rem; /* Adjust badge size */
-    width: 8rem;
+    border: 2px;
+    padding: 1rem 1rem 1rem 1rem; /* Adjust badge size */
+    width: 7rem;
 }
 
 .arrow-icon {
