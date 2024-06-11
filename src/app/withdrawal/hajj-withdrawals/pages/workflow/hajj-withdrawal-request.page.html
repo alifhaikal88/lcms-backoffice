@@ -78,9 +78,17 @@
     </div>
 </div>
 <div class="grid flex flex-wrap">
-    <div class="col-10 flex">
+    <div class="col-9 flex">
         <div class="p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
             <p-tabView>
+                <p-tabPanel header="Documents">
+                    <div class="formgrid grid">
+                        <div class="field col-4">
+                            <label class="text-gray-500">Military No</label>
+                            <p>{{ hajjWithdrawal?.verifiedDate }}</p>
+                        </div>
+                    </div>
+                </p-tabPanel>
                 <p-tabPanel header="Documents">
                     <lcms-hajj-withdrawal-document-table
                         [hajjWithdrawal]="this.hajjWithdrawal"
@@ -96,7 +104,7 @@
             </p-tabView>
         </div>
     </div>
-    <div class="col-2 flex">
+    <div class="col-3 flex">
         <div>
             <div class="p-card flex-column flex-grow-1 flex-shrink-1 flex-auto px-3 py-3 lcms-number-card">
                 <div class="formgrid grid">
@@ -135,19 +143,26 @@
 </div>
 <div class="grid">
     <div class="col-12">
-        <div class="flex justify-content-end py-3">
-            <button pButton pRipple
+        <div class="flex justify-content-between py-3">
+            <div>
+                <button pButton pRipple
                     (click)="goBack()"
                     label="Back"
-                    class="lcms-button-back mr-2"></button>
-            <button pButton pRipple
+                    icon="pi pi-chevron-left"
+                    class="lcms-button-back"></button>
+            </div>
+            <div>
+                <button pButton pRipple
                     (click)="rejectTask()"
                     label="Reject"
+                    icon="pi pi-trash"
                     class="lcms-button-reject mr-2"></button>
-            <button pButton pRipple
+                <button pButton pRipple
                     (click)="completeTask()"
+                    icon="pi pi-chevron-right"
                     label="Register"
-                    class="lcms-button-workflow mr-2"></button>
+                    class="lcms-button-workflow"></button>
+            </div>
         </div>
     </div>
 </div>

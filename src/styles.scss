@@ -440,34 +440,8 @@ lcms-education-withdrawal-draft-page .field.col-4 {
     flex-direction: column;
 }
 
-lcms-education-withdrawal-draft-page .field.col-4 p.flow-state-badge.status-requested {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    color: white !important;
-    font-family: 'Inter', sans-serif !important;
-    font-weight: 900;
-    text-transform: uppercase;
-    border-radius: 20px !important;
-    font-size: 12px !important;
-    padding: 0.5rem !important;
-    width: 8rem !important;
-}
-
-lcms-education-withdrawal-draft-page .field.col-4 p.contributor-badge.status-active {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    color: white !important;
-    font-family: 'Inter', sans-serif !important;
-    font-weight: 900;
-    text-transform: uppercase;
-    border-radius: 20px !important;
-    font-size: 12px !important;
-    padding: 0.5rem !important;
-    width: 8rem !important;
-}
-
+lcms-education-withdrawal-draft-page .field.col-4 p.flow-state-badge.status-requested,
+lcms-education-withdrawal-draft-page .field.col-4 p.contributor-badge.status-active,
 lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.military-service-tldm {
     display: flex !important;
     align-items: center !important;
@@ -568,6 +542,10 @@ lcms-hajj-withdrawal-request-page .p-card .p-datatable .p-datatable-thead{
     background: #212765 !important;
 }
 
+lcms-hajj-withdrawal-request-page .gird {
+    height: 100vh;
+}
+
 
 
 
@@ -583,19 +561,47 @@ lcms-hajj-withdrawal-request-page .p-card .p-datatable .p-datatable-thead{
 
 
 
-.lcms-button-workflow {
-    background-color: $lcms-dark-blue;
-    color: $lcms-light-blue-100;
+.lcms-button-back {
+    width: 9rem !important;
+    background-color: black;
+    color: white;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.9rem !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    padding: 0.75rem !important;
+    letter-spacing: 0.7px !important;
+    align-items: center;
 }
 
-.lcms-button-back {
-    background-color: $lcms-light-blue;
-    color: white;
+.lcms-button-workflow {
+    width: 9rem !important;
+    background-color: $lcms-dark-blue-700;
+    color: $lcms-light-blue-100;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.9rem !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    padding: 0.75rem !important;
+    letter-spacing: 0.7px !important;
+    align-items: center;
 }
 
 .lcms-button-reject {
-    background-color: $lcms-red;
+    width: 9rem !important;
+    background-color: $lcms-red-700;
     color: white;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.9rem !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    padding: 0.75rem !important;
+    letter-spacing: 0.7px !important;
+    align-items: center;
+}
+
+.p-tabview .p-tabview-nav li .p-tabview-nav-link  {
+    padding-top: 0;
 }
 
 
