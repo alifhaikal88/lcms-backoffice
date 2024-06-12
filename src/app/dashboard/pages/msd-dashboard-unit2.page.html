@@ -1,52 +1,33 @@
 <div class="grid">
-
-    <!-- Dashboard Widget Title-->
     <div class="col-12 mt-7">
         <h3>Withdrawal Widget</h3>
     </div>
-
-    <!-- Widget Card-->
     <div class="col-12 md:col-6 xl:col-3" *ngFor="let metric of taskSummaryMetrics">
         <lcms-task-summary-metric-card [metric]="metric"></lcms-task-summary-metric-card>
     </div>
-
-    <!-- Recent Withdrawal Title -->
     <div class="col-12 mt-7">
         <h3>Recent Task Widget</h3>
     </div>
-
-    <!-- Recent Withdrawal Task -->
     <div class="col-12 xl:col-6">
         <lcms-recent-withdrawal-task-card
             [withdrawals]="withdrawals">
         </lcms-recent-withdrawal-task-card>
     </div>
-
-    <!-- Recent Cancellation Task -->
     <div class="col-12 xl:col-6">
         <lcms-recent-withdrawal-task-card
             [withdrawals]="withdrawals">
         </lcms-recent-withdrawal-task-card>
     </div>
-
-    <!-- Recent Payment Title-->
     <div class="col-12 mt-7">
         <h3>Payment Widget</h3>
     </div>
-
-    <!-- Recent Payment Budget Card -->
     <div class="col-12 xl:col-12">
         <lcms-recent-payment-budget-card/>
     </div>
-
-    <!-- Graph Title-->
     <div class="col-12 mt-7">
         <h3>Graph Widget</h3>
     </div>
-
-    <!-- Contribution vs Withdrawal Chart -->
     <div class="col-12 xl:col-12">
         <lcms-contribution-vs-barchart-card/>
     </div>
-
 </div>
