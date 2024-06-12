@@ -102,6 +102,8 @@ import {VoucherStatusPipe} from "@app/shared/pipes/voucher-status.pipe";
 import {VoucherStatusSelect} from "@app/payment/vouchers/components/voucher-status.select";
 import {VoucherTypeMultiselect} from "@app/payment/vouchers/components/voucher-type.multiselect";
 import {VoucherStatusMultiselect} from "@app/payment/vouchers/components/voucher-status.multiselect";
+import {PartnerStatusPipe} from "@app/shared/pipes/partner-status.pipe";
+import {PartnerStatusSelect} from "@app/payment/partners/components/partner-status.select";
 
 @NgModule({
     imports: [
@@ -121,6 +123,7 @@ import {VoucherStatusMultiselect} from "@app/payment/vouchers/components/voucher
     ],
     declarations: [
         // partners
+        PartnerStatusSelect,
         PartnerListPage,
         PartnerDetailPage,
         PartnerLookup,
@@ -186,6 +189,7 @@ import {VoucherStatusMultiselect} from "@app/payment/vouchers/components/voucher
         PaymentMethodPipe,
         PaymentCategoryPipe,
         PaymentTypePipe,
+        PartnerStatusPipe,
         PaymentService
     ]
 })

@@ -1,8 +1,11 @@
 <div class="grid">
     <div class="col-12">
         <div class="p-card px-3 py-3">
-            <div class="flex align-items-center justify-content-between">
-                <h5>{{ voucher?.voucherNo }}: Voucher</h5>
+            <div class="flex justify-content-between align-items-center">
+                <div class="flex-row justify-content-between">
+                    <h4 class="mb-1">Voucher</h4>
+                    <h6> {{ voucher?.voucherNo }} </h6>
+                </div>
                 <div>
                     <p-chip label="{{voucher?.voucherStatus}}" styleClass="status-chip-approved mr-2"></p-chip>
                     <p-button

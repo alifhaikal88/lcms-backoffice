@@ -135,6 +135,7 @@ import {ContributorAccountRolloverCategoryPipe} from "@app/shared/pipes/contribu
 import {FlowStateBadge} from "@app/shared/components/flow-state.badge";
 import {FlowStateToActionPipe} from "@app/shared/pipes/flow-state-to-action.pipe";
 import {ContributorServiceStatusPipe} from "@app/shared/pipes/contributor-service-status.pipe";
+import {PartnerStatusPipe} from "@app/shared/pipes/partner-status.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -269,6 +270,7 @@ const CUSTOM_PIPES: Pipe[] = [
     VoucherStatusPipe,
     EventTypePipe,
     ConvertToKilobytePipe,
+    PartnerStatusPipe,
 ];
 
 const SHARED_COMPONENTS: any[] = [

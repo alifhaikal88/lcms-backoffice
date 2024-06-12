@@ -9,6 +9,7 @@ import {ConfirmationService, MenuItem} from 'primeng/api';
 import {Voucher, VoucherResult} from "@app/shared/models/voucher.model";
 import {selectVoucherResult} from "@app/payment/vouchers/store/voucher.selector";
 import {findPagedVouchersAction} from "@app/payment/vouchers/store/voucher.action";
+import {VoucherStatus} from "@app/shared/models/voucher-status.enum";
 
 @UntilDestroy()
 @Component({
@@ -30,6 +31,7 @@ export class VoucherListPage implements OnInit {
 
         this.searchForm = this.fb.group({
             keyword: [null, Validators.required],
+            voucherStatus: [VoucherStatus.PAID, Validators.required],
         });
     }
 

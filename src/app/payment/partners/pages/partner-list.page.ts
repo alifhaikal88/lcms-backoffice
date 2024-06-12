@@ -70,7 +70,7 @@ export class PartnerListPage implements OnInit {
     }
 
     view(partner: Partner) {
-        this.router.navigate(['/registry/partners', partner.uuid]);
+        this.router.navigate(['/payment/partners', partner.uuid]);
     }
 
     onGlobalFilter(event: Event) {
