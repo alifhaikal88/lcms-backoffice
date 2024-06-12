@@ -1,5 +1,7 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
-import {ContributorAccountJournalPage} from '@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal.page';
+import {
+    ContributorAccountJournalPage
+} from '@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal.page';
 import {
     completeContributorAccountJournalTaskAction,
     findContributorAccountJournalEntriesAction,
@@ -37,6 +39,11 @@ export class ContributorAccountJournalDraftPage extends ContributorAccountJourna
                 this.initializeActionMenu();
                 this.initializePrintMenu();
             }
+        });
+
+        this.contributorAccountJournalTransactions$.pipe(untilDestroyed(this)).subscribe(txs => {
+            this.totalDebit = txs.reduce((sum, current) => sum + (current.debit || 0), 0);
+            this.totalCredit = txs.reduce((sum, current) => sum + (current.credit || 0), 0);
         });
     }
 
@@ -100,7 +107,10 @@ export class ContributorAccountJournalDraftPage extends ContributorAccountJourna
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(removeContributorAccountJournalTaskAction({taskId: this.contributorAccountJournalTask.taskId, body: val}));
+                this.store.dispatch(removeContributorAccountJournalTaskAction({
+                    taskId: this.contributorAccountJournalTask.taskId,
+                    body: val
+                }));
             }
         });
     }

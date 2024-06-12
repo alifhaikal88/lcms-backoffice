@@ -39,6 +39,8 @@ export class ContributorAccountJournalPage implements OnInit, OnDestroy, AfterVi
     contributorAccountJournal: ContributorAccountJournal | null;
     contributorAccountJournalEntries$!: Observable<ContributorAccountJournalEntry[]>;
     contributorAccountJournalTransactions$!: Observable<ContributorAccountJournalTransaction[]>;
+    totalDebit = 0;
+    totalCredit = 0;
     displayEditorDialog = false;
     displayEntryEditorDialog = false;
     displayTransactionEditorDialog = false;
