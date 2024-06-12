@@ -245,96 +245,94 @@
         </div>
     </div>
 
-    <div class="content">
-        <div class="flex gap-3 h-full">
-            <div class="col-9 flex flex-column">
-                <div class="p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
-                    <p-tabView>
-                        <p-tabPanel header="Documents">
-                            <div class="formgrid grid">
-                                <div class="field col-4">
-                                    <label class="text-gray-500">Military No</label>
-                                    <p>{{ hajjWithdrawal?.verifiedDate }}</p>
-                                </div>
+    <div class="flex gap-3">
+        <div class="col-9 flex flex-column">
+            <div class="p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
+                <p-tabView>
+                    <p-tabPanel header="Documents">
+                        <div class="formgrid grid">
+                            <div class="field col-4">
+                                <label class="text-gray-500">Military No</label>
+                                <p>{{ hajjWithdrawal?.verifiedDate }}</p>
                             </div>
-                        </p-tabPanel>
-                        <p-tabPanel header="Documents">
-                            <lcms-hajj-withdrawal-document-table
-                                [hajjWithdrawal]="this.hajjWithdrawal"
-                                [withdrawalDocuments]="hajjWithdrawalDocuments$|async">
-                            </lcms-hajj-withdrawal-document-table>
-                        </p-tabPanel>
-                        <p-tabPanel header="Checklist">
-                            <lcms-hajj-withdrawal-document-checklist-table
-                                [hajjWithdrawal]="this.hajjWithdrawal"
-                                [withdrawalDocumentChecklists]="hajjWithdrawalDocumentChecklists$|async">
-                            </lcms-hajj-withdrawal-document-checklist-table>
-                        </p-tabPanel>
-                    </p-tabView>
-                </div>
+                        </div>
+                    </p-tabPanel>
+                    <p-tabPanel header="Documents">
+                        <lcms-hajj-withdrawal-document-table
+                            [hajjWithdrawal]="this.hajjWithdrawal"
+                            [withdrawalDocuments]="hajjWithdrawalDocuments$|async">
+                        </lcms-hajj-withdrawal-document-table>
+                    </p-tabPanel>
+                    <p-tabPanel header="Checklist">
+                        <lcms-hajj-withdrawal-document-checklist-table
+                            [hajjWithdrawal]="this.hajjWithdrawal"
+                            [withdrawalDocumentChecklists]="hajjWithdrawalDocumentChecklists$|async">
+                        </lcms-hajj-withdrawal-document-checklist-table>
+                    </p-tabPanel>
+                </p-tabView>
             </div>
-            <div class="flex-grow">
-                <div class="p-card lcms-number-card">
-                    <div class="grid">
-                        <div class="field col-12">
-                            <label class="text-gray-500">Entitled</label>
-                            <p>{{ hajjWithdrawalTask.document.entitledAmount | number:'1.2-2' }} </p>
-                        </div>
-                        <div class="field col-12">
-                            <label class="text-gray-500">Approved</label>
-                            <p>{{ hajjWithdrawalTask.document.approvedAmount | number:'1.2-2' }} </p>
-                        </div>
-                        <div class="field col-12">
-                            <label class="text-gray-500">From Contribution</label>
-                            <p>{{ hajjWithdrawalTask.document.contributionPortion | number:'1.2-2' }} </p>
-                        </div>
-                        <div class="field col-12">
-                            <label class="text-gray-500">From Dividend</label>
-                            <p>{{ hajjWithdrawalTask.document.dividendPortion | number:'1.2-2' }} </p>
-                        </div>
-                        <div class="field col-12">
-                            <label class="text-gray-500">Account No</label>
-                            <p>{{ hajjWithdrawalTask.document.account?.accountNo }}</p>
-                        </div>
-                        <div class="field col-12">
-                            <label class="text-gray-500">Account Status</label>
-                            <p>{{ hajjWithdrawalTask.document.account?.accountStatus }}</p>
-                        </div>
-                        <div class="field col-12">
-                            <label class="text-gray-500">Account Type</label>
-                            <p>{{ hajjWithdrawalTask.document.account?.accountType }}</p>
-                        </div>
+        </div>
+        <div class="flex-grow">
+            <div class="p-card lcms-number-card">
+                <div class="grid">
+                    <div class="field col-12">
+                        <label class="text-gray-500">Entitled</label>
+                        <p>{{ hajjWithdrawalTask.document.entitledAmount | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Approved</label>
+                        <p>{{ hajjWithdrawalTask.document.approvedAmount | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">From Contribution</label>
+                        <p>{{ hajjWithdrawalTask.document.contributionPortion | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">From Dividend</label>
+                        <p>{{ hajjWithdrawalTask.document.dividendPortion | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Account No</label>
+                        <p>{{ hajjWithdrawalTask.document.account?.accountNo }}</p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Account Status</label>
+                        <p>{{ hajjWithdrawalTask.document.account?.accountStatus }}</p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Account Type</label>
+                        <p>{{ hajjWithdrawalTask.document.account?.accountType }}</p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-<!--    <div class="footer grid">-->
-<!--        <div class="col-12">-->
-<!--            <div class="flex justify-content-between py-3">-->
-<!--                <div>-->
-<!--                    <button pButton pRipple-->
-<!--                        (click)="goBack()"-->
-<!--                        label="Back"-->
-<!--                        icon="pi pi-chevron-left"-->
-<!--                        class="lcms-button-back"></button>-->
-<!--                </div>-->
-<!--                <div>-->
-<!--                    <button pButton pRipple-->
-<!--                        (click)="rejectTask()"-->
-<!--                        label="Reject"-->
-<!--                        icon="pi pi-trash"-->
-<!--                        class="lcms-button-reject mr-2"></button>-->
-<!--                    <button pButton pRipple-->
-<!--                        (click)="completeTask()"-->
-<!--                        icon="pi pi-chevron-right"-->
-<!--                        label="Register"-->
-<!--                        class="lcms-button-workflow"></button>-->
-<!--                </div>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--    </div>-->
+    <div class="footer grid">
+        <div class="col-12">
+            <div class="flex justify-content-between py-3">
+                <div>
+                    <button pButton pRipple
+                        (click)="goBack()"
+                        label="Back"
+                        icon="pi pi-chevron-left"
+                        class="lcms-button-back"></button>
+                </div>
+                <div>
+                    <button pButton pRipple
+                        (click)="rejectTask()"
+                        label="Reject"
+                        icon="pi pi-trash"
+                        class="lcms-button-reject mr-2"></button>
+                    <button pButton pRipple
+                        (click)="completeTask()"
+                        icon="pi pi-chevron-right"
+                        label="Register"
+                        class="lcms-button-workflow"></button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 
