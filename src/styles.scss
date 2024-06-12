@@ -472,7 +472,7 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
 
 
 .task-card.p-card {
-    margin-bottom: 0.5rem !important;
+    margin-bottom: 1rem !important;
 }
 
 lcms-hajj-withdrawal-request-page h4{
@@ -531,6 +531,7 @@ lcms-hajj-withdrawal-request-page .p-card {
 .lcms-number-card {
     background: linear-gradient(90deg, #000 0%, #212765 100%);
     filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
+    height: 100%
 }
 
 lcms-hajj-withdrawal-request-page .p-tabview-panels {
@@ -546,6 +547,30 @@ lcms-hajj-withdrawal-request-page .gird {
     height: 100vh;
 }
 
+
+.content {
+    height: 100%;
+}
+
+.screen-height {
+    height: 87vh;
+}
+
+.blue{
+    background-color: blue !important;
+}
+
+.red{
+    background-color: red !important;
+}
+
+.col-9 {
+    padding: 0 !important;
+}
+
+.col-3 {
+    padding: 0 !important;
+}
 
 
 
