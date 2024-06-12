@@ -5,7 +5,9 @@ import {initFlowData} from "@app/shared/models/flow-data.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 
 export interface HajjWithdrawal extends Withdrawal {
-    verifiedDate: Date | null;
+    departureDate: Date | null;
+    arrivalDate: Date | null;
+    verifiedDate: Date;
 }
 
 export interface HajjWithdrawalResult {
@@ -59,6 +61,7 @@ export const initHajjWithdrawalRecordResult: HajjWithdrawalRecordSummaryResult =
 };
 
 export const initHajjWithdrawal: HajjWithdrawal = {
+    arrivalDate: undefined, departureDate: undefined,
     maturedDate: undefined, requestedDate: undefined,
     withdrawalCategory: undefined,
     account: undefined,

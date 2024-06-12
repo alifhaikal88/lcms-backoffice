@@ -1,12 +1,13 @@
 export interface HajjWithdrawalTaskStarter {
     militaryNo: string;
-    fromDate: Date;
-    toDate: Date;
+    departureDate: Date;
+    arrivalDate: Date;
+    verifiedDate: Date;
 }
 
 
 export const initHajjWithdrawalDrafter: HajjWithdrawalTaskStarter = {
-    fromDate: undefined, toDate: undefined,
+    arrivalDate: undefined, departureDate: undefined, verifiedDate: undefined,
     militaryNo: ""
 };
 

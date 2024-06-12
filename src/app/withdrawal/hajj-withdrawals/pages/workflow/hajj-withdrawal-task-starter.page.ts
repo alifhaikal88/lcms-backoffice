@@ -21,6 +21,8 @@ export class HajjWithdrawalTaskStarterPage implements OnInit {
             militaryNo: [null, Validators.required],
             withdrawalSource: [null, Validators.required],
             verifiedDate: [null, Validators.required],
+            arrivalDate: [null, Validators.required],
+            departureDate: [null, Validators.required],
         });
 
     }
