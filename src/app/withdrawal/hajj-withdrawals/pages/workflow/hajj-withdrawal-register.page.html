@@ -2,10 +2,12 @@
     <div class="col-12">
         <div class="p-card px-3 py-3">
             <div class="flex justify-content-between">
-                <div>
-                    <h5> {{ hajjWithdrawalTask?.referenceNo }}: {{ hajjWithdrawalTask?.description }} Register
-                    </h5>
+
+                <div class="flex-row justify-content-between">
+                    <h2 class="mb-1"> Hajj Withdrawal </h2>
+                    <h5> {{ hajjWithdrawalTask?.referenceNo }} </h5>
                 </div>
+
                 <div class="flex">
                     <lcms-flow-state-badge
                         [states]="states"
