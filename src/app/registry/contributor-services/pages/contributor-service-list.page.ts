@@ -7,7 +7,8 @@ import {ContributorService, ContributorServiceResult} from '@app/shared/models/c
 import {findPagedContributorServicesAction,} from '@app/registry/contributor-services/store/contributor-service.action';
 import {selectContributorServiceResult} from '@app/registry/contributor-services/store/contributor-service.selector';
 import {LIMIT} from "@app/app.constants";
-import {FormBuilder, FormGroup} from "@angular/forms";
+import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {ContributorServiceStatus} from "@app/shared/models/contributor-service-status.enum";
 
 @Component({
     selector: 'lcms-contributor-service-list-page',
@@ -27,6 +28,7 @@ export class ContributorServiceListPage implements OnInit {
 
         this.searchForm = this.fb.group({
             filter: [''],
+            serviceStatus: [ContributorServiceStatus.ENLISTED, Validators.required]
         });
     }
 
@@ -34,7 +36,10 @@ export class ContributorServiceListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedContributorServicesAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedContributorServicesAction({
+            filter: this.searchForm.controls['filter'].value,
+            page: 1
+        }));
     }
 
     reset() {

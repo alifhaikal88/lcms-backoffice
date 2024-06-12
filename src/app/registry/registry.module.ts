@@ -156,6 +156,11 @@ import {
 } from "@app/registry/contributor-services/components/contributor-service-status.select";
 import {ContributorServiceListPage} from "@app/registry/contributor-services/pages/contributor-service-list.page";
 import {ContributorServiceDetailPage} from "@app/registry/contributor-services/pages/contributor-service-detail.page";
+import {
+    ContributorAccountStatusSelect
+} from "@app/registry/contributor-accounts/components/contributor-account-status.select";
+import {ContributorAccountStatusPipe} from "@app/shared/pipes/contributor-account-status.pipe";
+import {ContributorServiceStatusPipe} from "@app/shared/pipes/contributor-service-status.pipe";
 
 @NgModule({
     imports: [
@@ -204,9 +209,6 @@ import {ContributorServiceDetailPage} from "@app/registry/contributor-services/p
         ContributorLookup,
         ContributorListPage,
         ContributorDetailPage,
-        ContributorAccountPredormantListPage,
-        ContributorAccountDormantListPage,
-
         // contributor service
         ContributorServiceAutocomplete,
         ContributorServiceTooltip,
@@ -214,12 +216,15 @@ import {ContributorServiceDetailPage} from "@app/registry/contributor-services/p
         ContributorServiceListPage,
         ContributorServiceDetailPage,
         // contributor account
+        ContributorAccountStatusSelect,
         ContributorAccountTooltip,
         ContributorAccountAllocationSelect,
         ContributorAccountEntryTable,
         ContributorAccountAutocomplete,
         ContributorAccountListPage,
         ContributorAccountDetailPage,
+        ContributorAccountPredormantListPage,
+        ContributorAccountDormantListPage,
         // todo: detail, list
         //contributor revision
         ContributorRevisionTypeSelect,
@@ -260,6 +265,7 @@ import {ContributorServiceDetailPage} from "@app/registry/contributor-services/p
         ContributorTooltip,
         ContributionCodeAutocomplete,
         DormantCodeAutocomplete,
+        ContributorAccountStatusSelect,
         ContributorAccountTooltip,
         ContributorAccountAutocomplete,
         ContributorAccountAllocationSelect,
@@ -268,6 +274,8 @@ import {ContributorServiceDetailPage} from "@app/registry/contributor-services/p
     ],
     providers: [
         ContributorStatusPipe,
+        ContributorServiceStatusPipe,
+        ContributorAccountStatusPipe,
         ContributorAccountAllocationPipe,
         ContributorAccountJournalCategoryPipe,
         ContributorRevisionTypePipe,

@@ -95,8 +95,12 @@
                     <p-tabPanel header="Additonal Information">
                         <div class="formgrid grid">
                             <div class="field col-4">
-                                <label class="text-gray-500">Military No</label>
-                                <p>{{ hajjWithdrawal?.verifiedDate }}</p>
+                                <label class="text-gray-500">Departure</label>
+                                <p>{{ hajjWithdrawal?.departureDate | date:'yyyy-MM-dd' }}</p>
+                            </div>
+                            <div class="field col-4">
+                                <label class="text-gray-500">Arrival</label>
+                                <p>{{ hajjWithdrawal?.arrivalDate | date:'yyyy-MM-dd' }}</p>
                             </div>
                         </div>
                     </p-tabPanel>

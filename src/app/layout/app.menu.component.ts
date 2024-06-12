@@ -67,6 +67,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         routerLink: ['/registry/contributors']
                     },
                     {
+                        label: 'Contributor Services',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/registry/contributor-services']
+                    },
+                    {
                         label: 'Contributor Accounts',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/contributor-accounts']
