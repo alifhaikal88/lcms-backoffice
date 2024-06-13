@@ -523,18 +523,27 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
 
 
 
-.task-card.p-card {
+.lcms-task-top-card.p-card {
     margin-bottom: 1rem !important;
+    padding: 2rem !important;
 }
 
-lcms-hajj-withdrawal-request-page h4{
+.lcms-task-tab-card.p-card {
+    padding: 2rem !important;
+}
+
+.lcms-task-number-card.p-card {
+    padding: 2rem !important;
+}
+
+.lcms-task-top-card.p-card h4{
     font-family: 'Inter', sans-serif;
     margin: 0 !important;
     text-transform: uppercase !important;
     font-weight: 900 !important;
 }
 
-lcms-hajj-withdrawal-request-page h6{
+.lcms-task-top-card.p-card h6{
     margin: 0 !important;
     color: #9e9e9e !important;
 }
@@ -543,77 +552,52 @@ lcms-flow-state-badge {
     margin-right: 0.75rem !important;
 }
 
-lcms-hajj-withdrawal-request-page .p-card .p-button-icon-only {
+.lcms-task-menu-icon .p-button-icon-only {
     background: none !important;
     margin-bottom: 2rem !important;
 }
 
-lcms-hajj-withdrawal-request-page .pi-ellipsis-v  {
+.lcms-task-menu-icon .pi-ellipsis-v  {
     color: black !important;
     font-size: 1.5rem !important;
 }
 
-lcms-hajj-withdrawal-request-page .p-divider.p-divider-horizontal {
+.lcms-task-card-divider .p-divider.p-divider-horizontal {
     margin-top: 1rem  !important;
     margin-bottom: 2rem  !important;
 }
 
-lcms-hajj-withdrawal-request-page .field.col-4 {
+.lcms-task-card-field .field.col-4 {
     margin-bottom: 2rem !important;
 }
 
-lcms-hajj-withdrawal-request-page .field.col-4 p {
+.lcms-task-card-field .field.col-4 p {
     font-size: 1.1rem !important;
 }
 
-lcms-hajj-withdrawal-request-page .field:nth-child(7),
-lcms-hajj-withdrawal-request-page .field:nth-child(8),
-lcms-hajj-withdrawal-request-page .field:nth-child(9) {
+.lcms-task-card-field .field:nth-child(7),
+.lcms-task-card-field .field:nth-child(8),
+.lcms-task-card-field .field:nth-child(9) {
     margin-bottom: 0 !important; /* Remove margin-bottom */
 }
 
-lcms-hajj-withdrawal-request-page .p-card {
-    padding: 2rem !important;
-}
-
-.lcms-number-card p {
+.lcms-task-number-card p {
     font-weight: 700 !important;
 }
 
-.lcms-number-card {
+.lcms-task-number-card {
     background: linear-gradient(90deg, #000 0%, #212765 100%);
     filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
     height: 100%
 }
 
-lcms-hajj-withdrawal-request-page .p-tabview-panels {
-    margin-top: 1rem !important;
-    padding: 0 !important;
-}
-
-lcms-hajj-withdrawal-request-page .p-card .p-datatable .p-datatable-thead{
+.lcms-task-tab-card.p-card .p-datatable .p-datatable-thead{
     background: #212765 !important;
 }
 
-lcms-hajj-withdrawal-request-page .gird {
-    height: 100vh;
-}
-
-
-.content {
-    height: 100%;
-}
-
-.screen-height {
-    height: 87vh;
-}
-
-.blue{
-    background-color: blue !important;
-}
-
-.red{
-    background-color: red !important;
+.lcms-task-tab-card.p-card .p-tabview-panels {
+    margin-top: 1rem !important;
+    padding: 0 !important;
 }
 
 .col-9 {
@@ -627,13 +611,15 @@ lcms-hajj-withdrawal-request-page .gird {
 
 
 
-/* Hajj Withdrawal Request Start */
+
+/* Withdrawal Task End */
 
 
 
 
 
 /* Task Button Start */
+
 
 
 

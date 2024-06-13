@@ -1,9 +1,9 @@
 
 
-    <div class="task-card p-card">
+    <div class="lcms-task-top-card p-card">
         <div class="flex justify-content-between align-items-center">
             <div class="flex-row justify-content-between">
-                <h4 class="mb-1"> Hajj Withdrawal </h4>
+                <h4 class="mb-1 task-title-header"> Hajj Withdrawal </h4>
                 <h6> {{ hajjWithdrawalTask?.referenceNo }} </h6>
             </div>
             <div class="flex">
@@ -15,6 +15,7 @@
                 <p-button
                     icon="pi pi-ellipsis-v"
                     styleClass="p-button-rounded p-button-text  p-button-md"
+                    class="lcms-task-menu-icon"
                     (click)="onShowMenu($event,actionContextMenu)">
                 </p-button>
 
@@ -22,9 +23,10 @@
             </div>
         </div>
 
-        <p-divider></p-divider>
+        <p-divider class="lcms-task-card-divider"></p-divider>
 
-        <div class="formgrid grid" *ngIf="hajjWithdrawalTask && hajjWithdrawalTask.document as document">
+        <div class="formgrid grid lcms-task-card-field" *ngIf="hajjWithdrawalTask && hajjWithdrawalTask.document as
+        document">
             <div class="field col-4">
                 <label class="text-gray-500">Military No</label>
                 <p>{{ document.militaryNo }}</p>
@@ -78,7 +80,7 @@
 
     <div class="flex gap-3">
         <div class="col-9 flex flex-column">
-            <div class="p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
+            <div class="lcms-task-tab-card p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
                 <p-tabView>
                     <p-tabPanel header="Documents">
                         <lcms-hajj-withdrawal-document-table
@@ -108,7 +110,7 @@
             </div>
         </div>
         <div class="flex-grow">
-            <div class="p-card lcms-number-card">
+            <div class="lcms-task-number-card p-card">
                 <div class="grid">
                     <div class="field col-12">
                         <label class="text-gray-500">Entitled</label>
