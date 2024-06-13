@@ -104,6 +104,12 @@
                         </div>
                     </div>
                 </p-tabPanel>
+                <p-tabPanel header="SPBL Journal">
+                    <lcms-hajj-withdrawal-document-checklist-table
+                        [hajjWithdrawal]="this.hajjWithdrawal"
+                        [withdrawalDocumentChecklists]="hajjWithdrawalDocumentChecklists$|async">
+                    </lcms-hajj-withdrawal-document-checklist-table>
+                </p-tabPanel>
             </p-tabView>
         </div>
     </div>
