@@ -1,3 +1,31 @@
+<div class="mb-5">
+    <p-toolbar>
+        <div class="dashboard-view-header">Archived</div>
+        <form [formGroup]="searchForm" class="flex">
+            <div class="mr-3">
+                         <span class="block p-input-icon-left">
+                             <i class="pi pi-search mr-3"></i>
+                             <input pInputText type="text"
+                                 placeholder="Search..."
+                                 formControlName="filter"/>
+                         </span>
+            </div>
+            <div class="mr-3">
+                <p-calendar
+                    [showIcon]="false"
+                    formControlName="fromDate">
+                </p-calendar>
+            </div>
+            <div class="mr-3">
+                <p-calendar
+                    [showIcon]="false"
+                    formControlName="toDate">
+                </p-calendar>
+            </div>
+            <p-button label="Search" icon="pi pi-search"></p-button>
+        </form>
+    </p-toolbar>
+</div>
 <p-table #tbl
          (onLazyLoad)="loadArchivedRecords($event)"
          [lazyLoadOnInit]="true"
@@ -6,31 +34,6 @@
          [rows]="30"
          [totalRecords]="(hajjWithdrawalRecordResult$ | async)?.totalSize || 0"
          [value]="(hajjWithdrawalRecordResult$ | async)?.data || []">
-    <ng-template pTemplate="caption">
-        <div class="flex flex-column">
-             <h5 class="m-0">Archived</h5>
-             <div class="flex flex-column md:flex-column mt-6">
-                <form [formGroup]="searchForm">
-                     <div class="field">
-                         <span class="block p-input-icon-left">
-                             <i class="pi pi-search"></i>
-                             <input pInputText type="text"
-                                    placeholder="Search..."
-                             formControlName="filter"/>
-                         </span>
-                     </div>
-                     <div class="field">
-                         <p-calendar [showIcon]="true" formControlName="fromDate"></p-calendar>
-                     </div>
-                     <div class="field">
-                         <p-calendar [showIcon]="true" formControlName="toDate"></p-calendar>
-                     </div>
-                     <!-- Search Button -->
-                 <p-button label="Search" icon="pi pi-search"></p-button>
-                 </form>
-             </div>
-         </div>
-    </ng-template>
     <ng-template let-columns pTemplate="header">
         <tr>
             <th class="col-2 text-left">Ref No</th>
