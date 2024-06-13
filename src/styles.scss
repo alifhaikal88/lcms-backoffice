@@ -581,8 +581,10 @@ lcms-flow-state-badge {
     margin-bottom: 0 !important; /* Remove margin-bottom */
 }
 
-.lcms-task-number-card p {
+.lcms-task-number-card.p-card p {
+    font-size: 1.2rem !important;
     font-weight: 700 !important;
+    color: white !important;
 }
 
 .lcms-task-number-card {
