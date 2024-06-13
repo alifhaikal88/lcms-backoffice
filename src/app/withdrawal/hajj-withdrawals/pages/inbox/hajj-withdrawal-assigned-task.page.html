@@ -1,3 +1,8 @@
+<div class="mb-5">
+    <p-toolbar>
+        <div class="dashboard-view-header">My Task</div>
+    </p-toolbar>
+</div>
 <p-table
     (onLazyLoad)="loadAssignedTasks($event)"
     [lazyLoadOnInit]="false"
@@ -6,16 +11,7 @@
     [rows]="30"
     [totalRecords]="(hajjWithdrawalAssignedTaskResult$ | async)?.totalSize || 0"
     [value]="(hajjWithdrawalAssignedTaskResult$ | async)?.data || []">
-    <ng-template pTemplate="caption">
-        <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
-            <h5 class="m-0">My Tasks</h5>
-            <span class="block mt-2 md:mt-0 p-input-icon-left">
-<!--                <i class="pi pi-search"></i>-->
-                <!--                <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."-->
-                <!--                       class="w-full sm:w-auto"/>-->
-            </span>
-        </div>
-    </ng-template>
+
     <ng-template let-columns pTemplate="header">
         <tr>
             <th class="col-2 text-left">Ref No</th>
@@ -47,10 +43,10 @@
             </td>
             <td class="text-center">
                 <p-button pRipple
-                          class="ml-1"
-                          [pTooltip]="'View'"
-                          [icon]="'pi pi-eye'"
-                          (click)="viewTask(rowData?.taskId)">
+                    class="ml-1"
+                    [pTooltip]="'View'"
+                    [icon]="'pi pi-eye'"
+                    (click)="viewTask(rowData?.taskId)">
                 </p-button>
             </td>
         </tr>
@@ -67,5 +63,4 @@
         </div>
     </ng-template>
 </p-table>
-
 
