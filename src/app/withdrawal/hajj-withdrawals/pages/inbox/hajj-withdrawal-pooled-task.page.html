@@ -1,6 +1,9 @@
 <div class="mb-5">
     <p-toolbar>
-        <div class="dashboard-view-header">My Task</div>
+        <div class="dashboard-view-header">Open</div>
+        <ng-template pTemplate="right">
+            <button pButton pRipple label="Start New" class="w-full p-button-outlined" routerLink="/withdrawal/hajj-withdrawals/workflow/new"></button>
+        </ng-template>
     </p-toolbar>
 </div>
 <p-table

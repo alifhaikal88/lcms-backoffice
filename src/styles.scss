@@ -163,7 +163,7 @@ lcms-dashboard-view-page h3 {
 }
 
 .layout-sidebar {
-    background: linear-gradient(181deg, #000 0%, #212765 100%);
+    background: linear-gradient(180deg, #000 0%, #212765 100%);
     filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
 }
 
@@ -181,12 +181,20 @@ lcms-dashboard-view-page h3 {
     }
 }
 
+
+
+
+
 /* Sidebar End */
 
 
 
 
 /* Footer Start */
+
+
+
+
 
 lcms-footer {
     z-index: 0;
@@ -196,13 +204,50 @@ lcms-footer {
     padding-left: 4rem;
 }
 
+
+
+
+
 /* Footer End */
 
 
 
 
 
+
+/* Task Sidebar Start*/
+
+
+
+
+
+.ltat-gradient {
+    background: linear-gradient(90deg, #000 0%, #606063 100%);
+    filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
+}
+
+.ltat-gradient-active {
+    background: linear-gradient(90deg, #000 0%, #616ef6 100%);
+    filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
+}
+
+lcms-hajj-withdrawal-sidebar .text-900 {
+    color: #c6c6c6 !important;
+}
+
+
+
+
+/* Task Sidebar End */
+
+
+
+
+
 /* Icons Start */
+
+
+
 
 .pi-camera {
     content: url('/assets/icons/money-in.svg');
@@ -227,6 +272,10 @@ lcms-footer {
 .pi-home {
     font-size: 1.5em !important; /* Adjust the size as needed */
 }
+
+
+
+
 
 /* Icons End */
 
