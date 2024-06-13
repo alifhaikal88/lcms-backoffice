@@ -87,6 +87,16 @@ export class DashboardService {
         return this.http.get<DashboardWithdrawal[]>(url);
     }
 
+    findRecentInServiceDashboardWithdrawals(): Observable<DashboardWithdrawal[]> {
+        const url = `${this.ENDPOINT_API}/recent-in-service-withdrawals`;
+        return this.http.get<DashboardWithdrawal[]>(url);
+    }
+
+    findRecentEndServiceDashboardWithdrawals(): Observable<DashboardWithdrawal[]> {
+        const url = `${this.ENDPOINT_API}/recent-end-service-withdrawals`;
+        return this.http.get<DashboardWithdrawal[]>(url);
+    }
+
     // ============================================================================================
     // FD
     // ============================================================================================

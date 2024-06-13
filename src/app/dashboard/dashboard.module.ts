@@ -38,6 +38,8 @@ import {ContributionVsWithdrawalBarchartCard} from "@app/dashboard/components/co
 import {TaskSummaryMetricCard} from "@app/dashboard/components/task-summary-metric.card";
 import {NumberMetricCard} from "@app/dashboard/components/number-metric.card";
 import {TodayPaymentBudgetProgressBarCard} from "@app/dashboard/components/today-payment-budget-progress-bar.card";
+import {RecentInServiceWithdrawalCard} from "@app/dashboard/components/recent-in-service-withdrawal-task.card";
+import {RecentOutServiceWithdrawalCard} from "@app/dashboard/components/recent-out-service-withdrawal-task.card";
 
 @NgModule({
     imports: [
@@ -57,6 +59,8 @@ import {TodayPaymentBudgetProgressBarCard} from "@app/dashboard/components/today
         TodayPaymentBudgetProgressBarCard,
         RecentPaymentBudgetCard,
         RecentWithdrawalCard,
+        RecentInServiceWithdrawalCard,
+        RecentOutServiceWithdrawalCard,
         ContributionVsWithdrawalBarchartCard,
         TaskSummaryMetricCard,
         NumberMetricCard,

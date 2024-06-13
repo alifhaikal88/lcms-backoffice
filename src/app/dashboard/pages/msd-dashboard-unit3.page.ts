@@ -15,7 +15,8 @@ import {TaskMetric} from "@app/shared/models/task-metric.model";
 export class MsdDashboardUnit3Page implements OnInit {
     display = false;
     taskMetrics: TaskMetric[] = [];
-    withdrawals: DashboardWithdrawal[] = []
+    inServiceWithdrawals: DashboardWithdrawal[] = []
+    endServiceWithdrawals: DashboardWithdrawal[] = []
 
     constructor(
         private store: Store<any>,
@@ -31,13 +32,17 @@ export class MsdDashboardUnit3Page implements OnInit {
                     this.taskMetrics = metrics;
                 }
             );
-
-        this.dashboardService.findRecentDashboardWithdrawals().pipe(
+        this.dashboardService.findRecentInServiceDashboardWithdrawals().pipe(
             untilDestroyed(this))
             .subscribe(withdrawals => {
-                    this.withdrawals = withdrawals;
+                    this.inServiceWithdrawals = withdrawals;
+                }
+            );
+        this.dashboardService.findRecentEndServiceDashboardWithdrawals().pipe(
+            untilDestroyed(this))
+            .subscribe(withdrawals => {
+                    this.endServiceWithdrawals = withdrawals;
                 }
             );
     }
-
 }

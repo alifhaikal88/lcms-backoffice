@@ -5,6 +5,7 @@ import {AppState} from '@app/core/core.state';
 import {HajjWithdrawalTaskStarter} from "@app/shared/models/hajj-withdrawal-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {startHajjWithdrawalTaskAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
+import {WithdrawalSource} from "@app/shared/models/withdrawal-source.enum";
 
 @Component({
     selector: 'lcms-hajj-withdrawal-task-starter-page',
@@ -19,10 +20,10 @@ export class HajjWithdrawalTaskStarterPage implements OnInit {
                 public store: Store<AppState>) {
         this.editorForm = this.fb.group({
             militaryNo: [null, Validators.required],
-            withdrawalSource: [null, Validators.required],
-            verifiedDate: [null, Validators.required],
-            arrivalDate: [null, Validators.required],
-            departureDate: [null, Validators.required],
+            withdrawalSource: [WithdrawalSource.MYWIRA, Validators.required],
+            verifiedDate: [new Date(), Validators.required],
+            arrivalDate: [new Date(), Validators.required],
+            departureDate: [new Date(), Validators.required],
         });
 
     }

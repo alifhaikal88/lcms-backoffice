@@ -7,8 +7,14 @@
                 <li>Account No: {{ account.accountNo }}</li>
                 <li>Account Type: {{ account.accountType }}</li>
                 <li>Account Status: {{ account.accountStatus }}</li>
-<!--                <li>Current Balance: {{ account.currentBalance | currency }}</li>-->
+                <!--                <li>Current Balance: {{ account.currentBalance | currency }}</li>-->
             </ul>
+            <button (click)="goToAccount(account)"
+                    class="p-button-text"
+                    label="View Account"
+                    pButton
+                    pRipple></button>
+
         </p-card>
     </div>
 </div>

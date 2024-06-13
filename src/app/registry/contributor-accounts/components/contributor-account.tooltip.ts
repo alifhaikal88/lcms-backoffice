@@ -1,5 +1,6 @@
-import { Component, Input } from '@angular/core';
+import {Component, Input} from '@angular/core';
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {Router} from "@angular/router";
 
 @Component({
     selector: 'lcms-contributor-account-tooltip',
@@ -7,8 +8,15 @@ import {ContributorAccount} from "@app/shared/models/contributor-account.model";
     styleUrls: ['./contributor-account.tooltip.css']
 })
 export class ContributorAccountTooltip {
+
+
     @Input() account: ContributorAccount;
     showCard = false; // Controls the visibility of the card
 
-    constructor() {}
+    constructor(private router: Router) {
+    }
+
+    goToAccount(account: ContributorAccount) {
+        this.router.navigate(['/registry/contributor-accounts', account.uuid]);
+    }
 }

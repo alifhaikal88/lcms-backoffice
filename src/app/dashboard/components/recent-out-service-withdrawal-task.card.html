@@ -1,0 +1,45 @@
+<div class="p-card px-3 py-3">
+    <div class="flex justify-content-between">
+        <h4>Recent Withdrawal Tasks</h4>
+        <div class="flex">
+            <p-button
+                icon="pi pi-ellipsis-v"
+                styleClass="p-button-rounded p-button-text  p-button-md"
+                (click)="onShowMenu($event,actionContextMenu)">
+            </p-button>
+            <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+        </div>
+    </div>
+    <p>Your withdrawal tasks</p>
+    <p-table
+        [value]="withdrawals"
+        [paginator]="false"
+        [rows]="5"
+        responsiveLayout="scroll">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Action</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-withdrawal>
+            <tr>
+                <td>{{ withdrawal.withdrawalNo }}</td>
+                <td>{{ withdrawal.name }}</td>
+                <td>
+                            <span [class]="'withdrawal-badge type-' + withdrawal.withdrawalType.toLowerCase()">
+                                {{ withdrawal.withdrawalType }}
+                            </span>
+                </td>
+                <td>
+                    <button pButton type="button" icon="pi pi-eye"
+                            (click)="viewWithdrawalTask(withdrawal)"
+                    ></button>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+</div>
