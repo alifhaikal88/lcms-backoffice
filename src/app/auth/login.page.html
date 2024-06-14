@@ -1,29 +1,30 @@
-<div class="flex h-screen">
-    <div class="w-full lg:w-4 h-full text-center px-6 py-6 flex flex-column justify-content-between">
-        <img [src]="'assets/layout/images/ltat_logo_small.png'" height="121px" width="90px" alt="LCMS" />
+<div class="lcms-gradient-background flex justify-content-center align-items-center h-screen p-8">
 
-        <div class="flex flex-column align-items-center gap-4" [formGroup]="loginForm">
-            <div class="mb-3">
-                <h2>Login to your account</h2>
+    <div class="lcms-login-card h-full w-full flex justify-content-between align-items-center">
+
+        <div class="flex flex-column justify-content-between h-full p-6" [formGroup]="loginForm">
+            <div>
+                <img [src]="'assets/layout/images/ltat_logo_small.png'" height="auto" width="100px" alt="LCMS" />
+                <div class="lcms-login-title">Welcome.</div>
+            </div>
+
+            <div class="flex flex-column gap-4">
+                <div class="lcms-login-subheader">Login to your account.</div>
+                <input pInputText id="username" placeholder="Staff ID" formControlName="username" class="w-25rem h-3rem"/>
+                <p-password  id="password" placeholder="Password" inputStyleClass="w-25rem h-3rem"
+                    formControlName="password"></p-password>
+                <button pButton id="loginButton" label="LOGIN" type="button" class="w-25rem h-3rem"
+                    (click)="login()"></button>
+                <button pButton id="registerButton" label="REGISTER" type="button" class="w-25rem h-3rem"
+                    (click)="login()"></button>
                 <p>Forgot password? <a class="text-primary hover:underline cursor-pointer font-medium">Click here</a> to reset.</p>
             </div>
-            <input pInputText id="username" placeholder="Staff ID" formControlName="username" class="w-20rem"/>
-            <p-password  id="password" placeholder="Password" inputStyleClass="w-20rem" formControlName="password"></p-password>
-            <button pButton id="loginButton" label="CONTINUE" type="button" class="w-20rem" (click)="login()"></button>
         </div>
 
-        <p class="text-color-secondary font-semibold">A problem? <a class="text-primary hover:underline cursor-pointer font-medium">Click here</a> and let us help you.</p>
-    </div>
-    <div class="w-8 hidden lg:flex flex-column justify-content-between align-items-center px-6 py-6 bg-cover bg-norepeat" style="background-image: url('assets/demo/images/auth/bg-login.png')">
-        <div class="mt-auto mb-auto">
-            <span class="inline text-white text-7xl font-semibold" style="background-color: #ffcc00;">Access to your <br/>LCMS Account</span>
-            <!-- span class="inline text-white text-3xl mt-4" style="background-color: #ffcc00;">At LTAT, we strive towards becoming a world-class pension fund <br/>to realize the retirement aspirations of our members.
-                                                         </span -->
-        </div>
-        <div class="flex align-items-center gap-5">
-            <span class="text-white font-semibold">Our Members, Our Pride</span>
-            <!-- i class="pi pi-github text-3xl p-1 surface-overlay border-circle cursor-pointer"></i -->
-            <!-- i class="pi pi-twitter text-3xl p-1 surface-overlay border-circle cursor-pointer"></i -->
+        <div class="h-full p-2">
+            <img [src]="'assets/layout/images/login-image.webp'" alt="LCMS"
+                class="align-content-end h-full"/>
         </div>
     </div>
+
 </div>
