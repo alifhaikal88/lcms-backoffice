@@ -1,14 +1,35 @@
-<div class="hover-container" (mouseenter)="showCard = true" (mouseleave)="showCard = false">
-    <span class="text-container">{{ contributor.nricNo }} - {{ contributor.name }}</span>
-    <i class="pi pi-info-circle" style="cursor: pointer;"></i>
-    <div *ngIf="showCard" class="info-card">
-        <p-card styleClass="ui-card-shadow" [style]="{'width':'300px'}">
-            <ul>
-                <li>Name: {{ contributor.name }}</li>
-                <li>NRIC: {{ contributor.nricNo }}</li>
-                <li>BirthDate: {{ contributor.birthDate | date:'yyyy-mm-dd'}}</li>
-                <li>Gender: {{ contributor.gender | genderPipe}}</li>
-                <li>Race: {{ contributor.race | racePipe }}</li>
+<div class="lcms-hover-container" (mouseenter)="showCard = true" (mouseleave)="showCard = false">
+    <div class="flex align-items-center gap-2">
+        <span class="text-container">{{ contributor.nricNo }} - {{ contributor.name }}</span>
+        <i class="pi pi-info-circle" style="cursor: pointer; color: var(--primary-color);"></i>
+    </div>
+    <div *ngIf="showCard" class="mt-5">
+        <p-card class="info-card-content p-0">
+            <ul class="info-list mr-5 ml-5 mt-0 mb-0 p-0">
+                <li class="flex justify-content-between w-20rem">
+                    <span class="label">Name:</span>
+                    <span class="value">{{ contributor.name }}</span>
+                </li>
+                <p-divider></p-divider>
+                <li class="flex justify-content-between w-20rem">
+                    <span class="label">NRIC:</span>
+                    <span class="value">{{ contributor.nricNo }}</span>
+                </li>
+                <p-divider></p-divider>
+                <li class="flex justify-content-between w-20rem">
+                    <span class="label">BirthDate:</span>
+                    <span class="value">{{ contributor.birthDate | date:'yyyy-MM-dd' }}</span>
+                </li>
+                <p-divider></p-divider>
+                <li class="flex justify-content-between w-20rem">
+                    <span class="label">Gender:</span>
+                    <span class="value">{{ contributor.gender | genderPipe }}</span>
+                </li>
+                <p-divider></p-divider>
+                <li class="flex justify-content-between w-20rem">
+                    <span class="label">Race:</span>
+                    <span class="value">{{ contributor.race | racePipe }}</span>
+                </li>
                 <!-- Add more details as necessary -->
             </ul>
         </p-card>
