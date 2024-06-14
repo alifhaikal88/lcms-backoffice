@@ -1,23 +1,23 @@
 <div class="lcms-task-top-card p-card">
     <div class="flex justify-content-between align-items-center">
         <div class="flex-row justify-content-between">
-            <h4 class="mb-1 task-title-header"> Hajj Withdrawal </h4>
+            <h3 class="mb-1 task-title-header"> Hajj Withdrawal </h3>
             <h6> {{ hajjWithdrawalTask?.referenceNo }} </h6>
         </div>
-        <div class="flex">
+        <div class="flex align-items-center">
             <lcms-flow-state-badge
                 [states]="states"
                 [currentState]="hajjWithdrawalTask?.flowState">
             </lcms-flow-state-badge>
-
-            <p-button
-                icon="pi pi-ellipsis-v"
-                styleClass="p-button-rounded p-button-text  p-button-md"
-                class="lcms-task-menu-icon"
-                (click)="onShowMenu($event,actionContextMenu)">
-            </p-button>
-
-            <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+            <div>
+                <p-button
+                    icon="pi pi-ellipsis-v"
+                    styleClass="p-button-rounded p-button-text p-button-md"
+                    class="lcms-task-menu-icon"
+                    (click)="onShowMenu($event,actionContextMenu)">
+                </p-button>
+                <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+            </div>
         </div>
     </div>
 
