@@ -578,108 +578,96 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
 
 
 
-.lcms-task-top-card.p-card {
-    margin-bottom: 1rem !important;
-    padding: 2rem !important;
+.lcms-task-top-card {
+    &.p-card {
+        margin-bottom: 1rem !important;
+        padding: 2rem !important;
+
+        h4 {
+            font-family: 'Inter', sans-serif;
+            margin: 0 !important;
+            text-transform: uppercase !important;
+            font-weight: 900 !important;
+        }
+
+        h6 {
+            margin: 0 !important;
+            color: #9e9e9e !important;
+        }
+
+        .lcms-task-card-divider {
+            .p-divider.p-divider-horizontal {
+                margin-top: 1rem !important;
+                margin-bottom: 2rem !important;
+            }
+        }
+
+        .lcms-task-card-field {
+            .field.col-4 {
+                margin-bottom: 2rem !important;
+
+                p {
+                    font-size: 1.1rem !important;
+                }
+            }
+
+            .field:nth-child(7),
+            .field:nth-child(8),
+            .field:nth-child(9) {
+                margin-bottom: 0 !important; /* Remove margin-bottom */
+            }
+        }
+    }
+
+    .lcms-flow-state-badge {
+        margin-right: 0.75rem !important;
+    }
+
+    .lcms-task-menu-icon {
+        .p-button-icon-only {
+            background: none !important;
+            margin-bottom: 2rem !important;
+        }
+
+        .pi-ellipsis-v {
+            color: black !important;
+            font-size: 1.5rem !important;
+        }
+    }
 }
 
-.lcms-task-tab-card.p-card {
-    padding: 2rem !important;
-}
+.lcms-task-tab-card {
+    &.p-card {
+        padding: 2rem !important;
 
-.lcms-task-number-card.p-card {
-    padding: 2rem !important;
-}
+        .p-datatable {
+            .p-datatable-thead {
+                background: #212765 !important;
+            }
+        }
 
-.lcms-task-top-card.p-card h4 {
-    font-family: 'Inter', sans-serif;
-    margin: 0 !important;
-    text-transform: uppercase !important;
-    font-weight: 900 !important;
-}
-
-.lcms-task-top-card.p-card h6 {
-    margin: 0 !important;
-    color: #9e9e9e !important;
-}
-
-lcms-flow-state-badge {
-    margin-right: 0.75rem !important;
-}
-
-.lcms-task-menu-icon .p-button-icon-only {
-    background: none !important;
-    margin-bottom: 2rem !important;
-}
-
-.lcms-task-menu-icon .pi-ellipsis-v  {
-    color: black !important;
-    font-size: 1.5rem !important;
-}
-
-.lcms-task-card-divider .p-divider.p-divider-horizontal {
-    margin-top: 1rem  !important;
-    margin-bottom: 2rem  !important;
-}
-
-.lcms-task-card-field .field.col-4 {
-    margin-bottom: 2rem !important;
-}
-
-.lcms-task-card-field .field.col-4 p {
-    font-size: 1.1rem !important;
-}
-
-.lcms-task-card-field .field:nth-child(7),
-.lcms-task-card-field .field:nth-child(8),
-.lcms-task-card-field .field:nth-child(9) {
-    margin-bottom: 0 !important; /* Remove margin-bottom */
-}
-
-.lcms-task-number-card.p-card p {
-    font-size: 1.2rem !important;
-    font-weight: 700 !important;
-    color: white !important;
+        .p-tabview-panels {
+            margin-top: 1rem !important;
+            padding: 0 !important;
+        }
+    }
 }
 
 .lcms-task-number-card {
-    background: linear-gradient(90deg, #000 0%, #212765 100%);
-    filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
-    height: 100%
+    &.p-card {
+        padding: 2rem !important;
+
+        p {
+            font-size: 1.2rem !important;
+            font-weight: 700 !important;
+            color: white !important;
+        }
+
+        background: linear-gradient(90deg, #000 0%, #212765 100%);
+        filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
+        height: 100%;
+    }
 }
-
-.lcms-task-tab-card.p-card .p-datatable .p-datatable-thead {
-    background: #212765 !important;
-}
-
-.lcms-task-tab-card.p-card .p-tabview-panels {
-    margin-top: 1rem !important;
-    padding: 0 !important;
-}
-
-.col-9 {
-    padding: 0 !important;
-}
-
-.col-3 {
-    padding: 0 !important;
-}
-
-
-
-
-
-/* Withdrawal Task End */
-
-
-
-
-
-/* Task Button Start */
-
-
-
-
 
 .lcms-button-back {
     width: 9rem !important;
@@ -719,6 +707,36 @@ lcms-flow-state-badge {
     letter-spacing: 0.7px !important;
     align-items: center;
 }
+
+.p-tabview .p-tabview-nav li .p-tabview-nav-link  {
+    padding-top: 0;
+}
+
+.col-9 {
+    padding: 0 !important;
+}
+
+.col-3 {
+    padding: 0 !important;
+}
+
+
+
+
+
+/* Withdrawal Task End */
+
+
+
+
+
+/* Task Button Start */
+
+
+
+
+
+
 
 .p-tabview .p-tabview-nav li .p-tabview-nav-link  {
     padding-top: 0;
