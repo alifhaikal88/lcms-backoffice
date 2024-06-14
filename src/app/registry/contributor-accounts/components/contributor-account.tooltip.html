@@ -1,20 +1,26 @@
-<div class="hover-container" (mouseenter)="showCard = true" (mouseleave)="showCard = false">
-    <span class="text-container">{{ account.accountNo }}</span>
-    <i class="pi pi-info-circle" style="cursor: pointer;"></i>
-    <div *ngIf="showCard" class="info-card">
-        <p-card styleClass="ui-card-shadow" [style]="{'width':'300px'}">
-            <ul>
-                <li>Account No: {{ account.accountNo }}</li>
-                <li>Account Type: {{ account.accountType }}</li>
-                <li>Account Status: {{ account.accountStatus }}</li>
-                <!--                <li>Current Balance: {{ account.currentBalance | currency }}</li>-->
+<div class="lcms-hover-container" (mouseenter)="showCard = true" (mouseleave)="showCard = true">
+    <div class="flex align-items-center gap-2">
+        <span class="text-container">{{ account.accountNo }}</span>
+        <i class="pi pi-info-circle" style="cursor: pointer; color: var(--primary-color);"></i>
+    </div>
+    <div *ngIf="showCard" class="mt-5">
+        <p-card class="info-card-content p-0">
+            <ul class="info-list mr-5 ml-5 mt-0 mb-0 p-0">
+                <li class="flex justify-content-between w-20rem"><span class="label">Account No:</span>
+                    <span class="value">{{ account.accountNo }}</span></li>
+                <p-divider></p-divider>
+                <li class="flex justify-content-between w-20rem"><span class="label">Account Type:</span>
+                    <span class="value">{{ account.accountType }}</span></li>
+                <p-divider></p-divider>
+                <li class="flex justify-content-between w-20rem"><span class="label">Account Status:</span> <span
+                    class="value">{{ account.accountStatus }}</span></li>
             </ul>
             <button (click)="goToAccount(account)"
-                    class="p-button-text"
-                    label="View Account"
-                    pButton
-                    pRipple></button>
-
+                class="p-button-text w-full mt-5"
+                label="View Account"
+                pButton
+                pRipple></button>
         </p-card>
     </div>
 </div>
+

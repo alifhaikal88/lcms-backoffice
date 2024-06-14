@@ -5,7 +5,6 @@ import {Router} from "@angular/router";
 @Component({
     selector: 'lcms-contributor-account-tooltip',
     templateUrl: './contributor-account.tooltip.html',
-    styleUrls: ['./contributor-account.tooltip.css']
 })
 export class ContributorAccountTooltip {
 

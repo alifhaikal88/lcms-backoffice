@@ -729,6 +729,56 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
 
 
 
+/* Tooltip Start */
+
+
+
+
+
+.lcms-hover-container {
+    position: relative;
+    display: inline-block;
+
+    .text-container {
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    & .p-card {
+        background: linear-gradient(90deg, #212765 0%, #616ef6 100%);
+    }
+
+    .info-card-content {
+        .info-list {
+            li {
+                .label {
+                    color: white;
+                }
+
+                .value {
+                    color: white;
+                    font-weight: bold;
+                }
+            }
+        }
+
+        .p-button-text {
+            text-align: center;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+    }
+}
+
+
+
+
+
+/* Tootip End */
+
+
+
+
 
 /* Task Button Start */
 
