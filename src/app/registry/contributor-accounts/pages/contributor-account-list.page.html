@@ -1,4 +1,4 @@
-<div class="p-grid">
+<div class="p-grid lcms-list">
     <div class="col-12">
         <div class="p-card px-3 py-3">
             <p-toolbar styleClass="mb-4">
@@ -33,13 +33,13 @@
                 [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="col-1-25 text-left">Account No</th>
+                        <th class="col-1-5 text-left">Account No</th>
                         <th class="text-left">Name</th>
-                        <th class="col-2 text-center">Type</th>
-                        <th class="col-1 text-center">Start Date</th>
-                        <th class="col-1 text-center">End Date</th>
-                        <th class="col-1 text-center">Status</th>
-                        <th class="col-2 text-center">Action</th>
+                        <th class="col-1-5 text-center">Type</th>
+                        <th class="col-1-5 text-center">Start Date</th>
+                        <th class="col-1-5 text-center">End Date</th>
+                        <th class="col-1-5 text-center">Status</th>
+                        <th class="col-1-5 text-center">Action</th>
                     </tr>
                 </ng-template>
                 <ng-template let-rowData pTemplate="body">
