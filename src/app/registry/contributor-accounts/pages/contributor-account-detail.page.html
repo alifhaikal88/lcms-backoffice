@@ -84,145 +84,142 @@
     </div>
 </div>
 
-
-
-<div class="col-12 flex flex-column">
-    <div class="lcms-task-tab-card p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
-        <p-tabView>
-            <p-tabPanel header="Preeligibilities">
-                <div class="formgrid grid">
-                    <div class="field col-4">
-                        <label class="text-gray-500">Hajj Pre-Eligibility</label>
-                        <p>
-                            <i *ngIf=" contributorAccount?.hajjWithdrawalPreeligibility " class="pi pi-check"></i>
-                            <i *ngIf="! contributorAccount?.hajjWithdrawalPreeligibility " class="pi pi-times"></i>
-                        </p>
-                    </div>
-                    <div class="field col-4">
-                        <label class="text-gray-500">Education Pre-Eligibility</label>
-                        <p>
-                            <i *ngIf=" contributorAccount?.educationWithdrawalPreeligibility " class="pi pi-check"></i>
-                            <i *ngIf="! contributorAccount?.educationWithdrawalPreeligibility " class="pi pi-times"></i>
-                        </p>
-                    </div>
-                    <div class="field col-4">
-                        <label class="text-gray-500">Housing Pre-Eligibility</label>
-                        <p>
-                            <i *ngIf=" contributorAccount?.housingWithdrawalPreeligibility " class="pi pi-check"></i>
-                            <i *ngIf="! contributorAccount?.housingWithdrawalPreeligibility " class="pi pi-times"></i>
-                        </p>
-                    </div>
-                    <div class="field col-4">
-                        <label class="text-gray-500">Fifty Pre-Eligibility</label>
-                        <p>
-                            <i *ngIf=" contributorAccount?.fiftyWithdrawalPreeligibility " class="pi pi-check"></i>
-                            <i *ngIf="! contributorAccount?.fiftyWithdrawalPreeligibility " class="pi pi-times"></i>
-                        </p>
-                    </div>
-                    <div class="field col-4">
-                        <label class="text-gray-500">Voluntary Pre-Eligibility</label>
-                        <p>
-                            <i *ngIf=" contributorAccount?.voluntaryWithdrawalPreeligibility " class="pi pi-check"></i>
-                            <i *ngIf="! contributorAccount?.voluntaryWithdrawalPreeligibility " class="pi pi-times"></i>
-                        </p>
-                    </div>
+<div class="col-12 lcms-task-tab-card p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
+    <p-tabView>
+        <p-tabPanel header="Preeligibilities">
+            <div class="formgrid grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Hajj Pre-Eligibility</label>
+                    <p>
+                        <i *ngIf=" contributorAccount?.hajjWithdrawalPreeligibility " class="pi pi-check"></i>
+                        <i *ngIf="! contributorAccount?.hajjWithdrawalPreeligibility " class="pi pi-times"></i>
+                    </p>
                 </div>
-            </p-tabPanel>
-            <p-tabPanel header="Current Entries">
-                <lcms-contributor-account-entry-table
-                    [contributorAccountEntries]="currentContributorEntries$|async">
-                </lcms-contributor-account-entry-table>
-            </p-tabPanel>
-            <p-tabPanel header="Yearly Entries">
-                <div class="grid">
-                    <div class="col-12">
-                        <lcms-year-select>
-                        </lcms-year-select>
-                        <lcms-contributor-account-entry-table
-                            [contributorAccountEntries]="yearlyContributorEntries$|async">
-                        </lcms-contributor-account-entry-table>
-                    </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Education Pre-Eligibility</label>
+                    <p>
+                        <i *ngIf=" contributorAccount?.educationWithdrawalPreeligibility " class="pi pi-check"></i>
+                        <i *ngIf="! contributorAccount?.educationWithdrawalPreeligibility " class="pi pi-times"></i>
+                    </p>
                 </div>
-            </p-tabPanel>
-            <p-tabPanel header="Monthly Closings">
-                <p-table
-                    [value]="(contributorAccountMonthlyClosingBalances$|async) || []"
-                    dataKey="id">
-                    <ng-template pTemplate="caption">
-                        <div class="flex align-items-center justify-content-between">
-                            <h5>Closings</h5>
-                        </div>
-                    </ng-template>
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th class="col-8 text-left">Month</th>
-                            <th class="col-4 text-right">Closing Balance</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template let-rowData pTemplate="body">
-                        <tr>
-                            <td class="text-left">
-                                {{ rowData?.month.code }}
-                            </td>
-                            <td class="text-right">
-                                {{ rowData?.closingBalance | number:'1.2-2' }}
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
-            </p-tabPanel>
-            <p-tabPanel header="Yearly Closings">
-                <p-table
-                    [value]="(contributorAccountYearlyClosingBalances$|async) || []"
-                    dataKey="id">
-                    <ng-template pTemplate="caption">
-                        <div class="flex align-items-center justify-content-between">
-                            <h5>Closings</h5>
-                        </div>
-                    </ng-template>
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th class="col-1 text-left">Year</th>
-                            <th class="col-3 text-center">Type</th>
-                            <th class="col-2 text-right">Average Balance</th>
-                            <th class="col-2 text-right">Last Balance</th>
-                            <th class="col-2 text-center"> Balance Month</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template let-rowData pTemplate="body">
-                        <tr>
-                            <td class="text-left">
-                                {{ rowData?.year?.code }}
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.balanceType }}
-                            </td>
-                            <td class="text-right">
-                                {{ rowData?.averageBalance }}
-                            </td>
-                            <td class="text-right">
-                                {{ rowData?.lastBalance }}
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.balanceMonth }}
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
-            </p-tabPanel>
-        </p-tabView>
-    </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Housing Pre-Eligibility</label>
+                    <p>
+                        <i *ngIf=" contributorAccount?.housingWithdrawalPreeligibility " class="pi pi-check"></i>
+                        <i *ngIf="! contributorAccount?.housingWithdrawalPreeligibility " class="pi pi-times"></i>
+                    </p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Fifty Pre-Eligibility</label>
+                    <p>
+                        <i *ngIf=" contributorAccount?.fiftyWithdrawalPreeligibility " class="pi pi-check"></i>
+                        <i *ngIf="! contributorAccount?.fiftyWithdrawalPreeligibility " class="pi pi-times"></i>
+                    </p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Voluntary Pre-Eligibility</label>
+                    <p>
+                        <i *ngIf=" contributorAccount?.voluntaryWithdrawalPreeligibility " class="pi pi-check"></i>
+                        <i *ngIf="! contributorAccount?.voluntaryWithdrawalPreeligibility " class="pi pi-times"></i>
+                    </p>
+                </div>
+            </div>
+        </p-tabPanel>
+        <p-tabPanel header="Current Entries">
+            <lcms-contributor-account-entry-table
+                [contributorAccountEntries]="currentContributorEntries$|async">
+            </lcms-contributor-account-entry-table>
+        </p-tabPanel>
+        <p-tabPanel header="Yearly Entries">
+            <div class="grid">
+                <div class="col-12">
+                    <lcms-year-select>
+                    </lcms-year-select>
+                    <lcms-contributor-account-entry-table
+                        [contributorAccountEntries]="yearlyContributorEntries$|async">
+                    </lcms-contributor-account-entry-table>
+                </div>
+            </div>
+        </p-tabPanel>
+        <p-tabPanel header="Monthly Closings">
+            <p-table
+                [value]="(contributorAccountMonthlyClosingBalances$|async) || []"
+                dataKey="id">
+                <ng-template pTemplate="caption">
+                    <div class="flex align-items-center justify-content-between">
+                        <h5>Closings</h5>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-8 text-left">Month</th>
+                        <th class="col-4 text-right">Closing Balance</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body">
+                    <tr>
+                        <td class="text-left">
+                            {{ rowData?.month.code }}
+                        </td>
+                        <td class="text-right">
+                            {{ rowData?.closingBalance | number:'1.2-2' }}
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
+        </p-tabPanel>
+        <p-tabPanel header="Yearly Closings">
+            <p-table
+                [value]="(contributorAccountYearlyClosingBalances$|async) || []"
+                dataKey="id">
+                <ng-template pTemplate="caption">
+                    <div class="flex align-items-center justify-content-between">
+                        <h5>Closings</h5>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-1 text-left">Year</th>
+                        <th class="col-3 text-center">Type</th>
+                        <th class="col-2 text-right">Average Balance</th>
+                        <th class="col-2 text-right">Last Balance</th>
+                        <th class="col-2 text-center"> Balance Month</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body">
+                    <tr>
+                        <td class="text-left">
+                            {{ rowData?.year?.code }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.balanceType }}
+                        </td>
+                        <td class="text-right">
+                            {{ rowData?.averageBalance }}
+                        </td>
+                        <td class="text-right">
+                            {{ rowData?.lastBalance }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.balanceMonth }}
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
+        </p-tabPanel>
+    </p-tabView>
 </div>
+
 
 
 
