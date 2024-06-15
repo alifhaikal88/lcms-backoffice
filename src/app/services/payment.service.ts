@@ -404,6 +404,16 @@ export class PaymentService {
         return this.http.get<Voucher[]>(url);
     }
 
+    cancelVoucher(voucher: Voucher): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/vouchers/${voucher.uuid}/cancel`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    dormantVoucher(voucher: Voucher): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/vouchers/${voucher.uuid}/dormant`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
     // =================================================================================================================
     // DISBURSEMENT
     // =================================================================================================================
@@ -507,6 +517,8 @@ export class PaymentService {
         const url = `${this.ENDPOINT_API}/disbursements/${disbursement.uuid}/process`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
+
+    // sequence
 
     findSequenceGenerators(): Observable<SequenceGenerator[]> {
         const url = `${this.ENDPOINT_API}/disbursements/settings/sequence-generators`;
