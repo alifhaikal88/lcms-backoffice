@@ -1,124 +1,126 @@
-<div class="grid">
-    <div class="col-12">
-        <div class="p-card px-3 py-3">
-            <div class="flex justify-content-between align-items-center">
-                <div class="flex-row justify-content-between">
-                    <h4 class="mb-1">Contributor Account</h4>
-                    <h6> {{ contributorAccount?.accountNo }} </h6>
-                </div>
-                <div>
-                    <p-chip label="{{contributorAccount?.accountStatus}}"
-                            styleClass="status-chip-approved mr-2"></p-chip>
-                    <p-chip label="{{contributorAccount?.accountType}}" styleClass="status-chip-approved mr-2"></p-chip>
-                    <p-button
-                        icon="pi pi-print"
-                        styleClass="p-button-rounded p-button-text p-button-md"
-                        (click)="onShowMenu($event,printContextMenu)">
-                    </p-button>
-                    <p-button
-                        icon="pi pi-ellipsis-v"
-                        styleClass="p-button-rounded p-button-text  p-button-md"
-                        (click)="onShowMenu($event,actionContextMenu)">
-                    </p-button>
-                    <p-button
-                        icon="pi pi-times"
-                        styleClass="p-button-rounded p-button-text  p-button-md"
-                        (click)="back()">
-                    </p-button>
-                    <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
-                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
-                </div>
-            </div>
-            <p-divider></p-divider>
-            <div class="formgrid grid">
-                <div class="field col-4">
-                    <label class="text-gray-500">Military No</label>
-                    <p>
-                        <lcms-clipboard-copy [textToCopy]="contributorAccount?.militaryNo"></lcms-clipboard-copy>
-                    </p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Start Date</label>
-                    <p>{{ contributorAccount?.startDate }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Dormant Date</label>
-                    <p>{{ contributorAccount?.dormantDate }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">End Date</label>
-                    <p>{{ contributorAccount?.endDate }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Name</label>
-                    <p>{{ contributorAccount?.contributor?.name }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">NRIC</label>
-                    <p>
-                        <lcms-clipboard-copy
-                            [textToCopy]="contributorAccount?.contributor?.nricNo"></lcms-clipboard-copy>
-                    </p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Service</label>
-                    <p>{{ contributorAccount?.rankCode?.militaryService }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Rank</label>
-                    <p>{{ contributorAccount?.rankCode?.code }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Current Opening Balance</label>
-                    <p>{{ contributorAccount?.currentOpeningBalance | number:'1.2-2' }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Current Balance</label>
-                    <p>{{ contributorAccount?.currentBalance | number:'1.2-2' }}</p>
-                </div>
-            </div>
-            <div class="p-card-footer flex justify-content-end flex-wrap">
-            </div>
+<div class="lcms-task-top-card p-card">
+    <div class="flex justify-content-between align-items-center">
+        <div class="flex-row justify-content-between">
+            <h3 class="mb-1 task-title-header">Contributor Account</h3>
+            <h6> {{ contributorAccount?.accountNo }} </h6>
         </div>
-
-        <div class="p-card-footer flex justify-content-end flex-wrap">
+        <div class="flex align-items-center">
+            <p-chip label="{{contributorAccount?.accountStatus}}"
+                [styleClass]="'contributor-account-badge status-' + contributorAccount?.accountStatus.toLowerCase() + ' mr-2'">
+            </p-chip>
+            <p-chip label="{{contributorAccount?.accountType}}"
+                [styleClass]="'contributor-account-badge type-' + contributorAccount?.accountType.toLowerCase() +
+                ' mr-2'">
+            </p-chip>
+            <p-button
+                icon="pi pi-print"
+                styleClass="p-button-rounded p-button-text p-button-md mr-2"
+                class="lcms-task-menu-icon"
+                (click)="onShowMenu($event,printContextMenu)">
+            </p-button>
+            <p-button
+                icon="pi pi-ellipsis-v"
+                styleClass="p-button-rounded p-button-text p-button-md mr-2"
+                class="lcms-task-menu-icon"
+                (click)="onShowMenu($event,actionContextMenu)">
+            </p-button>
+            <p-button
+                icon="pi pi-times"
+                styleClass="p-button-rounded p-button-text p-button-md"
+                class="lcms-task-menu-icon"
+                (click)="back()">
+            </p-button>
+            <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
+            <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
         </div>
     </div>
 
-    <div class="col-12">
+    <p-divider class="lcms-task-card-divider"></p-divider>
+
+    <div class="formgrid grid lcms-task-card-field">
+        <div class="field col-4">
+            <label class="text-gray-500">Military No</label>
+            <p>
+                <lcms-clipboard-copy [textToCopy]="contributorAccount?.militaryNo"></lcms-clipboard-copy>
+            </p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Start Date</label>
+            <p>{{ contributorAccount?.startDate }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Dormant Date</label>
+            <p>{{ contributorAccount?.dormantDate }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">End Date</label>
+            <p>{{ contributorAccount?.endDate }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Name</label>
+            <p>{{ contributorAccount?.contributor?.name }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">NRIC</label>
+            <p>
+                <lcms-clipboard-copy
+                    [textToCopy]="contributorAccount?.contributor?.nricNo"></lcms-clipboard-copy>
+            </p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Service</label>
+            <p>{{ contributorAccount?.rankCode?.militaryService }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Current Opening Balance</label>
+            <p>{{ contributorAccount?.currentOpeningBalance | number:'1.2-2' }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Current Balance</label>
+            <p>{{ contributorAccount?.currentBalance | number:'1.2-2' }}</p>
+        </div>
+    </div>
+    <div class="p-card-footer flex justify-content-end flex-wrap">
+    </div>
+</div>
+
+
+
+<div class="col-12 flex flex-column">
+    <div class="lcms-task-tab-card p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
         <p-tabView>
             <p-tabPanel header="Preeligibilities">
                 <div class="formgrid grid">
                     <div class="field col-4">
-                        <label class="text-gray-500">Hajj Preeligibility</label>
+                        <label class="text-gray-500">Hajj Pre-Eligibility</label>
                         <p>
                             <i *ngIf=" contributorAccount?.hajjWithdrawalPreeligibility " class="pi pi-check"></i>
                             <i *ngIf="! contributorAccount?.hajjWithdrawalPreeligibility " class="pi pi-times"></i>
                         </p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Education Preeligibility</label>
+                        <label class="text-gray-500">Education Pre-Eligibility</label>
                         <p>
                             <i *ngIf=" contributorAccount?.educationWithdrawalPreeligibility " class="pi pi-check"></i>
                             <i *ngIf="! contributorAccount?.educationWithdrawalPreeligibility " class="pi pi-times"></i>
                         </p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Housing Preeligibility</label>
+                        <label class="text-gray-500">Housing Pre-Eligibility</label>
                         <p>
                             <i *ngIf=" contributorAccount?.housingWithdrawalPreeligibility " class="pi pi-check"></i>
                             <i *ngIf="! contributorAccount?.housingWithdrawalPreeligibility " class="pi pi-times"></i>
                         </p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Fifty Preeligibility</label>
+                        <label class="text-gray-500">Fifty Pre-Eligibility</label>
                         <p>
                             <i *ngIf=" contributorAccount?.fiftyWithdrawalPreeligibility " class="pi pi-check"></i>
                             <i *ngIf="! contributorAccount?.fiftyWithdrawalPreeligibility " class="pi pi-times"></i>
                         </p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Voluntary Preeligibility</label>
+                        <label class="text-gray-500">Voluntary Pre-Eligibility</label>
                         <p>
                             <i *ngIf=" contributorAccount?.voluntaryWithdrawalPreeligibility " class="pi pi-check"></i>
                             <i *ngIf="! contributorAccount?.voluntaryWithdrawalPreeligibility " class="pi pi-times"></i>
@@ -221,6 +223,8 @@
         </p-tabView>
     </div>
 </div>
+
+
 
 <p-toast></p-toast>
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
