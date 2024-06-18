@@ -14,22 +14,22 @@ export class FlowStateToActionPipe implements PipeTransform {
                 return 'New';
             }
             case FlowState[FlowState.DRAFTED] : {
-                return 'Request';
+                return 'Drafted';
             }
             case FlowState[FlowState.REQUESTED] : {
-                return 'Register';
+                return 'Requested';
             }
             case FlowState[FlowState.REGISTERED] : {
-                return 'Verify';
+                return 'Registered';
             }
             case FlowState[FlowState.VERIFIED] : {
-                return 'Check';
+                return 'Verified';
             }
             case FlowState[FlowState.CHECKED] : {
-                return 'Approve';
+                return 'Checked';
             }
             case FlowState[FlowState.APPROVED] : {
-                return 'Complete';
+                return 'Approved';
             }
             default: {
 
