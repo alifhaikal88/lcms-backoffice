@@ -1,6 +1,6 @@
-<div class="grid">
+<div class="p-grid lcms-list">
     <div class="col-12">
-        <div class="card px-6 py-6">
+        <div class="p-card p-6">
             <p-toolbar styleClass="mb-4">
                 <ng-template pTemplate="left">
                     <h5 class="m-0">Disbursement</h5>
@@ -50,12 +50,12 @@
                 [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="col-2 text-left">Batch No</th>
+                        <th class="col-1 text-left">Batch No</th>
+                        <th class="text-center">Payment Method</th>
                         <th class="col-2 text-right">Total Amount</th>
                         <th class="col-2 text-right">Total Record</th>
-                        <th class="col-2 text-center">Payment Method</th>
-                        <th class="col-2 text-center">Status</th>
-                        <th class="col-2 text-center">Action</th>
+                        <th class="col-1-5 text-center">Status</th>
+                        <th class="col-1-5 text-center">Action</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowData>
@@ -63,14 +63,14 @@
                         <td class="text-left">
                             {{ rowData?.batchNo }}
                         </td>
+                        <td class="text-center">
+                            {{ rowData?.paymentMethod }}
+                        </td>
                         <td class="text-right">
                             {{ rowData?.totalAmount | number:'1.1-2' }}
                         </td>
                         <td class="text-right">
                             {{ rowData?.totalRecord | number:'1.0' }}
-                        </td>
-                        <td class="text-center">
-                            {{ rowData?.paymentMethod }}
                         </td>
                         <td class="text-center">
                             {{ rowData?.disbursementStatus }}
