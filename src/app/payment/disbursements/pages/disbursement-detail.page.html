@@ -1,66 +1,66 @@
-<div class="grid">
-    <div class="col-12">
-        <div class="p-card px-3 py-3">
-            <div class="flex align-items-center justify-content-between">
-                <h5>{{ disbursement?.batchNo }}: Disbursement</h5>
-                <div>
-                    <p-chip label="{{disbursement?.disbursementStatus}}"
-                            styleClass="status-chip-approved mr-2"></p-chip>
-                    <p-button
-                        icon="pi pi-print"
-                        styleClass="p-button-rounded p-button-text p-button-md"
-                        (click)="onShowMenu($event,printContextMenu)">
-                    </p-button>
-                    <p-button
-                        icon="pi pi-ellipsis-v"
-                        styleClass="p-button-rounded p-button-text  p-button-md"
-                        (click)="onShowMenu($event,actionContextMenu)">
-                    </p-button>
-                    <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
-                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
-                </div>
-            </div>
-            <p-divider></p-divider>
-            <div class="formgrid grid">
-                <div class="field col-4">
-                    <label class="text-gray-500">Payment Method</label>
-                    <p>{{ disbursement?.paymentMethod }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Total Amount</label>
-                    <p>{{ disbursement?.totalAmount | number:'1.2-2' }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Total Record</label>
-                    <p>{{ disbursement?.totalRecord }}</p>
-                </div>
-            </div>
-            <div class="p-card-footer flex justify-content-end flex-wrap">
-            </div>
+<div class="lcms-task-top-card p-card">
+    <div class="flex justify-content-between align-items-center">
+        <div class="flex-row justify-content-between">
+            <h3 class="mb-1 task-title-header">Disbursement</h3>
+            <h6>{{ disbursement?.batchNo }}</h6>
+        </div>
+        <div class="flex align-items-center">
+            <p-chip label="{{disbursement?.disbursementStatus}}"
+                    styleClass="status-chip-approved mr-5"></p-chip>
+            <p-button
+                icon="pi pi-print"
+                styleClass="p-button-rounded p-button-text p-button-md mr-2"
+                class="lcms-task-menu-icon"
+                (click)="onShowMenu($event,printContextMenu)">
+            </p-button>
+            <p-button
+                icon="pi pi-ellipsis-v"
+                styleClass="p-button-rounded p-button-text p-button-md"
+                class="lcms-task-menu-icon"
+                (click)="onShowMenu($event,actionContextMenu)">
+            </p-button>
+            <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
+            <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
         </div>
     </div>
+
+    <p-divider class="lcms-task-card-divider"></p-divider>
+
+    <div class="formgrid grid lcms-task-card-fields">
+        <div class="field col-4">
+            <label class="text-gray-500">Payment Method</label>
+            <p>{{ disbursement?.paymentMethod }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Total Amount</label>
+            <p>{{ disbursement?.totalAmount | number:'1.2-2' }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Total Record</label>
+            <p>{{ disbursement?.totalRecord }}</p>
+        </div>
+    </div>
+    <div class="p-card-footer flex justify-content-end flex-wrap">
+    </div>
 </div>
-<div class="grid flex flex-wrap">
-    <div class="col-9 flex">
-        <div class="p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
+
+
+
+<div class="flex gap-3">
+    <div class="col-9 flex flex-column">
+        <div class="lcms-task-tab-card p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
             <p-tabView>
                 <p-tabPanel header="Items">
                     <p-table
                         [value]="(disbursementItems$|async) || []"
                         dataKey="id">
-                        <ng-template pTemplate="caption">
-                            <div class="flex align-items-center justify-content-between">
-                                <h5>Voucher</h5>
-                            </div>
-                        </ng-template>
                         <ng-template pTemplate="header">
                             <tr>
-                                <th style="width: 3rem"></th>
+                                <th class="col-1" style="width: 3rem"></th>
                                 <th class="col-1 text-left">Voucher No</th>
                                 <th class="col-2 text-left">Identity No</th>
-                                <th class="col-3 text-left">Name</th>
-                                <th class="col-2 text-center">Type</th>
-                                <th class="col-2 text-center">Action</th>
+                                <th class="text-left">Name</th>
+                                <th class="col-1-5 text-center">Type</th>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="body" let-rowData let-expanded="expanded">
@@ -83,8 +83,6 @@
                                     <span [class]="'voucher-badge type-' + rowData?.voucher.voucherType.toLowerCase()">
                                     {{ rowData?.voucher?.voucherType }}
                                     </span>
-                                </td>
-                                <td class="text-center">
                                 </td>
                             </tr>
                         </ng-template>
@@ -132,9 +130,14 @@
             </p-tabView>
         </div>
     </div>
-    <div class="col-3 flex">
-        <div class="p-card flex-column flex-grow-1 flex-shrink-1 flex-auto px-3 py-3 lcms-number-card">
-            <div class="formgrid grid"></div>
+    <div class="flex-grow">
+        <div class="lcms-task-number-card p-card">
+            <div class="grid">
+                <div class="field col-12">
+                    <label class="text-gray-500">Testing</label>
+                    <p>This is just a testing area for financial data</p>
+                </div>
+            </div>
         </div>
     </div>
 </div>
