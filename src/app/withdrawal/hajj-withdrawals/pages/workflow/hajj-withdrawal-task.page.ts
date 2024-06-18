@@ -22,6 +22,8 @@ import {
     HajjWithdrawalRegisterPage
 } from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-register.page";
 import {HajjWithdrawalVerifyPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-verify.page";
+import {HajjWithdrawalCheckPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-check.page";
+import {HajjWithdrawalApprovePage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-approve.page";
 
 @Component({
     selector: 'lcms-hajj-withdrawal-task-page',
@@ -64,9 +66,10 @@ export class HajjWithdrawalTaskPage implements OnDestroy, OnChanges {
                     this.componentRef = this.viewContainerRef.createComponent(HajjWithdrawalVerifyPage);
                     break;
                 case FlowState.CHECKED:
-                    this.componentRef = this.viewContainerRef.createComponent(HajjWithdrawalDraftPage);
+                    this.componentRef = this.viewContainerRef.createComponent(HajjWithdrawalCheckPage);
                     break;
                 case FlowState.APPROVED:
+                    this.componentRef = this.viewContainerRef.createComponent(HajjWithdrawalApprovePage);
                     break;
                 case FlowState.CANCELLED:
                     break;

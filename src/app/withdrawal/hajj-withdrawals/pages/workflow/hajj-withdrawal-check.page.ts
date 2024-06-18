@@ -17,7 +17,7 @@ import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
 @UntilDestroy()
 @Component({
-    selector: 'lcms-hajj-withdrawal-verify-page',
+    selector: 'lcms-hajj-withdrawal-check-page',
     templateUrl: './hajj-withdrawal-check.page.html',
 })
 export class HajjWithdrawalCheckPage extends HajjWithdrawalPage implements OnInit, AfterViewInit {

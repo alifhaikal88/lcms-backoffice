@@ -137,4 +137,6 @@ export class HajjWithdrawalRequestPage extends HajjWithdrawalPage implements OnI
 
     viewDocument(document: WithdrawalDocument): void {
     }
+
+    protected readonly Request = Request;
 }
