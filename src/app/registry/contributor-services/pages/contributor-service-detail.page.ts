@@ -26,7 +26,7 @@ import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 export class ContributorServiceDetailPage implements OnInit, OnDestroy {
     contributorService$: Observable<ContributorService>;
     contributorService!: ContributorService;
-    contributorAccounts: Observable<ContributorAccount[]>;
+    contributorAccounts$: Observable<ContributorAccount[]>;
     selectedYear: number = 2024; // todo: default using date-fns
     editorForm: FormGroup;
     actionMenuItems!: MenuItem[];
@@ -39,7 +39,7 @@ export class ContributorServiceDetailPage implements OnInit, OnDestroy {
         private fb: FormBuilder,
         private confirmationService: ConfirmationService) {
         this.contributorService$ = this.store.pipe(select(selectContributorService));
-        this.contributorAccounts = this.store.pipe(select(selectContributorAccounts));
+        this.contributorAccounts$ = this.store.pipe(select(selectContributorAccounts));
     }
 
     ngOnInit(): void {
@@ -83,6 +83,10 @@ export class ContributorServiceDetailPage implements OnInit, OnDestroy {
         if (contextMenu?.model?.length !== 0) {
             contextMenu.show(event);
         }
+    }
+
+    viewAccount(account: ContributorAccount) {
+        this.router.navigate(['registry/contributor-accounts/', account.uuid]);
     }
 
     back() {

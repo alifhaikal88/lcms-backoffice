@@ -10,6 +10,8 @@ import {AppMenuitemComponent} from './app.menuitem.component';
 import {AppSearchComponent} from './app.search.component';
 import {AppFooterComponent} from './app.footer.component';
 import {SharedModule} from "@app/shared/shared.module";
+import {AppInfoSlideComponent} from "@app/layout/app.infoslide.component";
+import {InfoslideTooltip} from "@app/layout/infoslide.tooltip";
 
 @NgModule({
     declarations: [
@@ -18,10 +20,16 @@ import {SharedModule} from "@app/shared/shared.module";
         AppSidebarComponent,
         AppTopbarComponent,
         AppRightMenuComponent,
+        AppInfoSlideComponent,
         AppMenuComponent,
         AppMenuitemComponent,
         AppSearchComponent,
-        AppFooterComponent
+        AppFooterComponent,
+        InfoslideTooltip,
+    ],
+    exports: [
+        AppInfoSlideComponent,
+        InfoslideTooltip,
     ],
     imports: [
         SharedModule,

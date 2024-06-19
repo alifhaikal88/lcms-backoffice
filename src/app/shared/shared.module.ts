@@ -136,6 +136,7 @@ import {FlowStateBadge} from "@app/shared/components/flow-state.badge";
 import {FlowStateToActionPipe} from "@app/shared/pipes/flow-state-to-action.pipe";
 import {ContributorServiceStatusPipe} from "@app/shared/pipes/contributor-service-status.pipe";
 import {PartnerStatusPipe} from "@app/shared/pipes/partner-status.pipe";
+import {DynamicHostDirective} from "@app/shared/directives/dynamic-host.directive";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -274,6 +275,7 @@ const CUSTOM_PIPES: Pipe[] = [
 ];
 
 const SHARED_COMPONENTS: any[] = [
+    DynamicHostDirective,
     FlowStateBadge,
     AboutDialog,
     YearSelect,

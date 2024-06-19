@@ -26,6 +26,7 @@ interface LayoutState {
     staticMenuDesktopInactive: boolean;
     overlayMenuActive: boolean;
     rightMenuVisible: boolean;
+    infoSlideVisible: boolean;
     configSidebarVisible: boolean;
     staticMenuMobileActive: boolean;
     menuHoverActive: boolean;
@@ -52,6 +53,7 @@ export class LayoutService {
         staticMenuDesktopInactive: false,
         overlayMenuActive: false,
         rightMenuVisible: false,
+        infoSlideVisible: false,
         configSidebarVisible: false,
         staticMenuMobileActive: false,
         menuHoverActive: false,
@@ -158,6 +160,10 @@ export class LayoutService {
 
     showRightMenu() {
         this.state.rightMenuVisible = true;
+    }
+
+    showInfoSlide() {
+        this.state.infoSlideVisible = true;
     }
 
     showConfigSidebar() {
