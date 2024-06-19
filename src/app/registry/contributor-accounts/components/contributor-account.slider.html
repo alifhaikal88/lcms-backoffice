@@ -1,0 +1,20 @@
+<div>
+    <p-card class="info-card-content p-0">
+        <ul class="info-list mr-5 ml-5 mt-0 mb-0 p-0">
+            <li class="flex justify-content-between w-20rem"><span class="label">Account No:</span>
+                <span class="value">{{ account.accountNo }}</span></li>
+            <p-divider></p-divider>
+            <li class="flex justify-content-between w-20rem"><span class="label">Account Type:</span>
+                <span class="value">{{ account.accountType }}</span></li>
+            <p-divider></p-divider>
+            <li class="flex justify-content-between w-20rem"><span class="label">Account Status:</span> <span
+                class="value">{{ account.accountStatus }}</span></li>
+        </ul>
+        <button (click)="goToAccount(account)"
+                class="p-button-text w-full mt-5"
+                label="View Account"
+                pButton
+                pRipple></button>
+    </p-card>
+</div>
+
