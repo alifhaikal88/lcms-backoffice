@@ -568,9 +568,10 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
 /* Withdrawal Task Start */
 
 
-.l-card {
+.l-card,
+.l-tab-card,
+.l-number-card {
     &.p-card {
-        margin-bottom: 1rem !important;
         padding: 2rem !important;
 
         h3 {
@@ -606,37 +607,6 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
                 margin-bottom: 0 !important; /* Remove margin-bottom */
             }
         }
-    }
-
-    .lcms-flow-state-badge {
-        margin-right: 0.75rem !important;
-    }
-
-    .lcms-task-menu-icon {
-        .p-button-icon-only {
-            background: none !important;
-        }
-
-        .pi-ellipsis-v {
-            color: black !important;
-            font-size: 1.5rem !important;
-        }
-
-        .pi-print {
-            color: black !important;
-            font-size: 1.5rem !important;
-        }
-
-        .pi-times {
-            color: black !important;
-            font-size: 1.5rem !important;
-        }
-    }
-}
-
-.l-tab-card {
-    &.p-card {
-        padding: 2rem !important;
 
         .p-datatable {
             .p-datatable-thead {
@@ -649,12 +619,33 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
             padding: 0 !important;
         }
     }
+
+    .lcms-flow-state-badge {
+        margin-right: 0.75rem !important;
+    }
+
+    .lcms-task-menu-icon {
+        .p-button-icon-only {
+            background: none !important;
+        }
+
+        .pi-ellipsis-v,
+        .pi-print,
+        .pi-times {
+            color: black !important;
+            font-size: 1.5rem !important;
+        }
+    }
 }
 
-.lcms-task-number-card {
+.l-card {
     &.p-card {
-        padding: 2rem !important;
+        margin-bottom: 1rem !important;
+    }
+}
 
+.l-number-card {
+    &.p-card {
         p {
             font-size: 1.2rem !important;
             font-weight: 700 !important;
@@ -666,6 +657,7 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
         height: 100%;
     }
 }
+
 
 .lcms-button-back {
     width: 9rem !important;
