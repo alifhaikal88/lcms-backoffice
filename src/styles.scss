@@ -47,6 +47,9 @@ body {
 * {
     box-sizing: border-box;
 }
+.o-p {
+    padding: 10rem;
+}
 
 
 lcms-dashboard-view-page h3 {
@@ -647,7 +650,7 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
 
 
 
-.lcms-task-top-card {
+.l-card {
     &.p-card {
         margin-bottom: 1rem !important;
         padding: 2rem !important;
