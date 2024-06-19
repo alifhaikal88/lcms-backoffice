@@ -1,14 +1,15 @@
 export enum FlowState {
-    NEW = 'NEW',                    // 0
+    NEW = 'NEW',                        // 0
     DRAFTED = 'DRAFTED',                // 1
-    REQUESTED = 'REQUESTED',              // 2
-    REGISTERED = 'REGISTERED',             // 3
-    VERIFIED = 'VERIFIED',               // 4
-    CHECKED = 'CHECKED',               // 5
-    APPROVED = 'APPROVED',               // 6
-    CANCELLED = 'CANCELLED',              // 7
-    REJECTED = 'REJECTED',               // 8
-    REMOVED = 'REMOVED',                // 9
-    COMPLETED = 'COMPLETED',              // 10
-    QUERIED = 'QUERIED',                // 11
+    PREPARED = 'PREPARED',              // 2
+    REQUESTED = 'REQUESTED',            // 3
+    REGISTERED = 'REGISTERED',          // 4
+    VERIFIED = 'VERIFIED',              // 5
+    CHECKED = 'CHECKED',                // 6
+    APPROVED = 'APPROVED',              // 7
+    CANCELLED = 'CANCELLED',            // 8
+    REJECTED = 'REJECTED',              // 9
+    REMOVED = 'REMOVED',                // 10
+    COMPLETED = 'COMPLETED',            // 11
+    QUERIED = 'QUERIED',                // 12
 }
