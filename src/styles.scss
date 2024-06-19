@@ -47,6 +47,7 @@ body {
 * {
     box-sizing: border-box;
 }
+
 .o-p {
     padding: 10rem;
 }
@@ -60,12 +61,7 @@ lcms-dashboard-view-page h3 {
 }
 
 
-
-
 /* Login Start */
-
-
-
 
 
 .lcms-gradient-background {
@@ -90,6 +86,7 @@ lcms-dashboard-view-page h3 {
             font-size: 2.5rem;
             letter-spacing: -0.175rem;
         }
+
         input[pInputText] {
             border-radius: 5px;
             border: 1px solid var(--gray-300);
@@ -135,40 +132,25 @@ lcms-dashboard-view-page h3 {
 }
 
 
-
-
-
 /* Login End */
-
-
-
 
 
 /* Listing Start */
 
 
-
-
-
 .lcms-list {
     .p-card .p-datatable .p-datatable-thead {
         background: #ffffff !important;
-        height:4rem;
+        height: 4rem;
     }
 
-    .p-card .p-datatable .p-datatable-thead > tr > th  {
+    .p-card .p-datatable .p-datatable-thead > tr > th {
         color: black;
     }
 }
 
 
-
-
-
 /* Listing End */
-
-
-
 
 
 .text-black {
@@ -245,18 +227,10 @@ lcms-dashboard-view-page h3 {
 }
 
 
-
-
-
 /* Font End */
 
 
-
-
 /* Topbar Start */
-
-
-
 
 
 @media screen and (min-width: 992px) {
@@ -267,19 +241,10 @@ lcms-dashboard-view-page h3 {
 }
 
 
-
-
-
 /* Topbar End */
 
 
-
-
-
 /* Sidebar Start */
-
-
-
 
 
 .layout-wrapper.layout-compact .layout-sidebar .layout-menu .layout-root-menuitem > ul {
@@ -309,43 +274,25 @@ lcms-dashboard-view-page h3 {
 }
 
 
-
-
-
 /* Sidebar End */
 
 
-
-
 /* Footer Start */
-
-
-
 
 
 lcms-footer {
     z-index: 0;
 }
 
-.layout-footer{
+.layout-footer {
     padding-left: 4rem;
 }
-
-
-
 
 
 /* Footer End */
 
 
-
-
-
-
 /* Task Sidebar Start*/
-
-
-
 
 
 .ltat-gradient {
@@ -357,18 +304,10 @@ lcms-footer {
 }
 
 
-
-
-
 /* Task Sidebar End */
 
 
-
-
-
 /* Icons Start */
-
-
 
 
 .pi-camera {
@@ -396,13 +335,7 @@ lcms-footer {
 }
 
 
-
-
-
 /* Icons End */
-
-
-
 
 
 /* Dashboard View Toolbar Start */
@@ -422,14 +355,11 @@ lcms-footer {
     margin-bottom: 0 !important;
 }
 
-.dashboard-view-header{
+.dashboard-view-header {
     color: white;
 }
 
 /* Dashboard View Toolbar End */
-
-
-
 
 
 /* Card Start */
@@ -525,7 +455,7 @@ p-table td:nth-child(4) {
 }
 
 p-toolbar .p-toolbar {
-    width: 100%;  /* Adjusting if necessary */
+    width: 100%; /* Adjusting if necessary */
 }
 
 p-toolbar .p-button {
@@ -552,8 +482,6 @@ p-toolbar h5 {
 /* Card End */
 
 
-
-
 /* Action Button Start */
 
 .p-card .p-button-icon-only {
@@ -562,8 +490,6 @@ p-toolbar h5 {
 }
 
 /* Action Button End */
-
-
 
 
 /* Education Withdrawal Draft Start */
@@ -585,7 +511,7 @@ lcms-education-withdrawal-draft-page .p-divider.p-divider-horizontal {
 }
 
 lcms-education-withdrawal-draft-page .field {
-    margin-bottom: 2rem!important;
+    margin-bottom: 2rem !important;
 }
 
 lcms-education-withdrawal-draft-page .field:nth-child(7),
@@ -602,7 +528,7 @@ lcms-education-withdrawal-draft-page .p-card .p-button-icon-only {
     background: none !important;
 }
 
-lcms-education-withdrawal-draft-page .pi-ellipsis-v  {
+lcms-education-withdrawal-draft-page .pi-ellipsis-v {
     color: black !important;
     font-size: 1.5rem !important;
 }
@@ -636,18 +562,10 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
 }
 
 
-
-
-
 /* Education Withdrawal Draft End */
 
 
-
-
 /* Withdrawal Task Start */
-
-
-
 
 
 .l-card {
@@ -704,7 +622,7 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
             font-size: 1.5rem !important;
         }
 
-        .pi-print{
+        .pi-print {
             color: black !important;
             font-size: 1.5rem !important;
         }
@@ -716,7 +634,7 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
     }
 }
 
-.lcms-task-tab-card {
+.l-tab-card {
     &.p-card {
         padding: 2rem !important;
 
@@ -788,7 +706,7 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
     align-items: center;
 }
 
-.p-tabview .p-tabview-nav li .p-tabview-nav-link  {
+.p-tabview .p-tabview-nav li .p-tabview-nav-link {
     padding-top: 0;
 }
 
@@ -801,18 +719,10 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
 }
 
 
-
-
-
 /* Withdrawal Task End */
 
 
-
-
 /* Tooltip Start */
-
-
-
 
 
 .lcms-hover-container {
@@ -851,35 +761,18 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
 }
 
 
-
-
-
 /* Tootip End */
-
-
-
 
 
 /* Task Button Start */
 
 
-
-
-
-
-
-.p-tabview .p-tabview-nav li .p-tabview-nav-link  {
+.p-tabview .p-tabview-nav li .p-tabview-nav-link {
     padding-top: 0;
 }
 
 
-
-
-
 /* Task Button End */
-
-
-
 
 
 .lcms-budget-card {
