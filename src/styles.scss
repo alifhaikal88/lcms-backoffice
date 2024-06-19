@@ -659,43 +659,33 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
 }
 
 
-.lcms-button-back {
+.l-button-base {
     width: 9rem !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 0.9rem !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    padding: 0.75rem !important;
+    letter-spacing: 0.7px !important;
+    align-items: center;
+}
+
+.l-button-back {
+    @extend .l-button-base;
     background-color: black;
     color: white;
-    font-family: 'Inter', sans-serif !important;
-    font-size: 0.9rem !important;
-    font-weight: 900 !important;
-    text-transform: uppercase !important;
-    padding: 0.75rem !important;
-    letter-spacing: 0.7px !important;
-    align-items: center;
 }
 
-.lcms-button-workflow {
-    width: 9rem !important;
+.l-button-workflow {
+    @extend .l-button-base;
     background-color: $lcms-dark-blue-700;
     color: $lcms-light-blue-100;
-    font-family: 'Inter', sans-serif !important;
-    font-size: 0.9rem !important;
-    font-weight: 900 !important;
-    text-transform: uppercase !important;
-    padding: 0.75rem !important;
-    letter-spacing: 0.7px !important;
-    align-items: center;
 }
 
-.lcms-button-reject {
-    width: 9rem !important;
+.l-button-reject {
+    @extend .l-button-base;
     background-color: $lcms-red-700;
     color: white;
-    font-family: 'Inter', sans-serif !important;
-    font-size: 0.9rem !important;
-    font-weight: 900 !important;
-    text-transform: uppercase !important;
-    padding: 0.75rem !important;
-    letter-spacing: 0.7px !important;
-    align-items: center;
 }
 
 .p-tabview .p-tabview-nav li .p-tabview-nav-link {
