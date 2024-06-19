@@ -161,11 +161,14 @@ import {
 } from "@app/registry/contributor-accounts/components/contributor-account-status.select";
 import {ContributorAccountStatusPipe} from "@app/shared/pipes/contributor-account-status.pipe";
 import {ContributorServiceStatusPipe} from "@app/shared/pipes/contributor-service-status.pipe";
+import {ContributorAccountSlider} from "@app/registry/contributor-accounts/components/contributor-account.slider";
+import {LayoutModule} from "@angular/cdk/layout";
 
 @NgModule({
     imports: [
         SharedModule,
         CommonModule,
+        LayoutModule,
         RegistryRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
@@ -218,6 +221,7 @@ import {ContributorServiceStatusPipe} from "@app/shared/pipes/contributor-servic
         // contributor account
         ContributorAccountStatusSelect,
         ContributorAccountTooltip,
+        ContributorAccountSlider,
         ContributorAccountAllocationSelect,
         ContributorAccountEntryTable,
         ContributorAccountAutocomplete,
