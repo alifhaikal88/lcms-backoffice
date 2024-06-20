@@ -600,9 +600,7 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
                 }
             }
 
-            .field:nth-child(7),
-            .field:nth-child(8),
-            .field:nth-child(9) {
+            .field:nth-last-child(-n+3) {
                 margin-bottom: 0 !important; /* Remove margin-bottom */
             }
         }
