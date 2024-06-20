@@ -1,89 +1,3 @@
-<!--<div class="grid">-->
-<!--    <div class="col-12">-->
-<!--        <div class="p-card px-3 py-3 mb-2">-->
-<!--            <div class="flex justify-content-between align-items-start">-->
-
-<!--                <div class="flex-row justify-content-between">-->
-<!--                    <h2 class="mb-1"> Education Withdrawal </h2>-->
-<!--                    <h5> {{ educationWithdrawalTask?.referenceNo }} </h5>-->
-<!--                </div>-->
-
-<!--                <div class="flex justify-content-between align-items-center gap-2">-->
-<!--                    <div class="badge-container">-->
-<!--                        <ng-container *ngFor="let state of states; let i = index; let last = last;">-->
-<!--                            <div class="badge-item">-->
-<!--                                <p-badge [value]="state.status"-->
-<!--                                         [ngClass]="{'state-badge-on': state.current, 'state-badge-off': !state.current}"></p-badge>-->
-<!--                            </div>-->
-<!--                            &lt;!&ndash; Display the arrow icon for all items except the last one &ndash;&gt;-->
-<!--                            <i *ngIf="!last"-->
-<!--                               class="pi pi-chevron-right arrow-icon"></i>-->
-<!--                        </ng-container>-->
-<!--                    </div>-->
-<!--                    <p-button icon="pi pi-ellipsis-v"-->
-<!--                              styleClass="p-button-rounded p-button-text  p-button-md"-->
-<!--                              (click)="onShowMenu($event,actionContextMenu)"></p-button>-->
-<!--                    <p-contextMenu #actionContextMenu-->
-<!--                                   [model]="actionMenuItems"-->
-<!--                                   appendTo="body"></p-contextMenu>-->
-<!--                </div>-->
-<!--            </div>-->
-
-<!--            <p-divider class="lcms-task-card-divider"></p-divider>-->
-
-<!--            <div class="formgrid grid" *ngIf="educationWithdrawalTask && educationWithdrawalTask?.document as document">-->
-<!--                <div class="field col-4">-->
-<!--                    <label class="text-gray-800">Military No</label>-->
-<!--                    <p>-->
-<!--                        <lcms-clipboard-copy [textToCopy]="document.militaryNo "></lcms-clipboard-copy>-->
-<!--                    </p>-->
-<!--                </div>-->
-<!--                <div class="field col-4">-->
-<!--                    <label class="text-gray-800">NRIC No</label>-->
-<!--                    <p>{{ document.contributor?.nricNo }}</p>-->
-<!--                </div>-->
-<!--                <div class="field col-4">-->
-<!--                    <label class="text-gray-800">Rank</label>-->
-<!--                    <p>{{ document.contributor?.currentService?.rankCode.code }}</p>-->
-<!--                </div>-->
-<!--                <div class="field col-4">-->
-<!--                    <label class="text-gray-800">Name</label>-->
-<!--                    <p>{{ document.contributor?.name }}</p>-->
-<!--                </div>-->
-<!--                <div class="field col-4">-->
-<!--                    <label class="text-gray-800">Type</label>-->
-<!--                    <p>{{ document.withdrawalType }}</p>-->
-<!--                </div>-->
-<!--                <div class="field col-4">-->
-<!--                    <label class="text-gray-800">Source</label>-->
-<!--                    <p>{{ document.withdrawalSource }}</p>-->
-<!--                </div>-->
-<!--                <div class="field col-4">-->
-<!--                    <label class="text-gray-800">Withdrawal Status</label>-->
-<!--                    <div>-->
-<!--                        <p [ngClass]="{'flow-state-badge': true, 'status-requested': document.withdrawalStatus === 'REQUESTED'}">-->
-<!--                            {{ document.withdrawalStatus }}-->
-<!--                        </p>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--                <div class="field col-4">-->
-<!--                    <label class="text-gray-800">Account Status</label>-->
-<!--                    <p [ngClass]="{'contributor-badge': true, 'status-active': document.contributor?.contributorStatus === 'ACTIVE'}">-->
-<!--                        {{ document.contributor?.contributorStatus | contributorStatusPipe }}-->
-<!--                    </p>-->
-<!--                </div>-->
-<!--                <div class="field col-4">-->
-<!--                    <label class="text-gray-800">Service</label>-->
-<!--                    <p-->
-<!--                        [class]="'contributor-service-badge military-service-' + document.contributor?.currentService?.militaryService.toLowerCase()">-->
-<!--                        {{ document.contributor?.currentService?.militaryService | militaryServicePipe }}-->
-<!--                    </p>-->
-<!--                </div>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--    </div>-->
-<!--</div>-->
-
 <div class="l-card p-card">
     <div class="flex justify-content-between align-items-center">
         <div class="flex-row justify-content-between">
@@ -93,7 +7,7 @@
         <div class="flex align-items-center">
             <lcms-flow-state-badge
                 [states]="states"
-                [currentState]="educationWithdrawal?.flowState">
+                [currentState]="educationWithdrawalTask?.flowState">
             </lcms-flow-state-badge>
             <div>
                 <p-button
@@ -109,63 +23,61 @@
 
     <p-divider class="lcms-task-card-divider"></p-divider>
 
-    <div class="formgrid grid lcms-task-card-field" *ngIf="educationWithdrawalTask &&
-    educationWithdrawalTask.document as
-        document">
+    <div class="formgrid grid lcms-task-card-field"
+         *ngIf="educationWithdrawalTask && educationWithdrawalTask?.document as document">
         <div class="field col-4">
-            <label class="text-gray-500">Military No</label>
-            <p>{{ document.militaryNo }}</p>
-        </div>
-
-        <div class="field col-4">
-            <label class="text-gray-500">Contributor</label>
+            <label class="text-gray-800">Military No</label>
             <p>
-                <lcms-contributor-tooltip [contributor]="document.contributor"></lcms-contributor-tooltip>
+                <lcms-clipboard-copy [textToCopy]="document.militaryNo "></lcms-clipboard-copy>
             </p>
         </div>
-
         <div class="field col-4">
-            <label class="text-gray-500">Account</label>
-            <p>
-                <lcms-contributor-account-tooltip [account]="document.account"></lcms-contributor-account-tooltip>
-            </p>
+            <label class="text-gray-800">NRIC No</label>
+            <p>{{ document.contributor?.nricNo }}</p>
         </div>
-
-<!--        <div class="field col-4">-->
-<!--            <label class="text-gray-500">Hajj Verified Date</label>-->
-<!--            <p>{{ document.verifiedDate | date:'yyyy-MM-dd' }}</p>-->
-<!--        </div>-->
-
         <div class="field col-4">
             <label class="text-gray-800">Rank</label>
             <p>{{ document.contributor?.currentService?.rankCode.code }}</p>
         </div>
-
         <div class="field col-4">
-            <label class="text-gray-500">Source</label>
+            <label class="text-gray-800">Name</label>
+            <p>{{ document.contributor?.name }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-800">Type</label>
+            <p>{{ document.withdrawalType }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-800">Source</label>
             <p>{{ document.withdrawalSource }}</p>
         </div>
-
         <div class="field col-4">
-            <label class="text-gray-500">Service</label>
-            <p>{{ document.contributor?.currentService?.militaryService }}</p>
+            <label class="text-gray-800">Withdrawal Status</label>
+            <div>
+                <p [ngClass]="{'flow-state-badge': true, 'status-requested': document.withdrawalStatus === 'REQUESTED'}">
+                    {{ document.withdrawalStatus }}
+                </p>
+            </div>
         </div>
-
         <div class="field col-4">
-            <label class="text-gray-500">Status</label>
-            <p>{{ document.withdrawalStatus }}</p>
+            <label class="text-gray-800">Account Status</label>
+            <p [ngClass]="{'contributor-badge': true, 'status-active': document.contributor?.contributorStatus === 'ACTIVE'}">
+                {{ document.contributor?.contributorStatus | contributorStatusPipe }}
+            </p>
         </div>
-
         <div class="field col-4">
-            <label class="text-gray-500">Status</label>
-            <p>{{ document.contributor?.contributorStatus }}</p>
+            <label class="text-gray-800">Service</label>
+            <p
+                [class]="'contributor-service-badge military-service-' + document.contributor?.currentService?.militaryService.toLowerCase()">
+                {{ document.contributor?.currentService?.militaryService | militaryServicePipe }}
+            </p>
         </div>
     </div>
 </div>
 
-<div class="grid flex flex-wrap">
-    <div class="col-9 flex">
-        <div class="p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
+<div class="flex gap-3">
+    <div class="col-9 flex flex-column">
+        <div class="l-tab-card p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
             <p-tabView>
                 <p-tabPanel header="Documents">
                     <lcms-education-withdrawal-document-table [educationWithdrawal]="this.educationWithdrawal"
@@ -210,48 +122,46 @@
                             </div>
                         </ng-template>
                     </p-table>
-
                 </p-tabPanel>
             </p-tabView>
         </div>
     </div>
-    <div class="col-3 flex">
-        <div>
-            <div class="p-card flex-column flex-grow-1 flex-shrink-1 flex-auto mt-2 px-3 py-3 lcms-number-card">
-                <div class="formgrid grid">
-                    <div class="field col-12">
-                        <label class="text-gray-500">Entitled</label>
-                        <p>{{ educationWithdrawalTask?.document.entitledAmount | number:'1.2-2' }} </p>
-                    </div>
-                    <div class="field col-12">
-                        <label class="text-gray-500">Approved</label>
-                        <p>{{ educationWithdrawalTask?.document.approvedAmount | number:'1.2-2' }} </p>
-                    </div>
-                    <div class="field col-12">
-                        <label class="text-gray-500">From Contribution</label>
-                        <p>{{ educationWithdrawalTask?.document.contributionPortion | number:'1.2-2' }} </p>
-                    </div>
-                    <div class="field col-12">
-                        <label class="text-gray-500">From Dividend</label>
-                        <p>{{ educationWithdrawalTask?.document.dividendPortion | number:'1.2-2' }} </p>
-                    </div>
-                    <div class="field col-12">
-                        <label class="text-gray-500">Account No</label>
-                        <p>{{ educationWithdrawalTask?.document.account?.accountNo }}</p>
-                    </div>
-                    <div class="field col-12">
-                        <label class="text-gray-500">Account Status</label>
-                        <p>{{ educationWithdrawalTask?.document.account?.accountStatus }}</p>
-                    </div>
-                    <div class="field col-12">
-                        <label class="text-gray-500">Account Type</label>
-                        <p>{{ educationWithdrawalTask?.document.account?.accountType }}</p>
-                    </div>
+    <div class="flex-grow">
+        <div class="l-number-card p-card">
+            <div class="grid">
+                <div class="field col-12">
+                    <label class="text-gray-500">Entitled</label>
+                    <p>{{ educationWithdrawalTask?.document.entitledAmount | number:'1.2-2' }} </p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">Approved</label>
+                    <p>{{ educationWithdrawalTask?.document.approvedAmount | number:'1.2-2' }} </p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">From Contribution</label>
+                    <p>{{ educationWithdrawalTask?.document.contributionPortion | number:'1.2-2' }} </p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">From Dividend</label>
+                    <p>{{ educationWithdrawalTask?.document.dividendPortion | number:'1.2-2' }} </p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">Account No</label>
+                    <p>{{ educationWithdrawalTask?.document.account?.accountNo }}</p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">Account Status</label>
+                    <p>{{ educationWithdrawalTask?.document.account?.accountStatus }}</p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">Account Type</label>
+                    <p>{{ educationWithdrawalTask?.document.account?.accountType }}</p>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
 <div class="grid">
     <div class="col-12">
         <div class="flex justify-content-end py-3">
@@ -282,3 +192,16 @@
                                          [showDialog]="displayEditorDialog"
                                          [educationWithdrawal]="educationWithdrawal"
                                          (update)="onUpdate($event)"></lcms-education-withdrawal-editor-dialog>
+
+
+<!--                    <div class="badge-container">-->
+<!--                        <ng-container *ngFor="let state of states; let i = index; let last = last;">-->
+<!--                            <div class="badge-item">-->
+<!--                                <p-badge [value]="state.status"-->
+<!--                                         [ngClass]="{'state-badge-on': state.current, 'state-badge-off': !state.current}"></p-badge>-->
+<!--                            </div>-->
+<!--                            &lt;!&ndash; Display the arrow icon for all items except the last one &ndash;&gt;-->
+<!--                            <i *ngIf="!last"-->
+<!--                               class="pi pi-chevron-right arrow-icon"></i>-->
+<!--                        </ng-container>-->
+<!--                    </div>-->

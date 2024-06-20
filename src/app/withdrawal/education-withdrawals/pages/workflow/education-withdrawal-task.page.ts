@@ -19,6 +19,9 @@ import {
     loadEducationWithdrawalAction,
     resetEducationWithdrawalAction
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
+import {
+    EducationWithdrawalPreparePage
+} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-prepare.page";
 
 @Component({
     selector: 'lcms-education-withdrawal-task-page',
@@ -51,17 +54,20 @@ export class EducationWithdrawalTaskPage implements OnDestroy, OnChanges {
                 case FlowState.DRAFTED:
                     this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
                     break;
+                case FlowState.PREPARED:
+                    this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalPreparePage);
+                    break;
                 case FlowState.REQUESTED:
-                    this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
+                    // this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
                     break;
                 case FlowState.REGISTERED:
-                    this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
+                    // this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
                     break;
                 case FlowState.VERIFIED:
-                    this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
+                    // this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
                     break;
                 case FlowState.CHECKED:
-                    this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
+                    // this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
                     break;
                 case FlowState.APPROVED:
                     break;

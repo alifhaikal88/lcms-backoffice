@@ -526,6 +526,9 @@ import {HajjWithdrawalVerifyPage} from "@app/withdrawal/hajj-withdrawals/pages/w
 import {HajjWithdrawalCheckPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-check.page";
 import {HajjWithdrawalApprovePage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-approve.page";
 import {HajjWithdrawalPreparePage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-prepare.page";
+import {
+    EducationWithdrawalPreparePage
+} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-prepare.page";
 
 @NgModule({
     imports: [
@@ -652,6 +655,7 @@ import {HajjWithdrawalPreparePage} from "@app/withdrawal/hajj-withdrawals/pages/
         EducationWithdrawalTaskPage,
         EducationWithdrawalTaskStarterPage,
         EducationWithdrawalDraftPage,
+        EducationWithdrawalPreparePage,
         EducationWithdrawalTaskDetailPage,
         EducationWithdrawalWorkflowPage,
         EducationWithdrawalEditorDialog,
