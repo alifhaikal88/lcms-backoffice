@@ -1,0 +1,183 @@
+<div class="l-card p-card">
+    <div class="flex justify-content-between align-items-center">
+        <div class="flex-row justify-content-between">
+            <h3 class="mb-1 task-title-header"> Hajj Withdrawal</h3>
+            <h6> {{ hajjWithdrawalTask?.referenceNo }} </h6>
+        </div>
+        <div class="flex align-items-center">
+            <lcms-flow-state-badge
+                [states]="states"
+                [currentState]="hajjWithdrawalTask?.flowState">
+            </lcms-flow-state-badge>
+            <div>
+                <p-button
+                    icon="pi pi-ellipsis-v"
+                    styleClass="p-button-rounded p-button-text p-button-md"
+                    class="lcms-task-menu-icon"
+                    (click)="onShowMenu($event,actionContextMenu)">
+                </p-button>
+                <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+            </div>
+        </div>
+    </div>
+
+    <p-divider class="lcms-task-card-divider"></p-divider>
+
+    <div class="formgrid grid lcms-task-card-field" *ngIf="hajjWithdrawalTask && hajjWithdrawalTask.document as
+        document">
+        <div class="field col-4">
+            <label class="text-gray-500">Military No</label>
+            <p>{{ document.militaryNo }}</p>
+        </div>
+
+        <div class="field col-4">
+            <label class="text-gray-500">Contributor</label>
+            <p>
+                <lcms-contributor-tooltip [contributor]="document.contributor"></lcms-contributor-tooltip>
+            </p>
+        </div>
+
+        <div class="field col-4">
+            <label class="text-gray-500">Account</label>
+            <p>
+                <lcms-contributor-account-tooltip [account]="document.account"></lcms-contributor-account-tooltip>
+            </p>
+        </div>
+
+        <div class="field col-4">
+            <label class="text-gray-500">Hajj Verified Date</label>
+            <p>{{ document.verifiedDate | date:'yyyy-MM-dd' }}</p>
+        </div>
+
+        <div class="field col-4">
+            <label class="text-gray-800">Rank</label>
+            <p>{{ document.contributor?.currentService?.rankCode.code }}</p>
+        </div>
+
+        <div class="field col-4">
+            <label class="text-gray-500">Source</label>
+            <p>{{ document.withdrawalSource }}</p>
+        </div>
+
+        <div class="field col-4">
+            <label class="text-gray-500">Service</label>
+            <p>{{ document.contributor?.currentService?.militaryService }}</p>
+        </div>
+
+        <div class="field col-4">
+            <label class="text-gray-500">Status</label>
+            <p>{{ document.withdrawalStatus }}</p>
+        </div>
+
+        <div class="field col-4">
+            <label class="text-gray-500">Status</label>
+            <p>{{ document.contributor?.contributorStatus }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="flex gap-3">
+    <div class="col-9 flex flex-column">
+        <div class="l-tab-card p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
+            <p-tabView>
+                <p-tabPanel header="Documents">
+                    <lcms-hajj-withdrawal-document-table
+                        [hajjWithdrawal]="this.hajjWithdrawal"
+                        [withdrawalDocuments]="hajjWithdrawalDocuments$|async">
+                    </lcms-hajj-withdrawal-document-table>
+                </p-tabPanel>
+                <p-tabPanel header="Checklist">
+                    <lcms-hajj-withdrawal-document-checklist-table
+                        [hajjWithdrawal]="this.hajjWithdrawal"
+                        [withdrawalDocumentChecklists]="hajjWithdrawalDocumentChecklists$|async">
+                    </lcms-hajj-withdrawal-document-checklist-table>
+                </p-tabPanel>
+                <p-tabPanel header="Additonal Information">
+                    <div class="formgrid grid">
+                        <div class="field col-4">
+                            <label class="text-gray-500">Departure</label>
+                            <p>{{ hajjWithdrawal?.departureDate | date:'yyyy-MM-dd' }}</p>
+                        </div>
+                        <div class="field col-4">
+                            <label class="text-gray-500">Arrival</label>
+                            <p>{{ hajjWithdrawal?.arrivalDate | date:'yyyy-MM-dd' }}</p>
+                        </div>
+                    </div>
+                </p-tabPanel>
+            </p-tabView>
+        </div>
+    </div>
+    <div class="flex-grow">
+        <div class="l-number-card p-card">
+            <div class="grid">
+                <div class="field col-12">
+                    <label class="text-gray-500">Entitled</label>
+                    <p>{{ hajjWithdrawalTask.document.entitledAmount | number:'1.2-2' }} </p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">Approved</label>
+                    <p>{{ hajjWithdrawalTask.document.approvedAmount | number:'1.2-2' }} </p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">From Contribution</label>
+                    <p>{{ hajjWithdrawalTask.document.contributionPortion | number:'1.2-2' }} </p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">From Dividend</label>
+                    <p>{{ hajjWithdrawalTask.document.dividendPortion | number:'1.2-2' }} </p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">Account No</label>
+                    <p>{{ hajjWithdrawalTask.document.account?.accountNo }}</p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">Account Status</label>
+                    <p>{{ hajjWithdrawalTask.document.account?.accountStatus }}</p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">Account Type</label>
+                    <p>{{ hajjWithdrawalTask.document.account?.accountType }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="grid">
+    <div class="col-12">
+        <div class="flex justify-content-between py-3">
+            <div>
+                <button pButton pRipple
+                    (click)="goBack()"
+                    label="Back"
+                    icon="pi pi-chevron-left"
+                    class="l-button-back"></button>
+            </div>
+            <div>
+                <button pButton pRipple
+                    (click)="rejectTask()"
+                    label="Reject"
+                    icon="pi pi-trash"
+                    class="l-button-reject mr-2"></button>
+                <button pButton pRipple
+                    (click)="completeTask()"
+                    icon="pi pi-chevron-right"
+                    label="Prepare"
+                    class="l-button-workflow"></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<lcms-about-dialog
+    (onClose)="hideAboutDialog()"
+    [display]="displayAboutDialog"
+    [flowData]="hajjWithdrawal.flowData">
+</lcms-about-dialog>
+
+<lcms-hajj-withdrawal-editor-dialog
+    (hideDialog)="hideEditorDialog()"
+    [showDialog]="displayEditorDialog"
+    [hajjWithdrawal]="hajjWithdrawal"
+    (update)="onUpdate($event)">
+</lcms-hajj-withdrawal-editor-dialog>
