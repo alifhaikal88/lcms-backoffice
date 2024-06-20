@@ -16,6 +16,9 @@ export class FlowStateToActionPipe implements PipeTransform {
             case FlowState[FlowState.DRAFTED] : {
                 return 'Drafted';
             }
+            case FlowState[FlowState.PREPARED] : {
+                return 'Prepared';
+            }
             case FlowState[FlowState.REQUESTED] : {
                 return 'Requested';
             }
@@ -28,9 +31,9 @@ export class FlowStateToActionPipe implements PipeTransform {
             case FlowState[FlowState.CHECKED] : {
                 return 'Checked';
             }
-            case FlowState[FlowState.APPROVED] : {
-                return 'Approved';
-            }
+            // case FlowState[FlowState.APPROVED] : {
+            //     return 'Approved';
+            // }
             default: {
 
                 return value;
