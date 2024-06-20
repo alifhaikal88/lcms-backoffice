@@ -446,7 +446,6 @@ p-table td:nth-child(4) {
     font-family: 'Inter', sans-serif;
     text-transform: uppercase;
     font-weight: 800;
-    //font-size: 1rem !important;
     color: var(--gray-600);
 }
 
@@ -657,6 +656,38 @@ lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.mi
         height: 100%;
     }
 }
+
+
+
+
+
+
+.p-table {
+    width: 100% !important;
+    th, td {
+        padding: 0.75rem !important;
+        text-align: left !important;
+    }
+    th {
+        background-color: #f1f1f1 !important;
+    }
+    td.text-center {
+        text-align: center !important;
+    }
+}
+
+.custom-tab-panel {
+    padding: 20px;
+    background-color: #fff;
+}
+
+
+
+
+
+
+
+
 
 
 .l-button-base {
