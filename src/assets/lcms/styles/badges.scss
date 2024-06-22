@@ -193,28 +193,28 @@
     // military force
     &.military-force-regular_forces {
         background: var(--orange-200);
-        color: var(--orange-800);
+        color: var(--gray-100);
     }
 
     &.military-force-volunteer_forces {
-        background: var(--green-200);
-        color: var(--green-800);
+        background: var(--green-500);
+        color: var(--gray-100);
     }
 
     // military service
     &.military-service-tdm {
-        background: var(--green-800);
-        color: white;
+        background: var(--green-900);
+        color: var(--gray-100);
     }
 
     &.military-service-tldm {
-        background: var(--blue-800);
-        color: white;
+        background: var(--blue-900);
+        color: var(--gray-100);
     }
 
     &.military-service-tudm {
-        background: var(--blue-200);
-        color: white;
+        background: var(--blue-500);
+        color: var(--gray-100);
     }
 }
 
@@ -245,11 +245,11 @@
 
     // service
     &.military-service-tdm {
-        color: var(--orange-500);
+        color: var(--green-900);
     }
 
     &.military-service-tldm {
-        color: var(--green-500);
+        color: var(--blue-900);
     }
 
     &.military-service-tudm {
@@ -295,7 +295,7 @@
     }
 
     &.status-suspended {
-        background: var(--red-200);
+        background: var(--orange-500);
         color: var(--gray-100);
         border-radius: 20px;
         padding: 0.5rem 1rem;
@@ -553,38 +553,38 @@
     }
 
     &.type-dormant {
-        background: var(--yellow-200);
-        color: var(--yellow-800);
+        background: var(--blue-500);
+        color: var(--gray-100);
     }
 
     &.type-program {
-        background: var(--yellow-200);
-        color: var(--yellow-800);
+        background: var(--blue-500);
+        color: var(--gray-100);
     }
 
     &.type-fifty {
-        background: var(--yellow-200);
-        color: var(--yellow-800);
+        background: var(--blue-500);
+        color: var(--gray-100);
     }
 
     &.type-voluntary {
-        background: var(--yellow-200);
-        color: var(--yellow-800);
+        background: var(--blue-500);
+        color: var(--gray-100);
     }
 
     &.type-eos {
-        background: var(--yellow-200);
-        color: var(--yellow-800);
+        background: var(--blue-500);
+        color: var(--gray-100);
     }
 
     &.type-death {
-        background: var(--yellow-200);
-        color: var(--yellow-800);
+        background: var(--blue-500);
+        color: var(--gray-100);
     }
 
     &.type-disability {
-        background: var(--yellow-200);
-        color: var(--yellow-800);
+        background: var(--blue-500);
+        color: var(--gray-100);
     }
 }
 
