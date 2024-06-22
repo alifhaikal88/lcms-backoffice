@@ -1,6 +1,6 @@
-<div class="grid">
+<div class="p-grid lcms-list">
     <div class="col-12">
-        <div class="card px-6 py-6">
+        <div class="p-card p-6">
             <p-toolbar styleClass="mb-4">
                 <ng-template pTemplate="left">
                     <h5 class="m-0">Partners</h5>
@@ -33,11 +33,9 @@
                     <tr>
                         <th class="col-1-25 text-left">Identity No</th>
                         <th class="text-left">Name</th>
-                        <th class="col-1 text-left">Method</th>
-                        <th class="col-1 text-left">Email</th>
-                        <th class="col-1 text-left">Phone</th>
-                        <th class="col-1 text-center">Status</th>
-                        <th class="col-2 text-center">Action</th>
+                        <th class="col-1-5 text-center">Method</th>
+                        <th class="col-1-5 text-center">Status</th>
+                        <th class="col-1-5 text-center">Action</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowData>
@@ -48,14 +46,8 @@
                         <td class="text-left">
                             {{ rowData?.name}}
                         </td>
-                        <td class="text-left">
+                        <td class="text-center">
                             {{ rowData?.paymentMethod }}
-                        </td>
-                        <td class="text-left">
-                            {{ rowData?.email }}
-                        </td>
-                        <td class="text-left">
-                            {{ rowData?.phone }}
                         </td>
                         <td class="text-center">
                             <span [class]="'partner-badge status-' + rowData?.partnerStatus.toLowerCase()">

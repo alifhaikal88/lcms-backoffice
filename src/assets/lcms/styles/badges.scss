@@ -163,6 +163,42 @@
 
 
 // ************************************************************************************************
+// PARTNER
+// ************************************************************************************************
+.partner-badge {
+    font-family: 'Inter', sans-serif;
+    //border-radius: var(--border-radius);
+    border-radius: 20px;
+    padding: .5em .5rem;
+    text-transform: uppercase;
+    font-weight: 900;
+    font-size: 10px;
+    width: 5rem;
+    display: inline-block;
+
+    // status
+    &.status-shadow {
+        background: var(--gray-600);
+        color: var(--gray-100);
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
+    }
+    &.status-active {
+        background: var(--green-800);
+        color: var(--gray-100);
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
+    }
+    &.status-inactive {
+        background: var(--gray-800);
+        color: var(--gray-100);
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
+    }
+}
+
+
+// ************************************************************************************************
 // CONTRIBUTOR SERVICE
 // ************************************************************************************************
 .contributor-service-badge {
@@ -280,7 +316,7 @@
     }
 
     &.type-voluntary {
-        background: var(--yellow-200);
+        background: var(--blue-500);
         color: var(--gray-100);
         border-radius: 20px;
         padding: 0.5rem 1rem;
@@ -309,7 +345,7 @@
     }
 
     &.status-dormant {
-        background: var(--red-900);
+        background: var(--red-700);
         color: var(--gray-100);
         border-radius: 20px;
         padding: 0.5rem 1rem;
