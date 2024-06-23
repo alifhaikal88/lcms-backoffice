@@ -1,96 +1,98 @@
-<div class="p-grid lcms-list">
+<div class="p-grid">
     <div class="col-12">
-        <div class="p-card p-6">
-            <p-toolbar styleClass="mb-4">
-                <ng-template pTemplate="left">
-                    <h5 class="m-0">Disbursement</h5>
-                </ng-template>
-                <ng-template pTemplate="right">
-                    <form [formGroup]="searchForm">
-                        <div class="my-2">
-                            <p-calendar
-                                id="fromDate"
-                                formControlName="fromDate"
-                                selectionMode="single"
-                                placeholder="From Date"
-                                dateFormat="yy-mm-dd"
-                                class="mr-2"
-                                [showIcon]="false">
-                            </p-calendar>
-                            <p-calendar
-                                id="toDate"
-                                formControlName="toDate"
-                                selectionMode="single"
-                                placeholder="To Date"
-                                dateFormat="yy-mm-dd"
-                                class="mr-2"
-                                [showIcon]="false">
-                            </p-calendar>
-                            <button pButton pRipple
-                                    (click)="generator()"
-                                    label="Generate"
-                                    icon="pi pi-cog"
-                                    class="p-button-success mr-2"></button>
-                        </div>
-                    </form>
-                </ng-template>
-            </p-toolbar>
-
-            <p-table
-                dataKey="id"
-                [value]="(disbursements$|async)?.data || []"
-                [totalRecords]="(disbursements$|async)?.totalSize || 0"
-                [paginator]="true"
-                [rows]="10"
-                [lazy]="true"
-                (onLazyLoad)="loadDisbursements($event)"
-                [globalFilterFields]="['batchNo']"
-                [rowHover]="true"
-                [showCurrentPageReport]="true"
-                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
-                <ng-template pTemplate="header">
-                    <tr>
-                        <th class="col-1 text-left">Batch No</th>
-                        <th class="text-center">Payment Method</th>
-                        <th class="col-2 text-right">Total Amount</th>
-                        <th class="col-2 text-right">Total Record</th>
-                        <th class="col-1-5 text-center">Status</th>
-                        <th class="col-1-5 text-center">Action</th>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="body" let-rowData>
-                    <tr>
-                        <td class="text-left">
-                            {{ rowData?.batchNo }}
-                        </td>
-                        <td class="text-center">
-                            {{ rowData?.paymentMethod }}
-                        </td>
-                        <td class="text-right">
-                            {{ rowData?.totalAmount | number:'1.1-2' }}
-                        </td>
-                        <td class="text-right">
-                            {{ rowData?.totalRecord | number:'1.0' }}
-                        </td>
-                        <td class="text-center">
-                            {{ rowData?.disbursementStatus }}
-                        </td>
-                        <td class="text-center">
-                            <p-button pRipple
-                                      class="ml-1"
-                                      [pTooltip]="'View'"
-                                      [icon]="'pi pi-eye'"
-                                      (click)="view(rowData)">
-                            </p-button>
-                        </td>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                    <div class="p-d-flex p-ai-center p-jc-between">
-                        No data.
+        <p-toolbar styleClass="mb-4">
+            <ng-template pTemplate="left">
+                <h5 class="m-0">Disbursement</h5>
+            </ng-template>
+            <ng-template pTemplate="right">
+                <form [formGroup]="searchForm">
+                    <div class="my-2">
+                        <p-calendar
+                            id="fromDate"
+                            formControlName="fromDate"
+                            selectionMode="single"
+                            placeholder="From Date"
+                            dateFormat="yy-mm-dd"
+                            class="mr-2"
+                            [showIcon]="false">
+                        </p-calendar>
+                        <p-calendar
+                            id="toDate"
+                            formControlName="toDate"
+                            selectionMode="single"
+                            placeholder="To Date"
+                            dateFormat="yy-mm-dd"
+                            class="mr-2"
+                            [showIcon]="false">
+                        </p-calendar>
+                        <button pButton pRipple
+                                (click)="generator()"
+                                label="Generate"
+                                icon="pi pi-cog"
+                                class="p-button-success mr-2"></button>
                     </div>
-                </ng-template>
-            </p-table>
+                </form>
+            </ng-template>
+        </p-toolbar>
+
+        <div class="lcms-list">
+            <div class="p-card p-3">
+                <p-table
+                    dataKey="id"
+                    [value]="(disbursements$|async)?.data || []"
+                    [totalRecords]="(disbursements$|async)?.totalSize || 0"
+                    [paginator]="true"
+                    [rows]="10"
+                    [lazy]="true"
+                    (onLazyLoad)="loadDisbursements($event)"
+                    [globalFilterFields]="['batchNo']"
+                    [rowHover]="true"
+                    [showCurrentPageReport]="true"
+                    [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-1 text-left">Batch No</th>
+                            <th class="text-center">Payment Method</th>
+                            <th class="col-2 text-right">Total Amount</th>
+                            <th class="col-2 text-right">Total Record</th>
+                            <th class="col-1-5 text-center">Status</th>
+                            <th class="col-1-5 text-center">Action</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-rowData>
+                        <tr>
+                            <td class="text-left">
+                                {{ rowData?.batchNo }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.paymentMethod }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.totalAmount | number:'1.1-2' }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.totalRecord | number:'1.0' }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.disbursementStatus }}
+                            </td>
+                            <td class="text-center">
+                                <p-button pRipple
+                                          class="ml-1"
+                                          [pTooltip]="'View'"
+                                          [icon]="'pi pi-eye'"
+                                          (click)="view(rowData)">
+                                </p-button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </div>
         </div>
     </div>
 </div>
