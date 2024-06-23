@@ -1,6 +1,6 @@
-<div class="grid">
+<div class="grid lcms-list">
     <div class="col-12">
-        <div class="card px-6 py-6">
+        <div class="p-card p-6">
             <p-toolbar styleClass="mb-4">
                 <ng-template pTemplate="left">
                     <h5 class="m-0">Contributors</h5>
@@ -35,14 +35,14 @@
                 [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="text-left col-1-25">NRIC</th>
-                        <th class="text-left col-1-25">MilitaryNo</th>
+                        <th class="text-left col-1-5">NRIC</th>
+                        <th class="text-left col-1-5">MilitaryNo</th>
                         <th class="text-left">Name</th>
-                        <th class="text-center col-1">Service</th>
-                        <th class="text-center col-1">Start Date</th>
-                        <th class="text-center col-1">End Date</th>
-                        <th class="text-center col-1">Status</th>
-                        <th class="text-center col-1">Action</th>
+                        <th class="col-1-5 text-center">Service</th>
+                        <th class="col-1-5 text-center">Start Date</th>
+                        <th class="col-1-5 text-center">End Date</th>
+                        <th class="col-1-5 text-center">Status</th>
+                        <th class="col-1-5 text-center">Action</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowData>

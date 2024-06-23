@@ -120,28 +120,31 @@
 // CONTRIBUTOR
 // ************************************************************************************************
 .contributor-badge {
-    font-family: 'Inter', sans-serif;
-    //border-radius: var(--border-radius);
-    border-radius: 20px;
-    padding: .5em .5rem;
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
     text-transform: uppercase;
-    font-weight: 900;
-    font-size: 10px;
-    width: 5rem;
-    display: inline-block;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
 
     // status
     &.status-shadow {
         background: var(--green-200);
-        color: var(--green-800);
+        color: var(--gray-100);
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
     }
     &.status-active {
         background: var(--green-800);
-        color: var(--green-200);
+        color: var(--gray-100);
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
     }
     &.status-inactive {
-        background: var(--pink-200);
-        color: var(--pink-800);
+        background: var(--red-500);
+        color: var(--gray-100);
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
     }
 }
 
@@ -166,55 +169,68 @@
 // CONTRIBUTOR SERVICE
 // ************************************************************************************************
 .contributor-service-badge {
-    font-family: 'Inter', sans-serif;
-    //border-radius: var(--border-radius);
-    border-radius: 20px;
-    padding: .5em .5rem;
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
     text-transform: uppercase;
-    font-weight: 900;
-    font-size: 10px;
-    width: 5rem;
-    display: inline-block;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
 
     // status
     &.status-enlisted {
         background: var(--green-200);
-        color: var(--green-800);
+        color: var(--gray-100);
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
     }
     &.status-commissioned {
         background: var(--green-200);
-        color: var(--green-800);
+        color: var(--gray-100);
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
     }
     &.status-discharged {
         background: var(--pink-200);
-        color: var(--pink-800);
+        color: var(--gray-100);
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
     }
 
     // military force
     &.military-force-regular_forces {
         background: var(--orange-200);
         color: var(--gray-100);
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
     }
 
     &.military-force-volunteer_forces {
         background: var(--green-500);
         color: var(--gray-100);
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
     }
 
     // military service
     &.military-service-tdm {
         background: var(--green-900);
         color: var(--gray-100);
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
     }
 
     &.military-service-tldm {
         background: var(--blue-900);
         color: var(--gray-100);
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
     }
 
     &.military-service-tudm {
         background: var(--blue-500);
         color: var(--gray-100);
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
     }
 }
 
@@ -598,6 +614,7 @@
     text-transform: uppercase;
     font-weight: 700;
     font-size: 12px;
+    letter-spacing: .3px;
 
     // type
     &.status-requested {
@@ -636,14 +653,12 @@
 // PARTNER
 // ************************************************************************************************
 .partner-badge {
-    font-family: 'Inter', sans-serif;
-    border-radius: 20px;
-    padding: .5em .5rem;
+    border-radius: var(--border-radius);
+    padding: .25em .5rem;
     text-transform: uppercase;
-    font-weight: 900;
-    font-size: 10px;
-    width: 5rem;
-    display: inline-block;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
 
     // status
     &.status-shadow {
