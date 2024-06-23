@@ -1,7 +1,6 @@
-<div class="grid lcms-list">
+<div class="p-grid">
     <div class="col-12">
-        <div class="p-card p-6">
-            <p-toolbar styleClass="mb-4">
+        <p-toolbar styleClass="mb-4">
                 <ng-template pTemplate="left">
                     <h5 class="m-0">Contributors</h5>
                 </ng-template>
@@ -20,78 +19,80 @@
                 </ng-template>
             </p-toolbar>
 
-            <p-table
-                #dt
-                dataKey="id"
-                [value]="(contributors$|async)?.data || []"
-                [totalRecords]="(contributors$|async)?.totalSize || 0"
-                [paginator]="true"
-                [rows]="10"
-                [lazy]="true"
-                (onLazyLoad)="loadContributors($event)"
-                [globalFilterFields]="['contributorNo']"
-                [rowHover]="true"
-                [showCurrentPageReport]="true"
-                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
-                <ng-template pTemplate="header">
-                    <tr>
-                        <th class="text-left col-1-5">NRIC</th>
-                        <th class="text-left col-1-5">MilitaryNo</th>
-                        <th class="text-left">Name</th>
-                        <th class="col-1-5 text-center">Service</th>
-                        <th class="col-1-5 text-center">Start Date</th>
-                        <th class="col-1-5 text-center">End Date</th>
-                        <th class="col-1-5 text-center">Status</th>
-                        <th class="col-1-5 text-center">Action</th>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="body" let-rowData>
-                    <tr>
-                        <td class="text-left">
-                            <lcms-clipboard-copy [textToCopy]="rowData?.nricNo"></lcms-clipboard-copy>
-                        </td>
-                        <td class="text-left">
-                            <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
-                        </td>
-                        <td class="text-left">
-                            {{ rowData?.name }}
-                        </td>
-                        <td class="text-center">
+        <div class="lcms-list">
+            <div class="p-card p-4">
+                <p-table
+                    #dt
+                    dataKey="id"
+                    [value]="(contributors$|async)?.data || []"
+                    [totalRecords]="(contributors$|async)?.totalSize || 0"
+                    [paginator]="true"
+                    [rows]="10"
+                    [lazy]="true"
+                    (onLazyLoad)="loadContributors($event)"
+                    [globalFilterFields]="['contributorNo']"
+                    [rowHover]="true"
+                    [showCurrentPageReport]="true"
+                    [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="text-left col-1-5">NRIC</th>
+                            <th class="text-left col-1-5">MilitaryNo</th>
+                            <th class="text-left">Name</th>
+                            <th class="col-1-5 text-center">Service</th>
+                            <th class="col-1-5 text-center">Start Date</th>
+                            <th class="col-1-5 text-center">End Date</th>
+                            <th class="col-1-5 text-center">Status</th>
+                            <th class="col-1-5 text-center">Action</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-rowData>
+                        <tr>
+                            <td class="text-left">
+                                <lcms-clipboard-copy [textToCopy]="rowData?.nricNo"></lcms-clipboard-copy>
+                            </td>
+                            <td class="text-left">
+                                <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.name }}
+                            </td>
+                            <td class="text-center">
                             <span
                                 [class]="'contributor-service-badge military-service-' + rowData?.currentService?.militaryService.toLowerCase()">
                             {{ rowData?.currentService?.militaryService | militaryServicePipe }}
                             </span>
-                        </td>
-                        <td class="text-center">
-                            {{ rowData?.currentService?.startDate | date:'yyyy-MM-dd' }}
-                        </td>
-                        <td class="text-center">
-                            {{ rowData?.currentService?.endDate | date:'yyyy-MM-dd' }}
-                        </td>
-                        <td class="text-center">
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.currentService?.startDate | date:'yyyy-MM-dd' }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.currentService?.endDate | date:'yyyy-MM-dd' }}
+                            </td>
+                            <td class="text-center">
                             <span [class]="'contributor-badge status-' + rowData?.contributorStatus.toLowerCase()">
                                 {{ rowData?.contributorStatus | contributorStatusPipe }}
                             </span>
-                        </td>
-                        <td class="text-center">
-                            <p-button pRipple
-                                      class="ml-1"
-                                      [pTooltip]="'View'"
-                                      [icon]="'pi pi-eye'"
-                                      (click)="view(rowData)">
-                            </p-button>
-                        </td>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                    <div class="p-d-flex p-ai-center p-jc-between">
-                        No data.
-                    </div>
-                </ng-template>
-            </p-table>
+                            </td>
+                            <td class="text-center">
+                                <p-button pRipple
+                                          class="ml-1"
+                                          [pTooltip]="'View'"
+                                          [icon]="'pi pi-eye'"
+                                          (click)="view(rowData)">
+                                </p-button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </div>
         </div>
     </div>
-
 </div>
 
 <p-toast></p-toast>
