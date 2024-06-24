@@ -76,7 +76,7 @@ lcms-dashboard-view-page h3 {
     .lcms-login-card {
         background: #fff;
         border-radius: 80px 80px 80px 0;
-        max-width: 100%;
+        max-width: 1140px;
         overflow: hidden;
 
         .lcms-login-title {
@@ -139,6 +139,7 @@ lcms-dashboard-view-page h3 {
 .responsive-img {
     max-width: 100%;
     height: auto;
+
 }
 
 @media (min-width: 1024px) {
