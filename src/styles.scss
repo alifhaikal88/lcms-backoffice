@@ -61,7 +61,11 @@ lcms-dashboard-view-page h3 {
 }
 
 
+
+
+
 /* Login Start */
+
 
 
 
@@ -125,18 +129,6 @@ lcms-dashboard-view-page h3 {
                 background: linear-gradient(135deg, #182848 0%, #4b6cb7 100%);
             }
         }
-
-        @media (min-width: 1024px) {
-            flex-direction: row;
-        }
-
-        @media (min-width: 1280px) {
-            max-width: 75%;
-        }
-
-        @media (min-width: 1536px) {
-            max-width: 50%;
-        }
     }
 }
 
@@ -144,6 +136,30 @@ lcms-dashboard-view-page h3 {
     min-height: 100vh;
 }
 
+.responsive-img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (min-width: 1024px) {
+    .lcms-login-card {
+        flex-direction: row;
+    }
+}
+
+@media (min-width: 1280px) {
+    .lcms-login-card {
+        max-width: 75%;
+    }
+}
+
+@media (min-width: 1536px) {
+    .lcms-login-card {
+        max-width: 50%;
+    }
+}
+
+/* Minimal custom CSS */
 .responsive-img {
     max-width: 60%;
     height: auto;
