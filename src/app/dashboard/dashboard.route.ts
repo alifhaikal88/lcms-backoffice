@@ -1,18 +1,19 @@
 import {NgModule} from '@angular/core';
 import {RouterModule} from '@angular/router';
 import {DashboardViewPage} from "@app/dashboard/pages/dashboard-view.page";
-import {MsdDashboardPage} from "@app/dashboard/pages/msd-dashboard.page";
+import {MsdDashboardDefaultPage} from "@app/dashboard/pages/msd-dashboard-default.page";
 import {MsdDashboardUnit1Page} from "@app/dashboard/pages/msd-dashboard-unit1.page";
 import {MsdDashboardUnit2Page} from "@app/dashboard/pages/msd-dashboard-unit2.page";
 import {MsdDashboardUnit3Page} from "@app/dashboard/pages/msd-dashboard-unit3.page";
-import {FdDashboardPage} from "@app/dashboard/pages/fd-dashboard.page";
-import {ItmdDashboardPage} from "@app/dashboard/pages/itmd-dashboard.page";
+import {FdDashboardDefaultPage} from "@app/dashboard/pages/fd-dashboard-default.page";
+import {ItmdDashboardDefaultPage} from "@app/dashboard/pages/itmd-dashboard-default.page";
 import {FrontdeskDashboardPage} from "@app/dashboard/pages/frontdesk-dashboard.page";
 import {
     ApplicationNotificationListPage
 } from "@app/dashboard/application-notifications/pages/application-notification-list.page";
 import {MyUserProfilePage} from "@app/dashboard/users/pages/my-user-profile.page.";
 import {SupersetMsdDashboardPage} from "@app/dashboard/pages/superset-msd-dashboard.page";
+import {MsdDashboardAlt1Page} from "@app/dashboard/pages/msd-dashboard-alt1.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -37,9 +38,9 @@ import {SupersetMsdDashboardPage} from "@app/dashboard/pages/superset-msd-dashbo
                     component: SupersetMsdDashboardPage
                 },
                 {
-                    path: 'msd',
+                    path: 'msd-default',
                     data: {breadcrumb: 'MSD'},
-                    component: MsdDashboardPage
+                    component: MsdDashboardDefaultPage
                 },
                 {
                     path: 'msd-unit1',
@@ -57,14 +58,19 @@ import {SupersetMsdDashboardPage} from "@app/dashboard/pages/superset-msd-dashbo
                     component: MsdDashboardUnit3Page
                 },
                 {
-                    path: 'fd',
-                    data: {breadcrumb: 'FD'},
-                    component: FdDashboardPage
+                    path: 'msd-alt1',
+                    data: {breadcrumb: 'MSD Alt1'},
+                    component: MsdDashboardAlt1Page
                 },
                 {
-                    path: 'itmd',
+                    path: 'fd-default',
+                    data: {breadcrumb: 'FD'},
+                    component: FdDashboardDefaultPage
+                },
+                {
+                    path: 'itmd-default',
                     data: {breadcrumb: 'ITMD'},
-                    component: ItmdDashboardPage
+                    component: ItmdDashboardDefaultPage
                 },
                 {
                     path: 'frontdesk',

@@ -1,0 +1,37 @@
+<div class="grid">
+    <div class="col-12 mt-7">
+        <h3>Today's Widget</h3>
+    </div>
+    <div class="col-12 md:col-6 xl:col-3">
+        <lcms-contributor-metric-card [metric]="contributorMetric"></lcms-contributor-metric-card>
+    </div>
+    <div class="col-12 md:col-6 xl:col-3" *ngFor="let metric of rankMetrics">
+        <lcms-number-metric-card [metric]="metric"></lcms-number-metric-card>
+    </div>
+    <div class="col-12 md:col-6 xl:col-6">
+        <lcms-task-ledger-metric-card [metric]="withdrawalTaskLedgerMetric"></lcms-task-ledger-metric-card>
+    </div>
+    <div class="col-12 md:col-6 xl:col-6">
+        <lcms-task-ledger-metric-card [metric]="withdrawalTaskLedgerMetric"></lcms-task-ledger-metric-card>
+    </div>
+    <div class="col-12 md:col-6 xl:col-4">
+        <lcms-queue-ledger-metric-card [metric]="smsQueueLedgerMetric"></lcms-queue-ledger-metric-card>
+    </div>
+    <div class="col-12 md:col-6 xl:col-4">
+        <lcms-queue-ledger-metric-card [metric]="emailQueueLedgerMetric"></lcms-queue-ledger-metric-card>
+    </div>
+    <div class="col-12 md:col-6 xl:col-4">
+        <lcms-queue-ledger-metric-card [metric]="applicationQueueLedgerMetric"></lcms-queue-ledger-metric-card>
+    </div>
+
+    <div class="col-12 mt-7">
+        <h3>Charts</h3>
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-6">
+        <lcms-contribution-vs-piechart-card></lcms-contribution-vs-piechart-card>
+    </div>
+    <div class="col-12 md:col-6 xl:col-6">
+        <lcms-withdrawal-type-barchart-card></lcms-withdrawal-type-barchart-card>
+    </div>
+</div>

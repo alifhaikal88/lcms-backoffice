@@ -12,9 +12,9 @@ import {PaymentCategory} from "@app/shared/models/payment-category.enum";
 @UntilDestroy()
 @Component({
     selector: 'lcms-fd-dashboard',
-    templateUrl: './fd-dashboard.page.html'
+    templateUrl: './fd-dashboard-default.page.html'
 })
-export class FdDashboardPage implements OnInit {
+export class FdDashboardDefaultPage implements OnInit {
     display = false;
     taskMetrics: TaskMetric[] = [];
     payments: DashboardPayment[] = []

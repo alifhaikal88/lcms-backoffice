@@ -11,10 +11,10 @@ import {DummyTask} from "@app/shared/models/dummy-task.model";
 
 @UntilDestroy()
 @Component({
-    selector: 'lcms-msd-dashboard-page',
-    templateUrl: './msd-dashboard.page.html'
+    selector: 'lcms-msd-dashboard-default-page',
+    templateUrl: './msd-dashboard-default.page.html'
 })
-export class MsdDashboardPage implements OnInit {
+export class MsdDashboardDefaultPage implements OnInit {
     taskSummaryMetrics: TaskSummaryMetric[] = [];
     numberMetrics: NumberMetric[] = [];
     tasks: DummyTask[] = [];

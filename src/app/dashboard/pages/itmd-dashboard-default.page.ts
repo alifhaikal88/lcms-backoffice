@@ -9,9 +9,9 @@ import {NumberMetric} from "@app/shared/models/number-metric.model";
 @UntilDestroy()
 @Component({
     selector: 'lcms-itmd-dashboard-page',
-    templateUrl: './itmd-dashboard.page.html'
+    templateUrl: './itmd-dashboard-default.page.html'
 })
-export class ItmdDashboardPage implements OnInit {
+export class ItmdDashboardDefaultPage implements OnInit {
     taskSummaryMetrics: TaskSummaryMetric[] = [];
     numberMetrics: NumberMetric[] = [];
 

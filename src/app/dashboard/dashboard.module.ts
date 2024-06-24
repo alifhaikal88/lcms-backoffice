@@ -8,7 +8,7 @@ import {DashboardRoutingModule} from "@app/dashboard/dashboard.route";
 import {CommonModule} from "@app/common/common.module";
 import {DashboardViewPage} from "@app/dashboard/pages/dashboard-view.page";
 import {DummyService} from "@app/services/dummy.service";
-import {MsdDashboardPage} from "@app/dashboard/pages/msd-dashboard.page";
+import {MsdDashboardDefaultPage} from "@app/dashboard/pages/msd-dashboard-default.page";
 import {MsdDashboardUnit1Page} from "@app/dashboard/pages/msd-dashboard-unit1.page";
 import {MsdDashboardUnit2Page} from "@app/dashboard/pages/msd-dashboard-unit2.page";
 import {MsdDashboardUnit3Page} from "@app/dashboard/pages/msd-dashboard-unit3.page";
@@ -18,8 +18,8 @@ import {DashboardPageListPage} from "@app/dashboard/dashboard-pages/pages/dashbo
 import {DashboardPageEffects} from "@app/dashboard/dashboard-pages/store/dashboard-page.effect";
 import {DashboardPageEditorDialog} from "@app/dashboard/dashboard-pages/components/dashboard-page-editor.dialog";
 import {DashboardPageSelect} from "@app/dashboard/dashboard-pages/components/dashboard-page.select";
-import {FdDashboardPage} from "@app/dashboard/pages/fd-dashboard.page";
-import {ItmdDashboardPage} from "@app/dashboard/pages/itmd-dashboard.page";
+import {FdDashboardDefaultPage} from "@app/dashboard/pages/fd-dashboard-default.page";
+import {ItmdDashboardDefaultPage} from "@app/dashboard/pages/itmd-dashboard-default.page";
 import {FrontdeskDashboardPage} from "@app/dashboard/pages/frontdesk-dashboard.page";
 import {
     ApplicationNotificationEffects
@@ -40,6 +40,12 @@ import {NumberMetricCard} from "@app/dashboard/components/number-metric.card";
 import {TodayPaymentBudgetProgressBarCard} from "@app/dashboard/components/today-payment-budget-progress-bar.card";
 import {RecentInServiceWithdrawalCard} from "@app/dashboard/components/recent-in-service-withdrawal-task.card";
 import {RecentOutServiceWithdrawalCard} from "@app/dashboard/components/recent-out-service-withdrawal-task.card";
+import {MsdDashboardAlt1Page} from "@app/dashboard/pages/msd-dashboard-alt1.page";
+import {ContributorMetricCard} from "@app/dashboard/components/contributor-metric.card";
+import {TaskLedgerMetricCard} from "@app/dashboard/components/task-ledger-metric.card";
+import {QueueLedgerMetricCard} from "@app/dashboard/components/queue-ledger-metric.card";
+import {ContributionVsWithdrawalPiechartCard} from "@app/dashboard/components/contribution-vs-withdrawal-piechart.card";
+import {WithdrawalTypeBarchartCard} from "@app/dashboard/components/withdrawal-type-barchart.card";
 
 @NgModule({
     imports: [
@@ -62,8 +68,13 @@ import {RecentOutServiceWithdrawalCard} from "@app/dashboard/components/recent-o
         RecentInServiceWithdrawalCard,
         RecentOutServiceWithdrawalCard,
         ContributionVsWithdrawalBarchartCard,
+        ContributionVsWithdrawalPiechartCard,
+        WithdrawalTypeBarchartCard,
         TaskSummaryMetricCard,
+        TaskLedgerMetricCard,
+        QueueLedgerMetricCard,
         NumberMetricCard,
+        ContributorMetricCard,
         // pages
         MyUserProfilePage,
         ApplicationNotificationListPage,
@@ -73,12 +84,13 @@ import {RecentOutServiceWithdrawalCard} from "@app/dashboard/components/recent-o
         DashboardPageEditorDialog,
         DashboardPageListPage,
         DashboardViewPage,
-        MsdDashboardPage,
+        MsdDashboardDefaultPage,
         MsdDashboardUnit1Page,
         MsdDashboardUnit2Page,
         MsdDashboardUnit3Page,
-        FdDashboardPage,
-        ItmdDashboardPage,
+        MsdDashboardAlt1Page,
+        FdDashboardDefaultPage,
+        ItmdDashboardDefaultPage,
         FrontdeskDashboardPage,
         SupersetMsdDashboardPage,
 

@@ -16,6 +16,10 @@ import {DashboardPayment} from "@app/shared/models/dashboard-payment.model";
 import {NumberMetric} from "@app/shared/models/number-metric.model";
 import {PaymentBudgetMetric} from "@app/shared/models/payment-budget-metric.model";
 import {PaymentBudget} from "@app/shared/models/payment-budget.model";
+import {ContributorMetric} from "@app/shared/models/contributor-metric.model";
+import {TaskLedgerMetric} from "@app/shared/models/task-ledger-metric.model";
+import {QueueLedgerMetricCard} from "@app/dashboard/components/queue-ledger-metric.card";
+import {QueueLedgerMetric} from "@app/shared/models/queue-ledger-metric.model";
 
 @Injectable()
 export class DashboardService {
@@ -56,6 +60,36 @@ export class DashboardService {
     // ============================================================================================
     // MSD
     // ============================================================================================
+
+    findMsdContributorMetric(): Observable<ContributorMetric> {
+        const url = `${this.ENDPOINT_API}/msd-contributor-metric`;
+        return this.http.get<ContributorMetric>(url);
+    }
+
+    findMsdContributorRankMetrics(): Observable<NumberMetric[]> {
+        const url = `${this.ENDPOINT_API}/msd-contributor-rank-metrics`;
+        return this.http.get<NumberMetric[]>(url);
+    }
+
+    findMsdWithdrawalTaskLedgerMetric(): Observable<TaskLedgerMetric> {
+        const url = `${this.ENDPOINT_API}/msd-withdrawal-task-ledger-metric`;
+        return this.http.get<TaskLedgerMetric>(url);
+    }
+
+    findMsdSmsQueueLedgerLedgerMetric(): Observable<QueueLedgerMetric> {
+        const url = `${this.ENDPOINT_API}/msd-sms-notification-queue-ledger-metric`;
+        return this.http.get<QueueLedgerMetric>(url);
+    }
+
+    findMsdEmailQueueLedgerLedgerMetric(): Observable<QueueLedgerMetric> {
+        const url = `${this.ENDPOINT_API}/msd-email-notification-queue-ledger-metric`;
+        return this.http.get<QueueLedgerMetric>(url);
+    }
+
+    findMsdApplicationQueueLedgerLedgerMetric(): Observable<QueueLedgerMetric> {
+        const url = `${this.ENDPOINT_API}/msd-application-notification-queue-ledger-metric`;
+        return this.http.get<QueueLedgerMetric>(url);
+    }
 
     findMsdTodayPaymentBudget(): Observable<PaymentBudgetMetric> {
         const url = `${this.ENDPOINT_API}/msd-today-payment-budget-metric`;
