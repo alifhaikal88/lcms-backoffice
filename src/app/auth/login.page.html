@@ -1,24 +1,29 @@
-<div class="lcms-gradient-background w-full flex justify-content-center align-items-center h-screen o-p">
-    <div class="p-card h-full flex justify-content-between align-items-center">
-        <div class="flex flex-column justify-content-between h-full p-8" [formGroup]="loginForm">
+<div class="lcms-gradient-background flex justify-content-between align-items-center min-h-screen p-8">
+    <div class="p-card flex flex-column lg:flex-row justify-content-between align-items-center w-full max-w-6xl">
+
+        <div class="flex flex-column justify-content-between h-full p-8 w-full lg:w-1/2" [formGroup]="loginForm">
             <div>
                 <img [src]="'assets/layout/images/ltat_logo_small.png'" height="110px" width="auto" alt="LCMS" />
                 <div class="lcms-login-title">Welcome.</div>
             </div>
             <div class="flex flex-column gap-4">
                 <div class="lcms-login-subheader">Login to your account.</div>
-                <input pInputText id="username" placeholder="Staff ID" formControlName="username" class="w-25rem h-3rem"/>
-                <p-password id="password" placeholder="Password" inputStyleClass="w-25rem h-3rem" formControlName="password"></p-password>
+                <input pInputText id="username" placeholder="Staff ID" formControlName="username" class="w-full lg:w-25rem h-3rem"/>
+                <p-password id="password" placeholder="Password" inputStyleClass="w-full lg:w-25rem h-3rem" formControlName="password"></p-password>
                 <div class="flex flex-column gap-2">
-                    <button pButton id="loginButton" label="LOGIN" type="button" class="w-25rem h-3rem" (click)="login()"></button>
-                    <button pButton id="registerButton" label="REGISTER" type="button" class="w-25rem h-3rem" (click)="login()"></button>
+                    <button pButton id="loginButton" label="LOGIN" type="button" class="w-full lg:w-25rem h-3rem" (click)="login()"></button>
+                    <button pButton id="registerButton" label="REGISTER" type="button" class="w-full lg:w-25rem h-3rem" (click)="login()"></button>
                 </div>
                 <p>Forgot password? <a class="text-primary hover:underline cursor-pointer font-medium">Click here</a> to reset.</p>
             </div>
         </div>
-        <div class="h-full p-5">
-            <img [src]="'assets/layout/images/login-image.webp'" alt="LCMS"
-                class="align-content-end h-full"/>
+
+        <div class="w-full p-8">
+            <img [src]="'assets/layout/images/login-image.webp'" alt="LCMS" class="responsive-img" />
         </div>
+
     </div>
 </div>
+
+
+
