@@ -326,10 +326,19 @@ lcms-footer {
 }
 
 
+
+
+
 /* Footer End */
 
 
+
+
+
 /* Task Sidebar Start*/
+
+
+
 
 
 .ltat-gradient {
@@ -341,10 +350,19 @@ lcms-footer {
 }
 
 
+
+
+
 /* Task Sidebar End */
 
 
+
+
+
 /* Icons Start */
+
+
+
 
 
 .pi-camera {
@@ -528,77 +546,6 @@ p-toolbar h5 {
 /* Action Button End */
 
 
-/* Education Withdrawal Draft Start */
-
-lcms-education-withdrawal-draft-page label {
-    //font-family: 'Inter', sans-serif;
-    //text-transform: uppercase;
-    //font-weight: 900 !important;
-    //font-size: 1rem !important;
-}
-
-lcms-education-withdrawal-draft-page p {
-    //font-family: 'Inter', sans-serif;
-    //font-size: 1.2rem !important;
-}
-
-lcms-education-withdrawal-draft-page .p-divider.p-divider-horizontal {
-    margin: 1rem 0 !important;
-}
-
-lcms-education-withdrawal-draft-page .field {
-    margin-bottom: 2rem !important;
-}
-
-lcms-education-withdrawal-draft-page .field:nth-child(7),
-lcms-education-withdrawal-draft-page .field:nth-child(8),
-lcms-education-withdrawal-draft-page .field:nth-child(9) {
-    margin-bottom: 0 !important; /* Remove margin-bottom */
-}
-
-lcms-education-withdrawal-draft-page .p-card {
-    padding: 2rem !important;
-}
-
-lcms-education-withdrawal-draft-page .p-card .p-button-icon-only {
-    background: none !important;
-}
-
-lcms-education-withdrawal-draft-page .pi-ellipsis-v {
-    color: black !important;
-    font-size: 1.5rem !important;
-}
-
-
-lcms-education-withdrawal-draft-page .field.col-4 p {
-    display: block; /* Ensure the p elements take up the full width */
-    margin: 0; /* Adjust the margin as needed */
-    padding: 0; /* Adjust the padding as needed */
-}
-
-lcms-education-withdrawal-draft-page .field.col-4 {
-    display: flex;
-    flex-direction: column;
-}
-
-lcms-education-withdrawal-draft-page .field.col-4 p.flow-state-badge.status-requested,
-lcms-education-withdrawal-draft-page .field.col-4 p.contributor-badge.status-active,
-lcms-education-withdrawal-draft-page .field.col-4 p.contributor-service-badge.military-service-tldm {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    color: white !important;
-    font-family: 'Inter', sans-serif !important;
-    font-weight: 900;
-    text-transform: uppercase;
-    border-radius: 20px !important;
-    font-size: 12px !important;
-    padding: 0.5rem !important;
-    width: 8rem !important;
-}
-
-
-/* Education Withdrawal Draft End */
 
 
 /* Withdrawal Task Start */
