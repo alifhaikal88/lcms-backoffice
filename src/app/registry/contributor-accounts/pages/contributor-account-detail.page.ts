@@ -61,12 +61,6 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
         this.contributorAccountYearlyClosingBalances$ = this.store.pipe(select(selectContributionAccountYearlyClosingBalances));
     }
 
-    accountStatements = [
-        { type: 'Tabung 1', amount: '' },
-        { type: 'Tabung 2', amount: '' },
-        { type: 'Tabung Kerajaan', amount: '' }
-    ];
-
     ngOnInit(): void {
         this.initializeActionMenu();
         this.initializePrintMenu();
@@ -98,10 +92,6 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
                     { type: 'Fifty Pre-Eligibility', isEligible: account.fiftyWithdrawalPreeligibility },
                     { type: 'Voluntary Pre-Eligibility', isEligible: account.voluntaryWithdrawalPreeligibility },
                 ];
-
-                // menu
-                this.initializeActionMenu();
-                this.setupActionMenu();
             });
     }
 

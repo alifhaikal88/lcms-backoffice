@@ -189,17 +189,17 @@
                 </p-table>
             </p-tabPanel>
             <p-tabPanel header="Account Statement">
-                <p-table [value]="accountStatements">
+                <p-table [value]="[{ type: 'Tabung 1', amount: contributorAccount?.currentT1Balance }, { type: 'Tabung 2', amount: contributorAccount?.currentT2Balance }, { type: 'Tabung Kerajaan', amount: contributorAccount?.currentTGBalance }]">
                     <ng-template pTemplate="header">
                         <tr>
                             <th class="text-left">Type</th>
-                            <th class="col-2 text-right">Amount</th>
+                            <th class="col-2 text-right">Total Amount</th>
                         </tr>
                     </ng-template>
-                    <ng-template pTemplate="body" let-accountStatement>
+                    <ng-template pTemplate="body" let-rowData>
                         <tr>
-                            <td class="text-left">{{ accountStatement.type }}</td>
-                            <td class="text-right">{{ accountStatement.amount }}</td>
+                            <td class="text-left">{{ rowData.type }}</td>
+                            <td class="text-right">{{ rowData.amount | number:'1.2-2' }}</td>
                         </tr>
                     </ng-template>
                 </p-table>
