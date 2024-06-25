@@ -15,6 +15,7 @@ import {EventEffects} from "@app/maintenance/events/store/event.effect";
 import {EventEditorDialog} from "@app/maintenance/events/components/event-editor.dialog";
 import {EventListPage} from "@app/maintenance/events/pages/event-list.page";
 import {EventDetailPage} from "@app/maintenance/events/pages/event-detail.page";
+import {RegistryModule} from "@app/registry/registry.module";
 
 @NgModule({
     imports: [
@@ -26,6 +27,7 @@ import {EventDetailPage} from "@app/maintenance/events/pages/event-detail.page";
             DayEffects,
             EventEffects,
         ]),
+        RegistryModule,
     ],
     declarations: [
         BusinessDayEditorDialog,

@@ -61,6 +61,12 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
         this.contributorAccountYearlyClosingBalances$ = this.store.pipe(select(selectContributionAccountYearlyClosingBalances));
     }
 
+    accountStatements = [
+        { type: 'Tabung 1', amount: '' },
+        { type: 'Tabung 2', amount: '' },
+        { type: 'Tabung Kerajaan', amount: '' }
+    ];
+
     ngOnInit(): void {
         this.initializeActionMenu();
         this.initializePrintMenu();
