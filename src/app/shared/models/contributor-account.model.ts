@@ -23,6 +23,9 @@ export interface ContributorAccount extends MetaObject {
     // transient
     currentOpeningBalance: number;
     currentBalance: number;
+    currentT1Balance: number;
+    currentT2Balance: number;
+    currentTGBalance: number;
 
     // preeligibilities
     hajjWithdrawalPreeligibility: boolean;
