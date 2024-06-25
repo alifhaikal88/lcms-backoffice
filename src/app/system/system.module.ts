@@ -38,6 +38,7 @@ import {
 import {
     ApplicationNotificationQueueListPage
 } from "@app/system/application-notification-queues/pages/application-notification-queue-list.page";
+import {RegistryModule} from "@app/registry/registry.module";
 
 @NgModule({
     imports: [
@@ -54,6 +55,7 @@ import {
             EmailNotificationQueueEffects,
             ApplicationNotificationQueueEffects,
         ]),
+        RegistryModule,
     ],
     declarations: [
         ModuleListPage,
