@@ -1,11 +1,6 @@
 <p-table
     [value]="contributorAccountEntries || []"
     dataKey="id">
-    <ng-template pTemplate="caption">
-        <div class="flex align-items-center justify-content-between">
-            <h5>Entries</h5>
-        </div>
-    </ng-template>
     <ng-template pTemplate="header">
         <tr>
             <th class="col-1 text-left">Period</th>
@@ -26,7 +21,7 @@
                 {{ rowData?.sourceNo }}
             </td>
             <td class="text-center">
-                <span pTooltip="{{rowData?.contributionCode?.description}}"tooltipPosition="bottom">
+                <span pTooltip="{{rowData?.contributionCode?.description}}" tooltipPosition="bottom">
                     {{ rowData?.contributionCode?.code }}
                 </span>
             </td>
