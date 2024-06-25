@@ -42,8 +42,8 @@ import {RecentInServiceWithdrawalCard} from "@app/dashboard/components/recent-in
 import {RecentOutServiceWithdrawalCard} from "@app/dashboard/components/recent-out-service-withdrawal-task.card";
 import {MsdDashboardAlt1Page} from "@app/dashboard/pages/msd-dashboard-alt1.page";
 import {ContributorMetricCard} from "@app/dashboard/components/contributor-metric.card";
-import {TaskLedgerMetricCard} from "@app/dashboard/components/task-ledger-metric.card";
-import {QueueLedgerMetricCard} from "@app/dashboard/components/queue-ledger-metric.card";
+import {TaskLeaderboardMetricCard} from "@app/dashboard/components/task-leaderboard-metric-card.component";
+import {QueueLeaderboardMetricCard} from "@app/dashboard/components/queue-leaderboard-metric.card";
 import {ContributionVsWithdrawalPiechartCard} from "@app/dashboard/components/contribution-vs-withdrawal-piechart.card";
 import {WithdrawalTypeBarchartCard} from "@app/dashboard/components/withdrawal-type-barchart.card";
 
@@ -71,8 +71,8 @@ import {WithdrawalTypeBarchartCard} from "@app/dashboard/components/withdrawal-t
         ContributionVsWithdrawalPiechartCard,
         WithdrawalTypeBarchartCard,
         TaskSummaryMetricCard,
-        TaskLedgerMetricCard,
-        QueueLedgerMetricCard,
+        TaskLeaderboardMetricCard,
+        QueueLeaderboardMetricCard,
         NumberMetricCard,
         ContributorMetricCard,
         // pages

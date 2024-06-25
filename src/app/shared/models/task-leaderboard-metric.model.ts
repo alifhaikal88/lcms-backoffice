@@ -1,4 +1,4 @@
-export interface TaskLedgerMetric {
+export interface TaskLeaderboardMetric {
     title: string,
     receivedCount: number
     completedCount: number

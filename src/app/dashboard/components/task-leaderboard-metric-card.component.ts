@@ -6,16 +6,16 @@ import {DashboardPayment} from "@app/shared/models/dashboard-payment.model";
 import {PaymentBudgetMetric} from "@app/shared/models/payment-budget-metric.model";
 import {TaskMetric} from "@app/shared/models/task-metric.model";
 import {TaskSummaryMetric} from "@app/shared/models/task-summary-metric.model";
-import {TaskLedgerMetric} from "@app/shared/models/task-ledger-metric.model";
+import {TaskLeaderboardMetric} from "@app/shared/models/task-leaderboard-metric.model";
 
 @UntilDestroy()
 @Component({
-    selector: 'lcms-task-ledger-metric-card',
-    templateUrl: './task-ledger-metric.card.html',
+    selector: 'lcms-task-leaderboard-metric-card',
+    templateUrl: './task-leaderboard-metric-card.component.html',
 })
-export class TaskLedgerMetricCard implements OnInit, OnDestroy {
+export class TaskLeaderboardMetricCard implements OnInit, OnDestroy {
 
-    @Input() metric: TaskLedgerMetric = null;
+    @Input() metric: TaskLeaderboardMetric = null;
 
     constructor() {
     }

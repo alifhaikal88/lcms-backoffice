@@ -9,8 +9,8 @@ import {ConfirmationService} from "primeng/api";
 import {DummyService} from "@app/services/dummy.service";
 import {DummyTask} from "@app/shared/models/dummy-task.model";
 import {ContributorMetric} from "@app/shared/models/contributor-metric.model";
-import {TaskLedgerMetric} from "@app/shared/models/task-ledger-metric.model";
-import {QueueLedgerMetric} from "@app/shared/models/queue-ledger-metric.model";
+import {TaskLeaderboardMetric} from "@app/shared/models/task-leaderboard-metric.model";
+import {QueueLeaderboardMetric} from "@app/shared/models/queue-leaderboard-metric.model";
 
 @UntilDestroy()
 @Component({
@@ -20,10 +20,10 @@ import {QueueLedgerMetric} from "@app/shared/models/queue-ledger-metric.model";
 export class MsdDashboardAlt1Page implements OnInit {
     contributorMetric: ContributorMetric = null;
     rankMetrics: NumberMetric[] = [];
-    withdrawalTaskLedgerMetric: TaskLedgerMetric;
-    smsQueueLedgerMetric: QueueLedgerMetric;
-    emailQueueLedgerMetric: QueueLedgerMetric;
-    applicationQueueLedgerMetric: QueueLedgerMetric;
+    withdrawalTaskLeaderboardMetric: TaskLeaderboardMetric;
+    smsQueueLeaderboardMetric: QueueLeaderboardMetric;
+    emailQueueLeaderboardMetric: QueueLeaderboardMetric;
+    applicationQueueLeaderboardMetric: QueueLeaderboardMetric;
 
     constructor(
         private store: Store<any>,
@@ -45,28 +45,28 @@ export class MsdDashboardAlt1Page implements OnInit {
                     this.rankMetrics = metrics;
                 }
             );
-        this.dashboardService.findMsdWithdrawalTaskLedgerMetric().pipe(
+        this.dashboardService.findMsdWithdrawalTaskLeaderboardMetric().pipe(
             untilDestroyed(this))
             .subscribe(metrics => {
-                    this.withdrawalTaskLedgerMetric = metrics;
+                    this.withdrawalTaskLeaderboardMetric = metrics;
                 }
             );
-        this.dashboardService.findMsdSmsQueueLedgerLedgerMetric().pipe(
+        this.dashboardService.findMsdSmsQueueLeaderboardLeaderboardMetric().pipe(
             untilDestroyed(this))
             .subscribe(metric => {
-                    this.smsQueueLedgerMetric = metric;
+                    this.smsQueueLeaderboardMetric = metric;
                 }
             );
-        this.dashboardService.findMsdEmailQueueLedgerLedgerMetric().pipe(
+        this.dashboardService.findMsdEmailQueueLeaderboardLeaderboardMetric().pipe(
             untilDestroyed(this))
             .subscribe(metric => {
-                    this.emailQueueLedgerMetric = metric;
+                    this.emailQueueLeaderboardMetric = metric;
                 }
             );
-        this.dashboardService.findMsdApplicationQueueLedgerLedgerMetric().pipe(
+        this.dashboardService.findMsdApplicationQueueLeaderboardLeaderboardMetric().pipe(
             untilDestroyed(this))
             .subscribe(metric => {
-                    this.applicationQueueLedgerMetric = metric;
+                    this.applicationQueueLeaderboardMetric = metric;
                 }
             );
     }

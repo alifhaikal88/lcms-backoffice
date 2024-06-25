@@ -17,9 +17,9 @@ import {NumberMetric} from "@app/shared/models/number-metric.model";
 import {PaymentBudgetMetric} from "@app/shared/models/payment-budget-metric.model";
 import {PaymentBudget} from "@app/shared/models/payment-budget.model";
 import {ContributorMetric} from "@app/shared/models/contributor-metric.model";
-import {TaskLedgerMetric} from "@app/shared/models/task-ledger-metric.model";
-import {QueueLedgerMetricCard} from "@app/dashboard/components/queue-ledger-metric.card";
-import {QueueLedgerMetric} from "@app/shared/models/queue-ledger-metric.model";
+import {TaskLeaderboardMetric} from "@app/shared/models/task-leaderboard-metric.model";
+import {QueueLeaderboardMetricCard} from "@app/dashboard/components/queue-leaderboard-metric.card";
+import {QueueLeaderboardMetric} from "@app/shared/models/queue-leaderboard-metric.model";
 
 @Injectable()
 export class DashboardService {
@@ -71,24 +71,24 @@ export class DashboardService {
         return this.http.get<NumberMetric[]>(url);
     }
 
-    findMsdWithdrawalTaskLedgerMetric(): Observable<TaskLedgerMetric> {
-        const url = `${this.ENDPOINT_API}/msd-withdrawal-task-ledger-metric`;
-        return this.http.get<TaskLedgerMetric>(url);
+    findMsdWithdrawalTaskLeaderboardMetric(): Observable<TaskLeaderboardMetric> {
+        const url = `${this.ENDPOINT_API}/msd-withdrawal-task-leaderboard-metric`;
+        return this.http.get<TaskLeaderboardMetric>(url);
     }
 
-    findMsdSmsQueueLedgerLedgerMetric(): Observable<QueueLedgerMetric> {
-        const url = `${this.ENDPOINT_API}/msd-sms-notification-queue-ledger-metric`;
-        return this.http.get<QueueLedgerMetric>(url);
+    findMsdSmsQueueLeaderboardLeaderboardMetric(): Observable<QueueLeaderboardMetric> {
+        const url = `${this.ENDPOINT_API}/msd-sms-notification-queue-leaderboard-metric`;
+        return this.http.get<QueueLeaderboardMetric>(url);
     }
 
-    findMsdEmailQueueLedgerLedgerMetric(): Observable<QueueLedgerMetric> {
-        const url = `${this.ENDPOINT_API}/msd-email-notification-queue-ledger-metric`;
-        return this.http.get<QueueLedgerMetric>(url);
+    findMsdEmailQueueLeaderboardLeaderboardMetric(): Observable<QueueLeaderboardMetric> {
+        const url = `${this.ENDPOINT_API}/msd-email-notification-queue-leaderboard-metric`;
+        return this.http.get<QueueLeaderboardMetric>(url);
     }
 
-    findMsdApplicationQueueLedgerLedgerMetric(): Observable<QueueLedgerMetric> {
-        const url = `${this.ENDPOINT_API}/msd-application-notification-queue-ledger-metric`;
-        return this.http.get<QueueLedgerMetric>(url);
+    findMsdApplicationQueueLeaderboardLeaderboardMetric(): Observable<QueueLeaderboardMetric> {
+        const url = `${this.ENDPOINT_API}/msd-application-notification-queue-leaderboard-metric`;
+        return this.http.get<QueueLeaderboardMetric>(url);
     }
 
     findMsdTodayPaymentBudget(): Observable<PaymentBudgetMetric> {

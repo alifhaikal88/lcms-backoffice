@@ -1,4 +1,4 @@
-export interface QueueLedgerMetric {
+export interface QueueLeaderboardMetric {
     title: string,
     queuedCount: number
     sentCount: number
