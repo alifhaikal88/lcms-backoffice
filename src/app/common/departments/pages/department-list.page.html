@@ -1,34 +1,5 @@
 <div class="p-grid">
     <div class="col-12">
-        <div class="p-card px-3 py-3">
-            <div class="p-fluid">
-                <form [formGroup]="searchForm">
-                    <h5>Filter</h5>
-                    <div class="formgrid grid">
-                        <div class="field col">
-                            <label for="filter">Keyword</label>
-                            <input pInputText autofocus formControlName="filter" id="filter" type="text"/>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="p-card-footer flex justify-content-end flex-wrap">
-                <button pRipple pButton
-                        label="Reset"
-                        type="button"
-                        class="mr-1"
-                        (click)="reset()">
-                </button>
-                <button pRipple pButton
-                        label="Search"
-                        type="button"
-                        (click)="search()">
-                </button>
-            </div>
-        </div>
-    </div>
-    <div class="col-12">
-
         <p-toolbar styleClass="mb-4">
             <ng-template pTemplate="left">
                 <h5 class="m-0">Departments</h5>
