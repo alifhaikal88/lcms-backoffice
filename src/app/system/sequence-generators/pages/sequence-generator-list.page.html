@@ -13,9 +13,17 @@
                                class="w-full sm:w-auto mr-2"/>
                     </div>
                 </form>
-                <div class="my-2">
-                    <button (click)="add()" pButton pRipple label="New" icon="pi pi-plus" class="p-button-success mr-2"></button>
-                </div>
+                <button pRipple pButton
+                        label="Reset"
+                        type="button"
+                        class="mr-2"
+                        (click)="reset()">
+                </button>
+                <button pRipple pButton
+                        label="Search"
+                        type="button"
+                        (click)="search()">
+                </button>
             </ng-template>
         </p-toolbar>
         <div class="lcms-list">
