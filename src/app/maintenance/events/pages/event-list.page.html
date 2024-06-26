@@ -54,12 +54,14 @@
                             </td>
                         </tr>
                     </ng-template>
-                    <ng-template pTemplate="summary">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            In total there are
-                            {{ (events$|async)?.totalSize }}
-                            state codes.
-                        </div>
+                    <ng-template pTemplate="footer">
+                        <tr>
+                            <td colspan="12" class="bg-white border-0">
+                                <div class="flex align-items-center justify-content-center mt-6">
+                                    In total, there are {{ (events$|async)?.totalSize }} state codes.
+                                </div>
+                            </td>
+                        </tr>
                     </ng-template>
                     <ng-template pTemplate="emptymessage">
                         <div class="p-d-flex p-ai-center p-jc-between">
