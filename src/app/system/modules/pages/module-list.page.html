@@ -11,9 +11,19 @@
                                formControlName="filter"
                                placeholder="Search..."
                                class="w-full sm:w-auto mr-2"/>
-                        <button (click)="add()" icon="pi pi-plus" label="New" pButton pRipple></button>
                     </div>
                 </form>
+                <button pRipple pButton
+                        label="Reset"
+                        type="button"
+                        class="mr-2"
+                        (click)="reset()">
+                </button>
+                <button pRipple pButton
+                        label="Search"
+                        type="button"
+                        (click)="search()">
+                </button>
             </ng-template>
         </p-toolbar>
 
