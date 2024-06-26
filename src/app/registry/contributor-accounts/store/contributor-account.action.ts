@@ -8,6 +8,7 @@ import {
 import {
     ContributorAccountYearlyClosingBalance
 } from "@app/shared/models/contributor-account-yearly-closing-balance.model";
+import {ContributorAccountStatus} from "@app/shared/models/contributor-account-status.enum";
 
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Find Paged Contributor Accounts';
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Find Paged Contributor Accounts Success';
@@ -53,7 +54,7 @@ export const FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE_ERROR = '[Contribut
 
 export const findPagedContributorAccountsAction = createAction(
     FIND_PAGED_CONTRIBUTOR_ACCOUNTS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, accountStatus: ContributorAccountStatus, page: number }>());
 
 export const findPagedContributorAccountsSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTOR_ACCOUNTS_SUCCESS,

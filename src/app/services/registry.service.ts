@@ -47,6 +47,7 @@ import {ContributorService, ContributorServiceResult} from "@app/shared/models/c
 import {ContributorStatus} from "@app/shared/models/contributor-status.enum";
 import {ContributorServiceState} from "@app/registry/contributor-services/store/contributor-service.state";
 import {ContributorServiceStatus} from "@app/shared/models/contributor-service-status.enum";
+import {ContributorAccountStatus} from "@app/shared/models/contributor-account-status.enum";
 
 @Injectable()
 export class RegistryService {
@@ -359,8 +360,8 @@ export class RegistryService {
     // CONTRIBUTOR ACCOUNT
     // =================================================================================================================
 
-    findPagedContributorAccounts(filter: string, page: number): Observable<ContributorAccountResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts?filter=${filter}&page=${page}`);
+    findPagedContributorAccounts(filter: string, accountStatus: ContributorAccountStatus, page: number): Observable<ContributorAccountResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts?filter=${filter}&accountStatus=${accountStatus}&page=${page}`);
         return this.http.get<ContributorAccountResult>(url);
     }
 

@@ -1,13 +1,14 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
-import {Observable} from 'rxjs';
+import {debounceTime, Observable} from 'rxjs';
 import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
 import {ContributorAccount, ContributorAccountResult} from '@app/shared/models/contributor-account.model';
 import {findPagedContributorAccountsAction,} from '@app/registry/contributor-accounts/store/contributor-account.action';
 import {selectContributorAccountResult} from '@app/registry/contributor-accounts/store/contributor-account.selector';
 import {LIMIT} from "@app/app.constants";
-import {FormBuilder, FormGroup} from "@angular/forms";
+import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {ContributorAccountStatus} from "@app/shared/models/contributor-account-status.enum";
 
 @Component({
     selector: 'lcms-contributor-account-list-page',
@@ -27,19 +28,33 @@ export class ContributorAccountListPage implements OnInit {
 
         this.searchForm = this.fb.group({
             filter: [''],
+            accountStatus: [ContributorAccountStatus.OPENED, Validators.required]
         });
     }
 
     ngOnInit(): void {
+        this.search();
+
+        this.searchForm.valueChanges.pipe(
+            debounceTime(300) // debounce for 300 ms
+        ).subscribe(() => {
+            if (this.searchForm.valid) {
+                this.search();
+            }
+        });
     }
 
     search() {
-        this.store.dispatch(findPagedContributorAccountsAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedContributorAccountsAction({
+            filter: this.searchForm.controls['filter'].value,
+            accountStatus: this.searchForm.controls['accountStatus'].value,
+            page: 1
+        }));
     }
 
     reset() {
-        this.store.dispatch(findPagedContributorAccountsAction({filter: '', page: 1}));
         this.searchForm.controls['filter'].setValue('');
+        this.searchForm.controls['accountStatus'].setValue(ContributorAccountStatus.OPENED);
     }
 
     loadContributorAccounts($event: any) {
@@ -48,6 +63,7 @@ export class ContributorAccountListPage implements OnInit {
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedContributorAccountsAction({
             filter: this.searchForm.controls['filter'].value,
+            accountStatus: this.searchForm.controls['accountStatus'].value,
             page: computedPage,
         }));
     }
