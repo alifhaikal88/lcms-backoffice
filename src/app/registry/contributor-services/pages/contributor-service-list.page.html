@@ -36,8 +36,10 @@
                     <ng-template pTemplate="header">
                         <tr>
                             <th class="col-1-5 text-left">Military No</th>
+                            <th class="col-1-5 text-left">Nric No</th>
                             <th class="text-left">Name</th>
                             <th class="col-1-5 text-center">Start Date</th>
+                            <th class="col-1-5 text-center">Commission Date</th>
                             <th class="col-1-5 text-center">End Date</th>
                             <th class="col-1-5 text-center">Status</th>
                             <th class="col-1-5 text-center">Action</th>
@@ -49,10 +51,16 @@
                                 <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
                             </td>
                             <td class="text-left">
+                                <lcms-clipboard-copy [textToCopy]="rowData?.contributor?.nricNo"></lcms-clipboard-copy>
+                            </td>
+                            <td class="text-left">
                                 {{ rowData?.contributor?.name }}
                             </td>
                             <td class="text-center">
                                 {{ rowData?.startDate }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.commissionedDate }}
                             </td>
                             <td class="text-center">
                                 {{ rowData?.endDate }}
