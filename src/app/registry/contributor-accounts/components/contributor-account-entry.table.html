@@ -1,56 +1,62 @@
-<p-table
-    [value]="contributorAccountEntries || []"
-    dataKey="id">
-    <ng-template pTemplate="header">
-        <tr>
-            <th class="col-1 text-left">Period</th>
-            <th class="text-left">Source No</th>
-            <th class="col-2 text-center">Contribution Code</th>
-            <th class="col-1 text-center">Allocation</th>
-            <th class="col-2 text-center">Posted Date</th>
-            <th class="col-1 text-right">Debit</th>
-            <th class="col-1 text-right">Credit</th>
-        </tr>
-    </ng-template>
-    <ng-template let-rowData pTemplate="body">
-        <tr>
-            <td class="text-left">
-                {{ rowData?.month?.year?.year }}/{{ rowData?.month?.month | number:'2.0-0' }}
-            </td>
-            <td class="text-left">
-                {{ rowData?.sourceNo }}
-            </td>
-            <td class="text-center">
+<div class="l-tab-list">
+    <p-table
+        [value]="contributorAccountEntries || []"
+        dataKey="id">
+        <ng-template pTemplate="header">
+            <tr>
+                <th class="col-1-5  text-left">Period</th>
+                <th class="text-left">Source No</th>
+                <th class="col-2  text-center">Contribution Code</th>
+                <th class="col-1-5  text-center">Allocation</th>
+                <th class="col-1-5  text-center">Posted Date</th>
+                <th class="col-1-5  text-right">Debit</th>
+                <th class="col-1-5 text-right">Credit</th>
+            </tr>
+        </ng-template>
+        <ng-template let-rowData pTemplate="body">
+            <tr>
+                <td class="text-left">
+                    {{ rowData?.month?.year?.year }}/{{ rowData?.month?.month | number:'2.0-0' }}
+                </td>
+                <td class="text-left">
+                    {{ rowData?.sourceNo }}
+                </td>
+                <td class="text-center">
                 <span pTooltip="{{rowData?.contributionCode?.description}}" tooltipPosition="bottom">
                     {{ rowData?.contributionCode?.code }}
                 </span>
-            </td>
-            <td class="text-center">
+                </td>
+                <td class="text-center">
                 <span [class]="'contributor-account-badge allocation-' + rowData?.accountAllocation.toLowerCase()">
                     {{ rowData?.accountAllocation | contributorAccountAllocationPipe }}
                 </span>
-            </td>
-            <td class="text-center">
-                {{ rowData?.postedDate | date:'yyyy-MM-dd hh:mm:ss' }}
-            </td>
-            <td class="text-right">
-                {{ rowData?.debit | number:'1.2-2' }}
-            </td>
-            <td class="text-right">
-                {{ rowData?.credit | number:'1.2-2' }}
-            </td>
-        </tr>
-    </ng-template>
-    <ng-template pTemplate="summary">
-        <tr>
-            <td colspan="5" class="text-right">Total:</td>
-            <td class="text-right">{{ totalDebit | currency }}</td>
-            <td class="text-right">{{ totalCredit | currency }}</td>
-        </tr>
-    </ng-template>
-    <ng-template pTemplate="emptymessage">
-        <div class="p-d-flex p-ai-center p-jc-between">
-            No data.
-        </div>
-    </ng-template>
-</p-table>
+                </td>
+                <td class="text-center">
+                    {{ rowData?.postedDate | date:'yyyy-MM-dd hh:mm:ss' }}
+                </td>
+                <td class="text-right">
+                    {{ rowData?.debit | number:'1.2-2' }}
+                </td>
+                <td class="text-right">
+                    {{ rowData?.credit | number:'1.2-2' }}
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <tr>
+                <th class="col-1-5 text-left footer-total">Total:</th>
+                <th></th>
+                <th class="col-2"></th>
+                <th class="col-1-5"></th>
+                <th class="col-1-5"></th>
+                <th class="col-1-5 text-right footer-total-value">{{ totalDebit | currency }}</th>
+                <th class="col-1-5 text-right footer-total-value">{{ totalCredit | currency }}</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <div class="p-d-flex p-ai-center p-jc-between">
+                No data.
+            </div>
+        </ng-template>
+    </p-table>
+</div>

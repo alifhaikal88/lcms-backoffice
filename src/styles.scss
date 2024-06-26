@@ -405,10 +405,20 @@ lcms-footer {
 }
 
 
+
+
+
 /* Icons End */
 
 
+
+
+
 /* Dashboard View Toolbar Start */
+
+
+
+
 
 .p-toolbar {
     position: relative;
@@ -429,10 +439,21 @@ lcms-footer {
     color: white;
 }
 
+
+
+
+
 /* Dashboard View Toolbar End */
 
 
+
+
+
 /* Card Start */
+
+
+
+
 
 .card {
     border: 0 !important;
@@ -548,15 +569,30 @@ p-toolbar h5 {
     border-top-right-radius: 15px !important;
 }
 
+
+
+
+
 /* Card End */
 
 
+
+
+
 /* Action Button Start */
+
+
+
+
 
 .p-card .p-button-icon-only {
     background: black !important;
     border: none !important;
 }
+
+
+
+
 
 /* Action Button End */
 
@@ -564,6 +600,9 @@ p-toolbar h5 {
 
 
 /* Withdrawal Task Start */
+
+
+
 
 
 .l-card,
@@ -654,7 +693,22 @@ p-toolbar h5 {
     }
 }
 
+.l-tab-list .footer-total,
+.l-tab-list .footer-total-value {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+}
 
+.l-tab-list .footer-total {
+    font-size: 1rem; /* Adjust as needed */
+    text-transform: uppercase;
+}
+
+.l-tab-list .footer-total-value {
+    font-size: 1rem; /* Adjust as needed */
+    text-transform: uppercase;
+    text-align: right;
+}
 
 
 
