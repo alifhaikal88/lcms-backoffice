@@ -30,7 +30,10 @@ export class ContributorServiceEffects {
     findPagedContributorService$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedContributorServicesAction),
-            switchMap(action => this.registryService.findPagedContributorServices(action.filter, action.page)
+            switchMap(action => this.registryService.findPagedContributorServices(
+                action.filter,
+                action.serviceStatus,
+                action.page)
                 .pipe(
                     map((result) => findPagedContributorServicesSuccessAction(result)),
                     catchError(error => of(findPagedContributorServicesErrorAction(error)))

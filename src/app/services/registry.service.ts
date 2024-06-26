@@ -45,6 +45,8 @@ import {DormantCode, DormantCodeResult} from "@app/shared/models/dormant-code.mo
 import {TaskCount} from "@app/shared/models/task-count.model";
 import {ContributorService, ContributorServiceResult} from "@app/shared/models/contributor-service.model";
 import {ContributorStatus} from "@app/shared/models/contributor-status.enum";
+import {ContributorServiceState} from "@app/registry/contributor-services/store/contributor-service.state";
+import {ContributorServiceStatus} from "@app/shared/models/contributor-service-status.enum";
 
 @Injectable()
 export class RegistryService {
@@ -333,8 +335,8 @@ export class RegistryService {
     // CONTRIBUTOR SERVICE
     // =================================================================================================================
 
-    findPagedContributorServices(filter: string, page: number): Observable<ContributorServiceResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contributor-services?filter=${filter}&page=${page}`);
+    findPagedContributorServices(filter: string, serviceStatus: ContributorServiceStatus, page: number): Observable<ContributorServiceResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-services?filter=${filter}&serviceStatus=${serviceStatus}&page=${page}`);
         return this.http.get<ContributorServiceResult>(url);
     }
 

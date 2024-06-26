@@ -2,6 +2,7 @@ import {createAction, props} from '@ngrx/store';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ContributorService, ContributorServiceResult} from '@app/shared/models/contributor-service.model';
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {ContributorServiceStatus} from "@app/shared/models/contributor-service-status.enum";
 
 export const FIND_PAGED_CONTRIBUTOR_SERVICES = '[ContributorService] Find Paged Contributor Accounts';
 export const FIND_PAGED_CONTRIBUTOR_SERVICES_SUCCESS = '[ContributorService] Find Paged Contributor Accounts Success';
@@ -22,7 +23,7 @@ export const FIND_CONTRIBUTOR_ACCOUNTS_ERROR = '[ContributorService] Find  Contr
 
 export const findPagedContributorServicesAction = createAction(
     FIND_PAGED_CONTRIBUTOR_SERVICES,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, serviceStatus: ContributorServiceStatus, page: number }>());
 
 export const findPagedContributorServicesSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTOR_SERVICES_SUCCESS,
