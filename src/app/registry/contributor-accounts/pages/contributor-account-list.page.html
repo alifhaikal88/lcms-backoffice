@@ -78,16 +78,17 @@
                             </td>
                         </tr>
                     </ng-template>
-
-                    <ng-template pTemplate="summary">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            In total there are
-                            {{ (contributorAccounts$|async)?.totalSize }}
-                            contributor accounts.
-                        </div>
+                    <ng-template pTemplate="footer">
+                        <tr>
+                            <td colspan="7" class="bg-white border-0">
+                                <div class="flex align-items-center justify-content-center mt-6">
+                                    In total there are {{ (contributorAccounts$|async)?.totalSize }} contributor accounts.
+                                </div>
+                            </td>
+                        </tr>
                     </ng-template>
                     <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
+                        <div class="flex align-content-center justify-content-center">
                             No data.
                         </div>
                     </ng-template>
