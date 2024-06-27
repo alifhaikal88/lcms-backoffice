@@ -1,75 +1,80 @@
 <div class="p-grid">
     <div class="p-col-12">
-        <div class="p-card px-3 py-3">
-            <p-table
-                #dt
-                dataKey="id"
-                [value]="(users$|async).data"
-                [totalRecords]="(users$|async).totalSize"
-                [paginator]="true"
-                [rows]="10"
-                [lazy]="true"
-                (onLazyLoad)="loadUsers($event)"
-                [globalFilterFields]="['name', 'email']"
-                [rowHover]="true"
-                [showCurrentPageReport]="true"
-                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
-                <ng-template pTemplate="caption">
-                    <div class="flex align-items-center justify-content-between">
-                        <h5 class="m-0">User</h5>
-                        <!-- button (click)="add()" icon="pi pi-plus" label="New" pButton pRipple></button -->
-                    </div>
-                </ng-template>
-                <ng-template pTemplate="header">
-                    <tr>
-                        <th class="col-5 text-left">Name</th>
-                        <th class="col-5 text-left">Email</th>
-                        <th class="col-2 text-center">Action</th>
-                    </tr>
-                </ng-template>
-                <ng-template let-rowData pTemplate="body">
-                    <tr>
-                        <td class="text-left">
-                            {{ rowData?.name }}
-                        </td>
-                        <td class="text-left">
-                            {{ rowData?.email }}
-                        </td>
-                        <td class="text-center">
-                            <p-button (click)="view(rowData)"
-                                      [icon]="'pi pi-eye'"
-                                      [pTooltip]="'View'"
-                                      class="ml-1"
-                                      pRipple>
-                            </p-button>
-                            <p-button (click)="update(rowData)"
-                                      [icon]="'pi pi-pencil'"
-                                      [pTooltip]="'Edit'"
-                                      class="ml-1"
-                                      pRipple>
-                            </p-button>
-                            <p-button (click)="onDelete(rowData)"
-                                      [icon]="'pi pi-trash'"
-                                      [pTooltip]="'Delete'"
-                                      class="ml-1"
-                                      pRipple>
-                            </p-button>
-                        </td>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="summary">
-                    <div class="p-d-flex p-ai-center p-jc-between">
-                        In total there are
-                        {{(users$| async).totalSize}}
-                        users.
-                    </div>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                    <div class="p-d-flex p-ai-center p-jc-between">
-                        No data.
-                    </div>
-                </ng-template>
-            </p-table>
+        <p-toolbar styleClass="mb-4">
+            <ng-template pTemplate="left">
+                <h5 class="m-0">User</h5>
+            </ng-template>
+<!--            <ng-template pTemplate="right">-->
+<!--                <div class="my-2">-->
+<!--                    <button (click)="add()" pButton pRipple label="New" icon="pi pi-plus" class="p-button-success mr-2"></button></div>-->
+<!--            </ng-template>-->
+        </p-toolbar>
+        <div class="lcms-list">
+            <div class="p-card px-3 py-3">
+                <p-table
+                    #dt
+                    dataKey="id"
+                    [value]="(users$|async).data"
+                    [totalRecords]="(users$|async).totalSize"
+                    [paginator]="true"
+                    [rows]="10"
+                    [lazy]="true"
+                    (onLazyLoad)="loadUsers($event)"
+                    [globalFilterFields]="['name', 'email']"
+                    [rowHover]="true"
+                    [showCurrentPageReport]="true"
+                    [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-5 text-left">Name</th>
+                            <th class="col-5 text-left">Email</th>
+                            <th class="col-2 text-center">Action</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body">
+                        <tr>
+                            <td class="text-left">
+                                {{ rowData?.name }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.email }}
+                            </td>
+                            <td class="text-center">
+                                <p-button (click)="view(rowData)"
+                                          [icon]="'pi pi-eye'"
+                                          [pTooltip]="'View'"
+                                          class="ml-1"
+                                          pRipple>
+                                </p-button>
+                                <p-button (click)="update(rowData)"
+                                          [icon]="'pi pi-pencil'"
+                                          [pTooltip]="'Edit'"
+                                          class="ml-1"
+                                          pRipple>
+                                </p-button>
+                                <p-button (click)="onDelete(rowData)"
+                                          [icon]="'pi pi-trash'"
+                                          [pTooltip]="'Delete'"
+                                          class="ml-1"
+                                          pRipple>
+                                </p-button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            In total there are
+                            {{(users$| async).totalSize}}
+                            users.
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </div>
         </div>
     </div>
 </div>
