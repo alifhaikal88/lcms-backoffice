@@ -13,6 +13,17 @@
                                class="w-full sm:w-auto mr-2"/>
                     </div>
                 </form>
+                <button pRipple pButton
+                        label="Reset"
+                        type="button"
+                        class="mr-2"
+                        (click)="reset()">
+                </button>
+                <button pRipple pButton
+                        label="Search"
+                        type="button"
+                        (click)="search()">
+                </button>
             </ng-template>
         </p-toolbar>
         <div class="lcms-list">
@@ -33,14 +44,14 @@
                     [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="col-1 text-left">Code</th>
-                            <th class="col-3 text-left">Description</th>
-                            <th class="col-1 text-center">Start</th>
-                            <th class="col-1 text-center">End</th>
-                            <th class="col-2 text-center">Account</th>
-                            <th class="col-1 text-center">Entitlement</th>
-                            <th class="col-1 text-right">Account Age</th>
-                            <th class="col-2 text-center">Action</th>
+                            <th class="col-1-5 text-left">Code</th>
+                            <th class="text-left">Description</th>
+                            <th class="col-1-5 text-center">Start Date</th>
+                            <th class="col-1-5 text-center">End Date</th>
+                            <th class="col-1-5 text-center">Account</th>
+                            <th class="col-1-5 text-center">Entitlement</th>
+                            <th class="col-1-5 text-right">Account Age</th>
+                            <th class="col-1-5 text-center">Action</th>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="body" let-rowData>
@@ -73,6 +84,16 @@
                                           [icon]="'pi pi-eye'"
                                           (click)="view(rowData)">
                                 </p-button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="footer">
+                        <tr>
+                            <td colspan="12" class="bg-white border-0">
+                                <div class="flex align-items-center justify-content-center mt-6">
+                                    In total, there are {{ (programs$|async)?.totalSize }}
+                                    program codes.
+                                </div>
                             </td>
                         </tr>
                     </ng-template>
