@@ -1,7 +1,7 @@
 <div class="l-card p-card">
     <div class="flex justify-content-between align-items-center">
         <div class="flex-row justify-content-between">
-            <h3 class="mb-1 task-title-header"> Education Withdrawal</h3>
+            <h3 class="mb-1 task-title-header">Draft Education Withdrawal</h3>
             <h6> {{ educationWithdrawal?.referenceNo }} </h6>
         </div>
         <div class="flex align-items-center">
@@ -26,11 +26,10 @@
     <div class="formgrid grid lcms-task-card-field"
          *ngIf="educationWithdrawalTask && educationWithdrawalTask?.document as document">
         <div class="field col-4">
-            <label class="text-gray-800">Military No</label>
-            <p>
-                <lcms-clipboard-copy [textToCopy]="document.militaryNo "></lcms-clipboard-copy>
-            </p>
+            <label class="text-gray-500">Military No</label>
+            <p>{{ document.militaryNo }}</p>
         </div>
+
         <div class="field col-4">
             <label class="text-gray-800">NRIC No</label>
             <p>{{ document.contributor?.nricNo }}</p>
@@ -184,24 +183,16 @@
     </div>
 </div>
 
-<lcms-about-dialog (onClose)="hideAboutDialog()"
-                   [display]="displayAboutDialog"
-                   [flowData]="educationWithdrawal.flowData"></lcms-about-dialog>
+<lcms-about-dialog
+    (onClose)="hideAboutDialog()"
+    [display]="displayAboutDialog"
+    [flowData]="educationWithdrawal.flowData">
+</lcms-about-dialog>
 
-<lcms-education-withdrawal-editor-dialog (hideDialog)="hideEditorDialog()"
-                                         [showDialog]="displayEditorDialog"
-                                         [educationWithdrawal]="educationWithdrawal"
-                                         (update)="onUpdate($event)"></lcms-education-withdrawal-editor-dialog>
+<lcms-education-withdrawal-editor-dialog
+    (hideDialog)="hideEditorDialog()"
+    [showDialog]="displayEditorDialog"
+    [educationWithdrawal]="educationWithdrawal"
+    (update)="onUpdate($event)">
+</lcms-education-withdrawal-editor-dialog>
 
-
-<!--                    <div class="badge-container">-->
-<!--                        <ng-container *ngFor="let state of states; let i = index; let last = last;">-->
-<!--                            <div class="badge-item">-->
-<!--                                <p-badge [value]="state.status"-->
-<!--                                         [ngClass]="{'state-badge-on': state.current, 'state-badge-off': !state.current}"></p-badge>-->
-<!--                            </div>-->
-<!--                            &lt;!&ndash; Display the arrow icon for all items except the last one &ndash;&gt;-->
-<!--                            <i *ngIf="!last"-->
-<!--                               class="pi pi-chevron-right arrow-icon"></i>-->
-<!--                        </ng-container>-->
-<!--                    </div>-->

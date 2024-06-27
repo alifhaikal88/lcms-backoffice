@@ -1,7 +1,7 @@
 <div class="l-card p-card">
     <div class="flex justify-content-between align-items-center">
         <div class="flex-row justify-content-between">
-            <h3 class="mb-1 task-title-header"> Education Withdrawal</h3>
+            <h3 class="mb-1 task-title-header">Prepare Education Withdrawal</h3>
             <h6> {{ educationWithdrawal?.referenceNo }} </h6>
         </div>
         <div class="flex align-items-center">
@@ -14,6 +14,7 @@
                     icon="pi pi-ellipsis-v"
                     styleClass="p-button-rounded p-button-text p-button-md"
                     class="lcms-task-menu-icon"
+                    (click)="onShowMenu($event,actionContextMenu)">
                 >
                 </p-button>
                 <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
