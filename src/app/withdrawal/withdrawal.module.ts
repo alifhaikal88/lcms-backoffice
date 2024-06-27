@@ -538,6 +538,9 @@ import {
 import {
     EducationWithdrawalVerifyPage
 } from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-verify.page";
+import {
+    EducationWithdrawalCheckPage
+} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-check.page";
 
 @NgModule({
     imports: [
@@ -668,6 +671,7 @@ import {
         EducationWithdrawalRequestPage,
         EducationWithdrawalRegisterPage,
         EducationWithdrawalVerifyPage,
+        EducationWithdrawalCheckPage,
         EducationWithdrawalTaskDetailPage,
         EducationWithdrawalWorkflowPage,
         EducationWithdrawalEditorDialog,
