@@ -1,3 +1,11 @@
+<div class="mb-5">
+    <p-toolbar>
+        <div class="dashboard-view-header">My Task</div>
+        <ng-template pTemplate="right">
+            <button pButton pRipple label="Start New" class="w-full" routerLink="/withdrawal/housing-withdrawals/workflow/new"></button>
+        </ng-template>
+    </p-toolbar>
+</div>
 <p-table
     (onLazyLoad)="loadAssignedTasks($event)"
     [lazyLoadOnInit]="false"
@@ -6,16 +14,6 @@
     [rows]="30"
     [totalRecords]="(housingWithdrawalAssignedTaskResult$ | async)?.totalSize || 0"
     [value]="(housingWithdrawalAssignedTaskResult$ | async)?.data || []">
-    <ng-template pTemplate="caption">
-        <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
-            <h5 class="m-0">My Tasks</h5>
-            <span class="block mt-2 md:mt-0 p-input-icon-left">
-                <i class="pi pi-search"></i>
-                <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."
-                       class="w-full sm:w-auto"/>
-            </span>
-        </div>
-    </ng-template>
     <ng-template let-columns pTemplate="header">
         <tr>
             <th class="col-1 text-left">Ref No</th>

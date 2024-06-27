@@ -32,8 +32,8 @@ export class HajjWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
         this.searchForm = this.fb.group({
             filter: [''],
             flowState: [FlowState.COMPLETED],
-            fromDate: [null],
-            toDate: [null],
+            fromDate: [new Date(new Date().getFullYear(), 0)],
+            toDate: [new Date()],
         });
     }
 
