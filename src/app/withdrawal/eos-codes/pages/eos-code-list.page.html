@@ -1,22 +1,22 @@
 <div class="p-grid">
     <div class="col-12">
-        <div class="p-card px-3 py-3">
-            <div class="p-fluid">
+        <p-toolbar styleClass="mb-4">
+            <ng-template pTemplate="left">
+                <h5 class="m-0">Eos Codes</h5>
+            </ng-template>
+            <ng-template pTemplate="right">
                 <form [formGroup]="searchForm">
-                    <h5>Filter</h5>
-                    <div class="formgrid grid">
-                        <div class="field col">
-                            <label for="filter">Keyword</label>
-                            <input pInputText autofocus formControlName="filter" id="filter" type="text"/>
-                        </div>
+                    <div class="my-2">
+                        <input pInputText type="text"
+                               formControlName="filter"
+                               placeholder="Search..."
+                               class="w-full sm:w-auto mr-2"/>
                     </div>
                 </form>
-            </div>
-            <div class="p-card-footer flex justify-content-end flex-wrap">
                 <button pRipple pButton
                         label="Reset"
                         type="button"
-                        class="mr-1"
+                        class="mr-2"
                         (click)="reset()">
                 </button>
                 <button pRipple pButton
@@ -24,22 +24,8 @@
                         type="button"
                         (click)="search()">
                 </button>
-            </div>
-        </div>
-    </div>
-    <div class="col-12">
-
-        <p-toolbar styleClass="mb-4">
-            <ng-template pTemplate="left">
-                <h5 class="m-0">Eos Codes</h5>
-            </ng-template>
-            <ng-template pTemplate="right">
-                <div class="my-2">
-                    <button (click)="add()" pButton pRipple label="New" icon="pi pi-plus" class="p-button-success mr-2"></button>
-                </div>
             </ng-template>
         </p-toolbar>
-
         <div class="lcms-list">
             <div class="p-card px-3 py-3">
                 <p-table #dt
@@ -56,12 +42,12 @@
                          [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="col-2 text-left">Code</th>
-                            <th class="col-5 text-left">Name</th>
-                            <th class="col-1 text-center">CA</th>
-                            <th class="col-1 text-center">CK</th>
-                            <th class="col-1 text-center">DND</th>
-                            <th class="col-2 text-center">Action</th>
+                            <th class="col-1-5 text-left">Code</th>
+                            <th class="text-left">Name</th>
+                            <th class="col-1-5 text-center">CA</th>
+                            <th class="col-1-5 text-center">CK</th>
+                            <th class="col-1-5 text-center">DND</th>
+                            <th class="col-1-5 text-center">Action</th>
                         </tr>
                     </ng-template>
                     <ng-template let-rowData pTemplate="body">
@@ -100,12 +86,15 @@
                             </td>
                         </tr>
                     </ng-template>
-                    <ng-template pTemplate="summary">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            In total there are
-                            {{ (eosCodes$|async)?.totalSize }}
-                            eos codes.
-                        </div>
+                    <ng-template pTemplate="footer">
+                        <tr>
+                            <td colspan="12" class="bg-white border-0">
+                                <div class="flex align-items-center justify-content-center mt-6">
+                                    In total, there are {{ (eosCodes$|async)?.totalSize }}
+                                    EOS codes.
+                                </div>
+                            </td>
+                        </tr>
                     </ng-template>
                     <ng-template pTemplate="emptymessage">
                         <div class="p-d-flex p-ai-center p-jc-between">
