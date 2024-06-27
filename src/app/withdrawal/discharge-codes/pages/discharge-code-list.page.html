@@ -11,9 +11,19 @@
                                formControlName="filter"
                                placeholder="Search..."
                                class="w-full sm:w-auto mr-2"/>
-                        <button (click)="add()" icon="pi pi-plus" label="New" pButton pRipple></button>
                     </div>
                 </form>
+                <button pRipple pButton
+                        label="Reset"
+                        type="button"
+                        class="mr-2"
+                        (click)="reset()">
+                </button>
+                <button pRipple pButton
+                        label="Search"
+                        type="button"
+                        (click)="search()">
+                </button>
             </ng-template>
         </p-toolbar>
 
@@ -70,12 +80,15 @@
                             </td>
                         </tr>
                     </ng-template>
-                    <ng-template pTemplate="summary">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            In total there are
-                            {{ (dischargeCodes$|async)?.totalSize }}
-                            eligibility codes.
-                        </div>
+                    <ng-template pTemplate="footer">
+                        <tr>
+                            <td colspan="12" class="bg-white border-0">
+                                <div class="flex align-items-center justify-content-center mt-6">
+                                    In total, there are {{ (dischargeCodes$|async)?.totalSize }}
+                                    discharge codes.
+                                </div>
+                            </td>
+                        </tr>
                     </ng-template>
                     <ng-template pTemplate="emptymessage">
                         <div class="p-d-flex p-ai-center p-jc-between">
