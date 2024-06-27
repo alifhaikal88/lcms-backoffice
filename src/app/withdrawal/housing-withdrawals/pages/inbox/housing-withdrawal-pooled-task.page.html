@@ -1,3 +1,11 @@
+<div class="mb-5">
+    <p-toolbar>
+        <div class="dashboard-view-header">Open</div>
+        <ng-template pTemplate="right">
+            <button pButton pRipple label="Start New" class="w-full" routerLink="/withdrawal/housing-withdrawals/workflow/new"></button>
+        </ng-template>
+    </p-toolbar>
+</div>
 <p-table
     (onLazyLoad)="loadPooledTasks($event)"
     [lazyLoadOnInit]="false"
