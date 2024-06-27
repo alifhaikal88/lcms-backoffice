@@ -25,6 +25,9 @@ import {
 import {
     EducationWithdrawalRequestPage
 } from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-request.page";
+import {
+    EducationWithdrawalRegisterPage
+} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-register.page";
 
 @Component({
     selector: 'lcms-education-withdrawal-task-page',
@@ -64,7 +67,7 @@ export class EducationWithdrawalTaskPage implements OnDestroy, OnChanges {
                     this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalRequestPage);
                     break;
                 case FlowState.REGISTERED:
-                    // this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
+                    this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalRegisterPage);
                     break;
                 case FlowState.VERIFIED:
                     // this.componentRef = this.viewContainerRef.createComponent(EducationWithdrawalDraftPage);
