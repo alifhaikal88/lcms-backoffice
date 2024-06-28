@@ -22,6 +22,9 @@ import {
 import {
     HousingWithdrawalPreparePage
 } from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-prepare.page";
+import {
+    HousingWithdrawalRequestPage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-request.page";
 
 @Component({
     selector: 'lcms-housing-withdrawal-task-page',
@@ -57,9 +60,9 @@ export class HousingWithdrawalTaskPage implements OnDestroy, OnChanges {
                 case FlowState.PREPARED:
                     this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalPreparePage);
                     break;
-                // case FlowState.REQUESTED:
-                //     this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalRequestPage);
-                //     break;
+                case FlowState.REQUESTED:
+                    this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalRequestPage);
+                    break;
                 // case FlowState.REGISTERED:
                 //     this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalRegisterPage);
                 //     break;

@@ -12,28 +12,16 @@ import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Store} from '@ngrx/store';
 import {EducationWithdrawalTaskSummary} from '@app/shared/models/education-withdrawal.model';
 import {EducationWithdrawalState} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.state";
-import {
-    EducationWithdrawalDraftPage
-} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-draft.page";
+import {EducationWithdrawalDraftPage} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-draft.page";
 import {
     loadEducationWithdrawalAction,
     resetEducationWithdrawalAction
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
-import {
-    EducationWithdrawalPreparePage
-} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-prepare.page";
-import {
-    EducationWithdrawalRequestPage
-} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-request.page";
-import {
-    EducationWithdrawalRegisterPage
-} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-register.page";
-import {
-    EducationWithdrawalVerifyPage
-} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-verify.page";
-import {
-    EducationWithdrawalCheckPage
-} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-check.page";
+import {EducationWithdrawalPreparePage} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-prepare.page";
+import {EducationWithdrawalRequestPage} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-request.page";
+import {EducationWithdrawalRegisterPage} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-register.page";
+import {EducationWithdrawalVerifyPage} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-verify.page";
+import {EducationWithdrawalCheckPage} from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-check.page";
 
 @Component({
     selector: 'lcms-education-withdrawal-task-page',
