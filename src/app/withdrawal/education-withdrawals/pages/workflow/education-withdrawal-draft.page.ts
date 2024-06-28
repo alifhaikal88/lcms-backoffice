@@ -15,6 +15,7 @@ import {
 import {selectEducationWithdrawal,} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {rankCodeReducer} from "@app/registry/rank-codes/store/rank-code.reducer";
+import {filter} from "rxjs/operators";
 
 @UntilDestroy()
 @Component({
@@ -25,17 +26,19 @@ export class EducationWithdrawalDraftPage extends EducationWithdrawalPage implem
 
     override ngOnInit() {
         this.educationWithdrawal$ = this.store.pipe(select(selectEducationWithdrawal));
-        this.educationWithdrawal$.pipe(untilDestroyed(this)).subscribe(withdrawal => {
-            console.log(this.educationWithdrawal);
-            this.educationWithdrawal = withdrawal;
-            if (this.educationWithdrawal && this.educationWithdrawal.referenceNo) {
-                this.store.dispatch(findWithdrawalDocumentsAction(this.educationWithdrawal));
-                this.store.dispatch(findWithdrawalDocumentChecklistsAction(this.educationWithdrawal));
-                this.store.dispatch(findWithdrawalTransactionsAction(this.educationWithdrawal));
-                this.initializeActionMenu();
-                this.initializePrintMenu();
-            }
-        });
+        this.educationWithdrawal$.pipe(untilDestroyed(this),
+            filter(withdrawal => withdrawal.id != null))
+            .subscribe(withdrawal => {
+                console.log(this.educationWithdrawal);
+                this.educationWithdrawal = withdrawal;
+                if (this.educationWithdrawal && this.educationWithdrawal.referenceNo) {
+                    this.store.dispatch(findWithdrawalDocumentsAction(this.educationWithdrawal));
+                    this.store.dispatch(findWithdrawalDocumentChecklistsAction(this.educationWithdrawal));
+                    this.store.dispatch(findWithdrawalTransactionsAction(this.educationWithdrawal));
+                    this.initializeActionMenu();
+                    this.initializePrintMenu();
+                }
+            });
     }
 
     override ngAfterViewInit() {

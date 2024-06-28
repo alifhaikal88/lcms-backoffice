@@ -48,7 +48,7 @@ export class EducationWithdrawalTaskPage implements OnDestroy, OnChanges {
             }
         } else {
             console.log(this.educationWithdrawalTask?.flowState)
-            switch (this.educationWithdrawalTask?.flowState){
+            switch (this.educationWithdrawalTask?.flowState) {
                 case FlowState.NEW:
                     break;
                 case FlowState.DRAFTED:
@@ -82,6 +82,7 @@ export class EducationWithdrawalTaskPage implements OnDestroy, OnChanges {
                 case FlowState.QUERIED:
                     break;
             }
+            this.componentRef.instance.educationWithdrawalTask = this.educationWithdrawalTask;
             this.store.dispatch(loadEducationWithdrawalAction(this.educationWithdrawalTask.document));
         }
     }

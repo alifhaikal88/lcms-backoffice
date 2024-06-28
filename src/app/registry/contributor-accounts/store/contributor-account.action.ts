@@ -153,6 +153,7 @@ export const findContributorAccountMonthlyClosingBalancesSuccessAction = createA
 export const findContributorAccountMonthlyClosingBalancesErrorAction = createAction(
     FIND_CONTRIBUTOR_ACCOUNT_MONTHLY_CLOSING_BALANCE_ERROR,
     props<ApplicationError>());
+
 export const findContributorAccountYearlyClosingBalancesAction = createAction(
     FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE,
     props<ContributorAccount>());

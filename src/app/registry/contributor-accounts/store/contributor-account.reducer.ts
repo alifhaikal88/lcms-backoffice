@@ -1,5 +1,6 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
+    findContributorAccountByUuidAction,
     findContributorAccountByUuidSuccessAction,
     findContributorAccountMonthlyClosingBalancesSuccessAction,
     findContributorAccountYearlyClosingBalancesSuccessAction,
@@ -11,6 +12,7 @@ import {
     lookupContributorAccountsSuccessAction
 } from '@app/registry/contributor-accounts/store/contributor-account.action';
 import {ContributorAccountState, initState} from '@app/registry/contributor-accounts/store/contributor-account.state';
+import {initContributorAccount} from "@app/shared/models/contributor-account.model";
 
 
 const reducer = createReducer(
@@ -23,6 +25,9 @@ const reducer = createReducer(
     }),
     on(findPagedDormantContributorAccountsSuccessAction, (state, result) => {
         return {...state, dormantContributorAccountResult: result};
+    }),
+    on(findContributorAccountByUuidAction, (state) => {
+        return {...state, contributorAccount: initContributorAccount};
     }),
     on(findContributorAccountByUuidSuccessAction, (state, contributorAccount) => {
         return {...state, contributorAccount: contributorAccount};

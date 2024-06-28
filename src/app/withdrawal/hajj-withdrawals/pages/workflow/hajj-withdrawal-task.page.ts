@@ -85,9 +85,7 @@ export class HajjWithdrawalTaskPage implements OnDestroy, OnChanges {
                     break;
             }
             this.componentRef.instance.hajjWithdrawalTask = this.hajjWithdrawalTask;
-            // if(!this.hajjWithdrawalTask?.document){
                 this.store.dispatch(loadHajjWithdrawalAction(this.hajjWithdrawalTask.document));
-            // }
         }
     }
 

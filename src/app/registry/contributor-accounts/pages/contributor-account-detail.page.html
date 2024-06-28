@@ -67,10 +67,14 @@
                     [textToCopy]="contributorAccount?.contributor?.nricNo"></lcms-clipboard-copy>
             </p>
         </div>
-        <div class="field col-4">
-            <label class="text-gray-500">Service</label>
-            <p>{{ contributorAccount?.rankCode?.militaryService }}</p>
-        </div>
+<!--        <div class="field col-4">-->
+<!--            <label class="text-gray-500">Force</label>-->
+<!--            <p>{{ contributorAccount?.service?.militaryForce }}</p>-->
+<!--        </div>-->
+<!--        <div class="field col-4">-->
+<!--            <label class="text-gray-500">Service</label>-->
+<!--            <p>{{ contributorAccount?.service?.militaryService }}</p>-->
+<!--        </div>-->
         <div class="field col-4">
             <label class="text-gray-500">Current Opening Balance</label>
             <p>{{ contributorAccount?.currentOpeningBalance | number:'1.2-2' }}</p>

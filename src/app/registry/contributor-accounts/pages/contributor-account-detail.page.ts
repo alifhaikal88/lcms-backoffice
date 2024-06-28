@@ -80,7 +80,7 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
                 this.store.dispatch(findCurrentContributorAccountEntriesAction(account));
                 this.store.dispatch(findYearlyContributorAccountEntriesAction({
                     year: this.selectedYear,
-                    account: this.contributorAccount
+                    account: account
                 }));
                 this.store.dispatch(findContributorAccountMonthlyClosingBalancesAction(account));
                 this.store.dispatch(findContributorAccountYearlyClosingBalancesAction(account));

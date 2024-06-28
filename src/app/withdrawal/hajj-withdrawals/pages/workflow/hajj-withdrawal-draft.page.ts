@@ -14,6 +14,7 @@ import {
 } from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 import {selectHajjWithdrawal,} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {filter} from "rxjs/operators";
 
 @UntilDestroy()
 @Component({
@@ -24,17 +25,17 @@ export class HajjWithdrawalDraftPage extends HajjWithdrawalPage implements OnIni
 
     override ngOnInit() {
         this.hajjWithdrawal$ = this.store.pipe(select(selectHajjWithdrawal));
-        this.hajjWithdrawal$.pipe(untilDestroyed(this)).subscribe(withdrawal => {
-            console.log(this.hajjWithdrawal);
-            this.hajjWithdrawal = withdrawal;
-            if (this.hajjWithdrawal && this.hajjWithdrawal.referenceNo) {
+        this.hajjWithdrawal$.pipe(untilDestroyed(this),
+            filter(withdrawal => withdrawal.id != null))
+            .subscribe(withdrawal => {
+                console.log(this.hajjWithdrawal);
+                this.hajjWithdrawal = withdrawal;
                 this.store.dispatch(findWithdrawalDocumentsAction(this.hajjWithdrawal));
                 this.store.dispatch(findWithdrawalDocumentChecklistsAction(this.hajjWithdrawal));
                 this.store.dispatch(findWithdrawalTransactionsAction(this.hajjWithdrawal));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
-            }
-        });
+            });
     }
 
     override ngAfterViewInit() {
