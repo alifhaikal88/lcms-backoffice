@@ -19,6 +19,9 @@ import {
     loadHousingWithdrawalAction,
     resetHousingWithdrawalAction
 } from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action";
+import {
+    HousingWithdrawalPreparePage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-prepare.page";
 
 @Component({
     selector: 'lcms-housing-withdrawal-task-page',
@@ -45,25 +48,44 @@ export class HousingWithdrawalTaskPage implements OnDestroy, OnChanges {
             }
         } else {
             console.log(this.housingWithdrawalTask?.flowState)
-             if (this.housingWithdrawalTask?.flowState === FlowState.DRAFTED) {
-                 console.log(this.housingWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalDraftPage);
+            switch (this.housingWithdrawalTask?.flowState) {
+                case FlowState.NEW:
+                    break;
+                case FlowState.DRAFTED:
+                    this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalDraftPage);
+                    break;
+                case FlowState.PREPARED:
+                    this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalPreparePage);
+                    break;
+                // case FlowState.REQUESTED:
+                //     this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalRequestPage);
+                //     break;
+                // case FlowState.REGISTERED:
+                //     this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalRegisterPage);
+                //     break;
+                // case FlowState.VERIFIED:
+                //     this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalVerifyPage);
+                //     break;
+                // case FlowState.CHECKED:
+                //     this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalCheckPage);
+                //     break;
+                // case FlowState.APPROVED:
+                //     this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalApprovePage);
+                //     break;
+                case FlowState.CANCELLED:
+                    break;
+                case FlowState.REJECTED:
+                    break;
+                case FlowState.REMOVED:
+                    break;
+                case FlowState.COMPLETED:
+                    break;
+                case FlowState.QUERIED:
+                    break;
             }
-             if (this.housingWithdrawalTask?.flowState === FlowState.REGISTERED) {
-                 console.log(this.housingWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalDraftPage);
-            }
-             if (this.housingWithdrawalTask?.flowState === FlowState.CHECKED) {
-                 console.log(this.housingWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalDraftPage);
-            }
-             if (this.housingWithdrawalTask?.flowState === FlowState.VERIFIED) {
-                 console.log(this.housingWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalDraftPage);
-            }
-            this.componentRef.instance.housingWithdrawalTask = this.housingWithdrawalTask;
-            // if(!this.housingWithdrawalTask?.document){
-                this.store.dispatch(loadHousingWithdrawalAction(this.housingWithdrawalTask.document));
+            this.componentRef.instance.hajjWithdrawalTask = this.housingWithdrawalTask;
+            // if(!this.hajjWithdrawalTask?.document){
+            this.store.dispatch(loadHousingWithdrawalAction(this.housingWithdrawalTask.document));
             // }
         }
     }

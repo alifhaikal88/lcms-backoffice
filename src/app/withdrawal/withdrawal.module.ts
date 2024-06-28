@@ -541,6 +541,9 @@ import {
 import {
     EducationWithdrawalCheckPage
 } from "@app/withdrawal/education-withdrawals/pages/workflow/education-withdrawal-check.page";
+import {
+    HousingWithdrawalPreparePage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-prepare.page";
 
 @NgModule({
     imports: [
@@ -688,6 +691,7 @@ import {
         HousingWithdrawalTaskPage,
         HousingWithdrawalTaskStarterPage,
         HousingWithdrawalDraftPage,
+        HousingWithdrawalPreparePage,
         HousingWithdrawalTaskDetailPage,
         HousingWithdrawalWorkflowPage,
         HousingWithdrawalEditorDialog,

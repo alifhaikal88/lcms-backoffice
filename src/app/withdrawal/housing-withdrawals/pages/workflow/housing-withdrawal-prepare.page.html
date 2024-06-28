@@ -1,0 +1,188 @@
+<div class="l-card p-card">
+    <div class="flex justify-content-between align-items-center">
+        <div class="flex justify-content-between">
+            <div class="flex-row justify-content-between">
+                <h3 class="mb-1 task-title-header">Prepare Housing Withdrawal</h3>
+                <h6> {{ housingWithdrawal?.referenceNo }} </h6>
+            </div>
+            <div class="flex align-items-center">
+                <lcms-flow-state-badge
+                    [states]="states"
+                    [currentState]="housingWithdrawalTask?.flowState">
+                </lcms-flow-state-badge>
+                <div>
+                    <p-button
+                        icon="pi pi-ellipsis-v"
+                        styleClass="p-button-rounded p-button-text p-button-md"
+                        class="lcms-task-menu-icon"
+                        (click)="onShowMenu($event,actionContextMenu)">
+                    </p-button>
+                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+                </div>
+            </div>
+        </div>
+        <p-divider></p-divider>
+        <div class="formgrid grid">
+            <div class="field col-4">
+                <label class="text-gray-500">Military No</label>
+                <p>
+                    {{ housingWithdrawalTask.document.militaryNo }}
+                </p>
+            </div>
+            <div class="field col-4">
+                <label class="text-gray-500">Name</label>
+                <p>{{ housingWithdrawalTask.document.contributor?.name }}</p>
+            </div>
+            <div class="field col-4">
+                <label class="text-gray-500">Status</label>
+                <p>{{ housingWithdrawalTask.document.contributor?.contributorStatus }}</p>
+            </div>
+            <div class="field col-4">
+                <label class="text-gray-500">Service</label>
+                <p>{{ housingWithdrawalTask.document.contributor?.currentService?.militaryService }}</p>
+            </div>
+            <div class="field col-4">
+                <label class="text-gray-500">Source</label>
+                <p>{{ housingWithdrawalTask.document.withdrawalSource }}</p>
+            </div>
+            <div class="field col-4">
+                <label class="text-gray-500">Type</label>
+                <p>{{ housingWithdrawalTask.document.withdrawalType }}</p>
+            </div>
+            <div class="field col-4">
+                <label class="text-gray-500">Status</label>
+                <p>{{ housingWithdrawalTask.document.withdrawalStatus }}</p>
+            </div>
+        </div>
+        <div class="p-card-footer flex justify-content-end flex-wrap">
+        </div>
+    </div>
+</div>
+
+<div class="flex gap-3">
+    <div class="col-9 flex flex-column">
+        <div class="l-tab-card p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
+            <p-tabView>
+                <p-tabPanel header="Documents">
+                    <lcms-housing-withdrawal-document-table
+                        [housingWithdrawal]="this.housingWithdrawal"
+                        [withdrawalDocuments]="housingWithdrawalDocuments$|async">
+                    </lcms-housing-withdrawal-document-table>
+                </p-tabPanel>
+                <p-tabPanel header="Checklist">
+                    <lcms-housing-withdrawal-document-checklist-table
+                        [housingWithdrawal]="this.housingWithdrawal"
+                        [withdrawalDocumentChecklists]="housingWithdrawalDocumentChecklists$|async">
+                    </lcms-housing-withdrawal-document-checklist-table>
+                </p-tabPanel>
+                <p-tabPanel header="SPBL Journal">
+                    <p-table
+                        [value]="(housingWithdrawalTransactions$|async) || []"
+                        dataKey="id">
+                        <ng-template pTemplate="caption">
+                            <div class="flex align-items-center justify-content-between">
+                                <h5>Journal Entries</h5>
+                            </div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="col-8 text-left">Code</th>
+                                <th class="col-2 text-right">Debit</th>
+                                <th class="col-2 text-right">Credit</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template let-rowData pTemplate="body">
+                            <tr>
+                                <td class="text-left">
+                                    {{ rowData?.accountCode?.code }} {{ rowData?.accountCode?.description }}
+                                </td>
+                                <td class="text-right">
+                                    {{ rowData?.debit | number:'1.2-2' }}
+                                </td>
+                                <td class="text-right">
+                                    {{ rowData?.credit | number:'1.2-2' }}
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <div class="p-d-flex p-ai-center p-jc-between">
+                                No data.
+                            </div>
+                        </ng-template>
+                    </p-table>
+
+                </p-tabPanel>
+            </p-tabView>
+        </div>
+    </div>
+    <div class="col-3 flex">
+        <div>
+            <div class="p-card flex-column flex-grow-1 flex-shrink-1 flex-auto mt-2 px-3 py-3 lcms-number-card">
+                <div class="formgrid grid">
+                    <div class="field col-12">
+                        <label class="text-gray-500">Entitled</label>
+                        <p>{{ housingWithdrawalTask.document.entitledAmount | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Approved</label>
+                        <p>{{ housingWithdrawalTask.document.approvedAmount | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">From Contribution</label>
+                        <p>{{ housingWithdrawalTask.document.contributionPortion | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">From Dividend</label>
+                        <p>{{ housingWithdrawalTask.document.dividendPortion | number:'1.2-2' }} </p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Account No</label>
+                        <p>{{ housingWithdrawalTask.document.account?.accountNo }}</p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Account Status</label>
+                        <p>{{ housingWithdrawalTask.document.account?.accountStatus }}</p>
+                    </div>
+                    <div class="field col-12">
+                        <label class="text-gray-500">Account Type</label>
+                        <p>{{ housingWithdrawalTask.document.account?.accountType }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="grid">
+    <div class="col-12">
+        <div class="flex justify-content-end py-3">
+            <button pButton pRipple
+                    (click)="goBack()"
+                    label="Back"
+                    class="l-button-back mr-2"></button>
+            <button pButton pRipple
+                    (click)="rejectTask()"
+                    label="Reject"
+                    class="l-button-reject mr-2"></button>
+            <button pButton pRipple
+                    (click)="completeTask()"
+                    label="Prepare"
+                    class="l-button-workflow mr-2"></button>
+        </div>
+    </div>
+</div>
+
+<lcms-about-dialog
+    (onClose)="hideAboutDialog()"
+    [display]="displayAboutDialog"
+    [flowData]="housingWithdrawal.flowData">
+</lcms-about-dialog>
+
+<lcms-housing-withdrawal-editor-dialog
+    (hideDialog)="hideEditorDialog()"
+    [showDialog]="displayEditorDialog"
+    [housingWithdrawal]="housingWithdrawal"
+    (update)="onUpdate($event)">
+</lcms-housing-withdrawal-editor-dialog>
