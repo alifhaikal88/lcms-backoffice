@@ -29,7 +29,22 @@
             <label class="text-gray-500">Military No</label>
             <p>{{ document.militaryNo }}</p>
         </div>
-
+        <div class="field col-4">
+            <label class="text-gray-500">Contributor</label>
+            <p>
+                <lcms-contributor-tooltip [contributor]="document.contributor"></lcms-contributor-tooltip>
+            </p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Account</label>
+            <p>
+                <lcms-contributor-account-tooltip [account]="document.account"></lcms-contributor-account-tooltip>
+            </p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">University</label>
+            <p>{{ document.universityCode?.description }}</p>
+        </div>
         <div class="field col-4">
             <label class="text-gray-800">NRIC No</label>
             <p>{{ document.contributor?.nricNo }}</p>
@@ -39,37 +54,16 @@
             <p>{{ document.contributor?.currentService?.rankCode.code }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-800">Name</label>
-            <p>{{ document.contributor?.name }}</p>
-        </div>
-        <div class="field col-4">
-            <label class="text-gray-800">Type</label>
-            <p>{{ document.withdrawalType }}</p>
-        </div>
-        <div class="field col-4">
             <label class="text-gray-800">Source</label>
             <p>{{ document.withdrawalSource }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-800">Withdrawal Status</label>
-            <div>
-                <p [ngClass]="{'flow-state-badge': true, 'status-requested': document.withdrawalStatus === 'REQUESTED'}">
-                    {{ document.withdrawalStatus }}
-                </p>
-            </div>
+            <label class="text-gray-500">Service</label>
+            <p>{{ document.contributor?.currentService?.militaryService }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-800">Account Status</label>
-            <p [ngClass]="{'contributor-badge': true, 'status-active': document.contributor?.contributorStatus === 'ACTIVE'}">
-                {{ document.contributor?.contributorStatus | contributorStatusPipe }}
-            </p>
-        </div>
-        <div class="field col-4">
-            <label class="text-gray-800">Service</label>
-            <p
-                [class]="'contributor-service-badge military-service-' + document.contributor?.currentService?.militaryService.toLowerCase()">
-                {{ document.contributor?.currentService?.militaryService | militaryServicePipe }}
-            </p>
+            <label class="text-gray-500">Status</label>
+            <p>{{ document.withdrawalStatus }}</p>
         </div>
     </div>
 </div>
