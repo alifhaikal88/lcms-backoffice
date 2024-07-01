@@ -13,10 +13,12 @@ import {
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
 import {
     claimEducationWithdrawalTaskAction,
-    completeEducationWithdrawalTaskAction,
+    completeEducationWithdrawalTaskAction, countEducationWithdrawalTaskAction,
     findPooledEducationWithdrawalsAction
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
 import {LIMIT} from "@app/app.constants";
+import {take} from "rxjs/operators";
+import {countHajjWithdrawalTaskAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -47,7 +49,12 @@ export class EducationWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     }
 
     claimTask(taskId: string) {
-        this.store.dispatch(completeEducationWithdrawalTaskAction({taskId:taskId}))
+        this.withdrawalService.claimEducationWithdrawalTask(taskId)
+            .pipe(take(1))
+            .subscribe(() => {
+                this.filterPoolData();
+                this.store.dispatch(countEducationWithdrawalTaskAction());
+            });
     }
 
     completeTask(taskId: string) {
