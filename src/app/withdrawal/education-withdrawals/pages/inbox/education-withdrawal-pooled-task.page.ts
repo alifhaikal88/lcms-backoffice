@@ -4,21 +4,17 @@ import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
+import {take} from "rxjs/operators";
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {EducationWithdrawalTaskSummaryResult} from "@app/shared/models/education-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
+import {selectEducationWithdrawalPooledTaskResult} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
 import {
-    selectEducationWithdrawalPooledTaskResult
-} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
-import {
-    claimEducationWithdrawalTaskAction,
-    completeEducationWithdrawalTaskAction, countEducationWithdrawalTaskAction,
+    countEducationWithdrawalTaskAction,
     findPooledEducationWithdrawalsAction
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
 import {LIMIT} from "@app/app.constants";
-import {take} from "rxjs/operators";
-import {countHajjWithdrawalTaskAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -58,7 +54,12 @@ export class EducationWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     }
 
     completeTask(taskId: string) {
-        this.store.dispatch(claimEducationWithdrawalTaskAction({taskId:taskId}))
+        this.withdrawalService.completeEducationWithdrawalTask(taskId)
+            .pipe(take(1))
+            .subscribe(() => {
+                this.filterPoolData();
+                this.store.dispatch(countEducationWithdrawalTaskAction());
+            });
     }
 
     resetForm() {
