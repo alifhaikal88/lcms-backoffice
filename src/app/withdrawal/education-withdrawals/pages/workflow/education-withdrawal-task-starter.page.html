@@ -1,10 +1,50 @@
-<div class="grid">
-    <div class="col-12">
-        <div class="card p-fluid">
-            <h5>Draft a Education Withdrawal</h5>
+<div class="mb-3 p-card flex align-content-center justify-content-center">
+    <div class="p-0 gap-3 col-12 flex justify-content-between">
+        <div class="border-round-left-2xl col-6 draft-background"></div>
+        <div class="pt-5 pb-5 col 6 p-fluid">
+            <h3 class="mb-5 task-title-header">Draft a Education Withdrawal</h3>
+            <div class="field grid col-12">
+                <div class="col-12 mb-2"><strong>SELECT THE APPLICATION TYPE DROPDOWN</strong></div>
+                <div class="col-12">
+                    <ol>
+                        <li>Select walk-in for applications that are over the counter.</li>
+                        <li>Select mail if the applicant has submitted their withdrawal via mail.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="field grid col-12">
+                <div class="col-12 mb-2"><strong>ADDING THE MILITARY ID</strong></div>
+                <div class="col-12">
+                    <ol>
+                        <li>Enter the military id provided by the applicant.</li>
+                        <li>The Military ID serves as a unique identifier for verification purposes. Kindly ensure the accuracy of the provided information.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="field grid col-12">
+                <div class="col-12 mb-2"><strong>VERIFICATION DATE</strong></div>
+                <div class="col-12">
+                    <ol>
+                        <li>Request the military personnel to provide the date of verification from Tabung Haji Malaysia.</li>
+                        <li>Ensure that the provided date is the latest verification date received from Tabung Haji. This is essential for an accurate eligibility assessment.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="field grid col-12">
+                <div class="col-12 mb-2"><strong>TABUNG HAJI VERIFICATION CHECKBOX</strong></div>
+                <div class="col-12">
+                    <ol>
+                        <li>Check this box if the military personnel's verification with Tabung Haji is complete.</li>
+                        <li>Confirm with the military personnel whether they have successfully verified their details with Tabung Haji before proceeding.</li>
+                    </ol>
+                </div>
+            </div>
             <form [formGroup]="editorForm">
                 <div class="field grid col-12">
-                    <label for="militaryNo" class="col-6 mb-2 md:col-2 md:mb-0">MilitaryNo</label>
+                    <label for="militaryNo" class="col-6 mb-2 md:col-2 md:mb-0">Military No</label>
                     <div class="col-6 md:col-10">
                         <input autofocus
                                formControlName="militaryNo"
@@ -51,16 +91,19 @@
                 </div>
             </form>
         </div>
-        <div class="p-card-footer flex justify-content-end flex-wrap">
-            <button (click)="doDraft()"
-                    class="p-button"
-                    icon="pi pi-check"
-                    label="Draft"
-                    pButton
-                    pRipple></button>
-        </div>
     </div>
 </div>
+<div class="p-0 col-12 flex justify-content-end">
+    <button (click)="doDraft()"
+            class="p-button"
+            icon="pi pi-check"
+            label="Draft"
+            pButton
+            pRipple></button>
+</div>
+
+
+
 
 <p-toast></p-toast>
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
