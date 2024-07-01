@@ -1,30 +1,50 @@
-import {Component, OnDestroy} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit} from '@angular/core';
 import {MenuItem} from 'primeng/api';
 import {NavigationEnd, Router} from '@angular/router';
-import {filter, Subscription} from 'rxjs';
+import {filter, interval, Observable, startWith, Subscription} from 'rxjs';
+import {select, Store} from "@ngrx/store";
+import {TaskCount} from "@app/shared/models/task-count.model";
+import {selectFiftyWithdrawalTaskCount} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.selector";
+import {countFiftyWithdrawalTaskAction} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
 
 @Component({
     selector: 'lcms-fifty-withdrawal-sidebar',
     templateUrl: './fifty-withdrawal.sidebar.html'
 })
-export class FiftyWithdrawalSidebar implements OnDestroy {
-    items: MenuItem[] = [];
-    badgeValues: any;
-    routeSubscription: Subscription;
+export class FiftyWithdrawalSidebar implements OnInit, AfterViewInit, OnDestroy {
     url: string = '';
+    countSubscription: Subscription;
+    routeSubscription: Subscription;
+    fiftyWithdrawalTaskCount$: Observable<TaskCount>;
+    items: MenuItem[] = [
+        {
+            label: 'MyTask',
+            icon: 'pi pi-star',
+            badge: '0',
+            routerLink: '/withdrawal/fifty-withdrawals/inbox/assigned'
+        },
+        {
+            label: 'Open',
+            icon: 'pi pi-bookmark',
+            badge: '0',
+            routerLink: '/withdrawal/fifty-withdrawals/inbox/pooled'
+        },
+        {label: 'Archived', icon: 'pi pi-book', routerLink: '/withdrawal/fifty-withdrawals/inbox/archived'},
+        {label: 'Reports', icon: 'pi pi-print', routerLink: '/withdrawal/fifty-withdrawals/inbox/report'},
+    ];
 
-    constructor(private router: Router) {
-        this.badgeValues = {
-            assigned: 100,
-            pooled: 20,
-            archived: 22,
-        };
-        this.items = [
-            { label: 'MyTask', icon: 'pi pi-star', badge: this.badgeValues.assigned, routerLink: '/withdrawal/fifty-withdrawals/inbox/assigned' },
-            { label: 'Open', icon: 'pi pi-bookmark', badge: this.badgeValues.pooled, routerLink: '/withdrawal/fifty-withdrawals/inbox/pooled' },
-            { label: 'Archived', icon: 'pi pi-book', routerLink: '/withdrawal/fifty-withdrawals/inbox/archived' },
-            { label: 'Reports', icon: 'pi pi-print' , routerLink: '/withdrawal/fifty-withdrawals/inbox/report' },
-        ];
+    constructor(private router: Router,
+                private store: Store<any>,
+                private cdr: ChangeDetectorRef) {
+        this.fiftyWithdrawalTaskCount$ = this.store.pipe(select(selectFiftyWithdrawalTaskCount));
+    }
+
+    ngOnInit() {
+        this.countSubscription = interval(60000) // every 60 seconds
+            .pipe(startWith(0)) // start immediately upon subscription
+            .subscribe(() => {
+                this.store.dispatch(countFiftyWithdrawalTaskAction());
+            });
         this.routeSubscription = this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((params: any) => {
             this.url = params.url;
         });
@@ -33,22 +53,29 @@ export class FiftyWithdrawalSidebar implements OnDestroy {
         }
     }
 
+    ngAfterViewInit() {
+        this.fiftyWithdrawalTaskCount$.subscribe(taskCount => {
+            this.items = this.items.map(item => {
+                if (item.label === 'MyTask') {
+                    return {...item, badge: `${taskCount.assigned}`};
+                } else if (item.label === 'Open') {
+                    return {...item, badge: `${taskCount.pooled}`};
+                }
+                return item;
+            });
+            this.cdr.detectChanges();
+        });
+    }
+
     navigate(item: MenuItem) {
         if (item.routerLink) {
             this.router.navigate([item.routerLink]);
         }
     }
 
-    updateSidebar() {
-        this.items = [
-            { label: 'Inbox', icon: 'pi pi-bookmark', badge: this.badgeValues.assigned, routerLink: '/withdrawal/fifty-withdrawals/assigned' },
-            { label: 'Starred', icon: 'pi pi-star', badge: this.badgeValues.pooled, routerLink: '/withdrawal/fifty-withdrawals/pooled' },
-            { label: 'Archived', icon: 'pi pi-book', badge: this.badgeValues.archived, routerLink: '/withdrawal/fifty-withdrawals/archived' },
-        ];
-    }
-
     ngOnDestroy() {
-        //this.mailSubscription.unsubscribe();
         this.routeSubscription.unsubscribe();
+        this.countSubscription.unsubscribe();
+
     }
 }
