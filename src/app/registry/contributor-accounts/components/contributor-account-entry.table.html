@@ -44,13 +44,9 @@
         </ng-template>
         <ng-template pTemplate="footer">
             <tr>
-                <th class="col-1-5 text-left footer-total">Total:</th>
-                <th></th>
-                <th class="col-2"></th>
-                <th class="col-1-5"></th>
-                <th class="col-1-5"></th>
-                <th class="col-1-5 text-right footer-total-value">{{ totalDebit | currency }}</th>
-                <th class="col-1-5 text-right footer-total-value">{{ totalCredit | currency }}</th>
+                <th class="text-right footer-total" colspan="5">Total</th>
+                <th class="text-right footer-total-value">{{ totalDebit | currency }}</th>
+                <th class="text-right footer-total-value">{{ totalCredit | currency }}</th>
             </tr>
         </ng-template>
         <ng-template pTemplate="emptymessage">
