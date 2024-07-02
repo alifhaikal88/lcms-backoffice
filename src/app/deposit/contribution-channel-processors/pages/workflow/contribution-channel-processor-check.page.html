@@ -1,0 +1,286 @@
+<div class="l-card p-card">
+    <div class="flex justify-content-between align-items-center">
+        <div class="flex-row justify-content-between">
+            <h3 class="mb-1 task-title-header">Contribution Processor</h3>
+            <h6> {{ contributionChannelProcessorTask?.referenceNo }}</h6>
+        </div>
+        <div class="flex align-items-center">
+            <lcms-flow-state-badge
+                [states]="states"
+                [currentState]="contributionChannelProcessor?.flowState">
+            </lcms-flow-state-badge>
+            <p-button
+                icon="pi pi-ellipsis-v"
+                styleClass="p-button-rounded p-button-text  p-button-md"
+                class="lcms-task-menu-icon"
+                (click)="onShowMenu($event,actionContextMenu)">
+            </p-button>
+            <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
+            <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+        </div>
+    </div>
+
+    <p-divider class="lcms-task-card-divider"></p-divider>
+
+    <div class="formgrid grid lcms-task-card-field" *ngIf="contributionChannelProcessorTask && contributionChannelProcessorTask.document as
+             document">
+        <div class="field col-4">
+            <label class="text-gray-500">Period</label>
+            <p>{{ contributionChannelProcessor?.year }}
+                /{{ contributionChannelProcessor?.month | number:'2.0-0' }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Channel</label>
+            <p>{{ contributionChannelProcessor?.channel?.code }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Total Received</label>
+            <p>{{ contributionChannelProcessor?.receivedAmount | number:'1.0-2' }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Total Record</label>
+            <p>{{ contributionChannelProcessor?.totalRecord | number:'1.0-2' }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Total Amount</label>
+            <p>{{ contributionChannelProcessor?.totalAmount | number:'1.2-2' }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Total Rejected</label>
+            <p>{{ contributionChannelProcessor?.totalRejectedRecord | number:'1.0-2' }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Total Rejected</label>
+            <p>{{ contributionChannelProcessor?.totalRejectedAmount | number:'1.2-2' }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Total Accepted</label>
+            <p>{{ contributionChannelProcessor?.totalAcceptedRecord | number:'1.0-2' }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Total Accepted</label>
+            <p>{{ contributionChannelProcessor?.totalAcceptedAmount | number:'1.2-2' }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="flex gap-3 pr-3">
+    <div class="col-9 flex flex-column">
+        <div class="l-tab-card p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
+            <p-tabView>
+                <p-tabPanel header="Summaries">
+                    <p-table
+                        [value]="(contributionSummaries$|async) || []"
+                        dataKey="id">
+                        <ng-template pTemplate="caption">
+                            <div class="flex align-items-center justify-content-between">
+                                <h5>Issues</h5>
+                            </div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="col-6 text-left">Position</th>
+                                <th class="col-2 text-right">Employee</th>
+                                <th class="col-2 text-right">Employer</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template let-rowData let-rowIndex="rowIndex" pTemplate="body">
+                            <tr>
+                                <td class="text-left">
+                                    {{ rowData?.position }} {{ rowData?.extension }}
+                                </td>
+                                <td class="text-right">
+                                    {{ rowData?.totalEmployeeAmount | number:'1.2-2' }}
+                                </td>
+                                <td class="text-right">
+                                    {{ rowData?.totalEmployerAmount | number:'1.2-2' }}
+                                </td>
+                            </tr>
+
+                            <!-- summary -->
+                            <ng-container *ngIf="rowData && rowIndex === rowData.length">
+                                <tr>
+                                    <td class="text-right" colspan="2"><strong>Total</strong></td>
+                                    <td class="text-right">
+                                        {{ totalEmployeeAmount | number:'1.2-2' }}
+                                    </td>
+                                    <td class="text-right">
+                                        {{ totalEmployerAmount | number:'1.2-2' }}
+                                    </td>
+                                </tr>
+                            </ng-container>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <div class="p-d-flex p-ai-center p-jc-between">
+                                No data.
+                            </div>
+                        </ng-template>
+                    </p-table>
+                </p-tabPanel>
+                <p-tabPanel header="Rejects">
+                    <p-table
+                        [value]="(rejectedContributions$|async) || []"
+                        dataKey="id">
+                        <ng-template pTemplate="caption">
+                            <div class="flex align-items-center justify-content-between">
+                                <h5>Issues</h5>
+                            </div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="col-2 text-left">Military No</th>
+                                <th class="col-2 text-right">Employee</th>
+                                <th class="col-2 text-right">Employer</th>
+                                <th class="col-2 text-center">Status</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template let-rowData pTemplate="body">
+                            <tr>
+                                <td class="text-left">
+                                    {{ rowData?.militaryNo }}
+                                </td>
+                                <td class="text-right">
+                                    {{ rowData?.employeeAmount | number:'1.2-2' }}
+                                </td>
+                                <td class="text-right">
+                                    {{ rowData?.employerAmount | number:'1.2-2' }}
+                                </td>
+                                <td class="text-center">
+                                    {{ rowData?.contributionStatus }}
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <div class="p-d-flex p-ai-center p-jc-between">
+                                No data.
+                            </div>
+                        </ng-template>
+                    </p-table>
+                </p-tabPanel>
+                <p-tabPanel header="Logs">
+                    <p-table
+                        [value]="(logs$|async) || []"
+                        dataKey="id">
+                        <ng-template pTemplate="caption">
+                            <div class="flex align-items-center justify-content-between">
+                                <h5>Issues</h5>
+                            </div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="col-2 text-left">Contribution</th>
+                                <th class="col-10 text-left">Description</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template let-rowData pTemplate="body">
+                            <tr>
+                                <td class="text-left">
+                                    {{ rowData?.contribution?.militaryNo }}
+                                </td>
+                                <td class="text-left">
+                                    {{ rowData?.description }}
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <div class="p-d-flex p-ai-center p-jc-between">
+                                No data.
+                            </div>
+                        </ng-template>
+                    </p-table>
+                </p-tabPanel>
+                <p-tabPanel header="SPBL Journal">
+                    <p-table
+                        [value]="(contributionTransactions$|async) || []"
+                        dataKey="id">
+                        <ng-template pTemplate="caption">
+                            <div class="flex align-items-center justify-content-between">
+                                <h5>Issues</h5>
+                            </div>
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="col-8 text-left">Contribution</th>
+                                <th class="col-2 text-left">Debit</th>
+                                <th class="col-2 text-left">Credit</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template let-rowData pTemplate="body">
+                            <tr>
+                                <td class="text-left">
+                                    {{ rowData?.accountCode?.code }} - {{ rowData?.accountCode?.description }}
+                                </td>
+                                <td class="text-left">
+                                    {{ rowData?.debit }}
+                                </td>
+                                <td class="text-left">
+                                    {{ rowData?.credit }}
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <div class="p-d-flex p-ai-center p-jc-between">
+                                No data.
+                            </div>
+                        </ng-template>
+                    </p-table>
+                </p-tabPanel>
+            </p-tabView>
+        </div>
+    </div>
+    <div class="col-3">
+        <div class="l-number-card p-card">
+            <div class="grid">
+                <div class="field col-12">
+                    <label class="text-gray-500">Total Record</label>
+                    <p>{{ contributionChannelProcessorTask.document.totalRecord | number:'1.0-2' }}</p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">Total Amount</label>
+                    <p>{{ contributionChannelProcessorTask.document.totalAmount | number:'1.2-2' }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="grid">
+    <div class="col-12">
+        <div class="flex justify-content-between py-3">
+            <div>
+                <button pButton pRipple
+                        (click)="goBack()"
+                        label="Back"
+                        icon="pi pi-chevron-left"
+                        class="l-button-back"></button>
+            </div>
+            <div>
+                <button pButton pRipple
+                        (click)="completeTask()"
+                        icon="pi pi-chevron-right"
+                        label="Register"
+                        class="l-button-workflow"></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<lcms-about-dialog
+    (onClose)="hideAboutDialog()"
+    [display]="displayAboutDialog"
+    [flowData]="contributionChannelProcessor.flowData">
+</lcms-about-dialog>
+
+<lcms-contribution-channel-processor-editor-dialog
+    (hideDialog)="hideEditorDialog()"
+    [showDialog]="displayEditorDialog"
+    [contributionChannelProcessor]="contributionChannelProcessor"
+    (update)="onUpdate($event)">
+</lcms-contribution-channel-processor-editor-dialog>

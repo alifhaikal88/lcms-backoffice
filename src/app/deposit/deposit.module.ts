@@ -145,6 +145,12 @@ import {
 import {
     ContributionChannelProcessorEffects
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.effect";
+import {
+    ContributionChannelProcessorRegisterPage
+} from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-register.page";
+import {
+    ContributionChannelProcessorCheckPage
+} from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-check.page";
 
 @NgModule({
     imports: [
@@ -182,6 +188,8 @@ import {
         ContributionChannelProcessorTaskPage,
         ContributionChannelProcessorTaskDetailPage,
         ContributionChannelProcessorDraftPage,
+        ContributionChannelProcessorRegisterPage,
+        ContributionChannelProcessorCheckPage,
         ContributionChannelProcessorRecordDetailPage,
         // contribution verification
         ContributionVerificationEditorDialog,

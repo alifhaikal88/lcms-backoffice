@@ -146,9 +146,9 @@ export class DepositService {
         return this.http.post<ApplicationSuccess>(url, null);
     }
 
-    claimContributionChannelProcessorTask(taskIds: string[]): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contribution-channel-processors/claim-task`;
-        return this.http.post<ApplicationSuccess>(url, taskIds);
+    claimContributionChannelProcessorTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/claim-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
     }
 
     removeContributionChannelProcessorTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {

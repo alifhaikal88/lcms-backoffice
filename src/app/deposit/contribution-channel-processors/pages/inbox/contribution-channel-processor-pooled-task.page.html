@@ -43,11 +43,13 @@
                     {{ rowData?.flowState | flowStatePipe }}
                 </span>
             </td>
-            <td class="center">
-                <button
-                    (click)="completeTask(rowData?.taskId)"
-                    [label]="rowData?.flowState"
-                    pButton></button>
+            <td class="text-center">
+                <p-button pRipple
+                          class="ml-1"
+                          [pTooltip]="'Claim'"
+                          [icon]="'pi pi-thumbs-up'"
+                          (click)="claimTask(rowData?.taskId)">
+                </p-button>
             </td>
         </tr>
     </ng-template>
