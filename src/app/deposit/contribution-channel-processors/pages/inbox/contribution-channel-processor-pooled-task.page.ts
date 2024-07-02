@@ -17,6 +17,7 @@ import {
     findPooledContributionChannelProcessorsAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
 import {LIMIT} from "@app/app.constants";
+import {countHajjWithdrawalTaskAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -52,6 +53,15 @@ export class ContributionChannelProcessorPooledTaskPage implements OnInit, OnDes
 
     viewTask(taskId: string) {
         this.router.navigate(['ContributionChannelProcessor/ContributionChannelProcessor-tasks/pooled', taskId]);
+    }
+
+    claimTask(taskId: string) {
+        this.depositService.claimContributionChannelProcessorTask(taskId)
+            .pipe(take(1))
+            .subscribe(() => {
+                this.filterPoolData();
+                this.store.dispatch(countHajjWithdrawalTaskAction());
+            });
     }
 
     completeTask(taskId: string) {

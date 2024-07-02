@@ -263,7 +263,7 @@ export class ContributionChannelProcessorEffects {
         this.action$.pipe(
             ofType(claimContributionChannelProcessorTaskAction),
             switchMap(action =>
-                this.depositService.claimContributionChannelProcessorTask(action.taskIds)
+                this.depositService.claimContributionChannelProcessorTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
                             this.router.navigate(['deposit/contribution-channel-processor-tasks/assigned']);

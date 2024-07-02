@@ -46,10 +46,10 @@ export class ContributorAccountJournalEntryEditorDialog implements OnInit, OnDes
     }
 
     addEntry() {
-        const tag: ContributorAccountJournalEntry = {
+        const obj: ContributorAccountJournalEntry = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onAdd.emit(obj);
         this.hide();
     }
 

@@ -233,7 +233,7 @@ export const findContributionChannelProcessorRecordByRecordIdErrorAction = creat
 
 export const claimContributionChannelProcessorTaskAction = createAction(
     CLAIM_CONTRIBUTION_CHANNEL_PROCESSOR_TASK,
-    props<{ taskIds: string[] }>());
+    props<{ taskId: string }>());
 
 export const claimContributionChannelProcessorTaskSuccessAction = createAction(
     CLAIM_CONTRIBUTION_CHANNEL_PROCESSOR_TASK_SUCCESS,
