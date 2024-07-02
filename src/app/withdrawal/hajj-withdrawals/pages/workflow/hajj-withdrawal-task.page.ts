@@ -21,7 +21,6 @@ import {HajjWithdrawalRequestPage} from "@app/withdrawal/hajj-withdrawals/pages/
 import {HajjWithdrawalRegisterPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-register.page";
 import {HajjWithdrawalVerifyPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-verify.page";
 import {HajjWithdrawalCheckPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-check.page";
-import {HajjWithdrawalApprovePage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-approve.page";
 import {HajjWithdrawalPreparePage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-prepare.page";
 
 @Component({
@@ -71,7 +70,6 @@ export class HajjWithdrawalTaskPage implements OnDestroy, OnChanges {
                     this.componentRef = this.viewContainerRef.createComponent(HajjWithdrawalCheckPage);
                     break;
                 case FlowState.APPROVED:
-                    this.componentRef = this.viewContainerRef.createComponent(HajjWithdrawalApprovePage);
                     break;
                 case FlowState.CANCELLED:
                     break;
