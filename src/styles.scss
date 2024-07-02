@@ -172,6 +172,20 @@ body {
     }
 }
 
+.lcms-list {
+    .inbox .p-datatable .p-datatable-thead,
+    .p-datatable .p-datatable-thead {
+        background: #ffffff !important;
+        height: 4rem;
+    }
+
+    .inbox .p-datatable .p-datatable-thead > tr > th,
+    .p-datatable .p-datatable-thead > tr > th {
+        color: black;
+    }
+}
+
+
 
 
 
