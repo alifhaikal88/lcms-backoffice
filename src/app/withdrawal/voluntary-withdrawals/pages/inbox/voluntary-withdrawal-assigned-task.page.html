@@ -14,57 +14,61 @@
         </ng-template>
     </p-toolbar>
 </div>
-<p-table
-    (onLazyLoad)="loadAssignedTasks($event)"
-    [lazyLoadOnInit]="false"
-    [lazy]="true"
-    [paginator]="true"
-    [rows]="30"
-    [totalRecords]="(voluntaryWithdrawalAssignedTaskResult$ | async)?.totalSize || 0"
-    [value]="(voluntaryWithdrawalAssignedTaskResult$ | async)?.data || []">
-    <ng-template let-columns pTemplate="header">
-        <tr>
-            <th class="col-1 text-left">Ref No</th>
-            <th class="col-4 text-left">Voluntary</th>
-            <th class="col-4 text-center">Dates</th>
-            <th class="col-1 text-center">Status</th>
-            <th class="col-2 text-center">Action</th>
-        </tr>
-    </ng-template>
-    <ng-template let-rowData pTemplate="body">
-        <tr>
-            <td class="text-left">
-                {{ rowData?.referenceNo }}
-            </td>
-            <td class="text-left">
-                {{ rowData?.voluntary?.code }}-{{ rowData?.voluntary?.description }}
-            </td>
-            <td class="text-center">
+<div class="lcms-list">
+    <div class="inbox">
+        <p-table
+            (onLazyLoad)="loadAssignedTasks($event)"
+            [lazyLoadOnInit]="false"
+            [lazy]="true"
+            [paginator]="true"
+            [rows]="30"
+            [totalRecords]="(voluntaryWithdrawalAssignedTaskResult$ | async)?.totalSize || 0"
+            [value]="(voluntaryWithdrawalAssignedTaskResult$ | async)?.data || []">
+            <ng-template let-columns pTemplate="header">
+                <tr>
+                    <th class="col-1-5 text-left">Ref No</th>
+                    <th class="text-left">Voluntary</th>
+                    <th class="col-1-5 text-center">Dates</th>
+                    <th class="col-1-5 text-center">Status</th>
+                    <th class="col-1-5 text-center">Action</th>
+                </tr>
+            </ng-template>
+            <ng-template let-rowData pTemplate="body">
+                <tr>
+                    <td class="text-left">
+                        {{ rowData?.referenceNo }}
+                    </td>
+                    <td class="text-left">
+                        {{ rowData?.voluntary?.code }}-{{ rowData?.voluntary?.description }}
+                    </td>
+                    <td class="text-center">
                 <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">
                     {{ rowData?.flowState | flowStatePipe }}
                 </span>
-            </td>
-            <td class="text-center">
-                <p-button pRipple
-                          class="ml-1"
-                          [pTooltip]="'View'"
-                          [icon]="'pi pi-eye'"
-                          (click)="viewTask(rowData?.taskId)">
-                </p-button>
-            </td>
-        </tr>
-    </ng-template>
-    <ng-template pTemplate="emptymessage">
-        <div class="p-d-flex p-ai-center p-jc-between">
-            No data.
-        </div>
-    </ng-template>
-    <ng-template pTemplate="summary">
-        <div class="p-d-flex p-ai-center p-jc-between">
-            In total there are
-            {{ (voluntaryWithdrawalAssignedTaskResult$|async)?.totalSize || 0 }} assigned tasks
-        </div>
-    </ng-template>
-</p-table>
+                    </td>
+                    <td class="text-center">
+                        <p-button pRipple
+                                  class="ml-1"
+                                  [pTooltip]="'View'"
+                                  [icon]="'pi pi-eye'"
+                                  (click)="viewTask(rowData?.taskId)">
+                        </p-button>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <div class="p-d-flex p-ai-center p-jc-between">
+                    No data.
+                </div>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="flex align-content-center justify-content-center">
+                    In total there are
+                    {{ (voluntaryWithdrawalAssignedTaskResult$|async)?.totalSize || 0 }} assigned tasks
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
 
 

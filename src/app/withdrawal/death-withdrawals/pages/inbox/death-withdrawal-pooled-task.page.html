@@ -14,54 +14,58 @@
         </ng-template>
     </p-toolbar>
 </div>
-<p-table
-    (onLazyLoad)="loadPooledTasks($event)"
-    [lazyLoadOnInit]="false"
-    [autoLayout]="true"
-    [lazy]="true"
-    [paginator]="true"
-    [rows]="30"
-    [totalRecords]="(deathWithdrawalPooledTaskResult$ | async)?.totalSize || 0"
-    [value]="(deathWithdrawalPooledTaskResult$ | async)?.data || []">
-    <ng-template let-columns pTemplate="header">
-        <tr>
-            <th class="col-1 text-left">Ref No</th>
-            <th class="col-4 text-left">Death</th>
-            <th class="col-4 text-center">Dates</th>
-            <th class="col-1 text-center">Status</th>
-            <th class="col-2 text-center">Action</th>
-        </tr>
-    </ng-template>
-    <ng-template let-rowData pTemplate="body">
-        <tr>
-            <td class="text-left">
-                {{ rowData?.referenceNo }}
-            </td>
-            <td class="text-left">
-                {{ rowData?.death?.code }}-{{ rowData?.death?.description }}
-            </td>
-            <td class="text-center">
+<div class="lcms-list">
+    <div class="inbox">
+        <p-table
+            (onLazyLoad)="loadPooledTasks($event)"
+            [lazyLoadOnInit]="false"
+            [autoLayout]="true"
+            [lazy]="true"
+            [paginator]="true"
+            [rows]="30"
+            [totalRecords]="(deathWithdrawalPooledTaskResult$ | async)?.totalSize || 0"
+            [value]="(deathWithdrawalPooledTaskResult$ | async)?.data || []">
+            <ng-template let-columns pTemplate="header">
+                <tr>
+                    <th class="col-1-5 text-left">Ref No</th>
+                    <th class="text-left">Death</th>
+                    <th class="col-1-5 text-center">Dates</th>
+                    <th class="col-1-5 text-center">Status</th>
+                    <th class="col-1-5 text-center">Action</th>
+                </tr>
+            </ng-template>
+            <ng-template let-rowData pTemplate="body">
+                <tr>
+                    <td class="text-left">
+                        {{ rowData?.referenceNo }}
+                    </td>
+                    <td class="text-left">
+                        {{ rowData?.death?.code }}-{{ rowData?.death?.description }}
+                    </td>
+                    <td class="text-center">
                 <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">
                     {{ rowData?.flowState | flowStatePipe }}
                 </span>
-            </td>
-            <td class="text-center">
-                <p-button pRipple
-                          class="ml-1"
-                          [pTooltip]="'Claim'"
-                          [icon]="'pi pi-thumbs-up'"
-                          (click)="claimTask(rowData?.taskId)">
-                </p-button>
-            </td>
-        </tr>
-    </ng-template>
-    <ng-template let-columns pTemplate="emptymessage">
-        No Data
-    </ng-template>
-    <ng-template pTemplate="summary">
-        <div class="p-d-flex p-ai-center p-jc-between">
-            In total there are
-            {{ (deathWithdrawalPooledTaskResult$|async)?.totalSize || 0 }} pooled tasks
-        </div>
-    </ng-template>
-</p-table>
+                    </td>
+                    <td class="text-center">
+                        <p-button pRipple
+                                  class="ml-1"
+                                  [pTooltip]="'Claim'"
+                                  [icon]="'pi pi-thumbs-up'"
+                                  (click)="claimTask(rowData?.taskId)">
+                        </p-button>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template let-columns pTemplate="emptymessage">
+                No Data
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="flex align-content-center justify-content-center">
+                    In total there are
+                    {{ (deathWithdrawalPooledTaskResult$|async)?.totalSize || 0 }} pooled tasks
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
