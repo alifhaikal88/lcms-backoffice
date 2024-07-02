@@ -1,7 +1,15 @@
 <div class="mb-5">
     <p-toolbar>
-        <div class="dashboard-view-header">My Task</div>
+        <h5>My Task</h5>
         <ng-template pTemplate="right">
+            <div class="mr-3">
+                         <span class="block p-input-icon-left">
+                             <i class="pi pi-search mr-3"></i>
+                             <input pInputText type="text"
+                                    placeholder="Search..."
+                                    formControlName="filter"/>
+                         </span>
+            </div>
             <button pButton pRipple label="Start New" class="w-full" routerLink="/withdrawal/fifty-withdrawals/workflow/new"></button>
         </ng-template>
     </p-toolbar>
