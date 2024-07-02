@@ -48,18 +48,6 @@ body {
     box-sizing: border-box;
 }
 
-.o-p {
-    padding: 10rem;
-}
-
-
-lcms-dashboard-view-page h3 {
-    //margin-top: 2rem;
-    margin: 0;
-    //font-family: 'Inter', sans-serif;
-    font-weight: 500;
-}
-
 
 
 
@@ -138,16 +126,6 @@ lcms-dashboard-view-page h3 {
     }
 }
 
-.min-h-screen {
-    min-height: 100vh;
-}
-
-.responsive-img {
-    max-width: 100%;
-    height: auto;
-
-}
-
 @media (min-width: 1024px) {
     .lcms-login-card {
         flex-direction: row;
@@ -164,12 +142,6 @@ lcms-dashboard-view-page h3 {
     .lcms-login-card {
         max-width: 50%;
     }
-}
-
-/* Minimal custom CSS */
-.responsive-img {
-    max-width: 60%;
-    height: auto;
 }
 
 
@@ -211,9 +183,6 @@ lcms-dashboard-view-page h3 {
 
 
 
-.text-black {
-    color: black;
-}
 
 .layout-breadcrumb ol li {
     font-family: 'Inter', sans-serif;
@@ -248,13 +217,10 @@ lcms-dashboard-view-page h3 {
     text-transform: uppercase;
 }
 
-.card .p-3 {
-    gap: 1rem;
-}
+//.card .p-3 {
+//    gap: 1rem;
+//}
 
-lcms-msd-dashboard-unit2 .card {
-    margin: 0;
-}
 
 h3 {
     color: var(--gray-800);
@@ -278,17 +244,20 @@ lcms-dashboard-view-page h3 {
     font-size: 2rem !important;
 }
 
-.dashboard-view-header {
-    color: white;
-    font-family: 'Inter', sans-serif;
-    font-size: 1.25rem !important;
-}
+
+
 
 
 /* Font End */
 
 
+
+
+
 /* Topbar Start */
+
+
+
 
 
 @media screen and (min-width: 992px) {
@@ -299,10 +268,19 @@ lcms-dashboard-view-page h3 {
 }
 
 
+
+
+
 /* Topbar End */
 
 
+
+
+
 /* Sidebar Start */
+
+
+
 
 
 .layout-wrapper.layout-compact .layout-sidebar .layout-menu .layout-root-menuitem > ul {
@@ -332,19 +310,17 @@ lcms-dashboard-view-page h3 {
 }
 
 
+
+
+
 /* Sidebar End */
+
+
+
 
 
 /* Footer Start */
 
-
-lcms-footer {
-    z-index: 0;
-}
-
-.layout-footer {
-    padding-left: 4rem;
-}
 
 
 
@@ -434,15 +410,6 @@ lcms-footer {
     border: none;
     background: linear-gradient(-90deg, #000 0%, #212765 100%);
     filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
-}
-
-.my-2.ng-star-inserted {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-}
-
-.dashboard-view-header {
-    color: white;
 }
 
 
@@ -790,19 +757,20 @@ p-toolbar h5 {
     padding-top: 0;
 }
 
-.col-9 {
-    padding: 0 !important;
-}
 
-.col-3 {
-    padding: 0 !important;
-}
+
 
 
 /* Withdrawal Task End */
 
 
+
+
+
 /* Tooltip Start */
+
+
+
 
 
 .lcms-hover-container {
@@ -841,10 +809,19 @@ p-toolbar h5 {
 }
 
 
+
+
+
 /* Tootip End */
 
 
+
+
+
 /* Task Button Start */
+
+
+
 
 
 .p-tabview .p-tabview-nav li .p-tabview-nav-link {
@@ -852,7 +829,13 @@ p-toolbar h5 {
 }
 
 
+
+
+
 /* Task Button End */
+
+
+
 
 
 .lcms-budget-card {
