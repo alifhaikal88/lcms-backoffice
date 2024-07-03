@@ -5,7 +5,7 @@
         </ng-template>
     </p-toolbar>
 </div>
-<div class="p-card p-3">
+<div class="p-card p-3 mb-3">
     <div class="flex flex-row flex justify-content-between align-content-start">
         <form [formGroup]="withdrawalForm">
             <div class="flex flex-row align-items-center col-12">
@@ -18,7 +18,8 @@
                 </div>
             </div>
         </form>
-        <button type="submit" pButton label="Search" (click)="searchWithdrawal()"></button>
+        <button type="submit" pButton label="Search" (click)="searchWithdrawal()"
+                class="l-button-draft"></button>
     </div>
     <ng-container *ngIf="withdrawalTracker.uuid">
         <p-divider/>
@@ -111,7 +112,7 @@
                 </div>
             </div>
         </form>
-        <button type="submit" pButton label="Search" (click)="searchWithdrawals()"></button>
+        <button type="submit" pButton label="Search" (click)="searchWithdrawals()" class="l-button-draft"></button>
     </div>
 
     <ng-container *ngIf="(withdrawalTrackers$|async).length > 0">
