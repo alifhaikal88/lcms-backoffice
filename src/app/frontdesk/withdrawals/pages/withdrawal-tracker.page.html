@@ -1,138 +1,177 @@
-<div class="grid">
-    <div class="col-12">
-        <div class="p-card px-3 py-3">
-            <div class="steps-content px-3 py-3">
-                <form [formGroup]="withdrawalForm">
-                    <div class="field grid">
-                        <label for="withdrawalNo" class="col-6 mb-2 md:col-2 md:mb-0">Withdrawal No</label>
-                        <div class="col-6 md:col-10">
-                            <input autofocus
-                                   formControlName="withdrawalNo"
-                                   id="withdrawalNo" pInputText
-                                   type="text"/>
-                        </div>
-                    </div>
-                </form>
-                <button type="submit" pButton label="Search" (click)="searchWithdrawal()"></button>
-            </div>
-            <ng-container *ngIf="withdrawalTracker.uuid">
-                <p-divider/>
-                <div class="px-3 py-3">
-                    <h5>Result</h5>
-                    <div class="formgrid grid">
-                        <div class="field col-4">
-                            <label class="text-gray-500">Withdrawal No</label>
-                            <p>{{ withdrawalTracker?.withdrawalNo }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Withdrawal No</label>
-                            <p>{{ withdrawalTracker?.withdrawalNo }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Voucher No</label>
-                            <p>{{ withdrawalTracker?.voucherNo }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Batch No</label>
-                            <p>{{ withdrawalTracker?.batchNo }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Disbursement No</label>
-                            <p>{{ withdrawalTracker?.disbursementNo }}</p>
-                        </div>
-                    </div>
-
-                    <p-timeline [value]="withdrawalEvents" [layout]="'vertical'">
-                        <ng-template pTemplate="content" let-event>
-                            <small class="p-text-secondary">{{ event.date | date:'yyyy-MM-dd hh:mm:ss' }}</small>
-                        </ng-template>
-                        <ng-template pTemplate="opposite" let-event>
-                            {{ event.state }}
-                        </ng-template>
-                    </p-timeline>
-
+<div class="col-12 p-0 m-0">
+    <p-toolbar styleClass="mb-4">
+        <ng-template pTemplate="left">
+            <h5 class="m-0 pt-3 pb-3">Withdrawal Tracker</h5>
+        </ng-template>
+    </p-toolbar>
+</div>
+<div class="p-card p-3">
+    <div class="flex flex-row flex justify-content-between align-content-start">
+        <form [formGroup]="withdrawalForm">
+            <div class="flex flex-row align-items-center col-12">
+                <label for="withdrawalNo" class="w-10rem mb-2 md:col-2 md:mb-0">Withdrawal No</label>
+                <div class="w-20rem md:col-10">
+                    <input autofocus
+                           formControlName="withdrawalNo"
+                           id="withdrawalNo" pInputText
+                           type="text"/>
                 </div>
-            </ng-container>
-
-        </div>
-    </div>
-    <div class="col-12">
-        <div class="p-card px-3 py-3">
-            <div class="steps-content px-3 py-3">
-                <form [formGroup]="withdrawalsForm">
-                    <div class="field grid">
-                        <label for="militaryNo" class="col-6 mb-2 md:col-2 md:mb-0">Military No</label>
-                        <div class="col-6 md:col-10">
-                            <input autofocus
-                                   formControlName="militaryNo"
-                                   id="militaryNo" pInputText
-                                   type="text"/>
-                        </div>
-                    </div>
-                </form>
-                <button type="submit" pButton label="Search" (click)="searchWithdrawals()"></button>
             </div>
+        </form>
+        <button type="submit" pButton label="Search" (click)="searchWithdrawal()"></button>
+    </div>
+    <ng-container *ngIf="withdrawalTracker.uuid">
+        <p-divider/>
+        <div class="flex flex-row justify-content-between p-3">
+            <div class="w-full">
+                <h3 class="pb-3">Result</h3>
+                <div class="formgrid grid lcms-task-card-field">
+                    <div class="field col-4">
+                        <label class="text-gray-500">Name</label>
+                        <p>{{ withdrawalTracker?.account.contributor.name }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Military No</label>
+                        <p>{{ withdrawalTracker?.account.contributor.militaryNo }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">NRIC</label>
+                        <p>{{ withdrawalTracker?.account.contributor.nricNo }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Birth Date</label>
+                        <p>{{ withdrawalTracker?.account.contributor.birthDate }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Official Address 1</label>
+                        <p>{{ withdrawalTracker?.account.contributor.officialAddress1 }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Official Address 2</label>
+                        <p>{{ withdrawalTracker?.account.contributor.officialAddress2 }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Official Address 3</label>
+                        <p>{{ withdrawalTracker?.account.contributor.officialAddress3 }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Mobile Number</label>
+                        <p>{{ withdrawalTracker?.account.contributor.officialMobile }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Home Number</label>
+                        <p>{{ withdrawalTracker?.account.contributor.officialPhone }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Email</label>
+                        <p>{{ withdrawalTracker?.account.contributor.officialEmail }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Withdrawal No</label>
+                        <p>{{ withdrawalTracker?.withdrawalNo }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Voucher No</label>
+                        <p>{{ withdrawalTracker?.voucherNo }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Batch No</label>
+                        <p>{{ withdrawalTracker?.batchNo }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Disbursement No</label>
+                        <p>{{ withdrawalTracker?.disbursementNo }}</p>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <p-timeline [value]="withdrawalEvents" [layout]="'vertical'" [style]="{ width: '30rem' }">
+                    <ng-template pTemplate="content" let-event>
+                        <small class="p-text-secondary">{{ event.date | date:'yyyy-MM-dd hh:mm:ss' }}</small>
+                    </ng-template>
+                    <ng-template pTemplate="opposite" let-event>
+                        {{ event.state }}
+                    </ng-template>
+                </p-timeline>
+            </div>
+        </div>
+    </ng-container>
+</div>
 
-            <ng-container *ngIf="(withdrawalTrackers$|async).length > 0">
-                <p-divider/>
-                <div class="px-3 py-3">
-                    <p-table
-                        dataKey="id"
-                        [value]="(withdrawalTrackers$|async) || []"
-                        [totalRecords]="(withdrawalTrackers$|async)?.length || 0"
-                        [paginator]="false"
-                        [lazy]="false"
-                        [globalFilterFields]="['withdrawalNo']"
-                        [rowHover]="true"
-                        [showCurrentPageReport]="false">
-                        <ng-template pTemplate="caption">
-                            <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
-                                <h5 class="m-0">Withdrawals</h5>
-                            </div>
-                        </ng-template>
-                        <ng-template pTemplate="header">
-                            <tr>
-                                <th class="col-2 text-left">Withdrawal No</th>
-                                <th class="col-2 text-center">Type</th>
-                                <th class="col-2 text-left">Military No</th>
-                                <th class="col-4 text-left">Name</th>
-                                <th class="col-2 text-center">Status</th>
-                            </tr>
-                        </ng-template>
-                        <ng-template pTemplate="body" let-rowData>
-                            <tr>
-                                <td class="text-left">
-                                    <lcms-clipboard-copy [textToCopy]="rowData?.withdrawalNo"></lcms-clipboard-copy>
-                                </td>
-                                <td class="text-center">
+<div class="p-card p-3">
+    <div class="flex flex-row flex justify-content-between align-content-start">
+        <form [formGroup]="withdrawalsForm">
+            <div class="flex flex-row align-items-center col-12">
+                <label for="militaryNo" class="w-10rem mb-2 md:col-2 md:mb-0">Military No</label>
+                <div class="col-6 md:col-10">
+                    <input autofocus
+                           formControlName="militaryNo"
+                           id="militaryNo" pInputText
+                           type="text"/>
+                </div>
+            </div>
+        </form>
+        <button type="submit" pButton label="Search" (click)="searchWithdrawals()"></button>
+    </div>
+
+    <ng-container *ngIf="(withdrawalTrackers$|async).length > 0">
+        <p-divider/>
+        <div class="px-3 py-3">
+            <p-table
+                dataKey="id"
+                [value]="(withdrawalTrackers$|async) || []"
+                [totalRecords]="(withdrawalTrackers$|async)?.length || 0"
+                [paginator]="false"
+                [lazy]="false"
+                [globalFilterFields]="['withdrawalNo']"
+                [rowHover]="true"
+                [showCurrentPageReport]="false">
+                <ng-template pTemplate="caption">
+                    <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
+                        <h5 class="m-0">Withdrawals</h5>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-2 text-left">Withdrawal No</th>
+                        <th class="col-2 text-center">Type</th>
+                        <th class="col-2 text-left">Military No</th>
+                        <th class="col-4 text-left">Name</th>
+                        <th class="col-2 text-center">Status</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData>
+                    <tr>
+                        <td class="text-left">
+                            <lcms-clipboard-copy [textToCopy]="rowData?.withdrawalNo"></lcms-clipboard-copy>
+                        </td>
+                        <td class="text-center">
                                     <span [class]="'withdrawal-badge type-' + rowData?.withdrawalType.toLowerCase()">
                                         {{ rowData?.withdrawalType}}
                                     </span>
-                                </td>
-                                <td class="text-left">
-                                    <lcms-clipboard-copy [textToCopy]="rowData?.account?.militaryNo"></lcms-clipboard-copy>
-                                </td>
-                                <td class="text-left">
-                                    {{ rowData?.account?.contributor?.name }}
-                                </td>
-                                <td class="text-center">
+                        </td>
+                        <td class="text-left">
+                            <lcms-clipboard-copy [textToCopy]="rowData?.account?.militaryNo"></lcms-clipboard-copy>
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.account?.contributor?.name }}
+                        </td>
+                        <td class="text-center">
                                     <span [class]="'withdrawal-tracker-badge status-' + rowData?.trackerStatus.toLowerCase()">
                                         {{ rowData?.trackerStatus}}
                                     </span>
-                                </td>
-                            </tr>
-                        </ng-template>
-                        <ng-template pTemplate="emptymessage">
-                            <div class="p-d-flex p-ai-center p-jc-between">
-                                No data.
-                            </div>
-                        </ng-template>
-                    </p-table>
-                </div>
-            </ng-container>
-
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
         </div>
-    </div>
+    </ng-container>
+
 </div>
 
 <p-toast></p-toast>
