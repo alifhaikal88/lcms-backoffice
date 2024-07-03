@@ -12,8 +12,8 @@
     </div>
     <div class = "grid mt-3">
         <div class = "col-12 flex flex-column p-3 text-center">
-            <span class = "text-color font-semibold">RM: {{ metric.memberCount | number:'1.1-2' }}</span>
-            <span class = "text-color text-2xl font-semibold">Count: {{ metric.memberContribution | number:'1.1-2' }}</span>
+            <span class = "text-color font-semibold">{{ metric.memberCount | number:'1.0' }} Members</span>
+            <span class = "text-color text-2xl font-semibold">RM {{ metric.memberContribution | number:'1.1-2' }}</span>
         </div>
     </div>
 </div>
