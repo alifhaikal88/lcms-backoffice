@@ -1,8 +1,8 @@
-<div class="mt-1 mb-3 grid flex align-content-center justify-content-center">
+<div class="mt-1 mb-3 col-11 w-full flex-column justify-content-center align-items-center align-content-center">
     <div class="col-12 p-0 m-0">
-        <p-toolbar styleClass="mb-3">
+        <p-toolbar styleClass="mb-4">
             <ng-template pTemplate="left">
-                <h5 class="m-0 pt-2 pb-2">Start Withdrawal Task</h5>
+                <h5 class="m-0 pt-3 pb-3">Start Withdrawal Task</h5>
             </ng-template>
         </p-toolbar>
     </div>
@@ -20,43 +20,6 @@
             </div>
         </div>
         <div class="p-6 col-6 p-fluid">
-            <div class="mb-6">
-                <div class="field grid col-12">
-                    <div class="col-12 mb-2"><strong>ENTER MILITARY NO</strong></div>
-                    <div class="col-12 line-height-4">Input the military number provided by the applicant for the education
-                        withdrawal
-                        request.
-                    </div>
-                </div>
-
-                <div class="field grid col-12">
-                    <div class="col-12 mb-2"><strong>SELECT SOURCE</strong></div>
-                    <div class="col-12 line-height-4">Choose the source of the applicants request, either Walk-in or Mail from the
-                        dropdown list.
-                    </div>
-                </div>
-
-                <div class="field grid col-12">
-                    <div class="col-12 mb-2"><strong>SELECT VERIFICATION DATE</strong></div>
-                    <div class="col-12 line-height-4">Select the date of which the applicants has been verified for
-                        his/her pilgrimage by Tabung Haji Malaysia.
-                    </div>
-                </div>
-
-                <div class="field grid col-12">
-                    <div class="col-12 mb-2"><strong>SELECT DEPARTURE DATE</strong></div>
-                    <div class="col-12 line-height-4">Select the applicants departure date of his/her pilgrimage.
-                    </div>
-                </div>
-
-                <div class="field grid col-12">
-                    <div class="col-12 mb-2"><strong>SELECT ARRIVAL DATE</strong></div>
-                    <div class="col-12 line-height-4">Select the returning date of the applicants flight back to
-                        Malaysia from his/her pilgrimage.
-                    </div>
-                </div>
-            </div>
-
             <div class="mb-6">
                 <form [formGroup]="editorForm">
                     <div class="field grid col-12">

@@ -54,6 +54,7 @@ export class VoluntaryWithdrawalSidebar implements OnInit, AfterViewInit, OnDest
         });
         if (this.items.length > 0) {
             this.url = this.items[1].routerLink as string;
+            this.router.navigate([this.url]);
         }
     }
 

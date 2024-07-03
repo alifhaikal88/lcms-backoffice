@@ -49,7 +49,8 @@ export class HajjWithdrawalSidebar implements OnInit, AfterViewInit, OnDestroy {
             this.url = params.url;
         });
         if (this.items.length > 0) {
-            this.url = this.items[1].routerLink as string;
+            this.url = this.items[1].routerLink as string; // Change index to 1 for "Open"
+            this.router.navigate([this.url]); // Navigate to "Open" tab initially
         }
     }
 
