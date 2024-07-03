@@ -2,7 +2,7 @@
     <div class="flex justify-content-between align-items-center">
         <div class="flex-row justify-content-between">
             <h3 class="mb-1 task-title-header">Hajj Withdrawal</h3>
-            <h6> {{ hajjWithdrawalTask?.referenceNo }} </h6>
+            <h6><lcms-clipboard-copy [textToCopy]="hajjWithdrawalTask?.referenceNo"></lcms-clipboard-copy></h6>
         </div>
         <div class="flex align-items-center">
             <lcms-flow-state-badge
