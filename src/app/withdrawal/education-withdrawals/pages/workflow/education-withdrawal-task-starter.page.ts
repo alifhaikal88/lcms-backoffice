@@ -7,6 +7,7 @@ import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {
     startEducationWithdrawalTaskAction
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
+import {DATE_FORMAT} from "@app/app.constants";
 
 @Component({
     selector: 'lcms-education-withdrawal-task-starter-page',
@@ -39,4 +40,6 @@ export class EducationWithdrawalTaskStarterPage implements OnInit {
         this.store.dispatch(startEducationWithdrawalTaskAction(value));
 
     }
+
+    protected readonly DATE_FORMAT = DATE_FORMAT;
 }
