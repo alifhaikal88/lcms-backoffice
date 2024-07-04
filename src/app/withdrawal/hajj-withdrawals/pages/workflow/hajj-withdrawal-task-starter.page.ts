@@ -6,6 +6,7 @@ import {HajjWithdrawalTaskStarter} from "@app/shared/models/hajj-withdrawal-task
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {startHajjWithdrawalTaskAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 import {WithdrawalSource} from "@app/shared/models/withdrawal-source.enum";
+import {DATE_FORMAT} from "@app/app.constants";
 
 @Component({
     selector: 'lcms-hajj-withdrawal-task-starter-page',
@@ -38,4 +39,6 @@ export class HajjWithdrawalTaskStarterPage implements OnInit {
         this.store.dispatch(startHajjWithdrawalTaskAction(value));
 
     }
+
+    protected readonly DATE_FORMAT = DATE_FORMAT;
 }
