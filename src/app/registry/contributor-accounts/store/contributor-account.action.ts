@@ -9,15 +9,14 @@ import {
     ContributorAccountYearlyClosingBalance
 } from "@app/shared/models/contributor-account-yearly-closing-balance.model";
 import {ContributorAccountStatus} from "@app/shared/models/contributor-account-status.enum";
+import {Withdrawal} from "@app/shared/models/withdrawal.model";
 
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Find Paged Contributor Accounts';
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Find Paged Contributor Accounts Success';
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS_ERROR = '[ContributorAccount] Find Paged Contributor Accounts Error';
-
 export const FIND_PAGED_PREDORMANT_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Find Paged Predormant Contributor Accounts';
 export const FIND_PAGED_PREDORMANT_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Find Paged Predormant Contributor Accounts Success';
 export const FIND_PAGED_PREDORMANT_CONTRIBUTOR_ACCOUNTS_ERROR = '[ContributorAccount] Find Paged Predormant  Contributor Accounts Error';
-
 export const FIND_PAGED_DORMANT_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Find DPaged ormant Contributor Accounts';
 export const FIND_PAGED_DORMANT_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Find Paged Dormant Contributor Accounts Success';
 export const FIND_PAGED_DORMANT_CONTRIBUTOR_ACCOUNTS_ERROR = '[ContributorAccount] Find Paged Dormant Contributor Accounts Error';
@@ -29,6 +28,12 @@ export const LOOKUP_CONTRIBUTOR_ACCOUNTS_ERROR = '[ContributorAccount] Lookup Co
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID = '[ContributorAccount] Find Contributor Account By Code';
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_SUCCESS = '[ContributorAccount] Find Contributor Account By Code Success';
 export const FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_ERROR = '[ContributorAccount] Find Contributor Account By Code Error';
+
+// related
+// withdrawals
+export const FIND_WITHDRAWALS = '[ContributorAccount] Find withdrawals';
+export const FIND_WITHDRAWALS_SUCCESS = '[ContributorAccount] Find withdrawals success';
+export const FIND_WITHDRAWALS_ERROR = '[ContributorAccount] Find withdrawals error';
 
 // current entries
 export const FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES = '[ContributorAccount] Find Current Contributor Account Entries';
@@ -111,6 +116,21 @@ export const findContributorAccountByUuidSuccessAction = createAction(
 
 export const findContributorAccountByUuidErrorAction = createAction(
     FIND_CONTRIBUTOR_ACCOUNT_BY_UUID_ERROR,
+    props<ApplicationError>());
+
+
+// related
+// withdrawal
+export const findWithdrawalsAction = createAction(
+    FIND_WITHDRAWALS,
+    props<ContributorAccount>());
+
+export const findWithdrawalsSuccessAction = createAction(
+    FIND_WITHDRAWALS_SUCCESS,
+    props<{ withdrawals: Withdrawal[] }>());
+
+export const findWithdrawalsErrorAction = createAction(
+    FIND_WITHDRAWALS_ERROR,
     props<ApplicationError>());
 
 

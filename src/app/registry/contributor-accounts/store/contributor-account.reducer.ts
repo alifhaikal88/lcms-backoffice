@@ -7,7 +7,7 @@ import {
     findCurrentContributorAccountEntriesSuccessAction,
     findPagedContributorAccountsSuccessAction,
     findPagedDormantContributorAccountsSuccessAction,
-    findPagedPredormantContributorAccountsSuccessAction,
+    findPagedPredormantContributorAccountsSuccessAction, findWithdrawalsSuccessAction,
     findYearlyContributorAccountEntriesSuccessAction,
     lookupContributorAccountsSuccessAction
 } from '@app/registry/contributor-accounts/store/contributor-account.action';
@@ -34,6 +34,9 @@ const reducer = createReducer(
     }),
     on(lookupContributorAccountsSuccessAction, (state, {choices}) => {
         return {...state, contributorAccountChoices: choices};
+    }),
+    on(findWithdrawalsSuccessAction, (state, {withdrawals}) => {
+        return {...state, withdrawals: withdrawals};
     }),
     on(findCurrentContributorAccountEntriesSuccessAction, (state, {entries}) => {
         return {...state, currentContributorAccountEntries: entries};

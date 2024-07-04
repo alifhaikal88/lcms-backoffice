@@ -26,6 +26,9 @@ import {
     findPagedPredormantContributorAccountsAction,
     findPagedPredormantContributorAccountsErrorAction,
     findPagedPredormantContributorAccountsSuccessAction,
+    findWithdrawalsAction,
+    findWithdrawalsErrorAction,
+    findWithdrawalsSuccessAction,
     findYearlyContributorAccountEntriesAction,
     findYearlyContributorAccountEntriesErrorAction,
     findYearlyContributorAccountEntriesSuccessAction,
@@ -97,6 +100,20 @@ export class ContributorAccountEffects {
                     map((result) => findContributorAccountByUuidSuccessAction(result)),
                     catchError(error => of(findContributorAccountByUuidErrorAction(error))))),
         ));
+
+
+    // withdrawals
+    findWithdrawals$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findWithdrawalsAction),
+            switchMap(account => this.registryService.findWithdrawals(account)
+                .pipe(
+                    map((withdrawals) => findWithdrawalsSuccessAction({withdrawals: withdrawals})),
+                    catchError(error => of(findWithdrawalsErrorAction(error)))
+                )
+            )
+        ));
+
 
     // current entries
     findCurrentContributorAccountEntries$ = createEffect(() =>

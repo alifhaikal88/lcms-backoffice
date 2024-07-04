@@ -48,6 +48,7 @@ import {ContributorStatus} from "@app/shared/models/contributor-status.enum";
 import {ContributorServiceState} from "@app/registry/contributor-services/store/contributor-service.state";
 import {ContributorServiceStatus} from "@app/shared/models/contributor-service-status.enum";
 import {ContributorAccountStatus} from "@app/shared/models/contributor-account-status.enum";
+import {Withdrawal} from "@app/shared/models/withdrawal.model";
 
 @Injectable()
 export class RegistryService {
@@ -388,6 +389,11 @@ export class RegistryService {
     findContributorAccountByUuid(uuid: string): Observable<ContributorAccount> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${uuid}`);
         return this.http.get<ContributorAccount>(url);
+    }
+
+    findWithdrawals(account: ContributorAccount): Observable<Withdrawal[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/withdrawals`);
+        return this.http.get<Withdrawal[]>(url);
     }
 
     findCurrentContributorAccountEntries(account: ContributorAccount): Observable<ContributorAccountEntry[]> {
