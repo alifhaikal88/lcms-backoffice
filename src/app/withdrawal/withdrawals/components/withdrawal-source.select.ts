@@ -27,13 +27,25 @@ export class WithdrawalSourceSelect implements ControlValueAccessor, OnInit, OnD
     }
 
     ngOnInit(): void {
+        const allowedValues = ['MAIL', 'WALK_IN'];
         for (let val in WithdrawalSource) {
-            this.options.push({
-                value: val,
-                label: this.pipe.transform(WithdrawalSource[val.toString() as keyof typeof WithdrawalSource])
-            })
+            if (allowedValues.includes(val)) {
+                this.options.push({
+                    value: val,
+                    label: this.pipe.transform(WithdrawalSource[val as keyof typeof WithdrawalSource])
+                });
+            }
         }
     }
+
+    // ngOnInit(): void {
+    //     for (let val in WithdrawalSource) {
+    //         this.options.push({
+    //             value: val,
+    //             label: this.pipe.transform(WithdrawalSource[val.toString() as keyof typeof WithdrawalSource])
+    //         })
+    //     }
+    // }
 
     private onChange(val) {
 
