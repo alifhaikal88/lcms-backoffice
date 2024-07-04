@@ -45,18 +45,6 @@
             </p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-500">Start Date</label>
-            <p>{{ contributorAccount?.startDate }}</p>
-        </div>
-        <div class="field col-4">
-            <label class="text-gray-500">Dormant Date</label>
-            <p>{{ contributorAccount?.dormantDate }}</p>
-        </div>
-        <div class="field col-4">
-            <label class="text-gray-500">End Date</label>
-            <p>{{ contributorAccount?.endDate }}</p>
-        </div>
-        <div class="field col-4">
             <label class="text-gray-500">Name</label>
             <p>{{ contributorAccount?.contributor?.name }}</p>
         </div>
@@ -67,6 +55,20 @@
                     [textToCopy]="contributorAccount?.contributor?.nricNo"></lcms-clipboard-copy>
             </p>
         </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Start Date</label>
+            <p>{{ contributorAccount?.startDate }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">End Date</label>
+            <p>{{ contributorAccount?.endDate }}</p>
+        </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Dormant Date</label>
+            <p>{{ contributorAccount?.dormantDate }}</p>
+        </div>
+
+
 <!--        <div class="field col-4">-->
 <!--            <label class="text-gray-500">Force</label>-->
 <!--            <p>{{ contributorAccount?.service?.militaryForce }}</p>-->
