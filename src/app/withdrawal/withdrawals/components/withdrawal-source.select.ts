@@ -38,15 +38,6 @@ export class WithdrawalSourceSelect implements ControlValueAccessor, OnInit, OnD
         }
     }
 
-    // ngOnInit(): void {
-    //     for (let val in WithdrawalSource) {
-    //         this.options.push({
-    //             value: val,
-    //             label: this.pipe.transform(WithdrawalSource[val.toString() as keyof typeof WithdrawalSource])
-    //         })
-    //     }
-    // }
-
     private onChange(val) {
 
     }
