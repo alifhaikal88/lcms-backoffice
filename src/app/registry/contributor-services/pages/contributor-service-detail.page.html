@@ -6,9 +6,15 @@
         </div>
         <div class="flex align-items-center">
             <p-chip label="{{contributorService?.serviceStatus}}"
-                    styleClass="status-chip-approved mr-2"></p-chip>
-            <p-chip label="{{contributorService?.militaryForce}}" styleClass="status-chip-approved mr-2"></p-chip>
-            <p-chip label="{{contributorService?.militaryService}}" styleClass="status-chip-approved mr-2"></p-chip>
+                    [styleClass]="'contributor-service-badge status-'+ contributorService?.serviceStatus.toLowerCase() + ' mr-2'">
+            </p-chip>
+            <p-chip label="{{contributorService?.militaryForce}}"
+                    [styleClass]="'contributor-service-badge military-force-' + contributorService?.militaryForce.toLowerCase() + ' mr-2'">
+            </p-chip>
+            <p-chip label="{{contributorService?.militaryService}}"
+                    [styleClass]="'contributor-service-badge military-service-' + contributorService?.militaryService.toLowerCase() + ' mr-2'">
+
+            </p-chip>
             <p-button
                 icon="pi pi-print"
                 styleClass="p-button-rounded p-button-text p-button-md mr-2"
@@ -65,14 +71,7 @@
         </div>
         <div class="field col-4">
             <label class="text-gray-500">Rank</label>
-            <p>{{ contributorService?.rankCode?.code }} - {{ contributorService?.rankCode?.description }}</p>
-        </div>
-        <div class="field col-4">
-            <label class="text-gray-500">Officer</label>
-            <p>
-                <i *ngIf="contributorService?.rankCode.officer" class="pi pi-check"></i>
-                <i *ngIf="!contributorService?.rankCode.officer" class="pi pi-times"></i>
-            </p>
+            <p>{{ contributorService?.rankCode?.code }} - {{ contributorService?.rankCode?.description }} - {{ contributorService?.rankCode.officer ? 'Officer' : 'LLP' }}</p>
         </div>
     </div>
     <div class="p-card-footer flex justify-content-end flex-wrap">
@@ -104,7 +103,7 @@
                                     [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
                         </td>
                         <td class="text-left">
-                            {{ rowData?.accountNo }}
+                            <lcms-clipboard-copy [textToCopy]="rowData?.accountNo"></lcms-clipboard-copy>
                         </td>
                         <td class="text-center">
                                 <span [class]="'contributor-account-badge type-' + rowData?.accountType.toLowerCase()">
