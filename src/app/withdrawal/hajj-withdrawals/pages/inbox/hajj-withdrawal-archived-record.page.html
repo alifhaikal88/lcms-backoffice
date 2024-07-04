@@ -51,7 +51,7 @@
             <ng-template let-rowData pTemplate="body">
                 <tr>
                     <td class="text-left">
-                        {{ rowData?.referenceNo }}
+                        <lcms-clipboard-copy [textToCopy]="rowData?.referenceNo"></lcms-clipboard-copy>
                     </td>
                     <td class="text-left">
                         {{ rowData?.militaryNo }}
