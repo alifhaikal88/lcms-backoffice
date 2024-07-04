@@ -71,14 +71,7 @@
         </div>
         <div class="field col-4">
             <label class="text-gray-500">Rank</label>
-            <p>{{ contributorService?.rankCode?.code }} - {{ contributorService?.rankCode?.description }}</p>
-        </div>
-        <div class="field col-4">
-            <label class="text-gray-500">Officer</label>
-            <p>
-                <i *ngIf="contributorService?.rankCode.officer" class="pi pi-check"></i>
-                <i *ngIf="!contributorService?.rankCode.officer" class="pi pi-times"></i>
-            </p>
+            <p>{{ contributorService?.rankCode?.code }} - {{ contributorService?.rankCode?.description }} - {{ contributorService?.rankCode.officer ? 'Officer' : 'LLP' }}</p>
         </div>
     </div>
     <div class="p-card-footer flex justify-content-end flex-wrap">
