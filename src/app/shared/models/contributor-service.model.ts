@@ -15,8 +15,11 @@ export interface ContributorService extends MetaObject {
     startDate: Date | null;
     commissionedDate: Date | null;
     endDate: Date | null;
+    //Todo: Add to additional Info
     affinLoan: boolean;
     governmentDebt: boolean;
+    verifiedDays: number;
+    unverifiedDays: number;
     rankCode: RankCode;
     serviceStatus: ContributorServiceStatus;
     contributor: Contributor | null;
@@ -43,7 +46,9 @@ export const initContributorService: ContributorService = {
     militaryNo: "",
     militaryService: undefined,
     startDate: undefined,
-    uuid: ""
+    uuid: "",
+    verifiedDays: 0,
+    unverifiedDays: 0
 };
 
 export const initContributorServiceResult: ContributorServiceResult = {
