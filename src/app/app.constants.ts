@@ -9,6 +9,7 @@ export const LIMIT = 10;
 export const LIMIT_12 = 12;
 export const LIMIT_50 = 50;
 export const TODAY = new Date();
+export const DATE_FORMAT = 'dd-mm-yy';
 
 export const REFRESH_RATE = 60000;
 
