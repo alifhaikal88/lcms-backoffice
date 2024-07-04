@@ -103,7 +103,7 @@
                                     [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
                         </td>
                         <td class="text-left">
-                            {{ rowData?.accountNo }}
+                            <lcms-clipboard-copy [textToCopy]="rowData?.accountNo"></lcms-clipboard-copy>
                         </td>
                         <td class="text-center">
                                 <span [class]="'contributor-account-badge type-' + rowData?.accountType.toLowerCase()">
