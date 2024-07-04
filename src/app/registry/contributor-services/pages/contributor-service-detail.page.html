@@ -6,9 +6,15 @@
         </div>
         <div class="flex align-items-center">
             <p-chip label="{{contributorService?.serviceStatus}}"
-                    styleClass="status-chip-approved mr-2"></p-chip>
-            <p-chip label="{{contributorService?.militaryForce}}" styleClass="status-chip-approved mr-2"></p-chip>
-            <p-chip label="{{contributorService?.militaryService}}" styleClass="status-chip-approved mr-2"></p-chip>
+                    [styleClass]="'contributor-service-badge status-'+ contributorService?.serviceStatus.toLowerCase() + ' mr-2'">
+            </p-chip>
+            <p-chip label="{{contributorService?.militaryForce}}"
+                    [styleClass]="'contributor-service-badge military-force-' + contributorService?.militaryForce.toLowerCase() + ' mr-2'">
+            </p-chip>
+            <p-chip label="{{contributorService?.militaryService}}"
+                    [styleClass]="'contributor-service-badge military-service-' + contributorService?.militaryService.toLowerCase() + ' mr-2'">
+
+            </p-chip>
             <p-button
                 icon="pi pi-print"
                 styleClass="p-button-rounded p-button-text p-button-md mr-2"
