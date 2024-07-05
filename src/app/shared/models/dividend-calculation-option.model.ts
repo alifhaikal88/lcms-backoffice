@@ -2,10 +2,14 @@ import {MetaObject} from '@app/shared/models/meta-object.model';
 
 export interface DividendCalculationOption extends MetaObject {
     dividendRate: number;
+    dividendFactor: number;
     totalDividendAmount: number;
     bonusRate: number;
+    bonusFactor: number;
     totalBonusAmount: number;
     simulatedDate: Date;
+    credited: boolean;
+    preesnted: boolean;
     selected: boolean;
 }
 
@@ -16,6 +20,7 @@ export interface DividendCalculationOptionResult {
 }
 
 export const initDividendCalculationOption: DividendCalculationOption = {
+    bonusFactor: 0, credited: false, dividendFactor: 0, preesnted: false,
     bonusRate: 0, totalBonusAmount: 0,
     selected: false,
     simulatedDate: undefined,

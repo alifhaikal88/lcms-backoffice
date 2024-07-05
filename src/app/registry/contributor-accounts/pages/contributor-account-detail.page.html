@@ -135,14 +135,18 @@
                         <tr>
                             <th class="col-2 text-left">Ref No</th>
                             <th class="col-2 text-center">Type</th>
+                            <th class="col-2 text-center">Date Requested</th>
                             <th class="col-2 text-center">Status</th>
+                            <th class="col-2 text-right">Amount</th>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="body" let-data>
                         <tr>
-                            <td>{{ data.referenceNo }}</td>
-                            <td>{{ data.withdrawalType }}</td>
-                            <td>{{ data.withdrawalStatus }}</td>
+                            <td class="text-left" >{{ data.referenceNo }}</td>
+                            <td class="text-center">{{ data.withdrawalType }}</td>
+                            <td class="text-center">{{ data.requestedDate | date:'yyyy-mm-dd' }}</td>
+                            <td class="text-center">{{ data.withdrawalStatus }}</td>
+                            <td class="text-right">{{ data.approvedAmount | number:'1.1-2' }}</td>
                         </tr>
                     </ng-template>
                 </p-table>
