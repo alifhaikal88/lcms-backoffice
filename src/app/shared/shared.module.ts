@@ -137,6 +137,7 @@ import {ContributorServiceStatusPipe} from "@app/shared/pipes/contributor-servic
 import {PartnerStatusPipe} from "@app/shared/pipes/partner-status.pipe";
 import {DynamicHostDirective} from "@app/shared/directives/dynamic-host.directive";
 import {RelationPipe} from "@app/shared/pipes/relation.pipe";
+import {TruncatePipe} from "@app/shared/pipes/truncate.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -242,6 +243,7 @@ const CUSTOM_PIPES: Pipe[] = [
     FlowStateBadgePipe,
     FlowStateToActionPipe,
     UuidTruncatePipe,
+    TruncatePipe,
     GenderPipe,
     ReligionPipe,
     RacePipe,
