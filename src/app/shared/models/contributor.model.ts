@@ -12,6 +12,7 @@ export interface Contributor extends MetaObject {
     name: string;
     militaryNo: string;
     nricNo: string;
+    icNo: string;
     officialPhone: string;
     officialMobile: string;
     officialEmail: string;
@@ -44,6 +45,7 @@ export interface ContributorResult {
 export const initContributors: Contributor[] = [];
 
 export const initContributor: Contributor = {
+    icNo: "",
     currentAccount: undefined, currentService: undefined,
     registeredDate: undefined,
     birthDate: undefined,
