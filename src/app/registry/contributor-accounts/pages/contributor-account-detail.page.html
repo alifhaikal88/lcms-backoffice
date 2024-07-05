@@ -35,55 +35,52 @@
         </div>
     </div>
 
-    <p-divider class="lcms-task-card-divider"></p-divider>
+    <p-divider><div class="my-3"></div></p-divider>
 
-    <div class="formgrid grid lcms-task-card-field">
-        <div class="field col-3">
+    <div class="formgrid grid">
+        <div class="field col-3 mb-6">
             <label class="text-gray-500">Military No</label>
-            <p>
-                <lcms-clipboard-copy [textToCopy]="contributorAccount?.militaryNo"></lcms-clipboard-copy>
+            <p class="text-base">
+                <lcms-infoslide-tooltip [label]="contributorAccount?.militaryNo" [data]="contributorAccount?.service"></lcms-infoslide-tooltip>
             </p>
         </div>
-        <div class="field col-3">
+        <div class="field col-3 mb-6">
             <label class="text-gray-500">Name</label>
-            <p>{{ contributorAccount?.contributor?.name }}</p>
+            <p class="text-base">{{ contributorAccount?.contributor?.name }}</p>
         </div>
-        <div class="field col-3">
+        <div class="field col-3 mb-6">
             <label class="text-gray-500">NRIC</label>
-            <p>
-                <lcms-clipboard-copy
-                    [textToCopy]="contributorAccount?.contributor?.nricNo"></lcms-clipboard-copy>
+            <p class="text-base">
+                <lcms-infoslide-tooltip [label]="contributorAccount?.contributor?.nricNo" [data]="contributorAccount?.contributor"></lcms-infoslide-tooltip>
             </p>
         </div>
-        <div class="field col-3">
+        <div class="field col-3 mb-6">
             <label class="text-gray-500">OLD IC</label>
-            <p>
+            <p class="text-base">
                 <lcms-clipboard-copy
                     [textToCopy]="contributorAccount?.contributor?.nricNo"></lcms-clipboard-copy>
             </p>
         </div>
-        <div class="field col-3">
+        <div class="field col-3 mb-6">
             <label class="text-gray-500">Start Date</label>
-            <p>{{ contributorAccount?.startDate }}</p>
+            <p class="text-base">{{ contributorAccount?.startDate }}</p>
         </div>
-        <div class="field col-3">
+        <div class="field col-3 mb-6">
             <label class="text-gray-500">End Date</label>
-            <p>{{ contributorAccount?.endDate }}</p>
+            <p class="text-base">{{ contributorAccount?.endDate }}</p>
         </div>
-        <div class="field col-3">
+        <div class="field col-3 mb-6">
             <label class="text-gray-500">Dormant Date</label>
-            <p>{{ contributorAccount?.dormantDate }}</p>
+            <p class="text-base">{{ contributorAccount?.dormantDate }}</p>
         </div>
-        <div class="field col-3">
+        <div class="field col-3 mb-6">
             <label class="text-gray-500">Current Opening Balance</label>
-            <p>{{ contributorAccount?.currentOpeningBalance | number:'1.2-2' }}</p>
+            <p class="text-base">{{ contributorAccount?.currentOpeningBalance | number:'1.2-2' }}</p>
         </div>
         <div class="field col-3">
             <label class="text-gray-500">Current Balance</label>
-            <p>{{ contributorAccount?.currentBalance | number:'1.2-2' }}</p>
+            <p class="text-base">{{ contributorAccount?.currentBalance | number:'1.2-2' }}</p>
         </div>
-    </div>
-    <div class="p-card-footer flex justify-content-end flex-wrap">
     </div>
 </div>
 
@@ -111,22 +108,23 @@
                 <p-table [value]="preEligibilities">
                     <ng-template pTemplate="header">
                         <tr>
+                            <th class="col-1 text-center">Eligibility</th>
                             <th>Type</th>
-                            <th class="col-2 text-center">Eligibility</th>
+                            <th class="col-6 text-left">Reason</th>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="body" let-preEligibility>
                         <tr>
-                            <td>{{ preEligibility.type }}</td>
                             <td class="text-center">
                                 <i *ngIf="preEligibility.isEligible" class="pi pi-check text-success"></i>
                                 <i *ngIf="!preEligibility.isEligible" class="pi pi-times text-danger"></i>
                             </td>
+                            <td>{{ preEligibility.type }}</td>
                         </tr>
                     </ng-template>
                 </p-table>
             </p-tabPanel>
-            <p-tabPanel header="Past Withdrawals">
+            <p-tabPanel header="Withdrawals">
                 <p-table [value]="(withdrawals$|async)">
                     <ng-template pTemplate="header">
                         <tr>
