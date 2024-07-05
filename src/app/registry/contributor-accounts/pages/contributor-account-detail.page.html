@@ -38,50 +38,47 @@
     <p-divider class="lcms-task-card-divider"></p-divider>
 
     <div class="formgrid grid lcms-task-card-field">
-        <div class="field col-4">
+        <div class="field col-3">
             <label class="text-gray-500">Military No</label>
             <p>
                 <lcms-clipboard-copy [textToCopy]="contributorAccount?.militaryNo"></lcms-clipboard-copy>
             </p>
         </div>
-        <div class="field col-4">
+        <div class="field col-3">
             <label class="text-gray-500">Name</label>
             <p>{{ contributorAccount?.contributor?.name }}</p>
         </div>
-        <div class="field col-4">
+        <div class="field col-3">
             <label class="text-gray-500">NRIC</label>
             <p>
                 <lcms-clipboard-copy
                     [textToCopy]="contributorAccount?.contributor?.nricNo"></lcms-clipboard-copy>
             </p>
         </div>
-        <div class="field col-4">
+        <div class="field col-3">
+            <label class="text-gray-500">OLD IC</label>
+            <p>
+                <lcms-clipboard-copy
+                    [textToCopy]="contributorAccount?.contributor?.nricNo"></lcms-clipboard-copy>
+            </p>
+        </div>
+        <div class="field col-3">
             <label class="text-gray-500">Start Date</label>
             <p>{{ contributorAccount?.startDate }}</p>
         </div>
-        <div class="field col-4">
+        <div class="field col-3">
             <label class="text-gray-500">End Date</label>
             <p>{{ contributorAccount?.endDate }}</p>
         </div>
-        <div class="field col-4">
+        <div class="field col-3">
             <label class="text-gray-500">Dormant Date</label>
             <p>{{ contributorAccount?.dormantDate }}</p>
         </div>
-
-
-        <!--        <div class="field col-4">-->
-        <!--            <label class="text-gray-500">Force</label>-->
-        <!--            <p>{{ contributorAccount?.service?.militaryForce }}</p>-->
-        <!--        </div>-->
-        <!--        <div class="field col-4">-->
-        <!--            <label class="text-gray-500">Service</label>-->
-        <!--            <p>{{ contributorAccount?.service?.militaryService }}</p>-->
-        <!--        </div>-->
-        <div class="field col-4">
+        <div class="field col-3">
             <label class="text-gray-500">Current Opening Balance</label>
             <p>{{ contributorAccount?.currentOpeningBalance | number:'1.2-2' }}</p>
         </div>
-        <div class="field col-4">
+        <div class="field col-3">
             <label class="text-gray-500">Current Balance</label>
             <p>{{ contributorAccount?.currentBalance | number:'1.2-2' }}</p>
         </div>

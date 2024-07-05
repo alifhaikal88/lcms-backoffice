@@ -1,12 +1,12 @@
 <div class="lcms-gradient-background flex justify-content-center align-items-center h-screen">
     <div class="p-card lcms-login-card flex flex-column lg:flex-row justify-content-between align-items-center w-full max-w-6xl">
         <div class="flex flex-column justify-content-between h-full p-8 w-full lg:w-1/2" [formGroup]="loginForm">
-            <div>
-                <img [src]="'assets/layout/images/ltat_logo_small.png'" height="60px" width="auto" alt="LCMS" />
-                <div class="lcms-login-title">Welcome.</div>
+            <div class="mb-6">
+                <img [src]="'assets/layout/images/ltat_logo_small.png'" height="60px" width="auto" alt="LCMS"
+                     class="mb-3"/>
+                <div class="lcms-login-title">LTAT Contribution Management System.</div>
             </div>
             <div class="flex flex-column gap-4">
-                <div class="lcms-login-subheader">Login to your account.</div>
                 <input pInputText id="username" placeholder="Staff ID" formControlName="username" class="w-full lg:w-25rem h-3rem"/>
                 <p-password id="password" placeholder="Password" inputStyleClass="w-full lg:w-25rem h-3rem" formControlName="password"></p-password>
                 <div class="flex flex-column gap-2">
