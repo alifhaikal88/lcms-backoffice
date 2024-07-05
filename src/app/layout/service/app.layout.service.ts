@@ -1,5 +1,9 @@
 import {effect, Injectable, signal} from '@angular/core';
 import {Subject} from 'rxjs';
+import {MetaObject} from "@app/shared/models/meta-object.model";
+import {Contributor} from "@app/shared/models/contributor.model";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {ContributorService} from "@app/shared/models/contributor-service.model";
 
 export type MenuMode =
     | 'static'
@@ -27,6 +31,7 @@ interface LayoutState {
     overlayMenuActive: boolean;
     rightMenuVisible: boolean;
     infoSlideVisible: boolean;
+    infoSlideData: any;
     configSidebarVisible: boolean;
     staticMenuMobileActive: boolean;
     menuHoverActive: boolean;
@@ -54,6 +59,7 @@ export class LayoutService {
         overlayMenuActive: false,
         rightMenuVisible: false,
         infoSlideVisible: false,
+        infoSlideData: null,
         configSidebarVisible: false,
         staticMenuMobileActive: false,
         menuHoverActive: false,
@@ -102,8 +108,8 @@ export class LayoutService {
                 el == this._config.theme
                     ? (el = config.theme)
                     : el == `theme-${this._config.colorScheme}`
-                    ? (el = `theme-${config.colorScheme}`)
-                    : el
+                        ? (el = `theme-${config.colorScheme}`)
+                        : el
             )
             .join('/');
 
@@ -162,8 +168,9 @@ export class LayoutService {
         this.state.rightMenuVisible = true;
     }
 
-    showInfoSlide() {
+    showInfoSlide(data: any) {
         this.state.infoSlideVisible = true;
+        this.state.infoSlideData = data;
     }
 
     showConfigSidebar() {
@@ -199,7 +206,7 @@ export class LayoutService {
     }
 
     onConfigUpdate() {
-        this._config = { ...this.config() };
+        this._config = {...this.config()};
         this.configUpdate.next(this.config());
     }
 }

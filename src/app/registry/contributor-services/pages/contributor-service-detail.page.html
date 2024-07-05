@@ -53,8 +53,10 @@
         <div class="field col-4">
             <label class="text-gray-500">NRIC</label>
             <p>
-                <lcms-clipboard-copy
-                    [textToCopy]="contributorService?.contributor?.nricNo"></lcms-clipboard-copy>
+                <lcms-infoslide-tooltip [label]="contributorService?.contributor?.nricNo"
+                                        [data]="contributorService?.contributor"></lcms-infoslide-tooltip>
+<!--                <lcms-clipboard-copy-->
+<!--                    [textToCopy]="contributorService?.contributor?.nricNo"></lcms-clipboard-copy>-->
             </p>
         </div>
         <div class="field col-4">
@@ -71,7 +73,8 @@
         </div>
         <div class="field col-4">
             <label class="text-gray-500">Rank</label>
-            <p>{{ contributorService?.rankCode?.code }} - {{ contributorService?.rankCode?.description }} - {{ contributorService?.rankCode.officer ? 'Officer' : 'LLP' }}</p>
+            <p>{{ contributorService?.rankCode?.code }} - {{ contributorService?.rankCode?.description }}
+                - {{ contributorService?.rankCode.officer ? 'Officer' : 'LLP' }}</p>
         </div>
     </div>
     <div class="p-card-footer flex justify-content-end flex-wrap">

@@ -1,8 +1,24 @@
-<p-sidebar [(visible)]="visible" position="right" [transitionOptions]="'.3s cubic-bezier(0, 0, 0.2, 1)'" styleClass="w-full sm:w-18rem">
+<p-sidebar [(visible)]="visible" position="right" [transitionOptions]="'.3s cubic-bezier(0, 0, 0.2, 1)'"
+           styleClass="w-full sm:w-18rem">
     <div class="px-2">
         <h5>Information</h5>
     </div>
-    <hr />
-
-    <ng-template dynamicHost></ng-template>
+    <hr/>
+    <div *ngIf="infoType=='Contributor'">
+        <h5>Contributor</h5>
+        <p>Name: {{ contributor.name }}</p>
+        <p>NRIC: {{ contributor.nricNo }}</p>
+        <p>Status: {{ contributor.contributorStatus }}</p>
+    </div>
+    <div *ngIf="infoType=='ContributorService'">
+        <h5>Contributor Service</h5>
+        <p>Military No: {{ service.militaryNo }}</p>
+        <p>Rank: {{ service.rankCode?.code }} - {{ service.rankCode?.description }}</p>
+        <p>Status: {{ service.serviceStatus }}</p>
+    </div>
+    <div *ngIf="infoType=='ContributorAccount'">
+        <h5>Contributor Account</h5>
+        <p>Name: {{ account.accountNo }}</p>
+        <p>Status: {{ account.accountStatus }}</p>
+    </div>
 </p-sidebar>

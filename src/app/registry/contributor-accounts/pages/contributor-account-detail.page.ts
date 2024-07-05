@@ -83,12 +83,12 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
                 this.contributorAccount = account;
                 this.store.dispatch(findWithdrawalsAction(account));
                 this.store.dispatch(findCurrentContributorAccountEntriesAction(account));
-                this.store.dispatch(findYearlyContributorAccountEntriesAction({
-                    year: this.selectedYear,
-                    account: account
-                }));
-                this.store.dispatch(findContributorAccountMonthlyClosingBalancesAction(account));
-                this.store.dispatch(findContributorAccountYearlyClosingBalancesAction(account));
+                // this.store.dispatch(findYearlyContributorAccountEntriesAction({
+                //     year: this.selectedYear,
+                //     account: account
+                // }));
+                // this.store.dispatch(findContributorAccountMonthlyClosingBalancesAction(account));
+                // this.store.dispatch(findContributorAccountYearlyClosingBalancesAction(account));
 
                 this.preEligibilities = [
                     { type: 'Hajj Pre-Eligibility', isEligible: account.hajjWithdrawalPreeligibility },

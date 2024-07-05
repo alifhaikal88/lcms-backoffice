@@ -72,12 +72,7 @@ export class AppTopbarComponent implements OnInit, AfterViewInit, OnDestroy {
         this.layoutService.showRightMenu();
     }
 
-    onInfoSlideClick() {
-        this.layoutService.showInfoSlide();
-    }
-
     onConfigButtonClick() {
-        this.layoutService.showInfoSlide();
         this.layoutService.showConfigSidebar();
     }
 

@@ -11,7 +11,6 @@ import {AppSearchComponent} from './app.search.component';
 import {AppFooterComponent} from './app.footer.component';
 import {SharedModule} from "@app/shared/shared.module";
 import {AppInfoSlideComponent} from "@app/layout/app.infoslide.component";
-import {InfoslideTooltip} from "@app/layout/infoslide.tooltip";
 
 @NgModule({
     declarations: [
@@ -25,11 +24,9 @@ import {InfoslideTooltip} from "@app/layout/infoslide.tooltip";
         AppMenuitemComponent,
         AppSearchComponent,
         AppFooterComponent,
-        InfoslideTooltip,
     ],
     exports: [
         AppInfoSlideComponent,
-        InfoslideTooltip,
     ],
     imports: [
         SharedModule,

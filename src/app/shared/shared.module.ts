@@ -138,6 +138,7 @@ import {PartnerStatusPipe} from "@app/shared/pipes/partner-status.pipe";
 import {DynamicHostDirective} from "@app/shared/directives/dynamic-host.directive";
 import {RelationPipe} from "@app/shared/pipes/relation.pipe";
 import {TruncatePipe} from "@app/shared/pipes/truncate.pipe";
+import {InfoslideTooltip} from "@app/shared/components/infoslide.tooltip";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -288,6 +289,7 @@ const SHARED_COMPONENTS: any[] = [
     ClipboardCopyComponent,
     NavigateLinkComponent,
     LoaderComponent,
+    InfoslideTooltip,
 ];
 
 @NgModule({
