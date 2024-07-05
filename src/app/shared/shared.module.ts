@@ -130,13 +130,13 @@ import {PaymentCategoryPipe} from "@app/shared/pipes/payment-category,pipe";
 import {VoucherTypePipe} from "@app/shared/pipes/voucher-type.pipe";
 import {VoucherStatusPipe} from "@app/shared/pipes/voucher-status.pipe";
 import {PaymentMethodMultiselect} from "@app/shared/components/payment-method.multiselect";
-import {ContributorAccountRolloverCategory} from "@app/shared/models/contributor-account-rollover-category.enum";
 import {ContributorAccountRolloverCategoryPipe} from "@app/shared/pipes/contributor-account-rollover-category.pipe";
 import {FlowStateBadge} from "@app/shared/components/flow-state.badge";
 import {FlowStateToActionPipe} from "@app/shared/pipes/flow-state-to-action.pipe";
 import {ContributorServiceStatusPipe} from "@app/shared/pipes/contributor-service-status.pipe";
 import {PartnerStatusPipe} from "@app/shared/pipes/partner-status.pipe";
 import {DynamicHostDirective} from "@app/shared/directives/dynamic-host.directive";
+import {RelationPipe} from "@app/shared/pipes/relation.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -247,6 +247,7 @@ const CUSTOM_PIPES: Pipe[] = [
     RacePipe,
     MaritalPipe,
     NationalityPipe,
+    RelationPipe,
     PaymentMethodPipe,
     ContributorStatusPipe,
     MilitaryForcePipe,

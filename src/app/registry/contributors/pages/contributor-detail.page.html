@@ -35,7 +35,9 @@
     <div class="formgrid grid lcms-task-card-field">
         <div class="field col-4">
             <label class="text-gray-500">NRIC</label>
-            <p><lcms-clipboard-copy [textToCopy]="contributor?.nricNo"></lcms-clipboard-copy></p>
+            <p>
+                <lcms-clipboard-copy [textToCopy]="contributor?.nricNo"></lcms-clipboard-copy>
+            </p>
         </div>
         <div class="field col-4">
             <label class="text-gray-500">Name</label>
@@ -43,7 +45,9 @@
         </div>
         <div class="field col-4">
             <label class="text-gray-500">Current Military No</label>
-            <p><lcms-clipboard-copy [textToCopy]="contributor?.currentService?.militaryNo"></lcms-clipboard-copy></p>
+            <p>
+                <lcms-clipboard-copy [textToCopy]="contributor?.currentService?.militaryNo"></lcms-clipboard-copy>
+            </p>
         </div>
         <div class="field col-4">
             <label class="text-gray-500">BirthDate</label>
@@ -98,21 +102,26 @@
                                     [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
                         </td>
                         <td class="text-left">
-                            <p><lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy></p>
+                            <p>
+                                <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
+                            </p>
                         </td>
                         <td class="text-center">
-                                <span [class]="'contributor-service-badge military-force-' + rowData?.militaryForce.toLowerCase()">
-                                    {{ rowData?.militaryForce | militaryForcePipe}}
+                                <span
+                                    [class]="'contributor-service-badge military-force-' + rowData?.militaryForce.toLowerCase()">
+                                    {{ rowData?.militaryForce | militaryForcePipe }}
                                 </span>
                         </td>
                         <td class="text-center">
-                                <span [class]="'contributor-service-badge military-service-' + rowData?.militaryService.toLowerCase()">
-                                    {{ rowData?.militaryService | militaryServicePipe}}
+                                <span
+                                    [class]="'contributor-service-badge military-service-' + rowData?.militaryService.toLowerCase()">
+                                    {{ rowData?.militaryService | militaryServicePipe }}
                                 </span>
                         </td>
                         <td class="text-center">
-                                <span [class]="'contributor-service-badge status-' + rowData?.serviceStatus.toLowerCase()">
-                                    {{ rowData?.serviceStatus}}
+                                <span
+                                    [class]="'contributor-service-badge status-' + rowData?.serviceStatus.toLowerCase()">
+                                    {{ rowData?.serviceStatus }}
                                 </span>
                         </td>
                         <td class="text-center">
@@ -148,8 +157,6 @@
                             </div>
                         </td>
                     </tr>
-                </ng-template>
-                <ng-template pTemplate="summary">
                 </ng-template>
                 <ng-template pTemplate="emptymessage">
                     <div class="p-d-flex p-ai-center p-jc-between">
@@ -239,8 +246,6 @@
                         </td>
                     </tr>
                 </ng-template>
-                <ng-template pTemplate="summary">
-                </ng-template>
                 <ng-template pTemplate="emptymessage">
                     <div class="p-d-flex p-ai-center p-jc-between">
                         No data.
@@ -256,9 +261,10 @@
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="col-1 text-left">Period</th>
-                        <th class="col-2 text-center">Contribution Date</th>
-                        <th class="col-3 text-left">Contribution Code</th>
+                        <th class="col-1 text-center">Contribution Date</th>
+                        <th class="col-2 text-left">Ctbn Code</th>
                         <th class="col-2 text-right">Employee</th>
+                        <th class="col-2 text-left">Ctbn Code</th>
                         <th class="col-2 text-right">Employer</th>
                         <th class="col-2 text-center">Status</th>
                     </tr>
@@ -272,10 +278,15 @@
                             {{ rowData?.contributionDate }}
                         </td>
                         <td class="text-left">
-                            {{ rowData?.contributionCode?.code }} - {{ rowData?.contributionCode?.description }}
+                            {{ rowData?.employeeContributionCode?.code }}
+                            - {{ rowData?.employeeContributionCode?.description }}
                         </td>
                         <td class="text-right">
                             {{ rowData?.employeeAmount | number:'1.2-2' }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.employerContributionCode?.code }}
+                            - {{ rowData?.employerContributionCode?.description }}
                         </td>
                         <td class="text-right">
                             {{ rowData?.employerAmount | number:'1.2-2' }}
@@ -284,8 +295,6 @@
                             {{ rowData?.contributionStatus }}
                         </td>
                     </tr>
-                </ng-template>
-                <ng-template pTemplate="summary">
                 </ng-template>
                 <ng-template pTemplate="emptymessage">
                     <div class="p-d-flex p-ai-center p-jc-between">
@@ -370,7 +379,7 @@
                             {{ rowData?.phone }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.relation }}
+                            {{ rowData?.relation | relationPipe }}
                         </td>
                     </tr>
                 </ng-template>
