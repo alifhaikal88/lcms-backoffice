@@ -1,0 +1,12 @@
+.text-container {
+    margin-right: 5px;
+}
+
+.ghosting {
+    animation: ghostFadeOut 1s forwards;
+}
+
+@keyframes ghostFadeOut {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}

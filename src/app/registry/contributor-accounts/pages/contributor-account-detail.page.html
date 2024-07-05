@@ -41,7 +41,8 @@
         <div class="field col-3">
             <label class="text-gray-500">Military No</label>
             <p>
-                <lcms-clipboard-copy [textToCopy]="contributorAccount?.militaryNo"></lcms-clipboard-copy>
+                <lcms-infoslide-tooltip [label]="contributorAccount?.militaryNo" [data]="contributorAccount?.service"></lcms-infoslide-tooltip>
+<!--                <lcms-clipboard-copy [textToCopy]="contributorAccount?.militaryNo"></lcms-clipboard-copy>-->
             </p>
         </div>
         <div class="field col-3">
@@ -51,8 +52,7 @@
         <div class="field col-3">
             <label class="text-gray-500">NRIC</label>
             <p>
-                <lcms-clipboard-copy
-                    [textToCopy]="contributorAccount?.contributor?.nricNo"></lcms-clipboard-copy>
+                <lcms-infoslide-tooltip [label]="contributorAccount?.contributor?.nricNo" [data]="contributorAccount?.contributor"></lcms-infoslide-tooltip>
             </p>
         </div>
         <div class="field col-3">
