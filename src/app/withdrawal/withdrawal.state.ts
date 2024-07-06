@@ -37,8 +37,6 @@ import {EosWithdrawalState} from "@app/withdrawal/eos-withdrawals/store/eos-with
 import {eosWithdrawalReducer} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.reducer";
 import {DormantWithdrawalState} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.state";
 import {dormantWithdrawalReducer} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.reducer";
-import {EosCodeState} from "@app/withdrawal/eos-codes/store/eos-code.state";
-import {eosCodeReducer} from "@app/withdrawal/eos-codes/store/eos-code.reducer";
 import {EscalationCodeState} from "@app/withdrawal/escalation-codes/store/escalation-code.state";
 import {escalationCodeReducer} from "@app/withdrawal/escalation-codes/store/escalation-code.reducer";
 import {
@@ -55,8 +53,6 @@ import {fiftyWithdrawalReducer} from "@app/withdrawal/fifty-withdrawals/store/fi
 import {voluntaryWithdrawalReducer} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.reducer";
 import {deathWithdrawalReducer} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.reducer";
 import {disabilityWithdrawalReducer} from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.reducer";
-import {DischargeCodeState} from "@app/withdrawal/discharge-codes/store/discharge-code.state";
-import {dischargeCodeReducer} from "@app/withdrawal/discharge-codes/store/discharge-code.reducer";
 
 export const FEATURE_NAME = 'withdrawal';
 export const selectWithdrawalModuleState = createFeatureSelector<WithdrawalModuleState>(
@@ -64,10 +60,8 @@ export const selectWithdrawalModuleState = createFeatureSelector<WithdrawalModul
 );
 
 export interface WithdrawalModuleState {
-    eosCodeState: EosCodeState;
     escalationCodeState: EscalationCodeState;
     eligibilityCodeState: EligibilityCodeState;
-    dischargeCodeState: DischargeCodeState;
     universityCodeState: UniversityCodeState;
     withdrawalConfigurationState: WithdrawalConfigurationState;
     withdrawalEscalationConfigurationState: WithdrawalEscalationConfigurationState;
@@ -89,9 +83,7 @@ export interface WithdrawalModuleState {
 }
 
 export const reducers: ActionReducerMap<WithdrawalModuleState> = {
-    eosCodeState: eosCodeReducer,
     escalationCodeState: escalationCodeReducer,
-    dischargeCodeState: dischargeCodeReducer,
     eligibilityCodeState: eligibilityCodeReducer,
     universityCodeState: universityCodeReducer,
     withdrawalConfigurationState: withdrawalConfigurationReducer,

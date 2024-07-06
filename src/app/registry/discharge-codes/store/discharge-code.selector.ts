@@ -1,7 +1,7 @@
 import {createSelector} from '@ngrx/store';
-import {selectWithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
+import {selectRegistryModuleState} from "@app/registry/registry.state";
 
-export const selectDischargeCodeState = createSelector(selectWithdrawalModuleState, state => state.dischargeCodeState);
+export const selectDischargeCodeState = createSelector(selectRegistryModuleState, state => state.dischargeCodeState);
 export const selectDischargeCodeResult = createSelector(selectDischargeCodeState, state => state.dischargeCodeResult);
 export const selectDischargeCodeChoices = createSelector(selectDischargeCodeState, state => state.dischargeCodeChoices);
 export const selectDischargeCode = createSelector(selectDischargeCodeState, state => state.dischargeCode);

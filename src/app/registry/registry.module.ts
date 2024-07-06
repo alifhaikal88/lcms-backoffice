@@ -163,6 +163,13 @@ import {ContributorAccountStatusPipe} from "@app/shared/pipes/contributor-accoun
 import {ContributorServiceStatusPipe} from "@app/shared/pipes/contributor-service-status.pipe";
 import {ContributorAccountSlider} from "@app/registry/contributor-accounts/components/contributor-account.slider";
 import {LayoutModule} from "@angular/cdk/layout";
+import {DischargeCodeEffects} from "@app/registry/discharge-codes/store/discharge-code.effect";
+import {EosCodeEffects} from "@app/registry/eos-codes/store/eos-code.effect";
+import {DischargeCodeEditorDialog} from "@app/registry/discharge-codes/components/discharge-code-editor.dialog";
+import {DischargeCodeListPage} from "@app/registry/discharge-codes/pages/discharge-code-list.page";
+import {EosCodeAutocomplete} from "@app/registry/eos-codes/components/eos-code.autocomplete";
+import {EosCodeEditorDialog} from "@app/registry/eos-codes/components/eos-code-editor.dialog";
+import {EosCodeListPage} from "@app/registry/eos-codes/pages/eos-code-list.page";
 
 @NgModule({
     imports: [
@@ -176,6 +183,8 @@ import {LayoutModule} from "@angular/cdk/layout";
             UnitCodeEffects,
             RankCodeEffects,
             DormantCodeEffects,
+            DischargeCodeEffects,
+            EosCodeEffects,
             ContributionCodeEffects,
             ContributorEffects,
             ContributorServiceEffects,
@@ -185,6 +194,13 @@ import {LayoutModule} from "@angular/cdk/layout";
         ]),
     ],
     declarations: [
+        // discharge code
+        DischargeCodeEditorDialog,
+        DischargeCodeListPage,
+        // eos code
+        EosCodeAutocomplete,
+        EosCodeEditorDialog,
+        EosCodeListPage,
         // section
         SectionCodeAutocomplete,
         SectionCodeListPage,

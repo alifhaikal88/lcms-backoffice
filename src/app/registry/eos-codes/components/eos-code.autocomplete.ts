@@ -3,8 +3,8 @@ import {NG_VALUE_ACCESSOR} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {selectEosCodeChoices,} from '@app/withdrawal/eos-codes/store/eos-code.selector';
-import {lookupEosCodesAction} from '@app/withdrawal/eos-codes/store/eos-code.action';
+import {selectEosCodeChoices,} from '@app/registry/eos-codes/store/eos-code.selector';
+import {lookupEosCodesAction} from '@app/registry/eos-codes/store/eos-code.action';
 import {EosCode} from '@app/shared/models/eos-code.model';
 
 export const CONTROL_VALUE_ACCESSOR: any = {

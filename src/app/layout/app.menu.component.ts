@@ -357,7 +357,7 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                     {
                         label: 'EOS Codes',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/withdrawal/eos-codes']
+                        routerLink: ['/registry/eos-codes']
                     },
                     {
                         label: 'Escalation Codes',
@@ -372,7 +372,7 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                     {
                         label: 'Discharge Codes',
                         icon: 'pi pi-fw pi-list',
-                        routerLink: ['/withdrawal/discharge-codes']
+                        routerLink: ['/registry/discharge-codes']
                     },
                 ]
             },

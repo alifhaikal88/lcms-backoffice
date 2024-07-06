@@ -21,6 +21,10 @@ import {DormantCodeState} from "@app/registry/dormant-codes/store/dormant-code.s
 import {dormantCodeReducer} from "@app/registry/dormant-codes/store/dormant-code.reducer";
 import {ContributorServiceState} from "@app/registry/contributor-services/store/contributor-service.state";
 import {contributorServiceReducer} from "@app/registry/contributor-services/store/contributor-service.reducer";
+import {DischargeCodeState} from "@app/registry/discharge-codes/store/discharge-code.state";
+import {eosCodeReducer} from "@app/registry/eos-codes/store/eos-code.reducer";
+import {dischargeCodeReducer} from "@app/registry/discharge-codes/store/discharge-code.reducer";
+import {EosCodeState} from "@app/registry/eos-codes/store/eos-code.state";
 
 export const FEATURE_NAME = 'registry';
 export const selectRegistryModuleState = createFeatureSelector<RegistryModuleState>(
@@ -28,6 +32,8 @@ export const selectRegistryModuleState = createFeatureSelector<RegistryModuleSta
 );
 
 export interface RegistryModuleState {
+    eosCodeState: EosCodeState;
+    dischargeCodeState: DischargeCodeState;
     sectionCodeState: SectionCodeState;
     unitCodeState: UnitCodeState;
     rankCodeState: RankCodeState;
@@ -41,6 +47,8 @@ export interface RegistryModuleState {
 }
 
 export const reducers: ActionReducerMap<RegistryModuleState> = {
+    eosCodeState: eosCodeReducer,
+    dischargeCodeState: dischargeCodeReducer,
     sectionCodeState: sectionCodeReducer,
     unitCodeState: unitCodeReducer,
     rankCodeState: rankCodeReducer,

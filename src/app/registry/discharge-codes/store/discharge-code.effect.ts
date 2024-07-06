@@ -4,7 +4,7 @@ import {catchError, map, mergeMap, switchMap} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {toastErrorAction, toastSuccessAction} from '@app/shared/store/toast.action';
-import {WithdrawalService} from '@app/services/withdrawal.service';
+import {RegistryService} from '@app/services/registry.service';
 import {DischargeCode} from '@app/shared/models/discharge-code.model';
 import {Router} from "@angular/router";
 import {
@@ -26,7 +26,7 @@ import {
     updateDischargeCodeAction,
     updateDischargeCodeErrorAction,
     updateDischargeCodeSuccessAction
-} from "@app/withdrawal/discharge-codes/store/discharge-code.action";
+} from "@app/registry/discharge-codes/store/discharge-code.action";
 
 @Injectable()
 export class DischargeCodeEffects {
@@ -34,13 +34,13 @@ export class DischargeCodeEffects {
     constructor(private action$: Actions,
                 private store: Store<any>,
                 private router: Router,
-                private withdrawalService: WithdrawalService) {
+                private registryService: RegistryService) {
     }
 
     findPagedDischargeCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedDischargeCodesAction),
-            switchMap(action => this.withdrawalService.findPagedDischargeCodes(action.filter, action.page)
+            switchMap(action => this.registryService.findPagedDischargeCodes(action.filter, action.page)
                 .pipe(
                     map((result) => findPagedDischargeCodesSuccessAction(result)),
                     catchError(error => of(findPagedDischargeCodesErrorAction(error)))
@@ -51,7 +51,7 @@ export class DischargeCodeEffects {
     findDischargeCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findDischargeCodeByCodeAction),
-            switchMap(action => this.withdrawalService.findDischargeCodeById(action.id)
+            switchMap(action => this.registryService.findDischargeCodeById(action.id)
                 .pipe(
                     map((result) => findDischargeCodeByCodeSuccessAction(result)),
                     catchError(error => of(findDischargeCodeByCodeErrorAction(error))))),
@@ -60,7 +60,7 @@ export class DischargeCodeEffects {
     lookupDischargeCodes$ = createEffect(() =>
         this.action$.pipe(
             ofType(lookupDischargeCodesAction),
-            switchMap(action => this.withdrawalService.lookupDischargeCodes(action.filter)
+            switchMap(action => this.registryService.lookupDischargeCodes(action.filter)
                 .pipe(
                     map((choices) => lookupDischargeCodesSuccessAction({choices})),
                     catchError(error => of(lookupDischargeCodesErrorAction(error))))),
@@ -69,7 +69,7 @@ export class DischargeCodeEffects {
     saveDischargeCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(saveDischargeCodeAction),
-            switchMap((DischargeCode: DischargeCode) => this.withdrawalService.saveDischargeCode(DischargeCode)
+            switchMap((DischargeCode: DischargeCode) => this.registryService.saveDischargeCode(DischargeCode)
                 .pipe(
                     mergeMap((success) => [
                         saveDischargeCodeSuccessAction(success),
@@ -98,7 +98,7 @@ export class DischargeCodeEffects {
     updateDischargeCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(updateDischargeCodeAction),
-            switchMap((DischargeCode: DischargeCode) => this.withdrawalService.updateDischargeCode(DischargeCode)
+            switchMap((DischargeCode: DischargeCode) => this.registryService.updateDischargeCode(DischargeCode)
                 .pipe(
                     mergeMap((success) => [
                         updateDischargeCodeSuccessAction(success),
@@ -127,7 +127,7 @@ export class DischargeCodeEffects {
     removeDischargeCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(removeDischargeCodeAction),
-            switchMap((DischargeCode: DischargeCode) => this.withdrawalService.removeDischargeCode(DischargeCode)
+            switchMap((DischargeCode: DischargeCode) => this.registryService.removeDischargeCode(DischargeCode)
                 .pipe(
                     mergeMap((success) => [
                         removeDischargeCodeSuccessAction(success),

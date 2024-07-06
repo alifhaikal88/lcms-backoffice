@@ -9,8 +9,8 @@ import {
     removeEosCodeAction,
     saveEosCodeAction,
     updateEosCodeAction
-} from '@app/withdrawal/eos-codes/store/eos-code.action';
-import {selectEosCodeResult} from '@app/withdrawal/eos-codes/store/eos-code.selector';
+} from '@app/registry/eos-codes/store/eos-code.action';
+import {selectEosCodeResult} from '@app/registry/eos-codes/store/eos-code.selector';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 
@@ -107,6 +107,6 @@ export class EosCodeListPage implements OnInit {
     }
 
     view(eosCode: EosCode) {
-        this.router.navigate(['/withdrawal/eos-code', eosCode.code]);
+        this.router.navigate(['/registry/eos-code', eosCode.code]);
     }
 }

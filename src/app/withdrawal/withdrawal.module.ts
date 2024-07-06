@@ -347,9 +347,6 @@ import {
 import {
     DormantWithdrawalEditorDialog
 } from "@app/withdrawal/dormant-withdrawals/components/dormant-withdrawal-editor.dialog";
-import {EosCodeEditorDialog} from "@app/withdrawal/eos-codes/components/eos-code-editor.dialog";
-import {EosCodeListPage} from "@app/withdrawal/eos-codes/pages/eos-code-list.page";
-import {EosCodeEffects} from "@app/withdrawal/eos-codes/store/eos-code.effect";
 import {EscalationCodeEffects} from "@app/withdrawal/escalation-codes/store/escalation-code.effect";
 import {EscalationCodeEditorDialog} from "@app/withdrawal/escalation-codes/components/escalation-code-editor.dialog";
 import {EscalationCodeListPage} from "@app/withdrawal/escalation-codes/pages/escalation-code-list.page";
@@ -362,7 +359,6 @@ import {
 import {
     WithdrawalEscalationConfigurationEditorDialog
 } from "@app/withdrawal/withdrawal-escalation-configurations/components/withdrawal-escalation-configuration-editor.dialog";
-import {EosCodeAutocomplete} from "@app/withdrawal/eos-codes/components/eos-code.autocomplete";
 import {FiftyWithdrawalEffects} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.effect";
 import {DeathWithdrawalEffects} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.effect";
 import {VoluntaryWithdrawalEffects} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.effect";
@@ -510,9 +506,6 @@ import {
     DisabilityWithdrawalEditorDialog
 } from "@app/withdrawal/disability-withdrawals/components/disability-withdrawal-editor.dialog";
 import {HajjWithdrawalReportPage} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-report.page";
-import {DischargeCodeEditorDialog} from "@app/withdrawal/discharge-codes/components/discharge-code-editor.dialog";
-import {DischargeCodeListPage} from "@app/withdrawal/discharge-codes/pages/discharge-code-list.page";
-import {DischargeCodeEffects} from "@app/withdrawal/discharge-codes/store/discharge-code.effect";
 import {
     DeathWithdrawalBeneficiaryEditorDialog
 } from "@app/withdrawal/death-withdrawals/components/death-withdrawal-beneficiary-editor.dialog";
@@ -557,10 +550,8 @@ import {
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
             EligibilityCodeEffects,
-            EosCodeEffects,
             EscalationCodeEffects,
             UniversityCodeEffects,
-            DischargeCodeEffects,
             WithdrawalConfigurationEffects,
             WithdrawalChecklistEffects,
             WithdrawalEscalationConfigurationEffects,
@@ -598,13 +589,6 @@ import {
         // eligibility code
         EligibilityCodeEditorDialog,
         EligibilityCodeListPage,
-        // discharge code
-        DischargeCodeEditorDialog,
-        DischargeCodeListPage,
-        // eos code
-        EosCodeAutocomplete,
-        EosCodeEditorDialog,
-        EosCodeListPage,
         // escalation code
         EscalationCodeEditorDialog,
         EscalationCodeListPage,

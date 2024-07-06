@@ -4,7 +4,7 @@ import {catchError, map, mergeMap, switchMap} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {toastErrorAction, toastSuccessAction} from '@app/shared/store/toast.action';
-import {WithdrawalService} from '@app/services/withdrawal.service';
+import {RegistryService} from '@app/services/registry.service';
 import {
     findEosCodeByCodeAction,
     findEosCodeByCodeErrorAction,
@@ -24,7 +24,7 @@ import {
     updateEosCodeAction,
     updateEosCodeErrorAction,
     updateEosCodeSuccessAction
-} from '@app/withdrawal/eos-codes/store/eos-code.action';
+} from '@app/registry/eos-codes/store/eos-code.action';
 import {EosCode} from '@app/shared/models/eos-code.model';
 import {Router} from "@angular/router";
 
@@ -34,13 +34,13 @@ export class EosCodeEffects {
     constructor(private action$: Actions,
                 private store: Store<any>,
                 private router: Router,
-                private withdrawalService: WithdrawalService) {
+                private registryService: RegistryService) {
     }
 
     findPagedEosCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedEosCodesAction),
-            switchMap(action => this.withdrawalService.findPagedEosCodes(action.filter, action.page)
+            switchMap(action => this.registryService.findPagedEosCodes(action.filter, action.page)
                 .pipe(
                     map((result) => findPagedEosCodesSuccessAction(result)),
                     catchError(error => of(findPagedEosCodesErrorAction(error)))
@@ -51,7 +51,7 @@ export class EosCodeEffects {
     findEosCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findEosCodeByCodeAction),
-            switchMap(action => this.withdrawalService.findEosCodeById(action.id)
+            switchMap(action => this.registryService.findEosCodeById(action.id)
                 .pipe(
                     map((result) => findEosCodeByCodeSuccessAction(result)),
                     catchError(error => of(findEosCodeByCodeErrorAction(error))))),
@@ -60,7 +60,7 @@ export class EosCodeEffects {
     lookupEosCodes$ = createEffect(() =>
         this.action$.pipe(
             ofType(lookupEosCodesAction),
-            switchMap(action => this.withdrawalService.lookupEosCodes(action.filter)
+            switchMap(action => this.registryService.lookupEosCodes(action.filter)
                 .pipe(
                     map((choices) => lookupEosCodesSuccessAction({choices})),
                     catchError(error => of(lookupEosCodesErrorAction(error))))),
@@ -69,7 +69,7 @@ export class EosCodeEffects {
     saveEosCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(saveEosCodeAction),
-            switchMap((eosCode: EosCode) => this.withdrawalService.saveEosCode(eosCode)
+            switchMap((eosCode: EosCode) => this.registryService.saveEosCode(eosCode)
                 .pipe(
                     mergeMap((success) => [
                         saveEosCodeSuccessAction(success),
@@ -98,7 +98,7 @@ export class EosCodeEffects {
     updateEosCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(updateEosCodeAction),
-            switchMap((eosCode: EosCode) => this.withdrawalService.updateEosCode(eosCode)
+            switchMap((eosCode: EosCode) => this.registryService.updateEosCode(eosCode)
                 .pipe(
                     mergeMap((success) => [
                         updateEosCodeSuccessAction(success),
@@ -127,7 +127,7 @@ export class EosCodeEffects {
     removeEosCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(removeEosCodeAction),
-            switchMap((eosCode: EosCode) => this.withdrawalService.removeEosCode(eosCode)
+            switchMap((eosCode: EosCode) => this.registryService.removeEosCode(eosCode)
                 .pipe(
                     mergeMap((success) => [
                         removeEosCodeSuccessAction(success),

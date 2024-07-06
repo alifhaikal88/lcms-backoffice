@@ -59,9 +59,21 @@ import {
 import {DormantCodeListPage} from "@app/registry/dormant-codes/pages/dormant-code-list.page";
 import {ContributorServiceListPage} from "@app/registry/contributor-services/pages/contributor-service-list.page";
 import {ContributorServiceDetailPage} from "@app/registry/contributor-services/pages/contributor-service-detail.page";
+import {DischargeCodeListPage} from "@app/registry/discharge-codes/pages/discharge-code-list.page";
+import {EosCodeListPage} from "@app/registry/eos-codes/pages/eos-code-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
+            {
+                path: 'discharge-codes',
+                data: {breadcrumb: 'Discharge Code'},
+                component: DischargeCodeListPage,
+            },
+            {
+                path: 'eos-codes',
+                data: {breadcrumb: 'EOS Codes'},
+                component: EosCodeListPage,
+            },
             {
                 path: 'section-codes',
                 data: {breadcrumb: 'Section Code List'},

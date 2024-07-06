@@ -3,8 +3,8 @@ import {
     findDischargeCodeByCodeSuccessAction,
     findPagedDischargeCodesSuccessAction,
     lookupDischargeCodesSuccessAction
-} from '@app/withdrawal/discharge-codes/store/discharge-code.action';
-import {DischargeCodeState, initState} from '@app/withdrawal/discharge-codes/store/discharge-code.state';
+} from '@app/registry/discharge-codes/store/discharge-code.action';
+import {DischargeCodeState, initState} from '@app/registry/discharge-codes/store/discharge-code.state';
 
 
 const reducer = createReducer(

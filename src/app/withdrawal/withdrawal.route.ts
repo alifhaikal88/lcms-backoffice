@@ -167,7 +167,6 @@ import {
 import {
     DormantWithdrawalTaskDetailPage
 } from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-task-detail.page";
-import {EosCodeListPage} from "@app/withdrawal/eos-codes/pages/eos-code-list.page";
 import {EscalationCodeListPage} from "@app/withdrawal/escalation-codes/pages/escalation-code-list.page";
 import {
     WithdrawalEscalationConfigurationListPage
@@ -253,7 +252,6 @@ import {
     DisabilityWithdrawalTaskDetailPage
 } from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-task-detail.page";
 import {HajjWithdrawalReportPage} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-report.page";
-import {DischargeCodeListPage} from "@app/withdrawal/discharge-codes/pages/discharge-code-list.page";
 import {WithdrawalLandingPage} from "@app/withdrawal/withdrawals/pages/withdrawal-landing.page";
 
 @NgModule({
@@ -267,16 +265,6 @@ import {WithdrawalLandingPage} from "@app/withdrawal/withdrawals/pages/withdrawa
             path: 'eligibility-codes',
             data: {breadcrumb: 'Eligibility Codes'},
             component: EligibilityCodeListPage,
-        },
-        {
-            path: 'discharge-codes',
-            data: {breadcrumb: 'Discharge Code'},
-            component: DischargeCodeListPage,
-        },
-        {
-            path: 'eos-codes',
-            data: {breadcrumb: 'EOS Codes'},
-            component: EosCodeListPage,
         },
         {
             path: 'escalation-codes',

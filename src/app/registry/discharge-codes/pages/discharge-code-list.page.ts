@@ -10,9 +10,9 @@ import {
     removeDischargeCodeAction,
     saveDischargeCodeAction,
     updateDischargeCodeAction
-} from "@app/withdrawal/discharge-codes/store/discharge-code.action";
+} from "@app/registry/discharge-codes/store/discharge-code.action";
 import {DischargeCode, DischargeCodeResult} from "@app/shared/models/discharge-code.model";
-import {selectDischargeCodeResult} from "@app/withdrawal/discharge-codes/store/discharge-code.selector";
+import {selectDischargeCodeResult} from "@app/registry/discharge-codes/store/discharge-code.selector";
 
 @Component({
     selector: 'lcms-discharge-code-list-page',
@@ -107,6 +107,6 @@ export class DischargeCodeListPage implements OnInit {
     }
 
     view(dischargeCode: DischargeCode) {
-        this.router.navigate(['/withdrawal/discharge-code', dischargeCode.code]);
+        this.router.navigate(['/registry/discharge-code', dischargeCode.code]);
     }
 }
