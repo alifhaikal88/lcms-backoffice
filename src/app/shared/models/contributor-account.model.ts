@@ -12,6 +12,7 @@ export interface ContributorAccount extends MetaObject {
     militaryNo: string;
     accountType: ContributorAccountType;
     accountStatus: ContributorAccountStatus;
+    lastContributionDate: Date | null;
     startDate: Date | null;
     dormantDate: Date | null;
     endDate: Date | null;
@@ -44,6 +45,7 @@ export interface ContributorAccountResult {
 export const initContributorAccounts: ContributorAccount[] = [];
 
 export const initContributorAccount: ContributorAccount = {
+    lastContributionDate: undefined,
     currentT1Balance: 0, currentT2Balance: 0, currentTGBalance: 0,
     service: undefined,
     educationWithdrawalPreeligibility: false,

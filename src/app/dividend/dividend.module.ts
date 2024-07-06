@@ -88,7 +88,9 @@ import {
         DividendCalculationCheckPage,
         DividendCalculationRecordDetailPage,
     ],
-    exports: [],
+    exports: [
+        DividendCalculationInboxPage
+    ],
     providers: [
         DividendService
     ]

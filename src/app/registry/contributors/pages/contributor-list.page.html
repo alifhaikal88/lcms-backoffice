@@ -2,7 +2,8 @@
     <div class="col-12">
         <p-toolbar styleClass="mb-4">
                 <ng-template pTemplate="left">
-                    <h5 class="m-0">Contributors</h5>
+                    <h3 class="mb-1 task-title-header"></h3>
+                    <h5 class="m-0">{{ 'registry.contributor.list.title' | translate }}</h5>
                 </ng-template>
                 <ng-template pTemplate="right">
                     <form [formGroup]="searchForm">
@@ -35,15 +36,15 @@
                     [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="text-left col-1-5">NRIC</th>
-                            <th class="text-left col-1-5">Military No</th>
-                            <th class="text-left">Name</th>
-                            <th class="col-1-5 text-center">Rank</th>
-                            <th class="col-1-5 text-center">Service</th>
-                            <th class="col-1-5 text-center">Start Date</th>
-                            <th class="col-1-5 text-center">End Date</th>
-                            <th class="col-1 text-center">Status</th>
-                            <th class="col-1 text-center">Action</th>
+                            <th class="text-left col-1-5">{{ 'registry.contributor.list.columns.nricNo' | translate }}</th>
+                            <th class="text-left col-1-5">{{ 'registry.contributor.list.columns.militaryNo' | translate }}</th>
+                            <th class="text-left">{{ 'registry.contributor.list.columns.name' | translate }}</th>
+                            <th class="col-1-5 text-center">{{ 'registry.contributor.list.columns.rank' | translate }}</th>
+                            <th class="col-1-5 text-center">{{ 'registry.contributor.list.columns.service' | translate }}</th>
+                            <th class="col-1-5 text-center">{{ 'registry.contributor.list.columns.startDate' | translate }}</th>
+                            <th class="col-1-5 text-center">{{ 'registry.contributor.list.columns.endDate' | translate }}</th>
+                            <th class="col-1 text-center">{{ 'registry.contributor.list.columns.status' | translate }}</th>
+                            <th class="col-1 text-center">{{ 'registry.contributor.list.columns.action' | translate }}</th>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="body" let-rowData>

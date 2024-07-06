@@ -18,6 +18,21 @@
 
     <div class="topbar-right">
         <ul class="topbar-menu">
+            <li class="lang-config">
+                <div>
+                    <a
+                        (click)="switchLanguage('en')"
+                        class="p-trigger"
+                        [class.disabled]="currentLang === 'en'">EN
+                    </a>
+                    <a
+                        (click)="switchLanguage('ms')"
+                        class="p-trigger"
+                        [class.disabled]="currentLang === 'ms'">BM
+                    </a>
+
+                </div>
+            </li>
             <li class="config">
                 <a tabindex="0" (click)="onConfigButtonClick()" class="p-trigger">
                     <i class="pi pi-cog"></i>

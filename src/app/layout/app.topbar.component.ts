@@ -15,27 +15,34 @@ import {
 } from "@app/dashboard/application-notifications/store/application-notification.action";
 import {Router} from "@angular/router";
 import {REFRESH_RATE} from "@app/app.constants";
+import {TranslateService} from "@ngx-translate/core";
 
 
 @Component({
     selector: 'lcms-topbar',
     templateUrl: './app.topbar.component.html',
+    styleUrls: ['app.topbar.component.css']
 })
 export class AppTopbarComponent implements OnInit, AfterViewInit, OnDestroy {
     loading: boolean = false;
     notificationSubscription$ = new Subject<void>();
     subscription: Subscription;
     latestApplicationNotifications$: Observable<ApplicationNotification[]>
+    currentLang: string;
+
     @ViewChild("menubutton") menuButton!: ElementRef;
     @ViewChild(AppSidebarComponent) appSidebar!: AppSidebarComponent;
 
     constructor(public layoutService: LayoutService,
                 private loaderService: LoaderService,
+                private translateService: TranslateService,
                 private cdr: ChangeDetectorRef,
                 private router: Router,
                 private store: Store<any>,
                 private el: ElementRef) {
         this.latestApplicationNotifications$ = this.store.pipe(select(selectLatestApplicationNotifications));
+        this.currentLang = this.translateService.currentLang || 'en'; // Set default language
+
     }
 
     ngOnInit() {
@@ -102,6 +109,12 @@ export class AppTopbarComponent implements OnInit, AfterViewInit, OnDestroy {
         this.store.dispatch(logoutAction());
     }
 
+    switchLanguage(lang: string) {
+        if (this.currentLang !== lang) {
+            this.translateService.use(lang);
+            this.currentLang = lang;
+        }
+    }
     ngOnDestroy() {
         this.subscription.unsubscribe();
         this.notificationSubscription$.next();

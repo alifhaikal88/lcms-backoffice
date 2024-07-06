@@ -170,12 +170,14 @@ import {DischargeCodeListPage} from "@app/registry/discharge-codes/pages/dischar
 import {EosCodeAutocomplete} from "@app/registry/eos-codes/components/eos-code.autocomplete";
 import {EosCodeEditorDialog} from "@app/registry/eos-codes/components/eos-code-editor.dialog";
 import {EosCodeListPage} from "@app/registry/eos-codes/pages/eos-code-list.page";
+import {TranslateModule} from "@ngx-translate/core";
 
 @NgModule({
     imports: [
         SharedModule,
         CommonModule,
         LayoutModule,
+        TranslateModule,
         RegistryRoutingModule,
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([

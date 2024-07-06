@@ -1,3 +1,100 @@
 {
-    "HELLO": "Salam Sejahtera"
+    "dashboard": {
+
+    },
+    "registry": {
+        "contributor": {
+            "list": {
+                "title": "Senarai Pencarum",
+                "columns": {
+                    "nricNo": "NRIC",
+                    "militaryNo": "No Tentera",
+                    "name": "Nama",
+                    "rank": "Pangkat",
+                    "service": "Perkhidmatan",
+                    "startDate": "Tkh Mula",
+                    "endDate": "Tkh Tamat",
+                    "status": "Status",
+                    "action": "Action"
+                },
+                "button": {
+                    "add": "Add Contributor",
+                    "edit": "Edit Contributor"
+                },
+                "messages": {
+                    "noData": "No contributors found."
+                }
+            },
+            "detail": {
+                "title": "Contributor Details",
+                "fields": {
+                    "amount": "Amount",
+                    "date": "Date",
+                    "status": "Status"
+                },
+                "messages": {
+                    "updated": "Saved successfully.",
+                    "error": "Error saving contributor details."
+                }
+            }
+        },
+        "contributorService": {
+            "list": {
+                "title": "Contributor Services",
+                "columns": {
+                    "amount": "Amount",
+                    "date": "Date",
+                    "status": "Status"
+                },
+                "button": {
+                    "add": "Add Contributor",
+                    "edit": "Edit Contributor"
+                },
+                "messages": {
+                    "noData": "No contributors found."
+                }
+            },
+            "detail": {
+                "title": "Contributor Details",
+                "fields": {
+                    "amount": "Amount",
+                    "date": "Date",
+                    "status": "Status"
+                },
+                "messages": {
+                    "saved": "Contributor details saved successfully.",
+                    "error": "Error saving contributor details."
+                }
+            }
+        },
+        "contributorAccount": {
+            "list": {
+                "title": "Contributor Account",
+                "columns": {
+                    "amount": "Amount",
+                    "date": "Date",
+                    "status": "Status"
+                },
+                "button": {
+                    "add": "Add Contributor",
+                    "edit": "Edit Contributor"
+                },
+                "messages": {
+                    "noData": "No contributors found."
+                }
+            },
+            "detail": {
+                "title": "Contributor Details",
+                "fields": {
+                    "amount": "Amount",
+                    "date": "Date",
+                    "status": "Status"
+                },
+                "messages": {
+                    "saved": "Contributor details saved successfully.",
+                    "error": "Error saving contributor details."
+                }
+            }
+        }
+    }
 }

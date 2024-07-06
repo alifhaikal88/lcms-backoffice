@@ -1,0 +1,8 @@
+.lang-config a {
+    margin-right: 10px; /* Adjust spacing as needed */
+}
+
+.lang-config a.disabled {
+    pointer-events: none;
+    opacity: 0.6; /* Optional: style to indicate disabled state */
+}
