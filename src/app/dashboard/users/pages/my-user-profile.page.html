@@ -3,12 +3,13 @@
     <div class="flex">
         <div class="field-radiobutton flex-auto">
             <p-radioButton
+                id="colorScheme"
                 name="colorScheme"
                 value="light"
                 [(ngModel)]="colorScheme"
                 inputId="mode-light"
             ></p-radioButton>
-            <label for="mode-light">Light</label>
+            <label for="colorScheme">Light</label>
         </div>
         <div class="field-radiobutton flex-auto">
             <p-radioButton
@@ -17,7 +18,31 @@
                 [(ngModel)]="colorScheme"
                 inputId="mode-dim"
             ></p-radioButton>
-            <label for="mode-dim">Dim</label>
+            <label for="colorScheme">Dim</label>
+        </div>
+    </div>
+    <hr/>
+    <h5>Lang</h5>
+    <div class="flex">
+        <div class="field-radiobutton flex-auto">
+            <p-radioButton
+                id="langEn"
+                name="lang"
+                value="en"
+                [(ngModel)]="lang"
+                inputId="lang"
+            ></p-radioButton>
+            <label for="langEn">EN</label>
+        </div>
+        <div class="field-radiobutton flex-auto">
+            <p-radioButton
+                id="langMs"
+                name="lang"
+                value="ms"
+                [(ngModel)]="lang"
+                inputId="lang"
+            ></p-radioButton>
+            <label for="langMs">MS</label>
         </div>
     </div>
     <hr/>
@@ -61,21 +86,23 @@
     <div class="flex">
         <div class="field-radiobutton flex-auto">
             <p-radioButton
+                id="modeLight"
                 name="colorScheme"
                 value="light"
                 [(ngModel)]="colorScheme"
                 inputId="mode-light"
             ></p-radioButton>
-            <label for="mode-light">Light</label>
+            <label for="modeLight">Light</label>
         </div>
         <div class="field-radiobutton flex-auto">
             <p-radioButton
+                id="modeDim"
                 name="colorScheme"
                 value="dim"
                 [(ngModel)]="colorScheme"
                 inputId="mode-dim"
             ></p-radioButton>
-            <label for="mode-dim">Dim</label>
+            <label for="modeDim">Dim</label>
         </div>
         <div class="field-radiobutton flex-auto">
             <p-radioButton
@@ -84,7 +111,7 @@
                 [(ngModel)]="colorScheme"
                 inputId="mode-dark"
             ></p-radioButton>
-            <label for="mode-dark">Dark</label>
+            <label for="modeDim">Dark</label>
         </div>
     </div>
 

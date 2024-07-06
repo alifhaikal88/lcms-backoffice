@@ -6,6 +6,7 @@ import {DashboardService} from "@app/services/dashboard.service";
 import {ColorScheme, LayoutService, MenuMode} from "@app/layout/service/app.layout.service";
 import {MenuService} from "@app/layout/app.menu.service";
 import {maxTime} from "date-fns/constants";
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
     selector: 'lcms-my-user-profile-page',
@@ -22,6 +23,7 @@ export class MyUserProfilePage implements OnInit {
         private router: Router,
         private confirmationService: ConfirmationService,
         private dashboardService: DashboardService,
+        private translationService: TranslateService,
         private menuService: MenuService,
         public layoutService: LayoutService) {
     }
@@ -114,6 +116,14 @@ export class MyUserProfilePage implements OnInit {
 
     set maxResult(_val: number) {
         // todo
+    }
+
+    get lang(): string {
+        return "en";
+    }
+
+    set lang(_val: string) {
+        this.translationService.use(_val);
     }
 
     get colorScheme(): ColorScheme {
