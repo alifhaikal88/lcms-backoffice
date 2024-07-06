@@ -1,4 +1,5 @@
 export interface UserProfile {
+    lang: string;
     colorScheme: string;
     menuMode: string;
     menuTheme: string;
@@ -10,6 +11,7 @@ export interface UserProfile {
 }
 
 export const initUserProfile: UserProfile = {
+    lang: "",
     colorScheme: "",
     menuMode: "",
     menuTheme: "",
