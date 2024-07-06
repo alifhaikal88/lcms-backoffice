@@ -2,7 +2,7 @@ import {NgModule} from '@angular/core';
 import {HashLocationStrategy, LocationStrategy} from '@angular/common';
 import {AppComponent} from './app.component';
 import {AppLayoutModule} from './layout/app.layout.module';
-import {HTTP_INTERCEPTORS, HttpClientModule} from "@angular/common/http";
+import {HTTP_INTERCEPTORS, HttpClient, HttpClientModule} from "@angular/common/http";
 import {LoaderInterceptor} from "src/app/shared/interceptors/loader.interceptor";
 import {JwtHttpInterceptor} from "src/app/shared/interceptors/jwt-http.interceptor";
 import {SharedModule} from "@app/shared/shared.module";
@@ -22,6 +22,13 @@ import {AccountingModule} from "@app/accounting/accounting.module";
 import {FrontdeskModule} from "@app/frontdesk/frontdesk.module";
 import {LoaderService} from "@app/services/loader.service";
 import {DashboardModule} from "@app/dashboard/dashboard.module";
+import {TranslateHttpLoader} from "@ngx-translate/http-loader";
+import {TranslateLoader, TranslateModule, TranslatePipe} from "@ngx-translate/core";
+
+// AoT requires an exported function for factories
+export function HttpLoaderFactory(http: HttpClient) {
+    return new TranslateHttpLoader(http);
+}
 
 @NgModule({
     declarations: [
@@ -34,6 +41,13 @@ import {DashboardModule} from "@app/dashboard/dashboard.module";
         BrowserAnimationsModule,
         RouterModule,
         HttpClientModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useFactory: HttpLoaderFactory,
+                deps: [HttpClient]
+            }
+        }),
         // app modules
         AppRoutes,
         AppLayoutModule,
@@ -48,6 +62,7 @@ import {DashboardModule} from "@app/dashboard/dashboard.module";
         DepositModule,
         FrontdeskModule,
         DashboardModule,
+        TranslateModule,
     ],
     providers: [
         LoaderService,
