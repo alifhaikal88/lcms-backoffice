@@ -1,7 +1,13 @@
 <div class="grid">
     <div class="col-12 mt-7">
-        <h1>{{ 'HELLO' | translate }}</h1>
-        <h3>Today's Widget </h3>
+        <div class="flex align-items-center justify-content-between">
+            <h3>Today's Widget </h3>
+            <div>
+                <p-inputSwitch id="autoRefresh" [(ngModel)]="autoRefreshEnabled"
+                               (onChange)="toggleAutoRefresh()"></p-inputSwitch>
+                <label for="autoRefresh">Auto Refresh</label>
+            </div>
+        </div>
     </div>
     <div class="col-12 md:col-6 xl:col-3">
         <lcms-contributor-metric-card [metric]="contributorMetric"></lcms-contributor-metric-card>
@@ -10,20 +16,22 @@
         <lcms-number-metric-card [metric]="metric"></lcms-number-metric-card>
     </div>
     <div class="col-12 md:col-6 xl:col-6">
-        <lcms-task-leaderboard-metric-card [metric]="withdrawalTaskLeaderboardMetric"></lcms-task-leaderboard-metric-card>
+        <lcms-task-leaderboard-metric-card
+            [metric]="withdrawalTaskLeaderboardMetric"></lcms-task-leaderboard-metric-card>
     </div>
     <div class="col-12 md:col-6 xl:col-6">
-        <lcms-task-leaderboard-metric-card [metric]="withdrawalTaskLeaderboardMetric"></lcms-task-leaderboard-metric-card>
+        <lcms-task-leaderboard-metric-card
+            [metric]="withdrawalTaskLeaderboardMetric"></lcms-task-leaderboard-metric-card>
     </div>
-<!--    <div class="col-12 md:col-6 xl:col-4">-->
-<!--        <lcms-queue-leaderboard-metric-card [metric]="smsQueueLeaderboardMetric"></lcms-queue-leaderboard-metric-card>-->
-<!--    </div>-->
-<!--    <div class="col-12 md:col-6 xl:col-4">-->
-<!--        <lcms-queue-leaderboard-metric-card [metric]="emailQueueLeaderboardMetric"></lcms-queue-leaderboard-metric-card>-->
-<!--    </div>-->
-<!--    <div class="col-12 md:col-6 xl:col-4">-->
-<!--        <lcms-queue-leaderboard-metric-card [metric]="applicationQueueLeaderboardMetric"></lcms-queue-leaderboard-metric-card>-->
-<!--    </div>-->
+    <!--    <div class="col-12 md:col-6 xl:col-4">-->
+    <!--        <lcms-queue-leaderboard-metric-card [metric]="smsQueueLeaderboardMetric"></lcms-queue-leaderboard-metric-card>-->
+    <!--    </div>-->
+    <!--    <div class="col-12 md:col-6 xl:col-4">-->
+    <!--        <lcms-queue-leaderboard-metric-card [metric]="emailQueueLeaderboardMetric"></lcms-queue-leaderboard-metric-card>-->
+    <!--    </div>-->
+    <!--    <div class="col-12 md:col-6 xl:col-4">-->
+    <!--        <lcms-queue-leaderboard-metric-card [metric]="applicationQueueLeaderboardMetric"></lcms-queue-leaderboard-metric-card>-->
+    <!--    </div>-->
 
     <div class="col-12 mt-7">
         <h3>Charts</h3>
