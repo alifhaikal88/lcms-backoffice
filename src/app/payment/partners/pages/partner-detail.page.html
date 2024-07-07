@@ -63,20 +63,40 @@
             <p-tabPanel header="Additional Infos">
                 <div class="formgrid grid">
                     <div class="field col-4">
-                        <label class="text-gray-500">Name</label>
+                        <label class="text-gray-500">Email</label>
+                        <p>{{ partner?.email }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Phone</label>
+                        <p>{{ partner?.phone }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Mobile</label>
+                        <p>{{ partner?.mobile }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Address1</label>
                         <p>{{ partner?.address1 }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Name</label>
+                        <label class="text-gray-500">Address2</label>
                         <p>{{ partner?.address2 }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Name</label>
+                        <label class="text-gray-500">Address3</label>
                         <p>{{ partner?.address3 }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Name</label>
-                        <p>{{ partner?.address3 }}</p>
+                        <label class="text-gray-500">Postcode</label>
+                        <p>{{ partner?.postcode }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Bank</label>
+                        <p>{{ partner?.bankCode?.code }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Bank Account No</label>
+                        <p>{{ partner?.bankAccountNo }}</p>
                     </div>
                 </div>
 

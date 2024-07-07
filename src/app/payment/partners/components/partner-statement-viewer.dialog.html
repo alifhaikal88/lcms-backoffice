@@ -17,6 +17,8 @@
                     [totalRecords]="(statements$|async)?.totalSize || 0"
                     [paginator]="true"
                     [rows]="20"
+                    [lazy]="true"
+                    (onLazyLoad)="loadStatements($event)"
                     [rowHover]="true"
                     [showCurrentPageReport]="true"
                     [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
@@ -38,13 +40,13 @@
                                 {{ rowData?.postedDate | date:'yy-mm-dd' }}
                             </td>
                             <td class="text-right">
-                                {{ rowData?.debit | number:'1.1-2'}}
+                                {{ rowData?.debit | number:'1.1-2' }}
                             </td>
                             <td class="text-right">
-                                {{ rowData?.credit | number:'1.1-2'}}
+                                {{ rowData?.credit | number:'1.1-2' }}
                             </td>
                             <td class="text-right">
-                                {{ rowData?.runningTotal | number:'1.1-2'}}
+                                {{ rowData?.runningTotal | number:'1.1-2' }}
                             </td>
                         </tr>
                     </ng-template>

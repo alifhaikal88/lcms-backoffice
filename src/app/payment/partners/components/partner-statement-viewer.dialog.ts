@@ -7,6 +7,8 @@ import {findPagedPartnerStatementsAction} from "@app/payment/partners/store/part
 import {Observable} from "rxjs";
 import {PartnerStatementResult} from "@app/shared/models/partner-statement.model";
 import {selectpartnerStatementResult} from "@app/payment/partners/store/partner.selector";
+import {LIMIT} from "@app/app.constants";
+import {findPagedContributorAccountsAction} from "@app/registry/contributor-accounts/store/contributor-account.action";
 
 @Component({
     selector: 'lcms-partner-statement-viewer-dialog',
@@ -36,7 +38,15 @@ export class PartnerStatementViewerDialog implements OnInit, OnDestroy {
         }))
     }
 
-    loadP
+    loadStatements($event: any) {
+        const limit = LIMIT;
+        const offset = +$event.first;
+        const computedPage = (offset / limit) + 1;
+        this.store.dispatch(findPagedPartnerStatementsAction({
+            partner: this.partner,
+            page: computedPage,
+        }))
+    }
 
     hide() {
         this.showDialog = false;
