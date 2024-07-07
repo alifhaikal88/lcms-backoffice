@@ -35,9 +35,8 @@
                             <th class="col-1-5 text-left">Account No</th>
                             <th class="text-left">Name</th>
                             <th class="col-1-5 text-center">Type</th>
-                            <th class="col-1-5 text-center">Start Date</th>
+                            <th class="col-1-5 text-center">Last Contrib Date</th>
                             <th class="col-1-5 text-center">Dormant Date</th>
-                            <th class="col-1-5 text-center">End Date</th>
                             <th class="col-1-5 text-center">Status</th>
                             <th class="col-1-5 text-center">Action</th>
                         </tr>
@@ -56,13 +55,10 @@
                             </span>
                             </td>
                             <td class="text-center">
-                                {{ rowData?.startDate }}
+                                {{ rowData?.lastContributionDate }}
                             </td>
                             <td class="text-center">
                                 {{ rowData?.dormantDate }}
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.endDate }}
                             </td>
                             <td class="text-center">
                             <span [class]="'contributor-account-badge status-' + rowData?.accountStatus.toLowerCase()">
