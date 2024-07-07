@@ -50,6 +50,10 @@
             <label class="text-gray-500">Method</label>
             <p>{{ partner?.paymentMethod | paymentMethodPipe }}</p>
         </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Current Balance</label>
+            <p>{{ partner?.currentBalance | number:'1.2-2' }}</p>
+        </div>
     </div>
 </div>
 

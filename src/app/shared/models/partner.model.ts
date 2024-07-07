@@ -16,8 +16,10 @@ export interface Partner extends MetaObject {
     postcode: string;
     bankAccountNo: string;
     bankCode: BankCode;
-    paymentMethod: PaymentMethod
-    partnerStatus:PartnerStatus
+    paymentMethod: PaymentMethod;
+    partnerStatus: PartnerStatus;
+    // transient
+    currentBalance: number;
 }
 
 export interface PartnerResult {
@@ -29,6 +31,7 @@ export interface PartnerResult {
 export const initPartners: Partner[] = [];
 
 export const initPartner: Partner = {
+    currentBalance: 0,
     partnerStatus: undefined,
     address1: "",
     address2: "",

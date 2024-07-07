@@ -35,6 +35,7 @@
                             <th class="col-1-5 text-left">Identity No</th>
                             <th class="text-left">Name</th>
                             <th class="col-1-5 text-center">Method</th>
+                            <th class="col-2 text-right">Balance</th>
                             <th class="col-1-5 text-center">Status</th>
                             <th class="col-1-5 text-center">Action</th>
                         </tr>
@@ -42,13 +43,16 @@
                     <ng-template pTemplate="body" let-rowData>
                         <tr>
                             <td class="text-left">
-                                {{ rowData?.identityNo}}
+                                {{ rowData?.identityNo }}
                             </td>
                             <td class="text-left">
-                                {{ rowData?.name}}
+                                {{ rowData?.name }}
                             </td>
                             <td class="text-center">
                                 {{ rowData?.paymentMethod }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.currentBalance | number:'1.2-2' }}
                             </td>
                             <td class="text-center">
                             <span [class]="'partner-badge status-' + rowData?.partnerStatus.toLowerCase()">
