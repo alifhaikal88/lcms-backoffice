@@ -35,6 +35,7 @@
                             <th class="col-1-5 text-left">Account No</th>
                             <th class="text-left">Name</th>
                             <th class="col-1-5 text-center">Type</th>
+                            <th class="col-1-5 text-center">Last Contrib Date</th>
                             <th class="col-1-5 text-center">Start Date</th>
                             <th class="col-1-5 text-center">End Date</th>
                             <th class="col-1-5 text-center">Status</th>
@@ -51,6 +52,9 @@
                             </td>
                             <td class="text-center">
                                 {{ rowData?.accountType }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.lastContributionDate }}
                             </td>
                             <td class="text-center">
                                 {{ rowData?.startDate }}
