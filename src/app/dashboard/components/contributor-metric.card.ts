@@ -1,4 +1,4 @@
-import {Component, OnInit, OnDestroy, Input} from '@angular/core';
+import {Component, Input, OnDestroy, OnInit} from '@angular/core';
 import {ContributorMetric} from "@app/shared/models/contributor-metric.model";
 
 @Component({

@@ -1,13 +1,14 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { Router } from '@angular/router';
-import { DashboardService } from '@app/services/dashboard.service';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { ContributorMetric } from '@app/shared/models/contributor-metric.model';
-import { NumberMetric } from '@app/shared/models/number-metric.model';
-import { TaskLeaderboardMetric } from '@app/shared/models/task-leaderboard-metric.model';
-import { QueueLeaderboardMetric } from '@app/shared/models/queue-leaderboard-metric.model';
-import { ConfirmationService } from 'primeng/api';
+import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Store} from '@ngrx/store';
+import {Router} from '@angular/router';
+import {DashboardService} from '@app/services/dashboard.service';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {ContributorMetric} from '@app/shared/models/contributor-metric.model';
+import {NumberMetric} from '@app/shared/models/number-metric.model';
+import {TaskLeaderboardMetric} from '@app/shared/models/task-leaderboard-metric.model';
+import {QueueLeaderboardMetric} from '@app/shared/models/queue-leaderboard-metric.model';
+import {ConfirmationService} from 'primeng/api';
+import {DormantLeaderboardMetric} from "@app/shared/models/dormant-leaderboard-metric.model";
 
 @UntilDestroy()
 @Component({
@@ -17,6 +18,7 @@ import { ConfirmationService } from 'primeng/api';
 export class MsdDashboardAlt1Page implements OnInit, OnDestroy {
     contributorMetric: ContributorMetric = null;
     rankMetrics: NumberMetric[] = [];
+    dormantTaskLeaderboardMetric: DormantLeaderboardMetric;
     withdrawalTaskLeaderboardMetric: TaskLeaderboardMetric;
     smsQueueLeaderboardMetric: QueueLeaderboardMetric;
     emailQueueLeaderboardMetric: QueueLeaderboardMetric;
@@ -29,7 +31,8 @@ export class MsdDashboardAlt1Page implements OnInit, OnDestroy {
         private router: Router,
         private confirmationService: ConfirmationService,
         private dashboardService: DashboardService
-    ) {}
+    ) {
+    }
 
     ngOnInit(): void {
         this.loadData();
@@ -54,6 +57,13 @@ export class MsdDashboardAlt1Page implements OnInit, OnDestroy {
             .pipe(untilDestroyed(this))
             .subscribe((metrics) => {
                 this.rankMetrics = metrics;
+            });
+
+        this.dashboardService
+            .findMsdDormantLeaderboardMetric()
+            .pipe(untilDestroyed(this))
+            .subscribe((metrics) => {
+                this.dormantTaskLeaderboardMetric = metrics;
             });
 
         this.dashboardService

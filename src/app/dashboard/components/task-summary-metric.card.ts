@@ -1,10 +1,5 @@
-import {Component, OnInit, OnDestroy, Input} from '@angular/core';
-import {interval, Subscription} from 'rxjs';
-import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
-import {DashboardService} from "@app/services/dashboard.service";
-import {DashboardPayment} from "@app/shared/models/dashboard-payment.model";
-import {PaymentBudgetMetric} from "@app/shared/models/payment-budget-metric.model";
-import {TaskMetric} from "@app/shared/models/task-metric.model";
+import {Component, Input, OnDestroy, OnInit} from '@angular/core';
+import {UntilDestroy} from "@ngneat/until-destroy";
 import {TaskSummaryMetric} from "@app/shared/models/task-summary-metric.model";
 
 @UntilDestroy()

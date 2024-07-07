@@ -1,5 +1,5 @@
-import {Component, OnInit, OnDestroy, Input} from '@angular/core';
-import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
+import {Component, Input, OnDestroy, OnInit} from '@angular/core';
+import {UntilDestroy} from "@ngneat/until-destroy";
 import {QueueLeaderboardMetric} from "@app/shared/models/queue-leaderboard-metric.model";
 
 @UntilDestroy()

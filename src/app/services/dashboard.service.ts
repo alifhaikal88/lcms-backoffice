@@ -18,8 +18,8 @@ import {PaymentBudgetMetric} from "@app/shared/models/payment-budget-metric.mode
 import {PaymentBudget} from "@app/shared/models/payment-budget.model";
 import {ContributorMetric} from "@app/shared/models/contributor-metric.model";
 import {TaskLeaderboardMetric} from "@app/shared/models/task-leaderboard-metric.model";
-import {QueueLeaderboardMetricCard} from "@app/dashboard/components/queue-leaderboard-metric.card";
 import {QueueLeaderboardMetric} from "@app/shared/models/queue-leaderboard-metric.model";
+import {DormantLeaderboardMetric} from "@app/shared/models/dormant-leaderboard-metric.model";
 
 @Injectable()
 export class DashboardService {
@@ -74,6 +74,11 @@ export class DashboardService {
     findMsdWithdrawalTaskLeaderboardMetric(): Observable<TaskLeaderboardMetric> {
         const url = `${this.ENDPOINT_API}/msd-withdrawal-task-leaderboard-metric`;
         return this.http.get<TaskLeaderboardMetric>(url);
+    }
+
+    findMsdDormantLeaderboardMetric(): Observable<DormantLeaderboardMetric> {
+        const url = `${this.ENDPOINT_API}/msd-dormant-leaderboard-metric`;
+        return this.http.get<DormantLeaderboardMetric>(url);
     }
 
     findMsdSmsQueueLeaderboardLeaderboardMetric(): Observable<QueueLeaderboardMetric> {

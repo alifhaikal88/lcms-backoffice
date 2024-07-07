@@ -1,11 +1,7 @@
-import {Component, OnInit, OnDestroy, Input} from '@angular/core';
-import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
+import {Component, OnDestroy, OnInit} from '@angular/core';
+import {UntilDestroy} from "@ngneat/until-destroy";
 import {DashboardService} from "@app/services/dashboard.service";
 import {Router} from "@angular/router";
-import {DashboardWithdrawal} from "@app/shared/models/dashboard-withdrawal.model";
-import {WithdrawalType} from "@app/shared/models/withdrawal-type.enum";
-import {ContextMenu} from "primeng/contextmenu";
-import {MenuItem} from "primeng/api";
 import {Subscription} from "rxjs";
 
 @UntilDestroy()

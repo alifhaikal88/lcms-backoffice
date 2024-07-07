@@ -47,6 +47,7 @@ import {QueueLeaderboardMetricCard} from "@app/dashboard/components/queue-leader
 import {ContributionVsWithdrawalPiechartCard} from "@app/dashboard/components/contribution-vs-withdrawal-piechart.card";
 import {WithdrawalTypeBarchartCard} from "@app/dashboard/components/withdrawal-type-barchart.card";
 import {TranslateModule} from "@ngx-translate/core";
+import {DormantLeaderboardMetricCard} from "@app/dashboard/components/dormant-leaderboard-metric-card.component";
 
 @NgModule({
     imports: [
@@ -75,6 +76,7 @@ import {TranslateModule} from "@ngx-translate/core";
         TaskSummaryMetricCard,
         TaskLeaderboardMetricCard,
         QueueLeaderboardMetricCard,
+        DormantLeaderboardMetricCard,
         NumberMetricCard,
         ContributorMetricCard,
         // pages
