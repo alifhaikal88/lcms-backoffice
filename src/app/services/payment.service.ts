@@ -41,6 +41,7 @@ import {PaymentDocument} from "@app/shared/models/payment-document.model";
 import {Payment} from "@app/shared/models/payment.model";
 import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
 import {PaymentBudget} from "@app/shared/models/payment-budget.model";
+import {PartnerStatementResult} from "@app/shared/models/partner-statement.model";
 
 @Injectable()
 export class PaymentService {
@@ -82,6 +83,12 @@ export class PaymentService {
     updatePartner(partner: Partner): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/partners/${partner.uuid}`;
         return this.http.put<ApplicationSuccess>(url, partner);
+    }
+
+    // related
+    findPagedPartnerStatements(partner: Partner, page: number): Observable<PartnerStatementResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/partners/${partner.uuid}/partner-statements?&page=${page}`);
+        return this.http.get<PartnerStatementResult>(url);
     }
 
     // =================================================================================================================

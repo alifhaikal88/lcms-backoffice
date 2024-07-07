@@ -20,6 +20,7 @@ export class PartnerDetailPage implements OnInit, OnDestroy {
     partner$: Observable<Partner>;
     partner!: Partner;
     editorForm: FormGroup;
+    displayStatementDialog = false;
     actionMenuItems!: MenuItem[];
     printMenuItems!: MenuItem[];
 
@@ -76,7 +77,14 @@ export class PartnerDetailPage implements OnInit, OnDestroy {
     }
 
     initializeActionMenu() {
-        this.actionMenuItems = [];
+        this.actionMenuItems = [
+            {
+                id: 'viewStatement',
+                label: 'View Statement',
+                command: (e) => this.showStatementDialog()
+            },
+
+        ];
     }
 
     setupActionMenu() {
@@ -88,6 +96,14 @@ export class PartnerDetailPage implements OnInit, OnDestroy {
         if (contextMenu?.model?.length !== 0) {
             contextMenu.show(event);
         }
+    }
+
+    showStatementDialog() {
+        this.displayStatementDialog = true;
+    }
+
+    hideStatementDialog() {
+        this.displayStatementDialog = false;
     }
 
     back() {

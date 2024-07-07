@@ -12,6 +12,9 @@ import {
     findPagedPartnersAction,
     findPagedPartnersErrorAction,
     findPagedPartnersSuccessAction,
+    findPagedPartnerStatementsAction,
+    findPagedPartnerStatementsErrorAction,
+    findPagedPartnerStatementsSuccessAction,
     findPartnerByIdAction,
     findPartnerByIdErrorAction,
     findPartnerByIdSuccessAction,
@@ -97,4 +100,17 @@ export class PartnerEffects {
                 })
             ])
         ));
+
+
+    findPagedPartnerStatements$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findPagedPartnerStatementsAction),
+            switchMap(action => this.paymentService.findPagedPartnerStatements(action.partner, action.page)
+                .pipe(
+                    map((result) => findPagedPartnerStatementsSuccessAction(result)),
+                    catchError(error => of(findPagedPartnerStatementsErrorAction(error)))
+                )
+            ),
+        ));
+
 }

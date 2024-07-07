@@ -104,6 +104,7 @@ import {VoucherTypeMultiselect} from "@app/payment/vouchers/components/voucher-t
 import {VoucherStatusMultiselect} from "@app/payment/vouchers/components/voucher-status.multiselect";
 import {PartnerStatusPipe} from "@app/shared/pipes/partner-status.pipe";
 import {PartnerStatusSelect} from "@app/payment/partners/components/partner-status.select";
+import {PartnerStatementViewerDialog} from "@app/payment/partners/components/partner-statement-viewer.dialog";
 
 @NgModule({
     imports: [
@@ -127,6 +128,7 @@ import {PartnerStatusSelect} from "@app/payment/partners/components/partner-stat
         PartnerListPage,
         PartnerDetailPage,
         PartnerLookup,
+        PartnerStatementViewerDialog,
         // payment
         PaymentTypeSelect,
         // payment budget

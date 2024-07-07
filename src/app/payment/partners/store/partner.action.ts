@@ -2,6 +2,7 @@ import {createAction, props} from '@ngrx/store';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {Partner, PartnerResult} from "@app/shared/models/partner.model";
+import {PartnerStatementResult} from "@app/shared/models/partner-statement.model";
 
 export const FIND_PAGED_PARTNERS = '[Partner] Find Paged Partners';
 export const FIND_PAGED_PARTNERS_SUCCESS = '[Partner] Find Paged Partners Success';
@@ -19,6 +20,10 @@ export const UPDATE_PARTNER = '[Partner] Update Partner';
 export const UPDATE_PARTNER_SUCCESS = '[Partner] Update Partner Success';
 export const UPDATE_PARTNER_ERROR = '[Partner] Update Partner Error';
 
+
+export const FIND_PAGED_PARTNER_STATEMENTS = '[Partner] Find Paged Partner Statements';
+export const FIND_PAGED_PARTNER_STATEMENTS_SUCCESS = '[Partner] Find Paged Partner Statements Success';
+export const FIND_PAGED_PARTNER_STATEMENTS_ERROR = '[Partner] Find Paged Partner Statements Error';
 
 // business
 
@@ -38,6 +43,7 @@ export const findPagedPartnersSuccessAction = createAction(
 export const findPagedPartnersErrorAction = createAction(
     FIND_PAGED_PARTNERS_ERROR,
     props<ApplicationError>());
+
 export const lookupPartnersAction = createAction(
     LOOKUP_PARTNERS,
     props<{ filter: string }>());
@@ -84,4 +90,18 @@ export const updatePartnerSuccessAction = createAction(
 
 export const updatePartnerErrorAction = createAction(
     UPDATE_PARTNER_ERROR,
+    props<ApplicationError>());
+
+
+// related
+export const findPagedPartnerStatementsAction = createAction(
+    FIND_PAGED_PARTNER_STATEMENTS,
+    props<{ partner: Partner, page: number }>());
+
+export const findPagedPartnerStatementsSuccessAction = createAction(
+    FIND_PAGED_PARTNER_STATEMENTS_SUCCESS,
+    props<PartnerStatementResult>());
+
+export const findPagedPartnerStatementsErrorAction = createAction(
+    FIND_PAGED_PARTNER_STATEMENTS_ERROR,
     props<ApplicationError>());

@@ -1,7 +1,7 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initState, PartnerState} from "@app/payment/partners/store/partner.state";
 import {
-    findPagedPartnersSuccessAction,
+    findPagedPartnersSuccessAction, findPagedPartnerStatementsSuccessAction,
     findPartnerByIdSuccessAction,
     findPartnerByUuidSuccessAction,
     lookupPartnersSuccessAction
@@ -21,6 +21,9 @@ const reducer = createReducer(
     }),
     on(lookupPartnersSuccessAction, (state, {choices}) => {
         return {...state, partnerChoices: choices};
+    }),
+    on(findPagedPartnerStatementsSuccessAction, (state, result) => {
+        return {...state, partnerStatementResult: result};
     }),
 );
 

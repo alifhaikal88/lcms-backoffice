@@ -1,40 +1,43 @@
 <div class="l-card p-card">
     <div class="flex justify-content-between align-items-center">
-            <div class="flex-row justify-content-between">
-                <h3 class="mb-1 task-title-header">Partner</h3>
-            </div>
-            <div class="flex align-items-center">
-                <p-chip label="{{partner?.identityNo}}"
-                        [styleClass]="'partner-badge status-chip-approved mr-5 text-center'">
-                </p-chip>
-                <p-button
-                    icon="pi pi-print"
-                    styleClass="p-button-rounded p-button-text p-button-md mr-2"
-                    class="lcms-task-menu-icon"
-                    (click)="onShowMenu($event,printContextMenu)">
-                </p-button>
-                <p-button
-                    icon="pi pi-ellipsis-v"
-                    styleClass="p-button-rounded p-button-text p-button-md mr-2"
-                    class="lcms-task-menu-icon"
-                    (click)="onShowMenu($event,actionContextMenu)">
-                </p-button>
-                <p-button
-                    icon="pi pi-times"
-                    styleClass="p-button-rounded p-button-text p-button-md"
-                    class="lcms-task-menu-icon"
-                    (click)="back()">
-                </p-button>
-                <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
-                <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
-            </div>
+        <div class="flex-row justify-content-between">
+            <h3 class="mb-1 task-title-header">Partner</h3>
         </div>
+        <div class="flex align-items-center">
+            <p-chip label="{{partner?.identityNo}}"
+                    [styleClass]="'partner-badge status-chip-approved mr-5 text-center'">
+            </p-chip>
+            <p-chip label="{{partner?.partnerStatus}}"
+                    [styleClass]="'partner-badge status-chip-approved mr-5 text-center'">
+            </p-chip>
+            <p-button
+                icon="pi pi-print"
+                styleClass="p-button-rounded p-button-text p-button-md mr-2"
+                class="lcms-task-menu-icon"
+                (click)="onShowMenu($event,printContextMenu)">
+            </p-button>
+            <p-button
+                icon="pi pi-ellipsis-v"
+                styleClass="p-button-rounded p-button-text p-button-md mr-2"
+                class="lcms-task-menu-icon"
+                (click)="onShowMenu($event,actionContextMenu)">
+            </p-button>
+            <p-button
+                icon="pi pi-times"
+                styleClass="p-button-rounded p-button-text p-button-md"
+                class="lcms-task-menu-icon"
+                (click)="back()">
+            </p-button>
+            <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
+            <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+        </div>
+    </div>
 
     <p-divider class="lcms-task-card-divider"></p-divider>
 
     <div class="formgrid grid lcms-task-card-field">
         <div class="field col-4">
-            <label class="text-gray-500">Military No</label>
+            <label class="text-gray-500">Code</label>
             <p>
                 <lcms-clipboard-copy [textToCopy]="partner?.identityNo"></lcms-clipboard-copy>
             </p>
@@ -43,19 +46,47 @@
             <label class="text-gray-500">Name</label>
             <p>{{ partner?.name }}</p>
         </div>
+        <div class="field col-4">
+            <label class="text-gray-500">Method</label>
+            <p>{{ partner?.paymentMethod | paymentMethodPipe }}</p>
+        </div>
     </div>
-    <div class="p-card-footer flex justify-content-end flex-wrap">
-    </div>
-
 </div>
 
+<div class="lcms-list col-12 flex-column flex-grow-1 flex-shrink-0 flex-auto">
+    <div class="p-card p-5">
+        <p-tabView>
+            <p-tabPanel header="Additional Infos">
+                <div class="formgrid grid">
+                    <div class="field col-4">
+                        <label class="text-gray-500">Name</label>
+                        <p>{{ partner?.address1 }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Name</label>
+                        <p>{{ partner?.address2 }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Name</label>
+                        <p>{{ partner?.address3 }}</p>
+                    </div>
+                    <div class="field col-4">
+                        <label class="text-gray-500">Name</label>
+                        <p>{{ partner?.address3 }}</p>
+                    </div>
+                </div>
 
-<!--    <div class="col-12">-->
-<!--        <p-tabView>-->
-<!--        </p-tabView>-->
-<!--    </div>-->
-<!--</div>-->
+            </p-tabPanel>
 
+        </p-tabView>
+    </div>
+</div>
+
+<lcms-partner-statement-viewer-dialog
+    [partner]="this.partner"
+    (hideDialog)="hideStatementDialog()"
+    [showDialog]="displayStatementDialog">
+</lcms-partner-statement-viewer-dialog>
 <p-toast></p-toast>
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
 
