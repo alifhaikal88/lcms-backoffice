@@ -29,6 +29,8 @@ export class ContributorServiceDetailPage implements OnInit, OnDestroy {
     contributorAccounts$: Observable<ContributorAccount[]>;
     selectedYear: number = 2024; // todo: default using date-fns
     editorForm: FormGroup;
+    displayBatdDialog = false;
+    displayBatfDialog = false;
     actionMenuItems!: MenuItem[];
     printMenuItems!: MenuItem[];
 
@@ -71,7 +73,18 @@ export class ContributorServiceDetailPage implements OnInit, OnDestroy {
     }
 
     initializeActionMenu() {
-        this.actionMenuItems = [];
+        this.actionMenuItems = [
+            {
+                id: 'editBatd',
+                label: 'Edit BATD',
+                command: (e) => this.showBatdDialog()
+            },
+            {
+                id: 'editBatf',
+                label: 'Edit BATF',
+                command: (e) => this.showBatfDialog()
+            },
+        ];
     }
 
     setupActionMenu() {
@@ -87,6 +100,22 @@ export class ContributorServiceDetailPage implements OnInit, OnDestroy {
 
     viewAccount(account: ContributorAccount) {
         this.router.navigate(['registry/contributor-accounts/', account.uuid]);
+    }
+
+    showBatdDialog() {
+        this.displayBatdDialog = true;
+    }
+
+    hideBatdDialog() {
+        this.displayBatdDialog = false;
+    }
+
+    showBatfDialog() {
+        this.displayBatfDialog = true;
+    }
+
+    hideBatfDialog() {
+        this.displayBatfDialog = false;
     }
 
     back() {

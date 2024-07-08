@@ -439,6 +439,17 @@ export class RegistryService {
         return this.http.get<ContributorAccount[]>(url);
     }
 
+    // business
+    reviseContributorServiceBatd(service: ContributorService): Observable<ApplicationSuccess> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-services/${service.uuid}/revise-batd`);
+        return this.http.post<ApplicationSuccess>(url, service);
+    }
+
+    reviseContributorServiceBatf(service: ContributorService): Observable<ApplicationSuccess> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-services/${service.uuid}/revise-batf`);
+        return this.http.post<ApplicationSuccess>(url, service);
+    }
+
     // =================================================================================================================
     // CONTRIBUTOR ACCOUNT
     // =================================================================================================================

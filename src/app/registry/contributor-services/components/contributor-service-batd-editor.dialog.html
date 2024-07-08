@@ -1,0 +1,28 @@
+<p-dialog #dlg
+          (onHide)="hide()"
+          (onShow)="show()"
+          [(visible)]="showDialog"
+          [blockScroll]="true"
+          [focusOnShow]="false"
+          [header]="'Edit BATD'"
+          [modal]="true"
+          [style]="{width: '720px',height: '620px'}"
+          styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <form [formGroup]="editorForm">
+        </form>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button (click)="hide()" class="p-button-text" icon="pi pi-times"
+                label="Cancel"
+                pButton
+                pRipple></button>
+        <button (click)="doUpdate()"
+                class="p-button-text"
+                icon="pi pi-check"
+                label="Update BATD"
+                pButton
+                pRipple></button>
+    </ng-template>
+</p-dialog>

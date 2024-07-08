@@ -171,6 +171,12 @@ import {EosCodeAutocomplete} from "@app/registry/eos-codes/components/eos-code.a
 import {EosCodeEditorDialog} from "@app/registry/eos-codes/components/eos-code-editor.dialog";
 import {EosCodeListPage} from "@app/registry/eos-codes/pages/eos-code-list.page";
 import {TranslateModule} from "@ngx-translate/core";
+import {
+    ContributorServiceBatdEditorDialog
+} from "@app/registry/contributor-services/components/contributor-service-batd-editor.dialog";
+import {
+    ContributorServiceBatfEditorDialog
+} from "@app/registry/contributor-services/components/contributor-service-batf-editor.dialog";
 
 @NgModule({
     imports: [
@@ -236,6 +242,8 @@ import {TranslateModule} from "@ngx-translate/core";
         ContributorStatusStatusSelect,
         ContributorServiceListPage,
         ContributorServiceDetailPage,
+        ContributorServiceBatdEditorDialog,
+        ContributorServiceBatfEditorDialog,
         // contributor account
         ContributorAccountStatusSelect,
         ContributorAccountTooltip,

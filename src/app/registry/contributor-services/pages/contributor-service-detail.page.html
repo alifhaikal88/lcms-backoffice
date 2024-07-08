@@ -55,8 +55,8 @@
             <p>
                 <lcms-infoslide-tooltip [label]="contributorService?.contributor?.nricNo"
                                         [data]="contributorService?.contributor"></lcms-infoslide-tooltip>
-<!--                <lcms-clipboard-copy-->
-<!--                    [textToCopy]="contributorService?.contributor?.nricNo"></lcms-clipboard-copy>-->
+                <!--                <lcms-clipboard-copy-->
+                <!--                    [textToCopy]="contributorService?.contributor?.nricNo"></lcms-clipboard-copy>-->
             </p>
         </div>
         <div class="field col-4">
@@ -196,6 +196,19 @@
         </p-tabPanel>
     </p-tabView>
 </div>
+
+
+<lcms-contributor-service-batd-editor-dialog
+    [contributorService]="this.contributorService"
+    (hideDialog)="hideBatdDialog()"
+    [showDialog]="displayBatdDialog">
+</lcms-contributor-service-batd-editor-dialog>
+
+<lcms-contributor-service-batf-editor-dialog
+    [contributorService]="this.contributorService"
+    (hideDialog)="hideBatfDialog()"
+    [showDialog]="displayBatfDialog">
+</lcms-contributor-service-batf-editor-dialog>
 
 <p-toast></p-toast>
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

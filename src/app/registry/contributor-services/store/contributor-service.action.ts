@@ -3,6 +3,7 @@ import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ContributorService, ContributorServiceResult} from '@app/shared/models/contributor-service.model';
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {ContributorServiceStatus} from "@app/shared/models/contributor-service-status.enum";
+import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 
 export const FIND_PAGED_CONTRIBUTOR_SERVICES = '[ContributorService] Find Paged Contributor Accounts';
 export const FIND_PAGED_CONTRIBUTOR_SERVICES_SUCCESS = '[ContributorService] Find Paged Contributor Accounts Success';
@@ -19,6 +20,15 @@ export const FIND_CONTRIBUTOR_SERVICE_BY_UUID_ERROR = '[ContributorService] Find
 export const FIND_CONTRIBUTOR_ACCOUNTS = '[ContributorService] Find  Contributor Accounts';
 export const FIND_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorService] Find  Contributor Accounts Success';
 export const FIND_CONTRIBUTOR_ACCOUNTS_ERROR = '[ContributorService] Find  Contributor Accounts Error';
+
+
+// batd batf
+export const REVISE_CONTRIBUTOR_SERVICE_BATD = '[ContributorService] Revise Contributor Service BATD';
+export const REVISE_CONTRIBUTOR_SERVICE_BATD_SUCCESS = '[ContributorService] Revise Contributor Service BATD Success';
+export const REVISE_CONTRIBUTOR_SERVICE_BATD_ERROR = '[ContributorService] Revise Contributor Service BATD Error';
+export const REVISE_CONTRIBUTOR_SERVICE_BATF = '[ContributorService] Revise Contributor Service BATF';
+export const REVISE_CONTRIBUTOR_SERVICE_BATF_SUCCESS = '[ContributorService] Revise Contributor Service BATF Success';
+export const REVISE_CONTRIBUTOR_SERVICE_BATF_ERROR = '[ContributorService] Revise Contributor Service BATF Error';
 
 
 export const findPagedContributorServicesAction = createAction(
@@ -69,4 +79,30 @@ export const findContributorAccountsSuccessAction = createAction(
 
 export const findContributorAccountsErrorAction = createAction(
     FIND_CONTRIBUTOR_ACCOUNTS_ERROR,
+    props<ApplicationError>());
+
+
+// business
+export const reviseContributorServiceBatdAction = createAction(
+    REVISE_CONTRIBUTOR_SERVICE_BATD,
+    props<ContributorService>());
+
+export const reviseContributorServiceBatdSuccessAction = createAction(
+    REVISE_CONTRIBUTOR_SERVICE_BATD_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const reviseContributorServiceBatdErrorAction = createAction(
+    REVISE_CONTRIBUTOR_SERVICE_BATF_ERROR,
+    props<ApplicationError>());
+
+export const reviseContributorServiceBatfAction = createAction(
+    REVISE_CONTRIBUTOR_SERVICE_BATF,
+    props<ContributorService>());
+
+export const reviseContributorServiceBatfSuccessAction = createAction(
+    REVISE_CONTRIBUTOR_SERVICE_BATF_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const reviseContributorServiceBatfErrorAction = createAction(
+    REVISE_CONTRIBUTOR_SERVICE_BATF_ERROR,
     props<ApplicationError>());

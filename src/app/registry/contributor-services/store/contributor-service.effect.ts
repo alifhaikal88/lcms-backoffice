@@ -5,7 +5,8 @@ import {Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {RegistryService} from '@app/services/registry.service';
 import {
-    findContributorAccountsAction, findContributorAccountsSuccessAction,
+    findContributorAccountsAction,
+    findContributorAccountsSuccessAction,
     findContributorServiceByUuidAction,
     findContributorServiceByUuidErrorAction,
     findContributorServiceByUuidSuccessAction,
@@ -15,6 +16,11 @@ import {
     lookupContributorServicesAction,
     lookupContributorServicesErrorAction,
     lookupContributorServicesSuccessAction,
+    reviseContributorServiceBatdAction,
+    reviseContributorServiceBatdErrorAction,
+    reviseContributorServiceBatdSuccessAction, reviseContributorServiceBatfAction,
+    reviseContributorServiceBatfErrorAction,
+    reviseContributorServiceBatfSuccessAction,
 } from '@app/registry/contributor-services/store/contributor-service.action';
 import {Router} from "@angular/router";
 
@@ -70,4 +76,27 @@ export class ContributorServiceEffects {
                 )
             )
         ));
+
+    // revise batd/batf
+    reviseContributorServiceBatd = createEffect(() =>
+        this.action$.pipe(
+            ofType(reviseContributorServiceBatdAction),
+            switchMap(service => this.registryService.reviseContributorServiceBatd(service)
+                .pipe(
+                    map((success) => reviseContributorServiceBatdSuccessAction(success)),
+                    catchError(error => of(reviseContributorServiceBatdErrorAction(error)))
+                )
+            )
+        ));
+    reviseContributorServiceBatf = createEffect(() =>
+        this.action$.pipe(
+            ofType(reviseContributorServiceBatfAction),
+            switchMap(service => this.registryService.reviseContributorServiceBatf(service)
+                .pipe(
+                    map((success) => reviseContributorServiceBatfSuccessAction(success)),
+                    catchError(error => of(reviseContributorServiceBatfErrorAction(error)))
+                )
+            )
+        ));
+
 }
