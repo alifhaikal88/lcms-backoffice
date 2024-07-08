@@ -44,10 +44,12 @@ import {WithdrawalTracker} from "@app/shared/models/withdrawal-tracker.model";
 export const LOOKUP_WITHDRAWAL_TRACKER_BY_WITHDRAWAL_NO = '[Withdrawal]Lookup Withdrawal Tracker';
 export const LOOKUP_WITHDRAWAL_TRACKER_BY_WITHDRAWAL_NO_SUCCESS = '[Withdrawal]Lookup Withdrawal Tracker Success';
 export const LOOKUP_WITHDRAWAL_TRACKER_BY_WITHDRAWAL_NO_ERROR = '[Withdrawal]Lookup Withdrawal Tracker Error';
-
 export const LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_NO = '[Withdrawal]Lookup Withdrawal Trackers bY military no';
 export const LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_NO_SUCCESS = '[Withdrawal]Lookup Withdrawal Trackers bY military idSuccess';
 export const LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_NO_ERROR = '[Withdrawal]Lookup Withdrawal Trackers  bY military idError';
+export const LOOKUP_WITHDRAWAL_TRACKERS_BY_NRIC_NO = '[Withdrawal]Lookup Withdrawal Trackers bY nric no';
+export const LOOKUP_WITHDRAWAL_TRACKERS_BY_NRIC_NO_SUCCESS = '[Withdrawal]Lookup Withdrawal Trackers bY nric idSuccess';
+export const LOOKUP_WITHDRAWAL_TRACKERS_BY_NRIC_NO_ERROR = '[Withdrawal]Lookup Withdrawal Trackers  bY nric idError';
 
 
 // program
@@ -252,17 +254,30 @@ export const lookupWithdrawalTrackerByWithdrawalNoErrorAction = createAction(
     LOOKUP_WITHDRAWAL_TRACKER_BY_WITHDRAWAL_NO_ERROR,
     props<ApplicationError>());
 
-export const lookupWithdrawalTrackersByMilitaryIdAction = createAction(
+export const lookupWithdrawalTrackersByMilitaryNoAction = createAction(
     LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_NO,
     props<{ militaryNo: string }>());
 
 
-export const lookupWithdrawalTrackersByMilitaryIdSuccessAction = createAction(
+export const lookupWithdrawalTrackersByMilitaryNoSuccessAction = createAction(
     LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_NO_SUCCESS,
     props<{ trackers: WithdrawalTracker[] }>());
 
-export const lookupWithdrawalTrackersByMilitaryIdErrorAction = createAction(
+export const lookupWithdrawalTrackersByMilitaryNoErrorAction = createAction(
     LOOKUP_WITHDRAWAL_TRACKERS_BY_MILITARY_NO_ERROR,
+    props<ApplicationError>());
+
+export const lookupWithdrawalTrackersByNricNoAction = createAction(
+    LOOKUP_WITHDRAWAL_TRACKERS_BY_NRIC_NO,
+    props<{ nricNo: string }>());
+
+
+export const lookupWithdrawalTrackersByNricNoSuccessAction = createAction(
+    LOOKUP_WITHDRAWAL_TRACKERS_BY_NRIC_NO_SUCCESS,
+    props<{ trackers: WithdrawalTracker[] }>());
+
+export const lookupWithdrawalTrackersByNricNoErrorAction = createAction(
+    LOOKUP_WITHDRAWAL_TRACKERS_BY_NRIC_NO_ERROR,
     props<ApplicationError>());
 
 

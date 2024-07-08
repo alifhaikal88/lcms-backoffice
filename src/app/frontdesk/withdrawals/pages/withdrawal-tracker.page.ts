@@ -9,7 +9,8 @@ import {WithdrawalTracker} from "@app/shared/models/withdrawal-tracker.model";
 import {selectWithdrawalTracker, selectWithdrawalTrackers} from "@app/frontdesk/withdrawals/store/withdrawal.selector";
 import {
     lookupWithdrawalTrackerByWithdrawalNoAction,
-    lookupWithdrawalTrackersByMilitaryIdAction
+    lookupWithdrawalTrackersByMilitaryNoAction,
+    lookupWithdrawalTrackersByNricNoAction
 } from "@app/frontdesk/withdrawals/store/withdrawal.action";
 import {filter} from "rxjs/operators";
 
@@ -20,7 +21,8 @@ import {filter} from "rxjs/operators";
 })
 export class WithdrawalTrackerPage implements OnInit, OnDestroy {
     withdrawalForm: FormGroup;
-    withdrawalsForm: FormGroup;
+    withdrawalByMilitaryNoForm: FormGroup;
+    withdrawalByNricNoForm: FormGroup;
     withdrawalTracker$: Observable<WithdrawalTracker>;
     withdrawalTracker: WithdrawalTracker;
     withdrawalTrackers$: Observable<WithdrawalTracker[]>;
@@ -37,8 +39,11 @@ export class WithdrawalTrackerPage implements OnInit, OnDestroy {
         this.withdrawalForm = this.fb.group({
             withdrawalNo: [null, Validators.required],
         });
-        this.withdrawalsForm = this.fb.group({
+        this.withdrawalByMilitaryNoForm = this.fb.group({
             militaryNo: [null, Validators.required],
+        });
+        this.withdrawalByNricNoForm = this.fb.group({
+            nricNo: [null, Validators.required],
         });
 
         this.withdrawalTracker$.pipe(
@@ -66,9 +71,15 @@ export class WithdrawalTrackerPage implements OnInit, OnDestroy {
         }
     }
 
-    searchWithdrawals() {
-        if (this.withdrawalsForm.valid) {
-            this.store.dispatch(lookupWithdrawalTrackersByMilitaryIdAction({militaryNo: this.withdrawalsForm.controls['militaryNo'].value}));
+    searchWithdrawalsByMilitaryNo() {
+        if (this.withdrawalByMilitaryNoForm.valid) {
+            this.store.dispatch(lookupWithdrawalTrackersByMilitaryNoAction({militaryNo: this.withdrawalByMilitaryNoForm.controls['militaryNo'].value}));
+        }
+    }
+
+    searchWithdrawalsByNricNo() {
+        if (this.withdrawalByNricNoForm.valid) {
+            this.store.dispatch(lookupWithdrawalTrackersByNricNoAction({nricNo: this.withdrawalByNricNoForm.controls['nricNo'].value}));
         }
     }
 

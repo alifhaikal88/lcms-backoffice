@@ -73,8 +73,13 @@ export class FrontdeskService {
         return this.http.get<ContributionRevisionTracker>(url);
     }
 
-    lookupContributionRevisionTrackersByMilitaryId(militaryNo: string): Observable<ContributionRevisionTracker[]> {
-        const url = `${this.ENDPOINT_API}/contribution-revision-trackers/lookup-by-military-id?militaryNo=${militaryNo}`;
+    lookupContributionRevisionTrackersByMilitaryNo(militaryNo: string): Observable<ContributionRevisionTracker[]> {
+        const url = `${this.ENDPOINT_API}/contribution-revision-trackers/lookup-by-military-no?militaryNo=${militaryNo}`;
+        return this.http.get<ContributionRevisionTracker[]>(url);
+    }
+
+    lookupContributionRevisionTrackersByNricNo(nricNo: string): Observable<ContributionRevisionTracker[]> {
+        const url = `${this.ENDPOINT_API}/contribution-revision-trackers/lookup-by-nric-no?nricNo=${nricNo}`;
         return this.http.get<ContributionRevisionTracker[]>(url);
     }
 
@@ -88,8 +93,13 @@ export class FrontdeskService {
         return this.http.get<WithdrawalTracker>(url);
     }
 
-    lookupWithdrawalTrackersByMilitaryId(militaryNo: string): Observable<WithdrawalTracker[]> {
-        const url = `${this.ENDPOINT_API}/withdrawal-trackers/lookup-by-military-id?militaryNo=${militaryNo}`;
+    lookupWithdrawalTrackersByMilitaryNo(militaryNo: string): Observable<WithdrawalTracker[]> {
+        const url = `${this.ENDPOINT_API}/withdrawal-trackers/lookup-by-military-no?militaryNo=${militaryNo}`;
+        return this.http.get<WithdrawalTracker[]>(url);
+    }
+
+    lookupWithdrawalTrackersByNricNo(nricNo: string): Observable<WithdrawalTracker[]> {
+        const url = `${this.ENDPOINT_API}/withdrawal-trackers/lookup-by-nric-no?nricNo=${nricNo}`;
         return this.http.get<WithdrawalTracker[]>(url);
     }
 

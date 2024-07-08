@@ -101,7 +101,7 @@
 
 <div class="p-card p-3 mb-3">
     <div class="flex flex-row flex justify-content-between align-content-start">
-        <form [formGroup]="withdrawalsForm">
+        <form [formGroup]="withdrawalByMilitaryNoForm">
             <div class="flex flex-row align-items-center col-12">
                 <label for="militaryNo" class="w-10rem mb-2 md:col-2 md:mb-0">Military No</label>
                 <div class="col-6 md:col-10">
@@ -112,7 +112,7 @@
                 </div>
             </div>
         </form>
-        <button type="submit" pButton label="Search" (click)="searchWithdrawals()" class="l-button-draft"></button>
+        <button type="submit" pButton label="Search" (click)="searchWithdrawalsByMilitaryNo()" class="l-button-draft"></button>
     </div>
 
     <ng-container *ngIf="(withdrawalTrackers$|async).length > 0">
@@ -177,18 +177,18 @@
 
 <div class="p-card p-3">
     <div class="flex flex-row flex justify-content-between align-content-start">
-        <form [formGroup]="withdrawalsForm">
+        <form [formGroup]="withdrawalByNricNoForm">
             <div class="flex flex-row align-items-center col-12">
                 <label for="nricNo" class="w-10rem mb-2 md:col-2 md:mb-0">NRIC No</label>
                 <div class="col-6 md:col-10">
                     <input autofocus
-                           formControlName="militaryNo"
+                           formControlName="nricNo"
                            id="nricNo" pInputText
                            type="text"/>
                 </div>
             </div>
         </form>
-        <button type="submit" pButton label="Search" (click)="searchWithdrawals()" class="l-button-draft"></button>
+        <button type="submit" pButton label="Search" (click)="searchWithdrawalsByMilitaryNo()" class="l-button-draft"></button>
     </div>
 
     <ng-container *ngIf="(withdrawalTrackers$|async).length > 0">
