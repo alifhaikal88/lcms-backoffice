@@ -159,31 +159,31 @@ body {
 
 
 
-.lcms-list {
-    .p-card .p-datatable .p-datatable-thead,
-    .p-datatable .p-datatable-thead {
-        background: #ffffff !important;
-        height: 4rem;
-    }
-
-    .p-card .p-datatable .p-datatable-thead > tr > th,
-    .p-datatable .p-datatable-thead > tr > th {
-        color: black;
-    }
-}
-
-.lcms-list {
-    .inbox .p-datatable .p-datatable-thead,
-    .p-datatable .p-datatable-thead {
-        background: #ffffff !important;
-        height: 4rem;
-    }
-
-    .inbox .p-datatable .p-datatable-thead > tr > th,
-    .p-datatable .p-datatable-thead > tr > th {
-        color: black;
-    }
-}
+//.lcms-list {
+//    .p-card .p-datatable .p-datatable-thead,
+//    .p-datatable .p-datatable-thead {
+//        background: #ffffff !important;
+//        height: 4rem;
+//    }
+//
+//    .p-card .p-datatable .p-datatable-thead > tr > th,
+//    .p-datatable .p-datatable-thead > tr > th {
+//        color: black;
+//    }
+//}
+//
+//.lcms-list {
+//    .inbox .p-datatable .p-datatable-thead,
+//    .p-datatable .p-datatable-thead {
+//        background: #ffffff !important;
+//        height: 4rem;
+//    }
+//
+//    .inbox .p-datatable .p-datatable-thead > tr > th,
+//    .p-datatable .p-datatable-thead > tr > th {
+//        color: black;
+//    }
+//}
 
 
 
@@ -467,14 +467,14 @@ lcms-dashboard-view-page h3 {
     font-size: 1.5rem !important;
 }
 
-.p-card .p-datatable .p-datatable-thead {
-    background: #9BC2E6 !important;
-    width: 100%;
-    height: 50px;
-    border-top-left-radius: 10px !important;
-    border-top-right-radius: 10px !important;
-    overflow: hidden; // Add this line
-}
+//.p-card .p-datatable .p-datatable-thead {
+//    background: #9BC2E6 !important;
+//    width: 100%;
+//    height: 50px;
+//    border-top-left-radius: 10px !important;
+//    border-top-right-radius: 10px !important;
+//    overflow: hidden; // Add this line
+//}
 
 .p-card .p-datatable {
     border-top-left-radius: 10px !important;
@@ -546,15 +546,15 @@ p-toolbar h5 {
     text-transform: uppercase;
 }
 
-.p-tabview-nav {
-    border-top-left-radius: 15px !important;
-    border-top-right-radius: 15px !important;
-}
+//.p-tabview-nav {
+//    border-top-left-radius: 15px !important;
+//    border-top-right-radius: 15px !important;
+//}
 
-.p-tabview .p-tabview-nav li .p-tabview-nav-link {
-    border-top-left-radius: 15px !important;
-    border-top-right-radius: 15px !important;
-}
+//.p-tabview .p-tabview-nav li .p-tabview-nav-link {
+//    border-top-left-radius: 15px !important;
+//    border-top-right-radius: 15px !important;
+//}
 
 
 
@@ -582,9 +582,25 @@ p-toolbar h5 {
 
     .pi-ellipsis-v,
     .pi-print,
-    .pi-times {
+    .pi-times,
+    .pi-chevron-down,
+    .pi-chevron-right,
+    .pi-eye{
         color: black !important;
         font-size: 1.5rem !important;
+    }
+}
+
+.lcms-list-menu-icon {
+    .p-button-icon-only {
+        background: black !important;
+    }
+
+    .pi-chevron-down,
+    .pi-chevron-right,
+    .pi-eye{
+        color: white !important;
+        font-size: 1.1rem !important;
     }
 }
 
@@ -605,11 +621,6 @@ p-toolbar h5 {
             margin: 0 !important;
             color: #9e9e9e !important;
         }
-
-        .p-tabview-panels {
-            margin-top: 1rem !important;
-            padding: 0 !important;
-        }
     }
 
     .lcms-flow-state-badge {
@@ -617,11 +628,11 @@ p-toolbar h5 {
     }
 }
 
-.l-card {
-    &.p-card {
-        margin-bottom: 1rem !important;
-    }
-}
+//.l-card {
+//    &.p-card {
+//        margin-bottom: 1rem !important;
+//    }
+//}
 
 .l-number-card {
     &.p-card {
@@ -724,10 +735,6 @@ p-toolbar h5 {
     color: white;
 }
 
-.p-tabview .p-tabview-nav li .p-tabview-nav-link {
-    padding-top: 0;
-}
-
 
 
 
@@ -790,14 +797,6 @@ p-toolbar h5 {
 
 
 /* Task Button Start */
-
-
-
-
-
-.p-tabview .p-tabview-nav li .p-tabview-nav-link {
-    padding-top: 0;
-}
 
 
 

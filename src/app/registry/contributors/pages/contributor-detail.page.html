@@ -1,4 +1,4 @@
-<div class="l-card p-card px-3 py-3">
+<div class="p-card mb-3 p-5">
     <div class="flex justify-content-between align-items-center">
         <div class="flex-row justify-content-between">
             <h3 class="mb-1 task-title-header">{{ 'registry.contributor.list.title' | translate }}</h3>
@@ -31,9 +31,7 @@
         </div>
     </div>
 
-    <p-divider>
-        <div class="my-3"></div>
-    </p-divider>
+    <p-divider><div class="my-3"></div></p-divider>
 
     <div class="formgrid grid">
         <div class="field col-3 mb-6">
@@ -85,366 +83,374 @@
     </div>
 </div>
 
-<div class="lcms-list col-12 flex-column flex-grow-1 flex-shrink-0 flex-auto">
-    <div class="p-card p-5">
-        <p-tabView>
-            <p-tabPanel header="Services ({{(contributorServices$|async).length}})">
-                <p-table
-                    [value]="(contributorServices$|async) || []"
-                    dataKey="id">
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th style="width: 3rem"></th>
-                            <th class="col-2 text-left">MilitaryNo</th>
-                            <th class="col-2 text-center">Force</th>
-                            <th class="col-4 text-center">Service</th>
-                            <th class="col-2 text-center">Status</th>
-                            <th class="col-2 text-center">Action</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template let-rowData pTemplate="body" let-expanded="expanded">
-                        <tr>
-                            <td>
-                                <button type="button" pButton pRipple [pRowToggler]="rowData"
-                                        class="lcms-task-menu-icon"
-                                        [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
-                            </td>
-                            <td class="text-left">
-                                <p>
-                                    <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
-                                </p>
-                            </td>
-                            <td class="text-center">
+<div class="p-card mb-3 p-5 flex-column flex-grow-1 flex-shrink-0 flex-auto">
+    <p-tabView>
+        <p-tabPanel header="Services ({{(contributorServices$|async).length}})">
+            <p-table
+                [value]="(contributorServices$|async) || []"
+                dataKey="id">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th style="width: 3rem"></th>
+                        <th class="col-2 text-left text-black-alpha-90">MilitaryNo</th>
+                        <th class="col-2 text-center text-black-alpha-90">Force</th>
+                        <th class="col-4 text-center text-black-alpha-90">Service</th>
+                        <th class="col-2 text-center text-black-alpha-90">Status</th>
+                        <th class="col-2 text-center text-black-alpha-90">Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body" let-expanded="expanded">
+                    <tr>
+                        <td>
+                            <p-button
+                                    pRipple
+                                    class="lcms-list-menu-icon"
+                                    [pRowToggler]="rowData"
+                                    [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'">
+                            </p-button>
+                        </td>
+                        <td class="text-left">
+                            <p>
+                                <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
+                            </p>
+                        </td>
+                        <td class="text-center">
                                 <span
                                     [class]="'contributor-service-badge military-force-' + rowData?.militaryForce.toLowerCase()">
                                     {{ rowData?.militaryForce | militaryForcePipe }}
                                 </span>
-                            </td>
-                            <td class="text-center">
+                        </td>
+                        <td class="text-center">
                                 <span
                                     [class]="'contributor-service-badge military-service-' + rowData?.militaryService.toLowerCase()">
                                     {{ rowData?.militaryService | militaryServicePipe }}
                                 </span>
-                            </td>
-                            <td class="text-center">
+                        </td>
+                        <td class="text-center">
                                 <span
                                     [class]="'contributor-service-badge status-' + rowData?.serviceStatus.toLowerCase()">
                                     {{ rowData?.serviceStatus }}
                                 </span>
-                            </td>
-                            <td class="text-center">
-                                <p-button pRipple
-                                          class="ml-1"
-                                          [pTooltip]="'View'"
-                                          [icon]="'pi pi-eye'"
-                                          (click)="viewService(rowData)">
-                                </p-button>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="rowexpansion" let-rowData>
-                        <tr>
-                            <td colspan="6">
-                                <div class="formgrid grid">
-                                    <div class="field col-6">
-                                        <label class="text-gray-500">Start</label>
-                                        <p>{{ rowData?.startDate }}</p>
-                                    </div>
-                                    <div class="field col-6">
-                                        <label class="text-gray-500">Commissioned</label>
-                                        <p>{{ rowData?.commissionedDate }}</p>
-                                    </div>
-                                    <div class="field col-6">
-                                        <label class="text-gray-500">End</label>
-                                        <p>{{ rowData?.endDate }}</p>
-                                    </div>
-                                    <div class="field col-6">
-                                        <label class="text-gray-500">Rank</label>
-                                        <p>{{ rowData?.rankCode?.code }} - {{ rowData?.rankCode?.description }}</p>
-                                    </div>
+                        </td>
+                        <td class="text-center">
+                            <p-button pRipple
+                                      class="ml-1 lcms-list-menu-icon"
+                                      [pTooltip]="'View'"
+                                      [icon]="'pi pi-eye'"
+                                      (click)="viewService(rowData)">
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="rowexpansion" let-rowData>
+                    <tr>
+                        <td colspan="6">
+                            <div class="formgrid grid">
+                                <div class="field col-6">
+                                    <label class="text-gray-500">Start</label>
+                                    <p>{{ rowData?.startDate }}</p>
                                 </div>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
-            </p-tabPanel>
+                                <div class="field col-6">
+                                    <label class="text-gray-500">Commissioned</label>
+                                    <p>{{ rowData?.commissionedDate }}</p>
+                                </div>
+                                <div class="field col-6">
+                                    <label class="text-gray-500">End</label>
+                                    <p>{{ rowData?.endDate }}</p>
+                                </div>
+                                <div class="field col-6">
+                                    <label class="text-gray-500">Rank</label>
+                                    <p>{{ rowData?.rankCode?.code }} - {{ rowData?.rankCode?.description }}</p>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
+        </p-tabPanel>
 
-            <p-tabPanel header="Accounts ({{(contributorAccounts$|async).length}})">
-                <p-table
-                    [value]="(contributorAccounts$|async) || []"
-                    dataKey="id">
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th style="width: 3rem"></th>
-                            <th class="col-2 text-left">Account No</th>
-                            <th class="col-2 text-center">Type</th>
-                            <th class="col-2 text-center">Start</th>
-                            <th class="col-2 text-center">End</th>
-                            <th class="col-2 text-center">Status</th>
-                            <th class="col-2 text-center">Action</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template let-rowData pTemplate="body" let-expanded="expanded">
-                        <tr>
-                            <td>
-                                <button type="button" pButton pRipple [pRowToggler]="rowData"
-                                        class="lcms-task-menu-icon"
-                                        [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.accountNo }}
-                            </td>
-                            <td class="text-center">
+        <p-tabPanel header="Accounts ({{(contributorAccounts$|async).length}})">
+            <p-table
+                [value]="(contributorAccounts$|async) || []"
+                dataKey="id">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th style="width: 3rem"></th>
+                        <th class="col-2 text-left text-black-alpha-90">Account No</th>
+                        <th class="col-2 text-center text-black-alpha-90">Type</th>
+                        <th class="col-2 text-center text-black-alpha-90">Start</th>
+                        <th class="col-2 text-center text-black-alpha-90">End</th>
+                        <th class="col-2 text-center text-black-alpha-90">Status</th>
+                        <th class="col-2 text-center text-black-alpha-90">Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body" let-expanded="expanded">
+                    <tr>
+                        <td>
+                            <p-button
+                                pRipple
+                                class="lcms-list-menu-icon"
+                                [pRowToggler]="rowData"
+                                [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'">
+                            </p-button>
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.accountNo }}
+                        </td>
+                        <td class="text-center">
                                 <span [class]="'contributor-account-badge type-' + rowData?.accountType.toLowerCase()">
                                     {{ rowData?.accountType }}
                                 </span>
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.startDate | date:'yyyy-MM-dd' }}
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.endDate | date:'yyyy-MM-dd' }}
-                            </td>
-                            <td class="text-center">
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.startDate | date:'yyyy-MM-dd' }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.endDate | date:'yyyy-MM-dd' }}
+                        </td>
+                        <td class="text-center">
                                 <span
                                     [class]="'contributor-account-badge status-' + rowData?.accountStatus.toLowerCase()">
                                     {{ rowData?.accountStatus }}
                                 </span>
-                            </td>
-                            <td class="text-center">
-                                <p-button pRipple
-                                          class="ml-1"
-                                          [pTooltip]="'View'"
-                                          [icon]="'pi pi-eye'"
-                                          (click)="viewAccount(rowData)">
-                                </p-button>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="rowexpansion" let-rowData>
-                        <tr>
-                            <td colspan="6">
-                                <div class="formgrid grid">
-                                    <div class="field col-6">
-                                        <label class="text-gray-500">Opening Balance</label>
-                                        <p>{{ rowData?.openingBalance }}</p>
-                                    </div>
-                                    <div class="field col-6">
-                                        <label class="text-gray-500">Current Balance</label>
-                                        <p>{{ rowData?.currentBalance }}</p>
-                                    </div>
-                                    <div class="field col-6">
-                                        <label class="text-gray-500">Start</label>
-                                        <p>{{ rowData?.startDate }}</p>
-                                    </div>
-                                    <div class="field col-6">
-                                        <label class="text-gray-500">Dormant</label>
-                                        <p>{{ rowData?.dormantDate }}</p>
-                                    </div>
-                                    <div class="field col-6">
-                                        <label class="text-gray-500">End</label>
-                                        <p>{{ rowData?.endDate }}</p>
-                                    </div>
+                        </td>
+                        <td class="text-center">
+                            <p-button pRipple
+                                      class="ml-1 lcms-list-menu-icon"
+                                      [pTooltip]="'View'"
+                                      [icon]="'pi pi-eye'"
+                                      (click)="viewService(rowData)">
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="rowexpansion" let-rowData>
+                    <tr>
+                        <td colspan="6">
+                            <div class="formgrid grid">
+                                <div class="field col-6">
+                                    <label class="text-gray-500">Opening Balance</label>
+                                    <p>{{ rowData?.openingBalance }}</p>
                                 </div>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
-
-            </p-tabPanel>
-            <p-tabPanel header="Contributions">
-                <p-table
-                    [value]="(contributions$|async) || []"
-                    dataKey="id">
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th class="col-1 text-left">Period</th>
-                            <th class="col-2 text-center">Contribution Date</th>
-                            <th class="text-left">Ctbn Code</th>
-                            <th class="col-1-5 text-right">Employee</th>
-                            <th class="text-left">Ctbn Code</th>
-                            <th class="col-1-5 text-right">Employer</th>
-                            <th class="col-1-5 text-center">Status</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template let-rowData pTemplate="body">
-                        <tr>
-                            <td class="text-left">
-                                {{ rowData?.year }}/{{ rowData?.month }}
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.contributionDate }}
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.employeeContributionCode?.code }}
-                                - {{ rowData?.employeeContributionCode?.description }}
-                            </td>
-                            <td class="text-right">
-                                {{ rowData?.employeeAmount | number:'1.2-2' }}
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.employerContributionCode?.code }}
-                                - {{ rowData?.employerContributionCode?.description }}
-                            </td>
-                            <td class="text-right">
-                                {{ rowData?.employerAmount | number:'1.2-2' }}
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.contributionStatus }}
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
-
-            </p-tabPanel>
-            <p-tabPanel header="Audits">
-                <p-table
-                    [value]="(contributorAudits$|async) || []"
-                    dataKey="id">
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th class="col-3 text-left">Date</th>
-                            <th class="col-1 text-left">User</th>
-                            <th class="col-8 text-center">Description</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template let-rowData pTemplate="body">
-                        <tr>
-                            <td class="text-left">
-                                {{ rowData?.auditedDate | date:'yyyy-MM-dd hh:mm:ss' }}
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.user?.username }}
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.description }}
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="summary">
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
-
-            </p-tabPanel>
-            <p-tabPanel header="Beneficiaries">
-                <p-table
-                    [value]="(contributorBeneficiaries$|async) || []"
-                    dataKey="id">
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th style="width: 3rem"></th>
-                            <th class="col-2">Id No</th>
-                            <th class="col-6 text-left">Name</th>
-                            <th class="col-2 text-left">Phone</th>
-                            <th class="col-2 text-center">Relation</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template let-rowData pTemplate="body" let-expanded="expanded">
-                        <tr>
-                            <td>
-                                <button type="button" pButton pRipple [pRowToggler]="rowData"
-                                        class="lcms-task-menu-icon"
-                                        [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.identityNo }}
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.name }}
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.phone }}
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.relation | relationPipe }}
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="rowexpansion" let-rowData>
-                        <tr>
-                            <td colspan="6">
-                                <div class="formgrid grid">
-                                    <div class="field col-6">
-                                        <label class="text-gray-500">Address</label>
-                                        <p>{{ rowData?.address1 }}</p>
-                                        <p>{{ rowData?.address2 }}</p>
-                                        <p>{{ rowData?.address3 }}</p>
-                                        <p>{{ rowData?.postcode }}</p>
-                                    </div>
+                                <div class="field col-6">
+                                    <label class="text-gray-500">Current Balance</label>
+                                    <p>{{ rowData?.currentBalance }}</p>
                                 </div>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="summary">
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
+                                <div class="field col-6">
+                                    <label class="text-gray-500">Start</label>
+                                    <p>{{ rowData?.startDate }}</p>
+                                </div>
+                                <div class="field col-6">
+                                    <label class="text-gray-500">Dormant</label>
+                                    <p>{{ rowData?.dormantDate }}</p>
+                                </div>
+                                <div class="field col-6">
+                                    <label class="text-gray-500">End</label>
+                                    <p>{{ rowData?.endDate }}</p>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
 
-            </p-tabPanel>
-            <p-tabPanel header="Additional Infos">
-                <div class="formgrid grid">
-                    <div class="field col-4">
-                        <label class="text-gray-500">Name</label>
-                        <p>{{ contributor?.name }}</p>
+        </p-tabPanel>
+        <p-tabPanel header="Contributions">
+            <p-table
+                [value]="(contributions$|async) || []"
+                dataKey="id">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-1 text-left text-black-alpha-90">Period</th>
+                        <th class="col-2 text-center text-black-alpha-90">Contribution Date</th>
+                        <th class="text-left text-black-alpha-90">Ctbn Code</th>
+                        <th class="col-1-5 text-right text-black-alpha-90">Employee</th>
+                        <th class="text-left text-black-alpha-90">Ctbn Code</th>
+                        <th class="col-1-5 text-right text-black-alpha-90">Employer</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">Status</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body">
+                    <tr>
+                        <td class="text-left">
+                            {{ rowData?.year }}/{{ rowData?.month }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.contributionDate }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.employeeContributionCode?.code }}
+                            - {{ rowData?.employeeContributionCode?.description }}
+                        </td>
+                        <td class="text-right">
+                            {{ rowData?.employeeAmount | number:'1.2-2' }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.employerContributionCode?.code }}
+                            - {{ rowData?.employerContributionCode?.description }}
+                        </td>
+                        <td class="text-right">
+                            {{ rowData?.employerAmount | number:'1.2-2' }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.contributionStatus }}
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
                     </div>
-                    <div class="field col-4">
-                        <label class="text-gray-500">NRIC</label>
-                        <p>{{ contributor?.nricNo }}</p>
+                </ng-template>
+            </p-table>
+
+        </p-tabPanel>
+        <p-tabPanel header="Audits">
+            <p-table
+                [value]="(contributorAudits$|async) || []"
+                dataKey="id">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-3 text-left text-black-alpha-90">Date</th>
+                        <th class="col-1 text-left text-black-alpha-90">User</th>
+                        <th class="col-8 text-center text-black-alpha-90">Description</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body">
+                    <tr>
+                        <td class="text-left">
+                            {{ rowData?.auditedDate | date:'yyyy-MM-dd hh:mm:ss' }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.user?.username }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.description }}
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
                     </div>
-                    <div class="field col-4">
-                        <label class="text-gray-500">BirthDate</label>
-                        <p>{{ contributor?.birthDate | date:'yyyy-mm-dd' }}</p>
+                </ng-template>
+            </p-table>
+
+        </p-tabPanel>
+        <p-tabPanel header="Beneficiaries">
+            <p-table
+                [value]="(contributorBeneficiaries$|async) || []"
+                dataKey="id">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th style="width: 3rem"></th>
+                        <th class="col-2 text-black-alpha-90">Id No</th>
+                        <th class="col-6 text-left text-black-alpha-90">Name</th>
+                        <th class="col-2 text-left text-black-alpha-90">Phone</th>
+                        <th class="col-2 text-center text-black-alpha-90">Relation</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body" let-expanded="expanded">
+                    <tr>
+                        <td>
+                            <p-button
+                                pRipple
+                                class="lcms-list-menu-icon"
+                                [pRowToggler]="rowData"
+                                [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'">
+                            </p-button>
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.identityNo }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.name }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.phone }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.relation | relationPipe }}
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="rowexpansion" let-rowData>
+                    <tr>
+                        <td colspan="6">
+                            <div class="formgrid grid">
+                                <div class="field col-6">
+                                    <label class="text-gray-500">Address</label>
+                                    <p>{{ rowData?.address1 }}</p>
+                                    <p>{{ rowData?.address2 }}</p>
+                                    <p>{{ rowData?.address3 }}</p>
+                                    <p>{{ rowData?.postcode }}</p>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
                     </div>
-                    <div class="field col-4">
-                        <label class="text-gray-500">Registered Date</label>
-                        <p>{{ contributor?.registeredDate | date:'yyyy-mm-dd' }}</p>
-                    </div>
-                    <div class="field col-4">
-                        <label class="text-gray-500">Current Military No</label>
-                        <p>{{ contributor?.militaryNo }}</p>
-                    </div>
-                    <div class="field col-4">
-                        <label class="text-gray-500">Service</label>
-                        <p>{{ contributor?.currentService?.militaryService | militaryServicePipe }}</p>
-                    </div>
-                    <div class="field col-4">
-                        <label class="text-gray-500">Gender</label>
-                        <p>{{ contributor?.gender | genderPipe }}</p>
-                    </div>
-                    <div class="field col-4">
-                        <label class="text-gray-500">Religion</label>
-                        <p>{{ contributor?.religion | religionPipe }}</p>
-                    </div>
+                </ng-template>
+            </p-table>
+
+        </p-tabPanel>
+        <p-tabPanel header="Additional Infos">
+            <div class="formgrid grid">
+                <div class="field col-4">
+                    <label class="text-gray-500">Name</label>
+                    <p>{{ contributor?.name }}</p>
                 </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">NRIC</label>
+                    <p>{{ contributor?.nricNo }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">BirthDate</label>
+                    <p>{{ contributor?.birthDate | date:'yyyy-mm-dd' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Registered Date</label>
+                    <p>{{ contributor?.registeredDate | date:'yyyy-mm-dd' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Current Military No</label>
+                    <p>{{ contributor?.militaryNo }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Service</label>
+                    <p>{{ contributor?.currentService?.militaryService | militaryServicePipe }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Gender</label>
+                    <p>{{ contributor?.gender | genderPipe }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500">Religion</label>
+                    <p>{{ contributor?.religion | religionPipe }}</p>
+                </div>
+            </div>
 
-            </p-tabPanel>
-        </p-tabView>
-    </div>
+        </p-tabPanel>
+    </p-tabView>
 </div>
+
 
 <p-toast></p-toast>
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

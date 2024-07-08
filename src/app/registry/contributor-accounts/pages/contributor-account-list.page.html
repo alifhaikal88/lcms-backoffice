@@ -18,82 +18,79 @@
                 </form>
             </ng-template>
         </p-toolbar>
-
-        <div class="lcms-list">
-            <div class="p-card p-3">
-                <p-table
-                    dataKey="id"
-                    [value]="(contributorAccounts$|async)?.data || []"
-                    [totalRecords]="(contributorAccounts$|async)?.totalSize || 0"
-                    [paginator]="true"
-                    [rows]="10"
-                    [lazy]="true"
-                    (onLazyLoad)="loadContributorAccounts($event)"
-                    [globalFilterFields]="['code', 'description']"
-                    [rowHover]="true"
-                    [showCurrentPageReport]="true"
-                    [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th class="col-1-5 text-left">Account No</th>
-                            <th class="text-left">Name</th>
-                            <th class="col-1-5 text-center">Type</th>
-                            <th class="col-1-5 text-center">Start Date</th>
-                            <th class="col-1-5 text-center">End Date</th>
-                            <th class="col-1-5 text-center">Status</th>
-                            <th class="col-1-5 text-center">Action</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template let-rowData pTemplate="body">
-                        <tr>
-                            <td class="text-left">
-                                <lcms-clipboard-copy [textToCopy]="rowData?.accountNo"></lcms-clipboard-copy>
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.contributor?.name }}
-                            </td>
-                            <td class="text-center">
+        <div class="p-card p-3">
+            <p-table
+                dataKey="id"
+                [value]="(contributorAccounts$|async)?.data || []"
+                [totalRecords]="(contributorAccounts$|async)?.totalSize || 0"
+                [paginator]="true"
+                [rows]="10"
+                [lazy]="true"
+                (onLazyLoad)="loadContributorAccounts($event)"
+                [globalFilterFields]="['code', 'description']"
+                [rowHover]="true"
+                [showCurrentPageReport]="true"
+                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-1-5 text-left text-black-alpha-90">Account No</th>
+                        <th class="text-left text-black-alpha-90">Name</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">Type</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">Start Date</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">End Date</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">Status</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body">
+                    <tr>
+                        <td class="text-left">
+                            <lcms-clipboard-copy [textToCopy]="rowData?.accountNo"></lcms-clipboard-copy>
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.contributor?.name }}
+                        </td>
+                        <td class="text-center">
                             <span [class]="'contributor-account-badge type-' + rowData?.accountType.toLowerCase()">
                                 {{ rowData?.accountType | contributorAccountTypePipe }}
                             </span>
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.startDate }}
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.endDate }}
-                            </td>
-                            <td class="text-center">
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.startDate }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.endDate }}
+                        </td>
+                        <td class="text-center">
                             <span [class]="'contributor-account-badge status-' + rowData?.accountStatus.toLowerCase()">
                                 {{ rowData?.accountStatus | contributorAccountStatusPipe }}
                             </span>
-                            </td>
-                            <td class="text-center">
-                                <p-button pRipple
-                                          class="ml-1"
-                                          [pTooltip]="'View'"
-                                          [icon]="'pi pi-eye'"
-                                          (click)="view(rowData)">
-                                </p-button>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="footer">
-                        <tr>
-                            <td colspan="12" class="bg-white border-0">
-                                <div class="flex align-items-center justify-content-center mt-6">
-                                    In total there are {{ (contributorAccounts$|async)?.totalSize }} contributor accounts.
-                                </div>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="flex align-content-center justify-content-center">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
-            </div>
+                        </td>
+                        <td class="text-center">
+                            <p-button pRipple
+                                      class="ml-1 lcms-list-menu-icon"
+                                      [pTooltip]="'View'"
+                                      [icon]="'pi pi-eye'"
+                                      (click)="view(rowData)">
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td colspan="12" class="bg-white border-0">
+                            <div class="flex align-items-center justify-content-center mt-6">
+                                In total there are {{ (contributorAccounts$|async)?.totalSize }} contributor accounts.
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="flex align-content-center justify-content-center">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
         </div>
     </div>
 </div>

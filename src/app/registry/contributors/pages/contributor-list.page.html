@@ -19,89 +19,86 @@
                     </form>
                 </ng-template>
             </p-toolbar>
+        <div class="p-card p-4">
+            <p-table
+                dataKey="id"
+                [value]="(contributors$|async)?.data || []"
+                [totalRecords]="(contributors$|async)?.totalSize || 0"
+                [paginator]="true"
+                [rows]="10"
+                [lazy]="true"
+                (onLazyLoad)="loadContributors($event)"
+                [globalFilterFields]="['contributorNo']"
+                [rowHover]="true"
+                [showCurrentPageReport]="true"
+                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="text-left col-1-5 text-black-alpha-90">{{ 'registry.contributor.list.columns.nricNo' | translate }}</th>
+                        <th class="text-left col-1-5 text-black-alpha-90">{{ 'registry.contributor.list.columns.militaryNo' | translate }}</th>
+                        <th class="text-left text-black-alpha-90">{{ 'registry.contributor.list.columns.name' | translate }}</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.rank' | translate }}</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.service' | translate }}</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.startDate' | translate }}</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.endDate' | translate }}</th>
+                        <th class="col-1 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.status' | translate }}</th>
+                        <th class="col-1 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.action' | translate }}</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData>
+                    <tr>
+                        <td class="text-left">
+                            <lcms-clipboard-copy [textToCopy]="rowData?.nricNo"></lcms-clipboard-copy>
+                        </td>
 
-        <div class="lcms-list">
-            <div class="p-card p-4">
-                <p-table
-                    dataKey="id"
-                    [value]="(contributors$|async)?.data || []"
-                    [totalRecords]="(contributors$|async)?.totalSize || 0"
-                    [paginator]="true"
-                    [rows]="10"
-                    [lazy]="true"
-                    (onLazyLoad)="loadContributors($event)"
-                    [globalFilterFields]="['contributorNo']"
-                    [rowHover]="true"
-                    [showCurrentPageReport]="true"
-                    [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th class="text-left col-1-5">{{ 'registry.contributor.list.columns.nricNo' | translate }}</th>
-                            <th class="text-left col-1-5">{{ 'registry.contributor.list.columns.militaryNo' | translate }}</th>
-                            <th class="text-left">{{ 'registry.contributor.list.columns.name' | translate }}</th>
-                            <th class="col-1-5 text-center">{{ 'registry.contributor.list.columns.rank' | translate }}</th>
-                            <th class="col-1-5 text-center">{{ 'registry.contributor.list.columns.service' | translate }}</th>
-                            <th class="col-1-5 text-center">{{ 'registry.contributor.list.columns.startDate' | translate }}</th>
-                            <th class="col-1-5 text-center">{{ 'registry.contributor.list.columns.endDate' | translate }}</th>
-                            <th class="col-1 text-center">{{ 'registry.contributor.list.columns.status' | translate }}</th>
-                            <th class="col-1 text-center">{{ 'registry.contributor.list.columns.action' | translate }}</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="body" let-rowData>
-                        <tr>
-                            <td class="text-left">
-                                <lcms-clipboard-copy [textToCopy]="rowData?.nricNo"></lcms-clipboard-copy>
-                            </td>
+                        <td class="text-left">
+                            <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
+                        </td>
 
-                            <td class="text-left">
-                                <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
-                            </td>
+                        <td class="text-left">
+                            {{ rowData?.name }}
+                        </td>
 
-                            <td class="text-left">
-                                {{ rowData?.name }}
-                            </td>
+                        <td class="text-center">
+                            {{ rowData?.currentService?.rankCode?.description }}
+                        </td>
 
-                            <td class="text-center">
-                                {{ rowData?.currentService?.rankCode?.description }}
-                            </td>
-
-                            <td class="text-center">
+                        <td class="text-center">
                             <span
                                 [class]="'contributor-service-badge military-service-' + rowData?.currentService?.militaryService.toLowerCase()">
                             {{ rowData?.currentService?.militaryService | militaryServicePipe }}
                             </span>
-                            </td>
+                        </td>
 
-                            <td class="text-center">
-                                {{ rowData?.currentService?.startDate | date:'yyyy-MM-dd' }}
-                            </td>
+                        <td class="text-center">
+                            {{ rowData?.currentService?.startDate | date:'yyyy-MM-dd' }}
+                        </td>
 
-                            <td class="text-center">
-                                {{ rowData?.currentService?.endDate | date:'yyyy-MM-dd' }}
-                            </td>
+                        <td class="text-center">
+                            {{ rowData?.currentService?.endDate | date:'yyyy-MM-dd' }}
+                        </td>
 
-                            <td class="text-center">
+                        <td class="text-center">
                             <span [class]="'contributor-badge status-' + rowData?.contributorStatus.toLowerCase()">
                                 {{ rowData?.contributorStatus | contributorStatusPipe }}
                             </span>
-                            </td>
-                            <td class="text-center">
-                                <p-button pRipple
-                                          class="ml-1"
-                                          [pTooltip]="'View'"
-                                          [icon]="'pi pi-eye'"
-                                          (click)="view(rowData)">
-                                </p-button>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
-            </div>
+                        </td>
+                        <td class="text-center">
+                            <p-button pRipple
+                                      class="ml-1 lcms-list-menu-icon"
+                                      [pTooltip]="'View'"
+                                      [icon]="'pi pi-eye'"
+                                      (click)="view(rowData)">
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
         </div>
     </div>
 </div>
