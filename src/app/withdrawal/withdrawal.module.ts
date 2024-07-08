@@ -540,6 +540,8 @@ import {
 import {
     HousingWithdrawalRequestPage
 } from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-request.page";
+import {WithdrawalTrackerEffects} from "@app/withdrawal/withdrawal-trackers/store/withdrawal-tracker.effect";
+import {WithdrawalTrackerListPage} from "@app/withdrawal/withdrawal-trackers/pages/withdrawal-tracker-list.page";
 
 @NgModule({
     imports: [
@@ -558,6 +560,7 @@ import {
             ProgramEffects,
             WithdrawalChecklistEffects,
             WithdrawalEffects,
+            WithdrawalTrackerEffects,
             ProgramWithdrawalEffects,
             HajjWithdrawalEffects,
             EducationWithdrawalEffects,
@@ -603,6 +606,8 @@ import {
         // withdrawal
         WithdrawalSourceSelect,
         WithdrawalReasonSelect,
+        // withdrawal tracker
+        WithdrawalTrackerListPage,
         // program withdrawal
         ProgramWithdrawalDocumentTable,
         ProgramWithdrawalDocumentChecklistTable,

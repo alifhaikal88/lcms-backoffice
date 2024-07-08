@@ -253,6 +253,7 @@ import {
 } from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-task-detail.page";
 import {HajjWithdrawalReportPage} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-report.page";
 import {WithdrawalLandingPage} from "@app/withdrawal/withdrawals/pages/withdrawal-landing.page";
+import {WithdrawalTrackerListPage} from "@app/withdrawal/withdrawal-trackers/pages/withdrawal-tracker-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -293,8 +294,13 @@ import {WithdrawalLandingPage} from "@app/withdrawal/withdrawals/pages/withdrawa
         },
         {
             path: 'withdrawal-checklists',
-            data: {breadcrumb: 'Withdrawal Checklist'},
+            data: {breadcrumb: 'Withdrawal Checklists'},
             component: WithdrawalChecklistListPage,
+        },
+        {
+            path: 'withdrawal-trackers',
+            data: {breadcrumb: 'Withdrawal Trackers'},
+            component: WithdrawalTrackerListPage,
         },
         {
             path: 'program-withdrawals/inbox',

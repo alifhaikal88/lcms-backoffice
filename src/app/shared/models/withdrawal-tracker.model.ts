@@ -1,6 +1,7 @@
 import {MetaObject} from "@app/shared/models/meta-object.model";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {WithdrawalTrackerStatus} from "@app/shared/models/withdrawal-tracker-status.enum";
+import {EosCodeResult} from "@app/shared/models/eos-code.model";
 
 export interface WithdrawalTracker extends MetaObject {
     uuid: string;
@@ -13,13 +14,14 @@ export interface WithdrawalTracker extends MetaObject {
     approvedDate: Date;
     submittedDate: Date;
     paidDate: Date;
-    trackerStatus:WithdrawalTrackerStatus;
+    trackerStatus: WithdrawalTrackerStatus;
     account: ContributorAccount;
 }
 
 export interface WithdrawalTrackerResult {
     totalSize: number;
     data: WithdrawalTracker[];
+    page: number;
 }
 
 export const initWithdrawalTracker: WithdrawalTracker = {
@@ -37,3 +39,6 @@ export const initWithdrawalTracker: WithdrawalTracker = {
 };
 
 export const initWithdrawalTrackers: WithdrawalTracker[] = [];
+export const initWithdrawalTrackerResult: WithdrawalTrackerResult = {
+    data: [], totalSize: 0, page: 0
+};

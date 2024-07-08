@@ -91,7 +91,6 @@ import {
 } from "@app/shared/models/eos-withdrawal.model";
 import {EosWithdrawalTaskStarter} from "@app/shared/models/eos-withdrawal-task-starter.model";
 import {DormantWithdrawalTaskStarter} from "@app/shared/models/dormant-withdrawal-task-starter.model";
-import {EosCode, EosCodeResult} from "@app/shared/models/eos-code.model";
 import {EscalationCode, EscalationCodeResult} from "@app/shared/models/escalation-code.model";
 import {
     WithdrawalEscalationConfiguration,
@@ -134,8 +133,8 @@ import {
 import {DeathWithdrawalTaskStarter} from "@app/shared/models/death-withdrawal-task-starter.model";
 import {DisabilityWithdrawalTaskStarter} from "@app/shared/models/disability-withdrawal-task-starter.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
-import {DischargeCode, DischargeCodeResult} from "@app/shared/models/discharge-code.model";
 import {DeathWithdrawalBeneficiary} from "@app/shared/models/death-withdrawal-beneficiary.model";
+import {WithdrawalTracker, WithdrawalTrackerResult} from "@app/shared/models/withdrawal-tracker.model";
 
 @Injectable()
 export class WithdrawalService {
@@ -429,6 +428,19 @@ export class WithdrawalService {
         return this.http.post<ApplicationSuccess>(url, null);
     }
 
+    // =================================================================================================================
+    //  WITHDRAWAL TRACKER
+    // =================================================================================================================
+
+    findPagedWithdrawalTrackers(filter: string, page: number): Observable<WithdrawalTrackerResult> {
+        const url = `${this.ENDPOINT_API}/withdrawal-trackers?filter=${filter}&page=${page}`;
+        return this.http.get<WithdrawalTrackerResult>(url);
+    }
+
+    findWithdrawalTrackerByUuid(uuid: string): Observable<WithdrawalTracker> {
+        const url = `${this.ENDPOINT_API}/withdrawal-trackers/${uuid}`;
+        return this.http.get<WithdrawalTracker>(url);
+    }
 
     // =================================================================================================================
     // PROGRAM WITHDRAWAL

@@ -53,6 +53,8 @@ import {fiftyWithdrawalReducer} from "@app/withdrawal/fifty-withdrawals/store/fi
 import {voluntaryWithdrawalReducer} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.reducer";
 import {deathWithdrawalReducer} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.reducer";
 import {disabilityWithdrawalReducer} from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.reducer";
+import {WithdrawalTrackerState} from "@app/withdrawal/withdrawal-trackers/store/withdrawal-tracker.state";
+import {withdrawalTrackerReducer} from "@app/withdrawal/withdrawal-trackers/store/withdrawal-tracker.reducer";
 
 export const FEATURE_NAME = 'withdrawal';
 export const selectWithdrawalModuleState = createFeatureSelector<WithdrawalModuleState>(
@@ -68,6 +70,7 @@ export interface WithdrawalModuleState {
     withdrawalChecklistState: WithdrawalChecklistState;
     programState: ProgramState;
     withdrawalState: WithdrawalState;
+    withdrawalTrackerState: WithdrawalTrackerState;
     programWithdrawalState: ProgramWithdrawalState;
     hajjWithdrawalState: HajjWithdrawalState;
     educationWithdrawalState: EducationWithdrawalState;
@@ -91,6 +94,7 @@ export const reducers: ActionReducerMap<WithdrawalModuleState> = {
     withdrawalChecklistState: withdrawalChecklistReducer,
     programState: programReducer,
     withdrawalState: withdrawalReducer,
+    withdrawalTrackerState: withdrawalTrackerReducer,
     programWithdrawalState: programWithdrawalReducer,
     hajjWithdrawalState: hajjWithdrawalReducer,
     educationWithdrawalState: educationWithdrawalReducer,
