@@ -1,12 +1,21 @@
 import {JwtHelperService} from '@auth0/angular-jwt';
 import {HttpBackend, HttpClient, HttpHeaders} from '@angular/common/http';
 import {LoginRequest} from '../core/authentication/models/login-request.model';
-import {Observable} from 'rxjs';
+import {Observable, timer} from 'rxjs';
 import {ApplicationSuccess} from '../shared/models/application-success.model';
-import {AUTH_STAFF, TOKEN_AUTH_PASSWORD, TOKEN_AUTH_USERNAME, TOKEN_NAME} from '../app.constants';
+import {
+    AUTH_STAFF,
+    AUTH_USER,
+    SESSION_EXPIRED,
+    TOKEN_AUTH_PASSWORD,
+    TOKEN_AUTH_USERNAME,
+    TOKEN_NAME
+} from '../app.constants';
 import {environment} from "@app/environments/environment";
 import {AuthResult} from "@app/shared/models/auth-result.model";
 import {Injectable} from "@angular/core";
+import {Store} from "@ngrx/store";
+import {logoutAction, notifyTimeoutAction} from "@app/core/authentication/store/authentication.action";
 
 @Injectable()
 export class AuthenticationService {
@@ -18,9 +27,11 @@ export class AuthenticationService {
     public parsedToken: any;
     private readonly httpOptions: any;
     private httpClient: HttpClient;
+    private timeoutTimer$: any;
 
     constructor(private http: HttpClient,
                 private handler: HttpBackend,
+                private store: Store<any>,
                 private jwtHelper: JwtHelperService) {
         let v = btoa(TOKEN_AUTH_USERNAME + ':' + TOKEN_AUTH_PASSWORD);
         this.httpOptions = {
@@ -64,6 +75,8 @@ export class AuthenticationService {
     flushStorage() {
         localStorage.removeItem(TOKEN_NAME);
         localStorage.removeItem(AUTH_STAFF);
+        localStorage.removeItem(AUTH_USER);
+        this.removeSessionTimeOut();
     }
 
     public getRoles(): string[] {
@@ -74,5 +87,65 @@ export class AuthenticationService {
 
     public getToken() {
         return localStorage.getItem(TOKEN_NAME);
+    }
+
+    private setSessionTimeOut(period) {
+        localStorage.setItem(SESSION_EXPIRED, period);
+    }
+    private getSessionTimeOut() {
+        return localStorage.getItem(SESSION_EXPIRED);
+    }
+    private removeSessionTimeOut() {
+        localStorage.removeItem(SESSION_EXPIRED);
+    }
+    private getTimeout() {
+        var item = localStorage.getItem(AUTH_USER);
+        var user = JSON.parse(item);
+        return user.profile.timeout;
+    }
+
+    public refreshSessionTimeOut() {
+        if (this.getTimeout() ) {
+            var dt = new Date();
+            dt.setMinutes(dt.getMinutes() +  (parseInt(this.getTimeout())));
+            this.setSessionTimeOut(dt.getTime())
+        }
+    }
+    public startSessionChecker() {
+        if (this.getTimeout() ) {
+            if (!this.timeoutTimer$) {
+                this.timeoutTimer$ = timer(5000, 5000)
+                    .subscribe(() => {
+                        this.validateSession();
+                    })
+            }
+        }
+    }
+    public stopSessionChecker() {
+        if (this.timeoutTimer$) {
+            this.timeoutTimer$.unsubscribe();
+            this.timeoutTimer$ = undefined;
+        }
+    }
+
+    private validateSession() {
+        var sessionTimeOut = this.getSessionTimeOut();
+        var dt = new Date(parseInt(sessionTimeOut));
+        var diff = dt.getTime() - new Date().getTime();
+
+        if (diff < (30 * 1000)) {
+            this.store.dispatch(notifyTimeoutAction());
+            return false;
+        } else if (new Date() > dt) {
+            this.store.dispatch(logoutAction());
+            return false;
+        }
+        return true;
+    }
+
+    public validateAndExtendSession() {
+        if (this.validateSession()) {
+            this.refreshSessionTimeOut()
+        }
     }
 }

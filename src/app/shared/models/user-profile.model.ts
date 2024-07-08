@@ -8,6 +8,7 @@ export interface UserProfile {
     defaultDashboard: string;
     defaultDashboardUri: string;
     maxLimit: number;
+    timeout: number;
 }
 
 export const initUserProfile: UserProfile = {
@@ -19,5 +20,6 @@ export const initUserProfile: UserProfile = {
     scale: 0,
     defaultDashboard: "",
     defaultDashboardUri: "",
-    maxLimit: 0
+    maxLimit: 0,
+    timeout: 30
 }

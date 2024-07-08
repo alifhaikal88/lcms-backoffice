@@ -10,6 +10,7 @@ export const LOGOUT = '[Authentication] Logout';
 export const LOGOUT_SUCCESS = '[Authentication] Logout Success';
 export const LOGOUT_ERROR = '[Authentication] Logout Error';
 export const SET_TOKEN = '[Authentication] Set Token';
+export const NOTIFY_TIMEOUT = '[Authentication] Notify Time Out';
 
 export const loginAction = createAction(
     LOGIN,
@@ -40,3 +41,6 @@ export const logoutErrorAction = createAction(
 export const setTokenAction = createAction(
     SET_TOKEN,
     props<{ token: string }>());
+
+export const notifyTimeoutAction = createAction(
+    NOTIFY_TIMEOUT);

@@ -5,6 +5,8 @@ export const AUTH_USER = 'lcms-platform-auth-user';
 export const AUTH_STAFF = 'lcms-platform-auth-staff';
 export const AUTH_MODULES = 'lcms-platform-auth-modules';
 export const TOKEN_NAME = 'lcms-platform-token';
+
+export const SESSION_EXPIRED = 'lcms-session-expired';
 export const LIMIT = 10;
 export const LIMIT_12 = 12;
 export const LIMIT_50 = 50;

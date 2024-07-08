@@ -46,6 +46,7 @@ export class AuthGuard implements CanActivate, CanActivateChild, CanLoad {
     async validate(routeData: Data | undefined): Promise<boolean> {
         if (this.authenticationService.isLoggedIn) {
             if (this.authenticationService.getRoles()) {
+                this.authenticationService.startSessionChecker();
                 // if (this.authenticationService.getRoles().includes('ROLE_STAFF')) {
                 return true;
                 // } else {

@@ -10,7 +10,7 @@ import {
     loginSuccessAction,
     logoutAction,
     logoutErrorAction,
-    logoutSuccessAction
+    logoutSuccessAction, notifyTimeoutAction
 } from '@app/core/authentication/store/authentication.action';
 import {IdentityService} from '@app/services/identity.service';
 import {AUTH_STAFF, AUTH_USER, TOKEN_NAME} from '@app/app.constants';
@@ -18,6 +18,8 @@ import {JwtHelperService} from '@auth0/angular-jwt';
 import {AuthResult} from "@app/shared/models/auth-result.model";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LayoutService} from "@app/layout/service/app.layout.service";
+import {ConfirmationService} from "primeng/api";
+import {Store} from "@ngrx/store";
 
 @UntilDestroy()
 @Injectable()
@@ -29,6 +31,8 @@ export class AuthenticationEffects {
                 private jwtHelper: JwtHelperService,
                 private layoutService: LayoutService,
                 private authenticationService: AuthenticationService,
+                private store: Store<any>,
+                private confirmationService: ConfirmationService,
                 private identityService: IdentityService) {
     }
 
@@ -88,6 +92,7 @@ export class AuthenticationEffects {
                 ofType(logoutSuccessAction),
                 tap(action => {
                     this.authenticationService.flushStorage();
+                    this.authenticationService.stopSessionChecker();
                     this.navigateLogoutSuccess();
                 }),
             ),
@@ -104,11 +109,34 @@ export class AuthenticationEffects {
         {dispatch: false}
     );
 
+
+    notifyTimeout$ = createEffect( () =>  this.action$.pipe(
+            ofType(notifyTimeoutAction),
+            tap(action => {
+                setTimeout(() => {
+                    console.log('in notifytimeout effect')
+                    this.confirmationService.confirm({
+                        header: 'Perhatian',
+                        message: 'Sesi akan tamat dalam masa 30 saat, teruskan sesi?',
+                        key: 'globalConfirmMessage',
+                        acceptLabel: 'Ya',
+                        rejectLabel: 'Tidak',
+                        accept: () => { this.authenticationService.refreshSessionTimeOut() },
+                        reject: () => { this.store.dispatch(logoutAction()); },
+                    });
+                }, 0);
+            }),
+        ),
+        {dispatch: false}
+    );
+
     populateAuthenticatedUser(): void {
         console.log('populateAuthenticatedUser');
         this.identityService.authenticatedUser().subscribe(
             user => {
                 localStorage.setItem(AUTH_USER, JSON.stringify(user));
+                this.authenticationService.refreshSessionTimeOut();
+                this.authenticationService.startSessionChecker();
             }
         );
     }
