@@ -21,37 +21,34 @@
         </div>
     </div>
 
-    <p-divider class="lcms-task-card-divider"></p-divider>
+    <p-divider><div class="my-3"></div></p-divider>
 
     <div class="formgrid grid lcms-task-card-field" *ngIf="hajjWithdrawalTask && hajjWithdrawalTask.document as
         document">
-        <div class="field col-4">
+        <div class="field col-4  mb-6">
             <label class="text-gray-500">Military No</label>
             <p>{{ document.militaryNo }}</p>
         </div>
 
-        <div class="field col-4">
+        <div class="field col-4 mb-6">
             <label class="text-gray-500">Contributor</label>
-            <p>
-                <lcms-contributor-tooltip [contributor]="document.contributor"></lcms-contributor-tooltip>
+            <p class="font-bold">
+                <lcms-infoslide-tooltip [label]="document?.contributor.name"
+                                        [data]="document?.contributor"></lcms-infoslide-tooltip>
             </p>
         </div>
 
-        <div class="field col-4">
+        <div class="field col-4 mb-6">
             <label class="text-gray-500">Account</label>
-            <p>
-                <lcms-contributor-account-tooltip [account]="document.account"></lcms-contributor-account-tooltip>
+            <p class="font-bold">
+                <lcms-infoslide-tooltip [label]="document?.account.accountNo"
+                                        [data]="document?.account"></lcms-infoslide-tooltip>
             </p>
         </div>
 
         <div class="field col-4">
             <label class="text-gray-500">Hajj Verified Date</label>
             <p>{{ document.verifiedDate | date:'yyyy-MM-dd' }}</p>
-        </div>
-
-        <div class="field col-4">
-            <label class="text-gray-800">Rank</label>
-            <p>{{ document.contributor?.currentService?.rankCode.code }}</p>
         </div>
 
         <div class="field col-4">
@@ -64,15 +61,6 @@
             <p>{{ document.contributor?.currentService?.militaryService }}</p>
         </div>
 
-        <div class="field col-4">
-            <label class="text-gray-500">Status</label>
-            <p>{{ document.withdrawalStatus }}</p>
-        </div>
-
-        <div class="field col-4">
-            <label class="text-gray-500">Status</label>
-            <p>{{ document.contributor?.contributorStatus }}</p>
-        </div>
     </div>
 </div>
 

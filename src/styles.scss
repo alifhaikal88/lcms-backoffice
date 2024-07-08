@@ -566,22 +566,6 @@ p-toolbar h5 {
 
 
 
-/* Action Button Start */
-
-
-
-
-
-.p-card .p-button-icon-only {
-    background: black !important;
-    border: none !important;
-}
-
-
-
-
-/* Action Button End */
-
 
 
 
@@ -589,6 +573,20 @@ p-toolbar h5 {
 
 
 
+
+
+.lcms-task-menu-icon {
+    .p-button-icon-only {
+        background: none !important;
+    }
+
+    .pi-ellipsis-v,
+    .pi-print,
+    .pi-times {
+        color: black !important;
+        font-size: 1.5rem !important;
+    }
+}
 
 
 .l-card,
@@ -616,19 +614,6 @@ p-toolbar h5 {
 
     .lcms-flow-state-badge {
         margin-right: 0.75rem !important;
-    }
-
-    .lcms-task-menu-icon {
-        .p-button-icon-only {
-            background: none !important;
-        }
-
-        .pi-ellipsis-v,
-        .pi-print,
-        .pi-times {
-            color: black !important;
-            font-size: 1.5rem !important;
-        }
     }
 }
 
