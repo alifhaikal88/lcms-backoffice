@@ -2,10 +2,11 @@
     <div class="col-12 mt-7">
         <div class="flex align-items-center justify-content-between">
             <h3>Today's Widget </h3>
-            <div>
-                <p-inputSwitch id="autoRefresh" [(ngModel)]="autoRefreshEnabled"
-                               (onChange)="toggleAutoRefresh()"></p-inputSwitch>
+            <div class="flex align-items-center gap-3">
                 <label for="autoRefresh">Auto Refresh</label>
+                <p-inputSwitch id="autoRefresh" [(ngModel)]="autoRefreshEnabled"
+                               (onChange)="toggleAutoRefresh()"
+                               class="flex border-round-3xl border-3 border-white"></p-inputSwitch>
             </div>
         </div>
     </div>
