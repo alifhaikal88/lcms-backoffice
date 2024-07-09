@@ -6,11 +6,14 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {ProgramWithdrawalPage} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal.page";
 import {
     completeProgramWithdrawalTaskAction,
+    findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
+    pickupWithdrawalDocumentAction,
     removeProgramWithdrawalTaskAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {selectProgramWithdrawal,} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
+import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
 @UntilDestroy()
 @Component({
@@ -26,20 +29,12 @@ export class ProgramWithdrawalRegisterPage extends ProgramWithdrawalPage impleme
             this.programWithdrawal = withdrawal;
             if (this.programWithdrawal && this.programWithdrawal.referenceNo) {
                 this.store.dispatch(findWithdrawalDocumentsAction(this.programWithdrawal));
+                this.store.dispatch(findWithdrawalDocumentChecklistsAction(this.programWithdrawal));
                 this.store.dispatch(findWithdrawalTransactionsAction(this.programWithdrawal));
                 this.initializeActionMenu();
                 this.initializePrintMenu();
             }
         });
-
-        this.states = [
-            {status: 'DRAFT', current: false},
-            {status: 'REGISTER', current: false},
-            {status: 'VERIFY', current: true},
-            {status: 'CHECK', current: false},
-            {status: 'APPROVE', current: false}
-        ];
-
     }
 
     override ngAfterViewInit() {
@@ -66,6 +61,16 @@ export class ProgramWithdrawalRegisterPage extends ProgramWithdrawalPage impleme
                 id: 'edit',
                 label: 'Edit',
                 command: (e) => this.showEditorDialog()
+            },
+            {
+                id: 'pickup',
+                label: 'Pickup',
+                command: (e) => this.doPickup()
+            },
+            {
+                id: 'compare',
+                label: 'Doc vs Data',
+                command: (e) => this.doPickup()
             },
         ];
     }
@@ -118,4 +123,10 @@ export class ProgramWithdrawalRegisterPage extends ProgramWithdrawalPage impleme
         });
     }
 
+    doPickup(): void {
+        this.store.dispatch(pickupWithdrawalDocumentAction(this.programWithdrawal));
+    }
+
+    viewDocument(document: WithdrawalDocument): void {
+    }
 }

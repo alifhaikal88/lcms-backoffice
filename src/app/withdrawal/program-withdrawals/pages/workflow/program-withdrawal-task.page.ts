@@ -20,11 +20,20 @@ import {
     resetProgramWithdrawalAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {
+    ProgramWithdrawalPreparePage
+} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-prepare.page";
+import {
+    ProgramWithdrawalRequestPage
+} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-request.page";
+import {
     ProgramWithdrawalRegisterPage
 } from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-register.page";
 import {
     ProgramWithdrawalCheckPage
 } from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-check.page";
+import {
+    ProgramWithdrawalVerifyPage
+} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-verify.page";
 
 @Component({
     selector: 'lcms-program-withdrawal-task-page',
@@ -51,22 +60,42 @@ export class ProgramWithdrawalTaskPage implements OnDestroy, OnChanges {
             }
         } else {
             console.log(this.programWithdrawalTask?.flowState)
-             if (this.programWithdrawalTask?.flowState === FlowState.DRAFTED) {
-                 console.log(this.programWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(ProgramWithdrawalDraftPage);
-            }
-             if (this.programWithdrawalTask?.flowState === FlowState.REGISTERED) {
-                 console.log(this.programWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(ProgramWithdrawalRegisterPage);
-            }
-             if (this.programWithdrawalTask?.flowState === FlowState.CHECKED) {
-                 console.log(this.programWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(ProgramWithdrawalCheckPage);
+            switch (this.programWithdrawalTask?.flowState) {
+                case FlowState.NEW:
+                    break;
+                case FlowState.DRAFTED:
+                    this.componentRef = this.viewContainerRef.createComponent(ProgramWithdrawalDraftPage);
+                    break;
+                case FlowState.PREPARED:
+                    this.componentRef = this.viewContainerRef.createComponent(ProgramWithdrawalPreparePage);
+                    break;
+                case FlowState.REQUESTED:
+                    this.componentRef = this.viewContainerRef.createComponent(ProgramWithdrawalRequestPage);
+                    break;
+                case FlowState.REGISTERED:
+                    this.componentRef = this.viewContainerRef.createComponent(ProgramWithdrawalRegisterPage);
+                    break;
+                case FlowState.VERIFIED:
+                    this.componentRef = this.viewContainerRef.createComponent(ProgramWithdrawalVerifyPage);
+                    break;
+                case FlowState.CHECKED:
+                    this.componentRef = this.viewContainerRef.createComponent(ProgramWithdrawalCheckPage);
+                    break;
+                case FlowState.APPROVED:
+                    break;
+                case FlowState.CANCELLED:
+                    break;
+                case FlowState.REJECTED:
+                    break;
+                case FlowState.REMOVED:
+                    break;
+                case FlowState.COMPLETED:
+                    break;
+                case FlowState.QUERIED:
+                    break;
             }
             this.componentRef.instance.programWithdrawalTask = this.programWithdrawalTask;
-            // if(!this.programWithdrawalTask?.document){
-                this.store.dispatch(loadProgramWithdrawalAction(this.programWithdrawalTask.document));
-            // }
+            this.store.dispatch(loadProgramWithdrawalAction(this.programWithdrawalTask.document));
         }
     }
 

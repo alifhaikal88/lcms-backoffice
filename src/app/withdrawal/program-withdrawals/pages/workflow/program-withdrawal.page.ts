@@ -19,6 +19,7 @@ import {
     selectProgramWithdrawalTransactions
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -41,7 +42,7 @@ export class ProgramWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
-    states: any[] = [];
+    states: FlowState[] = [FlowState.DRAFTED, FlowState.PREPARED, FlowState.REQUESTED, FlowState.REGISTERED, FlowState.VERIFIED, FlowState.CHECKED];
 
     constructor(public confirmationService: ConfirmationService,
                 public withdrawalService: WithdrawalService,
@@ -54,12 +55,6 @@ export class ProgramWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
         this.programWithdrawalDocuments$ = this.store.pipe(select(selectProgramWithdrawalDocuments));
         this.programWithdrawalDocumentChecklists$ = this.store.pipe(select(selectProgramWithdrawalDocumentChecklists));
         this.programWithdrawalTransactions$ = this.store.pipe(select(selectProgramWithdrawalTransactions));
-        this.states = [
-            {status: 'DRAFT', current: true},
-            {status: 'VERIFY', current: false},
-            {status: 'CHECK', current: false},
-            {status: 'APPROVE', current: false}
-        ];
     }
 
     ngOnInit() {

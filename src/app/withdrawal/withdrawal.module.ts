@@ -551,6 +551,15 @@ import {
 import {
     HousingWithdrawalCheckPage
 } from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-check.page";
+import {
+    ProgramWithdrawalPreparePage
+} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-prepare.page";
+import {
+    ProgramWithdrawalRequestPage
+} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-request.page";
+import {
+    ProgramWithdrawalVerifyPage
+} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-verify.page";
 
 @NgModule({
     imports: [
@@ -630,7 +639,10 @@ import {
         ProgramWithdrawalTaskPage,
         ProgramWithdrawalTaskStarterPage,
         ProgramWithdrawalDraftPage,
+        ProgramWithdrawalPreparePage,
+        ProgramWithdrawalRequestPage,
         ProgramWithdrawalRegisterPage,
+        ProgramWithdrawalVerifyPage,
         ProgramWithdrawalCheckPage,
         ProgramWithdrawalTaskDetailPage,
         ProgramWithdrawalWorkflowPage,
