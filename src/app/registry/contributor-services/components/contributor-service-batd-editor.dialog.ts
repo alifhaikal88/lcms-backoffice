@@ -2,6 +2,7 @@ import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} fr
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
 import {ContributorService} from "@app/shared/models/contributor-service.model";
+import {ContributorServiceBatdReviser} from "@app/shared/models/contributor-service-batd-reviser.model";
 
 @Component({
     selector: 'lcms-contributor-service-batd-editor-dialog',
@@ -9,17 +10,23 @@ import {ContributorService} from "@app/shared/models/contributor-service.model";
 })
 
 export class ContributorServiceBatdEditorDialog implements OnInit, OnDestroy {
-
     editorForm: FormGroup;
     @ViewChild("dlg", {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() contributorService!: ContributorService | null;
-    @Output() update: EventEmitter<ContributorService> = new EventEmitter<ContributorService>();
+    @Output() onReviseBatd: EventEmitter<ContributorServiceBatdReviser> = new EventEmitter<ContributorServiceBatdReviser>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
         this.editorForm = this.fb.group({
-            description: [null, Validators.required],
+            affinLoan: [false, Validators.required],
+            governmentDebt: [false, Validators.required],
+            affinLoanAmount: [0.00, Validators.required],
+            governmentDebtAmount: [0.00, Validators.required],
+            verifiedDays: [0, Validators.required],
+            unverifiedDays: [0, Validators.required],
+            dischargeCode: [null, Validators.required],
+            eosCode: [null, Validators.required],
         });
     }
 
@@ -27,11 +34,11 @@ export class ContributorServiceBatdEditorDialog implements OnInit, OnDestroy {
     }
 
     doUpdate() {
-        const value: ContributorService = {
+        const value: ContributorServiceBatdReviser = {
             ...this.contributorService,
             ...this.editorForm.value
         };
-        this.update.emit(value);
+        this.onReviseBatd.emit(value);
         this.hide();
     }
 
@@ -50,6 +57,6 @@ export class ContributorServiceBatdEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.update.unsubscribe();
+        this.onReviseBatd.unsubscribe();
     }
 }

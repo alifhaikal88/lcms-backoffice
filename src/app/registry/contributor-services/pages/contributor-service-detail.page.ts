@@ -10,13 +10,14 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {ContributorService} from "@app/shared/models/contributor-service.model";
 import {
     findContributorAccountsAction,
-    findContributorServiceByUuidAction,
+    findContributorServiceByUuidAction, reviseContributorServiceBatdAction,
 } from "@app/registry/contributor-services/store/contributor-service.action";
 import {
     selectContributorAccounts,
     selectContributorService,
 } from "@app/registry/contributor-services/store/contributor-service.selector";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {ContributorServiceBatdReviser} from "@app/shared/models/contributor-service-batd-reviser.model";
 
 @UntilDestroy()
 @Component({
@@ -118,10 +119,18 @@ export class ContributorServiceDetailPage implements OnInit, OnDestroy {
         this.displayBatfDialog = false;
     }
 
+    onReviseBatd(reviser: ContributorServiceBatdReviser) {
+        this.store.dispatch(reviseContributorServiceBatdAction({
+            service: this.contributorService,
+            reviser: reviser,
+        }))
+    }
+
     back() {
         this.router.navigate(['registry/contributor-services']);
     }
 
     ngOnDestroy(): void {
     }
+
 }

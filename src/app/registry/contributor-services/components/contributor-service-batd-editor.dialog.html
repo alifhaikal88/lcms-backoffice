@@ -10,7 +10,44 @@
           styleClass="p-fluid">
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">
-        </form>
+            <div class="field">
+                <label for="eosCode">EOS</label>
+                <lcms-eos-code-autocomplete
+                    id="eosCode"
+                    formControlName="eosCode">
+                </lcms-eos-code-autocomplete>
+            </div>
+            <div class="field">
+                <label for="dischargeCode">Discharge Code</label>
+                <lcms-discharge-code-autocomplete
+                    id="dischargeCode"
+                    formControlName="dischargeCode">
+                </lcms-discharge-code-autocomplete>
+            </div>
+            <div class="field-checkbox">
+                <p-checkbox id="affinLoan" formControlName="affinLoan"></p-checkbox>
+                <label for="affinLoan">Affin Loan</label>
+            </div>
+            <div class="field-checkbox">
+                <p-checkbox id="governmentDebt" formControlName="governmentDebt"></p-checkbox>
+                <label for="governmentDebt">Government Debt</label>
+            </div>
+            <div class="field">
+                <label for="affinLoanAmount">Affin Loan Amount</label>
+                <input id="affinLoanAmount" type="number" pInputText formControlName="affinLoanAmount">
+            </div>
+            <div class="field">
+                <label for="governmentDebtAmount">Government Debt Amount</label>
+                <input id="governmentDebtAmount" type="number" pInputText formControlName="governmentDebtAmount">
+            </div>
+            <div class="field">
+                <label for="verifiedDays">Verified Days</label>
+                <input id="verifiedDays" type="number" pInputText formControlName="verifiedDays">
+            </div>
+            <div class="field">
+                <label for="unverifiedDays">Unverified Days</label>
+                <input id="unverifiedDays" type="number" pInputText formControlName="unverifiedDays">
+            </div>        </form>
     </ng-template>
 
     <ng-template pTemplate="footer">

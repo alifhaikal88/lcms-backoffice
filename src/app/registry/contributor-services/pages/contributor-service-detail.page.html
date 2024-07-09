@@ -179,7 +179,16 @@
         </p-tabPanel>
         <p-tabPanel header="BATD.132">
             <p-table
-                [value]="[{ key: 'Discharge', value: contributorService?.dischargeCode?.code }, { key: 'Verified Days', value: contributorService?.verifiedDays }, { key: 'Unverified Days', value: contributorService?.unverifiedDays }]">
+                [value]="[
+                { key: 'Discharge', value: contributorService?.dischargeCode?.code },
+                { key: 'EOS', value: contributorService?.eosCode?.code },
+                { key: 'Affin Loan', value: contributorService?.affinLoan },
+                { key: 'Affin Loan Amount', value: contributorService?.affinLoanAmount },
+                { key: 'Government Debt', value: contributorService?.governmentDebt },
+                { key: 'Government Debt Amount', value: contributorService?.governmentDebtAmount },
+                { key: 'Verified Days', value: contributorService?.verifiedDays },
+                { key: 'Unverified Days', value: contributorService?.unverifiedDays }
+                ]">
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="text-left">Key</th>
@@ -201,7 +210,8 @@
 <lcms-contributor-service-batd-editor-dialog
     [contributorService]="this.contributorService"
     (hideDialog)="hideBatdDialog()"
-    [showDialog]="displayBatdDialog">
+    [showDialog]="displayBatdDialog"
+    (onReviseBatd)="onReviseBatd($event)">
 </lcms-contributor-service-batd-editor-dialog>
 
 <lcms-contributor-service-batf-editor-dialog

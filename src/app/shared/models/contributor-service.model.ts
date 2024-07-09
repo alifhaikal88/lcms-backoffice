@@ -5,24 +5,28 @@ import {MilitaryForce} from "@app/shared/models/military-force.enum";
 import {DischargeCode} from "@app/shared/models/discharge-code.model";
 import {ContributorServiceStatus} from "@app/shared/models/contributor-service-status.enum";
 import {RankCode} from "@app/shared/models/rank-code.model";
+import {EosCode} from "@app/shared/models/eos-code.model";
 
 export interface ContributorService extends MetaObject {
     uuid: string;
     militaryNo: string;
     militaryForce: MilitaryForce;
     militaryService: MilitaryService;
-    dischargeCode: DischargeCode | null;
     startDate: Date | null;
     commissionedDate: Date | null;
     endDate: Date | null;
-    //Todo: Add to additional Info
-    affinLoan: boolean;
-    governmentDebt: boolean;
-    verifiedDays: number;
-    unverifiedDays: number;
     rankCode: RankCode;
     serviceStatus: ContributorServiceStatus;
     contributor: Contributor | null;
+    // batd
+    dischargeCode: DischargeCode | null;
+    eosCode: EosCode | null;
+    affinLoan: boolean;
+    governmentDebt: boolean;
+    affinLoanAmount: number;
+    governmentDebtAmount: number;
+    verifiedDays: number;
+    unverifiedDays: number;
 }
 
 export interface ContributorServiceResult {
@@ -34,6 +38,7 @@ export interface ContributorServiceResult {
 export const initContributorServices: ContributorService[] = [];
 
 export const initContributorService: ContributorService = {
+    affinLoanAmount: 0, eosCode: undefined, governmentDebtAmount: 0,
     commissionedDate: undefined,
     rankCode: undefined,
     serviceStatus: undefined,

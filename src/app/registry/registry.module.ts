@@ -177,6 +177,7 @@ import {
 import {
     ContributorServiceBatfEditorDialog
 } from "@app/registry/contributor-services/components/contributor-service-batf-editor.dialog";
+import {DischargeCodeAutocomplete} from "@app/registry/discharge-codes/components/discharge-code.autocomplete";
 
 @NgModule({
     imports: [
@@ -203,6 +204,7 @@ import {
     ],
     declarations: [
         // discharge code
+        DischargeCodeAutocomplete,
         DischargeCodeEditorDialog,
         DischargeCodeListPage,
         // eos code
@@ -301,6 +303,8 @@ import {
         ContributorAccountAllocationSelect,
         ContributorAccountTooltip,
         ContributorTooltip,
+        DischargeCodeAutocomplete,
+        EosCodeAutocomplete,
     ],
     providers: [
         ContributorStatusPipe,
