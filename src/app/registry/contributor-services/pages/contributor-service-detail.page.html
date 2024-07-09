@@ -1,8 +1,8 @@
 <div class="mb-3 p-5 p-card">
     <div class="flex justify-content-between align-items-center">
-        <div class="flex-row justify-content-between">
-            <h3 class="mb-1 task-title-header">Contributor Service</h3>
-            <h6> {{ contributorService?.militaryNo }}</h6>
+        <div class="flex-column">
+            <h3 class="m-0 mb-2">Contributor Service</h3>
+            <lcms-clipboard-copy [textToCopy]="contributorService?.militaryNo"></lcms-clipboard-copy>
         </div>
         <div class="flex align-items-center">
             <p-chip label="{{contributorService?.serviceStatus}}"
@@ -101,9 +101,12 @@
                 <ng-template let-rowData pTemplate="body" let-expanded="expanded">
                     <tr>
                         <td>
-                            <button type="button" pButton pRipple [pRowToggler]="rowData"
-                                    class="p-button-text p-button-rounded p-button-plain"
-                                    [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
+                            <p-button
+                                pRipple
+                                class="lcms-list-menu-icon"
+                                [pRowToggler]="rowData"
+                                [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'">
+                            </p-button>
                         </td>
                         <td class="text-left">
                             <lcms-clipboard-copy [textToCopy]="rowData?.accountNo"></lcms-clipboard-copy>
@@ -127,7 +130,7 @@
                         </td>
                         <td class="text-center">
                             <p-button pRipple
-                                      class="ml-1"
+                                      class="ml-1 lcms-list-menu-icon"
                                       [pTooltip]="'View'"
                                       [icon]="'pi pi-eye'"
                                       (click)="viewAccount(rowData)">
