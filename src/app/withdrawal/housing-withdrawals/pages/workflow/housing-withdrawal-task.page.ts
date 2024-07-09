@@ -81,9 +81,8 @@ export class HousingWithdrawalTaskPage implements OnDestroy, OnChanges {
                 case FlowState.CHECKED:
                     this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalCheckPage);
                     break;
-                // case FlowState.APPROVED:
-                //     this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalApprovePage);
-                //     break;
+                case FlowState.APPROVED:
+                    break;
                 case FlowState.CANCELLED:
                     break;
                 case FlowState.REJECTED:
@@ -95,10 +94,8 @@ export class HousingWithdrawalTaskPage implements OnDestroy, OnChanges {
                 case FlowState.QUERIED:
                     break;
             }
-            this.componentRef.instance.hajjWithdrawalTask = this.housingWithdrawalTask;
-            // if(!this.hajjWithdrawalTask?.document){
+            this.componentRef.instance.housingWithdrawalTask = this.housingWithdrawalTask;
             this.store.dispatch(loadHousingWithdrawalAction(this.housingWithdrawalTask.document));
-            // }
         }
     }
 
