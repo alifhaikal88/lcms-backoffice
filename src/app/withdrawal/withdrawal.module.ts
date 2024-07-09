@@ -560,6 +560,9 @@ import {
 import {
     ProgramWithdrawalVerifyPage
 } from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-verify.page";
+import {
+    WithdrawalDocumentAttachmentListComponent
+} from "@app/withdrawal/shared/components/withdrawal-document-attachment-list.component";
 
 @NgModule({
     imports: [
@@ -598,6 +601,7 @@ import {
         WithdrawalLandingPage,
         WithdrawalLookup,
         WithdrawalSourceSelect,
+        WithdrawalDocumentAttachmentListComponent,
         // withdrawal configuration
         WithdrawalConfigurationListPage,
         WithdrawalConfigurationEditorDialog,

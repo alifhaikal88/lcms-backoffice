@@ -5,6 +5,7 @@ export interface WithdrawalDocument extends MetaObject {
     name: string;
     path: string;
     mimeType: string;
+    imageBase64: any;
 }
 
 export interface WithdrawalDocumentResult {
@@ -19,6 +20,7 @@ export const initWithdrawalDocument: WithdrawalDocument = {
     name: null,
     path: null,
     mimeType: null,
+    imageBase64: null,
 };
 
 export const initWithdrawalDocuments: WithdrawalDocument[] = [];

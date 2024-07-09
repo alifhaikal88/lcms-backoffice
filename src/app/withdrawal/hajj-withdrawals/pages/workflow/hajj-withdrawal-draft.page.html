@@ -69,10 +69,15 @@
         <div class="p-card p-5 flex-column flex-grow-1 flex-shrink-0 flex-auto">
             <p-tabView>
                 <p-tabPanel header="Documents">
-                    <lcms-hajj-withdrawal-document-table
-                        [hajjWithdrawal]="this.hajjWithdrawal"
+                    <lcms-withdrawal-document-list
+                        (doUpload)="upload($event)"
+                        [metaObject]="this.hajjWithdrawal"
                         [withdrawalDocuments]="hajjWithdrawalDocuments$|async">
-                    </lcms-hajj-withdrawal-document-table>
+                    </lcms-withdrawal-document-list>
+<!--                    <lcms-hajj-withdrawal-document-table-->
+<!--                        [hajjWithdrawal]="this.hajjWithdrawal"-->
+<!--                        [withdrawalDocuments]="hajjWithdrawalDocuments$|async">-->
+<!--                    </lcms-hajj-withdrawal-document-table>-->
                 </p-tabPanel>
                 <p-tabPanel header="Checklist">
                     <lcms-hajj-withdrawal-document-checklist-table

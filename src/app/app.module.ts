@@ -29,6 +29,7 @@ import {TranslateLoader, TranslateModule, TranslatePipe} from "@ngx-translate/co
 export function HttpLoaderFactory(http: HttpClient) {
     return new TranslateHttpLoader(http);
 }
+import {StorageModule} from "@app/storage/storage.module";
 
 @NgModule({
     declarations: [
@@ -63,6 +64,7 @@ export function HttpLoaderFactory(http: HttpClient) {
         FrontdeskModule,
         DashboardModule,
         TranslateModule,
+        StorageModule,
     ],
     providers: [
         LoaderService,
