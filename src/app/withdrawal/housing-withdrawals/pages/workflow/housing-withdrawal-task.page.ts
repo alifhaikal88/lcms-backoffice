@@ -25,6 +25,15 @@ import {
 import {
     HousingWithdrawalRequestPage
 } from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-request.page";
+import {
+    HousingWithdrawalRegisterPage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-register.page";
+import {
+    HousingWithdrawalVerifyPage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-verify.page";
+import {
+    HousingWithdrawalCheckPage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-check.page";
 
 @Component({
     selector: 'lcms-housing-withdrawal-task-page',
@@ -63,15 +72,15 @@ export class HousingWithdrawalTaskPage implements OnDestroy, OnChanges {
                 case FlowState.REQUESTED:
                     this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalRequestPage);
                     break;
-                // case FlowState.REGISTERED:
-                //     this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalRegisterPage);
-                //     break;
-                // case FlowState.VERIFIED:
-                //     this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalVerifyPage);
-                //     break;
-                // case FlowState.CHECKED:
-                //     this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalCheckPage);
-                //     break;
+                case FlowState.REGISTERED:
+                    this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalRegisterPage);
+                    break;
+                case FlowState.VERIFIED:
+                    this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalVerifyPage);
+                    break;
+                case FlowState.CHECKED:
+                    this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalCheckPage);
+                    break;
                 // case FlowState.APPROVED:
                 //     this.componentRef = this.viewContainerRef.createComponent(HousingWithdrawalApprovePage);
                 //     break;

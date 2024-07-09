@@ -542,6 +542,15 @@ import {
 } from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-request.page";
 import {WithdrawalTrackerEffects} from "@app/withdrawal/withdrawal-trackers/store/withdrawal-tracker.effect";
 import {WithdrawalTrackerListPage} from "@app/withdrawal/withdrawal-trackers/pages/withdrawal-tracker-list.page";
+import {
+    HousingWithdrawalRegisterPage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-register.page";
+import {
+    HousingWithdrawalVerifyPage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-verify.page";
+import {
+    HousingWithdrawalCheckPage
+} from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-check.page";
 
 @NgModule({
     imports: [
@@ -685,6 +694,9 @@ import {WithdrawalTrackerListPage} from "@app/withdrawal/withdrawal-trackers/pag
         HousingWithdrawalDraftPage,
         HousingWithdrawalPreparePage,
         HousingWithdrawalRequestPage,
+        HousingWithdrawalRegisterPage,
+        HousingWithdrawalVerifyPage,
+        HousingWithdrawalCheckPage,
         HousingWithdrawalTaskDetailPage,
         HousingWithdrawalWorkflowPage,
         HousingWithdrawalEditorDialog,
