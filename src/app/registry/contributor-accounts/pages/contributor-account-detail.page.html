@@ -96,8 +96,8 @@
                     [value]="[{ type: 'Tabung 1', amount: contributorAccount?.currentT1Balance }, { type: 'Tabung 2', amount: contributorAccount?.currentT2Balance }, { type: 'Tabung Kerajaan', amount: contributorAccount?.currentTGBalance }]">
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="text-left">Type</th>
-                            <th class="col-2 text-right">Total Amount</th>
+                            <th class="text-left text-black-alpha-90">Type</th>
+                            <th class="col-2 text-right text-black-alpha-90">Total Amount</th>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="body" let-rowData>
@@ -112,9 +112,9 @@
                 <p-table [value]="preEligibilities">
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="col-1 text-center">Eligibility</th>
-                            <th>Type</th>
-                            <th class="col-6 text-left">Reason</th>
+                            <th class="col-1 text-black-alpha-90 text-center">Eligibility</th>
+                            <th class="text-black-alpha-90">Type</th>
+                            <th class="col-6 text-left text-black-alpha-90">Reason</th>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="body" let-preEligibility>
@@ -132,11 +132,11 @@
                 <p-table [value]="(withdrawals$|async)">
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="col-2 text-left">Ref No</th>
-                            <th class="col-2 text-center">Type</th>
-                            <th class="col-2 text-center">Date Requested</th>
-                            <th class="col-2 text-center">Status</th>
-                            <th class="col-2 text-right">Amount</th>
+                            <th class="col-2 text-left text-black-alpha-90">Ref No</th>
+                            <th class="col-2 text-center text-black-alpha-90">Type</th>
+                            <th class="col-2 text-center text-black-alpha-90">Date Requested</th>
+                            <th class="col-2 text-center text-black-alpha-90">Status</th>
+                            <th class="col-2 text-right text-black-alpha-90">Amount</th>
                         </tr>
                     </ng-template>
                     <ng-template pTemplate="body" let-data>
