@@ -551,6 +551,9 @@ import {
 import {
     HousingWithdrawalCheckPage
 } from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-check.page";
+import {
+    WithdrawalDocumentAttachmentListComponent
+} from "@app/withdrawal/shared/components/withdrawal-document-attachment-list.component";
 
 @NgModule({
     imports: [
@@ -589,6 +592,7 @@ import {
         WithdrawalLandingPage,
         WithdrawalLookup,
         WithdrawalSourceSelect,
+        WithdrawalDocumentAttachmentListComponent,
         // withdrawal configuration
         WithdrawalConfigurationListPage,
         WithdrawalConfigurationEditorDialog,

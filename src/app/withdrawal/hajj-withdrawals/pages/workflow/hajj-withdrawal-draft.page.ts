@@ -10,11 +10,12 @@ import {
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
     pickupWithdrawalDocumentAction,
-    removeHajjWithdrawalTaskAction
+    removeHajjWithdrawalTaskAction, uploadWithdrawalDocumentsAction
 } from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 import {selectHajjWithdrawal,} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {filter} from "rxjs/operators";
+import {Attachment} from "@app/storage/models/attachment.model";
 
 @UntilDestroy()
 @Component({
@@ -137,5 +138,12 @@ export class HajjWithdrawalDraftPage extends HajjWithdrawalPage implements OnIni
     }
 
     viewDocument(document: WithdrawalDocument): void {
+    }
+
+    upload(attachment: Attachment) {
+        this.store.dispatch(uploadWithdrawalDocumentsAction({
+            attachment: attachment,
+            withdrawal: this.hajjWithdrawal
+        }));
     }
 }

@@ -6,4 +6,5 @@ export interface MetaObject {
     createdDate?: Date;
     modifiedDate?: Date;
     label?: string;
+    className?: string;
 }

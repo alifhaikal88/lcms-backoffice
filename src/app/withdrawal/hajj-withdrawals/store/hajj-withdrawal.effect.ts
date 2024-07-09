@@ -1,4 +1,4 @@
-import {catchError, concatMap, map, switchMap, withLatestFrom} from 'rxjs/operators';
+import {catchError, concatMap, map, mergeMap, switchMap, withLatestFrom} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {select, Store} from '@ngrx/store';
 import {Router} from '@angular/router';
@@ -8,7 +8,7 @@ import {HajjWithdrawal} from '@app/shared/models/hajj-withdrawal.model';
 import {selectHajjWithdrawal} from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {toastErrorAction} from '@app/shared/store/toast.action';
+import {toastErrorAction, toastSuccessAction} from '@app/shared/store/toast.action';
 import {
     claimHajjWithdrawalTaskAction,
     claimHajjWithdrawalTaskSuccessAction,
@@ -47,10 +47,17 @@ import {
     startHajjWithdrawalTaskAction,
     startHajjWithdrawalTaskSuccessAction,
     updateHajjWithdrawalAction,
-    updateHajjWithdrawalSuccessAction,
+    updateHajjWithdrawalSuccessAction, uploadWithdrawalDocumentsAction,
 } from '@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action';
 import {TypedAction} from '@ngrx/store/src/models';
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
+import {addAttachmentAction, addAttachmentSuccessAction} from "@app/storage/store";
+import {
+    findPagedCountryCodesAction,
+    saveCountryCodeErrorAction
+} from "@app/common/country-codes/store/country-code.action";
+import {AttachmentService} from "@app/services/attachment.service";
+import {findHajjWithdrawalDocumentsAction} from "@app/frontdesk/withdrawals/store/withdrawal.action";
 
 @Injectable()
 export class HajjWithdrawalEffects {
@@ -402,7 +409,26 @@ export class HajjWithdrawalEffects {
             ),
         ));
 
-
+    uploadDocument$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(uploadWithdrawalDocumentsAction),
+            switchMap((payload) => this.withdrawalService.uploadWithdrawalDocument( payload.withdrawal,
+                payload.attachment)
+                .pipe(
+                    withLatestFrom(this.store.pipe(select(selectHajjWithdrawal))),
+                    concatMap(([result, withdrawal]: [any, HajjWithdrawal]) => [
+                        findHajjWithdrawalDocumentsAction(withdrawal)
+                    ]),
+                    catchError(err => of(
+                        toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                ))));
     // document checklists
     findWithdrawalDocumentChecklists$ = createEffect(() =>
         this.action$.pipe(
