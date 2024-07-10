@@ -552,8 +552,22 @@ import {
     HousingWithdrawalCheckPage
 } from "@app/withdrawal/housing-withdrawals/pages/workflow/housing-withdrawal-check.page";
 import {
+    ProgramWithdrawalPreparePage
+} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-prepare.page";
+import {
+    ProgramWithdrawalRequestPage
+} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-request.page";
+import {
+    ProgramWithdrawalVerifyPage
+} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal-verify.page";
+import {
     WithdrawalDocumentAttachmentListComponent
 } from "@app/withdrawal/shared/components/withdrawal-document-attachment-list.component";
+import {EosWithdrawalPreparePage} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-prepare.page";
+import {EosWithdrawalRequestPage} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-request.page";
+import {EosWithdrawalRegisterPage} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-register.page";
+import {EosWithdrawalVerifyPage} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-verify.page";
+import {EosWithdrawalCheckPage} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-check.page";
 
 @NgModule({
     imports: [
@@ -634,7 +648,10 @@ import {
         ProgramWithdrawalTaskPage,
         ProgramWithdrawalTaskStarterPage,
         ProgramWithdrawalDraftPage,
+        ProgramWithdrawalPreparePage,
+        ProgramWithdrawalRequestPage,
         ProgramWithdrawalRegisterPage,
+        ProgramWithdrawalVerifyPage,
         ProgramWithdrawalCheckPage,
         ProgramWithdrawalTaskDetailPage,
         ProgramWithdrawalWorkflowPage,
@@ -717,6 +734,11 @@ import {
         EosWithdrawalTaskPage,
         EosWithdrawalTaskStarterPage,
         EosWithdrawalDraftPage,
+        EosWithdrawalPreparePage,
+        EosWithdrawalRequestPage,
+        EosWithdrawalRegisterPage,
+        EosWithdrawalVerifyPage,
+        EosWithdrawalCheckPage,
         EosWithdrawalTaskDetailPage,
         EosWithdrawalWorkflowPage,
         EosWithdrawalEditorDialog,
