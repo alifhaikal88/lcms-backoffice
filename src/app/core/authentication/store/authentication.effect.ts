@@ -10,7 +10,8 @@ import {
     loginSuccessAction,
     logoutAction,
     logoutErrorAction,
-    logoutSuccessAction, notifyTimeoutAction
+    logoutSuccessAction,
+    notifyTimeoutAction
 } from '@app/core/authentication/store/authentication.action';
 import {IdentityService} from '@app/services/identity.service';
 import {AUTH_STAFF, AUTH_USER, TOKEN_NAME} from '@app/app.constants';

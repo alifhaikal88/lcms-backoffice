@@ -54,7 +54,8 @@ import {GazetteDeclarationDocument} from "@app/shared/models/gazette-declaration
 import {
     ContributorAccountRollover,
     ContributorAccountRolloverRecordSummary,
-    ContributorAccountRolloverRecordSummaryResult, ContributorAccountRolloverResult,
+    ContributorAccountRolloverRecordSummaryResult,
+    ContributorAccountRolloverResult,
     ContributorAccountRolloverTaskSummary,
     ContributorAccountRolloverTaskSummaryResult
 } from "@app/shared/models/contributor-account-rollover.model";

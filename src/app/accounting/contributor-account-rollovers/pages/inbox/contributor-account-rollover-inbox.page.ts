@@ -5,8 +5,12 @@ import {AccountingModuleState} from "@app/accounting/accounting.state";
 import {ActivatedRoute, Router} from "@angular/router";
 import {ConfirmationService} from "primeng/api";
 import {AccountingService} from "@app/services/accounting.service";
-import {startContributorAccountRolloverTaskAction} from "@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.action";
-import {ContributorAccountRolloverTaskStarter} from "@app/shared/models/contributor-account-rollover-task-starter.model";
+import {
+    startContributorAccountRolloverTaskAction
+} from "@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.action";
+import {
+    ContributorAccountRolloverTaskStarter
+} from "@app/shared/models/contributor-account-rollover-task-starter.model";
 
 @Component({
     selector:'contributor-account-rollover-inbox',

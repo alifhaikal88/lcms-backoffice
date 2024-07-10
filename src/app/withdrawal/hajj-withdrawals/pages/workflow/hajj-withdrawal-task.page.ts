@@ -18,7 +18,9 @@ import {
     resetHajjWithdrawalAction
 } from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 import {HajjWithdrawalRequestPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-request.page";
-import {HajjWithdrawalRegisterPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-register.page";
+import {
+    HajjWithdrawalRegisterPage
+} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-register.page";
 import {HajjWithdrawalVerifyPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-verify.page";
 import {HajjWithdrawalCheckPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-check.page";
 import {HajjWithdrawalPreparePage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal-prepare.page";

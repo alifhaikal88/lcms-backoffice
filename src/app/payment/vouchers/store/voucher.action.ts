@@ -2,13 +2,7 @@
 import {createAction, props} from "@ngrx/store";
 import {Voucher, VoucherResult} from "@app/shared/models/voucher.model";
 import {ApplicationError} from "@app/shared/models/application-error.model";
-import {Disbursement} from "@app/shared/models/disbursement.model";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
-import {
-    PROCESS_DISBURSEMENT,
-    PROCESS_DISBURSEMENT_ERROR,
-    PROCESS_DISBURSEMENT_SUCCESS
-} from "@app/payment/disbursements/store/disbursement.action";
 
 export const FIND_PAGED_VOUCHERS = '[Voucher] Find Paged Voucher';
 export const FIND_PAGED_VOUCHERS_SUCCESS = '[Voucher] Find Paged Voucher Success';

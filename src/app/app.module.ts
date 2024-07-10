@@ -23,13 +23,13 @@ import {FrontdeskModule} from "@app/frontdesk/frontdesk.module";
 import {LoaderService} from "@app/services/loader.service";
 import {DashboardModule} from "@app/dashboard/dashboard.module";
 import {TranslateHttpLoader} from "@ngx-translate/http-loader";
-import {TranslateLoader, TranslateModule, TranslatePipe} from "@ngx-translate/core";
+import {TranslateLoader, TranslateModule} from "@ngx-translate/core";
+import {StorageModule} from "@app/storage/storage.module";
 
 // AoT requires an exported function for factories
 export function HttpLoaderFactory(http: HttpClient) {
     return new TranslateHttpLoader(http);
 }
-import {StorageModule} from "@app/storage/storage.module";
 
 @NgModule({
     declarations: [

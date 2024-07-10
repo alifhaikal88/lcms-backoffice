@@ -1,7 +1,6 @@
 import {MetaObject} from "@app/shared/models/meta-object.model";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {WithdrawalTrackerStatus} from "@app/shared/models/withdrawal-tracker-status.enum";
-import {EosCodeResult} from "@app/shared/models/eos-code.model";
 
 export interface WithdrawalTracker extends MetaObject {
     uuid: string;

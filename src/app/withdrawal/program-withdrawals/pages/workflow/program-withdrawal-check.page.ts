@@ -5,9 +5,11 @@ import {select} from '@ngrx/store';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {ProgramWithdrawalPage} from "@app/withdrawal/program-withdrawals/pages/workflow/program-withdrawal.page";
 import {
-    completeProgramWithdrawalTaskAction, findWithdrawalDocumentChecklistsAction,
+    completeProgramWithdrawalTaskAction,
+    findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentsAction,
-    findWithdrawalTransactionsAction, pickupWithdrawalDocumentAction,
+    findWithdrawalTransactionsAction,
+    pickupWithdrawalDocumentAction,
     removeProgramWithdrawalTaskAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {selectProgramWithdrawal,} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";

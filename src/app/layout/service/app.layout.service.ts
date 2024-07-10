@@ -1,9 +1,5 @@
 import {effect, Injectable, signal} from '@angular/core';
 import {Subject} from 'rxjs';
-import {MetaObject} from "@app/shared/models/meta-object.model";
-import {Contributor} from "@app/shared/models/contributor.model";
-import {ContributorAccount} from "@app/shared/models/contributor-account.model";
-import {ContributorService} from "@app/shared/models/contributor-service.model";
 
 export type MenuMode =
     | 'static'

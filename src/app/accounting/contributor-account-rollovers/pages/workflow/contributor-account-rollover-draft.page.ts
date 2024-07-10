@@ -15,7 +15,6 @@ import {
     selectContributorAccountRolloverTransactions,
 } from '@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({

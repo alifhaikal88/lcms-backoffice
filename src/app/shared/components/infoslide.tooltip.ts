@@ -1,7 +1,6 @@
 import {Component, Input} from '@angular/core';
 import {Router} from "@angular/router";
 import {LayoutService} from "@app/layout/service/app.layout.service";
-import {MetaObject} from "@app/shared/models/meta-object.model";
 
 @Component({
     selector: 'lcms-infoslide-tooltip',

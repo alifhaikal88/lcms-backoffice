@@ -5,7 +5,9 @@ import {AccountingModuleState} from "@app/accounting/accounting.state";
 import {ActivatedRoute, Router} from "@angular/router";
 import {ConfirmationService} from "primeng/api";
 import {AccountingService} from "@app/services/accounting.service";
-import {startContributorAccountJournalTaskAction} from "@app/accounting/contributor-account-journals/store/contributor-account-journal.action";
+import {
+    startContributorAccountJournalTaskAction
+} from "@app/accounting/contributor-account-journals/store/contributor-account-journal.action";
 import {ContributorAccountJournalTaskStarter} from "@app/shared/models/contributor-account-journal-task-starter.model";
 
 @Component({

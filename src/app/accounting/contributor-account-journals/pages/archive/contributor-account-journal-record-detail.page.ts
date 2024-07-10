@@ -8,7 +8,9 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {ContributorAccountJournal} from "@app/shared/models/contributor-account-journal.model";
 import {AppState} from "@app/core/core.state";
-import {selectContributorAccountJournal} from "@app/accounting/contributor-account-journals/store/contributor-account-journal.selector";
+import {
+    selectContributorAccountJournal
+} from "@app/accounting/contributor-account-journals/store/contributor-account-journal.selector";
 import {AccountingService} from "@app/services/accounting.service";
 import {
     findContributorAccountJournalByReferenceNoAction

@@ -1,7 +1,4 @@
-import {ContributionCode} from "@app/shared/models/contribution-code.model";
-import {Contributor} from "@app/shared/models/contributor.model";
 import {MetaObject} from "@app/shared/models/meta-object.model";
-import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {Partner} from "@app/shared/models/partner.model";
 
 export interface PartnerEntry extends MetaObject{

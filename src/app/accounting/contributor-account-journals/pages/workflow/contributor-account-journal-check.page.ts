@@ -1,5 +1,7 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
-import {ContributorAccountJournalPage} from '@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal.page';
+import {
+    ContributorAccountJournalPage
+} from '@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal.page';
 import {
     completeContributorAccountJournalTaskAction,
     findContributorAccountJournalEntriesAction,

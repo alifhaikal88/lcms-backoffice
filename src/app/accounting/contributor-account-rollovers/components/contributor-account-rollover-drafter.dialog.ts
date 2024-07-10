@@ -1,7 +1,9 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
-import {ContributorAccountRolloverTaskStarter} from "@app/shared/models/contributor-account-rollover-task-starter.model";
+import {
+    ContributorAccountRolloverTaskStarter
+} from "@app/shared/models/contributor-account-rollover-task-starter.model";
 
 @Component({
     selector: 'lcms-contribution-account-rollover-drafter-dialog',

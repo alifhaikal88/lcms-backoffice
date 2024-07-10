@@ -18,7 +18,9 @@ import {
 import {
     ContributorAccountJournalEntryEditorDialog
 } from "@app/accounting/contributor-account-journals/components/contributor-account-journal-entry-editor.dialog";
-import {ContributorAccountJournalSidebar} from "@app/accounting/contributor-account-journals/components/contributor-account-journal.sidebar";
+import {
+    ContributorAccountJournalSidebar
+} from "@app/accounting/contributor-account-journals/components/contributor-account-journal.sidebar";
 import {
     ContributorAccountJournalInboxPage
 } from "@app/accounting/contributor-account-journals/pages/inbox/contributor-account-journal-inbox.page";
@@ -37,7 +39,9 @@ import {
 import {
     ContributorAccountJournalTaskStarterPage
 } from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal-task-starter.page";
-import {ContributorAccountJournalPage} from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal.page";
+import {
+    ContributorAccountJournalPage
+} from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal.page";
 import {
     ContributorAccountJournalTaskPage
 } from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal-task.page";
@@ -47,7 +51,9 @@ import {
 import {
     ContributorAccountJournalDraftPage
 } from "@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal-draft.page";
-import {ContributorAccountJournalEffects} from "@app/accounting/contributor-account-journals/store/contributor-account-journal.effect";
+import {
+    ContributorAccountJournalEffects
+} from "@app/accounting/contributor-account-journals/store/contributor-account-journal.effect";
 import {MonthlyClosingEditorDialog} from "@app/accounting/monthly-closings/components/monthly-closing-editor.dialog";
 import {MonthlyClosingSidebar} from "@app/accounting/monthly-closings/components/monthly-closing.sidebar";
 import {MonthlyClosingInboxPage} from "@app/accounting/monthly-closings/pages/inbox/monthly-closing-inbox.page";

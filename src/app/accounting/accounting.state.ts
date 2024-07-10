@@ -1,8 +1,12 @@
 import {ActionReducerMap, createFeatureSelector} from '@ngrx/store';
 
 import {AppState} from '@app/core/core.state';
-import {ContributorAccountJournalState} from "@app/accounting/contributor-account-journals/store/contributor-account-journal.state";
-import {contributorAccountJournalReducer} from "@app/accounting/contributor-account-journals/store/contributor-account-journal.reducer";
+import {
+    ContributorAccountJournalState
+} from "@app/accounting/contributor-account-journals/store/contributor-account-journal.state";
+import {
+    contributorAccountJournalReducer
+} from "@app/accounting/contributor-account-journals/store/contributor-account-journal.reducer";
 import {monthlyClosingReducer} from "@app/accounting/monthly-closings/store/monthly-closing.reducer";
 import {MonthlyClosingState} from "@app/accounting/monthly-closings/store/monthly-closing.state";
 import {yearlyClosingReducer} from "@app/accounting/yearly-closings/store/yearly-closing.reducer";

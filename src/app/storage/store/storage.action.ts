@@ -1,8 +1,8 @@
-import {Action, createAction, props} from "@ngrx/store";
+import {createAction, props} from "@ngrx/store";
 import {Attachment, AttachmentFilter, AttachmentResult} from "@app/storage/models/attachment.model";
 import {ApplicationError} from "@app/shared/models/application-error.model";
 import {MetaObject} from "@app/shared/models/meta-object.model";
-import {FIND_PAGED_COUNTRY_CODES} from "@app/common/country-codes/store/country-code.action";
+
 export const FIND_PAGED_ATTACHMENTS = '[Attachment] Find Paged Attachments';
 export const FIND_PAGED_ATTACHMENTS_SUCCESS = '[Attachment] Find Paged Attachments Success';
 export const FIND_PAGED_ATTACHMENTS_ERROR = '[Attachment] Find Paged Attachments Error';

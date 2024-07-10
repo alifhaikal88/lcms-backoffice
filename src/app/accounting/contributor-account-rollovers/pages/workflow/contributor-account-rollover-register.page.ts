@@ -1,5 +1,7 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
-import {ContributorAccountRolloverPage} from '@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover.page';
+import {
+    ContributorAccountRolloverPage
+} from '@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover.page';
 import {
     completeContributorAccountRolloverTaskAction,
     findContributorAccountRolloverTransactionsAction,

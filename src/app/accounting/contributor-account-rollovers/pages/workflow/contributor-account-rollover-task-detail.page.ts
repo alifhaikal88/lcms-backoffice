@@ -4,7 +4,9 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
-import {selectContributorAccountRolloverTask} from '@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.selector';
+import {
+    selectContributorAccountRolloverTask
+} from '@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.selector';
 import {ContributorAccountRolloverTaskSummary} from '@app/shared/models/contributor-account-rollover.model';
 import {
     findContributorAccountRolloverTaskByTaskIdAction

@@ -6,7 +6,10 @@ import {AppState} from '@app/core/core.state';
 import {select, Store} from '@ngrx/store';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {Router} from '@angular/router';
-import {ContributorAccountJournal, ContributorAccountJournalTaskSummary} from '@app/shared/models/contributor-account-journal.model';
+import {
+    ContributorAccountJournal,
+    ContributorAccountJournalTaskSummary
+} from '@app/shared/models/contributor-account-journal.model';
 import {AccountingService} from '@app/services/accounting.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {

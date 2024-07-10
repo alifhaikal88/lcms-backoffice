@@ -1,18 +1,15 @@
-import {catchError, concatMap, map, mergeMap, switchMap, withLatestFrom} from 'rxjs/operators';
+import {catchError, map, mergeMap, switchMap, withLatestFrom} from 'rxjs/operators';
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {Observable, of} from "rxjs";
-import {Action, select, Store} from "@ngrx/store";
+import {of} from "rxjs";
+import {select, Store} from "@ngrx/store";
 import {AppState} from "@app/core/core.state";
 import {
-    ADD_ATTACHMENT,
     addAttachmentAction,
     addAttachmentSuccessAction,
-    FIND_PAGED_ATTACHMENTS,
     findPagedAttachmentsAction,
     findPagedAttachmentsErrorAction,
     findPagedAttachmentsSuccessAction,
-    REMOVE_ATTACHMENT,
     removeAttachmentAction,
     removeAttachmentErrorAction,
     removeAttachmentSuccessAction
@@ -21,16 +18,9 @@ import {selectAttachmentFilter} from "@app/storage/store/storage.selector";
 import {AttachmentService} from "@app/services/attachment.service";
 import {
     findPagedCountryCodesAction,
-    findPagedCountryCodesErrorAction,
-    findPagedCountryCodesSuccessAction,
-    removeCountryCodeAction, removeCountryCodeErrorAction, removeCountryCodeSuccessAction,
-    saveCountryCodeAction,
-    saveCountryCodeErrorAction,
-    saveCountryCodeSuccessAction
+    saveCountryCodeErrorAction
 } from "@app/common/country-codes/store/country-code.action";
-import {CountryCode} from "@app/shared/models/country-code.model";
 import {toastErrorAction, toastSuccessAction} from "@app/shared/store/toast.action";
-import {AttachmentFilter} from "@app/storage/models/attachment.model";
 
 @Injectable()
 export class AttachmentEffect {

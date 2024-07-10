@@ -142,9 +142,7 @@ import {
 import {ContributorAccountAllocationPipe} from "@app/shared/pipes/contributor-account-allocation.pipe";
 import {ContributorStatusSelect} from "@app/registry/contributors/components/contributor-status.select";
 import {ContributorStatusPipe} from "@app/shared/pipes/contributor-status.pipe";
-import {
-    ContributorAccountTooltip
-} from "@app/registry/contributor-accounts/components/contributor-account.tooltip";
+import {ContributorAccountTooltip} from "@app/registry/contributor-accounts/components/contributor-account.tooltip";
 import {ContributorTooltip} from "@app/registry/contributors/components/contributor.tooltip";
 import {ContributorServiceEffects} from "@app/registry/contributor-services/store/contributor-service.effect";
 import {

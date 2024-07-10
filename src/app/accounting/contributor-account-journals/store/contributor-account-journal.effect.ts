@@ -4,7 +4,10 @@ import {select, Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {AppState} from '@app/core/core.state';
 import {AccountingService} from '@app/services/accounting.service';
-import {ContributorAccountJournal, ContributorAccountJournalTaskSummary} from '@app/shared/models/contributor-account-journal.model';
+import {
+    ContributorAccountJournal,
+    ContributorAccountJournalTaskSummary
+} from '@app/shared/models/contributor-account-journal.model';
 import {
     selectContributorAccountJournal,
     selectContributorAccountJournalTask

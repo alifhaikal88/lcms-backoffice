@@ -8,7 +8,9 @@ import {ActivatedRoute, Router} from "@angular/router";
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {ContributorAccountRollover} from "@app/shared/models/contributor-account-rollover.model";
 import {AppState} from "@app/core/core.state";
-import {selectContributorAccountRollover} from "@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.selector";
+import {
+    selectContributorAccountRollover
+} from "@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.selector";
 import {AccountingService} from "@app/services/accounting.service";
 import {
     findContributorAccountRolloverByReferenceNoAction
