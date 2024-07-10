@@ -27,6 +27,8 @@ export interface ContributorService extends MetaObject {
     governmentDebtAmount: number;
     verifiedDays: number;
     unverifiedDays: number;
+    // batf
+    unfit:boolean;
 }
 
 export interface ContributorServiceResult {
@@ -38,6 +40,7 @@ export interface ContributorServiceResult {
 export const initContributorServices: ContributorService[] = [];
 
 export const initContributorService: ContributorService = {
+    unfit: false,
     affinLoanAmount: 0, eosCode: undefined, governmentDebtAmount: 0,
     commissionedDate: undefined,
     rankCode: undefined,

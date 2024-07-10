@@ -180,7 +180,7 @@
             <div class="formgrid grid">
             </div>
         </p-tabPanel>
-        <p-tabPanel header="BATD.132">
+        <p-tabPanel header="BATD">
             <p-table
                 [value]="[
                 { key: 'Discharge', value: contributorService?.dischargeCode?.code },
@@ -191,6 +191,25 @@
                 { key: 'Government Debt Amount', value: contributorService?.governmentDebtAmount },
                 { key: 'Verified Days', value: contributorService?.verifiedDays },
                 { key: 'Unverified Days', value: contributorService?.unverifiedDays }
+                ]">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="text-left text-black-alpha-90">Key</th>
+                        <th class="col-2 text-right text-black-alpha-90">Value</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData>
+                    <tr>
+                        <td class="text-left">{{ rowData.key }}</td>
+                        <td class="text-right">{{ rowData.value }}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </p-tabPanel>
+        <p-tabPanel header="BATF">
+            <p-table
+                [value]="[
+                { key: 'Unfit', value: contributorService?.unfit },
                 ]">
                 <ng-template pTemplate="header">
                     <tr>
