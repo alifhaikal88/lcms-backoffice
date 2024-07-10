@@ -4,7 +4,9 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
-import {selectContributorAccountJournalTask} from '@app/accounting/contributor-account-journals/store/contributor-account-journal.selector';
+import {
+    selectContributorAccountJournalTask
+} from '@app/accounting/contributor-account-journals/store/contributor-account-journal.selector';
 import {ContributorAccountJournalTaskSummary} from '@app/shared/models/contributor-account-journal.model';
 import {
     findContributorAccountJournalTaskByTaskIdAction

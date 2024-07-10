@@ -1,5 +1,6 @@
 import {
-    initWithdrawalTracker, initWithdrawalTrackerResult,
+    initWithdrawalTracker,
+    initWithdrawalTrackerResult,
     WithdrawalTracker,
     WithdrawalTrackerResult
 } from "@app/shared/models/withdrawal-tracker.model";

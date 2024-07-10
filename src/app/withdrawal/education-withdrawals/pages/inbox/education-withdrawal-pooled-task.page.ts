@@ -9,7 +9,9 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {WithdrawalModuleState} from "@app/withdrawal/withdrawal.state";
 import {EducationWithdrawalTaskSummaryResult} from "@app/shared/models/education-withdrawal.model";
 import {WithdrawalService} from "@app/services/withdrawal.service";
-import {selectEducationWithdrawalPooledTaskResult} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
+import {
+    selectEducationWithdrawalPooledTaskResult
+} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
 import {
     countEducationWithdrawalTaskAction,
     findPooledEducationWithdrawalsAction

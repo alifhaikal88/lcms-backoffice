@@ -10,7 +10,10 @@ import {
     findPooledContributorAccountRolloversSuccessAction,
     loadContributorAccountRolloverAction,
 } from '@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.action';
-import {ContributorAccountRolloverState, initState} from '@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.state';
+import {
+    ContributorAccountRolloverState,
+    initState
+} from '@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.state';
 
 
 const reducer = createReducer(

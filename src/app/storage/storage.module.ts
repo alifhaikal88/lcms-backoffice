@@ -1,5 +1,4 @@
 import {NgModule} from '@angular/core';
-import {RouterModule} from '@angular/router';
 import {EffectsModule} from '@ngrx/effects';
 import {StoreModule} from '@ngrx/store';
 import {SharedModule} from "@app/shared/shared.module";

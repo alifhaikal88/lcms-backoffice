@@ -1,9 +1,12 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initState, RegistryState} from "@app/frontdesk/registry/store/registry.state";
 import {
-    findContributorAccountByUuidSuccessAction, findContributorAccountsSuccessAction,
+    findContributorAccountByUuidSuccessAction,
+    findContributorAccountsSuccessAction,
     findContributorByIdSuccessAction,
-    findContributorByUuidSuccessAction, findContributorServiceByUuidSuccessAction, findContributorServicesSuccessAction,
+    findContributorByUuidSuccessAction,
+    findContributorServiceByUuidSuccessAction,
+    findContributorServicesSuccessAction,
     findPagedContributorsSuccessAction,
     lookupContributionRevisionTrackerByRevisionNoSuccessAction,
     lookupContributionRevisionTrackersByMilitaryIdSuccessAction

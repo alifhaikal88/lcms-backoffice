@@ -135,7 +135,6 @@ import {DisabilityWithdrawalTaskStarter} from "@app/shared/models/disability-wit
 import {TaskCount} from "@app/shared/models/task-count.model";
 import {DeathWithdrawalBeneficiary} from "@app/shared/models/death-withdrawal-beneficiary.model";
 import {WithdrawalTracker, WithdrawalTrackerResult} from "@app/shared/models/withdrawal-tracker.model";
-import {MetaObject} from "@app/shared/models/meta-object.model";
 import {Attachment, AttachmentResult} from "@app/storage/models/attachment.model";
 
 @Injectable()

@@ -7,7 +7,8 @@ import {
     findCurrentContributorAccountEntriesSuccessAction,
     findPagedContributorAccountsSuccessAction,
     findPagedDormantContributorAccountsSuccessAction,
-    findPagedPredormantContributorAccountsSuccessAction, findWithdrawalsSuccessAction,
+    findPagedPredormantContributorAccountsSuccessAction,
+    findWithdrawalsSuccessAction,
     findYearlyContributorAccountEntriesSuccessAction,
     lookupContributorAccountsSuccessAction
 } from '@app/registry/contributor-accounts/store/contributor-account.action';

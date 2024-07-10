@@ -4,10 +4,9 @@ import {select, Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {AppState} from '@app/core/core.state';
 import {AccountingService} from '@app/services/accounting.service';
-import {ContributorAccountRollover, ContributorAccountRolloverTaskSummary} from '@app/shared/models/contributor-account-rollover.model';
+import {ContributorAccountRollover} from '@app/shared/models/contributor-account-rollover.model';
 import {
-    selectContributorAccountRollover,
-    selectContributorAccountRolloverTask
+    selectContributorAccountRollover
 } from '@app//accounting/contributor-account-rollovers/store/contributor-account-rollover.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';

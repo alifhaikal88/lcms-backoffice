@@ -7,7 +7,9 @@ import {
     selectContributorAccountJournalTaskCount
 } from "@app/accounting/contributor-account-journals/store/contributor-account-journal.selector";
 import {TaskCount} from "@app/shared/models/task-count.model";
-import {countContributorAccountJournalTaskAction} from "@app/accounting/contributor-account-journals/store/contributor-account-journal.action";
+import {
+    countContributorAccountJournalTaskAction
+} from "@app/accounting/contributor-account-journals/store/contributor-account-journal.action";
 
 @Component({
     selector: 'lcms-contributor-account-journal-sidebar',

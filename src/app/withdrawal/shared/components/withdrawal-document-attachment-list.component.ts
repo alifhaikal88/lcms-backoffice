@@ -1,14 +1,11 @@
 import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange, ViewChild} from "@angular/core";
-import {select, Store} from "@ngrx/store";
+import {Store} from "@ngrx/store";
 import {ConfirmationService} from "primeng/api";
 import {FormBuilder, FormGroup} from "@angular/forms";
 import {FileUpload} from "primeng/fileupload";
 import {MetaObject} from "@app/shared/models/meta-object.model";
-import {Observable} from "rxjs";
-import {Attachment, AttachmentResult, initAttachment} from "@app/storage/models/attachment.model";
-import {selectAttachments} from "@app/storage/store/storage.selector";
-import {untilDestroyed} from "@ngneat/until-destroy";
-import {addAttachmentAction, findPagedAttachmentsAction, removeAttachmentAction} from "@app/storage/store";
+import {Attachment, initAttachment} from "@app/storage/models/attachment.model";
+import {findPagedAttachmentsAction} from "@app/storage/store";
 import {WithdrawalDocument, WithdrawalDocumentResult} from "@app/shared/models/withdrawal-document.model";
 
 @Component({

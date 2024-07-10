@@ -18,7 +18,8 @@ import {
     lookupContributorServicesSuccessAction,
     reviseContributorServiceBatdAction,
     reviseContributorServiceBatdErrorAction,
-    reviseContributorServiceBatdSuccessAction, reviseContributorServiceBatfAction,
+    reviseContributorServiceBatdSuccessAction,
+    reviseContributorServiceBatfAction,
     reviseContributorServiceBatfErrorAction,
     reviseContributorServiceBatfSuccessAction,
 } from '@app/registry/contributor-services/store/contributor-service.action';

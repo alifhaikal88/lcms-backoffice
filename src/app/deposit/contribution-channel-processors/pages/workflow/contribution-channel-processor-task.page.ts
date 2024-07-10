@@ -24,7 +24,8 @@ import {
     ContributionChannelProcessorRegisterPage
 } from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-register.page";
 import {
-    loadContributionChannelProcessorAction, resetContributionChannelProcessorAction
+    loadContributionChannelProcessorAction,
+    resetContributionChannelProcessorAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
 
 @Component({

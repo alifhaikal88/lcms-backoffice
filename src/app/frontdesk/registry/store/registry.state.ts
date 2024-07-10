@@ -1,8 +1,6 @@
 import {
     ContributorAccount,
-    ContributorAccountResult,
     initContributorAccount,
-    initContributorAccountResult,
     initContributorAccounts
 } from '@app/shared/models/contributor-account.model';
 import {

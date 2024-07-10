@@ -1,6 +1,5 @@
 import {createAction, props} from '@ngrx/store';
 import {ApplicationError} from '@app/shared/models/application-error.model';
-import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {WithdrawalTracker, WithdrawalTrackerResult} from "@app/shared/models/withdrawal-tracker.model";
 
 export const FIND_PAGED_WITHDRAWAL_TRACKERS = '[WithdrawalTracker] Find Paged Withdrawal Trackers';

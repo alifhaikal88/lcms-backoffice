@@ -1,6 +1,5 @@
-import {Component, Input, ViewChild} from '@angular/core';
+import {Component} from '@angular/core';
 import {LayoutService} from './service/app.layout.service';
-import {MetaObject} from "@app/shared/models/meta-object.model";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {Contributor} from "@app/shared/models/contributor.model";
 import {ContributorService} from "@app/shared/models/contributor-service.model";

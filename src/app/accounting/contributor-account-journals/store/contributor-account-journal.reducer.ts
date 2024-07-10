@@ -11,7 +11,10 @@ import {
     findPooledContributorAccountJournalsSuccessAction,
     loadContributorAccountJournalAction,
 } from '@app/accounting/contributor-account-journals/store/contributor-account-journal.action';
-import {ContributorAccountJournalState, initState} from '@app/accounting/contributor-account-journals/store/contributor-account-journal.state';
+import {
+    ContributorAccountJournalState,
+    initState
+} from '@app/accounting/contributor-account-journals/store/contributor-account-journal.state';
 
 
 const reducer = createReducer(

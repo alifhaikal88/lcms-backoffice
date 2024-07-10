@@ -14,7 +14,9 @@ import {
 } from '@app/accounting/contributor-account-journals/pages/workflow/contributor-account-journal-draft.page';
 import {Store} from '@ngrx/store';
 import {ContributorAccountJournalTaskSummary} from '@app/shared/models/contributor-account-journal.model';
-import {ContributorAccountJournalState} from '@app/accounting/contributor-account-journals/store/contributor-account-journal.state';
+import {
+    ContributorAccountJournalState
+} from '@app/accounting/contributor-account-journals/store/contributor-account-journal.state';
 import {
     loadContributorAccountJournalAction,
     resetContributorAccountJournalAction

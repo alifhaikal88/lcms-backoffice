@@ -2,7 +2,9 @@ import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
-import {startContributorAccountJournalTaskAction} from '@app/accounting/contributor-account-journals/store/contributor-account-journal.action';
+import {
+    startContributorAccountJournalTaskAction
+} from '@app/accounting/contributor-account-journals/store/contributor-account-journal.action';
 import {ContributorAccountJournalTaskStarter} from "@app/shared/models/contributor-account-journal-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 

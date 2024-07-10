@@ -45,7 +45,6 @@ import {DormantCode, DormantCodeResult} from "@app/shared/models/dormant-code.mo
 import {TaskCount} from "@app/shared/models/task-count.model";
 import {ContributorService, ContributorServiceResult} from "@app/shared/models/contributor-service.model";
 import {ContributorStatus} from "@app/shared/models/contributor-status.enum";
-import {ContributorServiceState} from "@app/registry/contributor-services/store/contributor-service.state";
 import {ContributorServiceStatus} from "@app/shared/models/contributor-service-status.enum";
 import {ContributorAccountStatus} from "@app/shared/models/contributor-account-status.enum";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";

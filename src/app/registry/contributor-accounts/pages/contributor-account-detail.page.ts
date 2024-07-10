@@ -1,25 +1,24 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Observable } from 'rxjs';
-import { select, Store } from '@ngrx/store';
-import { FormBuilder, FormGroup } from '@angular/forms';
-import { filter } from 'rxjs/operators';
-import { ConfirmationService, MenuItem } from 'primeng/api';
-import { ContributorAccount } from "@app/shared/models/contributor-account.model";
-import { ContributorAccountEntry } from "@app/shared/models/contributor-account-entry.model";
+import {Component, OnDestroy, OnInit} from '@angular/core';
+import {ActivatedRoute, Router} from '@angular/router';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {Observable} from 'rxjs';
+import {select, Store} from '@ngrx/store';
+import {FormBuilder, FormGroup} from '@angular/forms';
+import {filter} from 'rxjs/operators';
+import {ConfirmationService, MenuItem} from 'primeng/api';
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {ContributorAccountEntry} from "@app/shared/models/contributor-account-entry.model";
 import {
     findContributorAccountByUuidAction,
-    findContributorAccountMonthlyClosingBalancesAction,
-    findContributorAccountYearlyClosingBalancesAction,
-    findCurrentContributorAccountEntriesAction, findWithdrawalsAction,
-    findYearlyContributorAccountEntriesAction
+    findCurrentContributorAccountEntriesAction,
+    findWithdrawalsAction
 } from "@app/registry/contributor-accounts/store/contributor-account.action";
 import {
     selectContributionAccountMonthlyClosingBalances,
     selectContributionAccountYearlyClosingBalances,
     selectContributorAccount,
-    selectCurrentContributorAccountEntries, selectWithdrawals,
+    selectCurrentContributorAccountEntries,
+    selectWithdrawals,
     selectYearlyContributorAccountEntries
 } from "@app/registry/contributor-accounts/store/contributor-account.selector";
 import {
@@ -28,9 +27,8 @@ import {
 import {
     ContributorAccountYearlyClosingBalance
 } from "@app/shared/models/contributor-account-yearly-closing-balance.model";
-import { ContextMenu } from 'primeng/contextmenu';
+import {ContextMenu} from 'primeng/contextmenu';
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
-import {findContributorAccountsAction} from "@app/frontdesk/registry/store/registry.action";
 
 @UntilDestroy()
 @Component({

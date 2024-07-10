@@ -1,7 +1,8 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {initState, WithdrawalTrackerState} from './withdrawal-tracker.state';
 import {
-    findPagedWithdrawalTrackersSuccessAction, findWithdrawalTrackerByUuidSuccessAction
+    findPagedWithdrawalTrackersSuccessAction,
+    findWithdrawalTrackerByUuidSuccessAction
 } from "@app/withdrawal/withdrawal-trackers/store/withdrawal-tracker.action";
 
 

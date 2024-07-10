@@ -1,7 +1,8 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
     findEosCodeByCodeSuccessAction,
-    findPagedEosCodesSuccessAction, lookupEosCodesSuccessAction
+    findPagedEosCodesSuccessAction,
+    lookupEosCodesSuccessAction
 } from "@app/registry/eos-codes/store/eos-code.action";
 import {EosCodeState, initState} from "@app/registry/eos-codes/store/eos-code.state";
 

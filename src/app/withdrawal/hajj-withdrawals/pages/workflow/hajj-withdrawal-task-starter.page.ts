@@ -9,7 +9,6 @@ import {WithdrawalSource} from "@app/shared/models/withdrawal-source.enum";
 import {DATE_FORMAT} from "@app/app.constants";
 
 
-
 @Component({
     selector: 'lcms-hajj-withdrawal-task-starter-page',
     templateUrl: './hajj-withdrawal-task-starter.page.html'

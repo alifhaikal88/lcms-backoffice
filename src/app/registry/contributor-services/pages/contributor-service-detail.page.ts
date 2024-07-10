@@ -10,7 +10,9 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {ContributorService} from "@app/shared/models/contributor-service.model";
 import {
     findContributorAccountsAction,
-    findContributorServiceByUuidAction, reviseContributorServiceBatdAction, reviseContributorServiceBatfAction,
+    findContributorServiceByUuidAction,
+    reviseContributorServiceBatdAction,
+    reviseContributorServiceBatfAction,
 } from "@app/registry/contributor-services/store/contributor-service.action";
 import {
     selectContributorAccounts,

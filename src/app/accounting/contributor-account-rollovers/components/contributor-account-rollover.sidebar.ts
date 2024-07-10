@@ -7,7 +7,9 @@ import {
     selectContributorAccountRolloverTaskCount
 } from "@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.selector";
 import {TaskCount} from "@app/shared/models/task-count.model";
-import {countContributorAccountRolloverTaskAction} from "@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.action";
+import {
+    countContributorAccountRolloverTaskAction
+} from "@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.action";
 
 @Component({
     selector: 'lcms-contributor-account-rollover-sidebar',

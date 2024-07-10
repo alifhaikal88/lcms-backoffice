@@ -7,7 +7,7 @@ import {findPagedContributorsAction} from '@app/registry/contributors/store/cont
 import {Contributor, ContributorResult} from '@app/shared/models/contributor.model';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {UntilDestroy} from '@ngneat/until-destroy';
-import {ConfirmationService, MenuItem} from 'primeng/api';
+import {ConfirmationService} from 'primeng/api';
 import {selectContributorResult} from '@app/registry/contributors/store/contributor.selector';
 import {ContributorStatus} from "@app/shared/models/contributor-status.enum";
 

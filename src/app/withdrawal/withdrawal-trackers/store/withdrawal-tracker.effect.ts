@@ -1,13 +1,17 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {catchError, map, mergeMap, switchMap} from 'rxjs/operators';
+import {catchError, map, switchMap} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {Router} from "@angular/router";
 import {
-    findPagedWithdrawalTrackersAction, findPagedWithdrawalTrackersErrorAction, findPagedWithdrawalTrackersSuccessAction,
-    findWithdrawalTrackerByUuidAction, findWithdrawalTrackerByUuidErrorAction, findWithdrawalTrackerByUuidSuccessAction
+    findPagedWithdrawalTrackersAction,
+    findPagedWithdrawalTrackersErrorAction,
+    findPagedWithdrawalTrackersSuccessAction,
+    findWithdrawalTrackerByUuidAction,
+    findWithdrawalTrackerByUuidErrorAction,
+    findWithdrawalTrackerByUuidSuccessAction
 } from "@app/withdrawal/withdrawal-trackers/store/withdrawal-tracker.action";
 
 @Injectable()

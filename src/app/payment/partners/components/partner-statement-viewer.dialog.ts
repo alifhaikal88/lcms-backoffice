@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {FormBuilder} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
 import {Partner} from "@app/shared/models/partner.model";
 import {Store} from "@ngrx/store";
@@ -8,7 +8,6 @@ import {Observable} from "rxjs";
 import {PartnerStatementResult} from "@app/shared/models/partner-statement.model";
 import {selectpartnerStatementResult} from "@app/payment/partners/store/partner.selector";
 import {LIMIT} from "@app/app.constants";
-import {findPagedContributorAccountsAction} from "@app/registry/contributor-accounts/store/contributor-account.action";
 
 @Component({
     selector: 'lcms-partner-statement-viewer-dialog',

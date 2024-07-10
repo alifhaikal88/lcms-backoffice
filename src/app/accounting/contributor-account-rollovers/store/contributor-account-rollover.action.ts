@@ -6,7 +6,8 @@ import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {TaskCount} from "@app/shared/models/task-count.model";
 import {
-    ContributorAccountRollover, ContributorAccountRolloverRecordSummary,
+    ContributorAccountRollover,
+    ContributorAccountRolloverRecordSummary,
     ContributorAccountRolloverRecordSummaryResult,
     ContributorAccountRolloverResult,
     ContributorAccountRolloverTaskSummary,

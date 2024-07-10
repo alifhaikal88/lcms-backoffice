@@ -14,7 +14,9 @@ import {
 } from '@app/accounting/contributor-account-rollovers/pages/workflow/contributor-account-rollover-draft.page';
 import {Store} from '@ngrx/store';
 import {ContributorAccountRolloverTaskSummary} from '@app/shared/models/contributor-account-rollover.model';
-import {ContributorAccountRolloverState} from '@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.state';
+import {
+    ContributorAccountRolloverState
+} from '@app/accounting/contributor-account-rollovers/store/contributor-account-rollover.state';
 import {
     loadContributorAccountRolloverAction,
     resetContributorAccountRolloverAction
