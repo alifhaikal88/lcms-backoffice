@@ -17,6 +17,17 @@ import {
     loadDeathWithdrawalAction,
     resetDeathWithdrawalAction
 } from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
+import {
+    DeathWithdrawalPreparePage
+} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-prepare.page";
+import {
+    DeathWithdrawalRequestPage
+} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-request.page";
+import {
+    DeathWithdrawalRegisterPage
+} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-register.page";
+import {DeathWithdrawalVerifyPage} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-verify.page";
+import {DeathWithdrawalCheckPage} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-check.page";
 
 @Component({
     selector: 'lcms-death-withdrawal-task-page',
@@ -43,22 +54,42 @@ export class DeathWithdrawalTaskPage implements OnDestroy, OnChanges {
             }
         } else {
             console.log(this.deathWithdrawalTask?.flowState)
-             if (this.deathWithdrawalTask?.flowState === FlowState.DRAFTED) {
-                 console.log(this.deathWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(DeathWithdrawalDraftPage);
-            }
-             if (this.deathWithdrawalTask?.flowState === FlowState.REGISTERED) {
-                 console.log(this.deathWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(DeathWithdrawalDraftPage);
-            }
-             if (this.deathWithdrawalTask?.flowState === FlowState.CHECKED) {
-                 console.log(this.deathWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(DeathWithdrawalDraftPage);
+            switch (this.deathWithdrawalTask?.flowState) {
+                case FlowState.NEW:
+                    break;
+                case FlowState.DRAFTED:
+                    this.componentRef = this.viewContainerRef.createComponent(DeathWithdrawalDraftPage);
+                    break;
+                case FlowState.PREPARED:
+                    this.componentRef = this.viewContainerRef.createComponent(DeathWithdrawalPreparePage);
+                    break;
+                case FlowState.REQUESTED:
+                    this.componentRef = this.viewContainerRef.createComponent(DeathWithdrawalRequestPage);
+                    break;
+                case FlowState.REGISTERED:
+                    this.componentRef = this.viewContainerRef.createComponent(DeathWithdrawalRegisterPage);
+                    break;
+                case FlowState.VERIFIED:
+                    this.componentRef = this.viewContainerRef.createComponent(DeathWithdrawalVerifyPage);
+                    break;
+                case FlowState.CHECKED:
+                    this.componentRef = this.viewContainerRef.createComponent(DeathWithdrawalCheckPage);
+                    break;
+                case FlowState.APPROVED:
+                    break;
+                case FlowState.CANCELLED:
+                    break;
+                case FlowState.REJECTED:
+                    break;
+                case FlowState.REMOVED:
+                    break;
+                case FlowState.COMPLETED:
+                    break;
+                case FlowState.QUERIED:
+                    break;
             }
             this.componentRef.instance.deathWithdrawalTask = this.deathWithdrawalTask;
-            // if(!this.deathWithdrawalTask?.document){
-                this.store.dispatch(loadDeathWithdrawalAction(this.deathWithdrawalTask.document));
-            // }
+            this.store.dispatch(loadDeathWithdrawalAction(this.deathWithdrawalTask.document));
         }
     }
 
