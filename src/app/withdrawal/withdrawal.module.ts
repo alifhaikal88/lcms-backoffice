@@ -594,6 +594,21 @@ import {
 } from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-register.page";
 import {FiftyWithdrawalVerifyPage} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-verify.page";
 import {FiftyWithdrawalCheckPage} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-check.page";
+import {
+    VoluntaryWithdrawalPreparePage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-prepare.page";
+import {
+    VoluntaryWithdrawalRequestPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-request.page";
+import {
+    VoluntaryWithdrawalRegisterPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-register.page";
+import {
+    VoluntaryWithdrawalVerifyPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-verify.page";
+import {
+    VoluntaryWithdrawalCheckPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-check.page";
 
 @NgModule({
     imports: [
@@ -823,6 +838,11 @@ import {FiftyWithdrawalCheckPage} from "@app/withdrawal/fifty-withdrawals/pages/
         VoluntaryWithdrawalTaskPage,
         VoluntaryWithdrawalTaskStarterPage,
         VoluntaryWithdrawalDraftPage,
+        VoluntaryWithdrawalPreparePage,
+        VoluntaryWithdrawalRequestPage,
+        VoluntaryWithdrawalRegisterPage,
+        VoluntaryWithdrawalVerifyPage,
+        VoluntaryWithdrawalCheckPage,
         VoluntaryWithdrawalTaskDetailPage,
         VoluntaryWithdrawalWorkflowPage,
         VoluntaryWithdrawalEditorDialog,

@@ -19,6 +19,21 @@ import {
     loadVoluntaryWithdrawalAction,
     resetVoluntaryWithdrawalAction
 } from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action";
+import {
+    VoluntaryWithdrawalPreparePage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-prepare.page";
+import {
+    VoluntaryWithdrawalRequestPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-request.page";
+import {
+    VoluntaryWithdrawalRegisterPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-register.page";
+import {
+    VoluntaryWithdrawalVerifyPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-verify.page";
+import {
+    VoluntaryWithdrawalCheckPage
+} from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-check.page";
 
 @Component({
     selector: 'lcms-voluntary-withdrawal-task-page',
@@ -45,22 +60,42 @@ export class VoluntaryWithdrawalTaskPage implements OnDestroy, OnChanges {
             }
         } else {
             console.log(this.voluntaryWithdrawalTask?.flowState)
-             if (this.voluntaryWithdrawalTask?.flowState === FlowState.DRAFTED) {
-                 console.log(this.voluntaryWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(VoluntaryWithdrawalDraftPage);
-            }
-             if (this.voluntaryWithdrawalTask?.flowState === FlowState.REGISTERED) {
-                 console.log(this.voluntaryWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(VoluntaryWithdrawalDraftPage);
-            }
-             if (this.voluntaryWithdrawalTask?.flowState === FlowState.CHECKED) {
-                 console.log(this.voluntaryWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(VoluntaryWithdrawalDraftPage);
+            switch (this.voluntaryWithdrawalTask?.flowState) {
+                case FlowState.NEW:
+                    break;
+                case FlowState.DRAFTED:
+                    this.componentRef = this.viewContainerRef.createComponent(VoluntaryWithdrawalDraftPage);
+                    break;
+                case FlowState.PREPARED:
+                    this.componentRef = this.viewContainerRef.createComponent(VoluntaryWithdrawalPreparePage);
+                    break;
+                case FlowState.REQUESTED:
+                    this.componentRef = this.viewContainerRef.createComponent(VoluntaryWithdrawalRequestPage);
+                    break;
+                case FlowState.REGISTERED:
+                    this.componentRef = this.viewContainerRef.createComponent(VoluntaryWithdrawalRegisterPage);
+                    break;
+                case FlowState.VERIFIED:
+                    this.componentRef = this.viewContainerRef.createComponent(VoluntaryWithdrawalVerifyPage);
+                    break;
+                case FlowState.CHECKED:
+                    this.componentRef = this.viewContainerRef.createComponent(VoluntaryWithdrawalCheckPage);
+                    break;
+                case FlowState.APPROVED:
+                    break;
+                case FlowState.CANCELLED:
+                    break;
+                case FlowState.REJECTED:
+                    break;
+                case FlowState.REMOVED:
+                    break;
+                case FlowState.COMPLETED:
+                    break;
+                case FlowState.QUERIED:
+                    break;
             }
             this.componentRef.instance.voluntaryWithdrawalTask = this.voluntaryWithdrawalTask;
-            // if(!this.voluntaryWithdrawalTask?.document){
-                this.store.dispatch(loadVoluntaryWithdrawalAction(this.voluntaryWithdrawalTask.document));
-            // }
+            this.store.dispatch(loadVoluntaryWithdrawalAction(this.voluntaryWithdrawalTask.document));
         }
     }
 
