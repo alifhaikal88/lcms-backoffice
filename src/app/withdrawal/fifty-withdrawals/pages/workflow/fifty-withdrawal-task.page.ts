@@ -17,6 +17,17 @@ import {
     loadFiftyWithdrawalAction,
     resetFiftyWithdrawalAction
 } from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
+import {
+    FiftyWithdrawalPreparePage
+} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-prepare.page";
+import {
+    FiftyWithdrawalRequestPage
+} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-request.page";
+import {
+    FiftyWithdrawalRegisterPage
+} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-register.page";
+import {FiftyWithdrawalVerifyPage} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-verify.page";
+import {FiftyWithdrawalCheckPage} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-check.page";
 
 @Component({
     selector: 'lcms-fifty-withdrawal-task-page',
@@ -43,22 +54,42 @@ export class FiftyWithdrawalTaskPage implements OnDestroy, OnChanges {
             }
         } else {
             console.log(this.fiftyWithdrawalTask?.flowState)
-             if (this.fiftyWithdrawalTask?.flowState === FlowState.DRAFTED) {
-                 console.log(this.fiftyWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(FiftyWithdrawalDraftPage);
-            }
-             if (this.fiftyWithdrawalTask?.flowState === FlowState.REGISTERED) {
-                 console.log(this.fiftyWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(FiftyWithdrawalDraftPage);
-            }
-             if (this.fiftyWithdrawalTask?.flowState === FlowState.CHECKED) {
-                 console.log(this.fiftyWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(FiftyWithdrawalDraftPage);
+            switch (this.fiftyWithdrawalTask?.flowState) {
+                case FlowState.NEW:
+                    break;
+                case FlowState.DRAFTED:
+                    this.componentRef = this.viewContainerRef.createComponent(FiftyWithdrawalDraftPage);
+                    break;
+                case FlowState.PREPARED:
+                    this.componentRef = this.viewContainerRef.createComponent(FiftyWithdrawalPreparePage);
+                    break;
+                case FlowState.REQUESTED:
+                    this.componentRef = this.viewContainerRef.createComponent(FiftyWithdrawalRequestPage);
+                    break;
+                case FlowState.REGISTERED:
+                    this.componentRef = this.viewContainerRef.createComponent(FiftyWithdrawalRegisterPage);
+                    break;
+                case FlowState.VERIFIED:
+                    this.componentRef = this.viewContainerRef.createComponent(FiftyWithdrawalVerifyPage);
+                    break;
+                case FlowState.CHECKED:
+                    this.componentRef = this.viewContainerRef.createComponent(FiftyWithdrawalCheckPage);
+                    break;
+                case FlowState.APPROVED:
+                    break;
+                case FlowState.CANCELLED:
+                    break;
+                case FlowState.REJECTED:
+                    break;
+                case FlowState.REMOVED:
+                    break;
+                case FlowState.COMPLETED:
+                    break;
+                case FlowState.QUERIED:
+                    break;
             }
             this.componentRef.instance.fiftyWithdrawalTask = this.fiftyWithdrawalTask;
-            // if(!this.fiftyWithdrawalTask?.document){
-                this.store.dispatch(loadFiftyWithdrawalAction(this.fiftyWithdrawalTask.document));
-            // }
+            this.store.dispatch(loadFiftyWithdrawalAction(this.fiftyWithdrawalTask.document));
         }
     }
 

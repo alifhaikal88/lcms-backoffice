@@ -583,6 +583,17 @@ import {
 import {
     DormantWithdrawalCheckPage
 } from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-check.page";
+import {
+    FiftyWithdrawalPreparePage
+} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-prepare.page";
+import {
+    FiftyWithdrawalRequestPage
+} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-request.page";
+import {
+    FiftyWithdrawalRegisterPage
+} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-register.page";
+import {FiftyWithdrawalVerifyPage} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-verify.page";
+import {FiftyWithdrawalCheckPage} from "@app/withdrawal/fifty-withdrawals/pages/workflow/fifty-withdrawal-check.page";
 
 @NgModule({
     imports: [
@@ -791,6 +802,11 @@ import {
         FiftyWithdrawalTaskPage,
         FiftyWithdrawalTaskStarterPage,
         FiftyWithdrawalDraftPage,
+        FiftyWithdrawalPreparePage,
+        FiftyWithdrawalRequestPage,
+        FiftyWithdrawalRegisterPage,
+        FiftyWithdrawalVerifyPage,
+        FiftyWithdrawalCheckPage,
         FiftyWithdrawalTaskDetailPage,
         FiftyWithdrawalWorkflowPage,
         FiftyWithdrawalEditorDialog,
