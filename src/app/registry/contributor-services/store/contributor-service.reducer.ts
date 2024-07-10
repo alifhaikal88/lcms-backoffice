@@ -2,6 +2,7 @@ import {Action, createReducer, on} from '@ngrx/store';
 import {
     findContributorAccountsSuccessAction,
     findContributorServiceByUuidSuccessAction,
+    findPagedContributorServiceAuditsSuccessAction,
     findPagedContributorServicesSuccessAction,
     lookupContributorServicesSuccessAction
 } from '@app/registry/contributor-services/store/contributor-service.action';
@@ -21,6 +22,9 @@ const reducer = createReducer(
     }),
     on(lookupContributorServicesSuccessAction, (state, {choices}) => {
         return {...state, contributorServiceChoices: choices};
+    }),
+    on(findPagedContributorServiceAuditsSuccessAction, (state, result) => {
+        return {...state, contributorServiceAuditResult: result};
     }),
 );
 

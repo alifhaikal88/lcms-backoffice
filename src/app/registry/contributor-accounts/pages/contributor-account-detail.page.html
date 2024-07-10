@@ -237,6 +237,13 @@
 </div>
 
 
+<lcms-contributor-account-audit-viewer-dialog
+    [account]="this.contributorAccount"
+    (hideDialog)="hideAuditDialog()"
+    [showDialog]="displayAuditDialog">
+</lcms-contributor-account-audit-viewer-dialog>
+
+
 <p-toast></p-toast>
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
 

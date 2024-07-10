@@ -176,6 +176,13 @@ import {
     ContributorServiceBatfEditorDialog
 } from "@app/registry/contributor-services/components/contributor-service-batf-editor.dialog";
 import {DischargeCodeAutocomplete} from "@app/registry/discharge-codes/components/discharge-code.autocomplete";
+import {ContributorAuditViewerDialog} from "@app/registry/contributors/components/contributor-audit-viewer.dialog";
+import {
+    ContributorServiceAuditViewerDialog
+} from "@app/registry/contributor-services/components/contributor-service-audit-viewer.dialog";
+import {
+    ContributorAccountAuditViewerDialog
+} from "@app/registry/contributor-accounts/components/contributor-account-audit-viewer.dialog";
 
 @NgModule({
     imports: [
@@ -231,12 +238,14 @@ import {DischargeCodeAutocomplete} from "@app/registry/discharge-codes/component
         ContributionCodeLookup,
         ContributionCodeEditorDialog,
         // contributor
+        ContributorAuditViewerDialog,
         ContributorTooltip,
         ContributorStatusSelect,
         ContributorLookup,
         ContributorListPage,
         ContributorDetailPage,
         // contributor service
+        ContributorServiceAuditViewerDialog,
         ContributorServiceAutocomplete,
         ContributorServiceTooltip,
         ContributorStatusStatusSelect,
@@ -245,6 +254,7 @@ import {DischargeCodeAutocomplete} from "@app/registry/discharge-codes/component
         ContributorServiceBatdEditorDialog,
         ContributorServiceBatfEditorDialog,
         // contributor account
+        ContributorAccountAuditViewerDialog,
         ContributorAccountStatusSelect,
         ContributorAccountTooltip,
         ContributorAccountSlider,

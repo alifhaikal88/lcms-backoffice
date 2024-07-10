@@ -13,8 +13,6 @@ export interface ContributorAuditResult {
     page: number;
 }
 
-export const initContributorBeneficiaries: ContributorAudit[] = [];
-
 export const initContributorAudit: ContributorAudit = {
     auditedDate: undefined, description: "", user: undefined
 

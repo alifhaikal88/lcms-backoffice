@@ -9,14 +9,12 @@ import {
     selectContributions,
     selectContributor,
     selectContributorAccounts,
-    selectContributorAudits,
     selectContributorBeneficiaries,
     selectContributorServices,
 } from '@app/registry/contributors/store/contributor.selector';
 import {
     findContributionsAction,
     findContributorAccountsAction,
-    findContributorAuditsAction,
     findContributorBeneficiariesAction,
     findContributorByUuidAction,
     findContributorServicesAction,
@@ -42,8 +40,8 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
     contributorAccounts$: Observable<ContributorAccount[]>;
     contributorServices$: Observable<ContributorService[]>;
     contributorBeneficiaries$: Observable<ContributorBeneficiary[]>;
-    contributorAudits$: Observable<ContributorAudit[]>;
     contributions$: Observable<Contribution[]>;
+    displayAuditDialog = false;
     editorForm: FormGroup;
     actionMenuItems!: MenuItem[];
     printMenuItems!: MenuItem[];
@@ -58,7 +56,6 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
         this.contributorAccounts$ = this.store.pipe(select(selectContributorAccounts));
         this.contributorServices$ = this.store.pipe(select(selectContributorServices));
         this.contributorBeneficiaries$ = this.store.pipe(select(selectContributorBeneficiaries));
-        this.contributorAudits$ = this.store.pipe(select(selectContributorAudits));
         this.contributions$ = this.store.pipe(select(selectContributions));
     }
 
@@ -82,10 +79,9 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
                 this.store.dispatch(findContributorAccountsAction(contributor));
                 this.store.dispatch(findContributorServicesAction(contributor));
                 this.store.dispatch(findContributorBeneficiariesAction(contributor));
-                this.store.dispatch(findContributorAuditsAction(contributor));
                 this.store.dispatch(findContributionsAction(contributor));
 
-                // meny=u
+                // menu
                 this.initializeActionMenu();
                 this.setupActionMenu();
             });
@@ -108,7 +104,13 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
     }
 
     initializeActionMenu() {
-        this.actionMenuItems = [];
+        this.actionMenuItems = [
+            {
+                id: 'viewAudit',
+                label: 'View Audits',
+                command: (e) => this.showAuditDialog()
+            }
+        ];
     }
 
     setupActionMenu() {
@@ -128,6 +130,14 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
 
     viewAccount(account: ContributorAccount) {
         this.router.navigate(['registry/contributor-accounts/', account.uuid]);
+    }
+
+    showAuditDialog() {
+        this.displayAuditDialog = true;
+    }
+
+    hideAuditDialog() {
+        this.displayAuditDialog = false;
     }
 
     back() {

@@ -18,6 +18,10 @@ import {
     initContributorAccountYearlyClosingBalances
 } from "@app/shared/models/contributor-account-yearly-closing-balance.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
+import {
+    ContributorAccountAuditResult,
+    initContributorAccountAuditResult
+} from "@app/shared/models/contributor-account-audit.model";
 
 export interface ContributorAccountState {
     contributorAccount: ContributorAccount;
@@ -27,6 +31,7 @@ export interface ContributorAccountState {
     dormantContributorAccountResult: ContributorAccountResult;
     contributorAccountChoices: ContributorAccount[];
     withdrawals: Withdrawal[];
+    contributorAccountAuditResult: ContributorAccountAuditResult;
     currentContributorAccountEntries: ContributorAccountEntry[];
     yearlyContributorAccountEntries: ContributorAccountEntry[];
     contributorAccountMonthlyClosingBalances: ContributorAccountMonthlyClosingBalance[];
@@ -34,14 +39,15 @@ export interface ContributorAccountState {
 }
 
 export const initState: ContributorAccountState = {
-    withdrawals: [],
     contributorAccount: initContributorAccount,
     contributorAccounts: initContributorAccounts,
     contributorAccountResult: initContributorAccountResult,
     predormantContributorAccountResult: initContributorAccountResult,
     dormantContributorAccountResult: initContributorAccountResult,
     contributorAccountChoices: initContributorAccounts,
+    contributorAccountAuditResult:initContributorAccountAuditResult,
     currentContributorAccountEntries: initContributorAccountEntries,
+    withdrawals: [],
     yearlyContributorAccountEntries: initContributorAccountEntries,
     contributorAccountMonthlyClosingBalances: initContributorAccountMonthlyClosingBalances,
     contributorAccountYearlyClosingBalances: initContributorAccountYearlyClosingBalances

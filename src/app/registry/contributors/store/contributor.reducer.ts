@@ -3,11 +3,10 @@ import {ContributorState, initState} from "@app/registry/contributors/store/cont
 import {
     findContributionsSuccessAction,
     findContributorAccountsSuccessAction,
-    findContributorAuditsSuccessAction,
     findContributorBeneficiariesSuccessAction,
     findContributorByIdSuccessAction,
     findContributorByUuidSuccessAction,
-    findContributorServicesSuccessAction,
+    findContributorServicesSuccessAction, findPagedContributorAuditsSuccessAction,
     findPagedContributorsSuccessAction,
     lookupContributorsSuccessAction
 } from "@app/registry/contributors/store/contributor.action";
@@ -33,8 +32,8 @@ const reducer = createReducer(
     on(findContributorServicesSuccessAction, (state, {services}) => {
         return {...state, contributorServices: services};
     }),
-    on(findContributorAuditsSuccessAction, (state, {audits}) => {
-        return {...state, contributorAudits: audits};
+    on(findPagedContributorAuditsSuccessAction, (state, result) => {
+        return {...state, contributorAuditResult: result};
     }),
     on(findContributorBeneficiariesSuccessAction, (state, {beneficiaries}) => {
         return {...state, contributorBeneficiaries: beneficiaries};

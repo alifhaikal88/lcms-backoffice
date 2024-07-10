@@ -17,6 +17,8 @@ import {
     findCurrentContributorAccountEntriesAction,
     findCurrentContributorAccountEntriesErrorAction,
     findCurrentContributorAccountEntriesSuccessAction,
+    findPagedContributorAccountAuditsAction, findPagedContributorAccountAuditsErrorAction,
+    findPagedContributorAccountAuditsSuccessAction,
     findPagedContributorAccountsAction,
     findPagedContributorAccountsErrorAction,
     findPagedContributorAccountsSuccessAction,
@@ -37,6 +39,10 @@ import {
     lookupContributorAccountsSuccessAction,
 } from '@app/registry/contributor-accounts/store/contributor-account.action';
 import {Router} from "@angular/router";
+import {
+    findPagedContributorServiceAuditsAction, findPagedContributorServiceAuditsErrorAction,
+    findPagedContributorServiceAuditsSuccessAction
+} from "@app/registry/contributor-services/store/contributor-service.action";
 
 @Injectable()
 export class ContributorAccountEffects {
@@ -126,6 +132,21 @@ export class ContributorAccountEffects {
                 )
             )
         ));
+
+    // audit
+    findPagedContributorAccountAudits$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findPagedContributorAccountAuditsAction),
+            switchMap(action => this.registryService.findPagedContributorAccountAudits(
+                action.fromDate,
+                action.toDate,
+                action.account,
+                action.page)
+                .pipe(
+                    map((result) => findPagedContributorAccountAuditsSuccessAction(result)),
+                    catchError(error => of(findPagedContributorAccountAuditsErrorAction(error))))),
+        ));
+
 
     // yearly entries
     findYearlyContributorAccountEntries$ = createEffect(() =>

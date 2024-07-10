@@ -45,6 +45,7 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
     contributorAccountYearlyClosingBalances$: Observable<ContributorAccountYearlyClosingBalance[]>;
     preEligibilities: { type: string, isEligible: boolean }[] = [];
     selectedYear: number = 2024;
+    displayAuditDialog = false;
     editorForm: FormGroup;
     actionMenuItems!: MenuItem[];
     printMenuItems!: MenuItem[];
@@ -89,11 +90,11 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
                 // this.store.dispatch(findContributorAccountYearlyClosingBalancesAction(account));
 
                 this.preEligibilities = [
-                    { type: 'Hajj Pre-Eligibility', isEligible: account.hajjWithdrawalPreeligibility },
-                    { type: 'Education Pre-Eligibility', isEligible: account.educationWithdrawalPreeligibility },
-                    { type: 'Housing Pre-Eligibility', isEligible: account.housingWithdrawalPreeligibility },
-                    { type: 'Fifty Pre-Eligibility', isEligible: account.fiftyWithdrawalPreeligibility },
-                    { type: 'Voluntary Pre-Eligibility', isEligible: account.voluntaryWithdrawalPreeligibility },
+                    {type: 'Hajj Pre-Eligibility', isEligible: account.hajjWithdrawalPreeligibility},
+                    {type: 'Education Pre-Eligibility', isEligible: account.educationWithdrawalPreeligibility},
+                    {type: 'Housing Pre-Eligibility', isEligible: account.housingWithdrawalPreeligibility},
+                    {type: 'Fifty Pre-Eligibility', isEligible: account.fiftyWithdrawalPreeligibility},
+                    {type: 'Voluntary Pre-Eligibility', isEligible: account.voluntaryWithdrawalPreeligibility},
                 ];
             });
     }
@@ -103,7 +104,13 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
     }
 
     initializeActionMenu() {
-        this.actionMenuItems = [];
+        this.actionMenuItems = [
+            {
+                id: 'viewAudit',
+                label: 'View Audits',
+                command: (e) => this.showAuditDialog()
+            }
+        ];
     }
 
     setupActionMenu() {
@@ -115,6 +122,14 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
         if (contextMenu?.model?.length !== 0) {
             contextMenu.show(event);
         }
+    }
+
+    showAuditDialog() {
+        this.displayAuditDialog = true;
+    }
+
+    hideAuditDialog() {
+        this.displayAuditDialog = false;
     }
 
     back() {

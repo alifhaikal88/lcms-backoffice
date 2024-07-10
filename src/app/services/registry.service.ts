@@ -33,7 +33,7 @@ import {
 import {ContributorRevisionTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
 import {ContributionRevisionTaskStarter} from "@app/shared/models/contribution-revision-task-starter.model";
 import {Contribution} from "@app/shared/models/contribution.model";
-import {ContributorAudit} from "@app/shared/models/contributor-audit.model";
+import {ContributorAudit, ContributorAuditResult} from "@app/shared/models/contributor-audit.model";
 import {ContributorAccountEntry} from "@app/shared/models/contributor-account-entry.model";
 import {
     ContributorAccountMonthlyClosingBalance
@@ -52,6 +52,8 @@ import {EosCode, EosCodeResult} from "@app/shared/models/eos-code.model";
 import {DischargeCode, DischargeCodeResult} from "@app/shared/models/discharge-code.model";
 import {ContributorServiceBatdReviser} from "@app/shared/models/contributor-service-batd-reviser.model";
 import {ContributorServiceBatfReviser} from "@app/shared/models/contributor-service-batf-reviser.model";
+import {ContributorServiceAuditResult} from "@app/shared/models/contributor-service-audit.model";
+import {ContributorAccountAuditResult} from "@app/shared/models/contributor-account-audit.model";
 
 @Injectable()
 export class RegistryService {
@@ -383,9 +385,11 @@ export class RegistryService {
     }
 
     // audits
-    findContributorAudits(contributor: Contributor): Observable<ContributorAudit[]> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-audits`);
-        return this.http.get<ContributorAudit[]>(url);
+    findPagedContributorAudits(fromDate: Date, toDate: Date, contributor: Contributor, page: number): Observable<ContributorAuditResult> {
+        let url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-audits?`;
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<ContributorAuditResult>(url);
     }
 
     // contributions
@@ -438,6 +442,14 @@ export class RegistryService {
     findContributorAccountsByService(service: ContributorService): Observable<ContributorAccount[]> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributor-services/${service.uuid}/contributor-accounts`);
         return this.http.get<ContributorAccount[]>(url);
+    }
+
+    // audits
+    findPagedContributorServiceAudits(fromDate: Date, toDate: Date, service: ContributorService, page: number): Observable<ContributorServiceAuditResult> {
+        let url = `${this.ENDPOINT_API}/contributor-services/${service.uuid}/contributor-service-audits?`;
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<ContributorServiceAuditResult>(url);
     }
 
     // business
@@ -498,6 +510,14 @@ export class RegistryService {
     findYearlyContributorAccountEntries(year: number, account: ContributorAccount): Observable<ContributorAccountEntry[]> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/contributor-account-entries/yearly?year=${year}`);
         return this.http.get<ContributorAccountEntry[]>(url);
+    }
+
+    // audits
+    findPagedContributorAccountAudits(fromDate: Date, toDate: Date, account: ContributorAccount, page: number): Observable<ContributorAccountAuditResult> {
+        let url = `${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/contributor-account-audits?`;
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<ContributorAccountAuditResult>(url);
     }
 
     // monthly/yearly balances

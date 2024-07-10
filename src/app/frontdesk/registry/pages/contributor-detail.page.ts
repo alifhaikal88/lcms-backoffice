@@ -21,10 +21,8 @@ import {
 } from "@app/frontdesk/registry/store/registry.action";
 import {
     findContributorAccountsAction,
-    findContributorAuditsAction
 } from "@app/registry/contributors/store/contributor.action";
 import {ContributorService} from "@app/shared/models/contributor-service.model";
-import {selectContributorAudits} from "@app/registry/contributors/store/contributor.selector";
 
 @UntilDestroy()
 @Component({
@@ -50,7 +48,6 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
         this.contributor$ = this.store.pipe(select(selectContributor));
         this.contributorService$ = this.store.pipe(select(selectContributorServices));
         this.contributorAccounts$ = this.store.pipe(select(selectContributorAccounts));
-        this.contributorAudits$ = this.store.pipe(select(selectContributorAudits));
         this.editorForm = this.fb.group({
             voucherNo: [null, Validators.required],
         });
@@ -74,7 +71,6 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
                 this.contributor = contributor;
                 this.store.dispatch(findContributorServicesAction(contributor));
                 this.store.dispatch(findContributorAccountsAction(contributor));
-                this.store.dispatch(findContributorAuditsAction(contributor));
 
                 // meny=u
                 this.initializeActionMenu();

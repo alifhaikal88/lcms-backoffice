@@ -1,0 +1,58 @@
+<p-dialog #dlg
+          (onHide)="hide()"
+          (onShow)="show()"
+          [(visible)]="showDialog"
+          [blockScroll]="true"
+          [focusOnShow]="false"
+          [header]="'Contributor Audits '"
+          [modal]="true"
+          [style]="{width: '840px',height: '800px'}"
+          styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <div class="lcms-list">
+            <div class="p-card p-3">
+                <p-table
+                    dataKey="id"
+                    [value]="(audits$|async)?.data || []"
+                    [totalRecords]="(audits$|async)?.totalSize || 0"
+                    [paginator]="true"
+                    [rows]="20"
+                    [lazy]="true"
+                    (onLazyLoad)="load($event)"
+                    [rowHover]="true"
+                    [showCurrentPageReport]="true"
+                    [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="text-left">Description</th>
+                            <th class="col-2 text-center">Posted</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-rowData>
+                        <tr>
+                            <td class="text-left">
+                                {{ rowData?.description }}
+                            </td>
+                            <td class="text-center">
+                                {{ rowData?.auditedDate | date:'yy-mm-dd hh:mm:ss' }}
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button (click)="hide()" class="p-button-text" icon="pi pi-times"
+                label="Cancel"
+                pButton
+                pRipple></button>
+    </ng-template>
+</p-dialog>

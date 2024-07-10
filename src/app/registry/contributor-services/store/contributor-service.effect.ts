@@ -10,6 +10,8 @@ import {
     findContributorServiceByUuidAction,
     findContributorServiceByUuidErrorAction,
     findContributorServiceByUuidSuccessAction,
+    findPagedContributorServiceAuditsAction, findPagedContributorServiceAuditsErrorAction,
+    findPagedContributorServiceAuditsSuccessAction,
     findPagedContributorServicesAction,
     findPagedContributorServicesErrorAction,
     findPagedContributorServicesSuccessAction,
@@ -24,6 +26,10 @@ import {
     reviseContributorServiceBatfSuccessAction,
 } from '@app/registry/contributor-services/store/contributor-service.action';
 import {Router} from "@angular/router";
+import {
+    findPagedContributorAuditsAction, findPagedContributorAuditsErrorAction,
+    findPagedContributorAuditsSuccessAction
+} from "@app/registry/contributors/store/contributor.action";
 
 @Injectable()
 export class ContributorServiceEffects {
@@ -77,6 +83,21 @@ export class ContributorServiceEffects {
                 )
             )
         ));
+
+    // audit
+    findPagedContributorServiceAudits$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findPagedContributorServiceAuditsAction),
+            switchMap(action => this.registryService.findPagedContributorServiceAudits(
+                action.fromDate,
+                action.toDate,
+                action.service,
+                action.page)
+                .pipe(
+                    map((result) => findPagedContributorServiceAuditsSuccessAction(result)),
+                    catchError(error => of(findPagedContributorServiceAuditsErrorAction(error))))),
+        ));
+
 
     // revise batd/batf
     reviseContributorServiceBatd = createEffect(() =>

@@ -31,7 +31,9 @@
         </div>
     </div>
 
-    <p-divider><div class="my-3"></div></p-divider>
+    <p-divider>
+        <div class="my-3"></div>
+    </p-divider>
 
     <div class="formgrid grid">
         <div class="field col-3 mb-6">
@@ -103,10 +105,10 @@
                     <tr>
                         <td>
                             <p-button
-                                    pRipple
-                                    class="lcms-list-menu-icon"
-                                    [pRowToggler]="rowData"
-                                    [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'">
+                                pRipple
+                                class="lcms-list-menu-icon"
+                                [pRowToggler]="rowData"
+                                [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'">
                             </p-button>
                         </td>
                         <td class="text-left">
@@ -315,40 +317,6 @@
             </p-table>
 
         </p-tabPanel>
-        <p-tabPanel header="Audits">
-            <p-table
-                [value]="(contributorAudits$|async) || []"
-                dataKey="id">
-                <ng-template pTemplate="header">
-                    <tr>
-                        <th class="col-3 text-left text-black-alpha-90">Date</th>
-                        <th class="col-1 text-left text-black-alpha-90">User</th>
-                        <th class="col-8 text-center text-black-alpha-90">Description</th>
-                    </tr>
-                </ng-template>
-                <ng-template let-rowData pTemplate="body">
-                    <tr>
-                        <td class="text-left">
-                            {{ rowData?.auditedDate | date:'yyyy-MM-dd hh:mm:ss' }}
-                        </td>
-                        <td class="text-left">
-                            {{ rowData?.user?.username }}
-                        </td>
-                        <td class="text-left">
-                            {{ rowData?.description }}
-                        </td>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="summary">
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                    <div class="p-d-flex p-ai-center p-jc-between">
-                        No data.
-                    </div>
-                </ng-template>
-            </p-table>
-
-        </p-tabPanel>
         <p-tabPanel header="Beneficiaries">
             <p-table
                 [value]="(contributorBeneficiaries$|async) || []"
@@ -451,7 +419,11 @@
     </p-tabView>
 </div>
 
-
+<lcms-contributor-audit-viewer-dialog
+    [contributor]="this.contributor"
+    (hideDialog)="hideAuditDialog()"
+    [showDialog]="displayAuditDialog">
+</lcms-contributor-audit-viewer-dialog>
 <p-toast></p-toast>
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
 

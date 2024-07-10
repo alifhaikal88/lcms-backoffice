@@ -4,7 +4,7 @@ import {
     findContributorAccountByUuidSuccessAction,
     findContributorAccountMonthlyClosingBalancesSuccessAction,
     findContributorAccountYearlyClosingBalancesSuccessAction,
-    findCurrentContributorAccountEntriesSuccessAction,
+    findCurrentContributorAccountEntriesSuccessAction, findPagedContributorAccountAuditsSuccessAction,
     findPagedContributorAccountsSuccessAction,
     findPagedDormantContributorAccountsSuccessAction,
     findPagedPredormantContributorAccountsSuccessAction,
@@ -35,6 +35,9 @@ const reducer = createReducer(
     }),
     on(lookupContributorAccountsSuccessAction, (state, {choices}) => {
         return {...state, contributorAccountChoices: choices};
+    }),
+    on(findPagedContributorAccountAuditsSuccessAction, (state, result) => {
+        return {...state, contributorAccountAuditResult: result};
     }),
     on(findWithdrawalsSuccessAction, (state, {withdrawals}) => {
         return {...state, withdrawals: withdrawals};

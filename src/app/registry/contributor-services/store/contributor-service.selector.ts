@@ -7,3 +7,4 @@ export const selectContributorServices = createSelector(selectContributorService
 export const selectContributorServiceChoices = createSelector(selectContributorServiceState, state => state.contributorServiceChoices);
 export const selectContributorService = createSelector(selectContributorServiceState, state => state.contributorService);
 export const selectContributorAccounts = createSelector(selectContributorServiceState, state => state.contributorAccounts);
+export const selectContributorServiceAuditResult = createSelector(selectContributorServiceState, state => state.contributorServiceAuditResult);

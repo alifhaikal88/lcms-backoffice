@@ -228,6 +228,11 @@
     </p-tabView>
 </div>
 
+<lcms-contributor-service-audit-viewer-dialog
+    [service]="this.contributorService"
+    (hideDialog)="hideAuditDialog()"
+    [showDialog]="displayAuditDialog">
+</lcms-contributor-service-audit-viewer-dialog>
 
 <lcms-contributor-service-batd-editor-dialog
     [contributorService]="this.contributorService"

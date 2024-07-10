@@ -33,6 +33,7 @@ export class ContributorServiceDetailPage implements OnInit, OnDestroy {
     contributorAccounts$: Observable<ContributorAccount[]>;
     selectedYear: number = 2024; // todo: default using date-fns
     editorForm: FormGroup;
+    displayAuditDialog = false;
     displayBatdDialog = false;
     displayBatfDialog = false;
     actionMenuItems!: MenuItem[];
@@ -88,6 +89,11 @@ export class ContributorServiceDetailPage implements OnInit, OnDestroy {
                 label: 'Edit BATF',
                 command: (e) => this.showBatfDialog()
             },
+            {
+                id: 'viewAudit',
+                label: 'View Audits',
+                command: (e) => this.showAuditDialog()
+            }
         ];
     }
 
@@ -120,6 +126,14 @@ export class ContributorServiceDetailPage implements OnInit, OnDestroy {
 
     hideBatfDialog() {
         this.displayBatfDialog = false;
+    }
+
+    showAuditDialog() {
+        this.displayAuditDialog = true;
+    }
+
+    hideAuditDialog() {
+        this.displayAuditDialog = false;
     }
 
     onReviseBatd(reviser: ContributorServiceBatdReviser) {

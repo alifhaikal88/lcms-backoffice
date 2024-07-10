@@ -10,6 +10,7 @@ import {
 } from "@app/shared/models/contributor-account-yearly-closing-balance.model";
 import {ContributorAccountStatus} from "@app/shared/models/contributor-account-status.enum";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
+import {ContributorAccountAuditResult} from "@app/shared/models/contributor-account-audit.model";
 
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Find Paged Contributor Accounts';
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Find Paged Contributor Accounts Success';
@@ -40,6 +41,12 @@ export const FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES = '[ContributorAccount] Fi
 export const FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES_SUCCESS = '[ContributorAccount] Find Current Contributor Account Entries Success';
 export const FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES_ERROR = '[ContributorAccount] Find Current Contributor Account Entries Error';
 
+// audits
+export const FIND_PAGED_CONTRIBUTOR_ACCOUNT_AUDITS = '[ContributorAccount] Find Contributor Account Audit';
+export const FIND_PAGED_CONTRIBUTOR_ACCOUNT_AUDITS_SUCCESS = '[ContributorAccount] Find Contributor Account Audit  Success';
+export const FIND_PAGED_CONTRIBUTOR_ACCOUNT_AUDITS_ERROR = '[ContributorAccount] Find Contributor Account Audit  Error';
+
+
 // yearly entries
 export const FIND_YEARLY_CONTRIBUTOR_ACCOUNT_ENTRIES = '[ContributorAccount] Find Yearly Contributor Account Entries';
 export const FIND_YEARLY_CONTRIBUTOR_ACCOUNT_ENTRIES_SUCCESS = '[ContributorAccount] Find Yearly Contributor Account Entries Success';
@@ -49,7 +56,6 @@ export const FIND_YEARLY_CONTRIBUTOR_ACCOUNT_ENTRIES_ERROR = '[ContributorAccoun
 export const FIND_CONTRIBUTOR_ACCOUNT_MONTHLY_CLOSING_BALANCE = '[ContributorAccount] Find Monthly Contributor Account Entries';
 export const FIND_CONTRIBUTOR_ACCOUNT_MONTHLY_CLOSING_BALANCE_SUCCESS = '[ContributorAccount] Find Monthly Contributor Account Entries Success';
 export const FIND_CONTRIBUTOR_ACCOUNT_MONTHLY_CLOSING_BALANCE_ERROR = '[ContributorAccount] Find Monthly Contributor Account Entries Error';
-
 
 // yearly closing balance
 export const FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE = '[ContributorAccount] Find Yearly Contributor Account Entries';
@@ -147,6 +153,20 @@ export const findCurrentContributorAccountEntriesErrorAction = createAction(
     FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES_ERROR,
     props<ApplicationError>());
 
+// audit
+// audits
+
+export const findPagedContributorAccountAuditsAction = createAction(
+    FIND_PAGED_CONTRIBUTOR_ACCOUNT_AUDITS,
+    props<{ fromDate: Date, toDate: Date, account: ContributorAccount, page: number }>());
+
+export const findPagedContributorAccountAuditsSuccessAction = createAction(
+    FIND_PAGED_CONTRIBUTOR_ACCOUNT_AUDITS_SUCCESS,
+    props<ContributorAccountAuditResult>());
+
+export const findPagedContributorAccountAuditsErrorAction = createAction(
+    FIND_PAGED_CONTRIBUTOR_ACCOUNT_AUDITS_ERROR,
+    props<ApplicationError>());
 // yearly entries
 export const findYearlyContributorAccountEntriesAction = createAction(
     FIND_YEARLY_CONTRIBUTOR_ACCOUNT_ENTRIES,

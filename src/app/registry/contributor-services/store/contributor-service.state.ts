@@ -6,6 +6,10 @@ import {
     initContributorServices
 } from '@app/shared/models/contributor-service.model';
 import {ContributorAccount, initContributorAccounts} from "@app/shared/models/contributor-account.model";
+import {
+    ContributorServiceAudit,
+    ContributorServiceAuditResult, initContributorServiceAuditResult
+} from "@app/shared/models/contributor-service-audit.model";
 
 export interface ContributorServiceState {
     contributorService: ContributorService;
@@ -15,6 +19,7 @@ export interface ContributorServiceState {
     dormantContributorServiceResult: ContributorServiceResult;
     contributorServiceChoices: ContributorService[];
     contributorAccounts: ContributorAccount[];
+    contributorServiceAuditResult: ContributorServiceAuditResult;
 }
 
 export const initState: ContributorServiceState = {
@@ -25,4 +30,5 @@ export const initState: ContributorServiceState = {
     dormantContributorServiceResult: initContributorServiceResult,
     contributorServiceChoices: initContributorServices,
     contributorAccounts: initContributorAccounts,
+    contributorServiceAuditResult: initContributorServiceAuditResult,
 };

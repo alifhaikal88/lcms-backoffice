@@ -18,9 +18,6 @@ import {
     findContributorAccountsAction,
     findContributorAccountsErrorAction,
     findContributorAccountsSuccessAction,
-    findContributorAuditsAction,
-    findContributorAuditsErrorAction,
-    findContributorAuditsSuccessAction,
     findContributorBeneficiariesAction,
     findContributorBeneficiariesErrorAction,
     findContributorBeneficiariesSuccessAction,
@@ -33,6 +30,9 @@ import {
     findContributorServicesAction,
     findContributorServicesErrorAction,
     findContributorServicesSuccessAction,
+    findPagedContributorAuditsAction,
+    findPagedContributorAuditsErrorAction,
+    findPagedContributorAuditsSuccessAction,
     findPagedContributorsAction,
     findPagedContributorsErrorAction,
     findPagedContributorsSuccessAction,
@@ -147,13 +147,17 @@ export class ContributorEffects {
 
     // audits
 
-    findContributorAudits$ = createEffect(() =>
+    findPagedContributorAudits$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findContributorAuditsAction),
-            switchMap(contributor => this.registryService.findContributorAudits(contributor)
+            ofType(findPagedContributorAuditsAction),
+            switchMap(action => this.registryService.findPagedContributorAudits(
+                action.fromDate,
+                action.toDate,
+                action.contributor,
+                action.page)
                 .pipe(
-                    map((audits) => findContributorAuditsSuccessAction({audits: audits})),
-                    catchError(error => of(findContributorAuditsErrorAction(error))))),
+                    map((result) => findPagedContributorAuditsSuccessAction(result)),
+                    catchError(error => of(findPagedContributorAuditsErrorAction(error))))),
         ));
 
     // contributions

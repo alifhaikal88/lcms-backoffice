@@ -6,6 +6,7 @@ import {ContributorServiceStatus} from "@app/shared/models/contributor-service-s
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {ContributorServiceBatdReviser} from "@app/shared/models/contributor-service-batd-reviser.model";
 import {ContributorServiceBatfReviser} from "@app/shared/models/contributor-service-batf-reviser.model";
+import {ContributorServiceAuditResult} from "@app/shared/models/contributor-service-audit.model";
 
 export const FIND_PAGED_CONTRIBUTOR_SERVICES = '[ContributorService] Find Paged Contributor Accounts';
 export const FIND_PAGED_CONTRIBUTOR_SERVICES_SUCCESS = '[ContributorService] Find Paged Contributor Accounts Success';
@@ -23,6 +24,10 @@ export const FIND_CONTRIBUTOR_ACCOUNTS = '[ContributorService] Find  Contributor
 export const FIND_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorService] Find  Contributor Accounts Success';
 export const FIND_CONTRIBUTOR_ACCOUNTS_ERROR = '[ContributorService] Find  Contributor Accounts Error';
 
+// audit
+export const FIND_PAGED_CONTRIBUTOR_SERVICE_AUDITS = '[ContributorService] Find Contributor Service Audit';
+export const FIND_PAGED_CONTRIBUTOR_SERVICE_AUDITS_SUCCESS = '[ContributorService] Find Contributor Service Audit  Success';
+export const FIND_PAGED_CONTRIBUTOR_SERVICE_AUDITS_ERROR = '[ContributorService] Find Contributor Service Audit  Error';
 
 // batd batf
 export const REVISE_CONTRIBUTOR_SERVICE_BATD = '[ContributorService] Revise Contributor Service BATD';
@@ -81,6 +86,20 @@ export const findContributorAccountsSuccessAction = createAction(
 
 export const findContributorAccountsErrorAction = createAction(
     FIND_CONTRIBUTOR_ACCOUNTS_ERROR,
+    props<ApplicationError>());
+
+// audits
+
+export const findPagedContributorServiceAuditsAction = createAction(
+    FIND_PAGED_CONTRIBUTOR_SERVICE_AUDITS,
+    props<{ fromDate: Date, toDate: Date, service: ContributorService, page: number }>());
+
+export const findPagedContributorServiceAuditsSuccessAction = createAction(
+    FIND_PAGED_CONTRIBUTOR_SERVICE_AUDITS_SUCCESS,
+    props<ContributorServiceAuditResult>());
+
+export const findPagedContributorServiceAuditsErrorAction = createAction(
+    FIND_PAGED_CONTRIBUTOR_SERVICE_AUDITS_ERROR,
     props<ApplicationError>());
 
 

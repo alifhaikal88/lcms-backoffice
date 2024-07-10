@@ -5,8 +5,7 @@ export const selectContributorState = createSelector(selectRegistryModuleState, 
 export const selectContributorResult = createSelector(selectContributorState, state => state.contributorResult);
 export const selectContributor = createSelector(selectContributorState, state => state.contributor);
 export const selectContributorChoices = createSelector(selectContributorState, state => state.contributorChoices);
-
-export const selectContributorAudits = createSelector(selectContributorState, state => state.contributorAudits);
+export const selectContributorAuditResult = createSelector(selectContributorState, state => state.contributorAuditResult);
 export const selectContributorAccounts = createSelector(selectContributorState, state => state.contributorAccounts);
 export const selectContributorServices = createSelector(selectContributorState, state => state.contributorServices);
 export const selectContributorBeneficiaries = createSelector(selectContributorState, state => state.contributorBeneficiaries);
