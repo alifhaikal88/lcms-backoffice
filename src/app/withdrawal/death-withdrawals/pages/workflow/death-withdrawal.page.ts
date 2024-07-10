@@ -26,6 +26,7 @@ import {
 } from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {DeathWithdrawalBeneficiary} from "@app/shared/models/death-withdrawal-beneficiary.model";
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -51,7 +52,8 @@ export class DeathWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     selectedBeneficiary: DeathWithdrawalBeneficiary | null;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
-    states: any[] = [];
+    states: FlowState[] = [FlowState.DRAFTED, FlowState.PREPARED, FlowState.REQUESTED, FlowState.REGISTERED, FlowState.VERIFIED, FlowState.CHECKED];
+
 
     constructor(public confirmationService: ConfirmationService,
                 public withdrawalService: WithdrawalService,
@@ -65,12 +67,6 @@ export class DeathWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
         this.deathWithdrawalDocuments$ = this.store.pipe(select(selectDeathWithdrawalDocuments));
         this.deathWithdrawalDocumentChecklists$ = this.store.pipe(select(selectDeathWithdrawalDocumentChecklists));
         this.deathWithdrawalTransactions$ = this.store.pipe(select(selectDeathWithdrawalTransactions));
-        this.states = [
-            {status: 'DRAFT', current: true},
-            {status: 'VERIFY', current: false},
-            {status: 'CHECK', current: false},
-            {status: 'APPROVE', current: false}
-        ];
     }
 
     ngOnInit() {

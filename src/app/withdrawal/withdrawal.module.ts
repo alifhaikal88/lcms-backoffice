@@ -609,6 +609,17 @@ import {
 import {
     VoluntaryWithdrawalCheckPage
 } from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-check.page";
+import {
+    DeathWithdrawalPreparePage
+} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-prepare.page";
+import {
+    DeathWithdrawalRequestPage
+} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-request.page";
+import {
+    DeathWithdrawalRegisterPage
+} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-register.page";
+import {DeathWithdrawalVerifyPage} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-verify.page";
+import {DeathWithdrawalCheckPage} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-check.page";
 
 @NgModule({
     imports: [
@@ -860,6 +871,11 @@ import {
         DeathWithdrawalTaskPage,
         DeathWithdrawalTaskStarterPage,
         DeathWithdrawalDraftPage,
+        DeathWithdrawalPreparePage,
+        DeathWithdrawalRequestPage,
+        DeathWithdrawalRegisterPage,
+        DeathWithdrawalVerifyPage,
+        DeathWithdrawalCheckPage,
         DeathWithdrawalTaskDetailPage,
         DeathWithdrawalWorkflowPage,
         DeathWithdrawalEditorDialog,
