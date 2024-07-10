@@ -568,6 +568,21 @@ import {EosWithdrawalRequestPage} from "@app/withdrawal/eos-withdrawals/pages/wo
 import {EosWithdrawalRegisterPage} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-register.page";
 import {EosWithdrawalVerifyPage} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-verify.page";
 import {EosWithdrawalCheckPage} from "@app/withdrawal/eos-withdrawals/pages/workflow/eos-withdrawal-check.page";
+import {
+    DormantWithdrawalPreparePage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-prepare.page";
+import {
+    DormantWithdrawalRequestPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-request.page";
+import {
+    DormantWithdrawalRegisterPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-register.page";
+import {
+    DormantWithdrawalVerifyPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-verify.page";
+import {
+    DormantWithdrawalCheckPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-check.page";
 
 @NgModule({
     imports: [
@@ -755,7 +770,12 @@ import {EosWithdrawalCheckPage} from "@app/withdrawal/eos-withdrawals/pages/work
         DormantWithdrawalTaskPage,
         DormantWithdrawalTaskStarterPage,
         DormantWithdrawalDraftPage,
+        DormantWithdrawalPreparePage,
         DormantWithdrawalTaskDetailPage,
+        DormantWithdrawalRequestPage,
+        DormantWithdrawalRegisterPage,
+        DormantWithdrawalVerifyPage,
+        DormantWithdrawalCheckPage,
         DormantWithdrawalWorkflowPage,
         DormantWithdrawalEditorDialog,
         // fifty withdrawal
