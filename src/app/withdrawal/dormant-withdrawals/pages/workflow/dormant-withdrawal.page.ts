@@ -19,6 +19,7 @@ import {
     selectDormantWithdrawalTransactions
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.selector";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -41,7 +42,7 @@ export class DormantWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
-    states: any[] = [];
+    states: FlowState[] = [FlowState.DRAFTED, FlowState.PREPARED, FlowState.REQUESTED, FlowState.REGISTERED, FlowState.VERIFIED, FlowState.CHECKED];
 
     constructor(public confirmationService: ConfirmationService,
                 public withdrawalService: WithdrawalService,
@@ -54,12 +55,6 @@ export class DormantWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
         this.dormantWithdrawalDocuments$ = this.store.pipe(select(selectDormantWithdrawalDocuments));
         this.dormantWithdrawalDocumentChecklists$ = this.store.pipe(select(selectDormantWithdrawalDocumentChecklists));
         this.dormantWithdrawalTransactions$ = this.store.pipe(select(selectDormantWithdrawalTransactions));
-        this.states = [
-            {status: 'DRAFT', current: true},
-            {status: 'VERIFY', current: false},
-            {status: 'CHECK', current: false},
-            {status: 'APPROVE', current: false}
-        ];
     }
 
     ngOnInit() {

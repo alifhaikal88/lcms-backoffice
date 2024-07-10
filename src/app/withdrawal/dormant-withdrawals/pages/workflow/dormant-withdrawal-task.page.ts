@@ -19,6 +19,22 @@ import {
     loadDormantWithdrawalAction,
     resetDormantWithdrawalAction
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
+import {
+    DormantWithdrawalPreparePage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-prepare.page";
+import {
+    DormantWithdrawalRequestPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-request.page";
+import {
+    DormantWithdrawalRegisterPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-register.page";
+import {
+    DormantWithdrawalVerifyPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-verify.page";
+import {
+    DormantWithdrawalCheckPage
+} from "@app/withdrawal/dormant-withdrawals/pages/workflow/dormant-withdrawal-check.page";
+
 
 @Component({
     selector: 'lcms-dormant-withdrawal-task-page',
@@ -45,22 +61,42 @@ export class DormantWithdrawalTaskPage implements OnDestroy, OnChanges {
             }
         } else {
             console.log(this.dormantWithdrawalTask?.flowState)
-             if (this.dormantWithdrawalTask?.flowState === FlowState.DRAFTED) {
-                 console.log(this.dormantWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(DormantWithdrawalDraftPage);
-            }
-             if (this.dormantWithdrawalTask?.flowState === FlowState.REGISTERED) {
-                 console.log(this.dormantWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(DormantWithdrawalDraftPage);
-            }
-             if (this.dormantWithdrawalTask?.flowState === FlowState.CHECKED) {
-                 console.log(this.dormantWithdrawalTask);
-                this.componentRef = this.viewContainerRef.createComponent(DormantWithdrawalDraftPage);
+            switch (this.dormantWithdrawalTask?.flowState) {
+                case FlowState.NEW:
+                    break;
+                case FlowState.DRAFTED:
+                    this.componentRef = this.viewContainerRef.createComponent(DormantWithdrawalDraftPage);
+                    break;
+                case FlowState.PREPARED:
+                    this.componentRef = this.viewContainerRef.createComponent(DormantWithdrawalPreparePage);
+                    break;
+                case FlowState.REQUESTED:
+                    this.componentRef = this.viewContainerRef.createComponent(DormantWithdrawalRequestPage);
+                    break;
+                case FlowState.REGISTERED:
+                    this.componentRef = this.viewContainerRef.createComponent(DormantWithdrawalRegisterPage);
+                    break;
+                case FlowState.VERIFIED:
+                    this.componentRef = this.viewContainerRef.createComponent(DormantWithdrawalVerifyPage);
+                    break;
+                case FlowState.CHECKED:
+                    this.componentRef = this.viewContainerRef.createComponent(DormantWithdrawalCheckPage);
+                    break;
+                case FlowState.APPROVED:
+                    break;
+                case FlowState.CANCELLED:
+                    break;
+                case FlowState.REJECTED:
+                    break;
+                case FlowState.REMOVED:
+                    break;
+                case FlowState.COMPLETED:
+                    break;
+                case FlowState.QUERIED:
+                    break;
             }
             this.componentRef.instance.dormantWithdrawalTask = this.dormantWithdrawalTask;
-            // if(!this.dormantWithdrawalTask?.document){
-                this.store.dispatch(loadDormantWithdrawalAction(this.dormantWithdrawalTask.document));
-            // }
+            this.store.dispatch(loadDormantWithdrawalAction(this.dormantWithdrawalTask.document));
         }
     }
 

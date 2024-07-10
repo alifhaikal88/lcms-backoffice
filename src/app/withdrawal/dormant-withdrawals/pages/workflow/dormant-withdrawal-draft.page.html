@@ -1,70 +1,72 @@
-<div class="grid">
-    <div class="col-12">
-        <div class="p-card px-3 py-3">
-            <div class="flex justify-content-between">
-                <div>
-                    <h5> {{ dormantWithdrawalTask?.referenceNo }}: {{ dormantWithdrawalTask?.description }} </h5>
-                </div>
-                <div class="flex">
-                    <div class="badge-container">
-                        <ng-container *ngFor="let state of states; let i = index; let last = last;">
-                            <div class="badge-item">
-                                <p-badge [value]="state.status"
-                                         [ngClass]="{'state-badge-on': state.current, 'state-badge-off': !state.current}"></p-badge>
-                            </div>
-                            <!-- Display the arrow icon for all items except the last one -->
-                            <i *ngIf="!last" class="pi pi-chevron-right arrow-icon"></i>
-                        </ng-container>
-                    </div>
-                    <p-button
-                        icon="pi pi-ellipsis-v"
-                        styleClass="p-button-rounded p-button-text  p-button-md"
-                        (click)="onShowMenu($event,actionContextMenu)">
-                    </p-button>
-                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
-                </div>
-            </div>
-            <p-divider></p-divider>
-            <div class="formgrid grid">
-                <div class="field col-4">
-                    <label class="text-gray-500">Military No</label>
-                    <p>
-                        <lcms-clipboard-copy [textToCopy]="dormantWithdrawalTask.document.militaryNo "></lcms-clipboard-copy>
-                    </p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Name</label>
-                    <p>{{ dormantWithdrawalTask.document.contributor?.name }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Status</label>
-                    <p>{{ dormantWithdrawalTask.document.contributor?.contributorStatus }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Service</label>
-                    <p>{{ dormantWithdrawalTask.document.contributor?.currentService?.militaryService }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Source</label>
-                    <p>{{ dormantWithdrawalTask.document.withdrawalSource }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Type</label>
-                    <p>{{ dormantWithdrawalTask.document.withdrawalType }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Status</label>
-                    <p>{{ dormantWithdrawalTask.document.withdrawalStatus }}</p>
-                </div>
-            </div>
-            <div class="p-card-footer flex justify-content-end flex-wrap">
+<div class="p-card mb-3 p-5">
+    <div class="flex justify-content-between align-items-center">
+        <div class="flex-column">
+            <h3 class="m-0 mb-2">Dormant Withdrawal</h3>
+            <lcms-clipboard-copy [textToCopy]="dormantWithdrawalTask?.referenceNo"></lcms-clipboard-copy>
+        </div>
+        <div class="flex align-items-center">
+            <lcms-flow-state-badge
+                [states]="states"
+                [currentState]="dormantWithdrawalTask?.flowState">
+            </lcms-flow-state-badge>
+            <div>
+                <p-button
+                    icon="pi pi-ellipsis-v"
+                    styleClass="p-button-rounded p-button-text p-button-md"
+                    class="lcms-task-menu-icon"
+                    (click)="onShowMenu($event,actionContextMenu)">
+                </p-button>
+                <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
             </div>
         </div>
     </div>
+
+    <p-divider><div class="my-3"></div></p-divider>
+
+    <div class="formgrid grid" *ngIf="dormantWithdrawalTask && dormantWithdrawalTask.document as
+        document">
+        <div class="field col-4  mb-6">
+            <label class="text-gray-500">Military No</label>
+            <p>{{ document.militaryNo }}</p>
+        </div>
+
+        <div class="field col-4 mb-6">
+            <label class="text-gray-500">Contributor</label>
+            <p class="font-bold">
+                <lcms-infoslide-tooltip [label]="document?.contributor.name"
+                                        [data]="document?.contributor"></lcms-infoslide-tooltip>
+            </p>
+        </div>
+
+        <div class="field col-4 mb-6">
+            <label class="text-gray-500">Account</label>
+            <p class="font-bold">
+                <lcms-infoslide-tooltip [label]="document?.account.accountNo"
+                                        [data]="document?.account"></lcms-infoslide-tooltip>
+            </p>
+        </div>
+
+        <div class="field col-4">
+            <label class="text-gray-500">Dormant Date</label>
+            <p>Dormant Date</p>
+        </div>
+
+        <div class="field col-4">
+            <label class="text-gray-500">Source</label>
+            <p>{{ document.withdrawalSource }}</p>
+        </div>
+
+        <div class="field col-4">
+            <label class="text-gray-500">Service</label>
+            <p>{{ document.contributor?.currentService?.militaryService }}</p>
+        </div>
+
+    </div>
 </div>
-<div class="grid flex flex-wrap">
-    <div class="col-9 flex">
-        <div class="p-card flex-column flex-grow-1 flex-shrink-0 flex-auto">
+
+<div class="flex gap-3">
+    <div class="col-9 flex flex-column p-0">
+        <div class="p-card p-5 flex-column flex-grow-1 flex-shrink-0 flex-auto">
             <p-tabView>
                 <p-tabPanel header="Documents">
                     <lcms-dormant-withdrawal-document-table
@@ -78,100 +80,67 @@
                         [withdrawalDocumentChecklists]="dormantWithdrawalDocumentChecklists$|async">
                     </lcms-dormant-withdrawal-document-checklist-table>
                 </p-tabPanel>
-                <p-tabPanel header="SPBL Journal">
-                    <p-table
-                        [value]="(dormantWithdrawalTransactions$|async) || []"
-                        dataKey="id">
-                        <ng-template pTemplate="caption">
-                            <div class="flex align-items-center justify-content-between">
-                                <h5>Journal Entries</h5>
-                            </div>
-                        </ng-template>
-                        <ng-template pTemplate="header">
-                            <tr>
-                                <th class="col-8 text-left">Code</th>
-                                <th class="col-2 text-right">Debit</th>
-                                <th class="col-2 text-right">Credit</th>
-                            </tr>
-                        </ng-template>
-                        <ng-template let-rowData pTemplate="body">
-                            <tr>
-                                <td class="text-left">
-                                    {{ rowData?.accountCode?.code }} {{ rowData?.accountCode?.description }}
-                                </td>
-                                <td class="text-right">
-                                    {{ rowData?.debit | number:'1.2-2' }}
-                                </td>
-                                <td class="text-right">
-                                    {{ rowData?.credit | number:'1.2-2' }}
-                                </td>
-                            </tr>
-                        </ng-template>
-                        <ng-template pTemplate="summary">
-                        </ng-template>
-                        <ng-template pTemplate="emptymessage">
-                            <div class="p-d-flex p-ai-center p-jc-between">
-                                No data.
-                            </div>
-                        </ng-template>
-                    </p-table>
-
-                </p-tabPanel>
             </p-tabView>
         </div>
     </div>
-    <div class="col-3 flex">
-        <div>
-            <div class="p-card flex-column flex-grow-1 flex-shrink-1 flex-auto mt-2 px-3 py-3 lcms-number-card">
-                <div class="formgrid grid">
-                    <div class="field col-12">
-                        <label class="text-gray-500">Entitled</label>
-                        <p>{{ dormantWithdrawalTask.document.entitledAmount | number:'1.2-2' }} </p>
-                    </div>
-                    <div class="field col-12">
-                        <label class="text-gray-500">Approved</label>
-                        <p>{{ dormantWithdrawalTask.document.approvedAmount | number:'1.2-2' }} </p>
-                    </div>
-                    <div class="field col-12">
-                        <label class="text-gray-500">From Contribution</label>
-                        <p>{{ dormantWithdrawalTask.document.contributionPortion | number:'1.2-2' }} </p>
-                    </div>
-                    <div class="field col-12">
-                        <label class="text-gray-500">From Dividend</label>
-                        <p>{{ dormantWithdrawalTask.document.dividendPortion | number:'1.2-2' }} </p>
-                    </div>
-                    <div class="field col-12">
-                        <label class="text-gray-500">Account No</label>
-                        <p>{{ dormantWithdrawalTask.document.account?.accountNo }}</p>
-                    </div>
-                    <div class="field col-12">
-                        <label class="text-gray-500">Account Status</label>
-                        <p>{{ dormantWithdrawalTask.document.account?.accountStatus }}</p>
-                    </div>
-                    <div class="field col-12">
-                        <label class="text-gray-500">Account Type</label>
-                        <p>{{ dormantWithdrawalTask.document.account?.accountType }}</p>
-                    </div>
+    <div class="flex-grow">
+        <div class="l-number-card p-card p-5">
+            <div class="grid">
+                <div class="field col-12">
+                    <label class="text-gray-500">Entitled</label>
+                    <p>{{ dormantWithdrawalTask.document.entitledAmount | number:'1.2-2' }} </p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">Approved</label>
+                    <p>{{ dormantWithdrawalTask.document.approvedAmount | number:'1.2-2' }} </p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">From Contribution</label>
+                    <p>{{ dormantWithdrawalTask.document.contributionPortion | number:'1.2-2' }} </p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">From Dividend</label>
+                    <p>{{ dormantWithdrawalTask.document.dividendPortion | number:'1.2-2' }} </p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">Account No</label>
+                    <p>{{ dormantWithdrawalTask.document.account?.accountNo }}</p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">Account Status</label>
+                    <p>{{ dormantWithdrawalTask.document.account?.accountStatus }}</p>
+                </div>
+                <div class="field col-12">
+                    <label class="text-gray-500">Account Type</label>
+                    <p>{{ dormantWithdrawalTask.document.account?.accountType }}</p>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
 <div class="grid">
     <div class="col-12">
-        <div class="flex justify-content-end py-3">
-            <button pButton pRipple
-                    (click)="goBack()"
-                    label="Back"
-                    class="l-button-back mr-2"></button>
-            <button pButton pRipple
-                    (click)="rejectTask()"
-                    label="Reject"
-                    class="l-button-reject mr-2"></button>
-            <button pButton pRipple
-                    (click)="completeTask()"
-                    label="Register"
-                    class="l-button-workflow mr-2"></button>
+        <div class="flex justify-content-between py-3">
+            <div>
+                <button pButton pRipple
+                        (click)="goBack()"
+                        label="Back"
+                        icon="pi pi-chevron-left"
+                        class="l-button-back"></button>
+            </div>
+            <div>
+                <button pButton pRipple
+                        (click)="rejectTask()"
+                        label="Reject"
+                        icon="pi pi-trash"
+                        class="l-button-reject mr-2"></button>
+                <button pButton pRipple
+                        (click)="completeTask()"
+                        icon="pi pi-chevron-right"
+                        label="Draft"
+                        class="l-button-workflow"></button>
+            </div>
         </div>
     </div>
 </div>
