@@ -17,8 +17,8 @@ import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 
 @UntilDestroy()
 @Component({
-    selector: 'lcms-program-withdrawal-Prepare-page',
-    templateUrl: './program-withdrawal-Prepare.page.html',
+    selector: 'lcms-program-withdrawal-prepare-page',
+    templateUrl: './program-withdrawal-prepare.page.html',
 })
 export class ProgramWithdrawalPreparePage extends ProgramWithdrawalPage implements OnInit, AfterViewInit {
 
