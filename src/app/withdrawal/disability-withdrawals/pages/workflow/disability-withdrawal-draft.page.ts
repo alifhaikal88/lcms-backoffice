@@ -37,14 +37,6 @@ export class DisabilityWithdrawalDraftPage extends DisabilityWithdrawalPage impl
                 this.initializePrintMenu();
             }
         });
-
-        this.states = [
-            {status: 'DRAFT', current: false},
-            {status: 'REGISTER', current: true},
-            {status: 'VERIFY', current: false},
-            {status: 'CHECK', current: false},
-            {status: 'APPROVE', current: false}
-        ];
     }
 
     override ngAfterViewInit() {

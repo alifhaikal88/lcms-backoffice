@@ -609,6 +609,21 @@ import {
 import {
     VoluntaryWithdrawalCheckPage
 } from "@app/withdrawal/voluntary-withdrawals/pages/workflow/voluntary-withdrawal-check.page";
+import {
+    DisabilityWithdrawalPreparePage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-prepare.page";
+import {
+    DisabilityWithdrawalRequestPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-request.page";
+import {
+    DisabilityWithdrawalRegisterPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-register.page";
+import {
+    DisabilityWithdrawalVerifyPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-verify.page";
+import {
+    DisabilityWithdrawalCheckPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-check.page";
 
 @NgModule({
     imports: [
@@ -876,6 +891,11 @@ import {
         DisabilityWithdrawalTaskPage,
         DisabilityWithdrawalTaskStarterPage,
         DisabilityWithdrawalDraftPage,
+        DisabilityWithdrawalPreparePage,
+        DisabilityWithdrawalRequestPage,
+        DisabilityWithdrawalRegisterPage,
+        DisabilityWithdrawalVerifyPage,
+        DisabilityWithdrawalCheckPage,
         DisabilityWithdrawalTaskDetailPage,
         DisabilityWithdrawalWorkflowPage,
         DisabilityWithdrawalEditorDialog,

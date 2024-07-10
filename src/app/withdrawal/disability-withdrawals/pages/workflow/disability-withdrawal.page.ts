@@ -21,6 +21,7 @@ import {
     selectDisabilityWithdrawalTransactions
 } from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.selector";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -43,7 +44,7 @@ export class DisabilityWithdrawalPage implements OnInit, OnDestroy, AfterViewIni
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
-    states: any[] = [];
+    states: FlowState[] = [FlowState.DRAFTED, FlowState.PREPARED, FlowState.REQUESTED, FlowState.REGISTERED, FlowState.VERIFIED, FlowState.CHECKED];
 
     constructor(public confirmationService: ConfirmationService,
                 public withdrawalService: WithdrawalService,
@@ -56,12 +57,6 @@ export class DisabilityWithdrawalPage implements OnInit, OnDestroy, AfterViewIni
         this.disabilityWithdrawalDocuments$ = this.store.pipe(select(selectDisabilityWithdrawalDocuments));
         this.disabilityWithdrawalDocumentChecklists$ = this.store.pipe(select(selectDisabilityWithdrawalDocumentChecklists));
         this.disabilityWithdrawalTransactions$ = this.store.pipe(select(selectDisabilityWithdrawalTransactions));
-        this.states = [
-            {status: 'DRAFT', current: true},
-            {status: 'VERIFY', current: false},
-            {status: 'CHECK', current: false},
-            {status: 'APPROVE', current: false}
-        ];
     }
 
     ngOnInit() {
