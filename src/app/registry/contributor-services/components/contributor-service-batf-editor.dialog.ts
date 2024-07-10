@@ -2,6 +2,7 @@ import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} fr
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
 import {ContributorService} from "@app/shared/models/contributor-service.model";
+import {ContributorServiceBatfReviser} from "@app/shared/models/contributor-service-batf-reviser.model";
 
 @Component({
     selector: 'lcms-contributor-service-batf-editor-dialog',
@@ -14,12 +15,12 @@ export class ContributorServiceBatfEditorDialog implements OnInit, OnDestroy {
     @ViewChild("dlg", {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() contributorService!: ContributorService | null;
-    @Output() update: EventEmitter<ContributorService> = new EventEmitter<ContributorService>();
+    @Output() onReviseBatf: EventEmitter<ContributorServiceBatfReviser> = new EventEmitter<ContributorServiceBatfReviser>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
         this.editorForm = this.fb.group({
-            description: [null, Validators.required],
+            unfit: [false, Validators.required],
         });
     }
 
@@ -27,11 +28,11 @@ export class ContributorServiceBatfEditorDialog implements OnInit, OnDestroy {
     }
 
     doUpdate() {
-        const value: ContributorService = {
+        const value: ContributorServiceBatfReviser = {
             ...this.contributorService,
             ...this.editorForm.value
         };
-        this.update.emit(value);
+        this.onReviseBatf.emit(value);
         this.hide();
     }
 
@@ -50,6 +51,6 @@ export class ContributorServiceBatfEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.update.unsubscribe();
+        this.onReviseBatf.unsubscribe();
     }
 }

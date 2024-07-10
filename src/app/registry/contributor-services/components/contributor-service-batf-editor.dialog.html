@@ -10,6 +10,10 @@
           styleClass="p-fluid">
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">
+            <div class="field-checkbox">
+                <p-checkbox id="unfit" formControlName="unfit"></p-checkbox>
+                <label for="unfit">Unfit for service</label>
+            </div>
         </form>
     </ng-template>
 

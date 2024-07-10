@@ -5,19 +5,19 @@
     </div>
     <hr/>
     <div *ngIf="infoType=='Contributor'">
-        <h5>Contributor</h5>
+        <h6>Contributor</h6>
         <p>Name: {{ contributor.name }}</p>
         <p>NRIC: {{ contributor.nricNo }}</p>
         <p>Status: {{ contributor.contributorStatus }}</p>
     </div>
     <div *ngIf="infoType=='ContributorService'">
-        <h5>Contributor Service</h5>
+        <h6>Contributor Service</h6>
         <p>Military No: {{ service.militaryNo }}</p>
         <p>Rank: {{ service.rankCode?.code }} - {{ service.rankCode?.description }}</p>
         <p>Status: {{ service.serviceStatus }}</p>
     </div>
     <div *ngIf="infoType=='ContributorAccount'">
-        <h5>Contributor Account</h5>
+        <h6>Contributor Account</h6>
         <p>Name: {{ account.accountNo }}</p>
         <p>Status: {{ account.accountStatus }}</p>
     </div>

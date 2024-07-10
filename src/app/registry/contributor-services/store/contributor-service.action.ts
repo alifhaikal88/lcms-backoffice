@@ -5,6 +5,7 @@ import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {ContributorServiceStatus} from "@app/shared/models/contributor-service-status.enum";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 import {ContributorServiceBatdReviser} from "@app/shared/models/contributor-service-batd-reviser.model";
+import {ContributorServiceBatfReviser} from "@app/shared/models/contributor-service-batf-reviser.model";
 
 export const FIND_PAGED_CONTRIBUTOR_SERVICES = '[ContributorService] Find Paged Contributor Accounts';
 export const FIND_PAGED_CONTRIBUTOR_SERVICES_SUCCESS = '[ContributorService] Find Paged Contributor Accounts Success';
@@ -98,7 +99,7 @@ export const reviseContributorServiceBatdErrorAction = createAction(
 
 export const reviseContributorServiceBatfAction = createAction(
     REVISE_CONTRIBUTOR_SERVICE_BATF,
-    props<ContributorService>());
+    props<{ service: ContributorService, reviser: ContributorServiceBatfReviser }>());
 
 export const reviseContributorServiceBatfSuccessAction = createAction(
     REVISE_CONTRIBUTOR_SERVICE_BATF_SUCCESS,

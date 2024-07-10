@@ -8,10 +8,10 @@
             <p-chip label="{{contributorService?.serviceStatus}}"
                     [styleClass]="'contributor-service-badge status-'+ contributorService?.serviceStatus.toLowerCase() + ' mr-2'">
             </p-chip>
-            <p-chip label="{{contributorService?.militaryForce}}"
+            <p-chip label="{{contributorService?.militaryForce | militaryForcePipe}}"
                     [styleClass]="'contributor-service-badge military-force-' + contributorService?.militaryForce.toLowerCase() + ' mr-2'">
             </p-chip>
-            <p-chip label="{{contributorService?.militaryService}}"
+            <p-chip label="{{contributorService?.militaryService | militaryServicePipe}}"
                     [styleClass]="'contributor-service-badge military-service-' + contributorService?.militaryService.toLowerCase() + ' mr-2'">
 
             </p-chip>
@@ -220,7 +220,8 @@
 <lcms-contributor-service-batf-editor-dialog
     [contributorService]="this.contributorService"
     (hideDialog)="hideBatfDialog()"
-    [showDialog]="displayBatfDialog">
+    [showDialog]="displayBatfDialog"
+    (onReviseBatf)="onReviseBatf($event)">
 </lcms-contributor-service-batf-editor-dialog>
 
 <p-toast></p-toast>

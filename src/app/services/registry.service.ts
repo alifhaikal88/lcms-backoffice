@@ -52,6 +52,7 @@ import {Withdrawal} from "@app/shared/models/withdrawal.model";
 import {EosCode, EosCodeResult} from "@app/shared/models/eos-code.model";
 import {DischargeCode, DischargeCodeResult} from "@app/shared/models/discharge-code.model";
 import {ContributorServiceBatdReviser} from "@app/shared/models/contributor-service-batd-reviser.model";
+import {ContributorServiceBatfReviser} from "@app/shared/models/contributor-service-batf-reviser.model";
 
 @Injectable()
 export class RegistryService {
@@ -446,9 +447,9 @@ export class RegistryService {
         return this.http.post<ApplicationSuccess>(url, reviser);
     }
 
-    reviseContributorServiceBatf(service: ContributorService): Observable<ApplicationSuccess> {
+    reviseContributorServiceBatf(service: ContributorService, reviser: ContributorServiceBatfReviser): Observable<ApplicationSuccess> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributor-services/${service.uuid}/revise-batf`);
-        return this.http.post<ApplicationSuccess>(url, service);
+        return this.http.post<ApplicationSuccess>(url, reviser);
     }
 
     // =================================================================================================================

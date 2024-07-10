@@ -88,16 +88,14 @@ export class ContributorServiceEffects {
                 )
             )
         ));
-
     reviseContributorServiceBatf = createEffect(() =>
         this.action$.pipe(
             ofType(reviseContributorServiceBatfAction),
-            switchMap(service => this.registryService.reviseContributorServiceBatf(service)
+            switchMap(action => this.registryService.reviseContributorServiceBatf(action.service, action.reviser)
                 .pipe(
                     map((success) => reviseContributorServiceBatfSuccessAction(success)),
                     catchError(error => of(reviseContributorServiceBatfErrorAction(error)))
                 )
             )
         ));
-
 }

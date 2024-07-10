@@ -10,7 +10,7 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {ContributorService} from "@app/shared/models/contributor-service.model";
 import {
     findContributorAccountsAction,
-    findContributorServiceByUuidAction, reviseContributorServiceBatdAction,
+    findContributorServiceByUuidAction, reviseContributorServiceBatdAction, reviseContributorServiceBatfAction,
 } from "@app/registry/contributor-services/store/contributor-service.action";
 import {
     selectContributorAccounts,
@@ -18,6 +18,7 @@ import {
 } from "@app/registry/contributor-services/store/contributor-service.selector";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {ContributorServiceBatdReviser} from "@app/shared/models/contributor-service-batd-reviser.model";
+import {ContributorServiceBatfReviser} from "@app/shared/models/contributor-service-batf-reviser.model";
 
 @UntilDestroy()
 @Component({
@@ -121,6 +122,13 @@ export class ContributorServiceDetailPage implements OnInit, OnDestroy {
 
     onReviseBatd(reviser: ContributorServiceBatdReviser) {
         this.store.dispatch(reviseContributorServiceBatdAction({
+            service: this.contributorService,
+            reviser: reviser,
+        }))
+    }
+
+    onReviseBatf(reviser: ContributorServiceBatfReviser) {
+        this.store.dispatch(reviseContributorServiceBatfAction({
             service: this.contributorService,
             reviser: reviser,
         }))
