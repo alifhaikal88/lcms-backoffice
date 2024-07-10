@@ -620,6 +620,21 @@ import {
 } from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-register.page";
 import {DeathWithdrawalVerifyPage} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-verify.page";
 import {DeathWithdrawalCheckPage} from "@app/withdrawal/death-withdrawals/pages/workflow/death-withdrawal-check.page";
+import {
+    DisabilityWithdrawalPreparePage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-prepare.page";
+import {
+    DisabilityWithdrawalRequestPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-request.page";
+import {
+    DisabilityWithdrawalRegisterPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-register.page";
+import {
+    DisabilityWithdrawalVerifyPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-verify.page";
+import {
+    DisabilityWithdrawalCheckPage
+} from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-check.page";
 
 @NgModule({
     imports: [
@@ -892,6 +907,11 @@ import {DeathWithdrawalCheckPage} from "@app/withdrawal/death-withdrawals/pages/
         DisabilityWithdrawalTaskPage,
         DisabilityWithdrawalTaskStarterPage,
         DisabilityWithdrawalDraftPage,
+        DisabilityWithdrawalPreparePage,
+        DisabilityWithdrawalRequestPage,
+        DisabilityWithdrawalRegisterPage,
+        DisabilityWithdrawalVerifyPage,
+        DisabilityWithdrawalCheckPage,
         DisabilityWithdrawalTaskDetailPage,
         DisabilityWithdrawalWorkflowPage,
         DisabilityWithdrawalEditorDialog,
