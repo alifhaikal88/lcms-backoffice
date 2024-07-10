@@ -37,20 +37,14 @@
 
     <div class="formgrid grid">
         <div class="field col-3 mb-6">
-            <label class="text-gray-500">NRIC</label>
-            <p class="text-base">
-                <lcms-clipboard-copy [textToCopy]="contributor?.nricNo"></lcms-clipboard-copy>
-            </p>
+            <label class="text-gray-500">Name</label>
+            <p>{{ contributor?.name }}</p>
         </div>
         <div class="field col-3 mb-6">
             <label class="text-gray-500">Old IC</label>
             <p class="text-base">
                 <lcms-clipboard-copy [textToCopy]="contributor?.icNo"></lcms-clipboard-copy>
             </p>
-        </div>
-        <div class="field col-3 mb-6">
-            <label class="text-gray-500">Name</label>
-            <p>{{ contributor?.name }}</p>
         </div>
         <div class="field col-3 mb-6">
             <label class="text-gray-500">Current Military No</label>
@@ -74,7 +68,7 @@
             <label class="text-gray-500">Marital</label>
             <p class="text-base">{{ contributor?.marital | maritalPipe }}</p>
         </div>
-        <div class="field col-3">
+        <div class="field col-3 mb-6">
             <label class="text-gray-500">Race</label>
             <p class="text-base">{{ contributor?.race | racePipe }}</p>
         </div>
@@ -147,20 +141,20 @@
                 <ng-template pTemplate="rowexpansion" let-rowData>
                     <tr>
                         <td colspan="6">
-                            <div class="formgrid grid">
-                                <div class="field col-6">
+                            <div class="formgrid grid py-3">
+                                <div class="field col-6 mb-6">
                                     <label class="text-gray-500">Start</label>
                                     <p>{{ rowData?.startDate }}</p>
                                 </div>
-                                <div class="field col-6">
+                                <div class="field col-6 mb-6">
                                     <label class="text-gray-500">Commissioned</label>
                                     <p>{{ rowData?.commissionedDate }}</p>
                                 </div>
-                                <div class="field col-6">
+                                <div class="field col-6 mb-6">
                                     <label class="text-gray-500">End</label>
                                     <p>{{ rowData?.endDate }}</p>
                                 </div>
-                                <div class="field col-6">
+                                <div class="field col-6 mb-6">
                                     <label class="text-gray-500">Rank</label>
                                     <p>{{ rowData?.rankCode?.code }} - {{ rowData?.rankCode?.description }}</p>
                                 </div>
@@ -234,24 +228,24 @@
                 <ng-template pTemplate="rowexpansion" let-rowData>
                     <tr>
                         <td colspan="6">
-                            <div class="formgrid grid">
-                                <div class="field col-6">
+                            <div class="formgrid grid py-3">
+                                <div class="field col-6 mb-6">
                                     <label class="text-gray-500">Opening Balance</label>
                                     <p>{{ rowData?.openingBalance }}</p>
                                 </div>
-                                <div class="field col-6">
+                                <div class="field col-6 mb-6">
                                     <label class="text-gray-500">Current Balance</label>
                                     <p>{{ rowData?.currentBalance }}</p>
                                 </div>
-                                <div class="field col-6">
+                                <div class="field col-6 mb-6">
                                     <label class="text-gray-500">Start</label>
                                     <p>{{ rowData?.startDate }}</p>
                                 </div>
-                                <div class="field col-6">
+                                <div class="field col-6 mb-6">
                                     <label class="text-gray-500">Dormant</label>
                                     <p>{{ rowData?.dormantDate }}</p>
                                 </div>
-                                <div class="field col-6">
+                                <div class="field col-6 mb-6">
                                     <label class="text-gray-500">End</label>
                                     <p>{{ rowData?.endDate }}</p>
                                 </div>
@@ -357,11 +351,23 @@
                 <ng-template pTemplate="rowexpansion" let-rowData>
                     <tr>
                         <td colspan="6">
-                            <div class="formgrid grid">
-                                <div class="field col-6">
-                                    <label class="text-gray-500">Address</label>
+                            <div class="formgrid grid py-3">
+                                <div class="field col-4 mb-6">
+                                    <label class="text-gray-500">Address 1</label>
                                     <p>{{ rowData?.address1 }}</p>
+                                    <p>{{ rowData?.postcode }}</p>
+                                </div>
+                            </div>
+                            <div class="formgrid grid">
+                                <div class="field col-4 mb-6">
+                                    <label class="text-gray-500">Address 2</label>
                                     <p>{{ rowData?.address2 }}</p>
+                                    <p>{{ rowData?.postcode }}</p>
+                                </div>
+                            </div>
+                            <div class="formgrid grid">
+                                <div class="field col-4 mb-6">
+                                    <label class="text-gray-500">Address 3</label>
                                     <p>{{ rowData?.address3 }}</p>
                                     <p>{{ rowData?.postcode }}</p>
                                 </div>
@@ -380,37 +386,37 @@
 
         </p-tabPanel>
         <p-tabPanel header="Additional Infos">
-            <div class="formgrid grid">
-                <div class="field col-4">
-                    <label class="text-gray-500">Name</label>
+            <div class="formgrid grid py-3">
+                <div class="field col-4 mb-6">
+                    <label class="text-gray-500 text-base">Name</label>
                     <p>{{ contributor?.name }}</p>
                 </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">NRIC</label>
+                <div class="field col-4 mb-6">
+                    <label class="text-gray-500 text-base">NRIC</label>
                     <p>{{ contributor?.nricNo }}</p>
                 </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">BirthDate</label>
+                <div class="field col-4 mb-6">
+                    <label class="text-gray-500 text-base">BirthDate</label>
                     <p>{{ contributor?.birthDate | date:'yyyy-mm-dd' }}</p>
                 </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Registered Date</label>
+                <div class="field col-4 mb-6">
+                    <label class="text-gray-500 text-base">Registered Date</label>
                     <p>{{ contributor?.registeredDate | date:'yyyy-mm-dd' }}</p>
                 </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Current Military No</label>
+                <div class="field col-4 mb-6">
+                    <label class="text-gray-500 text-base">Current Military No</label>
                     <p>{{ contributor?.militaryNo }}</p>
                 </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Service</label>
+                <div class="field col-4 mb-6">
+                    <label class="text-gray-500 text-base">Service</label>
                     <p>{{ contributor?.currentService?.militaryService | militaryServicePipe }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Gender</label>
+                    <label class="text-gray-500 text-base">Gender</label>
                     <p>{{ contributor?.gender | genderPipe }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Religion</label>
+                    <label class="text-gray-500 text-base">Religion</label>
                     <p>{{ contributor?.religion | religionPipe }}</p>
                 </div>
             </div>
