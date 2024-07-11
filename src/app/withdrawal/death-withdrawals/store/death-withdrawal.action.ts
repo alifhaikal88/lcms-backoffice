@@ -18,6 +18,8 @@ import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {DeathWithdrawalBeneficiary} from "@app/shared/models/death-withdrawal-beneficiary.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
+import {HajjWithdrawal} from "@app/shared/models/hajj-withdrawal.model";
+import {Attachment} from "@app/storage/models/attachment.model";
 
 export const FIND_ASSIGNED_DEATH_WITHDRAWALS = '[DeathWithdrawal] Find Assigned DeathWithdrawals';
 export const FIND_ASSIGNED_DEATH_WITHDRAWALS_SUCCESS = '[DeathWithdrawal] Find Assigned DeathWithdrawals Success';
@@ -103,6 +105,7 @@ export const FIND_WITHDRAWAL_DOCUMENTS_ERROR = '[DeathWithdrawal] Find  Withdraw
 export const PICKUP_WITHDRAWAL_DOCUMENT = '[DeathWithdrawal] Pickup  Withdrawal Document';
 export const PICKUP_WITHDRAWAL_DOCUMENT_SUCCESS = '[DeathWithdrawal] Pickup  Withdrawal Document Success';
 export const PICKUP_WITHDRAWAL_DOCUMENT_ERROR = '[DeathWithdrawal] Pickup  Withdrawal Document Error';
+export const UPLOAD_WITHDRAWAL_DOCUMENTS = '[DeathWithdrawal] Upload  Withdrawal Doc';
 
 // document checklist
 export const FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS = '[DeathWithdrawal] Find  Withdrawal Doc Checklist';
@@ -390,6 +393,10 @@ export const pickupWithdrawalDocumentSuccessAction = createAction(
 export const pickupWithdrawalDocumentErrorAction = createAction(
     PICKUP_WITHDRAWAL_DOCUMENT_ERROR,
     props<ApplicationError>());
+
+export const uploadWithdrawalDocumentsAction = createAction(
+    UPLOAD_WITHDRAWAL_DOCUMENTS,
+    props<{ withdrawal: DeathWithdrawal, attachment: Attachment }>());
 
 
 // document checklist

@@ -17,6 +17,7 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
+import {Attachment} from "@app/storage/models/attachment.model";
 
 export const FIND_ASSIGNED_DISABILITY_WITHDRAWALS = '[DisabilityWithdrawal] Find Assigned DisabilityWithdrawals';
 export const FIND_ASSIGNED_DISABILITY_WITHDRAWALS_SUCCESS = '[DisabilityWithdrawal] Find Assigned DisabilityWithdrawals Success';
@@ -64,6 +65,7 @@ export const FIND_DISABILITY_WITHDRAWAL_BY_REFERENCE_NO_ERROR = '[DisabilityWith
 export const UPDATE_DISABILITY_WITHDRAWAL = '[DisabilityWithdrawal] Update DisabilityWithdrawal';
 export const UPDATE_DISABILITY_WITHDRAWAL_SUCCESS = '[DisabilityWithdrawal] Update DisabilityWithdrawal Success';
 export const UPDATE_DISABILITY_WITHDRAWAL_ERROR = '[DisabilityWithdrawal] Update DisabilityWithdrawal Error';
+export const UPLOAD_WITHDRAWAL_DOCUMENTS = '[DisabilityWithdrawal] Upload  Withdrawal Doc';
 
 export const QUERY_DISABILITY_WITHDRAWAL_TASK = '[DisabilityWithdrawal] Query DisabilityWithdrawal task';
 export const QUERY_DISABILITY_WITHDRAWAL_TASK_SUCCESS = '[DisabilityWithdrawal] Query DisabilityWithdrawal task success';
@@ -328,6 +330,11 @@ export const pickupWithdrawalDocumentSuccessAction = createAction(
 export const pickupWithdrawalDocumentErrorAction = createAction(
     PICKUP_WITHDRAWAL_DOCUMENT_ERROR,
     props<ApplicationError>());
+
+export const uploadWithdrawalDocumentsAction = createAction(
+    UPLOAD_WITHDRAWAL_DOCUMENTS,
+    props<{ withdrawal: DisabilityWithdrawal, attachment: Attachment }>());
+
 
 
 // document checklist

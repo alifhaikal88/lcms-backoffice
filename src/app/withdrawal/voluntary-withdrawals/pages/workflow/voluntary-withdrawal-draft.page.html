@@ -69,10 +69,11 @@
         <div class="p-card p-5 flex-column flex-grow-1 flex-shrink-0 flex-auto">
             <p-tabView>
                 <p-tabPanel header="Documents">
-                    <lcms-voluntary-withdrawal-document-table
-                        [voluntaryWithdrawal]="this.voluntaryWithdrawal"
+                    <lcms-withdrawal-document-list
+                        (doUpload)="upload($event)"
+                        [metaObject]="this.voluntaryWithdrawal"
                         [withdrawalDocuments]="voluntaryWithdrawalDocuments$|async">
-                    </lcms-voluntary-withdrawal-document-table>
+                    </lcms-withdrawal-document-list>
                 </p-tabPanel>
                 <p-tabPanel header="Checklist">
                     <lcms-voluntary-withdrawal-document-checklist-table
