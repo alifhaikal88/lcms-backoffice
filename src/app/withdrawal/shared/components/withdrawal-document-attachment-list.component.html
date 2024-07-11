@@ -1,0 +1,89 @@
+<div class="flex justify-content-end py-3" *ngIf="!readonly">
+    <p-button
+        [label]="'Tambah Lampiran'"
+        icon="pi pi-plus"
+        styleClass="p-button-rounded p-button-text  p-button-md"
+        (click)="showDialog()">
+    </p-button>
+</div>
+<p-table
+    [value]="(withdrawalDocuments) || []"
+    dataKey="id">
+    <ng-template pTemplate="header">
+        <tr>
+            <th class="col-8 text-left text-black-alpha-90">Name</th>
+            <th class="col-2 text-right text-black-alpha-90">Size</th>
+            <th class="col-2 text-center text-black-alpha-90">Action</th>
+        </tr>
+    </ng-template>
+    <ng-template let-rowData pTemplate="body">
+        <tr>
+            <td class="text-left">
+                {{ rowData?.name }}
+            </td>
+            <td class="text-right">
+                {{ rowData?.size | convertToKilobyte }}
+            </td>
+            <td class="text-center">
+                <p-button pRipple
+                          class="ml-1"
+                          [pTooltip]="'View'"
+                          [icon]="'pi pi-eye'">
+                </p-button>
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+        <div class="p-d-flex p-ai-center p-jc-between">
+            No data.
+        </div>
+    </ng-template>
+</p-table>
+<p-dialog
+          (onHide)="onHideUploadDialog()"
+          (onShow)="onShowUploadDialog()"
+          [(visible)]="showAttachmentDialog"
+          [blockScroll]="true"
+          [contentStyle]="{'overflow':'visible'}"
+          [focusOnShow]="false"
+          [modal]="true"
+          [style]="{width: '600px'}"
+          header="Butiran Lampiran">
+    <ng-container [formGroup]="uploadEditorForm">
+        <p-message *ngIf="showUploadErrorMsg" severity="error" text="{{uploadErrorMsg}}"></p-message>
+        <p-message *ngIf="showUploadSuccessMsg" severity="success" text="{{uploadSuccessMsg}}"></p-message>
+
+        <div class="ui-g-12 lcms-form">
+            <div class="ui-g-5">
+                <input
+                    formControlName="description"
+                    placeholder="Sila masukkan keterangan lampiran"
+                    id="description"
+                    pInputText
+                    type="text"/>
+            </div>
+            <div class="ui-g-12">
+                <p-fileUpload #fileUpload
+                              [customUpload]="true"
+                              (onSelect)="onFileSelected($event)"
+                              [multiple]="false"
+                              cancelLabel="Batal"
+                              chooseLabel="Pilih Fail"
+                              [maxFileSize]=10000000
+                              mode="basic"
+                              name="files"
+                              uploadLabel="Muat Naik">
+                </p-fileUpload>
+            </div>
+        </div>
+    </ng-container>
+    <p-footer>
+        <div class="ui-dialog-buttonpane ui-helper-clearfix">
+            <button (click)="saveItem()" [disabled]="!uploadEditorForm.valid" [label]="'Simpan'"
+                    icon="fa fa-check"
+                    pButton
+                    type="button"></button>
+        </div>
+    </p-footer>
+</p-dialog>
+<p-confirmDialog header="Pengesahan" icon="pi pi-exclamation-triangle" key="removeAttachmentConfirmDialog"></p-confirmDialog>

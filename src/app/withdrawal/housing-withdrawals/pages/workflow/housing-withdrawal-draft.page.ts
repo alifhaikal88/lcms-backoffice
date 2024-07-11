@@ -10,10 +10,12 @@ import {
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
     pickupWithdrawalDocumentAction,
-    removeHousingWithdrawalTaskAction
+    removeHousingWithdrawalTaskAction,
+    uploadWithdrawalDocumentsAction
 } from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action";
 import {selectHousingWithdrawal,} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {Attachment} from "@app/storage/models/attachment.model";
 
 @UntilDestroy()
 @Component({
@@ -136,5 +138,12 @@ export class HousingWithdrawalDraftPage extends HousingWithdrawalPage implements
     }
 
     viewDocument(document: WithdrawalDocument): void {
+    }
+
+    upload(attachment: Attachment) {
+        this.store.dispatch(uploadWithdrawalDocumentsAction({
+            attachment: attachment,
+            withdrawal: this.housingWithdrawal
+        }));
     }
 }

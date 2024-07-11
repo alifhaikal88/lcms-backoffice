@@ -17,6 +17,7 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
+import {Attachment} from "@app/storage/models/attachment.model";
 
 export const FIND_ASSIGNED_PROGRAM_WITHDRAWALS = '[ProgramWithdrawal] Find Assigned ProgramWithdrawals';
 export const FIND_ASSIGNED_PROGRAM_WITHDRAWALS_SUCCESS = '[ProgramWithdrawal] Find Assigned ProgramWithdrawals Success';
@@ -85,6 +86,7 @@ export const FIND_WITHDRAWAL_DOCUMENTS_ERROR = '[ProgramWithdrawal] Find  Withdr
 export const PICKUP_WITHDRAWAL_DOCUMENT = '[ProgramWithdrawal] Pickup  Withdrawal Document';
 export const PICKUP_WITHDRAWAL_DOCUMENT_SUCCESS = '[ProgramWithdrawal] Pickup  Withdrawal Document Success';
 export const PICKUP_WITHDRAWAL_DOCUMENT_ERROR = '[ProgramWithdrawal] Pickup  Withdrawal Document Error';
+export const UPLOAD_WITHDRAWAL_DOCUMENTS = '[ProgramWithdrawal] Upload  Withdrawal Doc';
 
 // document checklist
 export const FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS = '[ProgramWithdrawal] Find  Withdrawal Doc Checklist';
@@ -321,6 +323,10 @@ export const pickupWithdrawalDocumentSuccessAction = createAction(
 export const pickupWithdrawalDocumentErrorAction = createAction(
     PICKUP_WITHDRAWAL_DOCUMENT_ERROR,
     props<ApplicationError>());
+
+export const uploadWithdrawalDocumentsAction = createAction(
+    UPLOAD_WITHDRAWAL_DOCUMENTS,
+    props<{ withdrawal: ProgramWithdrawal, attachment: Attachment }>());
 
 
 // document checklist

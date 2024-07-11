@@ -10,10 +10,12 @@ import {
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
     pickupWithdrawalDocumentAction,
-    removeProgramWithdrawalTaskAction
+    removeProgramWithdrawalTaskAction,
+    uploadWithdrawalDocumentsAction
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {selectProgramWithdrawal,} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {Attachment} from "@app/storage/models/attachment.model";
 
 @UntilDestroy()
 @Component({
@@ -136,5 +138,12 @@ export class ProgramWithdrawalDraftPage extends ProgramWithdrawalPage implements
     }
 
     viewDocument(document: WithdrawalDocument): void {
+    }
+
+    upload(attachment: Attachment) {
+        this.store.dispatch(uploadWithdrawalDocumentsAction({
+            attachment: attachment,
+            withdrawal: this.programWithdrawal
+        }));
     }
 }

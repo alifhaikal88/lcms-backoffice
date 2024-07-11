@@ -63,8 +63,11 @@
         <div class="p-card p-5 flex-column flex-grow-1 flex-shrink-0 flex-auto">
             <p-tabView>
                 <p-tabPanel header="Documents">
-                    <lcms-education-withdrawal-document-table [educationWithdrawal]="this.educationWithdrawal"
-                                                              [withdrawalDocuments]="educationWithdrawalDocuments$|async"></lcms-education-withdrawal-document-table>
+                    <lcms-withdrawal-document-list
+                        (doUpload)="upload($event)"
+                        [metaObject]="this.educationWithdrawal"
+                        [withdrawalDocuments]="educationWithdrawalDocuments$|async">
+                    </lcms-withdrawal-document-list>
                 </p-tabPanel>
                 <p-tabPanel header="Checklist">
                     <lcms-education-withdrawal-document-checklist-table [educationWithdrawal]="this.educationWithdrawal"

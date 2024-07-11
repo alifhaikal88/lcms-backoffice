@@ -16,7 +16,7 @@ import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
     selectEducationWithdrawalDocumentChecklists,
     selectEducationWithdrawalDocuments,
-    selectEducationWithdrawalTransactions
+    selectEducationWithdrawalTransactions,
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";

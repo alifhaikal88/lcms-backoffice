@@ -10,12 +10,14 @@ import {
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
     pickupWithdrawalDocumentAction,
-    removeEducationWithdrawalTaskAction
+    removeEducationWithdrawalTaskAction,
+    uploadWithdrawalDocumentsAction
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
 import {selectEducationWithdrawal,} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {rankCodeReducer} from "@app/registry/rank-codes/store/rank-code.reducer";
 import {filter} from "rxjs/operators";
+import {Attachment} from "@app/storage/models/attachment.model";
 
 @UntilDestroy()
 @Component({
@@ -142,5 +144,10 @@ export class EducationWithdrawalDraftPage extends EducationWithdrawalPage implem
     viewDocument(document: WithdrawalDocument): void {
     }
 
-    protected readonly rankCodeReducer = rankCodeReducer;
+    upload(attachment: Attachment) {
+        this.store.dispatch(uploadWithdrawalDocumentsAction({
+            attachment: attachment,
+            withdrawal: this.educationWithdrawal
+        }));
+    }
 }
