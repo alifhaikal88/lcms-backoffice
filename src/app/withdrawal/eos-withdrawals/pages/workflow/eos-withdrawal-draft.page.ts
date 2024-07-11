@@ -10,10 +10,12 @@ import {
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
     pickupWithdrawalDocumentAction,
-    removeEosWithdrawalTaskAction
+    removeEosWithdrawalTaskAction,
+    uploadWithdrawalDocumentsAction
 } from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
 import {selectEosWithdrawal,} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {Attachment} from "@app/storage/models/attachment.model";
 
 @UntilDestroy()
 @Component({
@@ -136,5 +138,12 @@ export class EosWithdrawalDraftPage extends EosWithdrawalPage implements OnInit,
     }
 
     viewDocument(document: WithdrawalDocument): void {
+    }
+
+    upload(attachment: Attachment) {
+        this.store.dispatch(uploadWithdrawalDocumentsAction({
+            attachment: attachment,
+            withdrawal: this.eosWithdrawal
+        }));
     }
 }

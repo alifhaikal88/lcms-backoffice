@@ -17,6 +17,7 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
+import {Attachment} from "@app/storage/models/attachment.model";
 
 export const FIND_ASSIGNED_EOS_WITHDRAWALS = '[EosWithdrawal] Find Assigned EosWithdrawals';
 export const FIND_ASSIGNED_EOS_WITHDRAWALS_SUCCESS = '[EosWithdrawal] Find Assigned EosWithdrawals Success';
@@ -85,6 +86,8 @@ export const FIND_WITHDRAWAL_DOCUMENTS_ERROR = '[EosWithdrawal] Find  Withdrawal
 export const PICKUP_WITHDRAWAL_DOCUMENT = '[EosWithdrawal] Pickup  Withdrawal Document';
 export const PICKUP_WITHDRAWAL_DOCUMENT_SUCCESS = '[EosWithdrawal] Pickup  Withdrawal Document Success';
 export const PICKUP_WITHDRAWAL_DOCUMENT_ERROR = '[EosWithdrawal] Pickup  Withdrawal Document Error';
+export const UPLOAD_WITHDRAWAL_DOCUMENTS = '[EosWithdrawal] Upload  Withdrawal Doc';
+
 
 // document checklist
 export const FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS = '[EosWithdrawal] Find  Withdrawal Doc Checklist';
@@ -320,6 +323,10 @@ export const pickupWithdrawalDocumentSuccessAction = createAction(
 export const pickupWithdrawalDocumentErrorAction = createAction(
     PICKUP_WITHDRAWAL_DOCUMENT_ERROR,
     props<ApplicationError>());
+
+export const uploadWithdrawalDocumentsAction = createAction(
+    UPLOAD_WITHDRAWAL_DOCUMENTS,
+    props<{ withdrawal: EosWithdrawal, attachment: Attachment }>());
 
 
 // document checklist
