@@ -12,10 +12,12 @@ import {
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
     pickupWithdrawalDocumentAction,
-    removeDisabilityWithdrawalTaskAction
+    removeDisabilityWithdrawalTaskAction,
+    uploadWithdrawalDocumentsAction,
 } from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.action";
 import {selectDisabilityWithdrawal,} from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {Attachment} from "@app/storage/models/attachment.model";
 
 @UntilDestroy()
 @Component({
@@ -139,4 +141,12 @@ export class DisabilityWithdrawalDraftPage extends DisabilityWithdrawalPage impl
 
     viewDocument(document: WithdrawalDocument): void {
     }
+
+    upload(attachment: Attachment) {
+        this.store.dispatch(uploadWithdrawalDocumentsAction({
+            attachment: attachment,
+            withdrawal: this.disabilityWithdrawal
+        }));
+    }
+
 }

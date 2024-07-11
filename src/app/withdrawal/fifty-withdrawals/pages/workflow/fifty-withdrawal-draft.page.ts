@@ -10,11 +10,12 @@ import {
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
     pickupWithdrawalDocumentAction,
-    removeFiftyWithdrawalTaskAction
+    removeFiftyWithdrawalTaskAction,
+    uploadWithdrawalDocumentsAction
 } from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
 import {selectFiftyWithdrawal,} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
-
+import {Attachment} from "@app/storage/models/attachment.model";
 @UntilDestroy()
 @Component({
     selector: 'lcms-fifty-withdrawal-draft-page',
@@ -137,4 +138,12 @@ export class FiftyWithdrawalDraftPage extends FiftyWithdrawalPage implements OnI
 
     viewDocument(document: WithdrawalDocument): void {
     }
+
+    upload(attachment: Attachment) {
+        this.store.dispatch(uploadWithdrawalDocumentsAction({
+            attachment: attachment,
+            withdrawal: this.fiftyWithdrawal
+        }));
+    }
+
 }

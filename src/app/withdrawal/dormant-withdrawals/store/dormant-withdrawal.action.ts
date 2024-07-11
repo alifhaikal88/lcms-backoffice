@@ -17,6 +17,7 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
+import {Attachment} from "@app/storage/models/attachment.model";
 
 export const FIND_ASSIGNED_DORMANT_WITHDRAWALS = '[DormantWithdrawal] Find Assigned DormantWithdrawals';
 export const FIND_ASSIGNED_DORMANT_WITHDRAWALS_SUCCESS = '[DormantWithdrawal] Find Assigned DormantWithdrawals Success';
@@ -83,6 +84,7 @@ export const FIND_WITHDRAWAL_DOCUMENTS_ERROR = '[DormantWithdrawal] Find  Withdr
 export const PICKUP_WITHDRAWAL_DOCUMENT = '[DormantWithdrawal] Pickup  Withdrawal Document';
 export const PICKUP_WITHDRAWAL_DOCUMENT_SUCCESS = '[DormantWithdrawal] Pickup  Withdrawal Document Success';
 export const PICKUP_WITHDRAWAL_DOCUMENT_ERROR = '[DormantWithdrawal] Pickup  Withdrawal Document Error';
+export const UPLOAD_WITHDRAWAL_DOCUMENTS = '[DormantWithdrawal] Upload  Withdrawal Doc';
 
 // document checklist
 export const FIND_WITHDRAWAL_DOCUMENT_CHECKLISTS = '[DormantWithdrawal] Find  Withdrawal Doc Checklist';
@@ -315,6 +317,9 @@ export const pickupWithdrawalDocumentErrorAction = createAction(
     PICKUP_WITHDRAWAL_DOCUMENT_ERROR,
     props<ApplicationError>());
 
+export const uploadWithdrawalDocumentsAction = createAction(
+    UPLOAD_WITHDRAWAL_DOCUMENTS,
+    props<{ withdrawal: DormantWithdrawal, attachment: Attachment }>())
 
 // document checklist
 export const findWithdrawalDocumentChecklistsAction = createAction(

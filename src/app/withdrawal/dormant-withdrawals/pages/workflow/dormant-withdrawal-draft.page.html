@@ -69,10 +69,11 @@
         <div class="p-card p-5 flex-column flex-grow-1 flex-shrink-0 flex-auto">
             <p-tabView>
                 <p-tabPanel header="Documents">
-                    <lcms-dormant-withdrawal-document-table
-                        [dormantWithdrawal]="this.dormantWithdrawal"
+                    <lcms-withdrawal-document-list
+                        (doUpload)="upload($event)"
+                        [metaObject]="this.dormantWithdrawal"
                         [withdrawalDocuments]="dormantWithdrawalDocuments$|async">
-                    </lcms-dormant-withdrawal-document-table>
+                    </lcms-withdrawal-document-list>
                 </p-tabPanel>
                 <p-tabPanel header="Checklist">
                     <lcms-dormant-withdrawal-document-checklist-table

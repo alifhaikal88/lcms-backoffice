@@ -11,11 +11,13 @@ import {
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
     pickupWithdrawalDocumentAction,
-    removeDeathWithdrawalTaskAction
+    removeDeathWithdrawalTaskAction,
+    uploadWithdrawalDocumentsAction
 } from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
 import {selectDeathWithdrawal,} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {filter} from "rxjs/operators";
+import {Attachment} from "@app/storage/models/attachment.model";
 
 @UntilDestroy()
 @Component({
@@ -142,4 +144,12 @@ export class DeathWithdrawalDraftPage extends DeathWithdrawalPage implements OnI
 
     viewDocument(document: WithdrawalDocument): void {
     }
+
+    upload(attachment: Attachment) {
+        this.store.dispatch(uploadWithdrawalDocumentsAction({
+            attachment: attachment,
+            withdrawal: this.deathWithdrawal
+        }));
+    }
+
 }

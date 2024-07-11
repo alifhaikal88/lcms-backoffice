@@ -10,11 +10,12 @@ import {
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
     pickupWithdrawalDocumentAction,
-    removeDormantWithdrawalTaskAction
+    removeDormantWithdrawalTaskAction,
+    uploadWithdrawalDocumentsAction
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
 import {selectDormantWithdrawal,} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
-
+import {Attachment} from "@app/storage/models/attachment.model";
 @UntilDestroy()
 @Component({
     selector: 'lcms-dormant-withdrawal-draft-page',
@@ -137,4 +138,12 @@ export class DormantWithdrawalDraftPage extends DormantWithdrawalPage implements
 
     viewDocument(document: WithdrawalDocument): void {
     }
+
+    upload(attachment: Attachment) {
+        this.store.dispatch(uploadWithdrawalDocumentsAction({
+            attachment: attachment,
+            withdrawal: this.dormantWithdrawal
+        }));
+    }
+
 }

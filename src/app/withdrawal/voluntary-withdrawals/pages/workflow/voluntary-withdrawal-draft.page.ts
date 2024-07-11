@@ -10,11 +10,12 @@ import {
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
     pickupWithdrawalDocumentAction,
-    removeVoluntaryWithdrawalTaskAction
+    removeVoluntaryWithdrawalTaskAction,
+    uploadWithdrawalDocumentsAction
 } from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action";
 import {selectVoluntaryWithdrawal,} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
-
+import {Attachment} from "@app/storage/models/attachment.model";
 @UntilDestroy()
 @Component({
     selector: 'lcms-voluntary-withdrawal-draft-page',
@@ -137,4 +138,13 @@ export class VoluntaryWithdrawalDraftPage extends VoluntaryWithdrawalPage implem
 
     viewDocument(document: WithdrawalDocument): void {
     }
+
+    upload(attachment: Attachment) {
+        this.store.dispatch(uploadWithdrawalDocumentsAction({
+            attachment: attachment,
+            withdrawal: this.voluntaryWithdrawal
+        }));
+    }
+
 }
+

@@ -69,10 +69,11 @@
         <div class="p-card p-5 flex-column flex-grow-1 flex-shrink-0 flex-auto">
             <p-tabView>
                 <p-tabPanel header="Documents">
-                    <lcms-disability-withdrawal-document-table
-                        [disabilityWithdrawal]="this.disabilityWithdrawal"
+                    <lcms-withdrawal-document-list
+                        (doUpload)="upload($event)"
+                        [metaObject]="this.disabilityWithdrawal"
                         [withdrawalDocuments]="disabilityWithdrawalDocuments$|async">
-                    </lcms-disability-withdrawal-document-table>
+                    </lcms-withdrawal-document-list>
                 </p-tabPanel>
                 <p-tabPanel header="Checklist">
                     <lcms-disability-withdrawal-document-checklist-table
