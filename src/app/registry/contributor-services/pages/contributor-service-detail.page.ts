@@ -80,13 +80,13 @@ export class ContributorServiceDetailPage implements OnInit, OnDestroy {
     initializeActionMenu() {
         this.actionMenuItems = [
             {
-                id: 'editBatd',
-                label: 'Edit BATD',
+                id: 'reviseBatd',
+                label: 'Revise BATD',
                 command: (e) => this.showBatdDialog()
             },
             {
-                id: 'editBatf',
-                label: 'Edit BATF',
+                id: 'reviseBatf',
+                label: 'Revise BATF',
                 command: (e) => this.showBatfDialog()
             },
             {

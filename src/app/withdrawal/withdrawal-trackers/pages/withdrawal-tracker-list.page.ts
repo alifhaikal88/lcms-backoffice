@@ -53,6 +53,6 @@ export class WithdrawalTrackerListPage implements OnInit {
     }
 
     view(withdrawalTracker: WithdrawalTracker) {
-        this.router.navigate(['/registry/eos-code', withdrawalTracker.uuid]);
+        this.router.navigate(['/withdrawal/withdrawal-trackers', withdrawalTracker.uuid]);
     }
 }

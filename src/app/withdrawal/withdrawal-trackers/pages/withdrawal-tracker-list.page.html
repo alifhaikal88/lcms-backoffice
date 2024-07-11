@@ -63,7 +63,12 @@
                             {{ rowData?.trackerStatus }}
                         </td>
                         <td class="text-center">
-                            <!-- todo -->
+                            <p-button pRipple
+                                      class="ml-1 lcms-list-menu-icon"
+                                      [pTooltip]="'View'"
+                                      [icon]="'pi pi-eye'"
+                                      (click)="view(rowData)">
+                            </p-button>
                         </td>
                     </tr>
                 </ng-template>

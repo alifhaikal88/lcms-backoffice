@@ -34,7 +34,7 @@ export class WithdrawalTrackerEffects {
             )
         ));
 
-    findWithdrawalTracker$ = createEffect(() =>
+    findWithdrawalTrackerByUuid$ = createEffect(() =>
         this.action$.pipe(
             ofType(findWithdrawalTrackerByUuidAction),
             switchMap(action => this.withdrawalService.findWithdrawalTrackerByUuid(action.uuid)

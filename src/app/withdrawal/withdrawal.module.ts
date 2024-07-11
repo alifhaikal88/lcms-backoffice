@@ -635,6 +635,7 @@ import {
 import {
     DisabilityWithdrawalCheckPage
 } from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-check.page";
+import {WithdrawalTrackerDetailPage} from "@app/withdrawal/withdrawal-trackers/pages/withdrawal-tracker-detail.page";
 
 @NgModule({
     imports: [
@@ -702,6 +703,7 @@ import {
         WithdrawalReasonSelect,
         // withdrawal tracker
         WithdrawalTrackerListPage,
+        WithdrawalTrackerDetailPage,
         // program withdrawal
         ProgramWithdrawalDocumentTable,
         ProgramWithdrawalDocumentChecklistTable,
