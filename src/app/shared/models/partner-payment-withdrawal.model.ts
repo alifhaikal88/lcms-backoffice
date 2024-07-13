@@ -1,6 +1,6 @@
 import {MetaObject} from "@app/shared/models/meta-object.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
-
+// @Deprecated
 export interface PartnerPaymentWithdrawal extends MetaObject {
     withdrawal: Withdrawal;
 }

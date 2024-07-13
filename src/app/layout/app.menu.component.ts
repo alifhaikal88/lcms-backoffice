@@ -209,6 +209,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         routerLink: ['/payment/partners']
                     },
                     {
+                        label: 'Partner Garnishment',
+                        icon: 'pi pi-fw pi-folder',
+                        routerLink: ['/payment/partner-garnishments/inbox']
+                    },
+                    {
                         label: 'Partner Payment',
                         icon: 'pi pi-fw pi-folder',
                         routerLink: ['/payment/partner-payments/inbox']

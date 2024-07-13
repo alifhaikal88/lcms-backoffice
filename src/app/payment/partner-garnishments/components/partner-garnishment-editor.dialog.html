@@ -1,0 +1,39 @@
+<p-dialog #dlg
+          (onHide)="hide()"
+          (onShow)="show()"
+          [(visible)]="showDialog"
+          [blockScroll]="true"
+          [focusOnShow]="false"
+          [header]="'Edit'"
+          [modal]="true"
+          [style]="{width: '720px',height: '620px'}"
+          styleClass="p-fluid">
+    <ng-template pTemplate="content">
+        <form [formGroup]="editorForm">
+            <div class="formgrid grid">
+                <div class="field col-12">
+                    <label for="description">Description</label>
+                    <input autofocus pInputText
+                           id="description"
+                           formControlName="description"
+                           type="text"/>
+                </div>
+                <div class="field col-6">
+                </div>
+            </div>
+        </form>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button (click)="hide()" class="p-button-text" icon="pi pi-times"
+                label="Cancel"
+                pButton
+                pRipple></button>
+        <button (click)="doUpdate()"
+                class="p-button-text"
+                icon="pi pi-check"
+                label="Update"
+                pButton
+                pRipple></button>
+    </ng-template>
+</p-dialog>

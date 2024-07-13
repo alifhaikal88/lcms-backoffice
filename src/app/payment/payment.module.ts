@@ -105,6 +105,48 @@ import {VoucherStatusMultiselect} from "@app/payment/vouchers/components/voucher
 import {PartnerStatusPipe} from "@app/shared/pipes/partner-status.pipe";
 import {PartnerStatusSelect} from "@app/payment/partners/components/partner-status.select";
 import {PartnerStatementViewerDialog} from "@app/payment/partners/components/partner-statement-viewer.dialog";
+import {PartnerGarnishmentEffects} from "@app/payment/partner-garnishments/store/partner-garnishment.effect";
+import {
+    PartnerGarnishmentEditorDialog
+} from "@app/payment/partner-garnishments/components/partner-garnishment-editor.dialog";
+import {
+    PartnerGarnishmentTransactionEditorDialog
+} from "@app/payment/partner-garnishments/components/partner-garnishment-transaction-editor.dialog";
+import {PartnerGarnishmentSidebar} from "@app/payment/partner-garnishments/components/partner-garnishment.sidebar";
+import {
+    PartnerGarnishmentInboxPage
+} from "@app/payment/partner-garnishments/pages/inbox/partner-garnishment-inbox.page";
+import {
+    PartnerGarnishmentWorkflowPage
+} from "@app/payment/partner-garnishments/pages/workflow/partner-garnishment-workflow.page";
+import {
+    PartnerGarnishmentAssignedTaskPage
+} from "@app/payment/partner-garnishments/pages/inbox/partner-garnishment-assigned-task.page";
+import {
+    PartnerGarnishmentPooledTaskPage
+} from "@app/payment/partner-garnishments/pages/inbox/partner-garnishment-pooled-task.page";
+import {
+    PartnerGarnishmentArchivedRecordPage
+} from "@app/payment/partner-garnishments/pages/inbox/partner-garnishment-archived-record.page";
+import {
+    PartnerGarnishmentTaskStarterPage
+} from "@app/payment/partner-garnishments/pages/workflow/partner-garnishment-task-starter.page";
+import {PartnerGarnishmentPage} from "@app/payment/partner-garnishments/pages/workflow/partner-garnishment.page";
+import {
+    PartnerGarnishmentTaskPage
+} from "@app/payment/partner-garnishments/pages/workflow/partner-garnishment-task.page";
+import {
+    PartnerGarnishmentTaskDetailPage
+} from "@app/payment/partner-garnishments/pages/workflow/partner-garnishment-task-detail.page";
+import {
+    PartnerGarnishmentDraftPage
+} from "@app/payment/partner-garnishments/pages/workflow/partner-garnishment-draft.page";
+import {
+    PartnerGarnishmentRecordDetailPage
+} from "@app/payment/partner-garnishments/pages/archive/partner-garnishment-record-detail.page";
+import {
+    PartnerGarnishmentReportPage
+} from "@app/payment/partner-garnishments/pages/inbox/partner-garnishment-report.page";
 
 @NgModule({
     imports: [
@@ -115,6 +157,7 @@ import {PartnerStatementViewerDialog} from "@app/payment/partners/components/par
         StoreModule.forFeature(FEATURE_NAME, reducers),
         EffectsModule.forFeature([
             PartnerEffects,
+            PartnerGarnishmentEffects,
             PartnerPaymentEffects,
             ReferralPaymentEffects,
             PaymentBudgetEffects,
@@ -129,6 +172,22 @@ import {PartnerStatementViewerDialog} from "@app/payment/partners/components/par
         PartnerDetailPage,
         PartnerLookup,
         PartnerStatementViewerDialog,
+        // partner garnishment
+        PartnerGarnishmentTransactionEditorDialog,
+        PartnerGarnishmentEditorDialog,
+        PartnerGarnishmentSidebar,
+        PartnerGarnishmentInboxPage,
+        PartnerGarnishmentWorkflowPage,
+        PartnerGarnishmentAssignedTaskPage,
+        PartnerGarnishmentPooledTaskPage,
+        PartnerGarnishmentArchivedRecordPage,
+        PartnerGarnishmentTaskStarterPage,
+        PartnerGarnishmentPage,
+        PartnerGarnishmentTaskPage,
+        PartnerGarnishmentTaskDetailPage,
+        PartnerGarnishmentDraftPage,
+        PartnerGarnishmentRecordDetailPage,
+        PartnerGarnishmentReportPage,
         // payment
         PaymentTypeSelect,
         // payment budget

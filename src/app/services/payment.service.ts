@@ -42,6 +42,14 @@ import {Payment} from "@app/shared/models/payment.model";
 import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
 import {PaymentBudget} from "@app/shared/models/payment-budget.model";
 import {PartnerStatementResult} from "@app/shared/models/partner-statement.model";
+import {
+    PartnerGarnishment, PartnerGarnishmentRecordSummary,
+    PartnerGarnishmentRecordSummaryResult, PartnerGarnishmentResult, PartnerGarnishmentTaskSummary,
+    PartnerGarnishmentTaskSummaryResult
+} from "@app/shared/models/partner-garnishment.model";
+import {PartnerGarnishmentTaskStarter} from "@app/shared/models/partner-garnishment-task-starter.model";
+import {PartnerGarnishmentDocument} from "@app/shared/models/partner-garnishment-document.model";
+import {PartnerGarnishmentTransaction} from "@app/shared/models/partner-garnishment-transaction.model";
 
 @Injectable()
 export class PaymentService {
@@ -92,8 +100,123 @@ export class PaymentService {
     }
 
     // =================================================================================================================
+    // PARTNER GARNISHMENT
+    // =================================================================================================================
+
+    findPartnerGarnishmentByReferenceNo(referenceNo: string): Observable<PartnerGarnishment> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/${referenceNo}`;
+        return this.http.get<PartnerGarnishment>(url);
+    }
+
+    findAssignedPartnerGarnishments(filter: string, page: number): Observable<PartnerGarnishmentTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/assigned-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<PartnerGarnishmentTaskSummaryResult>(url);
+    }
+
+    findPooledPartnerGarnishments(filter: string, page: number): Observable<PartnerGarnishmentTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/pooled-tasks?filter=${filter}&page=${page}`;
+        return this.http.get<PartnerGarnishmentTaskSummaryResult>(url);
+    }
+
+    findArchivedPartnerGarnishments(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<PartnerGarnishmentRecordSummaryResult> {
+        let url = `${this.ENDPOINT_API}/partner-garnishments/archived-records?filter=${filter}`;
+        url += page ? `&page=` + page : `&page=1`;
+        if (flowState) {
+            url += `&state=${flowState}`;
+        } else {
+            url += `&state=`;
+        }
+        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        return this.http.get<PartnerGarnishmentRecordSummaryResult>(url);
+    }
+
+    findPartnerGarnishmentTaskByTaskId(taskId: string): Observable<PartnerGarnishmentTaskSummary> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/view-task/${taskId}`;
+        console.log(url);
+        return this.http.get<PartnerGarnishmentTaskSummary>(url);
+    }
+
+    findPartnerGarnishmentRecordByRecordId(recordId: string): Observable<PartnerGarnishmentRecordSummary> {
+        return this.http.get<PartnerGarnishmentRecordSummary>(
+            this.ENDPOINT_API + '/partner-garnishments/view-record/' + recordId
+        );
+    }
+
+    findPagedPartnerGarnishments(filter: string, page: number): Observable<PartnerGarnishmentResult> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/partner-garnishments?filter=${filter}&page=${page}`;
+        return this.http.get<PartnerGarnishmentResult>(url);
+    }
+
+    startPartnerGarnishmentTask(drafter: PartnerGarnishmentTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/start-task`;
+        return this.http.post<ApplicationSuccess>(url, drafter);
+    }
+
+    completePartnerGarnishmentTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/complete-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    releasePartnerGarnishmentTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/release-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    claimPartnerGarnishmentTask(taskId: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/claim-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
+    removePartnerGarnishmentTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/remove-task/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, remover);
+    }
+
+    updatePartnerGarnishment(garnishment: PartnerGarnishment): Observable<PartnerGarnishment> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/${garnishment.uuid}`;
+        return this.http.put<PartnerGarnishment>(url, garnishment);
+    }
+
+    queryPartnerGarnishmentTask(taskId: string, task: TaskQuerier): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/query/${taskId}`;
+        return this.http.post<ApplicationSuccess>(url, {queryComment: task.queryComment});
+    }
+
+    countPartnerGarnishmentTask(): Observable<TaskCount> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/task-count`;
+        return this.http.get<TaskCount>(url);
+    }
+
+    findPartnerGarnishmentDocuments(partnerGarnishment: PartnerGarnishment): Observable<PartnerGarnishmentDocument[]> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/${partnerGarnishment.uuid}/partner-garnishment-documents`;
+        return this.http.get<PartnerGarnishmentDocument[]>(url);
+    }
+
+    findPartnerGarnishmentTransactions(partnerGarnishment: PartnerGarnishment): Observable<PartnerGarnishmentTransaction[]> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/${partnerGarnishment.uuid}/partner-garnishment-transactions`;
+        return this.http.get<PartnerGarnishmentTransaction[]>(url);
+    }
+
+    addPartnerGarnishmentTransaction(partnerGarnishment: PartnerGarnishment, transaction: PartnerGarnishmentTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/${partnerGarnishment.uuid}/partner-garnishment-transactions`;
+        return this.http.post<ApplicationSuccess>(url, transaction);
+    }
+
+    updatePartnerGarnishmentTransaction(partnerGarnishment: PartnerGarnishment, transaction: PartnerGarnishmentTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/${partnerGarnishment.uuid}/partner-garnishment-transactions/${transaction.id}`;
+        return this.http.put<ApplicationSuccess>(url, transaction);
+    }
+
+    deletePartnerGarnishmentTransaction(partnerGarnishment: PartnerGarnishment, transaction: PartnerGarnishmentTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/${partnerGarnishment.uuid}/partner-garnishment-transactions/${transaction.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // =================================================================================================================
     //  PAYMENT
     // =================================================================================================================
+
     lookupPayments(filter: string): Observable<Payment[]> {
         const url = `${this.ENDPOINT_API}/payments/lookup?filter=${filter}`;
         return this.http.get<Payment[]>(url);

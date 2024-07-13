@@ -45,6 +45,21 @@ import {DisbursementSettingsPage} from "@app/payment/disbursements/pages/disburs
 import {PartnerPaymentReportPage} from "@app/payment/partner-payments/pages/inbox/partner-payment-report.page";
 import {PaymentBudgetListPage} from "@app/payment/payment-budgets/pages/payment-budget-list.page";
 import {PaymentBudgetDetailPage} from "@app/payment/payment-budgets/pages/payment-budget-detail.page";
+import {
+    PartnerGarnishmentInboxPage
+} from "@app/payment/partner-garnishments/pages/inbox/partner-garnishment-inbox.page";
+import {
+    PartnerGarnishmentAssignedTaskPage
+} from "@app/payment/partner-garnishments/pages/inbox/partner-garnishment-assigned-task.page";
+import {
+    PartnerGarnishmentPooledTaskPage
+} from "@app/payment/partner-garnishments/pages/inbox/partner-garnishment-pooled-task.page";
+import {
+    PartnerGarnishmentArchivedRecordPage
+} from "@app/payment/partner-garnishments/pages/inbox/partner-garnishment-archived-record.page";
+import {
+    PartnerGarnishmentReportPage
+} from "@app/payment/partner-garnishments/pages/inbox/partner-garnishment-report.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -57,6 +72,38 @@ import {PaymentBudgetDetailPage} from "@app/payment/payment-budgets/pages/paymen
             path: 'partners/:uuid',
             data: {breadcrumb: 'Partner Detail'},
             component: PartnerDetailPage,
+        },
+        {
+            path: 'partner-garnishments/inbox',
+            data: {breadcrumb: 'Partner Garnishment'},
+            component: PartnerGarnishmentInboxPage,
+            children: [
+                {
+                    path: '',
+                    redirectTo: 'assigned',
+                    pathMatch: 'full'
+                },
+                {
+                    path: 'assigned',
+                    data: {breadcrumb: 'My Tasks'},
+                    component: PartnerGarnishmentAssignedTaskPage,
+                },
+                {
+                    path: 'pooled',
+                    data: {breadcrumb: 'Open Tasks'},
+                    component: PartnerGarnishmentPooledTaskPage,
+                },
+                {
+                    path: 'archived',
+                    data: {breadcrumb: 'Archived Tasks'},
+                    component: PartnerGarnishmentArchivedRecordPage,
+                },
+                {
+                    path: 'report',
+                    data: {breadcrumb: 'Reports'},
+                    component: PartnerGarnishmentReportPage,
+                },
+            ]
         },
         {
             path: 'partner-payments/inbox',

@@ -9,7 +9,7 @@ export interface PartnerPaymentTaskStarter {
 }
 
 
-export const initPartnerDrafter: PartnerPaymentTaskStarter = {
+export const initPartnerPaymentTaskStarter: PartnerPaymentTaskStarter = {
     month: undefined, partner: undefined,
     description: ""
 };

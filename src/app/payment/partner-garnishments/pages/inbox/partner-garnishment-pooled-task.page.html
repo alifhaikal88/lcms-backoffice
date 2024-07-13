@@ -1,0 +1,74 @@
+<div class="mb-5">
+    <p-toolbar>
+        <h5>Open</h5>
+        <ng-template pTemplate="right">
+            <div class="mr-3">
+                         <span class="block p-input-icon-left">
+                             <i class="pi pi-search mr-3"></i>
+                             <input pInputText type="text"
+                                    placeholder="Search..."
+                                    formControlName="filter"/>
+                         </span>
+            </div>
+            <button pButton pRipple label="Start New" class="w-full" routerLink="/payment/partner-garnishments/workflow/new"></button>
+        </ng-template>
+    </p-toolbar>
+</div>
+<div class="lcms-list">
+    <div class="inbox">
+        <p-table
+            (onLazyLoad)="loadPooledTasks($event)"
+            [lazyLoadOnInit]="false"
+            [autoLayout]="true"
+            [lazy]="true"
+            [paginator]="true"
+            [rows]="30"
+            [selectionMode]="'single'"
+            [totalRecords]="(partnerGarnishmentPooledTaskResult$ | async)?.totalSize || 0"
+            [value]="(partnerGarnishmentPooledTaskResult$ | async)?.data || []">
+            <ng-template let-columns pTemplate="header">
+                <tr>
+                    <th class="col-1-5 text-center">Ref No</th>
+                    <th class="col-1-5 text-center">Type</th>
+                    <th class="text-left">Description</th>
+                    <th class="col-1-5 text-center">Status</th>
+                    <th class="col-1-5 text-center">Action</th>
+                </tr>
+            </ng-template>
+            <ng-template let-rowData pTemplate="body">
+                <tr [pSelectableRow]="rowData">
+                    <td class="text-left">
+                        {{ rowData?.referenceNo }}
+                    </td>
+                    <td class="text-left">
+                        {{ rowData?.description }}
+                    </td>
+                    <td class="text-center">
+                <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">
+                    {{ rowData?.flowState | flowStatePipe }}
+                </span>
+                    </td>
+                    <td class="text-center">
+                        <p-button pRipple
+                                  class="ml-1"
+                                  [pTooltip]="'Claim'"
+                                  [icon]="'pi pi-thumbs-up'"
+                                  (click)="claimTask(rowData?.taskId)">
+                        </p-button>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template let-columns pTemplate="emptymessage">
+                <div class="p-d-flex p-ai-center p-jc-between">
+                    No data.
+                </div>
+            </ng-template>
+            <ng-template pTemplate="summary">
+                <div class="flex align-content-center justify-content-center">
+                    In total there are
+                    {{ (partnerGarnishmentPooledTaskResult$|async)?.totalSize || 0 }} pooled tasks
+                </div>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
