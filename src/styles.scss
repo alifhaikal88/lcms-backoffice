@@ -54,6 +54,29 @@ body {
 
 /* Login Start */
 
+@keyframes moveBackground {
+    0% {
+        background-position: 0 0;
+    }
+    50% {
+        background-position: 100% 100%;
+    }
+    100% {
+        background-position: 0 0;
+    }
+}
+
+.not-found-background {
+    background-color:hsla(240,100%,13%,1);
+    background-image:
+        radial-gradient(at 100% 3%, hsla(240,100%,23%,1) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, hsla(167,0%,0%,1) 0px, transparent 50%),
+        radial-gradient(at 91% 94%, hsla(240,100%,50%,1) 0px, transparent 50%),
+        radial-gradient(at 3% 0%, hsla(343,100%,50%,1) 0px, transparent 50%);
+    background-size: 200% 200%;
+    animation: moveBackground 15s linear infinite;
+}
+
 
 .draft-background{
     background-color:hsla(236,84%,24%,1);
@@ -658,6 +681,23 @@ p-toolbar h5 {
     color: white;
 }
 
+.l-button {
+    width: 9rem !important;
+    font-size: 0.8rem !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    padding: 0.75rem !important;
+    letter-spacing: 0.7px !important;
+    align-items: center;
+    background-color: black;
+    color: white;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.l-button:hover {
+    background-color: white;
+    color: black;
+}
 
 
 
