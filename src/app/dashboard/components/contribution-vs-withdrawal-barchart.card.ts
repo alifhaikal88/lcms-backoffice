@@ -14,8 +14,9 @@ export class ContributionVsWithdrawalBarchartCard implements OnInit, OnDestroy {
     contributionStats: number[] = [];
     withdrawalStats: number[] = [];
     contributionVsWithdrawal: any;
-    barOptions: any;
     subscriptions = new Subscription();
+    retentionBarData: any;
+    retentionBarOptions: any;
 
     constructor(
         private router: Router,
@@ -54,7 +55,28 @@ export class ContributionVsWithdrawalBarchartCard implements OnInit, OnDestroy {
             documentStyle.getPropertyValue('--surface-border');
 
 
-        this.barOptions = {
+        this.retentionBarData = {
+            labels: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
+            datasets: [
+                {
+                    label: 'Contribution',
+                    backgroundColor:
+                        documentStyle.getPropertyValue('--primary-500'),
+                    barThickness: 12,
+                    borderRadius: 12,
+                    data: [65, 59, 80, 81, 56, 55, 40, 0, 0, 0 ,0, 0],
+                },
+                {
+                    label: 'Withdrawal',
+                    backgroundColor: '#FAB918',
+                    barThickness: 12,
+                    borderRadius: 12,
+                    data: [35, 19, 40, 61, 16, 45, 30, 0, 0, 0 ,0, 0],
+                },
+            ],
+        };
+
+        this.retentionBarOptions = {
             animation: {
                 duration: 0,
             },
@@ -87,7 +109,7 @@ export class ContributionVsWithdrawalBarchartCard implements OnInit, OnDestroy {
                 y: {
                     ticks: {
                         callback(value: number) {
-                            return '$' + value ;
+                            return '$' + value + 'k';
                         },
                         color: textColorSecondary,
                     },

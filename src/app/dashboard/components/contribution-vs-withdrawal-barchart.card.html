@@ -1,4 +1,10 @@
-<div class="p-card px-3 py-3">
-    <h4>Contribution vs Withdrawal</h4>
-    <p-chart type="bar" [data]="contributionVsWithdrawal" [options]="barOptions" height="470px"></p-chart>
+<div class="p-card p-4">
+    <div class="flex align-items-center gap-2 mb-3">
+        <div>
+            <i class="pi pi-chart-bar font-bold"></i>
+        </div>
+        <span class="ml-2">Contribution vs Withdrawal</span>
+    </div>
+    <p-chart type="bar" [data]="retentionBarData" [options]="retentionBarOptions" height="470px"></p-chart>
 </div>
+
