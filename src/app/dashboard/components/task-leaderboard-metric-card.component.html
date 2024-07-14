@@ -1,28 +1,53 @@
-<div class="card shadow-1 flex flex-column" [style.borderColor]="'#64b5f6'"
-     [style]="{'border-color': '#64b5f6', 'border-left': '4px solid'}">
-    <div class="flex align-items-center">
-        <div class="flex justify-content-center align-items-center p-2 border-round"
-             [style.backgroundColor]="'#64b5f6'">
-            <i [class]="'pi pi-file'" [style.color]="'#64b5f6'"></i>
+<!--<div class="card shadow-1 flex flex-column" [style.borderColor]="'#64b5f6'"-->
+<!--     [style]="{'border-color': '#64b5f6', 'border-left': '4px solid'}">-->
+<!--    <div class="flex align-items-center">-->
+<!--        <div class="flex justify-content-center align-items-center p-2 border-round"-->
+<!--             [style.backgroundColor]="'#64b5f6'">-->
+<!--            <i [class]="'pi pi-file'" [style.color]="'#64b5f6'"></i>-->
+<!--        </div>-->
+<!--        <span class="text-xl ml-2 font-semibold" [style.color]="'#64b5f6'">{{ metric?.title }}</span>-->
+<!--    </div>-->
+
+<!--    <div class="grid mt-3">-->
+<!--        <div class="col-4 flex flex-column p-3 text-center"-->
+<!--             [class]="'border-right-1 surface-border'">-->
+<!--            <span class="text-color text-2xl font-semibold">{{ metric?.receivedCount }}</span>-->
+<!--            <span class="text-color font-semibold">Received</span>-->
+<!--        </div>-->
+<!--        <div class="col-4 flex flex-column p-3 text-center"-->
+<!--             [class]="'border-right-1 surface-border'">-->
+<!--            <span class="text-color text-2xl font-semibold">{{ metric?.completedCount }}</span>-->
+<!--            <span class="text-color font-semibold">Completed</span>-->
+<!--        </div>-->
+<!--        <div class="col-4 flex flex-column p-3 text-center"-->
+<!--             [class]="''">-->
+<!--            <span class="text-color text-2xl font-semibold">{{ metric?.balanceCount }}</span>-->
+<!--            <span class="text-color font-semibold">Balance</span>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<div class="card shadow-none flex flex-column justify-content-between p-4 h-11rem">
+    <div class="flex align-items-center gap-2 mb-3">
+        <div>
+            <i class="pi pi-file-edit font-bold"></i>
         </div>
-        <span class="text-xl ml-2 font-semibold" [style.color]="'#64b5f6'">{{ metric?.title }}</span>
+        <span class="ml-2">{{ metric?.title }}</span>
     </div>
 
-    <div class="grid mt-3">
-        <div class="col-4 flex flex-column p-3 text-center"
-             [class]="'border-right-1 surface-border'">
-            <span class="text-color text-2xl font-semibold">{{ metric?.receivedCount }}</span>
-            <span class="text-color font-semibold">Received</span>
+    <div class="grid">
+        <div
+            class="flex flex-column justify-content-between col-4 border-right-1 surface-border">
+            <span class="text-left text-color text-2xl font-semibold mb-4">RM {{ metric?.receivedCount }}</span>
+            <span class="text-left text-color">Received</span>
         </div>
-        <div class="col-4 flex flex-column p-3 text-center"
-             [class]="'border-right-1 surface-border'">
-            <span class="text-color text-2xl font-semibold">{{ metric?.completedCount }}</span>
-            <span class="text-color font-semibold">Completed</span>
+        <div class="flex flex-column justify-content-between col-4 border-right-1 surface-border">
+            <span class="text-left text-color text-2xl font-semibold mb-4">RM {{ metric?.completedCount }}</span>
+            <span class="text-left text-color">Completed</span>
         </div>
-        <div class="col-4 flex flex-column p-3 text-center"
-             [class]="''">
-            <span class="text-color text-2xl font-semibold">{{ metric?.balanceCount }}</span>
-            <span class="text-color font-semibold">Balance</span>
+        <div class="flex flex-column justify-content-between col-4">
+            <span class="text-left text-color text-2xl font-semibold mb-4">RM {{ metric?.balanceCount }}</span>
+            <span class="text-left text-color">Balance</span>
         </div>
     </div>
 </div>
