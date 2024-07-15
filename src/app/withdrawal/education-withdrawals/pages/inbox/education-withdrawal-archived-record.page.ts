@@ -8,12 +8,10 @@ import {EducationWithdrawalRecordSummaryResult} from "@app/shared/models/educati
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {EducationWithdrawalState} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.state";
-import {
-    selectEducationWithdrawalRecordResult
-} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
-import {
-    findArchivedEducationWithdrawalsAction
-} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
+import { selectEducationWithdrawalRecordResult } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
+import { findArchivedEducationWithdrawalsAction } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
+import {FlowState} from "@app/shared/models/flow-state.enum";
+import {findArchivedHajjWithdrawalsAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -36,7 +34,7 @@ export class EducationWithdrawalArchivedRecordPage implements OnInit, OnDestroy 
                 public router: Router) {
         this.searchForm = this.fb.group({
             filter: [''],
-            flowState: [null],
+            flowState: [FlowState.COMPLETED],
             fromDate: [new Date(new Date().getFullYear(), 0)],
             toDate: [new Date()],
         });
@@ -87,18 +85,16 @@ export class EducationWithdrawalArchivedRecordPage implements OnInit, OnDestroy 
     }
 
     loadArchivedRecords($event: any) {
-        // if (this.hasSearch) {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findArchivedEducationWithdrawalsAction({
+        this.store.dispatch(findArchivedHajjWithdrawalsAction({
             filter: this.searchForm.controls['filter'].value,
+            flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             page: page,
         }));
-        // }
     }
 
     onGlobalFilter(event: Event) {

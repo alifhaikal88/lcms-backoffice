@@ -76,7 +76,6 @@ export class HajjWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
     }
 
     loadArchivedRecords($event: any) {
-        // if (this.hasSearch) {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
@@ -87,7 +86,6 @@ export class HajjWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
             toDate: this.searchForm.controls['toDate'].value,
             page: page,
         }));
-        // }
     }
 
     onGlobalFilter(event: Event) {

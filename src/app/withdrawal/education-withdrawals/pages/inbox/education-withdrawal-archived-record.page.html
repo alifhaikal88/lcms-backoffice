@@ -32,7 +32,7 @@
     <div class="inbox">
         <p-table
             (onLazyLoad)="loadArchivedRecords($event)"
-            [lazyLoadOnInit]="false"
+            [lazyLoadOnInit]="true"
             [lazy]="true"
             [paginator]="true"
             [rows]="30"
