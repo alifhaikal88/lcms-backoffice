@@ -1,3 +1,19 @@
+<div class="mb-5">
+    <p-toolbar>
+        <h5>Open</h5>
+        <ng-template pTemplate="right">
+            <div class="mr-3">
+                         <span class="block p-input-icon-left">
+                             <i class="pi pi-search mr-3"></i>
+                             <input pInputText type="text"
+                                    placeholder="Search..."
+                                    formControlName="filter"/>
+                         </span>
+            </div>
+            <button pButton pRipple label="Start New" class="w-full" routerLink="/accounting/contributor-account-journals/workflow/new"></button>
+        </ng-template>
+    </p-toolbar>
+</div>
 <p-table
     (onLazyLoad)="loadPooledTasks($event)"
     [lazyLoadOnInit]="false"
@@ -8,24 +24,14 @@
     [selectionMode]="'single'"
     [totalRecords]="(contributorAccountJournalPooledTaskResult$ | async)?.totalSize || 0"
     [value]="(contributorAccountJournalPooledTaskResult$ | async)?.data || []">
-    <ng-template pTemplate="caption">
-        <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center">
-            <h5 class="m-0">Open Tasks</h5>
-            <span class="block mt-2 md:mt-0 p-input-icon-left">
-                <i class="pi pi-search"></i>
-                <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Search..."
-                       class="w-full sm:w-auto"/>
-            </span>
-        </div>
-    </ng-template>
     <ng-template let-columns pTemplate="header">
         <tr>
-            <th class="col-1 text-center">Ref No</th>
-            <th class="col-1 text-center">Period</th>
-            <th class="col-1 text-center">Category</th>
-            <th class="col-6 text-left">Description</th>
-            <th class="col-1 text-center">Status</th>
-            <th class="col-2 text-center">Action</th>
+            <th class="col-1-5 text-center text-black-alpha-90">Ref No</th>
+            <th class="col-1-5 text-center text-black-alpha-90">Period</th>
+            <th class="col-1-5 text-center text-black-alpha-90">Category</th>
+            <th class="text-left text-black-alpha-90">Description</th>
+            <th class="col-1-5 text-center text-black-alpha-90">Status</th>
+            <th class="col-1-5 text-center text-black-alpha-90">Action</th>
         </tr>
     </ng-template>
     <ng-template let-rowData pTemplate="body">
@@ -63,7 +69,7 @@
         </div>
     </ng-template>
     <ng-template pTemplate="summary">
-        <div class="p-d-flex p-ai-center p-jc-between">
+        <div class="flex align-content-center justify-content-center">
             In total there are
             {{ (contributorAccountJournalPooledTaskResult$|async)?.totalSize || 0 }} pooled tasks
         </div>

@@ -30,9 +30,9 @@
 </div>
 <div class="lcms-list">
     <div class="inbox">
-        <p-table
+        <p-table #tbl
                  (onLazyLoad)="loadArchivedRecords($event)"
-                 [lazyLoadOnInit]="false"
+                 [lazyLoadOnInit]="true"
                  [lazy]="true"
                  [paginator]="true"
                  [rows]="30"

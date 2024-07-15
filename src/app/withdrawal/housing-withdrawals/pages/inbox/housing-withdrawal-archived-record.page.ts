@@ -14,6 +14,7 @@ import {
 import {
     findArchivedHousingWithdrawalsAction
 } from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action";
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -36,7 +37,7 @@ export class HousingWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
                 public router: Router) {
         this.searchForm = this.fb.group({
             filter: [''],
-            flowState: [null],
+            flowState: [FlowState.COMPLETED],
             fromDate: [new Date(new Date().getFullYear(), 0)],
             toDate: [new Date()],
         });
@@ -51,7 +52,7 @@ export class HousingWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
     }
 
     viewRecord(evt:any) {
-        this.router.navigate(['/withdrawal/housing-withdrawals/records', evt.data.referenceNo]);
+        this.router.navigate(['/withdrawal/housing-withdrawals/records', evt.data.uuid]);
     }
 
     search() {
