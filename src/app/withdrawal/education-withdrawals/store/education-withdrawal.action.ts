@@ -133,7 +133,13 @@ export const findPooledEducationWithdrawalsErrorAction = createAction(
 
 export const findArchivedEducationWithdrawalsAction = createAction(
     FIND_ARCHIVED_EDUCATION_WITHDRAWALS,
-    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
+    props<{
+        filter: string,
+        page: number,
+        fromDate: Date,
+        toDate: Date,
+        flowState: FlowState,
+    }>());
 
 export const findArchivedEducationWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_EDUCATION_WITHDRAWALS_SUCCESS,

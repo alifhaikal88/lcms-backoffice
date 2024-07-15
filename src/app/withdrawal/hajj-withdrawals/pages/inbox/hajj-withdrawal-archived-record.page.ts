@@ -22,7 +22,7 @@ export class HajjWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
     searchForm: FormGroup;
     totalRecords = 0;
     searchFilter: string = '';
-    dateRange: Date[] = []; // Holds start and end date
+    dateRange: Date[] = [];
 
 
     constructor(public confirmationService: ConfirmationService,
@@ -88,9 +88,9 @@ export class HajjWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
         }));
     }
 
-    onGlobalFilter(event: Event) {
-        var filter = (event.target as HTMLInputElement).value;
-    }
+    // onGlobalFilter(event: Event) {
+    //     var filter = (event.target as HTMLInputElement).value;
+    // }
 
     ngOnDestroy() {
     }
