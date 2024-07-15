@@ -654,6 +654,12 @@ import {
 import {
     DisabilityWithdrawalSpblJournalTable
 } from "@app/withdrawal/disability-withdrawals/components/disability-withdrawal-spbl-journal.table";
+import {
+    DormantWithdrawalSpblJournalTable
+} from "@app/withdrawal/dormant-withdrawals/components/dormant-withdrawal-spbl-journal.table";
+import {
+    FiftyWithdrawalSpblJournalTable
+} from "@app/withdrawal/fifty-withdrawals/components/fifty-withdrawal-spbl-journal.table";
 
 
 @NgModule({
@@ -856,6 +862,7 @@ import {
         DormantWithdrawalCheckPage,
         DormantWithdrawalWorkflowPage,
         DormantWithdrawalEditorDialog,
+        DormantWithdrawalSpblJournalTable,
         // fifty withdrawal
         FiftyWithdrawalDocumentTable,
         FiftyWithdrawalDocumentChecklistTable,
@@ -877,6 +884,7 @@ import {
         FiftyWithdrawalTaskDetailPage,
         FiftyWithdrawalWorkflowPage,
         FiftyWithdrawalEditorDialog,
+        FiftyWithdrawalSpblJournalTable,
         // voluntary withdrawal
         VoluntaryWithdrawalDocumentTable,
         VoluntaryWithdrawalDocumentChecklistTable,
