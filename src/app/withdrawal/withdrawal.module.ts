@@ -648,6 +648,9 @@ import {
 import {
     ProgramWithdrawalSpblJournalTable
 } from "@app/withdrawal/program-withdrawals/components/program-withdrawal-spbl-journal.table";
+import {
+    EosWithdrawalSpblJournalTable
+} from "@app/withdrawal/eos-withdrawals/components/eos-withdrawal-spbl-journal.table";
 
 
 @NgModule({
@@ -810,6 +813,7 @@ import {
         // eos withdrawal
         EosWithdrawalDocumentTable,
         EosWithdrawalDocumentChecklistTable,
+        EosWithdrawalSpblJournalTable,
         EosWithdrawalInboxPage,
         EosWithdrawalWorkflowPage,
         EosWithdrawalSidebar,
