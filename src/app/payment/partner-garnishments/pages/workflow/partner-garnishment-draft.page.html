@@ -27,16 +27,16 @@
             <p-divider></p-divider>
             <div class="formgrid grid">
                 <div class="field col-4">
-                    <label class="text-gray-500">Type</label>
-                    <p>{{ partnerGarnishmentTask.partner?.identityNo }}</p>
+                    <label class="text-gray-500">Account</label>
+                    <p>
+                        <lcms-infoslide-tooltip [label]="partnerGarnishmentTask?.account?.accountNo"
+                                                [data]="partnerGarnishmentTask?.account"></lcms-infoslide-tooltip>
+
+                    </p>
                 </div>
                 <div class="field col-4">
                     <label class="text-gray-500">Type</label>
                     <p>{{ partnerGarnishmentTask.partner?.name }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Description</label>
-                    <p>{{ partnerGarnishmentTask.document.description }}</p>
                 </div>
             </div>
         </div>

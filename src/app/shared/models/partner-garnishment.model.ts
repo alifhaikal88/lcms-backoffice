@@ -4,6 +4,7 @@ import {Record} from '@app/shared/models/record.model';
 import {initFlowData} from "@app/shared/models/flow-data.model";
 import {Partner} from "@app/shared/models/partner.model";
 import {Payment} from "@app/shared/models/payment.model";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 
 export interface PartnerGarnishment extends Payment {
     partner: Partner;
@@ -40,6 +41,7 @@ export interface PartnerGarnishmentTaskSummary extends Task {
     referenceNo: string;
     description: string;
     partner: Partner;
+    account: ContributorAccount;
     totalAmount: number;
 }
 
@@ -86,6 +88,7 @@ export const initPartnerGarnishment: PartnerGarnishment = {
 export const initPartnerGarnishments: PartnerGarnishment[] = [];
 
 export const initPartnerGarnishmentTaskSummary: PartnerGarnishmentTaskSummary = {
+    account: undefined,
     totalAmount: 0,
     uuid: "",
     cancelComment: "",
@@ -108,5 +111,5 @@ export const initPartnerGarnishmentTaskSummary: PartnerGarnishmentTaskSummary = 
     flowData: initFlowData,
     flowState: FlowState.DRAFTED,
     // extended
-    partner: undefined,
+    partner: undefined
 };
