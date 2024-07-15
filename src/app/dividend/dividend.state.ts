@@ -9,6 +9,8 @@ import {
 import {
     contributorAccountCandidateReducer
 } from "@app/dividend/contributor-account-candidates/store/contributor-account-candidate.reducer";
+import {DividendState} from "@app/dividend/dividends/store/dividend.state";
+import {dividendReducer} from "@app/dividend/dividends/store/dividend.reducer";
 
 export const FEATURE_NAME = 'dividend';
 export const selectDividendModuleState = createFeatureSelector<DividendModuleState>(
@@ -18,11 +20,13 @@ export const selectDividendModuleState = createFeatureSelector<DividendModuleSta
 export interface DividendModuleState {
     contributorAccountCandidateState: ContributorAccountCandidateState;
     dividendCalculationState: DividendCalculationState;
+    dividendState: DividendState;
 }
 
 export const reducers: ActionReducerMap<DividendModuleState> = {
     contributorAccountCandidateState: contributorAccountCandidateReducer,
     dividendCalculationState: dividendCalculationReducer,
+    dividendState: dividendReducer,
 };
 
 export interface State extends AppState {

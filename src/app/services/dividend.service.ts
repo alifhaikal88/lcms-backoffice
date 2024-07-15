@@ -22,6 +22,7 @@ import {DividendCalculationCandidateSummary} from "@app/shared/models/dividend-c
 import {DividendCalculationPayoutSummary} from "@app/shared/models/dividend-calculation-payout-summary.model";
 import {ContributorAccountCandidateResult} from "@app/shared/models/contributor-account-candidate.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
+import {Dividend, DividendResult} from "@app/shared/models/dividend.model";
 
 @Injectable()
 export class DividendService {
@@ -30,7 +31,6 @@ export class DividendService {
 
     constructor(public http: HttpClient) {
     }
-
 
     // =================================================================================================================
     // CONTRIBUTOR ACCOUNT CANDIDATE
@@ -181,4 +181,19 @@ export class DividendService {
 
 
     // business
+
+    // =================================================================================================================
+    // DIVIDEND
+    // =================================================================================================================
+
+    findPagedDividends(filter: string, page: number): Observable<DividendResult> {
+        const url = `${this.ENDPOINT_API}/dividends?filter=${filter}&page=${page}`;
+        return this.http.get<DividendResult>(url);
+    }
+
+    findDividendByUuid(uuid: string): Observable<Dividend> {
+        const url = `${this.ENDPOINT_API}/dividends/${uuid}`;
+        return this.http.get<Dividend>(url);
+    }
+
 }

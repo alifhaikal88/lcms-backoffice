@@ -24,6 +24,9 @@ import {
 import {
     ContributorAccountCandidateListPage
 } from "@app/dividend/contributor-account-candidates/pages/contributor-account-candidate-list.page";
+import {ContributionListPage} from "@app/deposit/contributions/pages/contribution-list.page";
+import {DividendListPage} from "@app/dividend/dividends/pages/dividend-list.page";
+import {DividendDetailPage} from "@app/dividend/dividends/pages/dividend-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -76,6 +79,17 @@ import {
                     },
                 ]
             },
+            {
+                path: 'dividends',
+                data: {breadcrumb: 'Dividend List'},
+                component: DividendListPage
+            },
+            {
+                path: 'dividends/:uuid',
+                data: {breadcrumb: 'Dividend Detail'},
+                component: DividendDetailPage
+            },
+
         ]
     )],
     exports: [RouterModule]

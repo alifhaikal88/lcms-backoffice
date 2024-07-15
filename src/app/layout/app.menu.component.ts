@@ -251,6 +251,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                 icon: 'pi pi-fw pi-percentage',
                 items: [
                     {
+                        label: 'Dividends',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/dividend/dividends']
+                    },
+                    {
                         label: 'Dividend Candidates',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/dividend/contributor-account-candidates']

@@ -55,6 +55,8 @@ import {
 import {
     ContributorAccountCandidateListPage
 } from "@app/dividend/contributor-account-candidates/pages/contributor-account-candidate-list.page";
+import {DividendListPage} from "@app/dividend/dividends/pages/dividend-list.page";
+import {DividendDetailPage} from "@app/dividend/dividends/pages/dividend-detail.page";
 
 @NgModule({
     imports: [
@@ -87,6 +89,9 @@ import {
         DividendCalculationDraftPage,
         DividendCalculationCheckPage,
         DividendCalculationRecordDetailPage,
+        // dividend
+        DividendListPage,
+        DividendDetailPage,
     ],
     exports: [
         DividendCalculationInboxPage
