@@ -639,6 +639,10 @@ import {WithdrawalTrackerDetailPage} from "@app/withdrawal/withdrawal-trackers/p
 import {
     HajjWithdrawalSpblJournalTable
 } from "@app/withdrawal/hajj-withdrawals/components/hajj-withdrawal-spbl-journal.table";
+import {
+    EducationWithdrawalSpblJournalTable
+} from "@app/withdrawal/education-withdrawals/components/education-withdrawal-spbl-journal.table";
+
 
 @NgModule({
     imports: [
@@ -755,6 +759,7 @@ import {
         // education withdrawal
         EducationWithdrawalDocumentTable,
         EducationWithdrawalDocumentChecklistTable,
+        EducationWithdrawalSpblJournalTable,
         EducationWithdrawalInboxPage,
         EducationWithdrawalWorkflowPage,
         EducationWithdrawalSidebar,

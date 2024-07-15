@@ -106,6 +106,12 @@
                         </ng-template>
                     </p-table>
                 </p-tabPanel>
+                <p-tabPanel header="SPBL Journal">
+                    <lcms-education-withdrawal-spbl-journal
+                        [educationWithdrawal]="this.educationWithdrawal"
+                        [educationWithdrawalTransactions]="educationWithdrawalTransactions$|async">
+                    </lcms-education-withdrawal-spbl-journal>
+                </p-tabPanel>
             </p-tabView>
         </div>
     </div>
