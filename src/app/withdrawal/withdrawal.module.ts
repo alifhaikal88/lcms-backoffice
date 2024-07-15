@@ -642,6 +642,9 @@ import {
 import {
     EducationWithdrawalSpblJournalTable
 } from "@app/withdrawal/education-withdrawals/components/education-withdrawal-spbl-journal.table";
+import {
+    HousingWithdrawalSpblJournalTable
+} from "@app/withdrawal/housing-withdrawals/components/housing-withdrawal-spbl-journal.table";
 
 
 @NgModule({
@@ -781,6 +784,7 @@ import {
         // housing withdrawal
         HousingWithdrawalDocumentTable,
         HousingWithdrawalDocumentChecklistTable,
+        HousingWithdrawalSpblJournalTable,
         HousingWithdrawalInboxPage,
         HousingWithdrawalWorkflowPage,
         HousingWithdrawalSidebar,
