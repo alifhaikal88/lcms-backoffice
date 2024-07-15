@@ -651,6 +651,9 @@ import {
 import {
     EosWithdrawalSpblJournalTable
 } from "@app/withdrawal/eos-withdrawals/components/eos-withdrawal-spbl-journal.table";
+import {
+    DisabilityWithdrawalSpblJournalTable
+} from "@app/withdrawal/disability-withdrawals/components/disability-withdrawal-spbl-journal.table";
 
 
 @NgModule({
@@ -920,6 +923,7 @@ import {
         // disability withdrawal
         DisabilityWithdrawalDocumentTable,
         DisabilityWithdrawalDocumentChecklistTable,
+        DisabilityWithdrawalSpblJournalTable,
         DisabilityWithdrawalInboxPage,
         DisabilityWithdrawalWorkflowPage,
         DisabilityWithdrawalSidebar,
