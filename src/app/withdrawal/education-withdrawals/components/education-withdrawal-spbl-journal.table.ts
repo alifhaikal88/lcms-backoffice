@@ -6,7 +6,7 @@ import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.m
 
 @Component({
     selector: 'lcms-education-withdrawal-spbl-journal',
-    templateUrl: '../../education-withdrawals/components/education-withdrawal-spbl-journal.table.html'
+    templateUrl: './education-withdrawal-spbl-journal.table.html'
 })
 export class EducationWithdrawalSpblJournalTable implements OnDestroy {
     @Input() educationWithdrawal!: EducationWithdrawal | null;

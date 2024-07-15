@@ -642,6 +642,18 @@ import {
 import {
     EducationWithdrawalSpblJournalTable
 } from "@app/withdrawal/education-withdrawals/components/education-withdrawal-spbl-journal.table";
+import {
+    HousingWithdrawalSpblJournalTable
+} from "@app/withdrawal/housing-withdrawals/components/housing-withdrawal-spbl-journal.table";
+import {
+    ProgramWithdrawalSpblJournalTable
+} from "@app/withdrawal/program-withdrawals/components/program-withdrawal-spbl-journal.table";
+import {
+    EosWithdrawalSpblJournalTable
+} from "@app/withdrawal/eos-withdrawals/components/eos-withdrawal-spbl-journal.table";
+import {
+    DisabilityWithdrawalSpblJournalTable
+} from "@app/withdrawal/disability-withdrawals/components/disability-withdrawal-spbl-journal.table";
 
 
 @NgModule({
@@ -714,6 +726,7 @@ import {
         // program withdrawal
         ProgramWithdrawalDocumentTable,
         ProgramWithdrawalDocumentChecklistTable,
+        ProgramWithdrawalSpblJournalTable,
         ProgramWithdrawalInboxPage,
         ProgramWithdrawalWorkflowPage,
         ProgramWithdrawalSidebar,
@@ -781,6 +794,7 @@ import {
         // housing withdrawal
         HousingWithdrawalDocumentTable,
         HousingWithdrawalDocumentChecklistTable,
+        HousingWithdrawalSpblJournalTable,
         HousingWithdrawalInboxPage,
         HousingWithdrawalWorkflowPage,
         HousingWithdrawalSidebar,
@@ -802,6 +816,7 @@ import {
         // eos withdrawal
         EosWithdrawalDocumentTable,
         EosWithdrawalDocumentChecklistTable,
+        EosWithdrawalSpblJournalTable,
         EosWithdrawalInboxPage,
         EosWithdrawalWorkflowPage,
         EosWithdrawalSidebar,
@@ -908,6 +923,7 @@ import {
         // disability withdrawal
         DisabilityWithdrawalDocumentTable,
         DisabilityWithdrawalDocumentChecklistTable,
+        DisabilityWithdrawalSpblJournalTable,
         DisabilityWithdrawalInboxPage,
         DisabilityWithdrawalWorkflowPage,
         DisabilityWithdrawalSidebar,
