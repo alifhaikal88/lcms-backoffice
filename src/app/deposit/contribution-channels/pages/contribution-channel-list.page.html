@@ -26,67 +26,65 @@
                 </button>
             </ng-template>
         </p-toolbar>
-        <div class="lcms-list">
-            <div class="p-card px-3 py-3">
-                <p-table
-                    #dt
-                    dataKey="id"
-                    [value]="(contributionChannels$|async)?.data || []"
-                    [totalRecords]="(contributionChannels$|async)?.totalSize || 0"
-                    [paginator]="true"
-                    [rows]="10"
-                    [lazy]="true"
-                    (onLazyLoad)="loadContributionChannels($event)"
-                    [globalFilterFields]="['contributionNo']"
-                    [rowHover]="true"
-                    [showCurrentPageReport]="true"
-                    [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th class="col-2 text-left">Code</th>
-                            <th class="col-7 text-left">Description</th>
-                            <th class="col-1 text-center">Category</th>
-                            <th class="col-2 text-center">Action</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="body" let-rowData>
-                        <tr>
-                            <td class="text-left">
-                                {{ rowData?.code }}
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.description }}
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.channelCategory }}
-                            </td>
-                            <td class="text-center">
-                                <p-button pRipple
-                                          class="ml-1"
-                                          [pTooltip]="'View'"
-                                          [icon]="'pi pi-eye'"
-                                          (click)="view(rowData)">
-                                </p-button>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="footer">
-                        <tr>
-                            <td colspan="12" class="bg-white border-0">
-                                <div class="flex align-items-center justify-content-center mt-6">
-                                    In total, there are {{ (contributionChannels$|async)?.totalSize }}
-                                    contribution channel codes.
-                                </div>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
-            </div>
+        <div class="p-card px-3 py-3">
+            <p-table
+                #dt
+                dataKey="id"
+                [value]="(contributionChannels$|async)?.data || []"
+                [totalRecords]="(contributionChannels$|async)?.totalSize || 0"
+                [paginator]="true"
+                [rows]="10"
+                [lazy]="true"
+                (onLazyLoad)="loadContributionChannels($event)"
+                [globalFilterFields]="['contributionNo']"
+                [rowHover]="true"
+                [showCurrentPageReport]="true"
+                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-2 text-left text-black-alpha-90">Code</th>
+                        <th class="col-7 text-left text-black-alpha-90">Description</th>
+                        <th class="col-1 text-center text-black-alpha-90">Category</th>
+                        <th class="col-2 text-center text-black-alpha-90">Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData>
+                    <tr>
+                        <td class="text-left">
+                            {{ rowData?.code }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.description }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.channelCategory }}
+                        </td>
+                        <td class="text-center">
+                            <p-button pRipple
+                                      class="ml-1 lcms-list-menu-icon"
+                                      [pTooltip]="'View'"
+                                      [icon]="'pi pi-eye'"
+                                      (click)="view(rowData)">
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td colspan="12" class="bg-white border-0">
+                            <div class="flex align-items-center justify-content-center mt-6">
+                                In total, there are {{ (contributionChannels$|async)?.totalSize }}
+                                contribution channel codes.
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
         </div>
     </div>
 </div>

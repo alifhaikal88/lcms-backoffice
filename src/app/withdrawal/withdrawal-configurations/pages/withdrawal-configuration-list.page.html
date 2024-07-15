@@ -26,76 +26,74 @@
                 </button>
             </ng-template>
         </p-toolbar>
-        <div class="lcms-list">
-            <div class="p-card px-3 py-3">
-                <p-table #dt
-                         dataKey="id"
-                         [value]="(configurations$|async)?.data || []"
-                         [totalRecords]="(configurations$|async)?.totalSize || 0"
-                         [paginator]="true"
-                         [rows]="10"
-                         [lazy]="true"
-                         (onLazyLoad)="loadConfigurations($event)"
-                         [globalFilterFields]="['code', 'description']"
-                         [rowHover]="true"
-                         [showCurrentPageReport]="true"
-                         [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th class="col-2 text-left">Key</th>
-                            <th class="col-4 text-left">Description</th>
-                            <th class="col-2 text-left">Type</th>
-                            <th class="col-2 text-right">Value</th>
-                            <th class="col-2 text-center">Action</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template let-rowData pTemplate="body">
-                        <tr>
-                            <td class="text-left">
-                                {{ rowData?.key }}
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.description }}
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.configurationType }}
-                            </td>
-                            <td class="text-right">
-                                {{ rowData?.value }}
-                            </td>
-                            <td class="text-center">
-                                <p-button (click)="update(rowData)"
-                                          [icon]="'pi pi-pencil'"
-                                          [pTooltip]="'Edit'"
-                                          class="ml-1"
-                                          pRipple>
-                                </p-button>
-                                <p-button (click)="onDelete(rowData)"
-                                          [icon]="'pi pi-trash'"
-                                          [pTooltip]="'Delete'"
-                                          class="ml-1"
-                                          pRipple>
-                                </p-button>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="footer">
-                        <tr>
-                            <td colspan="12" class="bg-white border-0">
-                                <div class="flex align-items-center justify-content-center mt-6">
-                                    In total, there are {{ (configurations$|async)?.totalSize }}
-                                    configurations.
-                                </div>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
-            </div>
+        <div class="p-card px-3 py-3">
+            <p-table
+                dataKey="id"
+                [value]="(configurations$|async)?.data || []"
+                [totalRecords]="(configurations$|async)?.totalSize || 0"
+                [paginator]="true"
+                [rows]="10"
+                [lazy]="true"
+                (onLazyLoad)="loadConfigurations($event)"
+                [globalFilterFields]="['code', 'description']"
+                [rowHover]="true"
+                [showCurrentPageReport]="true"
+                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-2 text-left text-black-alpha-90">Key</th>
+                        <th class="col-4 text-left text-black-alpha-90">Description</th>
+                        <th class="col-2 text-left text-black-alpha-90">Type</th>
+                        <th class="col-2 text-right text-black-alpha-90">Value</th>
+                        <th class="col-2 text-center text-black-alpha-90">Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body">
+                    <tr>
+                        <td class="text-left">
+                            {{ rowData?.key }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.description }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.configurationType }}
+                        </td>
+                        <td class="text-right">
+                            {{ rowData?.value }}
+                        </td>
+                        <td class="text-center">
+                            <p-button (click)="update(rowData)"
+                                      [icon]="'pi pi-pencil'"
+                                      [pTooltip]="'Edit'"
+                                      class="ml-1 lcms-list-menu-icon"
+                                      pRipple>
+                            </p-button>
+                            <p-button (click)="onDelete(rowData)"
+                                      [icon]="'pi pi-trash'"
+                                      [pTooltip]="'Delete'"
+                                      class="ml-1 lcms-list-menu-icon"
+                                      pRipple>
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td colspan="12" class="bg-white border-0">
+                            <div class="flex align-items-center justify-content-center mt-6">
+                                In total, there are {{ (configurations$|async)?.totalSize }}
+                                configurations.
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
         </div>
     </div>
 </div>

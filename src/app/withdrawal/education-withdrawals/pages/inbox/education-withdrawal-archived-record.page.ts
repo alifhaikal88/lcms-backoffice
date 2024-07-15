@@ -1,7 +1,7 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
-import {ConfirmationService, SelectItem} from 'primeng/api';
+import {ConfirmationService} from 'primeng/api';
 import {Observable} from 'rxjs';
 import {Router} from '@angular/router';
 import {EducationWithdrawalRecordSummaryResult} from "@app/shared/models/education-withdrawal.model";
@@ -11,7 +11,6 @@ import {EducationWithdrawalState} from "@app/withdrawal/education-withdrawals/st
 import { selectEducationWithdrawalRecordResult } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
 import { findArchivedEducationWithdrawalsAction } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
 import {FlowState} from "@app/shared/models/flow-state.enum";
-import {findArchivedHajjWithdrawalsAction} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -23,9 +22,7 @@ export class EducationWithdrawalArchivedRecordPage implements OnInit, OnDestroy 
     searchForm: FormGroup;
     totalRecords = 0;
     searchFilter: string = '';
-    dateRange: Date[] = []; // Holds start and end date
-    statusOptions: SelectItem[]; // Dropdown options for status
-    selectedStatus: any; // Selected status
+    dateRange: Date[] = [];
 
 
     constructor(public confirmationService: ConfirmationService,
@@ -50,7 +47,7 @@ export class EducationWithdrawalArchivedRecordPage implements OnInit, OnDestroy 
     }
 
     viewRecord(evt: any) {
-        this.router.navigate(['/withdrawal/education-withdrawals/records', evt.data.referenceNo]);
+        this.router.navigate(['/withdrawal/education-withdrawals/records', evt.data.uuid]);
     }
 
     search() {
@@ -63,10 +60,10 @@ export class EducationWithdrawalArchivedRecordPage implements OnInit, OnDestroy 
         }));
     }
 
-    resetSearchForm() {
+    reset() {
         this.searchForm.reset({
             filter: '',
-            flowState: ' ',
+            flowState: FlowState.COMPLETED,
             fromDate: new Date(new Date().getFullYear(), 0),
             toDate: new Date()
         });
@@ -75,12 +72,6 @@ export class EducationWithdrawalArchivedRecordPage implements OnInit, OnDestroy 
         this.search();
     }
 
-    // private focusOnInput() {
-    //     setTimeout(() => {
-    //         this.filterElm.nativeElement.focus();
-    //     }, 0);
-    // }
-
     focusOnInput() {
     }
 
@@ -88,7 +79,7 @@ export class EducationWithdrawalArchivedRecordPage implements OnInit, OnDestroy 
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findArchivedHajjWithdrawalsAction({
+        this.store.dispatch(findArchivedEducationWithdrawalsAction({
             filter: this.searchForm.controls['filter'].value,
             flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
@@ -97,9 +88,9 @@ export class EducationWithdrawalArchivedRecordPage implements OnInit, OnDestroy 
         }));
     }
 
-    onGlobalFilter(event: Event) {
-        var filter = (event.target as HTMLInputElement).value;
-    }
+    // onGlobalFilter(event: Event) {
+    //     var filter = (event.target as HTMLInputElement).value;
+    // }
 
     ngOnDestroy() {
     }

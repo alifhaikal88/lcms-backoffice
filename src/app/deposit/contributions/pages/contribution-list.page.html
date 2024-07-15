@@ -1,9 +1,7 @@
 <div class="grid">
     <div class="col-12">
         <div class="p-card px-6 py-6">
-        <!-- todo: toolbar -->
             <p-table
-                #dt
                 dataKey="id"
                 [value]="(contributions$|async)?.data || []"
                 [totalRecords]="(contributions$|async)?.totalSize || 0"
