@@ -645,6 +645,9 @@ import {
 import {
     HousingWithdrawalSpblJournalTable
 } from "@app/withdrawal/housing-withdrawals/components/housing-withdrawal-spbl-journal.table";
+import {
+    ProgramWithdrawalSpblJournalTable
+} from "@app/withdrawal/program-withdrawals/components/program-withdrawal-spbl-journal.table";
 
 
 @NgModule({
@@ -717,6 +720,7 @@ import {
         // program withdrawal
         ProgramWithdrawalDocumentTable,
         ProgramWithdrawalDocumentChecklistTable,
+        ProgramWithdrawalSpblJournalTable,
         ProgramWithdrawalInboxPage,
         ProgramWithdrawalWorkflowPage,
         ProgramWithdrawalSidebar,
