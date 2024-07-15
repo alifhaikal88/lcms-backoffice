@@ -60,6 +60,15 @@ import {
 import {
     PartnerGarnishmentReportPage
 } from "@app/payment/partner-garnishments/pages/inbox/partner-garnishment-report.page";
+import {
+    PartnerGarnishmentWorkflowPage
+} from "@app/payment/partner-garnishments/pages/workflow/partner-garnishment-workflow.page";
+import {
+    PartnerGarnishmentTaskStarterPage
+} from "@app/payment/partner-garnishments/pages/workflow/partner-garnishment-task-starter.page";
+import {
+    PartnerGarnishmentTaskDetailPage
+} from "@app/payment/partner-garnishments/pages/workflow/partner-garnishment-task-detail.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -104,6 +113,24 @@ import {
                     component: PartnerGarnishmentReportPage,
                 },
             ]
+        },
+        {
+            path: 'partner-garnishments/workflow',
+            data: {breadcrumb: 'Partner Garnishment'},
+            component: PartnerGarnishmentWorkflowPage,
+            children: [
+                {
+                    path: 'new',
+                    data: {breadcrumb: 'Start Task'},
+                    component: PartnerGarnishmentTaskStarterPage,
+                },
+                {
+                    path: 'task/:taskId',
+                    data: {breadcrumb: 'Task Detail'},
+                    component: PartnerGarnishmentTaskDetailPage,
+                },
+            ]
+
         },
         {
             path: 'partner-payments/inbox',

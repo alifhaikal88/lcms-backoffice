@@ -30,15 +30,12 @@ export class AppInfoSlideComponent {
 
     determineInfoDataType() {
         if (this.isContributor(this.infoData)) {
-            console.log('contributor')
             this.infoType = 'Contributor';
             this.contributor = this.infoData;
         } else if (this.isContributorService(this.infoData)) {
-            console.log('contributor service')
             this.infoType = 'ContributorService';
             this.service = this.infoData;
         } else if (this.isContributorAccount(this.infoData)) {
-            console.log('contributor account')
             this.infoType = 'ContributorAccount';
             this.account = this.infoData;
         } else {
@@ -51,7 +48,7 @@ export class AppInfoSlideComponent {
     }
 
     isContributorService(data: any): data is ContributorService {
-        return data && typeof data.militaryNo === 'string';
+        return data && typeof data?.militaryNo === 'string' && typeof data.contributorServices === 'string';
     }
 
     isContributorAccount(data: any): data is ContributorAccount {
