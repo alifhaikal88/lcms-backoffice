@@ -636,6 +636,9 @@ import {
     DisabilityWithdrawalCheckPage
 } from "@app/withdrawal/disability-withdrawals/pages/workflow/disability-withdrawal-check.page";
 import {WithdrawalTrackerDetailPage} from "@app/withdrawal/withdrawal-trackers/pages/withdrawal-tracker-detail.page";
+import {
+    HajjWithdrawalSpblJournalTable
+} from "@app/withdrawal/hajj-withdrawals/components/hajj-withdrawal-spbl-journal.table";
 
 @NgModule({
     imports: [
@@ -728,6 +731,7 @@ import {WithdrawalTrackerDetailPage} from "@app/withdrawal/withdrawal-trackers/p
         // hajj withdrawal
         HajjWithdrawalDocumentTable,
         HajjWithdrawalDocumentChecklistTable,
+        HajjWithdrawalSpblJournalTable,
         HajjWithdrawalInboxPage,
         HajjWithdrawalWorkflowPage,
         HajjWithdrawalSidebar,
