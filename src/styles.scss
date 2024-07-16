@@ -88,7 +88,15 @@ body {
 
 
 .lcms-gradient-background {
-    background: linear-gradient(90deg, #000 0%, #212765 100%);
+    //background: linear-gradient(90deg, #000 0%, #212765 100%);
+    background-color:hsla(240,100%,13%,1);
+    background-image:
+        radial-gradient(at 100% 3%, hsla(240,100%,23%,1) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, hsla(167,0%,0%,1) 0px, transparent 50%),
+        radial-gradient(at 91% 94%, hsla(240,100%,50%,1) 0px, transparent 50%),
+        radial-gradient(at 3% 0%, hsla(343,100%,50%,1) 0px, transparent 50%);
+    background-size: 200% 200%;
+    animation: moveBackground 15s linear infinite;
 
     .lcms-login-card {
         background: #fff;

@@ -660,6 +660,12 @@ import {
 import {
     FiftyWithdrawalSpblJournalTable
 } from "@app/withdrawal/fifty-withdrawals/components/fifty-withdrawal-spbl-journal.table";
+import {
+    VoluntaryWithdrawalSpblJournalTable
+} from "@app/withdrawal/voluntary-withdrawals/components/voluntary-withdrawal-spbl-journal.table";
+import {
+    DeathWithdrawalSpblJournalTable
+} from "@app/withdrawal/death-withdrawals/components/death-withdrawal-spbl-journal.table";
 
 
 @NgModule({
@@ -906,6 +912,7 @@ import {
         VoluntaryWithdrawalTaskDetailPage,
         VoluntaryWithdrawalWorkflowPage,
         VoluntaryWithdrawalEditorDialog,
+        VoluntaryWithdrawalSpblJournalTable,
         // death withdrawal
         DeathWithdrawalBeneficiaryEditorDialog,
         DeathWithdrawalDocumentTable,
@@ -928,6 +935,7 @@ import {
         DeathWithdrawalTaskDetailPage,
         DeathWithdrawalWorkflowPage,
         DeathWithdrawalEditorDialog,
+        DeathWithdrawalSpblJournalTable,
         // disability withdrawal
         DisabilityWithdrawalDocumentTable,
         DisabilityWithdrawalDocumentChecklistTable,
