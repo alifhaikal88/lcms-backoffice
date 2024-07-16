@@ -115,10 +115,10 @@ export class EducationWithdrawalEffects {
             switchMap(action =>
                 this.withdrawalService.findArchivedEducationWithdrawals(
                     action.filter,
-                    action.fromDate,
-                    action.toDate,
-                    action.flowState,
                     action.page,
+                    action.flowState,
+                    action.fromDate,
+                    action.toDate
                 ).pipe(
                     map(result => findArchivedEducationWithdrawalsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
