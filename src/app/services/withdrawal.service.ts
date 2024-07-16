@@ -474,9 +474,9 @@ export class WithdrawalService {
         let url = `${this.ENDPOINT_API}/program-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
-            url += `&state=${flowState}`;
+            url += `&flowState=${flowState}`;
         } else {
-            url += `&state=`;
+            url += `&flowState=`;
         }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
@@ -662,9 +662,9 @@ export class WithdrawalService {
         let url = `${this.ENDPOINT_API}/education-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
-            url += `&state=${flowState}`;
+            url += `&flowState=${flowState}`;
         } else {
-            url += `&state=`;
+            url += `&flowState=`;
         }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
@@ -754,9 +754,9 @@ export class WithdrawalService {
         let url = `${this.ENDPOINT_API}/housing-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
-            url += `&state=${flowState}`;
+            url += `&flowState=${flowState}`;
         } else {
-            url += `&state=`;
+            url += `&flowState=`;
         }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
@@ -846,9 +846,9 @@ export class WithdrawalService {
         let url = `${this.ENDPOINT_API}/eos-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
-            url += `&state=${flowState}`;
+            url += `&flowState=${flowState}`;
         } else {
-            url += `&state=`;
+            url += `&flowState=`;
         }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
@@ -937,9 +937,9 @@ export class WithdrawalService {
         let url = `${this.ENDPOINT_API}/dormant-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
-            url += `&state=${flowState}`;
+            url += `&flowState=${flowState}`;
         } else {
-            url += `&state=`;
+            url += `&flowState=`;
         }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
@@ -1029,9 +1029,9 @@ export class WithdrawalService {
         let url = `${this.ENDPOINT_API}/fifty-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
-            url += `&state=${flowState}`;
+            url += `&flowState=${flowState}`;
         } else {
-            url += `&state=`;
+            url += `&flowState=`;
         }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
@@ -1121,9 +1121,9 @@ export class WithdrawalService {
         let url = `${this.ENDPOINT_API}/voluntary-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
-            url += `&state=${flowState}`;
+            url += `&flowState=${flowState}`;
         } else {
-            url += `&state=`;
+            url += `&flowState=`;
         }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
@@ -1218,9 +1218,9 @@ export class WithdrawalService {
         let url = `${this.ENDPOINT_API}/death-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
-            url += `&state=${flowState}`;
+            url += `&flowState=${flowState}`;
         } else {
-            url += `&state=`;
+            url += `&flowState=`;
         }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
@@ -1330,9 +1330,9 @@ export class WithdrawalService {
         let url = `${this.ENDPOINT_API}/disability-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
-            url += `&state=${flowState}`;
+            url += `&flowState=${flowState}`;
         } else {
-            url += `&state=`;
+            url += `&flowState=`;
         }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
@@ -1422,9 +1422,9 @@ export class WithdrawalService {
         let url = `${this.ENDPOINT_API}/withdrawal-amendments/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
-            url += `&state=${flowState}`;
+            url += `&flowState=${flowState}`;
         } else {
-            url += `&state=`;
+            url += `&flowState=`;
         }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
@@ -1514,9 +1514,9 @@ export class WithdrawalService {
         let url = `${this.ENDPOINT_API}/withdrawal-cancellations/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
-            url += `&state=${flowState}`;
+            url += `&flowState=${flowState}`;
         } else {
-            url += `&state=`;
+            url += `&flowState=`;
         }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
