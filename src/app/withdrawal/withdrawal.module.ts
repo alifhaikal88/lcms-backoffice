@@ -663,6 +663,9 @@ import {
 import {
     VoluntaryWithdrawalSpblJournalTable
 } from "@app/withdrawal/voluntary-withdrawals/components/voluntary-withdrawal-spbl-journal.table";
+import {
+    DeathWithdrawalSpblJournalTable
+} from "@app/withdrawal/death-withdrawals/components/death-withdrawal-spbl-journal.table";
 
 
 @NgModule({
@@ -932,6 +935,7 @@ import {
         DeathWithdrawalTaskDetailPage,
         DeathWithdrawalWorkflowPage,
         DeathWithdrawalEditorDialog,
+        DeathWithdrawalSpblJournalTable,
         // disability withdrawal
         DisabilityWithdrawalDocumentTable,
         DisabilityWithdrawalDocumentChecklistTable,
