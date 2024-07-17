@@ -60,7 +60,7 @@
                         {{ rowData?.name }}
                     </td>
                     <td class="text-center">
-                        {{ rowData?.verifiedDate | date:'yyyy-MM-dd' }}
+                        {{ rowData?.createdDate | date:'yyyy-MM-dd' }}
                     </td>
                     <td class="text-center">
                 <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">

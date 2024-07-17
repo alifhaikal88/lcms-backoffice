@@ -42,7 +42,7 @@
                 <tr>
                     <th class="col-1-5 text-left text-black-alpha-90">Ref No</th>
                     <th class="col-1-5 text-left text-black-alpha-90">Military No</th>
-                    <th class="col-1-5 text-center text-black-alpha-90">Period</th>
+                    <th class="col-1-5 text-center text-black-alpha-90">Date</th>
                     <th class="text-left text-black-alpha-90">Description</th>
                     <th class="col-1-5 text-center text-black-alpha-90">Status</th>
                     <th class="col-1-5 text-center text-black-alpha-90">Action</th>
@@ -57,7 +57,8 @@
                         <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
                     </td>
                     <td class="text-left">
-                        {{rowData?.month | number:'2.0-0'}}/{{rowData?.year}}
+<!--                        {{rowData?.month | number:'2.0-0'}}/{{rowData?.year}}-->
+                        {{ rowData.createdDate | date:'yyyy-MM-dd' }}
                     </td>
                     <td class="text-left">
                         {{rowData?.description}}
