@@ -45,7 +45,6 @@
                     <th class="col-1-5 text-center text-black-alpha-90">Date</th>
                     <th class="text-left text-black-alpha-90">Description</th>
                     <th class="col-1-5 text-center text-black-alpha-90">Status</th>
-                    <th class="col-1-5 text-center text-black-alpha-90">Action</th>
                 </tr>
             </ng-template>
             <ng-template let-rowData pTemplate="body">
@@ -61,20 +60,12 @@
                         {{ rowData.createdDate | date:'yyyy-MM-dd' }}
                     </td>
                     <td class="text-left">
-                        {{rowData?.description}}
+                        Education withdrawal for <b>{{rowData?.name}}</b>
                     </td>
                     <td class="text-center">
                 <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">
                     {{rowData?.flowState | flowStatePipe}}
                 </span>
-                    </td>
-                    <td class="text-center">
-                        <p-button pRipple
-                                  class="ml-1"
-                                  [pTooltip]="'View'"
-                                  [icon]="'pi pi-eye'"
-                                  (click)="viewRecord(rowData?.taskId)">
-                        </p-button>
                     </td>
                 </tr>
             </ng-template>
