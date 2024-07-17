@@ -1,48 +1,37 @@
 <div class="grid">
     <div class="col-12">
-        <div class="p-card px-3 py-3">
-            <div class="p-fluid">
-                <form [formGroup]="searchForm">
-                    <h5>Filter</h5>
-                    <div class="formgrid grid">
-                        <div class="field col">
-                            <label for="filter">Keyword</label>
-                            <input pInputText autofocus formControlName="filter" id="filter" type="text"/>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="p-card-footer flex justify-content-end flex-wrap">
-                <button pRipple pButton
-                        label="Reset"
-                        type="button"
-                        class="mr-1"
-                        (click)="reset()">
-                </button>
-                <button pRipple pButton
-                        label="Search"
-                        type="button"
-                        (click)="search()">
-                </button>
-            </div>
-        </div>
-    </div>
-    <div class="col-12">
-
         <p-toolbar styleClass="mb-4">
             <ng-template pTemplate="left">
                 <h5 class="m-0">Country Codes</h5>
             </ng-template>
             <ng-template pTemplate="right">
-                <div class="my-0">
-                    <button (click)="add()" pButton pRipple label="New" icon="pi pi-plus" class="p-button-success mr-2"></button>
+                <div class="p-card-footer flex justify-content-end flex-wrap">
+                    <div class="mr-3">
+                         <span class="block p-input-icon-left">
+                             <i class="pi pi-search mr-3"></i>
+                             <input pInputText type="text"
+                                    placeholder="Search..."
+                                    formControlName="filter"/>
+                         </span>
+                    </div>
+                    <button pRipple pButton
+                            label="Reset"
+                            type="button"
+                            class="mr-1"
+                            (click)="reset()">
+                    </button>
+                    <button pRipple pButton
+                            label="Search"
+                            type="button"
+                            (click)="search()">
+                    </button>
                 </div>
             </ng-template>
         </p-toolbar>
 
         <div class="lcms-list">
             <div class="p-card px-3 py-3">
-                <p-table #dt
+                <p-table
                          dataKey="id"
                          [value]="(countryCodes$|async)?.data || []"
                          [totalRecords]="(countryCodes$|async)?.totalSize || 0"
@@ -57,32 +46,30 @@
 
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="col-2 text-left">Code</th>
-                            <th class="col-8 text-left">Name</th>
-                            <th class="col-2 text-center">Action</th>
+                            <th class="col-2 text-left text-black-alpha-90">Code</th>
+                            <th class="col-8 text-left text-black-alpha-90">Name</th>
+                            <th class="col-2 text-center text-black-alpha-90">Action</th>
                         </tr>
                     </ng-template>
                     <ng-template let-rowData pTemplate="body">
                         <tr>
                             <td class="text-left">
-                                <span class="p-column-title">Code</span>
                                 {{ rowData?.code }}
                             </td>
                             <td class="text-left">
-                                <span class="p-column-title">Description</span>
                                 {{ rowData?.description }}
                             </td>
                             <td class="text-center">
                                 <p-button (click)="update(rowData)"
                                           [icon]="'pi pi-pencil'"
                                           [pTooltip]="'Edit'"
-                                          class="ml-1"
+                                          class="ml-1 lcms-list-menu-icon"
                                           pRipple>
                                 </p-button>
                                 <p-button (click)="onDelete(rowData)"
                                           [icon]="'pi pi-trash'"
                                           [pTooltip]="'Delete'"
-                                          class="ml-1"
+                                          class="ml-1 lcms-list-menu-icon"
                                           pRipple>
                                 </p-button>
                             </td>
