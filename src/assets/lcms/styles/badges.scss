@@ -2,8 +2,9 @@
 // FLOW STATE
 // **************************************8*********************************************************
 .flow-state-badge {
-    border-radius: var(--border-radius);
-    padding: .25em .5rem;
+    padding: .5em .5rem;
+    width: 7rem;
+    border-radius: 5rem;
     text-transform: uppercase;
     font-weight: 900;
     font-size: 12px;
@@ -11,37 +12,42 @@
     display: inline-block !important;
 
     &.status-drafted {
-        background: var(--green-200);
-        color: var(--green-800);
+        background: var(--blue-400);
+        color: var(--gray-100);
+    }
+
+    &.status-prepared {
+        background: var(--blue-500);
+        color: var(--gray-100);
     }
 
     &.status-requested {
-        background: var(--blue-200);
-        color: var(--blue-800);
+        background: var(--blue-600);
+        color: var(--gray-100);
     }
 
     &.status-registered {
-        background: var(--green-200);
-        color: var(--green-800);
+        background: var(--blue-700);
+        color: var(--gray-100);
     }
 
     &.status-verified {
-        background: var(--green-200);
-        color: var(--green-800);
+        background: var(--blue-800);
+        color: var(--gray-100);
     }
 
     &.status-checked {
-        background: var(--green-200);
-        color: var(--green-800);
+        background: var(--blue-900);
+        color: var(--gray-100);
     }
 
     &.status-approved {
-        background: var(--green-200);
+        background: var(--blue-200);
         color: var(--green-800);
     }
 
     &.status-cancelled {
-        background: var(--green-200);
+        background: var(--blue-200);
         color: var(--green-800);
     }
 
