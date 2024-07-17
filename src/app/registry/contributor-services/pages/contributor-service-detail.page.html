@@ -1,7 +1,7 @@
 <div class="mb-3 p-5 p-card">
     <div class="flex justify-content-between align-items-center">
         <div class="flex-column">
-            <h3 class="m-0 mb-2">Contributor Service</h3>
+            <h3 class="m-0 mb-2">{{ contributorService?.contributor?.name }}</h3>
             <lcms-clipboard-copy [textToCopy]="contributorService?.militaryNo"></lcms-clipboard-copy>
         </div>
         <div class="flex align-items-center">
@@ -41,10 +41,6 @@
 
     <div class="formgrid grid lcms-task-card-field">
         <div class="field col-4 mb-6">
-            <label class="text-gray-500">Name</label>
-            <p>{{ contributorService?.contributor?.name }}</p>
-        </div>
-        <div class="field col-4 mb-6">
             <label class="text-gray-500">NRIC</label>
             <p>
                 <lcms-infoslide-tooltip [label]="contributorService?.contributor?.nricNo"
@@ -53,15 +49,15 @@
         </div>
         <div class="field col-4 mb-6">
             <label class="text-gray-500">Start Date</label>
-            <p>{{ contributorService?.startDate }}</p>
+            <p>{{ contributorService?.startDate ? contributorService?.startDate : 'NA' }}</p>
         </div>
         <div class="field col-4 m-0">
             <label class="text-gray-500">Commissioned Date</label>
-            <p>{{ contributorService?.commissionedDate }}</p>
+            <p>{{ contributorService?.commissionedDate ? contributorService?.commissionedDate : 'NA' }}</p>
         </div>
         <div class="field col-4 m-0">
             <label class="text-gray-500">End Date</label>
-            <p>{{ contributorService?.endDate }}</p>
+            <p>{{ contributorService?.endDate ? contributorService?.endDate : 'NA' }}</p>
         </div>
         <div class="field col-4 m-0">
             <label class="text-gray-500">Rank</label>
@@ -136,23 +132,23 @@
                             <div class="formgrid grid py-3">
                                 <div class="field col-6 mb-6">
                                     <label class="text-gray-500">Opening Balance</label>
-                                    <p>{{ rowData?.openingBalance }}</p>
+                                    <p>{{ rowData?.openingBalance ? rowData?.openingBalance : 'NA' }}</p>
                                 </div>
                                 <div class="field col-6 mb-6">
                                     <label class="text-gray-500">Current Balance</label>
-                                    <p>{{ rowData?.currentBalance }}</p>
+                                    <p>{{ rowData?.currentBalance ? rowData?.currentBalance : 'NA' }}</p>
                                 </div>
                                 <div class="field col-6 mb-6">
                                     <label class="text-gray-500">Start</label>
-                                    <p>{{ rowData?.startDate }}</p>
+                                    <p>{{ rowData?.startDate ? rowData?.startDate : 'NA' }}</p>
                                 </div>
                                 <div class="field col-6 mb-6">
                                     <label class="text-gray-500">Dormant</label>
-                                    <p>{{ rowData?.dormantDate }}</p>
+                                    <p>{{ rowData?.dormantDate ? rowData?.dormantDate : 'NA' }}</p>
                                 </div>
                                 <div class="field col-6 mb-6">
                                     <label class="text-gray-500">End</label>
-                                    <p>{{ rowData?.endDate }}</p>
+                                    <p>{{ rowData?.endDate ? rowData?.endDate : 'NA' }}</p>
                                 </div>
                             </div>
                         </td>
