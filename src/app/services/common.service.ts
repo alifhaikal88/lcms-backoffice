@@ -99,32 +99,32 @@ export class CommonService {
     // ============================================================================================
 
     findPagedCountryCodes(filter: string, page: number): Observable<CountryCodeResult> {
-        const url = `${this.ENDPOINT_API}/departments?filter=${filter}&page=${page}`;
+        const url = `${this.ENDPOINT_API}/country-codes?filter=${filter}&page=${page}`;
         return this.http.get<CountryCodeResult>(url);
     }
 
     findCountryCodeById(id: number): Observable<CountryCode> {
-        const url = `${this.ENDPOINT_API}/departments/${id}`;
+        const url = `${this.ENDPOINT_API}/country-codes/${id}`;
         return this.http.get<CountryCode>(url);
     }
 
     findCountryCodes(filter: string): Observable<CountryCode[]> {
-        const url = `${this.ENDPOINT_API}/departments?filter=${filter}`;
+        const url = `${this.ENDPOINT_API}/country-codes?filter=${filter}`;
         return this.http.get<CountryCode[]>(url);
     }
 
     saveCountryCode(countryCode: CountryCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/departments`;
+        const url = `${this.ENDPOINT_API}/country-codes/${countryCode.id}`;
         return this.http.post<ApplicationSuccess>(url, countryCode);
     }
 
     updateCountryCode(countryCode: CountryCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/departments/${countryCode.id}`;
+        const url = `${this.ENDPOINT_API}/country-codes/${countryCode.id}`;
         return this.http.put<ApplicationSuccess>(url, countryCode);
     }
 
     removeCountryCode(countryCode: CountryCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/departments/${countryCode.id}`;
+        const url = `${this.ENDPOINT_API}/country-codes/${countryCode.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 

@@ -658,7 +658,7 @@ export class WithdrawalService {
         return this.http.get<EducationWithdrawalTaskSummaryResult>(url);
     }
 
-    findArchivedEducationWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<EducationWithdrawalRecordSummaryResult> {
+    findArchivedEducationWithdrawals(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<EducationWithdrawalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/education-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
