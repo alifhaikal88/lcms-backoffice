@@ -13,6 +13,7 @@ import {
 import {selectUniversityCodeResult} from '@app/withdrawal/university-codes/store/university-code.selector';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
+import {downloadPdfReportAction} from "@app/report/store/report.action";
 
 @Component({
     selector: 'lcms-university-list-page',
@@ -106,6 +107,13 @@ export class UniversityCodeListPage implements OnInit {
         });
     }
 
+    print(){
+        let params:any;
+        this.store.dispatch(downloadPdfReportAction({
+            reportName: 'wdl_0004',
+            params: params
+        }));
+    }
     view(universityCode: UniversityCode) {
         this.router.navigate(['/common/university-code', universityCode.code]);
     }

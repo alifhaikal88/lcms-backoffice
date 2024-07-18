@@ -49,6 +49,7 @@ import {WithdrawalTypeBarchartCard} from "@app/dashboard/components/withdrawal-t
 import {TranslateModule} from "@ngx-translate/core";
 import {DormantLeaderboardMetricCard} from "@app/dashboard/components/dormant-leaderboard-metric-card.component";
 import {CompulsoryVsVoluntaryBarchartCard} from "@app/dashboard/components/compulsory-vs-voluntary-barchart.card";
+import {ContributorTrendMetricCard} from "@app/dashboard/components/contributor-trend-metric.card";
 
 @NgModule({
     imports: [
@@ -81,6 +82,7 @@ import {CompulsoryVsVoluntaryBarchartCard} from "@app/dashboard/components/compu
         DormantLeaderboardMetricCard,
         NumberMetricCard,
         ContributorMetricCard,
+        ContributorTrendMetricCard,
         // pages
         MyUserProfilePage,
         ApplicationNotificationListPage,

@@ -20,6 +20,7 @@ import {ContributorMetric} from "@app/shared/models/contributor-metric.model";
 import {TaskLeaderboardMetric} from "@app/shared/models/task-leaderboard-metric.model";
 import {QueueLeaderboardMetric} from "@app/shared/models/queue-leaderboard-metric.model";
 import {DormantLeaderboardMetric} from "@app/shared/models/dormant-leaderboard-metric.model";
+import {ContributorTrendMetric} from "@app/shared/models/contributor-trend-metric.model";
 
 @Injectable()
 export class DashboardService {
@@ -64,6 +65,11 @@ export class DashboardService {
     findMsdContributorMetric(): Observable<ContributorMetric> {
         const url = `${this.ENDPOINT_API}/msd-contributor-metric`;
         return this.http.get<ContributorMetric>(url);
+    }
+
+    findMsdContributorTrendMetric(): Observable<ContributorTrendMetric> {
+        const url = `${this.ENDPOINT_API}/msd-contributor-trend-metric`;
+        return this.http.get<ContributorTrendMetric>(url);
     }
 
     findMsdContributorRankMetrics(): Observable<NumberMetric[]> {
