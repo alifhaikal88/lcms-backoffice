@@ -718,3 +718,21 @@
         padding: 0.5rem 1rem;
     }
 }
+
+// ************************************************************************************************
+// WITHDRAWAL TRACKER
+// ************************************************************************************************
+
+.withdrawal-tracker {
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .3px;
+
+    &.status-chip-approved {
+        background: var(--blue-900);
+        color: var(--gray-100);
+        border-radius: 20px;
+        padding: 0.5rem 1rem;
+    }
+}

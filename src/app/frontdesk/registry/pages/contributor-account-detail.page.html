@@ -8,16 +8,19 @@
                             styleClass="status-chip-approved mr-2"></p-chip>
                     <p-chip label="{{contributorAccount?.accountType}}" styleClass="status-chip-approved mr-2"></p-chip>
                     <p-button
+                        class="lcms-task-menu-icon"
                         icon="pi pi-print"
                         styleClass="p-button-rounded p-button-text p-button-md"
                         (click)="onShowMenu($event,printContextMenu)">
                     </p-button>
                     <p-button
+                        class="lcms-task-menu-icon"
                         icon="pi pi-ellipsis-v"
                         styleClass="p-button-rounded p-button-text  p-button-md"
                         (click)="onShowMenu($event,actionContextMenu)">
                     </p-button>
                     <p-button
+                        class="lcms-task-menu-icon"
                         icon="pi pi-angle-double-left"
                         styleClass="p-button-rounded p-button-text  p-button-md"
                         (click)="back()">
@@ -26,7 +29,7 @@
                     <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
                 </div>
             </div>
-            <p-divider></p-divider>
+            <p-divider><div class="my-3"></div></p-divider>
             <div class="formgrid grid">
                 <div class="field col-4">
                     <label class="text-gray-500">Military No</label>

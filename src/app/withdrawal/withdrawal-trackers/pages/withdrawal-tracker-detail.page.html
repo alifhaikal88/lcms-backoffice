@@ -1,107 +1,97 @@
-<div class="grid">
-    <div class="col-12">
-        <div class="p-card px-3 py-3">
-            <div class="flex align-items-center justify-content-between">
-                <div class="flex-column">
-                    <h3 class="m-0 mb-2">Withdrawal Tracker</h3>
-                    <lcms-clipboard-copy [textToCopy]="withdrawalTracker?.withdrawalNo"></lcms-clipboard-copy>
-                </div>
-                <div class="flex align-items-center">
-                    <p-chip label="{{withdrawalTracker?.trackerStatus}}"
-                            styleClass="status-chip-approved mr-2"></p-chip>
-                    <p-button
-                        icon="pi pi-print"
-                        styleClass="p-button-rounded p-button-text p-button-md"
-                        (click)="onShowMenu($event,printContextMenu)">
-                    </p-button>
-                    <p-button
-                        icon="pi pi-ellipsis-v"
-                        styleClass="p-button-rounded p-button-text  p-button-md"
-                        (click)="onShowMenu($event,actionContextMenu)">
-                    </p-button>
-                    <p-button
-                        icon="pi pi-times"
-                        styleClass="p-button-rounded p-button-text  p-button-md"
-                        (click)="back()">
-                    </p-button>
-                    <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
-                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
-                </div>
-            </div>
-            <p-divider></p-divider>
+<div class="p-card p-5">
+    <div class="flex align-items-center justify-content-between">
+        <div class="flex-column">
+            <h3 class="m-0 mb-2">{{ withdrawalTracker?.account.contributor.name }}</h3>
+            <lcms-clipboard-copy [textToCopy]="withdrawalTracker?.withdrawalNo"></lcms-clipboard-copy>
+        </div>
+        <div class="flex align-items-center">
+            <p-chip label="{{withdrawalTracker?.trackerStatus}}"
+                    styleClass="withdrawal-tracker status-chip-approved mr-2"></p-chip>
+            <p-button
+                icon="pi pi-print"
+                class="lcms-task-menu-icon"
+                styleClass="p-button-rounded p-button-text p-button-md"
+                (click)="onShowMenu($event,printContextMenu)">
+            </p-button>
+            <p-button
+                icon="pi pi-ellipsis-v"
+                class="lcms-task-menu-icon"
+                styleClass="p-button-rounded p-button-text  p-button-md"
+                (click)="onShowMenu($event,actionContextMenu)">
+            </p-button>
+            <p-button
+                icon="pi pi-times"
+                class="lcms-task-menu-icon"
+                styleClass="p-button-rounded p-button-text  p-button-md"
+                (click)="back()">
+            </p-button>
+            <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
+            <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+        </div>
+    </div>
 
-            <div class="flex flex-row justify-content-between p-3">
-                <div class="w-full">
-                    <div class="formgrid grid lcms-task-card-field">
-                        <div class="field col-4">
-                            <label class="text-gray-500">Name</label>
-                            <p>{{ withdrawalTracker?.account.contributor.name }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Military No</label>
-                            <p>{{ withdrawalTracker?.account.contributor.militaryNo }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">NRIC</label>
-                            <p>{{ withdrawalTracker?.account.contributor.nricNo }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Birth Date</label>
-                            <p>{{ withdrawalTracker?.account.contributor.birthDate }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Official Address 1</label>
-                            <p>{{ withdrawalTracker?.account.contributor.officialAddress1 }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Official Address 2</label>
-                            <p>{{ withdrawalTracker?.account.contributor.officialAddress2 }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Official Address 3</label>
-                            <p>{{ withdrawalTracker?.account.contributor.officialAddress3 }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Mobile Number</label>
-                            <p>{{ withdrawalTracker?.account.contributor.officialMobile }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Home Number</label>
-                            <p>{{ withdrawalTracker?.account.contributor.officialPhone }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Email</label>
-                            <p>{{ withdrawalTracker?.account.contributor.officialEmail }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Withdrawal No</label>
-                            <p>{{ withdrawalTracker?.withdrawalNo }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Voucher No</label>
-                            <p>{{ withdrawalTracker?.voucherNo }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Batch No</label>
-                            <p>{{ withdrawalTracker?.batchNo }}</p>
-                        </div>
-                        <div class="field col-4">
-                            <label class="text-gray-500">Disbursement No</label>
-                            <p>{{ withdrawalTracker?.disbursementNo }}</p>
-                        </div>
-                    </div>
-                </div>
-                <div>
-                    <p-timeline [value]="withdrawalEvents" [layout]="'vertical'" [style]="{ width: '30rem' }">
-                        <ng-template pTemplate="content" let-event>
-                            <small class="p-text-secondary">{{ event.date | date:'yyyy-MM-dd hh:mm:ss' }}</small>
-                        </ng-template>
-                        <ng-template pTemplate="opposite" let-event>
-                            {{ event.state }}
-                        </ng-template>
-                    </p-timeline>
-                </div>
+    <p-divider><div class="my-3"></div></p-divider>
+
+    <div class="flex flex-row justify-content-between p-3">
+        <div class="formgrid grid lcms-task-card-field">
+            <div class="field col-4 mb-6">
+                <label class="text-gray-500">Military No</label>
+                <p>{{ withdrawalTracker?.account.contributor.militaryNo ? withdrawalTracker?.account.contributor.militaryNo : 'NA' }}</p>
             </div>
+            <div class="field col-4 mb-6">
+                <label class="text-gray-500">NRIC</label>
+                <p>{{ withdrawalTracker?.account.contributor.nricNo ? withdrawalTracker?.account.contributor.nricNo : 'NA' }}</p>
+            </div>
+            <div class="field col-4 mb-6">
+                <label class="text-gray-500">Birth Date</label>
+                <p>{{ withdrawalTracker?.account.contributor.birthDate ? withdrawalTracker?.account.contributor.birthDate : 'NA' }}</p>
+            </div>
+            <div class="field col-4 mb-6">
+                <label class="text-gray-500">Official Address 1</label>
+                <p>{{ withdrawalTracker?.account.contributor.officialAddress1 ? withdrawalTracker?.account.contributor.officialAddress1 : 'NA' }}</p>
+            </div>
+            <div class="field col-4 mb-6">
+                <label class="text-gray-500">Official Address 2</label>
+                <p>{{ withdrawalTracker?.account.contributor.officialAddress2 ? withdrawalTracker?.account.contributor.officialAddress2 : 'NA' }}</p>
+            </div>
+            <div class="field col-4 mb-6">
+                <label class="text-gray-500">Official Address 3</label>
+                <p>{{ withdrawalTracker?.account.contributor.officialAddress3 ? withdrawalTracker?.account.contributor.officialAddress3 : 'NA' }}</p>
+            </div>
+            <div class="field col-4 mb-6">
+                <label class="text-gray-500">Mobile Number</label>
+                <p>{{ withdrawalTracker?.account.contributor.officialMobile ? withdrawalTracker?.account.contributor.officialMobile : 'NA' }}</p>
+            </div>
+            <div class="field col-4 mb-6">
+                <label class="text-gray-500">Home Number</label>
+                <p>{{ withdrawalTracker?.account.contributor.officialPhone ? withdrawalTracker?.account.contributor.officialPhone : 'NA' }}</p>
+            </div>
+            <div class="field col-4 mb-6">
+                <label class="text-gray-500">Email</label>
+                <p>{{ withdrawalTracker?.account.contributor.officialEmail ? withdrawalTracker?.account.contributor.officialEmail : 'NA' }}</p>
+            </div>
+            <div class="field col-4">
+                <label class="text-gray-500">Voucher No</label>
+                <p>{{ withdrawalTracker?.voucherNo ? withdrawalTracker?.voucherNo : 'NA' }}</p>
+            </div>
+            <div class="field col-4">
+                <label class="text-gray-500">Batch No</label>
+                <p>{{ withdrawalTracker?.batchNo ? withdrawalTracker?.batchNo : 'NA' }}</p>
+            </div>
+            <div class="field col-4">
+                <label class="text-gray-500">Disbursement No</label>
+                <p>{{ withdrawalTracker?.disbursementNo ? withdrawalTracker?.disbursementNo : 'NA' }}</p>
+            </div>
+        </div>
+        <div>
+            <p-timeline [value]="withdrawalEvents" [layout]="'vertical'" [style]="{ width: '30rem' }">
+                <ng-template pTemplate="content" let-event>
+                    <small class="p-text-secondary">{{ event.date | date:'yyyy-MM-dd hh:mm:ss' }}</small>
+                </ng-template>
+                <ng-template pTemplate="opposite" let-event>
+                    {{ event.state }}
+                </ng-template>
+            </p-timeline>
         </div>
     </div>
 </div>
