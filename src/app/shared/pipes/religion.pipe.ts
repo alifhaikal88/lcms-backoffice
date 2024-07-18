@@ -10,6 +10,9 @@ export class ReligionPipe implements PipeTransform {
         }
 
         switch (Religion[value.toString() as keyof typeof Religion]) {
+            case Religion[Religion.UNKNOWN] : {
+                return 'Tiada Maklumat';
+            }
             case Religion[Religion.ISLAM] : {
                 return 'Islam';
             }

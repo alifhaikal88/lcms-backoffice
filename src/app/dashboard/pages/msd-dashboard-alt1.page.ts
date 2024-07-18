@@ -9,6 +9,7 @@ import {TaskLeaderboardMetric} from '@app/shared/models/task-leaderboard-metric.
 import {QueueLeaderboardMetric} from '@app/shared/models/queue-leaderboard-metric.model';
 import {ConfirmationService} from 'primeng/api';
 import {DormantLeaderboardMetric} from "@app/shared/models/dormant-leaderboard-metric.model";
+import {ContributorTrendMetric} from "@app/shared/models/contributor-trend-metric.model";
 
 @UntilDestroy()
 @Component({
@@ -17,6 +18,7 @@ import {DormantLeaderboardMetric} from "@app/shared/models/dormant-leaderboard-m
 })
 export class MsdDashboardAlt1Page implements OnInit, OnDestroy {
     contributorMetric: ContributorMetric = null;
+    contributorTrendMetric: ContributorTrendMetric = null;
     rankMetrics: NumberMetric[] = [];
     dormantTaskLeaderboardMetric: DormantLeaderboardMetric;
     withdrawalTaskLeaderboardMetric: TaskLeaderboardMetric;
@@ -50,6 +52,12 @@ export class MsdDashboardAlt1Page implements OnInit, OnDestroy {
             .pipe(untilDestroyed(this))
             .subscribe((metric) => {
                 this.contributorMetric = metric;
+            });
+        this.dashboardService
+            .findMsdContributorTrendMetric()
+            .pipe(untilDestroyed(this))
+            .subscribe((metric) => {
+                this.contributorTrendMetric = metric;
             });
 
         this.dashboardService

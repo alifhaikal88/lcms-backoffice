@@ -1,4 +1,5 @@
 export enum Religion {
+    UNKNOWN = 'UNKNOWN',
     ISLAM = 'ISLAM',
     BUDDHA = 'BUDDHA',
     KRISTIAN = 'KRISTIAN',

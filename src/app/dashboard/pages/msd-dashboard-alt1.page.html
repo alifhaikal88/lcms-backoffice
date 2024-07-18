@@ -13,6 +13,9 @@
     <div class="col-12 md:col-6 xl:col-3">
         <lcms-contributor-metric-card [metric]="contributorMetric"></lcms-contributor-metric-card>
     </div>
+    <div class="col-12 md:col-6 xl:col-3">
+        <lcms-contributor-trend-metric-card [metric]="contributorTrendMetric"></lcms-contributor-trend-metric-card>
+    </div>
     <div class="col-12 md:col-6 xl:col-3" *ngFor="let metric of rankMetrics">
         <lcms-number-metric-card [metric]="metric"></lcms-number-metric-card>
     </div>
