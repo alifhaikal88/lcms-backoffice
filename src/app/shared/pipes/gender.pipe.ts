@@ -10,6 +10,9 @@ export class GenderPipe implements PipeTransform {
         }
 
         switch (Gender[value.toString() as keyof typeof Gender]) {
+            case Gender[Gender.UNKNOWN] : {
+                return 'Tiada Maklumat';
+            }
             case Gender[Gender.MALE] : {
                 return 'Male';
             }

@@ -10,6 +10,9 @@ export class MaritalPipe implements PipeTransform {
         }
 
         switch (Marital[value.toString() as keyof typeof Marital]) {
+            case Marital[Marital.UNKNOWN] : {
+                return 'Tiada Maklumat';
+            }
             case Marital[Marital.SINGLE] : {
                 return 'Bujang';
             }

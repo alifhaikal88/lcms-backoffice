@@ -10,6 +10,9 @@ export class RacePipe implements PipeTransform {
         }
 
         switch (Race[value.toString() as keyof typeof Race]) {
+            case Race[Race.UNKNOWN] : {
+                return 'Tiada Maklumat';
+            }
             case Race[Race.MALAY] : {
                 return 'Melayu';
             }
