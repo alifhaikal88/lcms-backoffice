@@ -5,9 +5,9 @@ import {ReportService} from '@app/services/report.service';
 import {MessageService} from "primeng/api";
 import {of} from "rxjs";
 import {
-    downloadPdfReportAction,
-    downloadPdfReportErrorAction,
-    downloadPdfReportSuccessAction
+    downloadJasperReportAction,
+    downloadJasperReportErrorAction,
+    downloadJapserReportSuccessAction
 } from "@app/report/store/report.action";
 import {Store} from "@ngrx/store";
 
@@ -25,9 +25,9 @@ export class ReportEffects {
 
     downloadPdfReport = createEffect(() =>
         this.action$.pipe(
-            ofType(downloadPdfReportAction),
+            ofType(downloadJasperReportAction),
             switchMap(action =>
-                this.reportService.downloadReport(action.reportName, action.params).pipe(
+                this.reportService.downloadJasperReport(action.reportName, action.params).pipe(
                     tap(url => {
                         const pwa = window.open(url, '_blank');
                         // Checking immediately may not give accurate results for 'pwa.closed'
@@ -38,8 +38,8 @@ export class ReportEffects {
                             }
                         }, 500);
                     }),
-                    map(() => downloadPdfReportSuccessAction({ message: 'Report downloaded successfully.' })),
-                    catchError(err => of(downloadPdfReportErrorAction({ error: err })))
+                    map(() => downloadJapserReportSuccessAction({ message: 'Report downloaded successfully.', result: 'success', status: 'ok' })),
+                    catchError(err => of(downloadJasperReportErrorAction({  status: 'failed', message: 'unknwown' })))
                 )
             )
         )

@@ -25,6 +25,7 @@ import {DashboardModule} from "@app/dashboard/dashboard.module";
 import {TranslateHttpLoader} from "@ngx-translate/http-loader";
 import {TranslateLoader, TranslateModule} from "@ngx-translate/core";
 import {StorageModule} from "@app/storage/storage.module";
+import {ReportModule} from "@app/report/report.module";
 
 // AoT requires an exported function for factories
 export function HttpLoaderFactory(http: HttpClient) {
@@ -65,6 +66,7 @@ export function HttpLoaderFactory(http: HttpClient) {
         DashboardModule,
         TranslateModule,
         StorageModule,
+        ReportModule
     ],
     providers: [
         LoaderService,

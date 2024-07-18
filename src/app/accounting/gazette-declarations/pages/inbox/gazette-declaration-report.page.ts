@@ -11,7 +11,7 @@ import {IdentityService} from "@app/services/identity.service";
 import {AuthenticatedUser} from "@app/shared/models/authenticated-user.model";
 import {formatDate} from "@app/utils";
 import {ReportConstants} from "@app/report/report.constants";
-import {downloadPdfReportAction} from "@app/report/store/report.action";
+import {downloadJasperReportAction} from "@app/report/store/report.action";
 
 @Component({
     selector: 'gazette-declaration-report',
@@ -168,7 +168,7 @@ export class GazetteDeclarationReportPage {
     }
 
     private downloadPDFReport(reportName: string, params: any) {
-        this.store.dispatch(downloadPdfReportAction({
+        this.store.dispatch(downloadJasperReportAction({
             reportName: reportName,
             params: params
         }));

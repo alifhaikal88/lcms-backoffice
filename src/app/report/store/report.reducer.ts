@@ -1,13 +1,13 @@
-import {downloadPdfReportAction, downloadPdfReportSuccessAction} from "@app/report/store/report.action";
+import {downloadJasperReportAction, downloadJapserReportSuccessAction} from "@app/report/store/report.action";
 import {createReducer, on} from "@ngrx/store";
 import {initState} from "@app/report/store/report.state";
 
-const reducer = createReducer(
+export const reportReducer = createReducer(
     initState,
-    on(downloadPdfReportAction, (state, result) => {
+    on(downloadJasperReportAction, (state, result) => {
         return {...state, downloading: true};
     }),
-    on(downloadPdfReportSuccessAction, (state, result) => {
+    on(downloadJapserReportSuccessAction, (state, result) => {
         return {...state, downloading: false};
     }),
 );

@@ -17,7 +17,7 @@ export class ReportService {
     // REPORT
     // ===================================================================================================================
 
-    downloadReport(reportName: string, params: { [key: string]: any }): Observable<string> {
+    downloadJasperReport(reportName: string, params: { [key: string]: any }): Observable<string> {
         const params_ = this.buildParams(reportName, params);
         const jwtToken = this.authenticationService.getToken();
         return of(this.REPORT_SERVLET + '/report?report=' + params_ + `&access_token=${jwtToken}`);

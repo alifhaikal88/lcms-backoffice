@@ -52,6 +52,18 @@
                                         id="endDate"></p-calendar>
                                 </div>
                             </div>
+
+                            <div class="ui-g-12" *ngIf="param == 'P_EXPORT_JXLS'">
+                                <div class="ui-g-3">Format</div>
+                                <div class="ui-g-9">
+                                    <p-dropdown #dd
+                                                [options]="[{value: 'pdf', label: 'PDF'},{value: 'jxls', label: 'EXCEL'}]"
+                                                [placeholder]="'Sila pilih format'"
+                                                formControlName="P_EXPORT_FORMAT"
+                                                id="gradeClassCode">
+                                    </p-dropdown>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </ng-container>
