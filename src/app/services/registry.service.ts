@@ -423,7 +423,7 @@ export class RegistryService {
     // business
     reviseContributor(contributor: Contributor): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/revise`;
-        return this.http.put<ApplicationSuccess>(url, null);
+        return this.http.post<ApplicationSuccess>(url, null);
     }
 
     // =================================================================================================================
