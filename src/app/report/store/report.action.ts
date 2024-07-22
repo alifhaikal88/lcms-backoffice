@@ -15,6 +15,10 @@ export const DOWNLOAD_EXCEL_REPORT_SUCCESS = '[Report] Download Excel Report Suc
 export const DOWNLOAD_EXCEL_REPORT_ERROR = '[Report] Download Excel Report Error';
 
 
+export const downloadPdfReportAction = createAction(
+    DOWNLOAD_JASPER_REPORT,
+    props<{ reportName: string, params: { [key: string]: any } }>());
+
 export const downloadJasperReportAction = createAction(
     DOWNLOAD_JASPER_REPORT,
     props<{ reportName: string, params: { [key: string]: any } }>());
