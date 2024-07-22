@@ -26,10 +26,6 @@ import {
     reviseContributorServiceBatfSuccessAction,
 } from '@app/registry/contributor-services/store/contributor-service.action';
 import {Router} from "@angular/router";
-import {
-    findPagedContributorAuditsAction, findPagedContributorAuditsErrorAction,
-    findPagedContributorAuditsSuccessAction
-} from "@app/registry/contributors/store/contributor.action";
 
 @Injectable()
 export class ContributorServiceEffects {

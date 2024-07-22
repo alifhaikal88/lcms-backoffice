@@ -6,48 +6,51 @@
           [focusOnShow]="false"
           [header]="'Edit BATD'"
           [modal]="true"
-          [style]="{width: '720px',height: '620px'}"
+          [style]="{width: '720px',height: '520px'}"
           styleClass="p-fluid">
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">
-            <div class="field">
-                <label for="eosCode">EOS</label>
-                <lcms-eos-code-autocomplete
-                    id="eosCode"
-                    formControlName="eosCode">
-                </lcms-eos-code-autocomplete>
+            <div class="formgrid grid">
+                <div class="field col-6">
+                    <label for="eosCode">EOS</label>
+                    <lcms-eos-code-autocomplete
+                        id="eosCode"
+                        formControlName="eosCode">
+                    </lcms-eos-code-autocomplete>
+                </div>
+                <div class="field col-6">
+                    <label for="dischargeCode">Discharge Code</label>
+                    <lcms-discharge-code-autocomplete
+                        id="dischargeCode"
+                        formControlName="dischargeCode">
+                    </lcms-discharge-code-autocomplete>
+                </div>
+                <div class="field-checkbox col-4">
+                    <p-checkbox id="affinLoan" formControlName="affinLoan" [binary]="true"></p-checkbox>
+                    <label for="affinLoan">Affin Loan</label>
+                </div>
+                <div class="field col-8">
+                    <label for="affinLoanAmount">Affin Loan Amount</label>
+                    <input id="affinLoanAmount" type="number" pInputText formControlName="affinLoanAmount">
+                </div>
+                <div class="field-checkbox col-4">
+                    <p-checkbox id="governmentDebt" formControlName="governmentDebt" [binary]="true"></p-checkbox>
+                    <label for="governmentDebt">Government Debt</label>
+                </div>
+                <div class="field col-8">
+                    <label for="governmentDebtAmount">Government Debt Amount</label>
+                    <input id="governmentDebtAmount" type="number" pInputText formControlName="governmentDebtAmount">
+                </div>
+                <div class="field col-6">
+                    <label for="verifiedDays">Verified Days</label>
+                    <input id="verifiedDays" type="number" pInputText formControlName="verifiedDays">
+                </div>
+                <div class="field col-6">
+                    <label for="unverifiedDays">Unverified Days</label>
+                    <input id="unverifiedDays" type="number" pInputText formControlName="unverifiedDays">
+                </div>
             </div>
-            <div class="field">
-                <label for="dischargeCode">Discharge Code</label>
-                <lcms-discharge-code-autocomplete
-                    id="dischargeCode"
-                    formControlName="dischargeCode">
-                </lcms-discharge-code-autocomplete>
-            </div>
-            <div class="field-checkbox">
-                <p-checkbox id="affinLoan" formControlName="affinLoan"></p-checkbox>
-                <label for="affinLoan">Affin Loan</label>
-            </div>
-            <div class="field-checkbox">
-                <p-checkbox id="governmentDebt" formControlName="governmentDebt"></p-checkbox>
-                <label for="governmentDebt">Government Debt</label>
-            </div>
-            <div class="field">
-                <label for="affinLoanAmount">Affin Loan Amount</label>
-                <input id="affinLoanAmount" type="number" pInputText formControlName="affinLoanAmount">
-            </div>
-            <div class="field">
-                <label for="governmentDebtAmount">Government Debt Amount</label>
-                <input id="governmentDebtAmount" type="number" pInputText formControlName="governmentDebtAmount">
-            </div>
-            <div class="field">
-                <label for="verifiedDays">Verified Days</label>
-                <input id="verifiedDays" type="number" pInputText formControlName="verifiedDays">
-            </div>
-            <div class="field">
-                <label for="unverifiedDays">Unverified Days</label>
-                <input id="unverifiedDays" type="number" pInputText formControlName="unverifiedDays">
-            </div>        </form>
+        </form>
     </ng-template>
 
     <ng-template pTemplate="footer">
