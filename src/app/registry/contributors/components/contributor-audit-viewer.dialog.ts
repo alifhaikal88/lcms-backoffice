@@ -8,6 +8,7 @@ import {Observable} from "rxjs";
 import {Contributor} from "@app/shared/models/contributor.model";
 import {findPagedContributorAuditsAction} from "@app/registry/contributors/store/contributor.action";
 import {selectContributorAuditResult} from "@app/registry/contributors/store/contributor.selector";
+import {subDays} from "date-fns/subDays";
 
 @Component({
     selector: 'lcms-contributor-audit-viewer-dialog',
@@ -32,8 +33,8 @@ export class ContributorAuditViewerDialog implements OnInit, OnDestroy {
 
     show() {
         this.store.dispatch(findPagedContributorAuditsAction({
-            fromDate: new Date(),
-            toDate: new Date(),
+            fromDate: subDays(new Date(), 2),
+            toDate: subDays(new Date(), -2),
             contributor: this.contributor,
             page: 1,
         }))

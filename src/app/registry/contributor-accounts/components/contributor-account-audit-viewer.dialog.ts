@@ -12,6 +12,7 @@ import {
 import {
     selectContributorAccountAuditResult
 } from "@app/registry/contributor-accounts/store/contributor-account.selector";
+import {subDays} from "date-fns/subDays";
 
 @Component({
     selector: 'lcms-contributor-account-audit-viewer-dialog',
@@ -36,8 +37,8 @@ export class ContributorAccountAuditViewerDialog implements OnInit, OnDestroy {
 
     show() {
         this.store.dispatch(findPagedContributorAccountAuditsAction({
-            fromDate: new Date(),
-            toDate: new Date(),
+            fromDate: subDays(new Date(), 2),
+            toDate: subDays(new Date(), -2),
             account: this.account,
             page: 1,
         }))
