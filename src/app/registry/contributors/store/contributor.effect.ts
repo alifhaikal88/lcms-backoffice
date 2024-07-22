@@ -241,7 +241,7 @@ export class ContributorEffects {
             ),
             withLatestFrom(this.store.pipe(select(selectContributor))),
             concatMap(([action, contributor]: [TypedAction<any>, Contributor]) => [
-                findContributorByIdAction({id: contributor.id || 0}), // todo
+                findContributorByUuidAction({uuid: contributor.uuid || ''}), // todo
                 toastSuccessAction({
                     payload: {
                         life: 2000,
