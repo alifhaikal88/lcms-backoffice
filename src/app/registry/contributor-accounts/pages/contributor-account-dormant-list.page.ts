@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
-import {Observable} from 'rxjs';
+import {debounceTime, Observable} from 'rxjs';
 import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
 import {ContributorAccount, ContributorAccountResult} from '@app/shared/models/contributor-account.model';
@@ -35,6 +35,15 @@ export class ContributorAccountDormantListPage implements OnInit {
     }
 
     ngOnInit(): void {
+        this.search();
+
+        this.searchForm.valueChanges.pipe(
+            debounceTime(300) // debounce for 300 ms
+        ).subscribe(() => {
+            if (this.searchForm.valid) {
+                this.search();
+            }
+        });
     }
 
     search() {
