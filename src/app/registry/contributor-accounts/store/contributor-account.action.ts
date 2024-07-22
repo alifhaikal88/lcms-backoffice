@@ -11,6 +11,7 @@ import {
 import {ContributorAccountStatus} from "@app/shared/models/contributor-account-status.enum";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 import {ContributorAccountAuditResult} from "@app/shared/models/contributor-account-audit.model";
+import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Find Paged Contributor Accounts';
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Find Paged Contributor Accounts Success';
@@ -61,6 +62,12 @@ export const FIND_CONTRIBUTOR_ACCOUNT_MONTHLY_CLOSING_BALANCE_ERROR = '[Contribu
 export const FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE = '[ContributorAccount] Find Yearly Contributor Account Entries';
 export const FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE_SUCCESS = '[ContributorAccount] Find Yearly Contributor Account Entries Success';
 export const FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE_ERROR = '[ContributorAccount] Find Yearly Contributor Account Entries Error';
+
+
+// revise
+export const REVISE_CONTRIBUTOR_ACCOUNT = '[ContributorAccount] Revise Contributor Account ';
+export const REVISE_CONTRIBUTOR_ACCOUNT_SUCCESS = '[ContributorAccount] Revise Contributor Account Success';
+export const REVISE_CONTRIBUTOR_ACCOUNT_ERROR = '[ContributorAccount] Revise Contributor Account  Error';
 
 
 export const findPagedContributorAccountsAction = createAction(
@@ -204,5 +211,20 @@ export const findContributorAccountYearlyClosingBalancesSuccessAction = createAc
 
 export const findContributorAccountYearlyClosingBalancesErrorAction = createAction(
     FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE_ERROR,
+    props<ApplicationError>());
+
+
+
+// dummy revise
+export const reviseContributorAccountAction = createAction(
+    REVISE_CONTRIBUTOR_ACCOUNT,
+    props<ContributorAccount>());
+
+export const reviseContributorAccountSuccessAction = createAction(
+    REVISE_CONTRIBUTOR_ACCOUNT_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const reviseContributorAccountErrorAction = createAction(
+    REVISE_CONTRIBUTOR_ACCOUNT_ERROR,
     props<ApplicationError>());
 

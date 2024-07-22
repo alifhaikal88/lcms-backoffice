@@ -537,6 +537,12 @@ export class RegistryService {
         return this.http.get<ContributorAccountYearlyClosingBalance[]>(url);
     }
 
+    // business
+    reviseContributorAccount(account: ContributorAccount): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/revise`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
 
     // =================================================================================================================
     // CONTRIBUTOR REVISION
