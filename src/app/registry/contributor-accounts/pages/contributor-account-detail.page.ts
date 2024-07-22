@@ -11,7 +11,7 @@ import {ContributorAccountEntry} from "@app/shared/models/contributor-account-en
 import {
     findContributorAccountByUuidAction,
     findCurrentContributorAccountEntriesAction,
-    findWithdrawalsAction
+    findWithdrawalsAction, reviseContributorAccountAction
 } from "@app/registry/contributor-accounts/store/contributor-account.action";
 import {
     selectContributionAccountMonthlyClosingBalances,
@@ -109,6 +109,11 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
                 id: 'viewAudit',
                 label: 'View Audits',
                 command: (e) => this.showAuditDialog()
+            },
+            {
+                id: 'revise',
+                label: 'Fake Revise',
+                command: (e) => this.revise()
             }
         ];
     }
@@ -130,6 +135,10 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
 
     hideAuditDialog() {
         this.displayAuditDialog = false;
+    }
+
+    revise() {
+        this.store.dispatch(reviseContributorAccountAction(this.contributorAccount));
     }
 
     back() {

@@ -39,7 +39,7 @@ import {
     lookupContributorsAction,
     lookupContributorsErrorAction,
     lookupContributorsSuccessAction,
-    navigateToContributorAction,
+    navigateToContributorAction, reviseContributorAction, reviseContributorErrorAction, reviseContributorSuccessAction,
     updateContributorAction,
     updateContributorBeneficiaryAction,
     updateContributorBeneficiaryErrorAction,
@@ -225,6 +225,30 @@ export class ContributorEffects {
             withLatestFrom(this.store.pipe(select(selectContributor))),
             concatMap(([action, contributor]: [TypedAction<any>, Contributor]) => [
                 findContributorByUuidAction({uuid: contributor.uuid})
+            ])
+        ));
+
+
+    // dummy revise
+    reviseContributor$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(reviseContributorAction),
+            switchMap(Contributor => this.registryService.reviseContributor(Contributor)
+                .pipe(
+                    map(success => reviseContributorSuccessAction(success)),
+                    catchError(error => of(reviseContributorErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributor))),
+            concatMap(([action, contributor]: [TypedAction<any>, Contributor]) => [
+                findContributorByIdAction({id: contributor.id || 0}), // todo
+                toastSuccessAction({
+                    payload: {
+                        life: 2000,
+                        severity: 'success',
+                        summary: 'Contributor has been revised',
+                    }
+                })
             ])
         ));
 

@@ -420,6 +420,12 @@ export class RegistryService {
         return this.http.delete<ApplicationSuccess>(url);
     }
 
+    // business
+    reviseContributor(contributor: Contributor): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/revise`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
     // =================================================================================================================
     // CONTRIBUTOR SERVICE
     // =================================================================================================================
@@ -529,6 +535,12 @@ export class RegistryService {
     findContributorAccountYearlyClosingBalancesAction(account: ContributorAccount): Observable<ContributorAccountYearlyClosingBalance[]> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/contributor-account-yearly-closing-balances`);
         return this.http.get<ContributorAccountYearlyClosingBalance[]>(url);
+    }
+
+    // business
+    reviseContributorAccount(account: ContributorAccount): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/revise`;
+        return this.http.post<ApplicationSuccess>(url, null);
     }
 
 

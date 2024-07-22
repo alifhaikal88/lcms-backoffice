@@ -61,6 +61,10 @@ export const DELETE_CONTRIBUTOR_BENEFICIARY_ERROR = '[Contributor] Delete Contri
 
 
 // business
+export const REVISE_CONTRIBUTOR = '[Contributor] Revise Contributor';
+export const REVISE_CONTRIBUTOR_SUCCESS = '[Contributor] Revise Contributor Success';
+export const REVISE_CONTRIBUTOR_ERROR = '[Contributor] Revise Contributor Error';
+
 
 // navigate
 export const NAVIGATE_TO_CONTRIBUTOR = '[Contributor] Navigate to Contributor';
@@ -230,6 +234,20 @@ export const deleteContributorBeneficiarySuccessAction = createAction(
 
 export const deleteContributorBeneficiaryErrorAction = createAction(
     DELETE_CONTRIBUTOR_BENEFICIARY_ERROR,
+    props<ApplicationError>());
+
+
+// dummy revise
+export const reviseContributorAction = createAction(
+    REVISE_CONTRIBUTOR,
+    props<Contributor>());
+
+export const reviseContributorSuccessAction = createAction(
+    REVISE_CONTRIBUTOR_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const reviseContributorErrorAction = createAction(
+    REVISE_CONTRIBUTOR_ERROR,
     props<ApplicationError>());
 
 

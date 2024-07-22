@@ -17,7 +17,7 @@ import {
     findContributorAccountsAction,
     findContributorBeneficiariesAction,
     findContributorByUuidAction,
-    findContributorServicesAction,
+    findContributorServicesAction, reviseContributorAction,
     updateContributorAction
 } from '@app/registry/contributors/store/contributor.action';
 import {FormBuilder, FormGroup} from '@angular/forms';
@@ -25,7 +25,7 @@ import {filter} from 'rxjs/operators';
 import {ContextMenu} from 'primeng/contextmenu';
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {Contribution} from "@app/shared/models/contribution.model";
-import {ContributorAudit} from "@app/shared/models/contributor-audit.model";
+import {ContributorAudit, ContributorAuditResult} from "@app/shared/models/contributor-audit.model";
 import {ContributorBeneficiary} from "@app/shared/models/contributor-beneficiary.model";
 import {ContributorService} from "@app/shared/models/contributor-service.model";
 
@@ -109,6 +109,11 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
                 id: 'viewAudit',
                 label: 'View Audits',
                 command: (e) => this.showAuditDialog()
+            },
+            {
+                id: 'revise',
+                label: 'Fake Revise',
+                command: (e) => this.revise()
             }
         ];
     }
@@ -138,6 +143,10 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
 
     hideAuditDialog() {
         this.displayAuditDialog = false;
+    }
+
+    revise(){
+        this.store.dispatch(reviseContributorAction(this.contributor));
     }
 
     back() {

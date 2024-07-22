@@ -1,7 +1,7 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {catchError, map, switchMap} from 'rxjs/operators';
-import {Store} from '@ngrx/store';
+import {catchError, concatMap, map, switchMap, withLatestFrom} from 'rxjs/operators';
+import {select, Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {RegistryService} from '@app/services/registry.service';
 import {
@@ -17,7 +17,8 @@ import {
     findCurrentContributorAccountEntriesAction,
     findCurrentContributorAccountEntriesErrorAction,
     findCurrentContributorAccountEntriesSuccessAction,
-    findPagedContributorAccountAuditsAction, findPagedContributorAccountAuditsErrorAction,
+    findPagedContributorAccountAuditsAction,
+    findPagedContributorAccountAuditsErrorAction,
     findPagedContributorAccountAuditsSuccessAction,
     findPagedContributorAccountsAction,
     findPagedContributorAccountsErrorAction,
@@ -37,12 +38,26 @@ import {
     lookupContributorAccountsAction,
     lookupContributorAccountsErrorAction,
     lookupContributorAccountsSuccessAction,
+    reviseContributorAccountAction,
+    reviseContributorAccountErrorAction,
+    reviseContributorAccountSuccessAction,
 } from '@app/registry/contributor-accounts/store/contributor-account.action';
 import {Router} from "@angular/router";
 import {
     findPagedContributorServiceAuditsAction, findPagedContributorServiceAuditsErrorAction,
     findPagedContributorServiceAuditsSuccessAction
 } from "@app/registry/contributor-services/store/contributor-service.action";
+import {
+    findContributorByIdAction,
+    reviseContributorAction, reviseContributorErrorAction,
+    reviseContributorSuccessAction
+} from "@app/registry/contributors/store/contributor.action";
+import {selectContributor} from "@app/registry/contributors/store/contributor.selector";
+import {TypedAction} from "@ngrx/store/src/models";
+import {Contributor} from "@app/shared/models/contributor.model";
+import {toastSuccessAction} from "@app/shared/store/toast.action";
+import {selectContributorAccount} from "@app/registry/contributor-accounts/store/contributor-account.selector";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 
 @Injectable()
 export class ContributorAccountEffects {
@@ -187,4 +202,26 @@ export class ContributorAccountEffects {
         ));
 
 
+    // dummy revise
+    reviseContributorAccount$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(reviseContributorAccountAction),
+            switchMap(ContributorAccount => this.registryService.reviseContributorAccount(ContributorAccount)
+                .pipe(
+                    map(success => reviseContributorAccountSuccessAction(success)),
+                    catchError(error => of(reviseContributorAccountErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributorAccount))),
+            concatMap(([action, contributorAccount]: [TypedAction<any>, ContributorAccount]) => [
+                findContributorAccountByUuidAction({uuid: contributorAccount.uuid || ''}),
+                toastSuccessAction({
+                    payload: {
+                        life: 2000,
+                        severity: 'success',
+                        summary: 'ContributorAccount has been revised',
+                    }
+                })
+            ])
+        ));
 }
