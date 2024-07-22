@@ -389,6 +389,7 @@ export class RegistryService {
         let url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-audits?`;
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        url += '&page=' + page;
         return this.http.get<ContributorAuditResult>(url);
     }
 
@@ -455,6 +456,7 @@ export class RegistryService {
         let url = `${this.ENDPOINT_API}/contributor-services/${service.uuid}/contributor-service-audits?`;
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        url += '&page=' + page;
         return this.http.get<ContributorServiceAuditResult>(url);
     }
 
@@ -523,6 +525,7 @@ export class RegistryService {
         let url = `${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/contributor-account-audits?`;
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        url += '&page=' + page;
         return this.http.get<ContributorAccountAuditResult>(url);
     }
 
