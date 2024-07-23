@@ -55,7 +55,8 @@ export class PartnerLookup implements ControlValueAccessor, OnInit, OnChanges, O
         this.store.dispatch(lookupPartnersAction({
             filter: this.filterCtl.value,
         }));
-        this.focusOnInput();
+        this.store.dispatch(lookupPartnersAction({ filter: '' }));
+        this.filterCtl.reset('');
     }
 
     writeValue(partner: Partner): void {
@@ -92,6 +93,8 @@ export class PartnerLookup implements ControlValueAccessor, OnInit, OnChanges, O
 
     showDialog = () => {
         this.visible = true;
+        this.store.dispatch(lookupPartnersAction({ filter: this.filterCtl.value || '' }));
+        setTimeout(() => this.focusOnInput(), 500);
     }
 
     hideDialog = () => {
