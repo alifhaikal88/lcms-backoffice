@@ -1,7 +1,15 @@
 <div class="mb-5">
     <p-toolbar>
-        <div class="dashboard-view-header">My Task</div>
+        <h5>My Task</h5>
         <ng-template pTemplate="right">
+            <div class="mr-3">
+                         <span class="block p-input-icon-left">
+                             <i class="pi pi-search mr-3"></i>
+                             <input pInputText type="text"
+                                    placeholder="Search..."
+                                    formControlName="filter"/>
+                         </span>
+            </div>
             <button pButton pRipple label="Start New" class="w-full" routerLink="/deposit/contribution-channel-processors/workflow/new"></button>
         </ng-template>
     </p-toolbar>
@@ -16,11 +24,11 @@
     [value]="(contributionChannelProcessorAssignedTaskResult$ | async)?.data || []">
     <ng-template let-columns pTemplate="header">
         <tr>
-            <th class="col-1 text-left">Ref No</th>
-            <th class="col-2 text-center">Period</th>
-            <th class="col-4 text-left">Channel</th>
-            <th class="col-2 text-center">Status</th>
-            <th class="col-2 text-center">Action</th>
+            <th class="col-1-5 text-left text-black-alpha-90">Ref No</th>
+            <th class="col-1-5 text-center text-black-alpha-90">Period</th>
+            <th class="text-left text-black-alpha-90">Channel</th>
+            <th class="col-1-5 text-center text-black-alpha-90">Status</th>
+            <th class="col-1-5 text-center text-black-alpha-90">Action</th>
         </tr>
     </ng-template>
     <ng-template let-rowData pTemplate="body">
@@ -55,7 +63,7 @@
         </div>
     </ng-template>
     <ng-template pTemplate="summary">
-        <div class="p-d-flex p-ai-center p-jc-between">
+        <div class="flex align-content-center justify-content-center">
             In total there are
             {{ (contributionChannelProcessorAssignedTaskResult$|async)?.totalSize || 0 }} assigned tasks
         </div>
