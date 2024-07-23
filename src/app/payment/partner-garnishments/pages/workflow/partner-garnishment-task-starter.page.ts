@@ -5,6 +5,7 @@ import {AppState} from '@app/core/core.state';
 import {startPartnerGarnishmentTaskAction} from '@app/payment/partner-garnishments/store/partner-garnishment.action';
 import {PartnerGarnishmentTaskStarter} from "@app/shared/models/partner-garnishment-task-starter.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {DATE_FORMAT} from "@app/app.constants";
 
 @Component({
     selector: 'lcms-partner-garnishment-task-starter-page',
@@ -33,4 +34,6 @@ export class PartnerGarnishmentTaskStarterPage implements OnInit {
         };
         this.store.dispatch(startPartnerGarnishmentTaskAction(value));
     }
+
+    protected readonly DATE_FORMAT = DATE_FORMAT;
 }

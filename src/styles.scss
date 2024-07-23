@@ -685,6 +685,12 @@ p-toolbar h5 {
     color: $lcms-light-blue-100;
 }
 
+.l-button-reset {
+    @extend .l-button-base;
+    background-color: $lcms-light-blue-700;
+    color: $lcms-light-blue-100;
+}
+
 .l-button-reject {
     @extend .l-button-base;
     background-color: $lcms-red-700;
