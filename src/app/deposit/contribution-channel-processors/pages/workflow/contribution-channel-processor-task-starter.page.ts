@@ -9,6 +9,7 @@ import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {
     startContributionChannelProcessorTaskAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
+import {DATE_FORMAT} from "@app/app.constants";
 
 @Component({
     selector: 'lcms-contribution-channel-processor-task-starter-page',
@@ -41,4 +42,6 @@ export class ContributionChannelProcessorTaskStarterPage implements OnInit {
         this.store.dispatch(startContributionChannelProcessorTaskAction(value));
 
     }
+
+    protected readonly DATE_FORMAT = DATE_FORMAT;
 }
