@@ -31,7 +31,17 @@ export class EosCodeAutocomplete implements OnInit, OnDestroy {
         public store: Store<any>) {
     }
 
+    // ngOnInit() {
+    //     this.store.pipe(
+    //         untilDestroyed(this),
+    //         select(selectEosCodeChoices))
+    //         .subscribe((choices: EosCode[]) => {
+    //             this.options = choices;
+    //         });
+    // }
+
     ngOnInit() {
+        this.store.dispatch(lookupEosCodesAction({filter: ''})); // Fetch all data initially
         this.store.pipe(
             untilDestroyed(this),
             select(selectEosCodeChoices))
@@ -40,9 +50,14 @@ export class EosCodeAutocomplete implements OnInit, OnDestroy {
             });
     }
 
-    search(evt: AutoCompleteCompleteEvent) {
-        this.store.dispatch(lookupEosCodesAction({filter: evt.query}));
+    // search(evt: AutoCompleteCompleteEvent) {
+    //     this.store.dispatch(lookupEosCodesAction({filter: evt.query}));
+    // }
+
+    search(event: any) {
+        this.store.dispatch(lookupEosCodesAction({filter: event.query}));
     }
+
 
     registerOnChange(fn: any): void {
         this.onChange = fn;
