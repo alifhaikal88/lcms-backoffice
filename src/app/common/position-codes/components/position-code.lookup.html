@@ -1,59 +1,40 @@
-<span class="md-inputfield">
-    <div class="ui-inputgroup">
-        <input #fld
-               (click)="showDialog()"
-               (keyup.enter)="showDialog()"
-               [formControl]="control"
-               [readOnly]="true"
-               [style.cursor]="'pointer'"
-               pInputText
-               placeholder="Cari"
-               type="text">
-        <span (click)="showDialog()"
-              [style.cursor]="'pointer'"
-              class="ui-inputgroup-addon"><i class="pi pi-search"></i>
-        </span>
-    </div>
-</span>
-
+<input #fld
+       (click)="showDialog()"
+       (keyup.enter)="showDialog()"
+       [formControl]="control"
+       [readOnly]="true"
+       [style.cursor]="'pointer'"
+       pInputText
+       placeholder="Cari"
+       type="text">
 <p-dialog #dlg
           (onHide)="hideDialog()"
           (onShow)="onShowDialog()"
           [(visible)]="visible"
           [contentStyle]="{'max-height':'600px'}"
-          [header]="'State Code Search'">
-    <div class="ui-g-12 lcms-form">
-        <div class="ui-g-1">
-            <label for="searchTerm">Search</label>
+          [header]="'Position Code'">
+    <p-toolbar styleClass="my-4">
+        <ng-template pTemplate="left">
+            <h5 class="m-0">Position Code</h5>
+        </ng-template>
+    </p-toolbar>
+    <div class="formgrid grid mt-6 align-items-center">
+        <div class="field col-6">
+            <label class="text-base" for="searchTerm">Kindly search for the item.</label>
         </div>
-        <div class="ui-g-5">
-            <input #filterRef
-                   (keyup.enter)="search()"
-                   (keyup.escape)="reset()"
-                   [formControl]="filterCtl"
-                   id="searchTerm"
-                   name="searchTerm"
-                   pInputText
-                   type="text">
-        </div>
-    </div>
-    <div class="ui-g-12 ui-g ui-button-toolbar-mr">
-        <div class="ui-button-toolbar-mr mr1">
-            <p-button (click)="search()"
-                      icon="pi pi-search"
-                      label="Search"
-                      type="button">
-            </p-button>
-        </div>
-        <div class="ui-button-toolbar-mr">
-            <p-button (click)="reset()"
-                      icon="pi pi-refresh"
-                      label="Reset"
-                      type="button"></p-button>
+        <div class="field col-6">
+            <input
+                (keyup.enter)="search()"
+                (keyup.escape)="reset()"
+                [formControl]="filterCtl"
+                id="searchTerm"
+                name="searchTerm"
+                pInputText
+                type="text">
         </div>
     </div>
-    <div class="ui-g-12">
-        <p-table #tbl
+    <div class="p-card p-3">
+        <p-table
                  (onLazyLoad)="loadData($event)"
                  [lazy]="true"
                  [paginator]="true"
@@ -61,29 +42,53 @@
                  [selectionMode]="'single'"
                  [totalRecords]="(positionCodes$ | async)?.length || 0"
                  [value]="(positionCodes$ | async) || []">
+
             <ng-template let-columns pTemplate="header">
                 <tr>
-                    <!-- todo -->
+                    <th class="col-2 text-left text-black-alpha-90">Code</th>
+                    <th class="text-left text-black-alpha-90">Description</th>
+                    <th class="col-1 text-center text-black-alpha-90">Action</th>
                 </tr>
             </ng-template>
+
             <ng-template let-rowData pTemplate="body">
                 <tr [pSelectableRow]="rowData">
-                    <td>
-                        {{rowData?.code}}
+                    <td class="text-left">
+                        {{ rowData?.code }}
                     </td>
-                    <td>
-                        {{rowData?.description}}
+                    <td class="text-left">
+                        {{ rowData?.description }}
                     </td>
-                    <td>
-                        <button (click)="doSelect(rowData)" class="ui-button-secondary"
-                                icon="pi pi-check"
-                                pButton></button>
+                    <td class="text-center">
+                        <p-button pRipple
+                                  class="ml-1 lcms-list-menu-icon"
+                                  [pTooltip]="'View'"
+                                  [icon]="'pi pi-check'"
+                                  (click)="doSelect(rowData)" >
+                        </p-button>
                     </td>
                 </tr>
-            </ng-template>
-            <ng-template let-columns pTemplate="emptymessage">
-                No record
             </ng-template>
         </p-table>
     </div>
+    <ng-template pTemplate="footer">
+        <button (click)="hideDialog()"
+                class="l-button-reject"
+                icon="pi pi-times"
+                label="Cancel"
+                pButton
+                pRipple></button>
+        <button (click)="reset()"
+                class="l-button-reset"
+                icon="pi pi-refresh"
+                label="Reset"
+                pButton
+                pRipple></button>
+        <button (click)="search()"
+                class="l-button-workflow"
+                icon="pi pi-search"
+                label="Search"
+                pButton
+                pRipple></button>
+    </ng-template>
 </p-dialog>
