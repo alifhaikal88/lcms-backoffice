@@ -662,51 +662,44 @@ p-toolbar h5 {
 }
 
 
-.l-button-base {
-    width: 9rem !important;
-    font-family: 'Inter', sans-serif !important;
-    font-size: 0.9rem !important;
-    font-weight: 900 !important;
-    text-transform: uppercase !important;
-    padding: 0.75rem !important;
-    letter-spacing: 0.7px !important;
-    align-items: center;
-}
+//.l-button-base {
+//    width: 9rem !important;
+//    font-family: 'Inter', sans-serif !important;
+//    font-size: 0.9rem !important;
+//    font-weight: 900 !important;
+//    text-transform: uppercase !important;
+//    padding: 0.75rem !important;
+//    letter-spacing: 0.7px !important;
+//    align-items: center;
+//}
 
-.l-button-back {
-    @extend .l-button-base;
-    background-color: black;
-    color: white;
-}
-
-.l-button-workflow {
-    @extend .l-button-base;
-    background-color: $lcms-dark-blue-700;
-    color: $lcms-light-blue-100;
-}
-
-.l-button-reset {
-    @extend .l-button-base;
-    background-color: $lcms-light-blue-700;
-    color: $lcms-light-blue-100;
-}
-
-.l-button-reject {
-    @extend .l-button-base;
-    background-color: $lcms-red-700;
-    color: white;
-}
+//.l-button-back {
+//    @extend .l-button-base;
+//    background-color: black;
+//    color: white;
+//}
+//
+//.l-button-workflow {
+//    @extend .l-button;
+//    background-color: $lcms-dark-blue-700;
+//    color: $lcms-light-blue-100;
+//}
+//
+//.l-button-reset {
+//    @extend .l-button-base;
+//    background-color: $lcms-light-blue-700;
+//    color: $lcms-light-blue-100;
+//}
+//
+//.l-button-reject {
+//    @extend .l-button-base;
+//    background-color: $lcms-red-700;
+//    color: white;
+//}
 
 .l-button {
-    width: 9rem !important;
-    font-size: 0.8rem !important;
-    font-weight: 900 !important;
-    text-transform: uppercase !important;
     padding: 0.75rem !important;
-    letter-spacing: 0.7px !important;
-    align-items: center;
     background-color: black;
-    color: white;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
