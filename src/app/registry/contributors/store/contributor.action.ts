@@ -8,6 +8,7 @@ import {Contribution} from "@app/shared/models/contribution.model";
 import {ContributorAudit, ContributorAuditResult} from "@app/shared/models/contributor-audit.model";
 import {ContributorService} from "@app/shared/models/contributor-service.model";
 import {ContributorStatus} from "@app/shared/models/contributor-status.enum";
+import {MilitaryService} from "@app/shared/models/military-service.enum";
 
 export const FIND_PAGED_CONTRIBUTORS = '[Contributor] Find Paged Contributors';
 export const FIND_PAGED_CONTRIBUTORS_SUCCESS = '[Contributor] Find Paged Contributors Success';
@@ -72,7 +73,7 @@ export const NAVIGATE_TO_CONTRIBUTORS = '[Contributor] Navigate to Contributor';
 
 export const findPagedContributorsAction = createAction(
     FIND_PAGED_CONTRIBUTORS,
-    props<{ filter: string, contributorStatus: ContributorStatus, page: number }>());
+    props<{ filter: string, contributorStatus: ContributorStatus, militaryService: MilitaryService, page: number }>());
 
 export const findPagedContributorsSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTORS_SUCCESS,

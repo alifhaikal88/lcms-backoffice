@@ -183,6 +183,7 @@ import {
 import {
     ContributorAccountAuditViewerDialog
 } from "@app/registry/contributor-accounts/components/contributor-account-audit-viewer.dialog";
+import {ContributorServiceSelect} from "@app/registry/contributors/components/contributor-service.select";
 
 @NgModule({
     imports: [
@@ -241,6 +242,7 @@ import {
         ContributorAuditViewerDialog,
         ContributorTooltip,
         ContributorStatusSelect,
+        ContributorServiceSelect,
         ContributorLookup,
         ContributorListPage,
         ContributorDetailPage,

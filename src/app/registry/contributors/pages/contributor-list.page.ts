@@ -10,6 +10,7 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {ConfirmationService} from 'primeng/api';
 import {selectContributorResult} from '@app/registry/contributors/store/contributor.selector';
 import {ContributorStatus} from "@app/shared/models/contributor-status.enum";
+import {MilitaryService} from "@app/shared/models/military-service.enum";
 
 @UntilDestroy()
 @Component({
@@ -30,15 +31,18 @@ export class ContributorListPage implements OnInit {
         this.searchForm = this.fb.group({
             filter: [null],
             contributorStatus: [ContributorStatus.ACTIVE, Validators.required],
+            militaryService: [MilitaryService.TDM, Validators.required],
         });
     }
 
     ngOnInit(): void {
         this.search();
+        console.log(this.searchForm.value);  // Initial log to see what the form starts with
 
         this.searchForm.valueChanges.pipe(
             debounceTime(300) // debounce for 300 ms
         ).subscribe(() => {
+            console.log(this.searchForm.value);  // Logs form values on every change after debouncing
             if (this.searchForm.valid) {
                 this.search();
             }
@@ -53,22 +57,27 @@ export class ContributorListPage implements OnInit {
         this.store.dispatch(findPagedContributorsAction({
             filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             contributorStatus: this.searchForm.controls['contributorStatus'].value,
+            militaryService: this.searchForm.controls['militaryService'].value,
             page: currentPage
         }));
     }
 
     search() {
+        console.log(this.searchForm.value);  // Logs current form values when search is triggered
         this.store.dispatch(findPagedContributorsAction({
             filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             contributorStatus: this.searchForm.controls['contributorStatus'].value,
+            militaryService: this.searchForm.controls['militaryService'].value,
             page: 1
         }));
     }
 
     reset() {
+        console.log(this.searchForm.value);  // Log before dispatching reset action
         this.store.dispatch(findPagedContributorsAction({
-            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
+            filter: '',
             contributorStatus: this.searchForm.controls['contributorStatus'].value,
+            militaryService: this.searchForm.controls['militaryService'].value,
             page: 1
         }));
     }

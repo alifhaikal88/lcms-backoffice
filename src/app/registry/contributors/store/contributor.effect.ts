@@ -64,7 +64,7 @@ export class ContributorEffects {
     findPagedContributors$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedContributorsAction),
-            switchMap(action => this.registryService.findPagedContributors(action.filter, action.contributorStatus, action.page)
+            switchMap(action => this.registryService.findPagedContributors(action.filter, action.militaryService, action.contributorStatus, action.page)
                 .pipe(
                     map((result) => findPagedContributorsSuccessAction(result)),
                     catchError(error => of(findPagedContributorsErrorAction(error)))

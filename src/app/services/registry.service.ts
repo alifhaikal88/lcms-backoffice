@@ -54,6 +54,7 @@ import {ContributorServiceBatdReviser} from "@app/shared/models/contributor-serv
 import {ContributorServiceBatfReviser} from "@app/shared/models/contributor-service-batf-reviser.model";
 import {ContributorServiceAuditResult} from "@app/shared/models/contributor-service-audit.model";
 import {ContributorAccountAuditResult} from "@app/shared/models/contributor-account-audit.model";
+import {MilitaryService} from "@app/shared/models/military-service.enum";
 
 @Injectable()
 export class RegistryService {
@@ -342,10 +343,16 @@ export class RegistryService {
     // CONTRIBUTOR
     // ============================================================================================
 
-    findPagedContributors(filter: string, contributorStatus: ContributorStatus, page: number): Observable<ContributorResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contributors?filter=${filter}&contributorStatus=${contributorStatus}&page=${page}`);
+    findPagedContributors(filter: string, militaryService: MilitaryService, contributorStatus: ContributorStatus, page: number): Observable<ContributorResult> {
+        // Corrected URL:
+        const url = encodeURI(`${this.ENDPOINT_API}/contributors?filter=${filter}&militaryService=${militaryService}&contributorStatus=${contributorStatus}&page=${page}`);
         return this.http.get<ContributorResult>(url);
     }
+
+    // findPagedContributors(filter: string, contributorStatus: ContributorStatus, page: number): Observable<ContributorResult> {
+    //     const url = encodeURI(`${this.ENDPOINT_API}/contributors?filter=${filter}&contributorStatus=${contributorStatus}&page=${page}`);
+    //     return this.http.get<ContributorResult>(url);
+    // }
 
     lookupContributors(filter: string): Observable<Contributor[]> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributors/lookup?filter=${filter}`);
