@@ -830,3 +830,34 @@ h5 {
     margin: 0;
     padding: 0;
 }
+
+
+
+
+/* Base styling for the tab view */
+.p-tabview .p-tabview-nav {
+    padding-bottom: 2rem;
+    border: none;
+}
+
+/* Styling for individual tabs */
+.p-tabview .p-tabview-nav li .p-tabview-nav-link {
+    border: none;
+    border-radius: 10rem;
+    margin-right: 2rem;
+    color: $neutral-6;
+    padding: 0;
+}
+
+.p-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link{
+    //background-color: black;
+    font-weight: bold;
+    border: none;
+    color: black;
+}
+
+.p-tabview .p-tabview-panels {
+    padding: 0;
+    border: 0 none;
+}
+

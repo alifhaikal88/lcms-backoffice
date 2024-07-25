@@ -58,10 +58,10 @@
                             {{ rowData?.startDate }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.commissionedDate }}
+                            {{ rowData?.commissionedDate ? (rowData?.commissionedDate | date:'yyyy-MM-dd') : 'N/A' }}
                         </td>
                         <td class="text-center">
-                            {{ rowData?.endDate }}
+                            {{ rowData?.endDate ? (rowData?.endDate | date:'yyyy-MM-dd') : 'N/A' }}
                         </td>
                         <td class="text-center">
                             <span [class]="'contributor-service-badge status-' + rowData?.serviceStatus.toLowerCase()">
