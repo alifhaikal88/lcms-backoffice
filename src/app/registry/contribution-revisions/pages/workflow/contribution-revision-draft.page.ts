@@ -26,7 +26,6 @@ export class ContributionRevisionDraftPage extends ContributionRevisionPage impl
             if (this.contributionRevision && this.contributionRevision.referenceNo) {
                 this.initializeActionMenu();
                 this.initializePrintMenu();
-
             }
         });
     }

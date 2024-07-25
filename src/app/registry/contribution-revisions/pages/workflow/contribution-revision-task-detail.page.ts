@@ -4,13 +4,9 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
-import {
-    selectContributionRevisionTask
-} from '@app/registry/contribution-revisions/store/contribution-revision.selector';
-import {ContributionRevisionTaskSummary} from '@app/shared/models/contribution-revision.model';
-import {
-    findContributionRevisionTaskByTaskIdAction
-} from '@app/registry/contribution-revisions/store/contribution-revision.action';
+import {ContributionRevisionTaskSummary} from "@app/shared/models/contribution-revision.model";
+import {selectContributionRevisionTask} from "@app/registry/contribution-revisions/store/contribution-revision.selector";
+import {findContributionRevisionTaskByTaskIdAction} from "@app/registry/contribution-revisions/store/contribution-revision.action";
 
 @Component({
     selector: 'lcms-contribution-revision-task-detail-page',
@@ -33,7 +29,6 @@ export class ContributionRevisionTaskDetailPage implements OnInit {
         this.route.params.subscribe((params) => {
             const taskId = params['taskId'];
             console.log(`taskId ${taskId}`);
-
             this.store.dispatch(findContributionRevisionTaskByTaskIdAction({taskId: taskId}));
         });
     }

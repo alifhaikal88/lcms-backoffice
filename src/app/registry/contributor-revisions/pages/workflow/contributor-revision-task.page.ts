@@ -9,16 +9,14 @@ import {
     ViewContainerRef
 } from '@angular/core';
 import {FlowState} from '@app/shared/models/flow-state.enum';
-import {
-    ContributorRevisionDraftPage
-} from '@app/registry/contributor-revisions/pages/workflow/contributor-revision-draft.page';
 import {Store} from '@ngrx/store';
 import {ContributorRevisionTaskSummary} from '@app/shared/models/contributor-revision.model';
-import {ContributorRevisionState} from '@app/registry/contributor-revisions/store/contributor-revision.state';
+import {ContributorRevisionState} from "@app/registry/contributor-revisions/store/contributor-revision.state";
+import {ContributorRevisionDraftPage} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-draft.page";
 import {
     loadContributorRevisionAction,
     resetContributorRevisionAction
-} from '@app/registry/contributor-revisions/store/contributor-revision.action';
+} from "@app/registry/contributor-revisions/store/contributor-revision.action";
 
 @Component({
     selector: 'lcms-contributor-revision-task-page',
@@ -42,27 +40,46 @@ export class ContributorRevisionTaskPage implements OnDestroy, OnChanges {
                 if (this.componentRef) {
                     this.componentRef.destroy();
                 }
-                // if (flowState === FlowState.QUERIED) {
-                //     flowState = this.ContributorRevisionTask.document.queryFlowState;
-                // }
-
-                if (this.contributorRevisionTask?.flowState === FlowState.DRAFTED) {
-                    this.componentRef = this.viewContainerRef.createComponent(ContributorRevisionDraftPage);
-                }
-                // this.componentRef.changeDetectorRef.detectChanges();
-                // this.componentRef.instance.ContributorRevisionTask = this.ContributorRevisionTask;
-                // this.store.dispatch(loadContributorRevisionAction(this.ContributorRevisionTask.document));
             }
         } else {
-            if (this.contributorRevisionTask?.flowState === FlowState.DRAFTED) {
-                this.componentRef = this.viewContainerRef.createComponent(ContributorRevisionDraftPage);
+            console.log(this.contributorRevisionTask?.flowState)
+            switch (this.contributorRevisionTask?.flowState) {
+                case FlowState.NEW:
+                    break;
+                case FlowState.DRAFTED:
+                    this.componentRef = this.viewContainerRef.createComponent(ContributorRevisionDraftPage);
+                    break;
+                case FlowState.PREPARED:
+                    this.componentRef = this.viewContainerRef.createComponent(ContributorRevisionDraftPage);
+                    break;
+                case FlowState.REQUESTED:
+                    this.componentRef = this.viewContainerRef.createComponent(ContributorRevisionDraftPage);
+                    break;
+                case FlowState.REGISTERED:
+                    this.componentRef = this.viewContainerRef.createComponent(ContributorRevisionDraftPage);
+                    break;
+                case FlowState.VERIFIED:
+                    this.componentRef = this.viewContainerRef.createComponent(ContributorRevisionDraftPage);
+                    break;
+                case FlowState.CHECKED:
+                    this.componentRef = this.viewContainerRef.createComponent(ContributorRevisionDraftPage);
+                    break;
+                case FlowState.APPROVED:
+                    break;
+                case FlowState.CANCELLED:
+                    break;
+                case FlowState.REJECTED:
+                    break;
+                case FlowState.REMOVED:
+                    break;
+                case FlowState.COMPLETED:
+                    break;
+                case FlowState.QUERIED:
+                    break;
             }
-            this.componentRef.instance.contributorRevisionTask = this.contributorRevisionTask;
-            if(this.contributorRevisionTask?.document){
-                this.store.dispatch(loadContributorRevisionAction(this.contributorRevisionTask.document));
-            }
+            this.componentRef.instance.ContributorRevisionTask = this.contributorRevisionTask;
+            this.store.dispatch(loadContributorRevisionAction(this.contributorRevisionTask.document));
         }
-
     }
 
     ngOnDestroy() {
