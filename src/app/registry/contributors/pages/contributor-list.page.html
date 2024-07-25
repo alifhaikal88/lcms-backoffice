@@ -80,7 +80,8 @@
                         </td>
 
                         <td class="text-center">
-                            {{ rowData?.currentService?.endDate | date:'yyyy-MM-dd' }}
+                            {{ rowData?.currentService?.endDate ? (rowData?.currentService?.endDate | date:'yyyy-MM-dd') : 'N/A' }}
+
                         </td>
 
                         <td class="text-center">
