@@ -7,14 +7,41 @@
                 <div class="lcms-login-title">LTAT Contribution Management System</div>
             </div>
             <div class="flex flex-column gap-4">
-                <input pInputText id="username" placeholder="Staff ID" formControlName="username" class="w-full lg:w-25rem h-3rem"/>
-                <p-password id="password" placeholder="Password" inputStyleClass="w-full lg:w-25rem h-3rem" formControlName="password"></p-password>
-                <div class="flex flex-column gap-2">
-                    <button pButton id="loginButton" label="LOGIN" type="button" class="w-full lg:w-25rem h-3rem" (click)="login()"></button>
-                    <button pButton id="registerButton" label="REGISTER" type="button" class="w-full lg:w-25rem h-3rem" (click)="login()"></button>
+
+                <div class="flex flex-column gap-4 w-full">
+                    <input
+                        pInputText id="username"
+                        placeholder="Staff ID"
+                        formControlName="username"/>
+
+                    <p-password
+                        [toggleMask]="true"
+                        promptLabel="Choose a password"
+                        weakLabel="Too simple"
+                        mediumLabel="Average complexity"
+                        strongLabel="Complex password"
+                        id="password"
+                        placeholder="Password"
+                        formControlName="password">
+                    </p-password>
                 </div>
+
+                <div class="flex flex-column gap-4">
+                    <button
+                        pButton id="loginButton"
+                        label="LOGIN" type="button"
+                        class="w-30rem p-3  l-button text-sm uppercase font-bold align-items-center border-round-3xl border-none" (click)="login()"></button>
+                    <button
+                        pButton id="registerButton"
+                        label="REGISTER"
+                        type="button"
+                        class="w-30rem p-3 l-button text-sm uppercase font-bold align-items-center border-round-3xl border-none" (click)="login()"></button>
+                </div>
+
                 <p>Forgot password? <a class="text-primary hover:underline cursor-pointer font-medium">Click here</a> to reset.</p>
+
             </div>
+
         </div>
         <div class="p-8 flex flex-column align-items-end">
             <img [src]="'assets/layout/images/login-image.webp'" alt="LCMS"

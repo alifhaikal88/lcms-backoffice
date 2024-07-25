@@ -128,30 +128,15 @@ body {
 
         input[pInputText],
         p-password input {
-            border-radius: 5px;
             border: 1px solid var(--gray-300);
+            width: 30rem;
+            border-radius: 2rem !important;
             padding: 1rem;
             font-size: 1rem;
             color: var(--gray-900);
 
             &::placeholder {
                 color: var(--gray-500);
-            }
-        }
-
-        button[pButton] {
-            border-radius: 5px;
-            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
-            border: none;
-            color: #fff;
-            font-family: 'Inter', sans-serif;
-            font-weight: 700;
-            font-size: 1rem;
-            padding: 1rem;
-            transition: background 0.3s ease;
-
-            &:hover {
-                background: linear-gradient(135deg, #182848 0%, #4b6cb7 100%);
             }
         }
     }
@@ -705,8 +690,8 @@ p-toolbar h5 {
 }
 
 .l-button:hover {
-    background-color: white;
-    color: black;
+    background-color: $lcms-light-blue-600;
+    color: white;
 }
 
 
