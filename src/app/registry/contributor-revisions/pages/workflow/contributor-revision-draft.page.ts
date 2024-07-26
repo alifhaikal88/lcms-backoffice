@@ -6,9 +6,22 @@ import {
 } from '@app/registry/contributor-revisions/store/contributor-revision.action';
 import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
-import {select} from '@ngrx/store';
+import {select, Store} from '@ngrx/store';
 import {selectContributorRevision,} from '@app/registry/contributor-revisions/store/contributor-revision.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {Observable} from "rxjs";
+import {Contribution} from "@app/shared/models/contribution.model";
+import {ContributorBeneficiary} from "@app/shared/models/contributor-beneficiary.model";
+import {
+    selectContributions, selectContributor,
+    selectContributorBeneficiaries
+} from "@app/registry/contributors/store/contributor.selector";
+import {
+    findContributionsAction,
+    findContributorBeneficiariesAction,
+} from '@app/registry/contributors/store/contributor.action';
+import {filter} from "rxjs/operators";
+import {Contributor} from "@app/shared/models/contributor.model";
 
 @UntilDestroy()
 @Component({
@@ -17,7 +30,31 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 })
 export class ContributorRevisionDraftPage extends ContributorRevisionPage implements OnInit, AfterViewInit {
 
+    contributor$: Observable<Contributor>;
+    contributor!: Contributor;
+    contributions$: Observable<Contribution[]>;
+    contributorBeneficiaries$: Observable<ContributorBeneficiary[]>;
+
     override ngOnInit() {
+        // Subscribe to the contributor beneficiaries observable
+        this.contributorBeneficiaries$ = this.store.pipe(select(selectContributorBeneficiaries));
+        this.contributorBeneficiaries$.pipe(untilDestroyed(this)).subscribe(beneficiaries => {
+            console.log("Contributor Beneficiaries:", beneficiaries);
+            if (beneficiaries) {
+                // Further actions if needed
+            }
+        });
+
+        // Subscribe to the contributions observable
+        this.contributions$ = this.store.pipe(select(selectContributions));
+        this.contributions$.pipe(untilDestroyed(this)).subscribe(contributions => {
+            console.log("Contributions:", contributions);
+            if (contributions) {
+                // Further actions if needed
+            }
+        });
+
+        this.contributor$ = this.store.pipe(select(selectContributor));
         this.contributorRevision$ = this.store.pipe(select(selectContributorRevision));
         this.contributorRevision$.pipe(untilDestroyed(this)).subscribe(revision => {
             console.log(this.contributorRevision);
@@ -28,6 +65,20 @@ export class ContributorRevisionDraftPage extends ContributorRevisionPage implem
 
             }
         });
+
+        this.contributor$.pipe(
+            untilDestroyed(this),
+            filter(contributor => contributor.id != null && contributor.id != 0))
+            .subscribe(contributor => {
+                console.log(contributor);
+                this.contributor = contributor;
+                this.store.dispatch(findContributorBeneficiariesAction(contributor));
+                this.store.dispatch(findContributionsAction(contributor));
+
+                // menu
+                this.initializeActionMenu();
+                this.setupActionMenu();
+            });
     }
 
     override ngAfterViewInit() {

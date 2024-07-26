@@ -80,7 +80,7 @@
 
     <div class="col-12">
         <p-tabView>
-            <p-tabPanel header="Servies ({{(contributorService$|async).length}})">
+            <p-tabPanel header="Service ({{(contributorService$|async).length}})">
                 <p-table
                     [value]="(contributorService$|async) || []"
                     dataKey="id">
@@ -163,7 +163,6 @@
                 </p-table>
 
             </p-tabPanel>
-
             <p-tabPanel header="Accounts ({{(contributorAccounts$|async).length}})">
                 <p-table
                     [value]="(contributorAccounts$|async) || []"

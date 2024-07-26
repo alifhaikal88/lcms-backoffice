@@ -1,62 +1,247 @@
-<div class="grid">
-    <div class="col-12">
-        <div class="p-card px-3 py-3">
-            <div class="flex align-items-center justify-content-between">
-                <h5>{{contributorRevisionTask?.referenceNo}}: Contributor Revision </h5>
-                <div>
-                    <p-chip label="{{contributorRevisionTask?.flowState}}"
-                            styleClass="status-chip-approved mr-2"></p-chip>
-                    <p-button
-                        icon="pi pi-print"
-                        styleClass="p-button-rounded p-button-text p-button-md"
-                        (click)="onShowMenu($event,printContextMenu)">
-                    </p-button>
-                    <p-button
-                        icon="pi pi-ellipsis-v"
-                        styleClass="p-button-rounded p-button-text  p-button-md"
-                        (click)="onShowMenu($event,actionContextMenu)">
-                    </p-button>
-                    <p-button
-                        icon="pi pi-times"
-                        styleClass="p-button-rounded p-button-text  p-button-md"
-                        (click)="back()">
-                    </p-button>
-                    <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
-                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
-                </div>
-            </div>
-            <p-divider></p-divider>
-            <div class="formgrid grid">
-                <div class="field col-4">
-                    <label class="text-gray-500">Description</label>
-                    <p>{{ contributorRevisionTask?.document.description }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Description</label>
-                    <p>{{ contributorRevisionTask?.militaryNo }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Description</label>
-                    <p>{{ contributorRevisionTask?.document.revisionType }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Account No</label>
-                    <p>{{ contributorRevisionTask?.document.account.accountNo }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-500">Name</label>
-                    <p>{{ contributorRevisionTask?.document.contributor.name }}</p>
-                </div>
-            </div>
-            <div class="p-card-footer flex justify-content-end flex-wrap">
+<div class="p-card mb-3 p-5">
+    <div class="flex justify-content-between align-items-center">
+        <div class="flex-column">
+            <h3 class="m-0 mb-2">{{ contributorRevision.contributor.name }}</h3>
+            <lcms-clipboard-copy [textToCopy]="contributorRevision.referenceNo"></lcms-clipboard-copy>
+        </div>
+        <div class="flex align-items-center">
+<!--            <lcms-flow-state-badge-->
+<!--                [states]="states"-->
+<!--                [currentState]="contributorRevisionTask?.flowState">-->
+<!--            </lcms-flow-state-badge>-->
+            <div>
+                <p-button
+                    icon="pi pi-ellipsis-v"
+                    styleClass="p-button-rounded p-button-text p-button-md"
+                    class="lcms-task-menu-icon"
+                    (click)="onShowMenu($event,actionContextMenu)">
+                </p-button>
+                <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
             </div>
         </div>
     </div>
 
-    <div class="col-12">
-        <p-tabView>
+    <p-divider><div class="my-3"></div></p-divider>
 
-        </p-tabView>
+    <div class="formgrid grid">
+        <div class="field col-3 mb-6">
+            <label class="text-gray-500">Military No</label>
+            <p>{{ contributorRevision.contributor?.militaryNo || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="text-gray-500">NRIC No</label>
+            <p>{{ contributorRevision.contributor?.nricNo || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="text-gray-500">Old IC</label>
+            <p>{{ contributorRevision.contributor?.icNo || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="text-gray-500">Revision Type</label>
+            <p>{{ contributorRevision.revisionType || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="text-gray-500">Contributor Type</label>
+            <p>{{ contributorRevision.contributor?.currentAccount?.accountType || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="text-gray-500">Service</label>
+            <p>{{ contributorRevision.contributor?.currentService?.militaryService || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="text-gray-500">Enlistment Date</label>
+            <p>{{ contributorRevision.contributor?.currentService?.startDate | date:'yyyy-MM-dd' || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="text-gray-500">Last Contribution Date</label>
+            <p>{{ contributorRevision.contributor?.currentAccount?.lastContributionDate | date:'yyyy-MM-dd' || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3">
+            <label class="text-gray-500">Rank</label>
+            <p>{{ contributorRevision.contributor?.currentService?.rankCode?.description || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3">
+            <label class="text-gray-500">Affin Loan Amount</label>
+            <p>{{ contributorRevision.contributor?.currentService?.affinLoanAmount ? (contributorRevision.contributor?.currentService?.affinLoanAmount | currency:'MYR':'symbol-narrow':'1.2-2') : 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3">
+            <label class="text-gray-500">Government Debt Amount</label>
+            <p>{{ contributorRevision.contributor?.currentService?.governmentDebtAmount ? (contributorRevision.contributor?.currentService?.governmentDebtAmount | currency:'MYR':'symbol-narrow':'1.2-2') : 'N/A' }}</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!--Todo-->
+<div class="flex gap-3">
+    <div class="col-9 flex flex-column p-0">
+        <div class="p-card p-5 flex-column flex-grow-1 flex-shrink-0 flex-auto">
+            <p-tabView>
+                <p-tabPanel header="Contributions">
+                    <p-table
+                        [value]="(contributions$|async) || []"
+                        dataKey="id">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="col-1 text-left text-black-alpha-90">Period</th>
+                                <th class="col-2 text-center text-black-alpha-90">Contribution Date</th>
+                                <th class="text-left text-black-alpha-90">Ctbn Code</th>
+                                <th class="col-1-5 text-right text-black-alpha-90">Employee</th>
+                                <th class="text-left text-black-alpha-90">Ctbn Code</th>
+                                <th class="col-1-5 text-right text-black-alpha-90">Employer</th>
+                                <th class="col-1-5 text-center text-black-alpha-90">Status</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template let-rowData pTemplate="body">
+                            <tr>
+                                <td class="text-left">
+                                    {{ rowData?.year }}/{{ rowData?.month }}
+                                </td>
+                                <td class="text-center">
+                                    {{ rowData?.contributionDate }}
+                                </td>
+                                <td class="text-left">
+                                    {{ rowData?.employeeContributionCode?.code }}
+                                    - {{ rowData?.employeeContributionCode?.description }}
+                                </td>
+                                <td class="text-right">
+                                    {{ rowData?.employeeAmount | number:'1.2-2' }}
+                                </td>
+                                <td class="text-left">
+                                    {{ rowData?.employerContributionCode?.code }}
+                                    - {{ rowData?.employerContributionCode?.description }}
+                                </td>
+                                <td class="text-right">
+                                    {{ rowData?.employerAmount | number:'1.2-2' }}
+                                </td>
+                                <td class="text-center">
+                                    {{ rowData?.contributionStatus }}
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <div class="p-d-flex p-ai-center p-jc-between">
+                                No data.
+                            </div>
+                        </ng-template>
+                    </p-table>
+
+                </p-tabPanel>
+                <p-tabPanel header="Beneficiaries">
+                    <p-table
+                        [value]="(contributorBeneficiaries$|async) || []"
+                        dataKey="id">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th style="width: 3rem"></th>
+                                <th class="col-2 text-black-alpha-90">NRIC</th>
+                                <th class="col-6 text-left text-black-alpha-90">Name</th>
+                                <th class="col-2 text-left text-black-alpha-90">Phone</th>
+                                <th class="col-2 text-center text-black-alpha-90">Relation</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template let-rowData pTemplate="body" let-expanded="expanded">
+                            <tr>
+                                <td>
+                                    <p-button
+                                        pRipple
+                                        class="lcms-list-menu-icon"
+                                        [pRowToggler]="rowData"
+                                        [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'">
+                                    </p-button>
+                                </td>
+                                <td class="text-left">
+                                    {{ rowData?.identityNo }}
+                                </td>
+                                <td class="text-left">
+                                    {{ rowData?.name }}
+                                </td>
+                                <td class="text-left">
+                                    {{ rowData?.phone }}
+                                </td>
+                                <td class="text-center">
+                                    {{ rowData?.relation | relationPipe }}
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="rowexpansion" let-rowData>
+                            <tr>
+                                <td colspan="6">
+                                    <div class="formgrid grid py-3">
+                                        <div class="field col-4 mb-6">
+                                            <label class="text-gray-500">Address 1</label>
+                                            <p>{{ rowData?.address1 }}</p>
+                                            <p>{{ rowData?.postcode }}</p>
+                                        </div>
+                                    </div>
+                                    <div class="formgrid grid">
+                                        <div class="field col-4 mb-6">
+                                            <label class="text-gray-500">Address 2</label>
+                                            <p>{{ rowData?.address2 }}</p>
+                                            <p>{{ rowData?.postcode }}</p>
+                                        </div>
+                                    </div>
+                                    <div class="formgrid grid">
+                                        <div class="field col-4 mb-6">
+                                            <label class="text-gray-500">Address 3</label>
+                                            <p>{{ rowData?.address3 }}</p>
+                                            <p>{{ rowData?.postcode }}</p>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="summary">
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <div class="p-d-flex p-ai-center p-jc-between">
+                                No data.
+                            </div>
+                        </ng-template>
+                    </p-table>
+
+                </p-tabPanel>
+            </p-tabView>
+        </div>
+    </div>
+    <div class="flex-grow">
+        <div class="l-number-card p-card p-5">
+            <div class="grid">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="grid">
+    <div class="col-12">
+        <div class="flex justify-content-between py-3">
+            <div>
+                <button pButton pRipple
+                        (click)="goBack()"
+                        label="Back"
+                        icon="pi pi-angle-double-left"
+                        class="l-button w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"></button>
+            </div>
+            <div>
+                <button pButton pRipple
+                        (click)="completeTask()"
+                        icon="pi pi-check"
+                        label="Draft"
+                        class="l-button w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"></button>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -75,3 +260,6 @@
     [contributorRevision]="contributorRevision"
     (onUpdate)="onUpdate($event)">
 </lcms-contributor-revision-editor-dialog>
+
+
+
