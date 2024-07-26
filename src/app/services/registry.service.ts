@@ -618,9 +618,9 @@ export class RegistryService {
         return this.http.post<ApplicationSuccess>(url, null);
     }
 
-    claimContributorRevisionTask(taskIds: string[]): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-revisions/claim-task`;
-        return this.http.post<ApplicationSuccess>(url, taskIds);
+    claimContributorRevisionTask(taskIds: string): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/claim-task/${taskIds}`;
+        return this.http.post<ApplicationSuccess>(url, null);
     }
 
     removeContributorRevisionTask(taskId: string, remover: TaskRemover): Observable<ApplicationSuccess> {

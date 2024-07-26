@@ -15,7 +15,6 @@ import {
 } from '../../store/contributor-revision.action';
 import {RegistryModuleState} from "@app/registry/registry.state";
 import {RegistryService} from "@app/services/registry.service";
-
 @UntilDestroy()
 @Component({
     selector: 'lcms-contributor-revision-pooled-task-page',
@@ -51,6 +50,17 @@ export class ContributorRevisionPooledTaskPage implements OnInit, OnDestroy {
     viewTask(taskId: string) {
         this.router.navigate(['ContributorRevision/ContributorRevision-tasks/pooled', taskId]);
     }
+
+    claimTask(taskId: string) {
+        this.registryService.claimContributorRevisionTask(taskId)
+            .pipe(take(1))
+            .subscribe(() => {
+                this.filterPoolData();
+                this.store.dispatch(countContributorRevisionTaskAction());
+            });
+    }
+
+
 
     completeTask(taskId: string) {
         this.registryService.completeContributorRevisionTask(taskId)

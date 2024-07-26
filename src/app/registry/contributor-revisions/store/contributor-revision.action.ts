@@ -176,7 +176,7 @@ export const findContributorRevisionRecordByRecordIdErrorAction = createAction(
 
 export const claimContributorRevisionTaskAction = createAction(
     CLAIM_CONTRIBUTOR_REVISION_TASK,
-    props<{ taskIds: string[] }>());
+    props<{ taskIds: string }>());
 
 export const claimContributorRevisionTaskSuccessAction = createAction(
     CLAIM_CONTRIBUTOR_REVISION_TASK_SUCCESS,
