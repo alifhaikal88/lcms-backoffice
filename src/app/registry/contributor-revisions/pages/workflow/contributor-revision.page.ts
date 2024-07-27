@@ -10,6 +10,7 @@ import {ContributorRevision, ContributorRevisionTaskSummary} from '@app/shared/m
 import {RegistryService} from '@app/services/registry.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {updateContributorRevisionAction,} from '@app/registry/contributor-revisions/store/contributor-revision.action';
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -29,6 +30,7 @@ export class ContributorRevisionPage implements OnInit, OnDestroy, AfterViewInit
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
+    states: FlowState[] = [FlowState.DRAFTED, FlowState.VERIFIED, FlowState.CHECKED];
 
     constructor(public confirmationService: ConfirmationService,
                 public registryService: RegistryService,

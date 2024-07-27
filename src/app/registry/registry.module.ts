@@ -184,6 +184,9 @@ import {
     ContributorAccountAuditViewerDialog
 } from "@app/registry/contributor-accounts/components/contributor-account-audit-viewer.dialog";
 import {ContributorServiceSelect} from "@app/registry/contributors/components/contributor-service.select";
+import {
+    ContributorRevisionVerifyPage
+} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-verify.page";
 
 @NgModule({
     imports: [
@@ -281,6 +284,7 @@ import {ContributorServiceSelect} from "@app/registry/contributors/components/co
         ContributorRevisionTaskPage,
         ContributorRevisionTaskStarterPage,
         ContributorRevisionDraftPage,
+        ContributorRevisionVerifyPage,
         ContributorRevisionTaskDetailPage,
         ContributorRevisionWorkflowPage,
         ContributorRevisionRecordDetailPage,
