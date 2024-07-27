@@ -171,13 +171,19 @@ body {
 
 
 .layout-breadcrumb ol li {
-    font-family: 'Inter', sans-serif;
-    font-size: 1rem;
-    font-weight: 900;
+    font-size: 0.8rem;
+    color: black;
 }
 
 .layout-breadcrumb ol {
-    gap: 0.5rem;
+    gap: 1rem;
+}
+
+.profile-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: black;
+    text-transform: uppercase;
 }
 
 .layout-topbar .topbar-menu > li.profile-item > a {
