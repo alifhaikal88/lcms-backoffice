@@ -4,10 +4,15 @@
           [(visible)]="showDialog"
           [blockScroll]="true"
           [focusOnShow]="false"
-          [header]="'Contributor Service Audits '"
+          [showHeader]="false"
           [modal]="true"
           [style]="{width: '840px',height: '800px'}"
           styleClass="p-fluid">
+    <p-toolbar styleClass="my-3">
+        <ng-template pTemplate="left">
+            <h5 class="m-0">Contributor Service Audit</h5>
+        </ng-template>
+    </p-toolbar>
     <ng-template pTemplate="content">
         <div class="lcms-list">
             <div class="p-card p-3">
