@@ -15,7 +15,7 @@
     </p-toolbar>
     <ng-template pTemplate="content">
         <div class="lcms-list">
-            <div class="p-card p-3">
+            <div class="p-card p-3 border-0 shadow-none">
                 <p-table
                     dataKey="id"
                     [value]="(audits$|async)?.data || []"
