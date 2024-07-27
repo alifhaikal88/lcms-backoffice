@@ -27,15 +27,15 @@
             <p-divider></p-divider>
             <div class="formgrid grid">
                 <div class="field col-4">
-                    <label class="text-gray-500">Declared Date</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Declared Date</label>
                     <p>{{ dividendCalculationTask.document.declaredDate | date:'yyyy-MM-dd' }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Year</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Year</label>
                     <p>{{ dividendCalculationTask.document.year.code }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Selected Option</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Selected Option</label>
                     <p>{{ dividendCalculationTask.document.selectedOption?.dividendRate }}</p>
                 </div>
             </div>

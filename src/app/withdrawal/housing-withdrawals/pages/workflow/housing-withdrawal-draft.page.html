@@ -26,25 +26,25 @@
     <div class="formgrid grid"
          *ngIf="housingWithdrawalTask && housingWithdrawalTask?.document as document">
         <div class="field col-4 mb-6">
-            <label class="text-gray-500">Military No</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Military No</label>
             <p>{{ document.militaryNo }}</p>
         </div>
         <div class="field col-4 mb-6">
-            <label class="text-gray-500">Contributor</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Contributor</label>
             <p class="font-bold">
                 <lcms-infoslide-tooltip [label]="document?.contributor.name"
                                         [data]="document?.contributor"></lcms-infoslide-tooltip>
             </p>
         </div>
         <div class="field col-4 mb-6">
-            <label class="text-gray-500">Account</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Account</label>
             <p class="font-bold">
                 <lcms-infoslide-tooltip [label]="document?.account.accountNo"
                                         [data]="document?.account"></lcms-infoslide-tooltip>
             </p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-500">Reason</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Reason</label>
             <p>Whats the reason</p>
         </div>
         <div class="field col-4">
@@ -52,7 +52,7 @@
             <p>{{ document.withdrawalSource }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-500">Service</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Service</label>
             <p>{{ document.contributor?.currentService?.militaryService }}</p>
         </div>
     </div>
@@ -82,31 +82,31 @@
         <div class="l-number-card p-card p-5">
             <div class="grid">
                 <div class="field col-12">
-                    <label class="text-gray-500">Entitled</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Entitled</label>
                     <p>{{ housingWithdrawalTask.document.entitledAmount | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">Approved</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Approved</label>
                     <p>{{ housingWithdrawalTask.document.approvedAmount | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">From Contribution</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">From Contribution</label>
                     <p>{{ housingWithdrawalTask.document.contributionPortion | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">From Dividend</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">From Dividend</label>
                     <p>{{ housingWithdrawalTask.document.dividendPortion | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">Account No</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Account No</label>
                     <p>{{ housingWithdrawalTask.document.account?.accountNo }}</p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">Account Status</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Account Status</label>
                     <p>{{ housingWithdrawalTask.document.account?.accountStatus }}</p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">Account Type</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Account Type</label>
                     <p>{{ housingWithdrawalTask.document.account?.accountType }}</p>
                 </div>
             </div>

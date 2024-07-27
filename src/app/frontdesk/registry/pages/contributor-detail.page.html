@@ -29,17 +29,17 @@
             <p-divider></p-divider>
             <div class="formgrid grid">
                 <div class="field col-4">
-                    <label class="text-gray-500">Military No</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Military No</label>
                     <p>
                         <lcms-clipboard-copy [textToCopy]="contributor?.militaryNo"></lcms-clipboard-copy>
                     </p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Name</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Name</label>
                     <p>{{ contributor?.name }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Force</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Force</label>
                     <p>
                     <span
                         [class]="'contributor-service-badge military-force-' + contributor?.currentService?.militaryForce.toLowerCase()">
@@ -48,7 +48,7 @@
                     </p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Service</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Service</label>
                     <p>
                     <span
                         [class]="'contributor-service-badge military-service-' + contributor?.currentService?.militaryService.toLowerCase()">
@@ -57,19 +57,19 @@
                     </p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Marital</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Marital</label>
                     <p>{{ contributor?.marital | maritalPipe }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Race</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Race</label>
                     <p>{{ contributor?.race | racePipe }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Gender</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Gender</label>
                     <p>{{ contributor?.gender | genderPipe }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500">Religion</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Religion</label>
                     <p>{{ contributor?.religion | religionPipe }}</p>
                 </div>
             </div>
@@ -138,15 +138,15 @@
                             <td colspan="5">
                                 <div class="formgrid grid">
                                     <div class="field col-6">
-                                        <label class="text-gray-500">Start</label>
+                                        <label class="text-gray-900 uppercase text-sm font-bold">Start</label>
                                         <p>{{ rowData?.startDate }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-500">End</label>
+                                        <label class="text-gray-900 uppercase text-sm font-bold">End</label>
                                         <p>{{ rowData?.endDate }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-500">Rank</label>
+                                        <label class="text-gray-900 uppercase text-sm font-bold">Rank</label>
                                         <p>{{ rowData?.rankCode?.code }} - {{ rowData?.rankCode?.description }}</p>
                                     </div>
                                 </div>
@@ -228,23 +228,23 @@
                             <td colspan="6">
                                 <div class="formgrid grid">
                                     <div class="field col-6">
-                                        <label class="text-gray-500">Opening Balance</label>
+                                        <label class="text-gray-900 uppercase text-sm font-bold">Opening Balance</label>
                                         <p>{{ rowData?.openingBalance }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-500">Current Balance</label>
+                                        <label class="text-gray-900 uppercase text-sm font-bold">Current Balance</label>
                                         <p>{{ rowData?.currentBalance }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-500">Start</label>
+                                        <label class="text-gray-900 uppercase text-sm font-bold">Start</label>
                                         <p>{{ rowData?.startDate }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-500">Dormant</label>
+                                        <label class="text-gray-900 uppercase text-sm font-bold">Dormant</label>
                                         <p>{{ rowData?.dormantDate }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-500">End</label>
+                                        <label class="text-gray-900 uppercase text-sm font-bold">End</label>
                                         <p>{{ rowData?.endDate }}</p>
                                     </div>
                                 </div>

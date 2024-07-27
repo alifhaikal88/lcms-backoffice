@@ -37,21 +37,21 @@
 
     <div class="formgrid grid lcms-task-card-field">
         <div class="field col-4">
-            <label class="text-gray-500">Code</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Code</label>
             <p>
                 <lcms-clipboard-copy [textToCopy]="partner?.identityNo"></lcms-clipboard-copy>
             </p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-500">Name</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Name</label>
             <p>{{ partner?.name }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-500">Method</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Method</label>
             <p>{{ partner?.paymentMethod | paymentMethodPipe }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-500">Current Balance</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Current Balance</label>
             <p>{{ partner?.currentBalance | number:'1.2-2' }}</p>
         </div>
     </div>
@@ -63,39 +63,39 @@
             <p-tabPanel header="Additional Infos">
                 <div class="formgrid grid">
                     <div class="field col-4">
-                        <label class="text-gray-500">Email</label>
+                        <label class="text-gray-900 uppercase text-sm font-bold">Email</label>
                         <p>{{ partner?.email }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Phone</label>
+                        <label class="text-gray-900 uppercase text-sm font-bold">Phone</label>
                         <p>{{ partner?.phone }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Mobile</label>
+                        <label class="text-gray-900 uppercase text-sm font-bold">Mobile</label>
                         <p>{{ partner?.mobile }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Address1</label>
+                        <label class="text-gray-900 uppercase text-sm font-bold">Address1</label>
                         <p>{{ partner?.address1 }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Address2</label>
+                        <label class="text-gray-900 uppercase text-sm font-bold">Address2</label>
                         <p>{{ partner?.address2 }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Address3</label>
+                        <label class="text-gray-900 uppercase text-sm font-bold">Address3</label>
                         <p>{{ partner?.address3 }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Postcode</label>
+                        <label class="text-gray-900 uppercase text-sm font-bold">Postcode</label>
                         <p>{{ partner?.postcode }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Bank</label>
+                        <label class="text-gray-900 uppercase text-sm font-bold">Bank</label>
                         <p>{{ partner?.bankCode?.code }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Bank Account No</label>
+                        <label class="text-gray-900 uppercase text-sm font-bold">Bank Account No</label>
                         <p>{{ partner?.bankAccountNo }}</p>
                     </div>
                 </div>

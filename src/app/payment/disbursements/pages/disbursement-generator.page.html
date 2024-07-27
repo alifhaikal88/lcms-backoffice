@@ -110,15 +110,15 @@
             <div class="p-card px-3 py-3  lcms-number-card">
                 <div class="formgrid grid">
                     <div class="field col-4">
-                        <label class="text-gray-500">Today's Budget Balance</label>
+                        <label class="text-gray-900 uppercase text-sm font-bold">Today's Budget Balance</label>
                         <p>{{ (todayPaymentBudget$ | async)?.balanceAmount | number:'1.2-2' }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Total Amount</label>
+                        <label class="text-gray-900 uppercase text-sm font-bold">Total Amount</label>
                         <p>{{ totalAmount | number:'1.2-2' }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-500">Total Record</label>
+                        <label class="text-gray-900 uppercase text-sm font-bold">Total Record</label>
                         <p>{{ totalSelected }}</p>
                     </div>
                 </div>

@@ -39,40 +39,40 @@
 
     <div class="formgrid grid">
         <div class="field col-3 mb-6">
-            <label class="text-gray-500">NRIC</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">NRIC</label>
             <p class="text-base">
                 <lcms-infoslide-tooltip [label]="contributorAccount?.contributor?.nricNo" [data]="contributorAccount?.contributor"></lcms-infoslide-tooltip>
             </p>
         </div>
         <div class="field col-3 mb-6">
-            <label class="text-gray-500">OLD IC</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">OLD IC</label>
             <p class="text-base">
                 <lcms-clipboard-copy
                     [textToCopy]="contributorAccount?.contributor?.icNo"></lcms-clipboard-copy>
             </p>
         </div>
         <div class="field col-3 mb-6">
-            <label class="text-gray-500">Last Contribution Date</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Last Contribution Date</label>
             <p class="text-base">{{ contributorAccount?.lastContributionDate }}</p>
         </div>
         <div class="field col-3 mb-6">
-            <label class="text-gray-500">Start Date</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Start Date</label>
             <p class="text-base">{{ contributorAccount?.startDate }}</p>
         </div>
         <div class="field col-3 mb-6">
-            <label class="text-gray-500">End Date</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">End Date</label>
             <p class="text-base">{{ contributorAccount?.endDate }}</p>
         </div>
         <div class="field col-3 mb-6">
-            <label class="text-gray-500">Current Opening Balance</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Current Opening Balance</label>
             <p class="text-base">{{ contributorAccount?.currentOpeningBalance | number:'1.2-2' }}</p>
         </div>
         <div class="field col-3 mb-6">
-            <label class="text-gray-500">Current Balance</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Current Balance</label>
             <p class="text-base">{{ contributorAccount?.currentBalance | number:'1.2-2' }}</p>
         </div>
         <div class="field col-3 m-0">
-            <label class="text-gray-500">Dormant Date</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Dormant Date</label>
             <p class="text-base">{{ contributorAccount?.dormantDate ? contributorAccount.dormantDate :
                 'N/A' }}</p>
         </div>

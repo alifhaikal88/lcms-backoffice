@@ -26,32 +26,32 @@
     <div class="formgrid grid"
          *ngIf="programWithdrawalTask && programWithdrawalTask?.document as document">
         <div class="field col-4 mb-6">
-            <label class="text-gray-500">Military No</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Military No</label>
             <p>{{ document.militaryNo }}</p>
         </div>
         <div class="field col-4 mb-6">
-            <label class="text-gray-500">Contributor</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Contributor</label>
             <p class="font-bold">
                 <lcms-infoslide-tooltip [label]="document?.contributor.name"
                                         [data]="document?.contributor"></lcms-infoslide-tooltip>
             </p>
         </div>
         <div class="field col-4 mb-6">
-            <label class="text-gray-500">Account</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Account</label>
             <p class="font-bold">
                 <lcms-infoslide-tooltip [label]="document?.account.accountNo"
                                         [data]="document?.account"></lcms-infoslide-tooltip>
             </p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-500">Program Date</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Program Date</label>
             <p>
                 {{ programWithdrawalTask.document.program?.startDate | date:'yyyy-MM-dd' }}
                 - {{ programWithdrawalTask.document.program?.endDate | date:'yyyy-MM-dd' }}
             </p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-500">Program</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Program</label>
             <p>
                 {{ programWithdrawalTask.document.program?.code }}
                 to {{ programWithdrawalTask.document.program?.description }}
@@ -93,31 +93,31 @@
         <div class="l-number-card p-card p-5">
             <div class="grid">
                 <div class="field col-12">
-                    <label class="text-gray-500">Entitled</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Entitled</label>
                     <p>{{ programWithdrawalTask.document.entitledAmount | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">Approved</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Approved</label>
                     <p>{{ programWithdrawalTask.document.approvedAmount | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">From Contribution</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">From Contribution</label>
                     <p>{{ programWithdrawalTask.document.contributionPortion | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">From Dividend</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">From Dividend</label>
                     <p>{{ programWithdrawalTask.document.dividendPortion | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">Account No</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Account No</label>
                     <p>{{ programWithdrawalTask.document.account?.accountNo }}</p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">Account Status</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Account Status</label>
                     <p>{{ programWithdrawalTask.document.account?.accountStatus }}</p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">Account Type</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Account Type</label>
                     <p>{{ programWithdrawalTask.document.account?.accountType }}</p>
                 </div>
             </div>

@@ -26,12 +26,12 @@
     <div class="formgrid grid" *ngIf="fiftyWithdrawalTask && fiftyWithdrawalTask.document as
         document">
         <div class="field col-4  mb-6">
-            <label class="text-gray-500">Military No</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Military No</label>
             <p>{{ document.militaryNo }}</p>
         </div>
 
         <div class="field col-4 mb-6">
-            <label class="text-gray-500">Contributor</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Contributor</label>
             <p class="font-bold">
                 <lcms-infoslide-tooltip [label]="document?.contributor.name"
                                         [data]="document?.contributor"></lcms-infoslide-tooltip>
@@ -39,7 +39,7 @@
         </div>
 
         <div class="field col-4 mb-6">
-            <label class="text-gray-500">Account</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Account</label>
             <p class="font-bold">
                 <lcms-infoslide-tooltip [label]="document?.account.accountNo"
                                         [data]="document?.account"></lcms-infoslide-tooltip>
@@ -47,17 +47,17 @@
         </div>
 
         <div class="field col-4">
-            <label class="text-gray-500">Dormant Date</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Dormant Date</label>
             <p>Dormant Date</p>
         </div>
 
         <div class="field col-4">
-            <label class="text-gray-500">Source</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Source</label>
             <p>{{ document.withdrawalSource }}</p>
         </div>
 
         <div class="field col-4">
-            <label class="text-gray-500">Service</label>
+            <label class="text-gray-900 uppercase text-sm font-bold">Service</label>
             <p>{{ document.contributor?.currentService?.militaryService }}</p>
         </div>
 
@@ -94,31 +94,31 @@
         <div class="l-number-card p-card p-5">
             <div class="grid">
                 <div class="field col-12">
-                    <label class="text-gray-500">Entitled</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Entitled</label>
                     <p>{{ fiftyWithdrawalTask.document.entitledAmount | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">Approved</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Approved</label>
                     <p>{{ fiftyWithdrawalTask.document.approvedAmount | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">From Contribution</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">From Contribution</label>
                     <p>{{ fiftyWithdrawalTask.document.contributionPortion | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">From Dividend</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">From Dividend</label>
                     <p>{{ fiftyWithdrawalTask.document.dividendPortion | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">Account No</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Account No</label>
                     <p>{{ fiftyWithdrawalTask.document.account?.accountNo }}</p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">Account Status</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Account Status</label>
                     <p>{{ fiftyWithdrawalTask.document.account?.accountStatus }}</p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-500">Account Type</label>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Account Type</label>
                     <p>{{ fiftyWithdrawalTask.document.account?.accountType }}</p>
                 </div>
             </div>
