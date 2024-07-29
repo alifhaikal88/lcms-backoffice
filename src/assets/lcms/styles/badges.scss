@@ -135,8 +135,8 @@
 
     // status
     &.status-shadow {
-        background: var(--green-200);
-        color: var(--gray-100);
+        background: var(--gray-500);
+        color: black;
         border-radius: 20px;
         padding: 0.5rem 1rem;
     }
@@ -226,14 +226,14 @@
     }
 
     &.military-service-tldm {
-        background: var(--blue-500);
+        background: var(--blue-900);
         color: var(--gray-100);
         border-radius: 20px;
         padding: 0.5rem 1rem;
     }
 
     &.military-service-tudm {
-        background: var(--blue-900);
+        background: var(--blue-500);
         color: var(--gray-100);
         border-radius: 20px;
         padding: 0.5rem 1rem;

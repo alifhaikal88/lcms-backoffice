@@ -3,7 +3,8 @@
         <p-toolbar styleClass="mb-3">
                 <ng-template pTemplate="left">
                     <h3 class="mb-1 task-title-header"></h3>
-                    <h5 class="m-0">{{ 'registry.contributor.list.title' | translate }}</h5>
+                    <h5 class="m-0">ATM Member's List</h5>
+<!--                    <h5 class="m-0">{{ 'registry.contributor.list.title' | translate }}</h5>-->
                 </ng-template>
                 <ng-template pTemplate="right">
                     <form [formGroup]="searchForm">
@@ -37,15 +38,16 @@
                 [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="text-left col-1-5 text-black-alpha-90">{{ 'registry.contributor.list.columns.nricNo' | translate }}</th>
                         <th class="text-left col-1-25 text-black-alpha-90">{{
                                 'registry.contributor.list.columns.militaryNo' | translate }}</th>
-                        <th class="text-left text-black-alpha-90">{{ 'registry.contributor.list.columns.name' | translate }}</th>
                         <th class="col-1-5 text-left text-black-alpha-90">{{ 'registry.contributor.list.columns.rank' |
                             translate }}</th>
-                        <th class="col-1 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.service' | translate }}</th>
-                        <th class="col-1-25 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.startDate' | translate }}</th>
-                        <th class="col-1-25 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.endDate' | translate }}</th>
+                        <th class="text-left text-black-alpha-90">{{ 'registry.contributor.list.columns.name' | translate }}</th>
+                        <th class="text-left col-1-5 text-black-alpha-90">{{ 'registry.contributor.list.columns.nricNo' | translate }}</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">Service</th>
+
+<!--                        <th class="col-1-25 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.startDate' | translate }}</th>-->
+<!--                        <th class="col-1-25 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.endDate' | translate }}</th>-->
                         <th class="col-1 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.status' | translate }}</th>
                         <th class="col-1 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.action' | translate }}</th>
                     </tr>
@@ -53,11 +55,11 @@
                 <ng-template pTemplate="body" let-rowData>
                     <tr>
                         <td class="text-left">
-                            <lcms-clipboard-copy [textToCopy]="rowData?.nricNo"></lcms-clipboard-copy>
+                            <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
                         </td>
 
                         <td class="text-left">
-                            <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
+                            {{ rowData?.currentService?.rankCode?.description }}
                         </td>
 
                         <td class="text-left">
@@ -65,7 +67,7 @@
                         </td>
 
                         <td class="text-left">
-                            {{ rowData?.currentService?.rankCode?.description }}
+                            <lcms-clipboard-copy [textToCopy]="rowData?.nricNo"></lcms-clipboard-copy>
                         </td>
 
                         <td class="text-center">
@@ -75,14 +77,14 @@
                             </span>
                         </td>
 
-                        <td class="text-center">
-                            {{ rowData?.currentService?.startDate | date:'yyyy-MM-dd' }}
-                        </td>
+<!--                        <td class="text-center">-->
+<!--                            {{ rowData?.currentService?.startDate | date:'yyyy-MM-dd' }}-->
+<!--                        </td>-->
 
-                        <td class="text-center">
-                            {{ rowData?.currentService?.endDate ? (rowData?.currentService?.endDate | date:'yyyy-MM-dd') : 'N/A' }}
+<!--                        <td class="text-center">-->
+<!--                            {{ rowData?.currentService?.endDate ? (rowData?.currentService?.endDate | date:'yyyy-MM-dd') : 'N/A' }}-->
 
-                        </td>
+<!--                        </td>-->
 
                         <td class="text-center">
                             <span [class]="'contributor-badge status-' + rowData?.contributorStatus.toLowerCase()">
