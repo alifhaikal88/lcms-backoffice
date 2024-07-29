@@ -83,7 +83,10 @@
     <p-tabView>
         <p-tabPanel header="Account Balances">
             <p-table
-                [value]="[{ type: 'Tabung 1', amount: contributorAccount?.currentT1Balance }, { type: 'Tabung 2', amount: contributorAccount?.currentT2Balance }, { type: 'Tabung Kerajaan', amount: contributorAccount?.currentTGBalance }]">
+                [value]="[{ type: 'Caruman Ahli 1 (60%)', amount: contributorAccount?.currentT1Balance }, { type:
+                'Caruman Ahli 2 (40%)',
+                amount: contributorAccount?.currentT2Balance }, { type: 'Caruman Kerajaan', amount:
+                contributorAccount?.currentTGBalance }]">
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="text-left text-black-alpha-90">Type</th>
