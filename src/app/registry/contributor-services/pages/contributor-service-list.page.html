@@ -34,11 +34,10 @@
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="col-1-5 text-left text-black-alpha-90">Military No</th>
-                        <th class="col-1-5 text-left text-black-alpha-90">Nric No</th>
+                        <th class="col-1-5 text-left text-black-alpha-90">Rank</th>
                         <th class="text-left text-black-alpha-90">Name</th>
-                        <th class="col-1-5 text-center text-black-alpha-90">Start Date</th>
-                        <th class="col-2 text-center text-black-alpha-90">Commission Date</th>
-                        <th class="col-1-5 text-center text-black-alpha-90">End Date</th>
+                        <th class="col-1-5 text-left text-black-alpha-90">Nric No</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">Service</th>
                         <th class="col-1-5 text-center text-black-alpha-90">Status</th>
                         <th class="col-1 text-center text-black-alpha-90">Action</th>
                     </tr>
@@ -49,19 +48,19 @@
                             <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
                         </td>
                         <td class="text-left">
-                            <lcms-clipboard-copy [textToCopy]="rowData?.contributor?.nricNo"></lcms-clipboard-copy>
+                            {{ rowData?.rankCode?.description }}
                         </td>
                         <td class="text-left">
                             {{ rowData?.contributor?.name }}
                         </td>
-                        <td class="text-center">
-                            {{ rowData?.startDate }}
+                        <td class="text-left">
+                        <lcms-clipboard-copy [textToCopy]="rowData?.contributor?.nricNo"></lcms-clipboard-copy>
                         </td>
                         <td class="text-center">
-                            {{ rowData?.commissionedDate ? (rowData?.commissionedDate | date:'yyyy-MM-dd') : 'N/A' }}
-                        </td>
-                        <td class="text-center">
-                            {{ rowData?.endDate ? (rowData?.endDate | date:'yyyy-MM-dd') : 'N/A' }}
+                            <span
+                                [class]="'contributor-service-badge military-service-' + rowData?.rankCode?.militaryService.toLowerCase()">
+                            {{ rowData?.rankCode?.militaryService | militaryServicePipe }}
+                            </span>
                         </td>
                         <td class="text-center">
                             <span [class]="'contributor-service-badge status-' + rowData?.serviceStatus.toLowerCase()">
