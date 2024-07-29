@@ -45,9 +45,6 @@
                         <th class="text-left text-black-alpha-90">{{ 'registry.contributor.list.columns.name' | translate }}</th>
                         <th class="text-left col-1-5 text-black-alpha-90">{{ 'registry.contributor.list.columns.nricNo' | translate }}</th>
                         <th class="col-1-5 text-center text-black-alpha-90">Service</th>
-
-<!--                        <th class="col-1-25 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.startDate' | translate }}</th>-->
-<!--                        <th class="col-1-25 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.endDate' | translate }}</th>-->
                         <th class="col-1 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.status' | translate }}</th>
                         <th class="col-1 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.action' | translate }}</th>
                     </tr>
@@ -76,15 +73,6 @@
                             {{ rowData?.currentService?.militaryService | militaryServicePipe }}
                             </span>
                         </td>
-
-<!--                        <td class="text-center">-->
-<!--                            {{ rowData?.currentService?.startDate | date:'yyyy-MM-dd' }}-->
-<!--                        </td>-->
-
-<!--                        <td class="text-center">-->
-<!--                            {{ rowData?.currentService?.endDate ? (rowData?.currentService?.endDate | date:'yyyy-MM-dd') : 'N/A' }}-->
-
-<!--                        </td>-->
 
                         <td class="text-center">
                             <span [class]="'contributor-badge status-' + rowData?.contributorStatus.toLowerCase()">
