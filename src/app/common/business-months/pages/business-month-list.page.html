@@ -23,14 +23,13 @@
                 (onLazyLoad)="loadBusinessMonths($event)"
                 [globalFilterFields]="['code', 'description']"
                 [rowHover]="true"
-                [showCurrentPageReport]="true"
-                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                [showCurrentPageReport]="true">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="col-2 text-left text-black-alpha-90">Code</th>
-                        <th class="col-6 text-left text-black-alpha-90">Description</th>
-                        <th class="col-2 text-center text-black-alpha-90">Status</th>
-                        <th class="col-2 text-center text-black-alpha-90">Action</th>
+                        <th class="col-1 text-left text-black-alpha-90">Code</th>
+                        <th class="text-left text-black-alpha-90">Description</th>
+                        <th class="col-1 text-center text-black-alpha-90">Status</th>
+                        <th class="col-1 text-center text-black-alpha-90">Action</th>
                     </tr>
                 </ng-template>
                 <ng-template let-rowData pTemplate="body">
