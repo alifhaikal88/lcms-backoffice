@@ -56,15 +56,19 @@ export class BusinessMonthListPage implements OnInit {
     }
 
     loadBusinessMonths($event: any) {
-        const limit = LIMIT_12;
-        const offset = +$event.first;
+        const limit = $event.rows || 10;
+        const offset = $event.first || 0;
         const computedPage = (offset / limit) + 1;
+
+        console.log(`Loading business months: limit=${limit}, offset=${offset}, page=${computedPage}`);
+
         this.store.dispatch(findPagedBusinessMonthsAction({
             filter: this.searchForm.controls['filter'].value,
-            limit: 100,
+            limit: limit,
             page: computedPage,
         }));
     }
+
 
     show(): void {
         this.display = true;

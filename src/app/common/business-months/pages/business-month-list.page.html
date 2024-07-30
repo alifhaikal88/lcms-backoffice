@@ -19,10 +19,6 @@
             <p-table
                 dataKey="id"
                 [value]="(businessMonths$|async)?.data || []"
-                [totalRecords]="(businessMonths$|async)?.totalSize || 0"
-                [paginator]="true"
-                [rows]="10"
-                [rowsPerPageOptions]="[10, 20, 30]"
                 [lazy]="true"
                 (onLazyLoad)="loadBusinessMonths($event)"
                 [globalFilterFields]="['code', 'description']"
@@ -71,6 +67,11 @@
                     </div>
                 </ng-template>
             </p-table>
+            <p-paginator
+                (onPageChange)="loadBusinessMonths($event)"
+                [rows]="10"
+                [totalRecords]="(businessMonths$|async)?.totalSize || 0"
+                [rowsPerPageOptions]="[10, 20, 30]"/>
         </div>
     </div>
 </div>
