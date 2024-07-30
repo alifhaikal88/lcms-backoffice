@@ -15,13 +15,14 @@
                 </form>
             </ng-template>
         </p-toolbar>
-        <div class="p-card px-3 py-3">
+        <div class="p-card px-3 py-3 z-5">
             <p-table
                 dataKey="id"
                 [value]="(businessMonths$|async)?.data || []"
                 [totalRecords]="(businessMonths$|async)?.totalSize || 0"
                 [paginator]="true"
-                [rows]="12"
+                [rows]="10"
+                [rowsPerPageOptions]="[10, 20, 30]"
                 [lazy]="true"
                 (onLazyLoad)="loadBusinessMonths($event)"
                 [globalFilterFields]="['code', 'description']"
