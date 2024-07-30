@@ -37,20 +37,22 @@
 
     <div class="formgrid grid">
         <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Old IC</label>
-            <p class="text-base">
-                <lcms-clipboard-copy [textToCopy]="contributor?.icNo"></lcms-clipboard-copy>
-            </p>
-        </div>
-        <div class="field col-3 mb-6">
             <label class="text-gray-900 uppercase text-sm font-bold">Current Military No</label>
             <p class="text-base">
                 <lcms-clipboard-copy [textToCopy]="contributor?.currentService?.militaryNo"></lcms-clipboard-copy>
             </p>
         </div>
         <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">BirthDate</label>
-            <p class="text-base">{{ contributor?.birthDate | date:'yyyy-mm-dd' }}</p>
+            <label class="text-gray-900 uppercase text-sm font-bold">Old IC</label>
+            <p class="text-base">
+                <lcms-clipboard-copy [textToCopy]="contributor?.icNo"></lcms-clipboard-copy>
+            </p>
+        </div>
+        <div class="field col-3 mb-6">
+            <label class="text-gray-900 uppercase text-sm font-bold">NRIC</label>
+            <p class="text-base">
+                <lcms-clipboard-copy [textToCopy]="contributor?.nricNo"></lcms-clipboard-copy>
+            </p>
         </div>
         <div class="field col-3 mb-6">
             <label class="text-gray-900 uppercase text-sm font-bold">Registered Date</label>
@@ -382,54 +384,77 @@
         </p-tabPanel>
         <p-tabPanel header="Additional Infos">
             <div class="formgrid grid py-3">
+                <h3 class="m-0 col-12 mb-5">Personal Data</h3>
                 <div class="field col-4 mb-6">
-                    <label class="text-gray-500 text-base">Name</label>
-                    <p>{{ contributor?.name }}</p>
+                    <label class="text-gray-900 uppercase text-sm font-bold">NRIC</label>
+                    <p class="text-base">{{ contributor?.nricNo }}</p>
                 </div>
                 <div class="field col-4 mb-6">
-                    <label class="text-gray-500 text-base">NRIC</label>
-                    <p>{{ contributor?.nricNo }}</p>
+                    <label class="text-gray-900 uppercase text-sm font-bold">BirthDate</label>
+                    <p class="text-base">{{ contributor?.birthDate | date:'yyyy-mm-dd' }}</p>
                 </div>
                 <div class="field col-4 mb-6">
-                    <label class="text-gray-500 text-base">BirthDate</label>
-                    <p>{{ contributor?.birthDate | date:'yyyy-mm-dd' }}</p>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Service</label>
+                    <p class="text-base">{{ contributor?.currentService?.militaryService | militaryServicePipe }}</p>
                 </div>
                 <div class="field col-4 mb-6">
-                    <label class="text-gray-500 text-base">Registered Date</label>
-                    <p>{{ contributor?.registeredDate | date:'yyyy-mm-dd' }}</p>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Personal Mobile</label>
+                    <p class="text-base">{{ contributor?.personalMobile || 'Tiada Maklumat' }}</p>
                 </div>
                 <div class="field col-4 mb-6">
-                    <label class="text-gray-500 text-base">Current Military No</label>
-                    <p>{{ contributor?.militaryNo }}</p>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Personal Phone</label>
+                    <p class="text-base">{{ contributor?.personalPhone || 'Tiada Maklumat' }}</p>
                 </div>
                 <div class="field col-4 mb-6">
-                    <label class="text-gray-500 text-base">Service</label>
-                    <p>{{ contributor?.currentService?.militaryService | militaryServicePipe }}</p>
-                </div>
-                <div class="field col-4 mb-6">
-                    <label class="text-gray-500 text-base">Gender</label>
-                    <p>{{ contributor?.gender | genderPipe }}</p>
-                </div>
-                <div class="field col-4 mb-6">
-                    <label class="text-gray-500 text-base">Religion</label>
-                    <p>{{ contributor?.religion | religionPipe }}</p>
-                </div>
-                <div class="field col-4 mb-6">
-                    <label class="text-gray-500 text-base">Personal Phone</label>
-                    <p>{{ contributor?.personalPhone || 'Tiada Maklumat' }}</p>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Personal Email</label>
+                    <p class="text-base">{{ contributor?.personalEmail || 'Tiada Maklumat' }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500 text-base">Personal Email</label>
-                    <p>{{ contributor?.personalEmail || 'Tiada Maklumat' }}</p>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Personal Address 1</label>
+                    <p class="text-base">{{ contributor?.personalAddress1 || 'Tiada Maklumat' }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-500 text-base">Personal Address</label>
-                    <p>{{ contributor?.personalAddress1 || 'Tiada Maklumat' }}</p>
-                    <p>{{ contributor?.personalAddress2 }}</p>
-                    <p>{{ contributor?.personalAddress3 }}</p>
+                    <label class="text-gray-900 uppercase text-sm font-bold">Personal Address 2</label>
+                    <p class="text-base">{{ contributor?.personalAddress2 || 'Tiada Maklumat' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-900 uppercase text-sm font-bold">Personal Address 3</label>
+                    <p class="text-base">{{ contributor?.personalAddress3 || 'Tiada Maklumat' }}</p>
                 </div>
             </div>
-
+        </p-tabPanel>
+        <p-tabPanel header="Finance">
+            <div class="formgrid grid py-3">
+                <h3 class="m-0 col-12 mb-5">Finance Data</h3>
+                <div class="field col-6 mb-6">
+                    <label class="text-gray-900 uppercase text-sm font-bold">Bank Name</label>
+                    <p class="text-base">Maybank Berhad</p>
+                </div>
+                <div class="field col-6 mb-6">
+                    <label class="text-gray-900 uppercase text-sm font-bold">Bank Account Number</label>
+                    <p class="text-base">561100552134</p>
+                </div>
+                <div class="field col-6 mb-6">
+                    <label class="text-gray-900 uppercase text-sm font-bold">Affin Loan</label>
+                    <p class="text-base">{{ contributor?.currentService.affinLoan }}</p>
+                </div>
+                <div class="field col-6 mb-6">
+                    <label class="text-gray-900 uppercase text-sm font-bold">Affin Loan Amount</label>
+                    <p class="text-base">{{ contributor?.currentService?.affinLoanAmount }}</p>
+                </div>
+                <div class="field col-6 mb-6">
+                    <label class="text-gray-900 uppercase text-sm font-bold">Government Loan</label>
+                    <p class="text-base">{{ contributor?.currentService?.governmentDebt }}</p>
+                </div>
+                <div class="field col-6 mb-6">
+                    <label class="text-gray-900 uppercase text-sm font-bold">Government Loan Amount</label>
+                    <p class="text-base">{{ contributor?.currentService?.governmentDebtAmount }}</p>
+                </div>
+                <div class="field col-6">
+                    <label class="text-gray-900 uppercase text-sm font-bold">Insolvency Status</label>
+                    <p class="text-base">No</p>
+                </div>
+            </div>
         </p-tabPanel>
     </p-tabView>
 </div>

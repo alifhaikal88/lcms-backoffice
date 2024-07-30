@@ -25,9 +25,9 @@ import {filter} from 'rxjs/operators';
 import {ContextMenu} from 'primeng/contextmenu';
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {Contribution} from "@app/shared/models/contribution.model";
-import {ContributorAudit, ContributorAuditResult} from "@app/shared/models/contributor-audit.model";
 import {ContributorBeneficiary} from "@app/shared/models/contributor-beneficiary.model";
 import {ContributorService} from "@app/shared/models/contributor-service.model";
+import {selectContributorService} from "@app/registry/contributor-services/store/contributor-service.selector";
 
 @UntilDestroy()
 @Component({
@@ -35,6 +35,7 @@ import {ContributorService} from "@app/shared/models/contributor-service.model";
     templateUrl: './contributor-detail.page.html',
 })
 export class ContributorDetailPage implements OnInit, OnDestroy {
+    contributorService$: Observable<ContributorService>;
     contributor$: Observable<Contributor>;
     contributor!: Contributor;
     contributorAccounts$: Observable<ContributorAccount[]>;
@@ -54,6 +55,7 @@ export class ContributorDetailPage implements OnInit, OnDestroy {
         private confirmationService: ConfirmationService) {
         this.contributor$ = this.store.pipe(select(selectContributor));
         this.contributorAccounts$ = this.store.pipe(select(selectContributorAccounts));
+        this.contributorService$ = this.store.pipe(select(selectContributorService));
         this.contributorServices$ = this.store.pipe(select(selectContributorServices));
         this.contributorBeneficiaries$ = this.store.pipe(select(selectContributorBeneficiaries));
         this.contributions$ = this.store.pipe(select(selectContributions));
