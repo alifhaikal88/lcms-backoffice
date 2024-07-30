@@ -44,7 +44,9 @@ export class AttachmentEffect {
                 .pipe(
                     mergeMap((success) => [
                         addAttachmentSuccessAction( {message: ''}),
-                        findPagedCountryCodesAction({filter: '', page: 1}),
+                        findPagedCountryCodesAction({filter: '',
+                            limit:100,
+                            page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

@@ -31,7 +31,7 @@ export const FIND_BUSINESS_MONTHS_ERROR = '[BusinessYear] Find Business Months E
 
 export const findPagedBusinessYearsAction = createAction(
     FIND_PAGED_BUSINESS_YEARS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedBusinessYearsSuccessAction = createAction(
     FIND_PAGED_BUSINESS_YEARS_SUCCESS,

@@ -25,7 +25,7 @@ export const REMOVE_BUSINESS_MONTH_ERROR = '[BusinessMonth] Remove Business Mont
 
 export const findPagedBusinessMonthsAction = createAction(
     FIND_PAGED_BUSINESS_MONTHS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedBusinessMonthsSuccessAction = createAction(
     FIND_PAGED_BUSINESS_MONTHS_SUCCESS,

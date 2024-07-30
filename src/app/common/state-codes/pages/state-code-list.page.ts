@@ -40,11 +40,19 @@ export class StateCodeListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedStateCodesAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedStateCodesAction({
+            filter: this.searchForm.controls['filter'].value,
+            limit: 100,
+            page: 1
+        }));
     }
 
     reset() {
-        this.store.dispatch(findPagedStateCodesAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedStateCodesAction({
+            filter: '',
+            limit: 100,
+            page: 1
+        }));
         this.searchForm.controls['filter'].setValue('');
     }
 
@@ -54,6 +62,7 @@ export class StateCodeListPage implements OnInit {
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedStateCodesAction({
             filter: '',
+            limit: 100,
             page: computedPage,
         }));
     }

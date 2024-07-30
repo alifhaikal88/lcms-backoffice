@@ -40,7 +40,10 @@ export class AccountCodeEffects {
     findPagedAccountCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedAccountCodesAction),
-            switchMap(action => this.commonService.findPagedAccountCodes(action.filter, action.page)
+            switchMap(action => this.commonService.findPagedAccountCodes(
+                action.filter,
+                action.limit,
+                action.page)
                 .pipe(
                     map((result) => findPagedAccountCodesSuccessAction(result)),
                     catchError(error => of(findPagedAccountCodesErrorAction(error)))
@@ -73,7 +76,7 @@ export class AccountCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveAccountCodeSuccessAction(success),
-                        findPagedAccountCodesAction({filter: '', page: 1}),
+                        findPagedAccountCodesAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +105,7 @@ export class AccountCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateAccountCodeSuccessAction(success),
-                        findPagedAccountCodesAction({filter: '', page: 1}),
+                        findPagedAccountCodesAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +134,7 @@ export class AccountCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeAccountCodeSuccessAction(success),
-                        findPagedAccountCodesAction({filter: '', page: 1}),
+                        findPagedAccountCodesAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

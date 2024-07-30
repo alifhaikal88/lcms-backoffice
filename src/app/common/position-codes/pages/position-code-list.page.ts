@@ -40,11 +40,19 @@ export class PositionCodeListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedPositionCodesAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedPositionCodesAction({
+            filter: this.searchForm.controls['filter'].value,
+            limit: 100,
+            page: 1
+        }));
     }
 
     reset() {
-        this.store.dispatch(findPagedPositionCodesAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedPositionCodesAction({
+            filter: '',
+            limit: 100,
+            page: 1
+        }));
         this.searchForm.controls['filter'].setValue('');
     }
 
@@ -54,6 +62,7 @@ export class PositionCodeListPage implements OnInit {
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedPositionCodesAction({
             filter: '',
+            limit: 100,
             page: computedPage,
         }));
     }

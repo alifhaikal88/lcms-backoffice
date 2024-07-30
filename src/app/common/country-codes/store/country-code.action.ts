@@ -25,7 +25,7 @@ export const REMOVE_COUNTRY_CODE_ERROR = '[CountryCode] Remove Country Code Erro
 
 export const findPagedCountryCodesAction = createAction(
     FIND_PAGED_COUNTRY_CODES,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedCountryCodesSuccessAction = createAction(
     FIND_PAGED_COUNTRY_CODES_SUCCESS,

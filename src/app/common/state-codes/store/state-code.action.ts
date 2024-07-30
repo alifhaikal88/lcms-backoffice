@@ -25,7 +25,7 @@ export const REMOVE_STATE_CODE_ERROR = '[StateCode] Remove State Code Error';
 
 export const findPagedStateCodesAction = createAction(
     FIND_PAGED_STATE_CODES,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedStateCodesSuccessAction = createAction(
     FIND_PAGED_STATE_CODES_SUCCESS,

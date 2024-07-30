@@ -25,7 +25,7 @@ export const REMOVE_ACCOUNT_CODE_ERROR = '[AccountCode] Remove Account Code Erro
 
 export const findPagedAccountCodesAction = createAction(
     FIND_PAGED_ACCOUNT_CODES,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedAccountCodesSuccessAction = createAction(
     FIND_PAGED_ACCOUNT_CODES_SUCCESS,

@@ -40,7 +40,7 @@ export class PositionCodeEffects {
     findPagedPositionCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedPositionCodesAction),
-            switchMap(action => this.commonService.findPagedPositionCodes(action.filter, action.page)
+            switchMap(action => this.commonService.findPagedPositionCodes(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedPositionCodesSuccessAction(result)),
                     catchError(error => of(findPagedPositionCodesErrorAction(error)))
@@ -73,7 +73,7 @@ export class PositionCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         savePositionCodeSuccessAction(success),
-                        findPagedPositionCodesAction({filter: '', page: 1}),
+                        findPagedPositionCodesAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class PositionCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updatePositionCodeSuccessAction(success),
-                        findPagedPositionCodesAction({filter: '', page: 1}),
+                        findPagedPositionCodesAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class PositionCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removePositionCodeSuccessAction(success),
-                        findPagedPositionCodesAction({filter: '', page: 1}),
+                        findPagedPositionCodesAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

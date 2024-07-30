@@ -54,6 +54,7 @@ export class CountryCodeLookup implements ControlValueAccessor, OnInit, OnChange
     ngOnInit() {
         this.store.dispatch(findPagedCountryCodesAction({
             filter: this.filterCtl.value,
+            limit:100,
             page: 1,
         }));
         this.focusOnInput();
@@ -107,6 +108,7 @@ export class CountryCodeLookup implements ControlValueAccessor, OnInit, OnChange
     search() {
         this.store.dispatch(findPagedCountryCodesAction({
             filter: this.filterCtl.value,
+            limit:100,
             page: 1,
         }));
         this.focusOnInput();
@@ -123,6 +125,7 @@ export class CountryCodeLookup implements ControlValueAccessor, OnInit, OnChange
         const page = (offset / limit) + 1;
         this.store.dispatch(findPagedCountryCodesAction({
             filter: this.filterCtl.value,
+            limit:100,
             page,
         }));
     }

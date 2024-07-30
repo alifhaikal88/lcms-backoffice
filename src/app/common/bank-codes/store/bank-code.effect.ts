@@ -40,7 +40,7 @@ export class BankCodeEffects {
     findPagedBankCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedBankCodesAction),
-            switchMap(action => this.commonService.findPagedBankCodes(action.filter, action.page)
+            switchMap(action => this.commonService.findPagedBankCodes(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedBankCodesSuccessAction(result)),
                     catchError(error => of(findPagedBankCodesErrorAction(error)))
@@ -75,7 +75,7 @@ export class BankCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveBankCodeSuccessAction(success),
-                        findPagedBankCodesAction({filter: '', page: 1}),
+                        findPagedBankCodesAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -104,7 +104,7 @@ export class BankCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateBankCodeSuccessAction(success),
-                        findPagedBankCodesAction({filter: '', page: 1}),
+                        findPagedBankCodesAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -133,7 +133,7 @@ export class BankCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeBankCodeSuccessAction(success),
-                        findPagedBankCodesAction({filter: '', page: 1}),
+                        findPagedBankCodesAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

@@ -40,7 +40,7 @@ export class BusinessYearEffects {
     findPagedBusinessYear$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedBusinessYearsAction),
-            switchMap(action => this.commonService.findPagedBusinessYears(action.filter, action.page)
+            switchMap(action => this.commonService.findPagedBusinessYears(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedBusinessYearsSuccessAction(result)),
                     catchError(error => of(findPagedBusinessYearsErrorAction(error)))
@@ -73,7 +73,7 @@ export class BusinessYearEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateBusinessYearSuccessAction(success),
-                        findPagedBusinessYearsAction({filter: '', page: 1}),
+                        findPagedBusinessYearsAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class BusinessYearEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeBusinessYearSuccessAction(success),
-                        findPagedBusinessYearsAction({filter: '', page: 1}),
+                        findPagedBusinessYearsAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

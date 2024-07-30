@@ -54,6 +54,7 @@ export class DepartmentLookup implements ControlValueAccessor, OnInit, OnChanges
     ngOnInit() {
         this.store.dispatch(findPagedDepartmentsAction({
             filter: this.filterCtl.value,
+            limit:100,
             page: 1,
         }));
         this.focusOnInput();
@@ -107,6 +108,7 @@ export class DepartmentLookup implements ControlValueAccessor, OnInit, OnChanges
     search() {
         this.store.dispatch(findPagedDepartmentsAction({
             filter: this.filterCtl.value,
+            limit:100,
             page: 1,
         }));
         this.focusOnInput();
@@ -123,6 +125,7 @@ export class DepartmentLookup implements ControlValueAccessor, OnInit, OnChanges
         const page = (offset / limit) + 1;
         this.store.dispatch(findPagedDepartmentsAction({
             filter: this.filterCtl.value,
+            limit:100,
             page,
         }));
     }

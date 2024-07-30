@@ -106,6 +106,7 @@ export class BankCodeLookup implements ControlValueAccessor, OnInit, OnChanges, 
     search() {
         this.store.dispatch(findPagedBankCodesAction({
             filter: this.filterCtl.value,
+            limit:100,
             page: 1,
         }));
         this.focusOnInput();
@@ -122,6 +123,7 @@ export class BankCodeLookup implements ControlValueAccessor, OnInit, OnChanges, 
         const page = (offset / limit) + 1;
         this.store.dispatch(findPagedBankCodesAction({
             filter: this.filterCtl.value,
+            limit:100,
             page,
         }));
     }

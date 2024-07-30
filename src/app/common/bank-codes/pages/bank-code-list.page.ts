@@ -40,11 +40,19 @@ export class BankCodeListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedBankCodesAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedBankCodesAction({
+            filter: this.searchForm.controls['filter'].value,
+            limit: 100,
+            page: 1
+        }));
     }
 
     reset() {
-        this.store.dispatch(findPagedBankCodesAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedBankCodesAction({
+            filter: '',
+            limit: 100,
+            page: 1
+        }));
         this.searchForm.controls['filter'].setValue('');
     }
 
@@ -54,6 +62,7 @@ export class BankCodeListPage implements OnInit {
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedBankCodesAction({
             filter: this.searchForm.controls['filter'].value,
+            limit: 100,
             page: computedPage,
         }));
     }

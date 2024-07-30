@@ -24,8 +24,8 @@ export class CommonService {
     // DEPARTMENT
     // ============================================================================================
 
-    findPagedDepartments(filter: string, page: number): Observable<DepartmentResult> {
-        const url = `${this.ENDPOINT_API}/departments?filter=${filter}&page=${page}`;
+    findPagedDepartments(filter: string, limit:number, page: number): Observable<DepartmentResult> {
+        const url = `${this.ENDPOINT_API}/departments?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<DepartmentResult>(url);
     }
 
@@ -64,8 +64,8 @@ export class CommonService {
     // POSITION CODE
     // ============================================================================================
 
-    findPagedPositionCodes(filter: string, page: number): Observable<PositionCodeResult> {
-        const url = `${this.ENDPOINT_API}/position-codes?filter=${filter}&page=${page}`;
+    findPagedPositionCodes(filter: string, limit:number, page: number): Observable<PositionCodeResult> {
+        const url = `${this.ENDPOINT_API}/position-codes?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<PositionCodeResult>(url);
     }
 
@@ -98,8 +98,8 @@ export class CommonService {
     // COUNTRY CODE
     // ============================================================================================
 
-    findPagedCountryCodes(filter: string, page: number): Observable<CountryCodeResult> {
-        const url = `${this.ENDPOINT_API}/country-codes?filter=${filter}&page=${page}`;
+    findPagedCountryCodes(filter: string, limit:number, page: number): Observable<CountryCodeResult> {
+        const url = `${this.ENDPOINT_API}/country-codes?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<CountryCodeResult>(url);
     }
 
@@ -132,8 +132,8 @@ export class CommonService {
     // STATE CODE
     // ============================================================================================
 
-    findPagedStateCodes(filter: string, page: number): Observable<StateCodeResult> {
-        const url = `${this.ENDPOINT_API}/state-codes?filter=${filter}&page=${page}`;
+    findPagedStateCodes(filter: string, limit:number, page: number): Observable<StateCodeResult> {
+        const url = `${this.ENDPOINT_API}/state-codes?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<StateCodeResult>(url);
     }
 
@@ -166,8 +166,8 @@ export class CommonService {
     // BANK CODE
     // ============================================================================================
 
-    findPagedBankCodes(filter: string, page: number): Observable<BankCodeResult> {
-        const url = `${this.ENDPOINT_API}/bank-codes?filter=${filter}&page=${page}`;
+    findPagedBankCodes(filter: string, limit:number, page: number): Observable<BankCodeResult> {
+        const url = `${this.ENDPOINT_API}/bank-codes?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<BankCodeResult>(url);
     }
 
@@ -200,8 +200,8 @@ export class CommonService {
     // ACCOUNT CODE
     // ============================================================================================
 
-    findPagedAccountCodes(filter: string, page: number): Observable<AccountCodeResult> {
-        const url = `${this.ENDPOINT_API}/account-codes?filter=${filter}&page=${page}`;
+    findPagedAccountCodes(filter: string, limit:number, page: number): Observable<AccountCodeResult> {
+        const url = `${this.ENDPOINT_API}/account-codes?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<AccountCodeResult>(url);
     }
 
@@ -242,8 +242,8 @@ export class CommonService {
     // BUSINESS YEAR
     // ============================================================================================
 
-    findPagedBusinessYears(filter: string, page: number): Observable<BusinessYearResult> {
-        const url = `${this.ENDPOINT_API}/business-years?filter=${filter}&page=${page}`;
+    findPagedBusinessYears(filter: string, limit:number, page: number): Observable<BusinessYearResult> {
+        const url = `${this.ENDPOINT_API}/business-years?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<BusinessYearResult>(url);
     }
 
@@ -277,8 +277,8 @@ export class CommonService {
     // BUSINESS MONTH
     // ============================================================================================
 
-    findPagedBusinessMonths(filter: string, page: number): Observable<BusinessMonthResult> {
-        const url = `${this.ENDPOINT_API}/business-months?filter=${filter}&page=${page}`;
+    findPagedBusinessMonths(filter: string, limit:number, page: number): Observable<BusinessMonthResult> {
+        const url = `${this.ENDPOINT_API}/business-months?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<BusinessMonthResult>(url);
     }
 

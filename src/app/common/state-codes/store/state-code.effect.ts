@@ -40,7 +40,7 @@ export class StateCodeEffects {
     findPagedStateCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedStateCodesAction),
-            switchMap(action => this.commonService.findPagedStateCodes(action.filter, action.page)
+            switchMap(action => this.commonService.findPagedStateCodes(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedStateCodesSuccessAction(result)),
                     catchError(error => of(findPagedStateCodesErrorAction(error)))
@@ -73,7 +73,7 @@ export class StateCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveStateCodeSuccessAction(success),
-                        findPagedStateCodesAction({filter: '', page: 1}),
+                        findPagedStateCodesAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class StateCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateStateCodeSuccessAction(success),
-                        findPagedStateCodesAction({filter: '', page: 1}),
+                        findPagedStateCodesAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class StateCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeStateCodeSuccessAction(success),
-                        findPagedStateCodesAction({filter: '', page: 1}),
+                        findPagedStateCodesAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

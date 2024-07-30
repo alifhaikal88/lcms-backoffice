@@ -40,11 +40,19 @@ export class DepartmentListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedDepartmentsAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedDepartmentsAction({
+            filter: this.searchForm.controls['filter'].value,
+            limit: 100,
+            page: 1
+        }));
     }
 
     reset() {
-        this.store.dispatch(findPagedDepartmentsAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedDepartmentsAction({
+            filter: '',
+            limit: 100,
+            page: 1
+        }));
         this.searchForm.controls['filter'].setValue('');
     }
 
@@ -54,6 +62,7 @@ export class DepartmentListPage implements OnInit {
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedDepartmentsAction({
             filter: '',
+            limit: 100,
             page: computedPage,
         }));
     }

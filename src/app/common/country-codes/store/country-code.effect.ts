@@ -40,7 +40,7 @@ export class CountryCodeEffects {
     findPagedCountryCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedCountryCodesAction),
-            switchMap(action => this.commonService.findPagedCountryCodes(action.filter, action.page)
+            switchMap(action => this.commonService.findPagedCountryCodes(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedCountryCodesSuccessAction(result)),
                     catchError(error => of(findPagedCountryCodesErrorAction(error)))
@@ -73,7 +73,7 @@ export class CountryCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveCountryCodeSuccessAction(success),
-                        findPagedCountryCodesAction({filter: '', page: 1}),
+                        findPagedCountryCodesAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class CountryCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateCountryCodeSuccessAction(success),
-                        findPagedCountryCodesAction({filter: '', page: 1}),
+                        findPagedCountryCodesAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class CountryCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeCountryCodeSuccessAction(success),
-                        findPagedCountryCodesAction({filter: '', page: 1}),
+                        findPagedCountryCodesAction({filter: '', limit:100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
