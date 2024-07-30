@@ -406,13 +406,27 @@
                     <label class="text-gray-500 text-base">Service</label>
                     <p>{{ contributor?.currentService?.militaryService | militaryServicePipe }}</p>
                 </div>
-                <div class="field col-4">
+                <div class="field col-4 mb-6">
                     <label class="text-gray-500 text-base">Gender</label>
                     <p>{{ contributor?.gender | genderPipe }}</p>
                 </div>
-                <div class="field col-4">
+                <div class="field col-4 mb-6">
                     <label class="text-gray-500 text-base">Religion</label>
                     <p>{{ contributor?.religion | religionPipe }}</p>
+                </div>
+                <div class="field col-4 mb-6">
+                    <label class="text-gray-500 text-base">Personal Phone</label>
+                    <p>{{ contributor?.personalPhone || 'Tiada Maklumat' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500 text-base">Personal Email</label>
+                    <p>{{ contributor?.personalEmail || 'Tiada Maklumat' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-500 text-base">Personal Address</label>
+                    <p>{{ contributor?.personalAddress1 || 'Tiada Maklumat' }}</p>
+                    <p>{{ contributor?.personalAddress2 }}</p>
+                    <p>{{ contributor?.personalAddress3 }}</p>
                 </div>
             </div>
 
