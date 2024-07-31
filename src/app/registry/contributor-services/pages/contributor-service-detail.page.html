@@ -168,14 +168,11 @@
         <p-tabPanel header="Kenyataan Perkhidmatan">
             <p-table
                 [value]="[
-                { key: 'Discharge', value: contributorService?.dischargeCode?.code },
-                { key: 'EOS', value: contributorService?.eosCode?.code },
-                { key: 'Affin Loan', value: contributorService?.affinLoan },
-                { key: 'Affin Loan Amount', value: contributorService?.affinLoanAmount },
-                { key: 'Government Debt', value: contributorService?.governmentDebt },
-                { key: 'Government Debt Amount', value: contributorService?.governmentDebtAmount },
-                { key: 'Verified Days', value: contributorService?.verifiedDays },
-                { key: 'Unverified Days', value: contributorService?.unverifiedDays }
+                { key: 'Discharge', value: contributorService?.dischargeCode?.code || 'NA' },
+                { key: 'EOS', value: contributorService?.eosCode?.code || 'NA' },
+
+                { key: 'Verified Days', value: contributorService?.verifiedDays || 'NA'},
+                { key: 'Unverified Days', value: contributorService?.unverifiedDays || 'NA'}
                 ]">
                 <ng-template pTemplate="header">
                     <tr>
