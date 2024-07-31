@@ -68,8 +68,8 @@ export class RegistryService {
     // DISCHARGE CODE
     // ============================================================================================
 
-    findPagedDischargeCodes(filter: string, page: number): Observable<DischargeCodeResult> {
-        const url = `${this.ENDPOINT_API}/discharge-codes?filter=${filter}&page=${page}`;
+    findPagedDischargeCodes(filter: string, limit: number, page: number): Observable<DischargeCodeResult> {
+        const url = `${this.ENDPOINT_API}/discharge-codes?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<DischargeCodeResult>(url);
     }
 
@@ -108,8 +108,8 @@ export class RegistryService {
     // EOS CODE
     // ============================================================================================
 
-    findPagedEosCodes(filter: string, page: number): Observable<EosCodeResult> {
-        const url = `${this.ENDPOINT_API}/eos-codes?filter=${filter}&page=${page}`;
+    findPagedEosCodes(filter: string, limit: number, page: number): Observable<EosCodeResult> {
+        const url = `${this.ENDPOINT_API}/eos-codes?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<EosCodeResult>(url);
     }
 
@@ -148,8 +148,8 @@ export class RegistryService {
     // SECTION CODE
     // ============================================================================================
 
-    findPagedSectionCodes(filter: string, page: number): Observable<SectionCodeResult> {
-        const url = `${this.ENDPOINT_API}/section-codes?filter=${filter}&page=${page}`;
+    findPagedSectionCodes(filter: string, limit: number, page: number): Observable<SectionCodeResult> {
+        const url = `${this.ENDPOINT_API}/section-codes?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<SectionCodeResult>(url);
     }
 
@@ -187,8 +187,8 @@ export class RegistryService {
     // UNIT CODE
     // ============================================================================================
 
-    findPagedUnitCodes(filter: string, page: number): Observable<UnitCodeResult> {
-        const url = `${this.ENDPOINT_API}/unit-codes?filter=${filter}&page=${page}`;
+    findPagedUnitCodes(filter: string, limit: number, page: number): Observable<UnitCodeResult> {
+        const url = `${this.ENDPOINT_API}/unit-codes?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<UnitCodeResult>(url);
     }
 
@@ -226,8 +226,8 @@ export class RegistryService {
     // RANK CODE
     // ============================================================================================
 
-    findPagedRankCodes(filter: string, page: number): Observable<RankCodeResult> {
-        const url = `${this.ENDPOINT_API}/rank-codes?filter=${filter}&page=${page}`;
+    findPagedRankCodes(filter: string, limit: number, page: number): Observable<RankCodeResult> {
+        const url = `${this.ENDPOINT_API}/rank-codes?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<RankCodeResult>(url);
     }
 
@@ -265,8 +265,8 @@ export class RegistryService {
     // DORMANT CODE
     // ============================================================================================
 
-    findPagedDormantCodes(filter: string, page: number): Observable<DormantCodeResult> {
-        const url = `${this.ENDPOINT_API}/dormant-codes?filter=${filter}&page=${page}`;
+    findPagedDormantCodes(filter: string, limit: number, page: number): Observable<DormantCodeResult> {
+        const url = `${this.ENDPOINT_API}/dormant-codes?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<DormantCodeResult>(url);
     }
 
@@ -304,8 +304,8 @@ export class RegistryService {
     // CONTRIBUTION CODE
     // ============================================================================================
 
-    findPagedContributionCodes(filter: string, page: number): Observable<ContributionCodeResult> {
-        const url = `${this.ENDPOINT_API}/contribution-codes?filter=${filter}&page=${page}`;
+    findPagedContributionCodes(filter: string, limit: number, page: number): Observable<ContributionCodeResult> {
+        const url = `${this.ENDPOINT_API}/contribution-codes?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributionCodeResult>(url);
     }
 
@@ -343,14 +343,14 @@ export class RegistryService {
     // CONTRIBUTOR
     // ============================================================================================
 
-    findPagedContributors(filter: string, militaryService: MilitaryService, contributorStatus: ContributorStatus, page: number): Observable<ContributorResult> {
+    findPagedContributors(filter: string, militaryService: MilitaryService, contributorStatus: ContributorStatus, limit: number, page: number): Observable<ContributorResult> {
         // Corrected URL:
-        const url = encodeURI(`${this.ENDPOINT_API}/contributors?filter=${filter}&militaryService=${militaryService}&contributorStatus=${contributorStatus}&page=${page}`);
+        const url = encodeURI(`${this.ENDPOINT_API}/contributors?filter=${filter}&militaryService=${militaryService}&contributorStatus=${contributorStatus}&limit=${limit}&page=${page}`);
         return this.http.get<ContributorResult>(url);
     }
 
-    // findPagedContributors(filter: string, contributorStatus: ContributorStatus, page: number): Observable<ContributorResult> {
-    //     const url = encodeURI(`${this.ENDPOINT_API}/contributors?filter=${filter}&contributorStatus=${contributorStatus}&page=${page}`);
+    // findPagedContributors(filter: string, contributorStatus: ContributorStatus, limit: number, page: number): Observable<ContributorResult> {
+    //     const url = encodeURI(`${this.ENDPOINT_API}/contributors?filter=${filter}&contributorStatus=${contributorStatus}&limit=${limit}&page=${page}`);
     //     return this.http.get<ContributorResult>(url);
     // }
 
@@ -392,7 +392,7 @@ export class RegistryService {
     }
 
     // audits
-    findPagedContributorAudits(fromDate: Date, toDate: Date, contributor: Contributor, page: number): Observable<ContributorAuditResult> {
+    findPagedContributorAudits(fromDate: Date, toDate: Date, contributor: Contributor, limit: number, page: number): Observable<ContributorAuditResult> {
         let url = `${this.ENDPOINT_API}/contributors/${contributor.uuid}/contributor-audits?`;
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
@@ -438,8 +438,8 @@ export class RegistryService {
     // CONTRIBUTOR SERVICE
     // =================================================================================================================
 
-    findPagedContributorServices(filter: string, serviceStatus: ContributorServiceStatus, page: number): Observable<ContributorServiceResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contributor-services?filter=${filter}&serviceStatus=${serviceStatus}&page=${page}`);
+    findPagedContributorServices(filter: string, serviceStatus: ContributorServiceStatus, limit: number, page: number): Observable<ContributorServiceResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-services?filter=${filter}&serviceStatus=${serviceStatus}&limit=${limit}&page=${page}`);
         return this.http.get<ContributorServiceResult>(url);
     }
 
@@ -459,7 +459,7 @@ export class RegistryService {
     }
 
     // audits
-    findPagedContributorServiceAudits(fromDate: Date, toDate: Date, service: ContributorService, page: number): Observable<ContributorServiceAuditResult> {
+    findPagedContributorServiceAudits(fromDate: Date, toDate: Date, service: ContributorService, limit: number, page: number): Observable<ContributorServiceAuditResult> {
         let url = `${this.ENDPOINT_API}/contributor-services/${service.uuid}/contributor-service-audits?`;
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
@@ -482,18 +482,18 @@ export class RegistryService {
     // CONTRIBUTOR ACCOUNT
     // =================================================================================================================
 
-    findPagedContributorAccounts(filter: string, accountStatus: ContributorAccountStatus, page: number): Observable<ContributorAccountResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts?filter=${filter}&accountStatus=${accountStatus}&page=${page}`);
+    findPagedContributorAccounts(filter: string, accountStatus: ContributorAccountStatus, limit: number, page: number): Observable<ContributorAccountResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts?filter=${filter}&accountStatus=${accountStatus}&limit=${limit}&page=${page}`);
         return this.http.get<ContributorAccountResult>(url);
     }
 
-    findPagedPredormantContributorAccounts(filter: string, page: number): Observable<ContributorAccountResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/predormant?filter=${filter}&page=${page}`);
+    findPagedPredormantContributorAccounts(filter: string, limit: number, page: number): Observable<ContributorAccountResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/predormant?filter=${filter}&limit=${limit}&page=${page}`);
         return this.http.get<ContributorAccountResult>(url);
     }
 
-    findPagedDormantContributorAccounts(filter: string, page: number): Observable<ContributorAccountResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/dormant?filter=${filter}&page=${page}`);
+    findPagedDormantContributorAccounts(filter: string, limit: number, page: number): Observable<ContributorAccountResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/dormant?filter=${filter}&limit=${limit}&page=${page}`);
         return this.http.get<ContributorAccountResult>(url);
     }
 
@@ -528,7 +528,7 @@ export class RegistryService {
     }
 
     // audits
-    findPagedContributorAccountAudits(fromDate: Date, toDate: Date, account: ContributorAccount, page: number): Observable<ContributorAccountAuditResult> {
+    findPagedContributorAccountAudits(fromDate: Date, toDate: Date, account: ContributorAccount, limit: number, page: number): Observable<ContributorAccountAuditResult> {
         let url = `${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/contributor-account-audits?`;
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
@@ -563,17 +563,17 @@ export class RegistryService {
         return this.http.get<ContributorRevision>(url);
     }
 
-    findAssignedContributorRevisions(filter: string, page: number): Observable<ContributorRevisionTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contributor-revisions/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedContributorRevisions(filter: string, limit: number, page: number): Observable<ContributorRevisionTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributorRevisionTaskSummaryResult>(url);
     }
 
-    findPooledContributorRevisions(filter: string, page: number): Observable<ContributorRevisionTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contributor-revisions/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledContributorRevisions(filter: string, limit: number, page: number): Observable<ContributorRevisionTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributorRevisionTaskSummaryResult>(url);
     }
 
-    findArchivedContributorRevisions(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ContributorRevisionRecordSummaryResult> {
+    findArchivedContributorRevisions(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<ContributorRevisionRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contributor-revisions/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -598,8 +598,8 @@ export class RegistryService {
         );
     }
 
-    findPagedContributorRevisions(filter: string, page: number): Observable<ContributorRevisionResult> {
-        const url = `${this.ENDPOINT_API}/contributor-revisions/contributorRevisions?filter=${filter}&page=${page}`;
+    findPagedContributorRevisions(filter: string, limit: number, page: number): Observable<ContributorRevisionResult> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/contributorRevisions?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributorRevisionResult>(url);
     }
 
@@ -654,17 +654,17 @@ export class RegistryService {
         return this.http.get<ContributionRevision>(url);
     }
 
-    findAssignedContributionRevisions(filter: string, page: number): Observable<ContributionRevisionTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contribution-revisions/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedContributionRevisions(filter: string, limit: number, page: number): Observable<ContributionRevisionTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributionRevisionTaskSummaryResult>(url);
     }
 
-    findPooledContributionRevisions(filter: string, page: number): Observable<ContributionRevisionTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contribution-revisions/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledContributionRevisions(filter: string, limit: number, page: number): Observable<ContributionRevisionTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributionRevisionTaskSummaryResult>(url);
     }
 
-    findArchivedContributionRevisions(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ContributionRevisionRecordSummaryResult> {
+    findArchivedContributionRevisions(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<ContributionRevisionRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contribution-revisions/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -689,8 +689,8 @@ export class RegistryService {
         );
     }
 
-    findPagedContributionRevisions(filter: string, page: number): Observable<ContributionRevisionResult> {
-        const url = `${this.ENDPOINT_API}/contribution-revisions/contributionRevisions?filter=${filter}&page=${page}`;
+    findPagedContributionRevisions(filter: string, limit: number, page: number): Observable<ContributionRevisionResult> {
+        const url = `${this.ENDPOINT_API}/contribution-revisions/contributionRevisions?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributionRevisionResult>(url);
     }
 
