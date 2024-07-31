@@ -10,7 +10,7 @@ import {
     updateBusinessMonthAction
 } from '@app/common/business-months/store/business-month.action';
 import {selectBusinessMonthResult} from '@app/common/business-months/store/business-month.selector';
-import {LIMIT_12} from "@app/app.constants";
+import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
 
 @Component({
@@ -38,6 +38,17 @@ export class BusinessMonthListPage implements OnInit {
     ngOnInit(): void {
     }
 
+    loadBusinessMonths($event: any) {
+        const limit = $event.rows || 10;
+        const offset = $event.first || 0;
+        const computedPage = (offset / limit) + 1;
+        this.store.dispatch(findPagedBusinessMonthsAction({
+            filter: this.searchForm.controls['filter'].value,
+            limit: limit,
+            page: computedPage,
+        }));
+    }
+
     search() {
         this.store.dispatch(findPagedBusinessMonthsAction({
             filter: this.searchForm.controls['filter'].value,
@@ -54,18 +65,6 @@ export class BusinessMonthListPage implements OnInit {
         }));
         this.searchForm.controls['filter'].setValue('');
     }
-
-    loadBusinessMonths($event: any) {
-        const limit = $event.rows || 10;
-        const offset = $event.first || 0;
-        const computedPage = (offset / limit) + 1;
-        this.store.dispatch(findPagedBusinessMonthsAction({
-            filter: this.searchForm.controls['filter'].value,
-            limit: limit,
-            page: computedPage,
-        }));
-    }
-
 
     show(): void {
         this.display = true;
@@ -112,4 +111,6 @@ export class BusinessMonthListPage implements OnInit {
     onGlobalFilter(event: Event) {
         var filter = (event.target as HTMLInputElement).value;
     }
+
+    protected readonly LIMIT = LIMIT;
 }
