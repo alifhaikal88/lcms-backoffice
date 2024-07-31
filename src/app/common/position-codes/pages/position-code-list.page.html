@@ -32,22 +32,17 @@
                 <p-table
                     dataKey="id"
                     [value]="(positionCodes$|async)?.data || []"
-                    [totalRecords]="(positionCodes$|async)?.totalSize || 0"
-                    [paginator]="true"
-                    [rows]="10"
                     [lazy]="true"
                     (onLazyLoad)="loadPositionCodes($event)"
                     [globalFilterFields]="['code', 'description']"
                     [rowHover]="true"
-                    [showCurrentPageReport]="true"
-                    [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
-
+                    [showCurrentPageReport]="true">
                     <ng-template pTemplate="header">
                         <tr>
                             <th class="col-2 text-left text-black-alpha-90">Code</th>
-                            <th class="col-7 text-left text-black-alpha-90">Name</th>
+                            <th class="text-left text-black-alpha-90">Name</th>
                             <th class="col-1 text-center text-black-alpha-90">Level</th>
-                            <th class="col-2 text-center text-black-alpha-90">Action</th>
+                            <th class="col-1 text-center text-black-alpha-90">Action</th>
                         </tr>
                     </ng-template>
                     <ng-template let-rowData pTemplate="body">
@@ -89,6 +84,11 @@
                         </div>
                     </ng-template>
                 </p-table>
+                <p-paginator
+                    (onPageChange)="loadPositionCodes($event)"
+                    [rows]="LIMIT"
+                    [totalRecords]="(positionCodes$|async)?.totalSize || 0"
+                    [rowsPerPageOptions]="[10, 20, 30]"/>
             </div>
         </div>
     </div>

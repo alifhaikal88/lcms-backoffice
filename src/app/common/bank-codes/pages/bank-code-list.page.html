@@ -2,7 +2,7 @@
     <div class="col-12">
         <p-toolbar styleClass="mb-3">
             <ng-template pTemplate="left">
-                <h5 class="m-0">Bank Codes</h5>
+                <h5 class="m-0">Bank Codes List</h5>
             </ng-template>
             <ng-template pTemplate="right">
                 <form [formGroup]="searchForm">
@@ -29,18 +29,14 @@
 
         <div class="lcms-list">
             <div class="p-card px-3 py-3">
-                <p-table #dt
+                <p-table
                          dataKey="id"
                          [value]="(bankCodes$|async)?.data || []"
-                         [totalRecords]="(bankCodes$|async)?.totalSize || 0"
-                         [paginator]="true"
-                         [rows]="10"
                          [lazy]="true"
                          (onLazyLoad)="loadBankCodes($event)"
                          [globalFilterFields]="['code', 'description']"
                          [rowHover]="true"
-                         [showCurrentPageReport]="true"
-                         [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                         [showCurrentPageReport]="true">
                     <ng-template pTemplate="header">
                         <tr>
                             <th class="col-2 text-left text-black-alpha-90">Code</th>
@@ -74,10 +70,11 @@
                             </td>
                         </tr>
                     </ng-template>
-                    <ng-template pTemplate="footer">
-                        <div class="flex align-items-center justify-content-center mt-6">
-                            In total, there are {{ (bankCodes$|async)?.totalSize }}
-                            bank codes.
+                    <ng-template pTemplate="summary">
+                        <div class="flex align-items-center justify-content-center">
+                            In total there are
+                            {{ (bankCodes$|async)?.totalSize }}
+                            Bank Codes.
                         </div>
                     </ng-template>
                     <ng-template pTemplate="emptymessage">
@@ -86,6 +83,11 @@
                         </div>
                     </ng-template>
                 </p-table>
+                <p-paginator
+                    (onPageChange)="loadBankCodes($event)"
+                    [rows]="LIMIT"
+                    [totalRecords]="(bankCodes$|async)?.totalSize || 0"
+                    [rowsPerPageOptions]="[10, 20, 30]"/>
             </div>
         </div>
     </div>

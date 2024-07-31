@@ -57,12 +57,12 @@ export class BankCodeListPage implements OnInit {
     }
 
     loadBankCodes($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
+        const limit = $event.rows || 10;
+        const offset = $event.first || 0;
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedBankCodesAction({
             filter: this.searchForm.controls['filter'].value,
-            limit: 100,
+            limit: limit,
             page: computedPage,
         }));
     }
@@ -118,4 +118,6 @@ export class BankCodeListPage implements OnInit {
     view(bankCode: BankCode) {
         this.router.navigate(['/common/bank-code', bankCode.code]);
     }
+
+    protected readonly LIMIT = LIMIT;
 }

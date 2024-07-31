@@ -57,12 +57,12 @@ export class CountryCodeListPage implements OnInit {
     }
 
     loadCountryCodes($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
+        const limit = $event.rows || 10;
+        const offset = $event.first || 0;
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedCountryCodesAction({
             filter: this.searchForm.controls['filter'].value,
-            limit: 100,
+            limit: limit,
             page: computedPage,
         }));
     }
@@ -118,4 +118,6 @@ export class CountryCodeListPage implements OnInit {
     view(countryCode: CountryCode) {
         this.router.navigate(['/common/country-code', countryCode.code]);
     }
+
+    protected readonly LIMIT = LIMIT;
 }

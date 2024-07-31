@@ -56,12 +56,12 @@ export class BusinessYearListPage implements OnInit {
     }
 
     loadBusinessYears($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
+        const limit = $event.rows || 10;
+        const offset = $event.first || 0;
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedBusinessYearsAction({
             filter: this.searchForm.controls['filter'].value,
-            limit: 100,
+            limit: limit,
             page: computedPage,
         }));
     }
@@ -111,4 +111,6 @@ export class BusinessYearListPage implements OnInit {
     onGlobalFilter(event: Event) {
         var filter = (event.target as HTMLInputElement).value;
     }
+
+    protected readonly LIMIT = LIMIT;
 }

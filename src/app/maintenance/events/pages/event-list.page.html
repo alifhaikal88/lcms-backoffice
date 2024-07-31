@@ -28,14 +28,14 @@
         </p-toolbar>
         <div class="lcms-list">
             <div class="p-card p-3">
-                <p-table #dt
+                <p-table
                          dataKey="id"
                          [value]="(events$|async)?.data || []"
                          [lazy]="true"
+                         (onLazyLoad)="loadEvents($event)"
                          [globalFilterFields]="['code', 'description']"
                          [rowHover]="true"
-                         [showCurrentPageReport]="true"
-                         [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                         [showCurrentPageReport]="true">
                     <ng-template pTemplate="header">
                         <tr>
                             <th class="col-2 text-left text-black-alpha-90">Code</th>
