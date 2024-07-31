@@ -27,6 +27,7 @@ export interface ContributorAccount extends MetaObject {
     currentT1Balance: number;
     currentT2Balance: number;
     currentTGBalance: number;
+    currentTcaBalance: number;
 
     // preeligibilities
     hajjWithdrawalPreeligibility: boolean;
@@ -45,6 +46,7 @@ export interface ContributorAccountResult {
 export const initContributorAccounts: ContributorAccount[] = [];
 
 export const initContributorAccount: ContributorAccount = {
+    currentTcaBalance: 0,
     lastContributionDate: undefined,
     currentT1Balance: 0, currentT2Balance: 0, currentTGBalance: 0,
     service: undefined,
