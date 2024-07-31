@@ -35,20 +35,21 @@ export class EventListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedEventsAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedEventsAction({filter: this.searchForm.controls['filter'].value, limit: 100, page: 1}));
     }
 
     reset() {
-        this.store.dispatch(findPagedEventsAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedEventsAction({filter: '', limit: 100, page: 1}));
         this.searchForm.controls['filter'].setValue('');
     }
 
     loadEvents($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
+        const limit = $event.rows || 10;
+        const offset = $event.first || 0;
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedEventsAction({
             filter: '',
+            limit: limit,
             page: computedPage,
         }));
     }
@@ -69,4 +70,6 @@ export class EventListPage implements OnInit {
     view(event: Event) {
         this.router.navigate(['/maintenance/events', event.code]);
     }
+
+    protected readonly LIMIT = LIMIT;
 }
