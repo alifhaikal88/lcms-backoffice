@@ -19,8 +19,8 @@ export class MaintenanceService {
     // EVENT
     // ============================================================================================
 
-    findPagedEvents(filter: string, page: number): Observable<EventResult> {
-        const url = `${this.ENDPOINT_API}/events?filter=${filter}&page=${page}`;
+    findPagedEvents(filter: string, limit:number, page: number): Observable<EventResult> {
+        const url = `${this.ENDPOINT_API}/events?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<EventResult>(url);
     }
 

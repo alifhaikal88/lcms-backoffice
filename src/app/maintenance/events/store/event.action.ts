@@ -40,7 +40,7 @@ export const DELETE_EVENT_CALLBACK_ERROR = '[Event] Delete Event Callback  Error
 
 export const findPagedEventsAction = createAction(
     FIND_PAGED_EVENTS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedEventsSuccessAction = createAction(
     FIND_PAGED_EVENTS_SUCCESS,

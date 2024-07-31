@@ -41,7 +41,10 @@ export class EventEffects {
     findPagedEvent$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedEventsAction),
-            switchMap(action => this.maintenanceService.findPagedEvents(action.filter, action.page)
+            switchMap(action => this.maintenanceService.findPagedEvents(
+                action.filter,
+                action.limit,
+                action.page)
                 .pipe(
                     map((result) => findPagedEventsSuccessAction(result)),
                     catchError(error => of(findPagedEventsErrorAction(error)))
