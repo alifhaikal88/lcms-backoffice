@@ -73,7 +73,7 @@ export const NAVIGATE_TO_CONTRIBUTORS = '[Contributor] Navigate to Contributor';
 
 export const findPagedContributorsAction = createAction(
     FIND_PAGED_CONTRIBUTORS,
-    props<{ filter: string, contributorStatus: ContributorStatus, militaryService: MilitaryService, page: number }>());
+    props<{ filter: string, limit: number, contributorStatus: ContributorStatus, militaryService: MilitaryService, page: number }>());
 
 export const findPagedContributorsSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTORS_SUCCESS,

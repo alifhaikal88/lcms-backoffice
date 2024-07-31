@@ -68,7 +68,7 @@
             </p-table>
             <p-paginator
                 (onPageChange)="loadBusinessMonths($event)"
-                [rows]="10"
+                [rows]="LIMIT"
                 [totalRecords]="(businessMonths$|async)?.totalSize || 0"
                 [rowsPerPageOptions]="[10, 20, 30]"/>
         </div>
