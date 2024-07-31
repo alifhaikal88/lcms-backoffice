@@ -2,7 +2,7 @@
     <div class="col-12">
         <p-toolbar styleClass="mb-3">
             <ng-template pTemplate="left">
-                <h5 class="m-0">Country Codes</h5>
+                <h5 class="m-0">Country Codes List</h5>
             </ng-template>
             <ng-template pTemplate="right">
                 <div class="p-card-footer flex justify-content-end flex-wrap">
@@ -34,16 +34,11 @@
                 <p-table
                          dataKey="id"
                          [value]="(countryCodes$|async)?.data || []"
-                         [totalRecords]="(countryCodes$|async)?.totalSize || 0"
-                         [paginator]="true"
-                         [rows]="10"
                          [lazy]="true"
                          (onLazyLoad)="loadCountryCodes($event)"
                          [globalFilterFields]="['code', 'description']"
                          [rowHover]="true"
-                         [showCurrentPageReport]="true"
-                         [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
-
+                         [showCurrentPageReport]="true">
                     <ng-template pTemplate="header">
                         <tr>
                             <th class="col-2 text-left text-black-alpha-90">Code</th>
@@ -88,6 +83,11 @@
                         </div>
                     </ng-template>
                 </p-table>
+                <p-paginator
+                    (onPageChange)="loadCountryCodes($event)"
+                    [rows]="LIMIT"
+                    [totalRecords]="(countryCodes$|async)?.totalSize || 0"
+                    [rowsPerPageOptions]="[10, 20, 30]"/>
             </div>
         </div>
     </div>

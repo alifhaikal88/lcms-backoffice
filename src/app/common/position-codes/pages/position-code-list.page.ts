@@ -57,12 +57,12 @@ export class PositionCodeListPage implements OnInit {
     }
 
     loadPositionCodes($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
+        const limit = $event.rows || 10;
+        const offset = $event.first || 0;
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedPositionCodesAction({
             filter: '',
-            limit: 100,
+            limit: limit,
             page: computedPage,
         }));
     }
@@ -118,4 +118,6 @@ export class PositionCodeListPage implements OnInit {
     view(positionCode: PositionCode) {
         this.router.navigate(['/data-management/position-codes', positionCode.code]);
     }
+
+    protected readonly LIMIT = LIMIT;
 }

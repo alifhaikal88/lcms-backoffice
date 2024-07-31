@@ -2,7 +2,7 @@
     <div class="col-12">
         <p-toolbar styleClass="mb-3">
             <ng-template pTemplate="left">
-                <h5 class="m-0">State Codes</h5>
+                <h5 class="m-0">State Codes List</h5>
             </ng-template>
             <ng-template pTemplate="right">
                 <form [formGroup]="searchForm">
@@ -32,20 +32,16 @@
                 <p-table #dt
                          dataKey="id"
                          [value]="(stateCodes$|async)?.data || []"
-                         [totalRecords]="(stateCodes$|async)?.totalSize || 0"
-                         [paginator]="true"
-                         [rows]="10"
                          [lazy]="true"
                          (onLazyLoad)="loadStateCodes($event)"
                          [globalFilterFields]="['code', 'description']"
                          [rowHover]="true"
-                         [showCurrentPageReport]="true"
-                         [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                         [showCurrentPageReport]="true">
                     <ng-template pTemplate="header">
                         <tr>
                             <th class="col-2 text-left text-black-alpha-90">Code</th>
-                            <th class="col-8 text-left text-black-alpha-90">Name</th>
-                            <th class="col-2 text-center text-black-alpha-90">Action</th>
+                            <th class="text-left text-black-alpha-90">Name</th>
+                            <th class="col-1 text-center text-black-alpha-90">Action</th>
                         </tr>
                     </ng-template>
                     <ng-template let-rowData pTemplate="body">
@@ -74,15 +70,11 @@
                             </td>
                         </tr>
                     </ng-template>
-                    <ng-template pTemplate="footer">
-                        <tr>
-                            <td colspan="12" class="bg-white border-0">
-                                <div class="flex align-items-center justify-content-center mt-6">
-                                    In total, there are {{ (stateCodes$|async)?.totalSize }}
-                                    state codes.
-                                </div>
-                            </td>
-                        </tr>
+                    <ng-template pTemplate="summary">
+                        <div class="flex align-items-center justify-content-center">
+                            In total, there are {{ (stateCodes$|async)?.totalSize }}
+                            state codes.
+                        </div>
                     </ng-template>
                     <ng-template pTemplate="emptymessage">
                         <div class="p-d-flex p-ai-center p-jc-between">
@@ -90,6 +82,11 @@
                         </div>
                     </ng-template>
                 </p-table>
+                <p-paginator
+                    (onPageChange)="loadStateCodes($event)"
+                    [rows]="LIMIT"
+                    [totalRecords]="(stateCodes$|async)?.totalSize || 0"
+                    [rowsPerPageOptions]="[10, 20, 30]"/>
             </div>
         </div>
     </div>

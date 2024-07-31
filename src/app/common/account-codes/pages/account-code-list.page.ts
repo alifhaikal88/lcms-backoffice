@@ -56,12 +56,12 @@ export class AccountCodeListPage implements OnInit {
     }
 
     loadAccountCodes($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
+        const limit = $event.rows || 10;
+        const offset = $event.first || 0;
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedAccountCodesAction({
             filter: this.searchForm.controls['filter'].value,
-            limit: 100,
+            limit: limit,
             page: computedPage,
         }));
     }
@@ -117,4 +117,6 @@ export class AccountCodeListPage implements OnInit {
     view(accountCode: AccountCode) {
         this.router.navigate(['/common/account-code', accountCode.code]);
     }
+
+    protected readonly LIMIT = LIMIT;
 }

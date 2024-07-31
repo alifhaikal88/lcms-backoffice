@@ -57,12 +57,12 @@ export class StateCodeListPage implements OnInit {
     }
 
     loadStateCodes($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
+        const limit = $event.rows || 10;
+        const offset = $event.first || 0;
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedStateCodesAction({
             filter: '',
-            limit: 100,
+            limit: limit,
             page: computedPage,
         }));
     }
@@ -118,4 +118,6 @@ export class StateCodeListPage implements OnInit {
     view(stateCode: StateCode) {
         this.router.navigate(['/data-management/state-codes', stateCode.code]);
     }
+
+    protected readonly LIMIT = LIMIT;
 }

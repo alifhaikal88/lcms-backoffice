@@ -57,12 +57,12 @@ export class DepartmentListPage implements OnInit {
     }
 
     loadDepartments($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
+        const limit = $event.rows || 10;
+        const offset = $event.first || 0;
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedDepartmentsAction({
             filter: '',
-            limit: 100,
+            limit: limit,
             page: computedPage,
         }));
     }
@@ -118,4 +118,6 @@ export class DepartmentListPage implements OnInit {
     view(department: Department) {
         this.router.navigate(['/data-management/departments', department.code]);
     }
+
+    protected readonly LIMIT = LIMIT;
 }
