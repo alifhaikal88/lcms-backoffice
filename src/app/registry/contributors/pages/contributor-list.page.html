@@ -27,15 +27,11 @@
             <p-table
                 dataKey="id"
                 [value]="(contributors$|async)?.data || []"
-                [totalRecords]="(contributors$|async)?.totalSize || 0"
-                [paginator]="true"
-                [rows]="10"
                 [lazy]="true"
                 (onLazyLoad)="loadContributors($event)"
                 [globalFilterFields]="['contributorNo']"
                 [rowHover]="true"
-                [showCurrentPageReport]="true"
-                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                [showCurrentPageReport]="true">
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="text-left col-1-25 text-black-alpha-90">{{
@@ -89,12 +85,24 @@
                         </td>
                     </tr>
                 </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="flex align-items-center justify-content-center">
+                        In total there are
+                        {{ (contributors$|async)?.totalSize }}
+                        ATM Members.
+                    </div>
+                </ng-template>
                 <ng-template pTemplate="emptymessage">
                     <div class="p-d-flex p-ai-center p-jc-between">
                         No data.
                     </div>
                 </ng-template>
             </p-table>
+            <p-paginator
+                (onPageChange)="loadContributors($event)"
+                [rows]="LIMIT"
+                [totalRecords]="(contributors$|async)?.totalSize || 0"
+                [rowsPerPageOptions]="[10, 20, 30]"/>
         </div>
     </div>
 </div>

@@ -1,7 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
 import {debounceTime, Observable} from 'rxjs';
-import {LIMIT} from '@app/app.constants';
 import {Router} from '@angular/router';
 import {findPagedContributorsAction} from '@app/registry/contributors/store/contributor.action';
 import {Contributor, ContributorResult} from '@app/shared/models/contributor.model';
@@ -11,6 +10,7 @@ import {ConfirmationService} from 'primeng/api';
 import {selectContributorResult} from '@app/registry/contributors/store/contributor.selector';
 import {ContributorStatus} from "@app/shared/models/contributor-status.enum";
 import {MilitaryService} from "@app/shared/models/military-service.enum";
+import {LIMIT} from "@app/app.constants";
 
 @UntilDestroy()
 @Component({
@@ -50,24 +50,25 @@ export class ContributorListPage implements OnInit {
     }
 
     loadContributors($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
-        const currentPage = (offset / limit) + 1;
-
+        const limit =  $event.rows || 10;
+        const offset = $event.first || 0;
+        const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedContributorsAction({
             filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             contributorStatus: this.searchForm.controls['contributorStatus'].value,
             militaryService: this.searchForm.controls['militaryService'].value,
-            page: currentPage
+            limit: limit,
+            page: computedPage
         }));
     }
 
     search() {
-        console.log(this.searchForm.value);  // Logs current form values when search is triggered
+        console.log(this.searchForm.value);
         this.store.dispatch(findPagedContributorsAction({
             filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             contributorStatus: this.searchForm.controls['contributorStatus'].value,
             militaryService: this.searchForm.controls['militaryService'].value,
+            limit: 100,
             page: 1
         }));
     }
@@ -78,6 +79,7 @@ export class ContributorListPage implements OnInit {
             filter: '',
             contributorStatus: this.searchForm.controls['contributorStatus'].value,
             militaryService: this.searchForm.controls['militaryService'].value,
+            limit: 100,
             page: 1
         }));
     }
@@ -89,4 +91,6 @@ export class ContributorListPage implements OnInit {
     onGlobalFilter(event: Event) {
         var filter = (event.target as HTMLInputElement).value;
     }
+
+    protected readonly LIMIT = LIMIT;
 }
