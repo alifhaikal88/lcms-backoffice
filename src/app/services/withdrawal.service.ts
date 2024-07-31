@@ -149,8 +149,8 @@ export class WithdrawalService {
     // ELIGIBILITY CODE
     // ============================================================================================
 
-    findPagedEligibilityCodes(filter: string, page: number): Observable<EligibilityCodeResult> {
-        const url = `${this.ENDPOINT_API}/eligibility-codes?filter=${filter}&page=${page}`;
+    findPagedEligibilityCodes(filter: string, limit: number, page: number): Observable<EligibilityCodeResult> {
+        const url = `${this.ENDPOINT_API}/eligibility-codes?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<EligibilityCodeResult>(url);
     }
 
@@ -189,8 +189,8 @@ export class WithdrawalService {
     // ESCALATION CODE
     // ============================================================================================
 
-    findPagedEscalationCodes(filter: string, page: number): Observable<EscalationCodeResult> {
-        const url = `${this.ENDPOINT_API}/escalation-codes?filter=${filter}&page=${page}`;
+    findPagedEscalationCodes(filter: string, limit: number, page: number): Observable<EscalationCodeResult> {
+        const url = `${this.ENDPOINT_API}/escalation-codes?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<EscalationCodeResult>(url);
     }
 
@@ -228,8 +228,8 @@ export class WithdrawalService {
     // UNIVERSITY CODE
     // ============================================================================================
 
-    findPagedUniversityCodes(filter: string, page: number): Observable<UniversityCodeResult> {
-        const url = `${this.ENDPOINT_API}/university-codes?filter=${filter}&page=${page}`;
+    findPagedUniversityCodes(filter: string, limit: number, page: number): Observable<UniversityCodeResult> {
+        const url = `${this.ENDPOINT_API}/university-codes?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<UniversityCodeResult>(url);
     }
 
@@ -267,8 +267,8 @@ export class WithdrawalService {
     // WITHDRAWAL CONFIGURATION
     // ============================================================================================
 
-    findPagedWithdrawalConfigurations(filter: string, page: number): Observable<WithdrawalConfigurationResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/withdrawal-configurations?filter=${filter}&page=${page}`);
+    findPagedWithdrawalConfigurations(filter: string, limit: number, page: number): Observable<WithdrawalConfigurationResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/withdrawal-configurations?filter=${filter}&limit=${limit}&page=${page}`);
         return this.http.get<WithdrawalConfigurationResult>(url);
     }
 
@@ -301,8 +301,8 @@ export class WithdrawalService {
     // WITHDRAWAL ESCALATION CONFIGURATION
     // ============================================================================================
 
-    findPagedWithdrawalEscalationConfigurations(filter: string, page: number): Observable<WithdrawalEscalationConfigurationResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/withdrawal-escalation-configurations?filter=${filter}&page=${page}`);
+    findPagedWithdrawalEscalationConfigurations(filter: string, limit: number, page: number): Observable<WithdrawalEscalationConfigurationResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/withdrawal-escalation-configurations?filter=${filter}&limit=${limit}&page=${page}`);
         return this.http.get<WithdrawalEscalationConfigurationResult>(url);
     }
 
@@ -335,8 +335,8 @@ export class WithdrawalService {
     // PROGRAM
     // ============================================================================================
 
-    findPagedPrograms(filter: string, page: number): Observable<ProgramResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/programs?filter=${filter}&page=${page}`);
+    findPagedPrograms(filter: string, limit: number, page: number): Observable<ProgramResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/programs?filter=${filter}&limit=${limit}&page=${page}`);
         return this.http.get<ProgramResult>(url);
     }
 
@@ -359,8 +359,8 @@ export class WithdrawalService {
     // WITHDRAWAL CHECKLIST
     // ============================================================================================
 
-    findPagedWithdrawalChecklists(filter: string, page: number): Observable<WithdrawalChecklistResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/withdrawal-checklists?filter=${filter}&page=${page}`);
+    findPagedWithdrawalChecklists(filter: string, limit: number, page: number): Observable<WithdrawalChecklistResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/withdrawal-checklists?filter=${filter}&limit=${limit}&page=${page}`);
         return this.http.get<WithdrawalChecklistResult>(url);
     }
 
@@ -441,8 +441,8 @@ export class WithdrawalService {
     //  WITHDRAWAL TRACKER
     // =================================================================================================================
 
-    findPagedWithdrawalTrackers(filter: string, page: number): Observable<WithdrawalTrackerResult> {
-        const url = `${this.ENDPOINT_API}/withdrawal-trackers?filter=${filter}&page=${page}`;
+    findPagedWithdrawalTrackers(filter: string, limit: number, page: number): Observable<WithdrawalTrackerResult> {
+        const url = `${this.ENDPOINT_API}/withdrawal-trackers?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<WithdrawalTrackerResult>(url);
     }
 
@@ -460,17 +460,17 @@ export class WithdrawalService {
         return this.http.get<ProgramWithdrawal>(url);
     }
 
-    findAssignedProgramWithdrawals(filter: string, page: number): Observable<ProgramWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/program-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedProgramWithdrawals(filter: string, limit: number, page: number): Observable<ProgramWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ProgramWithdrawalTaskSummaryResult>(url);
     }
 
-    findPooledProgramWithdrawals(filter: string, page: number): Observable<ProgramWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/program-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledProgramWithdrawals(filter: string, limit: number, page: number): Observable<ProgramWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ProgramWithdrawalTaskSummaryResult>(url);
     }
 
-    findArchivedProgramWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ProgramWithdrawalRecordSummaryResult> {
+    findArchivedProgramWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<ProgramWithdrawalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/program-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -495,8 +495,8 @@ export class WithdrawalService {
         );
     }
 
-    findPagedProgramWithdrawals(filter: string, page: number): Observable<ProgramWithdrawalResult> {
-        const url = `${this.ENDPOINT_API}/program-withdrawals?filter=${filter}&page=${page}`;
+    findPagedProgramWithdrawals(filter: string, limit: number, page: number): Observable<ProgramWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/program-withdrawals?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ProgramWithdrawalResult>(url);
     }
 
@@ -557,17 +557,17 @@ export class WithdrawalService {
         return this.http.get<HajjWithdrawal>(url);
     }
 
-    findAssignedHajjWithdrawalTasks(filter: string, page: number): Observable<HajjWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/hajj-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedHajjWithdrawalTasks(filter: string, limit: number, page: number): Observable<HajjWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/hajj-withdrawals/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<HajjWithdrawalTaskSummaryResult>(url);
     }
 
-    findPooledHajjWithdrawalTasks(filter: string, page: number): Observable<HajjWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/hajj-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledHajjWithdrawalTasks(filter: string, limit: number, page: number): Observable<HajjWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/hajj-withdrawals/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<HajjWithdrawalTaskSummaryResult>(url);
     }
 
-    findArchivedHajjWithdrawalRecords(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<HajjWithdrawalRecordSummaryResult> {
+    findArchivedHajjWithdrawalRecords(filter: string, limit: number, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<HajjWithdrawalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/hajj-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -592,8 +592,8 @@ export class WithdrawalService {
         );
     }
 
-    findPagedHajjWithdrawals(filter: string, page: number): Observable<HajjWithdrawalResult> {
-        const url = `${this.ENDPOINT_API}/hajj-withdrawals?filter=${filter}&page=${page}`;
+    findPagedHajjWithdrawals(filter: string, limit: number, page: number): Observable<HajjWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/hajj-withdrawals?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<HajjWithdrawalResult>(url);
     }
 
@@ -648,17 +648,17 @@ export class WithdrawalService {
         return this.http.get<EducationWithdrawal>(url);
     }
 
-    findAssignedEducationWithdrawals(filter: string, page: number): Observable<EducationWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/education-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedEducationWithdrawals(filter: string, limit: number, page: number): Observable<EducationWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<EducationWithdrawalTaskSummaryResult>(url);
     }
 
-    findPooledEducationWithdrawals(filter: string, page: number): Observable<EducationWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/education-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledEducationWithdrawals(filter: string, limit: number, page: number): Observable<EducationWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/education-withdrawals/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<EducationWithdrawalTaskSummaryResult>(url);
     }
 
-    findArchivedEducationWithdrawals(filter: string, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<EducationWithdrawalRecordSummaryResult> {
+    findArchivedEducationWithdrawals(filter: string, limit: number, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<EducationWithdrawalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/education-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -683,8 +683,8 @@ export class WithdrawalService {
         );
     }
 
-    findPagedEducationWithdrawals(filter: string, page: number): Observable<EducationWithdrawalResult> {
-        const url = `${this.ENDPOINT_API}/education-withdrawals?filter=${filter}&page=${page}`;
+    findPagedEducationWithdrawals(filter: string, limit: number, page: number): Observable<EducationWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/education-withdrawals?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<EducationWithdrawalResult>(url);
     }
 
@@ -740,17 +740,17 @@ export class WithdrawalService {
         return this.http.get<HousingWithdrawal>(url);
     }
 
-    findAssignedHousingWithdrawals(filter: string, page: number): Observable<HousingWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/housing-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedHousingWithdrawals(filter: string, limit: number, page: number): Observable<HousingWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<HousingWithdrawalTaskSummaryResult>(url);
     }
 
-    findPooledHousingWithdrawals(filter: string, page: number): Observable<HousingWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/housing-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledHousingWithdrawals(filter: string, limit: number, page: number): Observable<HousingWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<HousingWithdrawalTaskSummaryResult>(url);
     }
 
-    findArchivedHousingWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<HousingWithdrawalRecordSummaryResult> {
+    findArchivedHousingWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<HousingWithdrawalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/housing-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -775,8 +775,8 @@ export class WithdrawalService {
         );
     }
 
-    findPagedHousingWithdrawals(filter: string, page: number): Observable<HousingWithdrawalResult> {
-        const url = `${this.ENDPOINT_API}/housing-withdrawals?filter=${filter}&page=${page}`;
+    findPagedHousingWithdrawals(filter: string, limit: number, page: number): Observable<HousingWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/housing-withdrawals?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<HousingWithdrawalResult>(url);
     }
 
@@ -832,17 +832,17 @@ export class WithdrawalService {
         return this.http.get<EosWithdrawal>(url);
     }
 
-    findAssignedEosWithdrawals(filter: string, page: number): Observable<EosWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/eos-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedEosWithdrawals(filter: string, limit: number, page: number): Observable<EosWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/eos-withdrawals/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<EosWithdrawalTaskSummaryResult>(url);
     }
 
-    findPooledEosWithdrawals(filter: string, page: number): Observable<EosWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/eos-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledEosWithdrawals(filter: string, limit: number, page: number): Observable<EosWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/eos-withdrawals/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<EosWithdrawalTaskSummaryResult>(url);
     }
 
-    findArchivedEosWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<EosWithdrawalRecordSummaryResult> {
+    findArchivedEosWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<EosWithdrawalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/eos-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -867,8 +867,8 @@ export class WithdrawalService {
         );
     }
 
-    findPagedEosWithdrawals(filter: string, page: number): Observable<EosWithdrawalResult> {
-        const url = `${this.ENDPOINT_API}/eos-withdrawals?filter=${filter}&page=${page}`;
+    findPagedEosWithdrawals(filter: string, limit: number, page: number): Observable<EosWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/eos-withdrawals?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<EosWithdrawalResult>(url);
     }
 
@@ -923,17 +923,17 @@ export class WithdrawalService {
         return this.http.get<DormantWithdrawal>(url);
     }
 
-    findAssignedDormantWithdrawals(filter: string, page: number): Observable<DormantWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/dormant-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedDormantWithdrawals(filter: string, limit: number, page: number): Observable<DormantWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/dormant-withdrawals/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<DormantWithdrawalTaskSummaryResult>(url);
     }
 
-    findPooledDormantWithdrawals(filter: string, page: number): Observable<DormantWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/dormant-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledDormantWithdrawals(filter: string, limit: number, page: number): Observable<DormantWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/dormant-withdrawals/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<DormantWithdrawalTaskSummaryResult>(url);
     }
 
-    findArchivedDormantWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<DormantWithdrawalRecordSummaryResult> {
+    findArchivedDormantWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<DormantWithdrawalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/dormant-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -958,8 +958,8 @@ export class WithdrawalService {
         );
     }
 
-    findPagedDormantWithdrawals(filter: string, page: number): Observable<DormantWithdrawalResult> {
-        const url = `${this.ENDPOINT_API}/dormant-withdrawals?filter=${filter}&page=${page}`;
+    findPagedDormantWithdrawals(filter: string, limit: number, page: number): Observable<DormantWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/dormant-withdrawals?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<DormantWithdrawalResult>(url);
     }
 
@@ -1015,17 +1015,17 @@ export class WithdrawalService {
         return this.http.get<FiftyWithdrawal>(url);
     }
 
-    findAssignedFiftyWithdrawals(filter: string, page: number): Observable<FiftyWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/fifty-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedFiftyWithdrawals(filter: string, limit: number, page: number): Observable<FiftyWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<FiftyWithdrawalTaskSummaryResult>(url);
     }
 
-    findPooledFiftyWithdrawals(filter: string, page: number): Observable<FiftyWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/fifty-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledFiftyWithdrawals(filter: string, limit: number, page: number): Observable<FiftyWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<FiftyWithdrawalTaskSummaryResult>(url);
     }
 
-    findArchivedFiftyWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<FiftyWithdrawalRecordSummaryResult> {
+    findArchivedFiftyWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<FiftyWithdrawalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/fifty-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -1050,8 +1050,8 @@ export class WithdrawalService {
         );
     }
 
-    findPagedFiftyWithdrawals(filter: string, page: number): Observable<FiftyWithdrawalResult> {
-        const url = `${this.ENDPOINT_API}/fifty-withdrawals?filter=${filter}&page=${page}`;
+    findPagedFiftyWithdrawals(filter: string, limit: number, page: number): Observable<FiftyWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/fifty-withdrawals?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<FiftyWithdrawalResult>(url);
     }
 
@@ -1107,17 +1107,17 @@ export class WithdrawalService {
         return this.http.get<VoluntaryWithdrawal>(url);
     }
 
-    findAssignedVoluntaryWithdrawals(filter: string, page: number): Observable<VoluntaryWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedVoluntaryWithdrawals(filter: string, limit: number, page: number): Observable<VoluntaryWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<VoluntaryWithdrawalTaskSummaryResult>(url);
     }
 
-    findPooledVoluntaryWithdrawals(filter: string, page: number): Observable<VoluntaryWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledVoluntaryWithdrawals(filter: string, limit: number, page: number): Observable<VoluntaryWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<VoluntaryWithdrawalTaskSummaryResult>(url);
     }
 
-    findArchivedVoluntaryWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<VoluntaryWithdrawalRecordSummaryResult> {
+    findArchivedVoluntaryWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<VoluntaryWithdrawalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/voluntary-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -1142,8 +1142,8 @@ export class WithdrawalService {
         );
     }
 
-    findPagedVoluntaryWithdrawals(filter: string, page: number): Observable<VoluntaryWithdrawalResult> {
-        const url = `${this.ENDPOINT_API}/voluntary-withdrawals?filter=${filter}&page=${page}`;
+    findPagedVoluntaryWithdrawals(filter: string, limit: number, page: number): Observable<VoluntaryWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/voluntary-withdrawals?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<VoluntaryWithdrawalResult>(url);
     }
 
@@ -1204,17 +1204,17 @@ export class WithdrawalService {
         return this.http.get<DeathWithdrawal>(url);
     }
 
-    findAssignedDeathWithdrawals(filter: string, page: number): Observable<DeathWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/death-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedDeathWithdrawals(filter: string, limit: number, page: number): Observable<DeathWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<DeathWithdrawalTaskSummaryResult>(url);
     }
 
-    findPooledDeathWithdrawals(filter: string, page: number): Observable<DeathWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/death-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledDeathWithdrawals(filter: string, limit: number, page: number): Observable<DeathWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<DeathWithdrawalTaskSummaryResult>(url);
     }
 
-    findArchivedDeathWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<DeathWithdrawalRecordSummaryResult> {
+    findArchivedDeathWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<DeathWithdrawalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/death-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -1239,8 +1239,8 @@ export class WithdrawalService {
         );
     }
 
-    findPagedDeathWithdrawals(filter: string, page: number): Observable<DeathWithdrawalResult> {
-        const url = `${this.ENDPOINT_API}/death-withdrawals?filter=${filter}&page=${page}`;
+    findPagedDeathWithdrawals(filter: string, limit: number, page: number): Observable<DeathWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/death-withdrawals?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<DeathWithdrawalResult>(url);
     }
 
@@ -1316,17 +1316,17 @@ export class WithdrawalService {
         return this.http.get<DisabilityWithdrawal>(url);
     }
 
-    findAssignedDisabilityWithdrawals(filter: string, page: number): Observable<DisabilityWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/disability-withdrawals/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedDisabilityWithdrawals(filter: string, limit: number, page: number): Observable<DisabilityWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<DisabilityWithdrawalTaskSummaryResult>(url);
     }
 
-    findPooledDisabilityWithdrawals(filter: string, page: number): Observable<DisabilityWithdrawalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/disability-withdrawals/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledDisabilityWithdrawals(filter: string, limit: number, page: number): Observable<DisabilityWithdrawalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<DisabilityWithdrawalTaskSummaryResult>(url);
     }
 
-    findArchivedDisabilityWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<DisabilityWithdrawalRecordSummaryResult> {
+    findArchivedDisabilityWithdrawals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<DisabilityWithdrawalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/disability-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -1351,8 +1351,8 @@ export class WithdrawalService {
         );
     }
 
-    findPagedDisabilityWithdrawals(filter: string, page: number): Observable<DisabilityWithdrawalResult> {
-        const url = `${this.ENDPOINT_API}/disability-withdrawals?filter=${filter}&page=${page}`;
+    findPagedDisabilityWithdrawals(filter: string, limit: number, page: number): Observable<DisabilityWithdrawalResult> {
+        const url = `${this.ENDPOINT_API}/disability-withdrawals?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<DisabilityWithdrawalResult>(url);
     }
 
@@ -1408,17 +1408,17 @@ export class WithdrawalService {
         return this.http.get<WithdrawalAmendment>(url);
     }
 
-    findAssignedWithdrawalAmendments(filter: string, page: number): Observable<WithdrawalAmendmentTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/withdrawal-amendments/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedWithdrawalAmendments(filter: string, limit: number, page: number): Observable<WithdrawalAmendmentTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/withdrawal-amendments/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<WithdrawalAmendmentTaskSummaryResult>(url);
     }
 
-    findPooledWithdrawalAmendments(filter: string, page: number): Observable<WithdrawalAmendmentTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/withdrawal-amendments/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledWithdrawalAmendments(filter: string, limit: number, page: number): Observable<WithdrawalAmendmentTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/withdrawal-amendments/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<WithdrawalAmendmentTaskSummaryResult>(url);
     }
 
-    findArchivedWithdrawalAmendments(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<WithdrawalAmendmentRecordSummaryResult> {
+    findArchivedWithdrawalAmendments(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<WithdrawalAmendmentRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/withdrawal-amendments/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -1443,8 +1443,8 @@ export class WithdrawalService {
         );
     }
 
-    findPagedWithdrawalAmendments(filter: string, page: number): Observable<WithdrawalAmendmentResult> {
-        const url = `${this.ENDPOINT_API}/withdrawal-amendments/withdrawalAmendments?filter=${filter}&page=${page}`;
+    findPagedWithdrawalAmendments(filter: string, limit: number, page: number): Observable<WithdrawalAmendmentResult> {
+        const url = `${this.ENDPOINT_API}/withdrawal-amendments/withdrawalAmendments?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<WithdrawalAmendmentResult>(url);
     }
 
@@ -1500,17 +1500,17 @@ export class WithdrawalService {
         return this.http.get<WithdrawalCancellation>(url);
     }
 
-    findAssignedWithdrawalCancellations(filter: string, page: number): Observable<WithdrawalCancellationTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/withdrawal-cancellations/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedWithdrawalCancellations(filter: string, limit: number, page: number): Observable<WithdrawalCancellationTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/withdrawal-cancellations/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<WithdrawalCancellationTaskSummaryResult>(url);
     }
 
-    findPooledWithdrawalCancellations(filter: string, page: number): Observable<WithdrawalCancellationTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/withdrawal-cancellations/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledWithdrawalCancellations(filter: string, limit: number, page: number): Observable<WithdrawalCancellationTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/withdrawal-cancellations/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<WithdrawalCancellationTaskSummaryResult>(url);
     }
 
-    findArchivedWithdrawalCancellations(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<WithdrawalCancellationRecordSummaryResult> {
+    findArchivedWithdrawalCancellations(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<WithdrawalCancellationRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/withdrawal-cancellations/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -1535,8 +1535,8 @@ export class WithdrawalService {
         );
     }
 
-    findPagedWithdrawalCancellations(filter: string, page: number): Observable<WithdrawalCancellationResult> {
-        const url = `${this.ENDPOINT_API}/withdrawal-cancellations/withdrawalCancellations?filter=${filter}&page=${page}`;
+    findPagedWithdrawalCancellations(filter: string, limit: number, page: number): Observable<WithdrawalCancellationResult> {
+        const url = `${this.ENDPOINT_API}/withdrawal-cancellations/withdrawalCancellations?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<WithdrawalCancellationResult>(url);
     }
 

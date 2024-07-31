@@ -82,17 +82,17 @@ export class AccountingService {
         return this.http.get<ContributorAccountRollover>(url);
     }
 
-    findAssignedContributorAccountRollovers(filter: string, page: number): Observable<ContributorAccountRolloverTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedContributorAccountRollovers(filter: string, limit: number, page: number): Observable<ContributorAccountRolloverTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributorAccountRolloverTaskSummaryResult>(url);
     }
 
-    findPooledContributorAccountRollovers(filter: string, page: number): Observable<ContributorAccountRolloverTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledContributorAccountRollovers(filter: string, limit: number, page: number): Observable<ContributorAccountRolloverTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributorAccountRolloverTaskSummaryResult>(url);
     }
 
-    findArchivedRecordContributorAccountRollovers(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ContributorAccountRolloverRecordSummaryResult> {
+    findArchivedRecordContributorAccountRollovers(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<ContributorAccountRolloverRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contributor-account-rollovers/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -115,8 +115,8 @@ export class AccountingService {
         return this.http.get<ContributorAccountRolloverRecordSummary>(url);
     }
 
-    findPagedContributorAccountRollovers(filter: string, page: number): Observable<ContributorAccountRolloverResult> {
-        const url = `${this.ENDPOINT_API}/contributor-account-rollovers?filter=${filter}&page=${page}`;
+    findPagedContributorAccountRollovers(filter: string, limit: number, page: number): Observable<ContributorAccountRolloverResult> {
+        const url = `${this.ENDPOINT_API}/contributor-account-rollovers?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributorAccountRolloverResult>(url);
     }
 
@@ -214,17 +214,17 @@ export class AccountingService {
         return this.http.get<ContributorAccountJournal>(url);
     }
 
-    findAssignedContributorAccountJournals(filter: string, page: number): Observable<ContributorAccountJournalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contributor-account-journals/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedContributorAccountJournals(filter: string, limit: number, page: number): Observable<ContributorAccountJournalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contributor-account-journals/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributorAccountJournalTaskSummaryResult>(url);
     }
 
-    findPooledContributorAccountJournals(filter: string, page: number): Observable<ContributorAccountJournalTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contributor-account-journals/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledContributorAccountJournals(filter: string, limit: number, page: number): Observable<ContributorAccountJournalTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contributor-account-journals/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributorAccountJournalTaskSummaryResult>(url);
     }
 
-    findArchivedRecordContributorAccountJournals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ContributorAccountJournalRecordSummaryResult> {
+    findArchivedRecordContributorAccountJournals(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<ContributorAccountJournalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contributor-account-journals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -247,8 +247,8 @@ export class AccountingService {
         return this.http.get<ContributorAccountJournalRecordSummary>(url);
     }
 
-    findPagedContributorAccountJournals(filter: string, page: number): Observable<ContributorAccountJournalResult> {
-        const url = `${this.ENDPOINT_API}/contributor-account-journals?filter=${filter}&page=${page}`;
+    findPagedContributorAccountJournals(filter: string, limit: number, page: number): Observable<ContributorAccountJournalResult> {
+        const url = `${this.ENDPOINT_API}/contributor-account-journals?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributorAccountJournalResult>(url);
     }
 
@@ -366,17 +366,17 @@ export class AccountingService {
         return this.http.get<YearlyClosing>(url);
     }
 
-    findAssignedYearlyClosings(filter: string, page: number): Observable<YearlyClosingTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/yearly-closings/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedYearlyClosings(filter: string, limit: number, page: number): Observable<YearlyClosingTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/yearly-closings/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<YearlyClosingTaskSummaryResult>(url);
     }
 
-    findPooledYearlyClosings(filter: string, page: number): Observable<YearlyClosingTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/yearly-closings/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledYearlyClosings(filter: string, limit: number, page: number): Observable<YearlyClosingTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/yearly-closings/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<YearlyClosingTaskSummaryResult>(url);
     }
 
-    findArchivedYearlyClosings(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<YearlyClosingRecordSummaryResult> {
+    findArchivedYearlyClosings(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<YearlyClosingRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/yearly-closings/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -401,8 +401,8 @@ export class AccountingService {
         );
     }
 
-    findPagedYearlyClosings(filter: string, page: number): Observable<YearlyClosingResult> {
-        const url = `${this.ENDPOINT_API}/yearly-closings/yearlyClosings?filter=${filter}&page=${page}`;
+    findPagedYearlyClosings(filter: string, limit: number, page: number): Observable<YearlyClosingResult> {
+        const url = `${this.ENDPOINT_API}/yearly-closings/yearlyClosings?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<YearlyClosingResult>(url);
     }
 
@@ -479,17 +479,17 @@ export class AccountingService {
         return this.http.get<MonthlyClosing>(url);
     }
 
-    findAssignedMonthlyClosings(filter: string, page: number): Observable<MonthlyClosingTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/monthly-closings/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedMonthlyClosings(filter: string, limit: number, page: number): Observable<MonthlyClosingTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/monthly-closings/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<MonthlyClosingTaskSummaryResult>(url);
     }
 
-    findPooledMonthlyClosings(filter: string, page: number): Observable<MonthlyClosingTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/monthly-closings/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledMonthlyClosings(filter: string, limit: number, page: number): Observable<MonthlyClosingTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/monthly-closings/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<MonthlyClosingTaskSummaryResult>(url);
     }
 
-    findArchivedMonthlyClosings(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<MonthlyClosingRecordSummaryResult> {
+    findArchivedMonthlyClosings(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<MonthlyClosingRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/monthly-closings/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -514,8 +514,8 @@ export class AccountingService {
         );
     }
 
-    findPagedMonthlyClosings(filter: string, page: number): Observable<MonthlyClosingResult> {
-        const url = `${this.ENDPOINT_API}/monthly-closings/monthlyClosings?filter=${filter}&page=${page}`;
+    findPagedMonthlyClosings(filter: string, limit: number, page: number): Observable<MonthlyClosingResult> {
+        const url = `${this.ENDPOINT_API}/monthly-closings/monthlyClosings?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<MonthlyClosingResult>(url);
     }
 
@@ -594,17 +594,17 @@ export class AccountingService {
         return this.http.get<GazetteDeclaration>(url);
     }
 
-    findAssignedGazetteDeclarations(filter: string, page: number): Observable<GazetteDeclarationTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/gazette-declarations/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedGazetteDeclarations(filter: string, limit: number, page: number): Observable<GazetteDeclarationTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<GazetteDeclarationTaskSummaryResult>(url);
     }
 
-    findPooledGazetteDeclarations(filter: string, page: number): Observable<GazetteDeclarationTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/gazette-declarations/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledGazetteDeclarations(filter: string, limit: number, page: number): Observable<GazetteDeclarationTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<GazetteDeclarationTaskSummaryResult>(url);
     }
 
-    findArchivedGazetteDeclarations(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<GazetteDeclarationRecordSummaryResult> {
+    findArchivedGazetteDeclarations(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<GazetteDeclarationRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/gazette-declarations/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
@@ -628,8 +628,8 @@ export class AccountingService {
         return this.http.get<GazetteDeclarationRecordSummary>(url);
     }
 
-    findPagedGazetteDeclarations(filter: string, page: number): Observable<GazetteDeclarationResult> {
-        const url = `${this.ENDPOINT_API}/gazette-declarations/gazette-declarations?filter=${filter}&page=${page}`;
+    findPagedGazetteDeclarations(filter: string, limit: number, page: number): Observable<GazetteDeclarationResult> {
+        const url = `${this.ENDPOINT_API}/gazette-declarations/gazette-declarations?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<GazetteDeclarationResult>(url);
     }
 
