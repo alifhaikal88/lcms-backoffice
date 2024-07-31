@@ -49,21 +49,23 @@ export class ContributorAccountDormantListPage implements OnInit {
     search() {
         this.store.dispatch(findPagedDormantContributorAccountsAction({
             filter: this.searchForm.controls['filter'].value,
+            limit: 10,
             page: 1
         }));
     }
 
     reset() {
-        this.store.dispatch(findPagedDormantContributorAccountsAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedDormantContributorAccountsAction({filter: '', limit: 10, page: 1}));
         this.searchForm.controls['filter'].setValue('');
     }
 
     loadContributorAccounts($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
+        const limit = $event.rows || 10;
+        const offset = $event.first || 0;
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedDormantContributorAccountsAction({
             filter: this.searchForm.controls['filter'].value,
+            limit: limit,
             page: computedPage,
         }));
     }
@@ -71,4 +73,6 @@ export class ContributorAccountDormantListPage implements OnInit {
     view(contributorAccount: ContributorAccount) {
         this.router.navigate(['/registry/contributor-accounts', contributorAccount.uuid]);
     }
+
+    protected readonly LIMIT = LIMIT;
 }
