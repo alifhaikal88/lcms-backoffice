@@ -3,6 +3,7 @@ import {MetaObject} from '@app/shared/models/meta-object.model';
 export interface EosCode extends MetaObject {
     code: string;
     description: string;
+    pensioned: boolean;
     employeeContribution: boolean;
     employerContribution: boolean;
     dndBenefit: boolean;
@@ -16,6 +17,7 @@ export interface EosCodeResult {
 }
 
 export const initEosCode: EosCode = {
+    pensioned: false,
     dndBenefit: false, employeeContribution: false, employerContribution: false,
     id: null,
     code: "",
