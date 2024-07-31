@@ -25,7 +25,7 @@ export const REMOVE_DORMANT_CODE_ERROR = '[DormantCode] Remove Dormant Code Erro
 
 export const findPagedDormantCodesAction = createAction(
     FIND_PAGED_DORMANT_CODES,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedDormantCodesSuccessAction = createAction(
     FIND_PAGED_DORMANT_CODES_SUCCESS,

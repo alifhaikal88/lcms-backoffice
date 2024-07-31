@@ -40,7 +40,7 @@ export class ContributorRevisionPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.contributorRevisionPooledTaskResult$ = this.store.pipe(select(selectContributorRevisionPooledTaskResult));
-        this.store.dispatch(findPooledContributorRevisionsAction({filter: '', page: 1}));
+        this.store.dispatch(findPooledContributorRevisionsAction({filter: '', limit: 100, page: 1}));
     }
 
     createTask() {
@@ -78,12 +78,12 @@ export class ContributorRevisionPooledTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findPooledContributorRevisionsAction({filter: '', page}));
+        this.store.dispatch(findPooledContributorRevisionsAction({filter: '', limit, page}));
     }
 
-    filterPoolData(page: number = 1) {
+    filterPoolData(page: number = 1, limit: number = 100) {
         this.keyword = this.searchForm.controls['filter'].value;
-        this.store.dispatch(findPooledContributorRevisionsAction({filter: this.keyword, page}));
+        this.store.dispatch(findPooledContributorRevisionsAction({filter: this.keyword, limit, page}));
     }
 
     onGlobalFilter(event: Event) {

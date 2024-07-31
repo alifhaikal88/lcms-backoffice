@@ -162,7 +162,7 @@ export const findContributorServicesErrorAction = createAction(
 
 export const findPagedContributorAuditsAction = createAction(
     FIND_PAGED_CONTRIBUTOR_AUDITS,
-    props<{ fromDate: Date, toDate: Date, contributor: Contributor, page: number }>());
+    props<{ fromDate: Date, toDate: Date, contributor: Contributor, limit: number, page: number }>());
 
 export const findPagedContributorAuditsSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTOR_AUDITS_SUCCESS,

@@ -42,6 +42,7 @@ export class ContributorServiceEffects {
             switchMap(action => this.registryService.findPagedContributorServices(
                 action.filter,
                 action.serviceStatus,
+                action.limit,
                 action.page)
                 .pipe(
                     map((result) => findPagedContributorServicesSuccessAction(result)),
@@ -88,6 +89,7 @@ export class ContributorServiceEffects {
                 action.fromDate,
                 action.toDate,
                 action.service,
+                action.limit,
                 action.page)
                 .pipe(
                     map((result) => findPagedContributorServiceAuditsSuccessAction(result)),

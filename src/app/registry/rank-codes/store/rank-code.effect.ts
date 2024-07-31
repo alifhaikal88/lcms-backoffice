@@ -40,7 +40,7 @@ export class RankCodeEffects {
     findPagedRankCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedRankCodesAction),
-            switchMap(action => this.registryService.findPagedRankCodes(action.filter, action.page)
+            switchMap(action => this.registryService.findPagedRankCodes(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedRankCodesSuccessAction(result)),
                     catchError(error => of(findPagedRankCodesErrorAction(error)))
@@ -73,7 +73,7 @@ export class RankCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveRankCodeSuccessAction(success),
-                        findPagedRankCodesAction({filter: '', page: 1}),
+                        findPagedRankCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class RankCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateRankCodeSuccessAction(success),
-                        findPagedRankCodesAction({filter: '', page: 1}),
+                        findPagedRankCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class RankCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeRankCodeSuccessAction(success),
-                        findPagedRankCodesAction({filter: '', page: 1}),
+                        findPagedRankCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

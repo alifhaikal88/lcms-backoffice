@@ -48,6 +48,7 @@ export class ContributorAccountListPage implements OnInit {
         this.store.dispatch(findPagedContributorAccountsAction({
             filter: this.searchForm.controls['filter'].value,
             accountStatus: this.searchForm.controls['accountStatus'].value,
+            limit: 100,
             page: 1
         }));
     }
@@ -64,6 +65,7 @@ export class ContributorAccountListPage implements OnInit {
         this.store.dispatch(findPagedContributorAccountsAction({
             filter: this.searchForm.controls['filter'].value,
             accountStatus: this.searchForm.controls['accountStatus'].value,
+            limit: limit,
             page: computedPage,
         }));
     }

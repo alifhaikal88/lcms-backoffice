@@ -40,7 +40,7 @@ export class SectionCodeEffects {
     findPagedSectionCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedSectionCodesAction),
-            switchMap(action => this.registryService.findPagedSectionCodes(action.filter, action.page)
+            switchMap(action => this.registryService.findPagedSectionCodes(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedSectionCodesSuccessAction(result)),
                     catchError(error => of(findPagedSectionCodesErrorAction(error)))
@@ -73,7 +73,7 @@ export class SectionCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveSectionCodeSuccessAction(success),
-                        findPagedSectionCodesAction({filter: '', page: 1}),
+                        findPagedSectionCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class SectionCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateSectionCodeSuccessAction(success),
-                        findPagedSectionCodesAction({filter: '', page: 1}),
+                        findPagedSectionCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class SectionCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeSectionCodeSuccessAction(success),
-                        findPagedSectionCodesAction({filter: '', page: 1}),
+                        findPagedSectionCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

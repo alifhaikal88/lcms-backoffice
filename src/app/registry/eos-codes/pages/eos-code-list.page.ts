@@ -40,11 +40,11 @@ export class EosCodeListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedEosCodesAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedEosCodesAction({filter: this.searchForm.controls['filter'].value, limit: 100, page: 1}));
     }
 
     reset() {
-        this.store.dispatch(findPagedEosCodesAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedEosCodesAction({filter: '', limit: 100, page: 1}));
         this.searchForm.controls['filter'].setValue('');
     }
 
@@ -54,6 +54,7 @@ export class EosCodeListPage implements OnInit {
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedEosCodesAction({
             filter: this.searchForm.controls['filter'].value,
+            limit: limit,
             page: computedPage,
         }));
     }

@@ -54,6 +54,7 @@ export class ContributionCodeLookup implements ControlValueAccessor, OnInit, OnC
     ngOnInit() {
         this.store.dispatch(findPagedContributionCodesAction({
             filter: this.filterCtl.value,
+            limit: 100,
             page: 1,
         }));
         this.focusOnInput();
@@ -107,6 +108,7 @@ export class ContributionCodeLookup implements ControlValueAccessor, OnInit, OnC
     search() {
         this.store.dispatch(findPagedContributionCodesAction({
             filter: this.filterCtl.value,
+            limit: 100,
             page: 1,
         }));
         this.focusOnInput();
@@ -123,6 +125,7 @@ export class ContributionCodeLookup implements ControlValueAccessor, OnInit, OnC
         const page = (offset / limit) + 1;
         this.store.dispatch(findPagedContributionCodesAction({
             filter: this.filterCtl.value,
+            limit: limit,
             page,
         }));
     }
@@ -135,3 +138,4 @@ export class ContributionCodeLookup implements ControlValueAccessor, OnInit, OnC
         this.filterEl.nativeElement.focus();
     }
 }
+

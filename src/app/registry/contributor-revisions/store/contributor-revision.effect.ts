@@ -72,7 +72,7 @@ export class ContributorRevisionEffects {
     findAssignedContributorRevisionTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedContributorRevisionsAction),
-            switchMap(action => this.registryService.findAssignedContributorRevisions(action.filter, action.page)
+            switchMap(action => this.registryService.findAssignedContributorRevisions(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedContributorRevisionsSuccessAction(result)),
                     catchError(err => of(
@@ -84,7 +84,7 @@ export class ContributorRevisionEffects {
     findPooledContributorRevisionTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledContributorRevisionsAction),
-            switchMap(action => this.registryService.findPooledContributorRevisions(action.filter, action.page)
+            switchMap(action => this.registryService.findPooledContributorRevisions(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledContributorRevisionsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -145,6 +145,7 @@ export class ContributorRevisionEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page,
                 ).pipe(
                     map(result => findArchivedContributorRevisionsSuccessAction(result)),
@@ -164,7 +165,7 @@ export class ContributorRevisionEffects {
         this.action$.pipe(
             ofType(findPagedContributorRevisionsAction),
             switchMap(action =>
-                this.registryService.findPagedContributorRevisions(action.filter, action.page)
+                this.registryService.findPagedContributorRevisions(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedContributorRevisionsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

@@ -72,7 +72,7 @@ export const REVISE_CONTRIBUTOR_ACCOUNT_ERROR = '[ContributorAccount] Revise Con
 
 export const findPagedContributorAccountsAction = createAction(
     FIND_PAGED_CONTRIBUTOR_ACCOUNTS,
-    props<{ filter: string, accountStatus: ContributorAccountStatus, page: number }>());
+    props<{ filter: string, accountStatus: ContributorAccountStatus, limit: number, page: number }>());
 
 export const findPagedContributorAccountsSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTOR_ACCOUNTS_SUCCESS,
@@ -84,7 +84,7 @@ export const findPagedContributorAccountsErrorAction = createAction(
 
 export const findPagedPredormantContributorAccountsAction = createAction(
     FIND_PAGED_PREDORMANT_CONTRIBUTOR_ACCOUNTS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 
 export const findPagedPredormantContributorAccountsSuccessAction = createAction(
@@ -97,7 +97,7 @@ export const findPagedPredormantContributorAccountsErrorAction = createAction(
 
 export const findPagedDormantContributorAccountsAction = createAction(
     FIND_PAGED_DORMANT_CONTRIBUTOR_ACCOUNTS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedDormantContributorAccountsSuccessAction = createAction(
     FIND_PAGED_DORMANT_CONTRIBUTOR_ACCOUNTS_SUCCESS,
@@ -165,7 +165,7 @@ export const findCurrentContributorAccountEntriesErrorAction = createAction(
 
 export const findPagedContributorAccountAuditsAction = createAction(
     FIND_PAGED_CONTRIBUTOR_ACCOUNT_AUDITS,
-    props<{ fromDate: Date, toDate: Date, account: ContributorAccount, page: number }>());
+    props<{ fromDate: Date, toDate: Date, account: ContributorAccount, limit: number, page: number }>());
 
 export const findPagedContributorAccountAuditsSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTOR_ACCOUNT_AUDITS_SUCCESS,

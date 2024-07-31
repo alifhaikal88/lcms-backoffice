@@ -40,7 +40,7 @@ export class DormantCodeEffects {
     findPagedDormantCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedDormantCodesAction),
-            switchMap(action => this.registryService.findPagedDormantCodes(action.filter, action.page)
+            switchMap(action => this.registryService.findPagedDormantCodes(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedDormantCodesSuccessAction(result)),
                     catchError(error => of(findPagedDormantCodesErrorAction(error)))
@@ -73,7 +73,7 @@ export class DormantCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveDormantCodeSuccessAction(success),
-                        findPagedDormantCodesAction({filter: '', page: 1}),
+                        findPagedDormantCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class DormantCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateDormantCodeSuccessAction(success),
-                        findPagedDormantCodesAction({filter: '', page: 1}),
+                        findPagedDormantCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class DormantCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeDormantCodeSuccessAction(success),
-                        findPagedDormantCodesAction({filter: '', page: 1}),
+                        findPagedDormantCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

@@ -25,7 +25,7 @@ export const REMOVE_SECTION_CODE_ERROR = '[SectionCode] Remove Section Code Erro
 
 export const findPagedSectionCodesAction = createAction(
     FIND_PAGED_SECTION_CODES,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedSectionCodesSuccessAction = createAction(
     FIND_PAGED_SECTION_CODES_SUCCESS,

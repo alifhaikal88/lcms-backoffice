@@ -48,6 +48,7 @@ export class ContributorServiceListPage implements OnInit {
         this.store.dispatch(findPagedContributorServicesAction({
             filter: this.searchForm.controls['filter'].value,
             serviceStatus: this.searchForm.controls['serviceStatus'].value,
+            limit: 100,
             page: 1
         }));
     }
@@ -64,6 +65,7 @@ export class ContributorServiceListPage implements OnInit {
         this.store.dispatch(findPagedContributorServicesAction({
             filter: this.searchForm.controls['filter'].value,
             serviceStatus: this.searchForm.controls['serviceStatus'].value,
+            limit: limit,
             page: computedPage,
         }));
     }

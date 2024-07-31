@@ -25,7 +25,7 @@ export const REMOVE_EOS_CODE_ERROR = '[EosCode] Remove Eos Code Error';
 
 export const findPagedEosCodesAction = createAction(
     FIND_PAGED_EOS_CODES,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedEosCodesSuccessAction = createAction(
     FIND_PAGED_EOS_CODES_SUCCESS,

@@ -40,11 +40,11 @@ export class SectionCodeListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedSectionCodesAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedSectionCodesAction({filter: this.searchForm.controls['filter'].value, limit: 100, page: 1}));
     }
 
     reset() {
-        this.store.dispatch(findPagedSectionCodesAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedSectionCodesAction({filter: '', limit: 100, page: 1}));
         this.searchForm.controls['filter'].setValue('');
     }
 
@@ -54,6 +54,7 @@ export class SectionCodeListPage implements OnInit {
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedSectionCodesAction({
             filter: this.searchForm.controls['filter'].value,
+            limit: limit,
             page: computedPage,
         }));
     }

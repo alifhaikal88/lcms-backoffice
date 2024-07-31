@@ -87,7 +87,7 @@ export const findContributorRevisionByReferenceNoErrorAction = createAction(
 
 export const findAssignedContributorRevisionsAction = createAction(
     FIND_ASSIGNED_CONTRIBUTOR_REVISIONS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit?: number, page?: number }>());
 
 export const findAssignedContributorRevisionsSuccessAction = createAction(
     FIND_ASSIGNED_CONTRIBUTOR_REVISIONS_SUCCESS,
@@ -99,7 +99,7 @@ export const findAssignedContributorRevisionsErrorAction = createAction(
 
 export const findPooledContributorRevisionsAction = createAction(
     FIND_POOLED_CONTRIBUTOR_REVISIONS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledContributorRevisionsSuccessAction = createAction(
     FIND_POOLED_CONTRIBUTOR_REVISIONS_SUCCESS,
@@ -116,6 +116,7 @@ export const findArchivedContributorRevisionsAction = createAction(
         fromDate: Date,
         toDate: Date,
         flowState: FlowState,
+        limit: number,
         page: number
     }>());
 
@@ -140,7 +141,7 @@ export const countContributorRevisionTaskErrorAction = createAction(
 
 export const findPagedContributorRevisionsAction = createAction(
     FIND_PAGED_CONTRIBUTOR_REVISIONS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedContributorRevisionsSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTOR_REVISIONS_SUCCESS,

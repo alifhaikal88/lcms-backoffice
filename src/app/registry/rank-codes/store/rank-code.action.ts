@@ -25,7 +25,7 @@ export const REMOVE_RANK_CODE_ERROR = '[RankCode] Remove Rank Code Error';
 
 export const findPagedRankCodesAction = createAction(
     FIND_PAGED_RANK_CODES,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedRankCodesSuccessAction = createAction(
     FIND_PAGED_RANK_CODES_SUCCESS,

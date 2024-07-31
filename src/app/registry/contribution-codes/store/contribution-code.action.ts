@@ -25,7 +25,7 @@ export const REMOVE_CONTRIBUTION_CODE_ERROR = '[ContributionCode] Remove Contrib
 
 export const findPagedContributionCodesAction = createAction(
     FIND_PAGED_CONTRIBUTION_CODES,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedContributionCodesSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTION_CODES_SUCCESS,

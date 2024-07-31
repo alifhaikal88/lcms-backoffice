@@ -74,6 +74,7 @@ export class ContributorAccountEffects {
             switchMap(action => this.registryService.findPagedContributorAccounts(
                 action.filter,
                 action.accountStatus,
+                action.limit,
                 action.page)
                 .pipe(
                     map((result) => findPagedContributorAccountsSuccessAction(result)),
@@ -85,7 +86,7 @@ export class ContributorAccountEffects {
     findPagedPredormantContributorAccount$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedPredormantContributorAccountsAction),
-            switchMap(action => this.registryService.findPagedPredormantContributorAccounts(action.filter, action.page)
+            switchMap(action => this.registryService.findPagedPredormantContributorAccounts(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedPredormantContributorAccountsSuccessAction(result)),
                     catchError(error => of(findPagedPredormantContributorAccountsErrorAction(error)))
@@ -96,7 +97,7 @@ export class ContributorAccountEffects {
     findPagedDormantContributorAccount$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedDormantContributorAccountsAction),
-            switchMap(action => this.registryService.findPagedDormantContributorAccounts(action.filter, action.page)
+            switchMap(action => this.registryService.findPagedDormantContributorAccounts(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedDormantContributorAccountsSuccessAction(result)),
                     catchError(error => of(findPagedDormantContributorAccountsErrorAction(error)))
@@ -156,6 +157,7 @@ export class ContributorAccountEffects {
                 action.fromDate,
                 action.toDate,
                 action.account,
+                action.limit,
                 action.page)
                 .pipe(
                     map((result) => findPagedContributorAccountAuditsSuccessAction(result)),

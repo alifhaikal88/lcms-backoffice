@@ -70,7 +70,7 @@ export class ContributionRevisionEffects {
     findAssignedContributionRevisionTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedContributionRevisionsAction),
-            switchMap(action => this.registryService.findAssignedContributionRevisions(action.filter, action.page)
+            switchMap(action => this.registryService.findAssignedContributionRevisions(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedContributionRevisionsSuccessAction(result)),
                     catchError(err => of(
@@ -82,7 +82,7 @@ export class ContributionRevisionEffects {
     findPooledContributionRevisionTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledContributionRevisionsAction),
-            switchMap(action => this.registryService.findPooledContributionRevisions(action.filter, action.page)
+            switchMap(action => this.registryService.findPooledContributionRevisions(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledContributionRevisionsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -143,6 +143,7 @@ export class ContributionRevisionEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page,
                 ).pipe(
                     map(result => findArchivedContributionRevisionsSuccessAction(result)),
@@ -162,7 +163,7 @@ export class ContributionRevisionEffects {
         this.action$.pipe(
             ofType(findPagedContributionRevisionsAction),
             switchMap(action =>
-                this.registryService.findPagedContributionRevisions(action.filter, action.page)
+                this.registryService.findPagedContributionRevisions(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedContributionRevisionsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

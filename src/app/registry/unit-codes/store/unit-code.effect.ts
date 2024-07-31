@@ -40,7 +40,7 @@ export class UnitCodeEffects {
     findPagedUnitCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedUnitCodesAction),
-            switchMap(action => this.registryService.findPagedUnitCodes(action.filter, action.page)
+            switchMap(action => this.registryService.findPagedUnitCodes(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedUnitCodesSuccessAction(result)),
                     catchError(error => of(findPagedUnitCodesErrorAction(error)))
@@ -73,7 +73,7 @@ export class UnitCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveUnitCodeSuccessAction(success),
-                        findPagedUnitCodesAction({filter: '', page: 1}),
+                        findPagedUnitCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class UnitCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateUnitCodeSuccessAction(success),
-                        findPagedUnitCodesAction({filter: '', page: 1}),
+                        findPagedUnitCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class UnitCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeUnitCodeSuccessAction(success),
-                        findPagedUnitCodesAction({filter: '', page: 1}),
+                        findPagedUnitCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

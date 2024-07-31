@@ -25,7 +25,7 @@ export const REMOVE_UNIT_CODE_ERROR = '[UnitCode] Remove Unit Code Error';
 
 export const findPagedUnitCodesAction = createAction(
     FIND_PAGED_UNIT_CODES,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedUnitCodesSuccessAction = createAction(
     FIND_PAGED_UNIT_CODES_SUCCESS,

@@ -40,6 +40,7 @@ export class ContributorServiceAuditViewerDialog implements OnInit, OnDestroy {
             fromDate: subDays(new Date(), 2),
             toDate: subDays(new Date(), -2),
             service: this.service,
+            limit: 100,
             page: 1,
         }))
     }
@@ -52,6 +53,7 @@ export class ContributorServiceAuditViewerDialog implements OnInit, OnDestroy {
             fromDate: new Date(),
             toDate: new Date(),
             service: this.service,
+            limit: limit,
             page: computedPage,
         }))
     }

@@ -40,7 +40,7 @@ export class EosCodeEffects {
     findPagedEosCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedEosCodesAction),
-            switchMap(action => this.registryService.findPagedEosCodes(action.filter, action.page)
+            switchMap(action => this.registryService.findPagedEosCodes(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedEosCodesSuccessAction(result)),
                     catchError(error => of(findPagedEosCodesErrorAction(error)))
@@ -73,7 +73,7 @@ export class EosCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveEosCodeSuccessAction(success),
-                        findPagedEosCodesAction({filter: '', page: 1}),
+                        findPagedEosCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class EosCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateEosCodeSuccessAction(success),
-                        findPagedEosCodesAction({filter: '', page: 1}),
+                        findPagedEosCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class EosCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeEosCodeSuccessAction(success),
-                        findPagedEosCodesAction({filter: '', page: 1}),
+                        findPagedEosCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

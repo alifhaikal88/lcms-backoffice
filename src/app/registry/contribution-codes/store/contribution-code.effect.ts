@@ -40,7 +40,7 @@ export class ContributionCodeEffects {
     findPagedContributionCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedContributionCodesAction),
-            switchMap(action => this.registryService.findPagedContributionCodes(action.filter, action.page)
+            switchMap(action => this.registryService.findPagedContributionCodes(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedContributionCodesSuccessAction(result)),
                     catchError(error => of(findPagedContributionCodesErrorAction(error)))
@@ -73,7 +73,7 @@ export class ContributionCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveContributionCodeSuccessAction(success),
-                        findPagedContributionCodesAction({filter: '', page: 1}),
+                        findPagedContributionCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class ContributionCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateContributionCodeSuccessAction(success),
-                        findPagedContributionCodesAction({filter: '', page: 1}),
+                        findPagedContributionCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class ContributionCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeContributionCodeSuccessAction(success),
-                        findPagedContributionCodesAction({filter: '', page: 1}),
+                        findPagedContributionCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

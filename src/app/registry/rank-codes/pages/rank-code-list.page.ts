@@ -40,11 +40,11 @@ export class RankCodeListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedRankCodesAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedRankCodesAction({filter: this.searchForm.controls['filter'].value, limit: 100, page: 1}));
     }
 
     reset() {
-        this.store.dispatch(findPagedRankCodesAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedRankCodesAction({filter: '', limit: 100, page: 1}));
         this.searchForm.controls['filter'].setValue('');
     }
 
@@ -54,6 +54,7 @@ export class RankCodeListPage implements OnInit {
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedRankCodesAction({
             filter: this.searchForm.controls['filter'].value,
+            limit: limit,
             page: computedPage,
         }));
     }

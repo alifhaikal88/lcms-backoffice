@@ -25,7 +25,7 @@ export const REMOVE_DISCHARGE_CODE_ERROR = '[DischargeCode] Remove Eligibility C
 
 export const findPagedDischargeCodesAction = createAction(
     FIND_PAGED_DISCHARGE_CODES,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedDischargeCodesSuccessAction = createAction(
     FIND_PAGED_DISCHARGE_CODES_SUCCESS,

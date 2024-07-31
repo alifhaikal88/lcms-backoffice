@@ -40,7 +40,7 @@ export const REVISE_CONTRIBUTOR_SERVICE_BATF_ERROR = '[ContributorService] Revis
 
 export const findPagedContributorServicesAction = createAction(
     FIND_PAGED_CONTRIBUTOR_SERVICES,
-    props<{ filter: string, serviceStatus: ContributorServiceStatus, page: number }>());
+    props<{ filter: string, serviceStatus: ContributorServiceStatus, limit: number, page: number }>());
 
 export const findPagedContributorServicesSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTOR_SERVICES_SUCCESS,
@@ -92,7 +92,7 @@ export const findContributorAccountsErrorAction = createAction(
 
 export const findPagedContributorServiceAuditsAction = createAction(
     FIND_PAGED_CONTRIBUTOR_SERVICE_AUDITS,
-    props<{ fromDate: Date, toDate: Date, service: ContributorService, page: number }>());
+    props<{ fromDate: Date, toDate: Date, service: ContributorService, limit: number, page: number }>());
 
 export const findPagedContributorServiceAuditsSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTOR_SERVICE_AUDITS_SUCCESS,

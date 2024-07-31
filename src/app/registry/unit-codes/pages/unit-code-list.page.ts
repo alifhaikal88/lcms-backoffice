@@ -40,11 +40,11 @@ export class UnitCodeListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedUnitCodesAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedUnitCodesAction({filter: this.searchForm.controls['filter'].value, limit: 100, page: 1}));
     }
 
     reset() {
-        this.store.dispatch(findPagedUnitCodesAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedUnitCodesAction({filter: '', limit: 100, page: 1}));
         this.searchForm.controls['filter'].reset('');
     }
 
@@ -54,6 +54,7 @@ export class UnitCodeListPage implements OnInit {
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedUnitCodesAction({
             filter: this.searchForm.controls['filter'].value,
+            limit: limit,
             page: computedPage,
         }));
     }

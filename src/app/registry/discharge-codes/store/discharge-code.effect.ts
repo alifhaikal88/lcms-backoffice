@@ -40,7 +40,7 @@ export class DischargeCodeEffects {
     findPagedDischargeCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedDischargeCodesAction),
-            switchMap(action => this.registryService.findPagedDischargeCodes(action.filter, action.page)
+            switchMap(action => this.registryService.findPagedDischargeCodes(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedDischargeCodesSuccessAction(result)),
                     catchError(error => of(findPagedDischargeCodesErrorAction(error)))
@@ -73,7 +73,7 @@ export class DischargeCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveDischargeCodeSuccessAction(success),
-                        findPagedDischargeCodesAction({filter: '', page: 1}),
+                        findPagedDischargeCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class DischargeCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateDischargeCodeSuccessAction(success),
-                        findPagedDischargeCodesAction({filter: '', page: 1}),
+                        findPagedDischargeCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class DischargeCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeDischargeCodeSuccessAction(success),
-                        findPagedDischargeCodesAction({filter: '', page: 1}),
+                        findPagedDischargeCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
