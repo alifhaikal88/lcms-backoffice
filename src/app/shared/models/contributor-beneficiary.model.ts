@@ -14,6 +14,7 @@ export interface ContributorBeneficiary extends MetaObject {
     postcode: string;
     stateCode: StateCode;
     relation: Relation;
+    nominated:boolean;
 }
 
 export interface ContributorBeneficiaryResult {
@@ -25,6 +26,7 @@ export interface ContributorBeneficiaryResult {
 export const initContributorBeneficiaries: ContributorBeneficiary[] = [];
 
 export const initContributorBeneficiary: ContributorBeneficiary = {
+    nominated: false,
     relation: undefined,
     postcode: "", stateCode: undefined,
     address1: "",
