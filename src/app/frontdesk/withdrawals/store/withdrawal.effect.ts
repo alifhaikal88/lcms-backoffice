@@ -138,7 +138,7 @@ export class WithdrawalEffects {
     findAssignedProgramWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedProgramWithdrawalsAction),
-            switchMap(action => this.frontdeskService.findAssignedProgramWithdrawals(action.filter, action.page)
+            switchMap(action => this.frontdeskService.findAssignedProgramWithdrawals(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedProgramWithdrawalsSuccessAction(result)),
                     catchError(err => of(
@@ -150,7 +150,7 @@ export class WithdrawalEffects {
     findPooledProgramWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledProgramWithdrawalsAction),
-            switchMap(action => this.frontdeskService.findPooledProgramWithdrawals(action.filter, action.page)
+            switchMap(action => this.frontdeskService.findPooledProgramWithdrawals(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledProgramWithdrawalsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({

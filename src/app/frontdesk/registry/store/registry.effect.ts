@@ -47,7 +47,7 @@ export class RegistryEffects {
     findPagedContributors$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedContributorsAction),
-            switchMap(action => this.frontdeskService.findPagedContributors(action.filter, action.page)
+            switchMap(action => this.frontdeskService.findPagedContributors(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedContributorsSuccessAction(result)),
                     catchError(error => of(findPagedContributorsErrorAction(error)))

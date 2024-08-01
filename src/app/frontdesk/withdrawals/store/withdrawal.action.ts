@@ -297,7 +297,7 @@ export const findProgramWithdrawalByReferenceNoErrorAction = createAction(
 
 export const findAssignedProgramWithdrawalsAction = createAction(
     FIND_ASSIGNED_PROGRAM_WITHDRAWALS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedProgramWithdrawalsSuccessAction = createAction(
     FIND_ASSIGNED_PROGRAM_WITHDRAWALS_SUCCESS,
@@ -309,7 +309,7 @@ export const findAssignedProgramWithdrawalsErrorAction = createAction(
 
 export const findPooledProgramWithdrawalsAction = createAction(
     FIND_POOLED_PROGRAM_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledProgramWithdrawalsSuccessAction = createAction(
     FIND_POOLED_PROGRAM_WITHDRAWALS_SUCCESS,
@@ -321,7 +321,7 @@ export const findPooledProgramWithdrawalsErrorAction = createAction(
 
 export const findPagedProgramWithdrawalsAction = createAction(
     FIND_PAGED_PROGRAM_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedProgramWithdrawalsSuccessAction = createAction(
     FIND_PAGED_PROGRAM_WITHDRAWALS_SUCCESS,
@@ -469,7 +469,7 @@ export const findHajjWithdrawalByReferenceNoErrorAction = createAction(
 
 export const findAssignedHajjWithdrawalsAction = createAction(
     FIND_ASSIGNED_HAJJ_WITHDRAWALS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedHajjWithdrawalsSuccessAction = createAction(
     FIND_ASSIGNED_HAJJ_WITHDRAWALS_SUCCESS,
@@ -481,7 +481,7 @@ export const findAssignedHajjWithdrawalsErrorAction = createAction(
 
 export const findPooledHajjWithdrawalsAction = createAction(
     FIND_POOLED_HAJJ_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledHajjWithdrawalsSuccessAction = createAction(
     FIND_POOLED_HAJJ_WITHDRAWALS_SUCCESS,
@@ -493,7 +493,7 @@ export const findPooledHajjWithdrawalsErrorAction = createAction(
 
 export const findPagedHajjWithdrawalsAction = createAction(
     FIND_PAGED_HAJJ_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedHajjWithdrawalsSuccessAction = createAction(
     FIND_PAGED_HAJJ_WITHDRAWALS_SUCCESS,
@@ -643,7 +643,7 @@ export const findHousingWithdrawalByReferenceNoErrorAction = createAction(
 
 export const findAssignedHousingWithdrawalsAction = createAction(
     FIND_ASSIGNED_HOUSING_WITHDRAWALS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedHousingWithdrawalsSuccessAction = createAction(
     FIND_ASSIGNED_HOUSING_WITHDRAWALS_SUCCESS,
@@ -655,7 +655,7 @@ export const findAssignedHousingWithdrawalsErrorAction = createAction(
 
 export const findPooledHousingWithdrawalsAction = createAction(
     FIND_POOLED_HOUSING_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledHousingWithdrawalsSuccessAction = createAction(
     FIND_POOLED_HOUSING_WITHDRAWALS_SUCCESS,
@@ -667,7 +667,7 @@ export const findPooledHousingWithdrawalsErrorAction = createAction(
 
 export const findPagedHousingWithdrawalsAction = createAction(
     FIND_PAGED_HOUSING_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedHousingWithdrawalsSuccessAction = createAction(
     FIND_PAGED_HOUSING_WITHDRAWALS_SUCCESS,
@@ -817,7 +817,7 @@ export const findEducationWithdrawalByReferenceNoErrorAction = createAction(
 
 export const findAssignedEducationWithdrawalsAction = createAction(
     FIND_ASSIGNED_EDUCATION_WITHDRAWALS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedEducationWithdrawalsSuccessAction = createAction(
     FIND_ASSIGNED_EDUCATION_WITHDRAWALS_SUCCESS,
@@ -829,7 +829,7 @@ export const findAssignedEducationWithdrawalsErrorAction = createAction(
 
 export const findPooledEducationWithdrawalsAction = createAction(
     FIND_POOLED_EDUCATION_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledEducationWithdrawalsSuccessAction = createAction(
     FIND_POOLED_EDUCATION_WITHDRAWALS_SUCCESS,
@@ -841,7 +841,7 @@ export const findPooledEducationWithdrawalsErrorAction = createAction(
 
 export const findPagedEducationWithdrawalsAction = createAction(
     FIND_PAGED_EDUCATION_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedEducationWithdrawalsSuccessAction = createAction(
     FIND_PAGED_EDUCATION_WITHDRAWALS_SUCCESS,

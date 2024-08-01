@@ -48,7 +48,7 @@ export const LOOKUP_CONTRIBUTION_REVISION_TRACKERS_BY_MILITARY_NO_ERROR = '[Regi
 
 export const findPagedContributorsAction = createAction(
     FIND_PAGED_CONTRIBUTORS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedContributorsSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTORS_SUCCESS,

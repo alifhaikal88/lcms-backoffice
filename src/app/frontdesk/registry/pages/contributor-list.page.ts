@@ -51,6 +51,7 @@ export class ContributorListPage implements OnInit {
 
         this.store.dispatch(findPagedContributorsAction({
             filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            limit: limit,
             page: currentPage
         }));
     }
@@ -58,6 +59,7 @@ export class ContributorListPage implements OnInit {
     search() {
         this.store.dispatch(findPagedContributorsAction({
             filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            limit: 100,
             page: 1
         }));
     }
@@ -65,6 +67,7 @@ export class ContributorListPage implements OnInit {
     reset() {
         this.store.dispatch(findPagedContributorsAction({
             filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            limit: 100,
             page: 1
         }));
     }
