@@ -99,6 +99,11 @@
                     "saved": "Contributor details saved successfully.",
                     "error": "Error saving contributor details."
                 }
+            },
+            "accountBalances": {
+                "carumanAhli1": "Caruman Ahli 1 (60%)",
+                "carumanAhli2": "Caruman Ahli 2 (40%)",
+                "carumanKerajaan": "Caruman Kerajaan"
             }
         }
     },
