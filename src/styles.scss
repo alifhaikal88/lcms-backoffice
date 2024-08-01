@@ -49,10 +49,30 @@ body {
 }
 
 
+// **************************************8*********************************************************
+// FONTS
+// **************************************8*********************************************************
 
 
+.inter{
+    font-family: 'Inter', sans-serif;
+}
 
-/* Login Start */
+.inter-medium{
+    font-family: 'Inter', sans-serif;
+    font-weight: 600 !important;
+}
+
+.inter-bold{
+    font-family: 'Inter', sans-serif;
+    font-weight: 900 !important;
+}
+
+
+// **************************************8*********************************************************
+// BACKGROUND ANIMATION
+// **************************************8*********************************************************
+
 
 @keyframes moveBackground {
     0% {
@@ -65,18 +85,6 @@ body {
         background-position: 0 0;
     }
 }
-
-.not-found-background {
-    background-color:hsla(240,100%,13%,1);
-    background-image:
-        radial-gradient(at 100% 3%, hsla(240,100%,23%,1) 0px, transparent 50%),
-        radial-gradient(at 0% 100%, hsla(167,0%,0%,1) 0px, transparent 50%),
-        radial-gradient(at 91% 94%, hsla(240,100%,50%,1) 0px, transparent 50%),
-        radial-gradient(at 3% 0%, hsla(343,100%,50%,1) 0px, transparent 50%);
-    background-size: 200% 200%;
-    animation: moveBackground 15s linear infinite;
-}
-
 
 .draft-background{
     background-color:hsla(236,84%,24%,1);
@@ -98,117 +106,39 @@ body {
     background-size: 200% 200%;
     animation: moveBackground 15s linear infinite;
 
-    .lcms-login-card {
-        background: #fff;
-        border-radius: 40px;
-        max-width: 1140px;
-        overflow: hidden;
-
-        .lcms-login-title {
-            color: var(--gray-800);
-            font-family: 'Inter', sans-serif;
-            font-weight: 900;
-            font-size: 2.5rem;
-            letter-spacing: -0.1rem;
-            @media (min-width: 1024px) {
-                font-size: 2.5rem; /* Larger screens */
-            }
-        }
-
-        .lcms-login-subheader {
-            color: var(--gray-800);
-            font-family: 'Inter', sans-serif;
-            font-weight: 700;
-            font-size: 1.5rem; /* Responsive font size */
-            letter-spacing: -0.05rem;
-            @media (min-width: 1024px) {
-                font-size: 2rem; /* Larger screens */
-            }
-        }
-
-        input[pInputText],
-        p-password input {
-            border: 1px solid var(--gray-300);
-            width: 30rem;
-            border-radius: 2rem !important;
-            padding: 1rem;
-            font-size: 1rem;
-            color: var(--gray-900);
-
-            &::placeholder {
-                color: var(--gray-500);
-            }
-        }
-    }
 }
 
-@media (min-width: 1024px) {
-    .lcms-login-card {
-        flex-direction: row;
-    }
-}
 
-@media (min-width: 1280px) {
-    .lcms-login-card {
-        max-width: 75%;
-    }
-}
+// **************************************8*********************************************************
+// INPUT FIELDS
+// **************************************8*********************************************************
 
-@media (min-width: 1536px) {
-    .lcms-login-card {
-        max-width: 50%;
+
+input[pInputText],
+p-password input {
+    border: 1px solid var(--gray-300);
+    width: 25rem;
+    border-radius: 2rem !important;
+    padding: 0.8rem;
+    font-size: 1rem;
+    color: var(--gray-900);
+
+    &::placeholder {
+        color: var(--gray-500);
     }
 }
 
 
+// **************************************8*********************************************************
+// FONTS
+// **************************************8*********************************************************
 
-
-/* Login End */
-
-
-
-
-
-
-.layout-breadcrumb ol li {
-    font-size: 0.8rem;
-    color: black;
-}
-
-.layout-breadcrumb ol {
-    gap: 1rem;
-}
-
-.profile-name {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.8rem;
-    color: black;
-    text-transform: uppercase;
-}
 
 .layout-topbar .topbar-menu > li.profile-item > a {
     font-family: 'Inter', sans-serif;
     font-size: 1rem;
     font-weight: 600;
 }
-
-.card .text-lg {
-    font-family: 'Inter', sans-serif;
-    text-transform: uppercase;
-}
-
-.card .font-semibold {
-    font-family: 'Inter', sans-serif;
-    font-weight: 600 !important;
-    text-transform: uppercase;
-}
-
-.card .text-2xl {
-    font-family: 'Inter', sans-serif;
-    font-weight: 900 !important;
-    text-transform: uppercase;
-}
-
 
 h3 {
     color: var(--gray-800);
@@ -415,12 +345,6 @@ lcms-dashboard-view-page h3 {
 
 
 
-
-.card {
-    border: 0 !important;
-    border-radius: 15px;
-}
-
 .card .pi-dollar:before {
     font-family: 'Inter', sans-serif;
     font-size: 1.0rem !important;
@@ -436,11 +360,6 @@ lcms-dashboard-view-page h3 {
     border-radius: 15px;
     border: none;
     box-shadow: none !important;
-}
-
-.p-card H4 {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.5rem !important;
 }
 
 .p-card .p-datatable {
@@ -512,17 +431,6 @@ p-toolbar h5 {
     font-weight: 800;
     text-transform: uppercase;
 }
-
-//.p-tabview-nav {
-//    border-top-left-radius: 15px !important;
-//    border-top-right-radius: 15px !important;
-//}
-
-//.p-tabview .p-tabview-nav li .p-tabview-nav-link {
-//    border-top-left-radius: 15px !important;
-//    border-top-right-radius: 15px !important;
-//}
-
 
 
 
@@ -642,42 +550,6 @@ p-toolbar h5 {
     padding: 1.25rem !important;
     align-items: center;
 }
-
-
-//.l-button-base {
-//    width: 9rem !important;
-//    font-family: 'Inter', sans-serif !important;
-//    font-size: 0.9rem !important;
-//    font-weight: 900 !important;
-//    text-transform: uppercase !important;
-//    padding: 0.75rem !important;
-//    letter-spacing: 0.7px !important;
-//    align-items: center;
-//}
-
-//.l-button-back {
-//    @extend .l-button-base;
-//    background-color: black;
-//    color: white;
-//}
-//
-//.l-button-workflow {
-//    @extend .l-button;
-//    background-color: $lcms-dark-blue-700;
-//    color: $lcms-light-blue-100;
-//}
-//
-//.l-button-reset {
-//    @extend .l-button-base;
-//    background-color: $lcms-light-blue-700;
-//    color: $lcms-light-blue-100;
-//}
-//
-//.l-button-reject {
-//    @extend .l-button-base;
-//    background-color: $lcms-red-700;
-//    color: white;
-//}
 
 .l-button {
     padding: 0.75rem !important;
@@ -839,15 +711,16 @@ h5 {
 
 /* Styling for individual tabs */
 .p-tabview .p-tabview-nav li .p-tabview-nav-link {
+    text-transform: uppercase;
+    font-size: 1rem;
     border: none;
     border-radius: 10rem;
-    margin-right: 2rem;
+    margin-right: 3rem;
     color: $neutral-6;
     padding: 0;
 }
 
 .p-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link{
-    //background-color: black;
     font-weight: bold;
     border: none;
     color: black;
