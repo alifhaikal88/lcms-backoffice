@@ -188,6 +188,9 @@ import {
     ContributorRevisionVerifyPage
 } from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-verify.page";
 import {BankruptcyStatusSelect} from "@app/registry/contributors/components/bankruptcy-status.select";
+import {
+    ContributorBankruptcyEditorDialog
+} from "@app/registry/contributors/components/contributor-bankruptcy-editor.dialog";
 
 @NgModule({
     imports: [
@@ -244,6 +247,7 @@ import {BankruptcyStatusSelect} from "@app/registry/contributors/components/bank
         ContributionCodeEditorDialog,
         // contributor
         BankruptcyStatusSelect,
+        ContributorBankruptcyEditorDialog,
         ContributorAuditViewerDialog,
         ContributorTooltip,
         ContributorStatusSelect,

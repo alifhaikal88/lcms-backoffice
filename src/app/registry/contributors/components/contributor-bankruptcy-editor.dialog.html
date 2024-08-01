@@ -1,0 +1,74 @@
+<p-dialog #dlg
+          (onHide)="hide()"
+          (onShow)="show()"
+          [(visible)]="showDialog"
+          [blockScroll]="true"
+          [focusOnShow]="false"
+          [showHeader]="false"
+          [modal]="true"
+          [style]="{width: '720px',height: '650px'}"
+          styleClass="p-fluid">
+    <p-toolbar styleClass="my-4">
+        <ng-template pTemplate="left">
+            <h5 class="m-0">Edit BATD</h5>
+        </ng-template>
+    </p-toolbar>
+    <ng-template pTemplate="content">
+        <form [formGroup]="editorForm">
+            <div class="formgrid grid mt-6">
+                <div class="field col-6">
+                    <label class="text-base" for="bankruptcyStatus">Please select the relevant bankruptcy status for
+                        this contributor.</label>
+                </div>
+                <div class="field col-6 mb-6">
+                    <lcms-bankruptcy-status-select
+                        id="bankruptcyStatus"
+                        formControlName="bankruptcyStatus">
+                    </lcms-bankruptcy-status-select>
+                </div>
+                <div class="field grid">
+                    <div class="field col-6">
+                        <label class="text-base" for="bankruptcyDeclaredDate">Please select bankruptcy
+                            declaredDate</label>
+                    </div>
+                    <div class="field col-6 mb-6">
+                        <p-calendar
+                            id="bankruptcyDeclaredDate"
+                            formControlName="bankruptcyDeclaredDate"
+                            selectionMode="single"
+                            [showIcon]="true"></p-calendar>
+                    </div>
+                </div>
+                <div class="field grid">
+                    <div class="field col-6">
+                        <label class="text-base" for="bankruptcyDischargedDate">Please select bankruptcy
+                            dischargedDate</label>
+                    </div>
+                    <div class="field col-6 mb-6">
+                        <p-calendar
+                            id="bankruptcyDischargedDate"
+                            formControlName="bankruptcyDischargedDate"
+                            selectionMode="single"
+                            [showIcon]="true"></p-calendar>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button (click)="hide()"
+                class="l-button w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"
+                icon="pi pi-times"
+                label="Cancel"
+                pButton
+                pRipple></button>
+        <button (click)="doUpdate()"
+                class="l-button w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"
+                icon="pi pi-check"
+                label="Update"
+                pButton
+                pRipple></button>
+    </ng-template>
+</p-dialog>
+
