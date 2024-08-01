@@ -1,7 +1,7 @@
 <div class="mb-3 p-5 p-card">
     <div class="flex justify-content-between align-items-center">
         <div class="flex-column">
-            <h3 class="m-0 mb-2">{{ contributorService?.contributor?.name }}</h3>
+            <div class="m-0 mb-2 inter-bold uppercase text-gray-800 text-3xl">{{ contributorService?.contributor?.name }}</div>
             <lcms-clipboard-copy [textToCopy]="contributorService?.militaryNo"></lcms-clipboard-copy>
         </div>
         <div class="flex align-items-center">

@@ -1,7 +1,7 @@
 <div class="p-card p-5">
     <div class="flex align-items-center justify-content-between">
         <div class="flex-column">
-            <h3 class="m-0 mb-2">{{ withdrawalTracker?.account.contributor.name }}</h3>
+            <div class="m-0 mb-2 inter-bold uppercase text-gray-800 text-3xl">{{ withdrawalTracker?.account.contributor.name }}</div>
             <lcms-clipboard-copy [textToCopy]="withdrawalTracker?.withdrawalNo"></lcms-clipboard-copy>
         </div>
         <div class="flex align-items-center">
