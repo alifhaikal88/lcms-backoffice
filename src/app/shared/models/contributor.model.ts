@@ -7,6 +7,7 @@ import {Marital} from "@app/shared/models/marital.enum";
 import {ContributorService} from "@app/shared/models/contributor-service.model";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {BankruptcyStatus} from "@app/shared/models/bankruptcy-status.enum";
+import {BankCode} from "@app/shared/models/bank-code.model";
 
 export interface Contributor extends MetaObject {
     uuid: string | null;
@@ -20,12 +21,16 @@ export interface Contributor extends MetaObject {
     officialAddress1: string;
     officialAddress2: string;
     officialAddress3: string;
+    officialBankAccountNo:string;
+    officialBankCode:BankCode;
     personalPhone: string;
     personalMobile: string;
     personalEmail: string;
     personalAddress1: string;
     personalAddress2: string;
     personalAddress3: string;
+    personalBankAccountNo:string;
+    personalBankCode:BankCode;
     birthDate: Date | null;
     registeredDate: Date | null;
     gender: Gender;
@@ -50,6 +55,7 @@ export interface ContributorResult {
 export const initContributors: Contributor[] = [];
 
 export const initContributor: Contributor = {
+    officialBankAccountNo: "", officialBankCode: undefined, personalBankAccountNo: "", personalBankCode: undefined,
     bankruptcyDeclaredDate: undefined,
     bankruptcyDischargedDate: undefined, bankruptcyStatus: undefined,
     icNo: "",
