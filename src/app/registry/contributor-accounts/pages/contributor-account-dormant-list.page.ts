@@ -21,6 +21,8 @@ export class ContributorAccountDormantListPage implements OnInit {
     contributorAccounts$: Observable<ContributorAccountResult>;
     selected: ContributorAccount | null = null;
     searchForm: FormGroup;
+    protected readonly LIMIT = LIMIT;
+    limit: number = this.LIMIT;
 
     constructor(
         private store: Store<any>,
@@ -49,7 +51,7 @@ export class ContributorAccountDormantListPage implements OnInit {
     search() {
         this.store.dispatch(findPagedDormantContributorAccountsAction({
             filter: this.searchForm.controls['filter'].value,
-            limit: 10,
+            limit: this.limit,
             page: 1
         }));
     }
@@ -60,12 +62,12 @@ export class ContributorAccountDormantListPage implements OnInit {
     }
 
     loadContributorAccounts($event: any) {
-        const limit = $event.rows || 10;
+        this.limit = $event.rows || 10;
         const offset = $event.first || 0;
-        const computedPage = (offset / limit) + 1;
+        const computedPage = (offset / this.limit) + 1;
         this.store.dispatch(findPagedDormantContributorAccountsAction({
             filter: this.searchForm.controls['filter'].value,
-            limit: limit,
+            limit: this.limit,
             page: computedPage,
         }));
     }
@@ -73,6 +75,4 @@ export class ContributorAccountDormantListPage implements OnInit {
     view(contributorAccount: ContributorAccount) {
         this.router.navigate(['/registry/contributor-accounts', contributorAccount.uuid]);
     }
-
-    protected readonly LIMIT = LIMIT;
 }
