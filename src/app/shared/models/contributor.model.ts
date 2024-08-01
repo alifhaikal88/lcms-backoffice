@@ -6,6 +6,7 @@ import {Race} from "@app/shared/models/race.enum";
 import {Marital} from "@app/shared/models/marital.enum";
 import {ContributorService} from "@app/shared/models/contributor-service.model";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {BankruptcyStatus} from "@app/shared/models/bankruptcy-status.enum";
 
 export interface Contributor extends MetaObject {
     uuid: string | null;
@@ -34,6 +35,10 @@ export interface Contributor extends MetaObject {
     currentService: ContributorService;
     currentAccount: ContributorAccount;
     contributorStatus: ContributorStatus;
+    // bankruptcy
+    bankruptcyStatus: BankruptcyStatus,
+    bankruptcyDeclaredDate: Date;
+    bankruptcyDischargedDate: Date;
 }
 
 export interface ContributorResult {
@@ -45,6 +50,8 @@ export interface ContributorResult {
 export const initContributors: Contributor[] = [];
 
 export const initContributor: Contributor = {
+    bankruptcyDeclaredDate: undefined,
+    bankruptcyDischargedDate: undefined, bankruptcyStatus: undefined,
     icNo: "",
     currentAccount: undefined, currentService: undefined,
     registeredDate: undefined,

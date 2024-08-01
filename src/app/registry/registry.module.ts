@@ -187,6 +187,7 @@ import {ContributorServiceSelect} from "@app/registry/contributors/components/co
 import {
     ContributorRevisionVerifyPage
 } from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-verify.page";
+import {BankruptcyStatusSelect} from "@app/registry/contributors/components/bankruptcy-status.select";
 
 @NgModule({
     imports: [
@@ -242,6 +243,7 @@ import {
         ContributionCodeLookup,
         ContributionCodeEditorDialog,
         // contributor
+        BankruptcyStatusSelect,
         ContributorAuditViewerDialog,
         ContributorTooltip,
         ContributorStatusSelect,

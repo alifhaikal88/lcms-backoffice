@@ -139,6 +139,7 @@ import {DynamicHostDirective} from "@app/shared/directives/dynamic-host.directiv
 import {RelationPipe} from "@app/shared/pipes/relation.pipe";
 import {TruncatePipe} from "@app/shared/pipes/truncate.pipe";
 import {InfoslideTooltip} from "@app/shared/components/infoslide.tooltip";
+import {BankruptcyStatusPipe} from "@app/shared/pipes/bankruptcy-status.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -276,6 +277,7 @@ const CUSTOM_PIPES: Pipe[] = [
     EventTypePipe,
     ConvertToKilobytePipe,
     PartnerStatusPipe,
+    BankruptcyStatusPipe,
 ];
 
 const SHARED_COMPONENTS: any[] = [
