@@ -1,6 +1,6 @@
 <div class="grid">
     <div class="col-12">
-        <p-toolbar styleClass="mb-3">
+        <p-toolbar styleClass="mb-3 relative p-3 border-round-3xl border-none">
             <ng-template pTemplate="left">
                 <div class="inter-bold uppercase text-white">Contributor Service List</div>
             </ng-template>
@@ -52,7 +52,7 @@
                             {{ rowData?.contributor?.name }}
                         </td>
                         <td class="text-left">
-                        <lcms-clipboard-copy [textToCopy]="rowData?.contributor?.nricNo"></lcms-clipboard-copy>
+                            <lcms-clipboard-copy [textToCopy]="rowData?.contributor?.nricNo"></lcms-clipboard-copy>
                         </td>
                         <td class="text-center">
                             <span
@@ -62,7 +62,7 @@
                         </td>
                         <td class="text-center">
                             <span [class]="'contributor-service-badge status-' + rowData?.serviceStatus.toLowerCase()">
-                                {{ rowData?.serviceStatus | contributorServiceStatusPipe}}
+                                {{ rowData?.serviceStatus | contributorServiceStatusPipe }}
                             </span>
                         </td>
                         <td class="text-center">
