@@ -181,6 +181,20 @@ p-password input {
 .p-toolbar {
     background: linear-gradient(-90deg, #000 0%, #212765 100%);
     filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
+
+    input[pInputText],
+    p-password input {
+        border: 1px solid var(--gray-300);
+        width: 25rem;
+        border-radius: 2rem !important;
+        padding: 0.5rem;
+        font-size: 1rem;
+        color: var(--gray-900);
+
+        &::placeholder {
+            color: var(--gray-500);
+        }
+    }
 }
 
 
