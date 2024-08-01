@@ -426,6 +426,18 @@
                     <label class="text-gray-900 uppercase text-sm font-bold">Personal Address 3</label>
                     <p class="text-base">{{ contributor?.personalAddress3 || 'Tiada Maklumat' }}</p>
                 </div>
+                <div class="field col-4">
+                    <label class="text-gray-900 uppercase text-sm font-bold">Bankruptcy Status</label>
+                    <p class="text-base">{{ contributor?.bankruptcyStatus }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-900 uppercase text-sm font-bold">Bankruptcy Declared Date</label>
+                    <p class="text-base">{{ contributor?.bankruptcyDeclaredDate | date:'yyyy-MM-dd' }}</p>
+                </div>
+                <div class="field col-4">
+                    <label class="text-gray-900 uppercase text-sm font-bold">Bankruptcy Discharged Date</label>
+                    <p class="text-base">{{ contributor?.bankruptcyDischargedDate | date:'yyyy-MM-dd' }}</p>
+                </div>
             </div>
         </p-tabPanel>
         <p-tabPanel header="Finance">
