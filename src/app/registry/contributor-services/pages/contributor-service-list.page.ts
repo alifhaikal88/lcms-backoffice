@@ -18,6 +18,8 @@ export class ContributorServiceListPage implements OnInit {
     contributorServices$: Observable<ContributorServiceResult>;
     selected: ContributorService | null = null;
     searchForm: FormGroup;
+    protected readonly LIMIT = LIMIT;
+    limit: number = this.LIMIT;
 
     constructor(
         private store: Store<any>,
@@ -48,7 +50,7 @@ export class ContributorServiceListPage implements OnInit {
         this.store.dispatch(findPagedContributorServicesAction({
             filter: this.searchForm.controls['filter'].value,
             serviceStatus: this.searchForm.controls['serviceStatus'].value,
-            limit: 100,
+            limit: this.limit,
             page: 1
         }));
     }
@@ -59,13 +61,13 @@ export class ContributorServiceListPage implements OnInit {
     }
 
     loadContributorServices($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
-        const computedPage = (offset / limit) + 1;
+        this.limit = $event.rows || 10;
+        const offset = $event.first || 0;
+        const computedPage = (offset / this.limit) + 1;
         this.store.dispatch(findPagedContributorServicesAction({
             filter: this.searchForm.controls['filter'].value,
             serviceStatus: this.searchForm.controls['serviceStatus'].value,
-            limit: limit,
+            limit: this.limit,
             page: computedPage,
         }));
     }
@@ -73,4 +75,5 @@ export class ContributorServiceListPage implements OnInit {
     view(contributorService: ContributorService) {
         this.router.navigate(['/registry/contributor-services', contributorService.uuid]);
     }
+
 }
