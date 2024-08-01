@@ -1,7 +1,7 @@
 <div class="grid">
     <div class="col-12 mt-7">
         <div class="flex align-items-center justify-content-between">
-            <h3>Today's Widget </h3>
+            <div class="m-0 mb-2 inter-bold uppercase text-gray-800 text-3xl">Today's Widget</div>
             <div class="flex align-items-center gap-3">
                 <label for="autoRefresh">Auto Refresh</label>
                 <p-inputSwitch id="autoRefresh" [(ngModel)]="autoRefreshEnabled"
@@ -28,7 +28,7 @@
             [metric]="dormantTaskLeaderboardMetric"></lcms-dormant-leaderboard-metric-card>
     </div>
     <div class="col-12 mt-7">
-        <h3>Charts</h3>
+        <div class="m-0 mb-2 inter-bold uppercase text-gray-800 text-3xl">Charts</div>
     </div>
     <div class="col-12 md:col-6 xl:col-6">
         <lcms-contribution-vs-barchart-card></lcms-contribution-vs-barchart-card>
