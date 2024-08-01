@@ -128,7 +128,7 @@
                 <ng-template pTemplate="rowexpansion" let-rowData>
                     <tr>
                         <td colspan="6">
-                            <div class="formgrid grid py-3">
+                            <div class="formgrid grid py-6">
                                 <div class="field col-6 mb-6">
                                     <label class="text-gray-900 uppercase text-sm font-bold">Opening Balance</label>
                                     <p>{{ rowData?.openingBalance ? rowData?.openingBalance : ('general.NA' | translate) }}</p>
@@ -145,7 +145,7 @@
                                     <label class="text-gray-900 uppercase text-sm font-bold">Dormant</label>
                                     <p>{{ rowData?.dormantDate ? rowData?.dormantDate : ('general.NA' | translate) }}</p>
                                 </div>
-                                <div class="field col-6 mb-6">
+                                <div class="field col-6">
                                     <label class="text-gray-900 uppercase text-sm font-bold">End</label>
                                     <p>{{ rowData?.endDate ? rowData?.endDate : ('general.NA' | translate) }}</p>
                                 </div>
