@@ -130,7 +130,7 @@ p-password input {
 
 
 // **************************************8*********************************************************
-// FONTS
+// TABLE
 // **************************************8*********************************************************
 
 
@@ -140,26 +140,12 @@ p-password input {
     font-weight: 600;
 }
 
-h3 {
-    color: var(--gray-800);
-    font-family: 'Inter', sans-serif;
-    font-weight: 900 !important;
-    text-transform: uppercase;
-}
-
 .p-datatable .p-datatable-tbody > tr > td {
     font-size: 1rem;
 }
 
 .p-datatable .p-datatable-thead > tr > th {
     font-size: 1rem;
-}
-
-lcms-dashboard-view-page h3 {
-    font-family: 'Inter', sans-serif;
-    margin: 0;
-    font-weight: 500;
-    font-size: 2rem !important;
 }
 
 
@@ -416,38 +402,6 @@ p-table td:nth-child(4) {
 .p-datatable-thead .p-component {
     font-family: 'Inter', sans-serif;
 }
-
-p-toolbar .p-toolbar {
-    width: 100%; /* Adjusting if necessary */
-}
-
-p-toolbar .p-button {
-    margin-right: 0.5em; /* Space between buttons */
-}
-
-p-toolbar h5 {
-    font-family: 'Inter', sans-serif;
-    color: white;
-    font-weight: 800;
-    text-transform: uppercase;
-}
-
-
-
-
-/* Card End */
-
-
-
-
-
-
-
-
-/* Withdrawal Task Start */
-
-
-
 
 
 .lcms-task-menu-icon {
