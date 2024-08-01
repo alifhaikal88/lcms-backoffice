@@ -14,7 +14,7 @@ export interface ContributorBeneficiary extends MetaObject {
     postcode: string;
     stateCode: StateCode;
     relation: Relation;
-    nominated:boolean;
+    nominated: boolean;
 }
 
 export interface ContributorBeneficiaryResult {

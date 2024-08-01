@@ -319,6 +319,7 @@
                         <th class="col-6 text-left text-black-alpha-90">Name</th>
                         <th class="col-2 text-left text-black-alpha-90">Phone</th>
                         <th class="col-2 text-center text-black-alpha-90">Relation</th>
+                        <th class="col-1 text-center text-black-alpha-90">Nominated</th>
                     </tr>
                 </ng-template>
                 <ng-template let-rowData pTemplate="body" let-expanded="expanded">
@@ -342,6 +343,10 @@
                         </td>
                         <td class="text-center">
                             {{ rowData?.relation | relationPipe }}
+                        </td>
+                        <td class="text-center">
+                            <i *ngIf="rowData?.nominated" class="pi pi-check"></i>
+                            <i *ngIf="!rowData?.nominated" class="pi pi-times"></i>
                         </td>
                     </tr>
                 </ng-template>
