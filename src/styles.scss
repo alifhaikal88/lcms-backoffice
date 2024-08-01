@@ -130,38 +130,63 @@ p-password input {
 
 
 // **************************************8*********************************************************
-// TABLE
+// BUTTON
 // **************************************8*********************************************************
 
 
-.layout-topbar .topbar-menu > li.profile-item > a {
-    font-family: 'Inter', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
+.ltat-gradient {
+    background: linear-gradient(90deg, #ffffff 0%, #9BC2E6 100%);
 }
 
-.p-datatable .p-datatable-tbody > tr > td {
-    font-size: 1rem;
-}
-
-.p-datatable .p-datatable-thead > tr > th {
-    font-size: 1rem;
+.ltat-gradient-active {
+    background: linear-gradient(90deg, #000 0%, #616ef6 100%);
 }
 
 
+// **************************************8*********************************************************
+// ICONS
+// **************************************8*********************************************************
 
 
+.pi-camera {
+    content: url('/assets/icons/money-in.svg');
+    display: inline-block;
+    width: 1.5em;
+}
 
-/* Font End */
+.pi-shield {
+    content: url('/assets/icons/money-out.svg');
+    display: inline-block;
+    width: 1.5em;
+}
+
+.pi-dollar {
+    font-size: 1.5em !important; /* Adjust the size as needed */
+}
+
+.pi-percentage {
+    font-size: 1.1em !important; /* Adjust the size as needed */
+}
+
+.pi-home {
+    font-size: 1.5em !important; /* Adjust the size as needed */
+}
 
 
+// **************************************8*********************************************************
+// P-TOOLBAR
+// **************************************8*********************************************************
 
 
+.p-toolbar {
+    background: linear-gradient(-90deg, #000 0%, #212765 100%);
+    filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
+}
 
-/* Topbar Start */
 
-
-
+// **************************************8*********************************************************
+// TOPBAR
+// **************************************8*********************************************************
 
 
 @media screen and (min-width: 992px) {
@@ -172,19 +197,9 @@ p-password input {
 }
 
 
-
-
-
-/* Topbar End */
-
-
-
-
-
-/* Sidebar Start */
-
-
-
+// **************************************8*********************************************************
+// SIDEBAR
+// **************************************8*********************************************************
 
 
 .layout-wrapper.layout-compact .layout-sidebar .layout-menu .layout-root-menuitem > ul {
@@ -214,122 +229,33 @@ p-password input {
 }
 
 
+// **************************************8*********************************************************
+// CARD
+// **************************************8*********************************************************
 
 
-
-/* Sidebar End */
-
-
-
-
-
-/* Footer Start */
-
-
-
-
-
-
-/* Footer End */
-
-
-
-
-
-/* Task Sidebar Start*/
-
-
-
-
-
-.ltat-gradient {
-    background: linear-gradient(90deg, #ffffff 0%, #9BC2E6 100%);
+.p-card .p-datatable .p-datatable-thead > tr > th {
+    font-family: 'Inter', sans-serif;
+    background: none;
+    padding: 1rem 1.5rem;
+    color: #fff;
+    font-size: 1rem;
+    text-transform: uppercase;
 }
 
-.ltat-gradient-active {
-    background: linear-gradient(90deg, #000 0%, #616ef6 100%);
+.p-card .p-datatable .p-datatable-tbody > tr > td {
+    font-family: 'Inter', sans-serif;
+    height: 50px !important;
+    padding: 0 1.5rem;
+    font-size: 1rem !important;
 }
 
-
-
-
-
-/* Task Sidebar End */
-
-
-
-
-
-/* Icons Start */
-
-
-
-
-
-.pi-camera {
-    content: url('/assets/icons/money-in.svg');
-    display: inline-block;
-    width: 1.5em;
+.p-datatable-thead > tr > th {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--gray-600);
 }
-
-.pi-shield {
-    content: url('/assets/icons/money-out.svg');
-    display: inline-block;
-    width: 1.5em;
-}
-
-.pi-dollar {
-    font-size: 1.5em !important; /* Adjust the size as needed */
-}
-
-.pi-percentage {
-    font-size: 1.1em !important; /* Adjust the size as needed */
-}
-
-.pi-home {
-    font-size: 1.5em !important; /* Adjust the size as needed */
-}
-
-
-
-
-
-/* Icons End */
-
-
-
-
-
-/* Dashboard View Toolbar Start */
-
-
-
-
-
-.p-toolbar {
-    position: relative;
-    padding: 1.5rem;
-    z-index: 100;
-    border-radius: 15px;
-    border: none;
-    background: linear-gradient(-90deg, #000 0%, #212765 100%);
-    filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
-}
-
-
-
-
-
-/* Dashboard View Toolbar End */
-
-
-
-
-
-/* Card Start */
-
-
-
 
 .card .pi-dollar:before {
     font-family: 'Inter', sans-serif;
@@ -341,63 +267,28 @@ p-password input {
     font-size: 1.0rem !important;
 }
 
-.p-card {
-    border: 0 !important;
-    border-radius: 15px;
-    border: none;
-    box-shadow: none !important;
-}
 
-.p-card .p-datatable {
-    border-top-left-radius: 10px !important;
-    border-top-right-radius: 10px !important;
-    overflow: hidden;
-}
+//p-table th:nth-child(3),
+//p-table th:nth-child(4) {
+//    text-align: center;
+//}
+//
+//p-table td:nth-child(3),
+//p-table td:nth-child(4) {
+//    text-align: center;
+//}
 
-.p-card .p-datatable .p-datatable-thead > tr > th {
-    font-family: 'Inter', sans-serif;
-    background: none;
-    padding: 1rem 1.5rem;
-    color: #fff;
-    font-size: 1rem;
-    text-transform: uppercase;
-}
+//.p-card .p-datatable .p-datatable-thead > tr {
+//    width: 100%;
+//}
 
-p-table th:nth-child(3),
-p-table th:nth-child(4) {
-    text-align: center;
-}
-
-p-table td:nth-child(3),
-p-table td:nth-child(4) {
-    text-align: center;
-}
-
-.p-card .p-datatable .p-datatable-thead > tr {
-    width: 100%;
-}
-
-.p-card .p-datatable .p-datatable-tbody > tr > td {
-    font-family: 'Inter', sans-serif;
-    height: 50px !important;
-    padding: 0 1.5rem;
-    font-size: 1rem !important;
-}
-
-.p-datatable-thead > tr > th:first-child {
-    border-top-left-radius: 10px;
-}
-
-.p-datatable-thead > tr > th:last-child {
-    border-top-right-radius: 10px;
-}
-
-.p-datatable-thead > tr > th {
-    font-family: 'Inter', sans-serif;
-    text-transform: uppercase;
-    font-weight: 800;
-    color: var(--gray-600);
-}
+//.p-datatable-thead > tr > th:first-child {
+//    border-top-left-radius: 10px;
+//}
+//
+//.p-datatable-thead > tr > th:last-child {
+//    border-top-right-radius: 10px;
+//}
 
 .p-datatable-thead .p-component {
     font-family: 'Inter', sans-serif;
@@ -589,15 +480,15 @@ p-table td:nth-child(4) {
 
 
 
-.lcms-budget-card {
-    color: $neutral-1;
-    background-color: $neutral-8;
-}
+//.lcms-budget-card {
+//    color: $neutral-1;
+//    background-color: $neutral-8;
+//}
 
-.lcms-number-card {
-    color: $neutral-1;
-    background-color: $lcms-dark-blue-500;
-}
+//.lcms-number-card {
+//    color: $neutral-1;
+//    background-color: $lcms-dark-blue-500;
+//}
 
 .badge-container {
     display: flex;
@@ -644,26 +535,26 @@ p-table td:nth-child(4) {
     color: $neutral-8; /* Match the arrow color with the badge outline */
 }
 
-h2 {
-    margin: 0;
-    padding: 0;
-}
-
-h5 {
-    margin: 0;
-    padding: 0;
-}
-
-
+//h2 {
+//    margin: 0;
+//    padding: 0;
+//}
+//
+//h5 {
+//    margin: 0;
+//    padding: 0;
+//}
 
 
-/* Base styling for the tab view */
+
+
+
 .p-tabview .p-tabview-nav {
     padding-bottom: 2rem;
     border: none;
 }
 
-/* Styling for individual tabs */
+
 .p-tabview .p-tabview-nav li .p-tabview-nav-link {
     text-transform: uppercase;
     font-size: 1rem;
