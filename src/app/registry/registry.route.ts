@@ -101,7 +101,7 @@ import {EosCodeListPage} from "@app/registry/eos-codes/pages/eos-code-list.page"
             },
             {
                 path: 'contributors',
-                data: {breadcrumb: 'Contributor List'},
+                data: {breadcrumb: 'ATM Members List'},
                 component: ContributorListPage
             },
             {
