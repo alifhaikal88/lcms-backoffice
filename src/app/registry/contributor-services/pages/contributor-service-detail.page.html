@@ -48,15 +48,15 @@
         </div>
         <div class="field col-4 mb-6">
             <label class="text-gray-900 uppercase text-sm font-bold">Start Date</label>
-            <p>{{ contributorService?.startDate ? contributorService?.startDate : 'NA' }}</p>
+            <p>{{ contributorService?.startDate ? contributorService?.startDate : ('general.NA' | translate) }}</p>
         </div>
         <div class="field col-4 m-0">
             <label class="text-gray-900 uppercase text-sm font-bold">Commissioned Date</label>
-            <p>{{ contributorService?.commissionedDate ? contributorService?.commissionedDate : 'NA' }}</p>
+            <p>{{ contributorService?.commissionedDate ? contributorService?.commissionedDate : ('general.NA' | translate) }}</p>
         </div>
         <div class="field col-4 m-0">
             <label class="text-gray-900 uppercase text-sm font-bold">End Date</label>
-            <p>{{ contributorService?.endDate ? contributorService?.endDate : 'NA' }}</p>
+            <p>{{ contributorService?.endDate ? contributorService?.endDate : ('general.NA' | translate) }}</p>
         </div>
         <div class="field col-4 m-0">
             <label class="text-gray-900 uppercase text-sm font-bold">Rank</label>
@@ -131,23 +131,23 @@
                             <div class="formgrid grid py-3">
                                 <div class="field col-6 mb-6">
                                     <label class="text-gray-900 uppercase text-sm font-bold">Opening Balance</label>
-                                    <p>{{ rowData?.openingBalance ? rowData?.openingBalance : 'NA' }}</p>
+                                    <p>{{ rowData?.openingBalance ? rowData?.openingBalance : ('general.NA' | translate) }}</p>
                                 </div>
                                 <div class="field col-6 mb-6">
                                     <label class="text-gray-900 uppercase text-sm font-bold">Current Balance</label>
-                                    <p>{{ rowData?.currentBalance ? rowData?.currentBalance : 'NA' }}</p>
+                                    <p>{{ rowData?.currentBalance ? rowData?.currentBalance : ('general.NA' | translate) }}</p>
                                 </div>
                                 <div class="field col-6 mb-6">
                                     <label class="text-gray-900 uppercase text-sm font-bold">Start</label>
-                                    <p>{{ rowData?.startDate ? rowData?.startDate : 'NA' }}</p>
+                                    <p>{{ rowData?.startDate ? rowData?.startDate : ('general.NA' | translate) }}</p>
                                 </div>
                                 <div class="field col-6 mb-6">
                                     <label class="text-gray-900 uppercase text-sm font-bold">Dormant</label>
-                                    <p>{{ rowData?.dormantDate ? rowData?.dormantDate : 'NA' }}</p>
+                                    <p>{{ rowData?.dormantDate ? rowData?.dormantDate : ('general.NA' | translate) }}</p>
                                 </div>
                                 <div class="field col-6 mb-6">
                                     <label class="text-gray-900 uppercase text-sm font-bold">End</label>
-                                    <p>{{ rowData?.endDate ? rowData?.endDate : 'NA' }}</p>
+                                    <p>{{ rowData?.endDate ? rowData?.endDate : ('general.NA' | translate) }}</p>
                                 </div>
                             </div>
                         </td>
@@ -168,11 +168,11 @@
         <p-tabPanel header="Kenyataan Perkhidmatan">
             <p-table
                 [value]="[
-                { key: 'Discharge', value: contributorService?.dischargeCode?.code || 'NA' },
-                { key: 'EOS', value: contributorService?.eosCode?.code || 'NA' },
+                { key: 'Discharge', value: contributorService?.dischargeCode?.code || ('general.NA' | translate) },
+                { key: 'EOS', value: contributorService?.eosCode?.code || ('general.NA' | translate) },
 
-                { key: 'Reckonable Service', value: contributorService?.verifiedDays || 'NA'},
-                { key: 'Unreckonable Service', value: contributorService?.unverifiedDays || 'NA'}
+                { key: 'Reckonable Service', value: contributorService?.verifiedDays || ('general.NA' | translate)},
+                { key: 'Unreckonable Service', value: contributorService?.unverifiedDays || ('general.NA' | translate)}
                 ]">
                 <ng-template pTemplate="header">
                     <tr>

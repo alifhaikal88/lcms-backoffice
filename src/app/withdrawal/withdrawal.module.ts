@@ -666,6 +666,7 @@ import {
 import {
     DeathWithdrawalSpblJournalTable
 } from "@app/withdrawal/death-withdrawals/components/death-withdrawal-spbl-journal.table";
+import {TranslateModule} from "@ngx-translate/core";
 
 
 @NgModule({
@@ -699,6 +700,7 @@ import {
             WithdrawalAmendmentEffects,
             WithdrawalCancellationEffects,
         ]),
+        TranslateModule,
     ],
     declarations: [
         // withdrawal
