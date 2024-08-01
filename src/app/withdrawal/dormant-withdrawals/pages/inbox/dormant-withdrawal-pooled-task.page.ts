@@ -44,7 +44,7 @@ export class DormantWithdrawalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.dormantWithdrawalPooledTaskResult$ = this.store.pipe(select(selectDormantWithdrawalPooledTaskResult));
-        this.store.dispatch(findPooledDormantWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findPooledDormantWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     claimTask(taskId: string) {
@@ -62,12 +62,12 @@ export class DormantWithdrawalPooledTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findPooledDormantWithdrawalsAction({filter: '', page}));
+        this.store.dispatch(findPooledDormantWithdrawalsAction({filter: '', limit:limit, page:page}));
     }
 
     filterPoolData(page: number = 1) {
         this.keyword = this.searchForm.controls['filter'].value;
-        this.store.dispatch(findPooledDormantWithdrawalsAction({filter: this.keyword, page}));
+        this.store.dispatch(findPooledDormantWithdrawalsAction({filter: this.keyword, limit:100, page:page}));
     }
 
     onGlobalFilter(event: Event) {

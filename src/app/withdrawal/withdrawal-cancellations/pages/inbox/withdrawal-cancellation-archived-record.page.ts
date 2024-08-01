@@ -65,6 +65,7 @@ export class WithdrawalCancellationArchivedRecordPage implements OnInit, OnDestr
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit:100,
             page: 1,
         }));
     }
@@ -100,6 +101,7 @@ export class WithdrawalCancellationArchivedRecordPage implements OnInit, OnDestr
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit:limit,
             page: page,
         }));
         // }

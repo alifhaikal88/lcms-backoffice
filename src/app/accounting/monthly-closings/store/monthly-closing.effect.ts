@@ -73,7 +73,7 @@ export class MonthlyClosingEffects {
     findAssignedMonthlyClosingTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedMonthlyClosingsAction),
-            switchMap(action => this.accountingService.findAssignedMonthlyClosings(action.filter, action.page)
+            switchMap(action => this.accountingService.findAssignedMonthlyClosings(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedMonthlyClosingsSuccessAction(result)),
                     catchError(err => of(
@@ -85,7 +85,7 @@ export class MonthlyClosingEffects {
     findPooledMonthlyClosingTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledMonthlyClosingsAction),
-            switchMap(action => this.accountingService.findPooledMonthlyClosings(action.filter, action.page)
+            switchMap(action => this.accountingService.findPooledMonthlyClosings(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledMonthlyClosingsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -109,6 +109,7 @@ export class MonthlyClosingEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page,
                 ).pipe(
                     map(result => findArchivedMonthlyClosingsSuccessAction(result)),
@@ -167,7 +168,7 @@ export class MonthlyClosingEffects {
         this.action$.pipe(
             ofType(findPagedMonthlyClosingsAction),
             switchMap(action =>
-                this.accountingService.findPagedMonthlyClosings(action.filter, action.page)
+                this.accountingService.findPagedMonthlyClosings(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedMonthlyClosingsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

@@ -40,7 +40,7 @@ export class ContributorAccountRolloverAssignedTaskPage implements OnInit, OnDes
 
     ngOnInit() {
         this.contributorAccountRolloverAssignedTaskResult$ = this.store.pipe(select(selectContributorAccountRolloverAssignedTaskResult));
-        this.store.dispatch(findAssignedContributorAccountRolloversAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedContributorAccountRolloversAction({filter: '', limit:100, page: 1}));
         // this.store.dispatch(countAssignedContributorAccountRolloverAction());
     }
 
@@ -57,7 +57,7 @@ export class ContributorAccountRolloverAssignedTaskPage implements OnInit, OnDes
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedContributorAccountRolloversAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedContributorAccountRolloversAction({filter: '', limit:100, page: 1}));
     }
 
     resetForm() {
@@ -67,7 +67,7 @@ export class ContributorAccountRolloverAssignedTaskPage implements OnInit, OnDes
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedContributorAccountRolloversAction({filter: '', page}));
+        this.store.dispatch(findAssignedContributorAccountRolloversAction({filter: '', limit:limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

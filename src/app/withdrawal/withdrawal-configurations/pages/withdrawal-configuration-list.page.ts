@@ -47,12 +47,13 @@ export class WithdrawalConfigurationListPage implements OnInit {
     search() {
         this.store.dispatch(findPagedWithdrawalConfigurationsAction({
             filter: this.searchForm.controls['filter'].value,
+            limit:100,
             page: 1
         }));
     }
 
     reset() {
-        this.store.dispatch(findPagedWithdrawalConfigurationsAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedWithdrawalConfigurationsAction({filter: '', limit: 100, page: 1}));
         this.searchForm.controls['filter'].setValue('');
     }
 
@@ -62,6 +63,7 @@ export class WithdrawalConfigurationListPage implements OnInit {
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedWithdrawalConfigurationsAction({
             filter: '',
+            limit:100,
             page: computedPage,
         }));
     }

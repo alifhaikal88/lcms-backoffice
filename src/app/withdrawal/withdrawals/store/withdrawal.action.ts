@@ -21,7 +21,7 @@ export const UPDATE_WITHDRAWAL_ERROR = '[Withdrawal] Update Withdrawal Error';
 
 export const findPagedWithdrawalsAction = createAction(
     FIND_PAGED_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedWithdrawalsSuccessAction = createAction(
     FIND_PAGED_WITHDRAWALS_SUCCESS,

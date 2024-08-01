@@ -127,7 +127,7 @@ export const findDeathWithdrawalByReferenceNoErrorAction = createAction(
 
 export const findAssignedDeathWithdrawalsAction = createAction(
     FIND_ASSIGNED_DEATH_WITHDRAWALS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedDeathWithdrawalsSuccessAction = createAction(
     FIND_ASSIGNED_DEATH_WITHDRAWALS_SUCCESS,
@@ -139,7 +139,7 @@ export const findAssignedDeathWithdrawalsErrorAction = createAction(
 
 export const findPooledDeathWithdrawalsAction = createAction(
     FIND_POOLED_DEATH_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPooledDeathWithdrawalsSuccessAction = createAction(
     FIND_POOLED_DEATH_WITHDRAWALS_SUCCESS,
@@ -153,8 +153,10 @@ export const findArchivedDeathWithdrawalsAction = createAction(
     FIND_ARCHIVED_DEATH_WITHDRAWALS,
     props<{
         filter: string,
-        fromDate: Date, toDate: Date,
+        fromDate: Date,
+        toDate: Date,
         flowState: FlowState,
+        limit: number,
         page: number,
     }>());
 
@@ -179,7 +181,7 @@ export const countDeathWithdrawalTaskErrorAction = createAction(
 
 export const findPagedDeathWithdrawalsAction = createAction(
     FIND_PAGED_DEATH_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedDeathWithdrawalsSuccessAction = createAction(
     FIND_PAGED_DEATH_WITHDRAWALS_SUCCESS,

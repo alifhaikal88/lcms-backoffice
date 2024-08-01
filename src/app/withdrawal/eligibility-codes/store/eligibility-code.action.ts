@@ -25,7 +25,7 @@ export const REMOVE_ELIGIBILITY_CODE_ERROR = '[EligibilityCode] Remove Eligibili
 
 export const findPagedEligibilityCodesAction = createAction(
     FIND_PAGED_ELIGIBILITY_CODES,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedEligibilityCodesSuccessAction = createAction(
     FIND_PAGED_ELIGIBILITY_CODES_SUCCESS,

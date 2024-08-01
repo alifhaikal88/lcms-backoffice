@@ -54,6 +54,7 @@ export class WithdrawalChecklistListPage implements OnInit {
 
         this.store.dispatch(findPagedWithdrawalChecklistsAction({
             filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            limit:100,
             page: currentPage
         }));
     }
@@ -61,6 +62,7 @@ export class WithdrawalChecklistListPage implements OnInit {
     search() {
         this.store.dispatch(findPagedWithdrawalChecklistsAction({
             filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            limit:100,
             page: 1
         }));
     }
@@ -68,6 +70,7 @@ export class WithdrawalChecklistListPage implements OnInit {
     reset() {
         this.store.dispatch(findPagedWithdrawalChecklistsAction({
             filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            limit:100,
             page: 1
         }));
     }

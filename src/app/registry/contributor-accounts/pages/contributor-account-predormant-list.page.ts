@@ -49,12 +49,13 @@ export class ContributorAccountPredormantListPage implements OnInit {
     search() {
         this.store.dispatch(findPagedPredormantContributorAccountsAction({
             filter: this.searchForm.controls['filter'].value,
+            limit:100,
             page: 1
         }));
     }
 
     reset() {
-        this.store.dispatch(findPagedPredormantContributorAccountsAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedPredormantContributorAccountsAction({filter: '', limit:100, page: 1}));
         this.searchForm.controls['filter'].setValue('');
     }
 
@@ -64,6 +65,7 @@ export class ContributorAccountPredormantListPage implements OnInit {
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedPredormantContributorAccountsAction({
             filter: this.searchForm.controls['filter'].value,
+            limit: limit,
             page: computedPage,
         }));
     }

@@ -42,7 +42,7 @@ export class DormantWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.dormantWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectDormantWithdrawalAssignedTaskResult));
-        this.store.dispatch(findAssignedDormantWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedDormantWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     viewTask(taskId: string) {
@@ -54,7 +54,7 @@ export class DormantWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedDormantWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedDormantWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     resetForm() {
@@ -64,7 +64,7 @@ export class DormantWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedDormantWithdrawalsAction({filter: '', page}));
+        this.store.dispatch(findAssignedDormantWithdrawalsAction({filter: '', limit:limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

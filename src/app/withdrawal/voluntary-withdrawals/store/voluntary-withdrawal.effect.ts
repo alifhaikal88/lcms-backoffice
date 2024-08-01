@@ -80,7 +80,8 @@ export class VoluntaryWithdrawalEffects {
     findAssignedVoluntaryWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedVoluntaryWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findAssignedVoluntaryWithdrawals(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findAssignedVoluntaryWithdrawals(
+                action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedVoluntaryWithdrawalsSuccessAction(result)),
                     catchError(err => of(
@@ -92,7 +93,8 @@ export class VoluntaryWithdrawalEffects {
     findPooledVoluntaryWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledVoluntaryWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findPooledVoluntaryWithdrawals(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPooledVoluntaryWithdrawals(
+                action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledVoluntaryWithdrawalsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -116,6 +118,7 @@ export class VoluntaryWithdrawalEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page,
                 ).pipe(
                     map(result => findArchivedVoluntaryWithdrawalsSuccessAction(result)),
@@ -172,7 +175,7 @@ export class VoluntaryWithdrawalEffects {
         this.action$.pipe(
             ofType(findPagedVoluntaryWithdrawalsAction),
             switchMap(action =>
-                this.withdrawalService.findPagedVoluntaryWithdrawals(action.filter, action.page)
+                this.withdrawalService.findPagedVoluntaryWithdrawals(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedVoluntaryWithdrawalsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

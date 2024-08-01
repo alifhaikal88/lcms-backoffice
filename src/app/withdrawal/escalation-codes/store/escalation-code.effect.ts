@@ -40,7 +40,7 @@ export class EscalationCodeEffects {
     findPagedEscalationCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedEscalationCodesAction),
-            switchMap(action => this.withdrawalService.findPagedEscalationCodes(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPagedEscalationCodes(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedEscalationCodesSuccessAction(result)),
                     catchError(error => of(findPagedEscalationCodesErrorAction(error)))
@@ -73,7 +73,7 @@ export class EscalationCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveEscalationCodeSuccessAction(success),
-                        findPagedEscalationCodesAction({filter: '', page: 1}),
+                        findPagedEscalationCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class EscalationCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateEscalationCodeSuccessAction(success),
-                        findPagedEscalationCodesAction({filter: '', page: 1}),
+                        findPagedEscalationCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class EscalationCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeEscalationCodeSuccessAction(success),
-                        findPagedEscalationCodesAction({filter: '', page: 1}),
+                        findPagedEscalationCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

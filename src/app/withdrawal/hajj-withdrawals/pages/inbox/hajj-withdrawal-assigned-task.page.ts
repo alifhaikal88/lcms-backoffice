@@ -41,7 +41,7 @@ export class HajjWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.hajjWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectHajjWithdrawalAssignedTaskResult));
-        this.store.dispatch(findAssignedHajjWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedHajjWithdrawalsAction({filter: '', limit: 100, page: 1}));
         // this.store.dispatch(countAssignedHajjWithdrawalAction());
     }
 
@@ -58,7 +58,7 @@ export class HajjWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedHajjWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedHajjWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     resetForm() {
@@ -68,7 +68,7 @@ export class HajjWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedHajjWithdrawalsAction({filter: '', page}));
+        this.store.dispatch(findAssignedHajjWithdrawalsAction({filter: '', limit:limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

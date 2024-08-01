@@ -108,7 +108,7 @@ export const findFiftyWithdrawalByReferenceNoErrorAction = createAction(
 
 export const findAssignedFiftyWithdrawalsAction = createAction(
     FIND_ASSIGNED_FIFTY_WITHDRAWALS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedFiftyWithdrawalsSuccessAction = createAction(
     FIND_ASSIGNED_FIFTY_WITHDRAWALS_SUCCESS,
@@ -120,7 +120,7 @@ export const findAssignedFiftyWithdrawalsErrorAction = createAction(
 
 export const findPooledFiftyWithdrawalsAction = createAction(
     FIND_POOLED_FIFTY_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPooledFiftyWithdrawalsSuccessAction = createAction(
     FIND_POOLED_FIFTY_WITHDRAWALS_SUCCESS,
@@ -132,7 +132,7 @@ export const findPooledFiftyWithdrawalsErrorAction = createAction(
 
 export const findArchivedFiftyWithdrawalsAction = createAction(
     FIND_ARCHIVED_FIFTY_WITHDRAWALS,
-    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit:number, page: number }>());
 
 export const findArchivedFiftyWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_FIFTY_WITHDRAWALS_SUCCESS,
@@ -157,7 +157,7 @@ export const countFiftyWithdrawalTaskErrorAction = createAction(
 
 export const findPagedFiftyWithdrawalsAction = createAction(
     FIND_PAGED_FIFTY_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedFiftyWithdrawalsSuccessAction = createAction(
     FIND_PAGED_FIFTY_WITHDRAWALS_SUCCESS,

@@ -103,7 +103,7 @@ export class GazetteDeclarationEffects {
     findAssignedGazetteDeclarationTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedGazetteDeclarationsAction),
-            switchMap(action => this.accountingService.findAssignedGazetteDeclarations(action.filter, action.page)
+            switchMap(action => this.accountingService.findAssignedGazetteDeclarations(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedGazetteDeclarationsSuccessAction(result)),
                     catchError(err => of(
@@ -115,7 +115,7 @@ export class GazetteDeclarationEffects {
     findPooledGazetteDeclarationTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledGazetteDeclarationsAction),
-            switchMap(action => this.accountingService.findPooledGazetteDeclarations(action.filter, action.page)
+            switchMap(action => this.accountingService.findPooledGazetteDeclarations(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledGazetteDeclarationsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -140,6 +140,7 @@ export class GazetteDeclarationEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page
                 ).pipe(
                     map(result => findArchivedGazetteDeclarationsSuccessAction(result)),
@@ -196,7 +197,7 @@ export class GazetteDeclarationEffects {
         this.action$.pipe(
             ofType(findPagedGazetteDeclarationsAction),
             switchMap(action =>
-                this.accountingService.findPagedGazetteDeclarations(action.filter, action.page)
+                this.accountingService.findPagedGazetteDeclarations(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedGazetteDeclarationsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

@@ -109,7 +109,7 @@ export const findDisabilityWithdrawalByReferenceNoErrorAction = createAction(
 
 export const findAssignedDisabilityWithdrawalsAction = createAction(
     FIND_ASSIGNED_DISABILITY_WITHDRAWALS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedDisabilityWithdrawalsSuccessAction = createAction(
     FIND_ASSIGNED_DISABILITY_WITHDRAWALS_SUCCESS,
@@ -121,7 +121,7 @@ export const findAssignedDisabilityWithdrawalsErrorAction = createAction(
 
 export const findPooledDisabilityWithdrawalsAction = createAction(
     FIND_POOLED_DISABILITY_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPooledDisabilityWithdrawalsSuccessAction = createAction(
     FIND_POOLED_DISABILITY_WITHDRAWALS_SUCCESS,
@@ -137,8 +137,9 @@ export const findArchivedDisabilityWithdrawalsAction = createAction(
         filter: string,
         fromDate: Date,
         toDate: Date
-        page: number,
         flowState: FlowState,
+        limit: number,
+        page: number,
     }>());
 
 export const findArchivedDisabilityWithdrawalsSuccessAction = createAction(
@@ -164,7 +165,7 @@ export const countDisabilityWithdrawalTaskErrorAction = createAction(
 
 export const findPagedDisabilityWithdrawalsAction = createAction(
     FIND_PAGED_DISABILITY_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedDisabilityWithdrawalsSuccessAction = createAction(
     FIND_PAGED_DISABILITY_WITHDRAWALS_SUCCESS,

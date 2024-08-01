@@ -12,7 +12,7 @@ export const FIND_WITHDRAWAL_TRACKER_BY_UUID_ERROR = '[WithdrawalTracker] Find E
 
 export const findPagedWithdrawalTrackersAction = createAction(
     FIND_PAGED_WITHDRAWAL_TRACKERS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedWithdrawalTrackersSuccessAction = createAction(
     FIND_PAGED_WITHDRAWAL_TRACKERS_SUCCESS,

@@ -18,6 +18,7 @@ import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
 import {Attachment} from "@app/storage/models/attachment.model";
+
 export const FIND_ASSIGNED_VOLUNTARY_WITHDRAWALS = '[VoluntaryWithdrawal] Find Assigned VoluntaryWithdrawals';
 export const FIND_ASSIGNED_VOLUNTARY_WITHDRAWALS_SUCCESS = '[VoluntaryWithdrawal] Find Assigned VoluntaryWithdrawals Success';
 export const FIND_ASSIGNED_VOLUNTARY_WITHDRAWALS_ERROR = '[VoluntaryWithdrawal] Find Assigned VoluntaryWithdrawals Error';
@@ -107,7 +108,7 @@ export const findVoluntaryWithdrawalByReferenceNoErrorAction = createAction(
 
 export const findAssignedVoluntaryWithdrawalsAction = createAction(
     FIND_ASSIGNED_VOLUNTARY_WITHDRAWALS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedVoluntaryWithdrawalsSuccessAction = createAction(
     FIND_ASSIGNED_VOLUNTARY_WITHDRAWALS_SUCCESS,
@@ -119,7 +120,7 @@ export const findAssignedVoluntaryWithdrawalsErrorAction = createAction(
 
 export const findPooledVoluntaryWithdrawalsAction = createAction(
     FIND_POOLED_VOLUNTARY_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledVoluntaryWithdrawalsSuccessAction = createAction(
     FIND_POOLED_VOLUNTARY_WITHDRAWALS_SUCCESS,
@@ -131,7 +132,7 @@ export const findPooledVoluntaryWithdrawalsErrorAction = createAction(
 
 export const findArchivedVoluntaryWithdrawalsAction = createAction(
     FIND_ARCHIVED_VOLUNTARY_WITHDRAWALS,
-    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number }>());
 
 export const findArchivedVoluntaryWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_VOLUNTARY_WITHDRAWALS_SUCCESS,
@@ -153,10 +154,9 @@ export const countVoluntaryWithdrawalTaskErrorAction = createAction(
     props<ApplicationError>());
 
 
-
 export const findPagedVoluntaryWithdrawalsAction = createAction(
     FIND_PAGED_VOLUNTARY_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedVoluntaryWithdrawalsSuccessAction = createAction(
     FIND_PAGED_VOLUNTARY_WITHDRAWALS_SUCCESS,
@@ -326,7 +326,6 @@ export const pickupWithdrawalDocumentErrorAction = createAction(
 export const uploadWithdrawalDocumentsAction = createAction(
     UPLOAD_WITHDRAWAL_DOCUMENTS,
     props<{ withdrawal: VoluntaryWithdrawal, attachment: Attachment }>());
-
 
 
 // document checklist

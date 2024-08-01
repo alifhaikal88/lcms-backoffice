@@ -109,7 +109,7 @@ export const findEducationWithdrawalByReferenceNoErrorAction = createAction(
 
 export const findAssignedEducationWithdrawalsAction = createAction(
     FIND_ASSIGNED_EDUCATION_WITHDRAWALS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedEducationWithdrawalsSuccessAction = createAction(
     FIND_ASSIGNED_EDUCATION_WITHDRAWALS_SUCCESS,
@@ -121,7 +121,7 @@ export const findAssignedEducationWithdrawalsErrorAction = createAction(
 
 export const findPooledEducationWithdrawalsAction = createAction(
     FIND_POOLED_EDUCATION_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPooledEducationWithdrawalsSuccessAction = createAction(
     FIND_POOLED_EDUCATION_WITHDRAWALS_SUCCESS,
@@ -135,10 +135,11 @@ export const findArchivedEducationWithdrawalsAction = createAction(
     FIND_ARCHIVED_EDUCATION_WITHDRAWALS,
     props<{
         filter: string,
-        page: number,
         fromDate: Date,
         toDate: Date,
         flowState: FlowState,
+        limit: number,
+        page: number,
     }>());
 
 export const findArchivedEducationWithdrawalsSuccessAction = createAction(
@@ -163,7 +164,7 @@ export const countEducationWithdrawalTaskErrorAction = createAction(
 
 export const findPagedEducationWithdrawalsAction = createAction(
     FIND_PAGED_EDUCATION_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedEducationWithdrawalsSuccessAction = createAction(
     FIND_PAGED_EDUCATION_WITHDRAWALS_SUCCESS,

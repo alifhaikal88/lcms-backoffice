@@ -106,7 +106,7 @@ export class ContributorAccountJournalEffects {
     findAssignedContributorAccountJournalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedContributorAccountJournalsAction),
-            switchMap(action => this.accountingService.findAssignedContributorAccountJournals(action.filter, action.page)
+            switchMap(action => this.accountingService.findAssignedContributorAccountJournals(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedContributorAccountJournalsSuccessAction(result)),
                     catchError(err => of(findContributorAccountJournalByReferenceNoErrorAction(err),
@@ -117,7 +117,7 @@ export class ContributorAccountJournalEffects {
     findPooledContributorAccountJournalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledContributorAccountJournalsAction),
-            switchMap(action => this.accountingService.findPooledContributorAccountJournals(action.filter, action.page)
+            switchMap(action => this.accountingService.findPooledContributorAccountJournals(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledContributorAccountJournalsSuccessAction(result)),
                     catchError(err => of(findPooledContributorAccountJournalsErrorAction(err)))
@@ -134,6 +134,7 @@ export class ContributorAccountJournalEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page,
                 ).pipe(
                     map(result => findArchivedContributorAccountJournalsSuccessAction(result)),
@@ -170,7 +171,7 @@ export class ContributorAccountJournalEffects {
         this.action$.pipe(
             ofType(findPagedContributorAccountJournalsAction),
             switchMap(action =>
-                this.accountingService.findPagedContributorAccountJournals(action.filter, action.page)
+                this.accountingService.findPagedContributorAccountJournals(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedContributorAccountJournalsSuccessAction(result)),
                         catchError(err => of(findPagedContributorAccountJournalsErrorAction(err)))

@@ -109,7 +109,7 @@ export const findEosWithdrawalByReferenceNoErrorAction = createAction(
 
 export const findAssignedEosWithdrawalsAction = createAction(
     FIND_ASSIGNED_EOS_WITHDRAWALS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedEosWithdrawalsSuccessAction = createAction(
     FIND_ASSIGNED_EOS_WITHDRAWALS_SUCCESS,
@@ -121,7 +121,7 @@ export const findAssignedEosWithdrawalsErrorAction = createAction(
 
 export const findPooledEosWithdrawalsAction = createAction(
     FIND_POOLED_EOS_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPooledEosWithdrawalsSuccessAction = createAction(
     FIND_POOLED_EOS_WITHDRAWALS_SUCCESS,
@@ -133,7 +133,7 @@ export const findPooledEosWithdrawalsErrorAction = createAction(
 
 export const findArchivedEosWithdrawalsAction = createAction(
     FIND_ARCHIVED_EOS_WITHDRAWALS,
-    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit:number, page: number }>());
 
 export const findArchivedEosWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_EOS_WITHDRAWALS_SUCCESS,
@@ -157,7 +157,7 @@ export const countEosWithdrawalTaskErrorAction = createAction(
 
 export const findPagedEosWithdrawalsAction = createAction(
     FIND_PAGED_EOS_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedEosWithdrawalsSuccessAction = createAction(
     FIND_PAGED_EOS_WITHDRAWALS_SUCCESS,

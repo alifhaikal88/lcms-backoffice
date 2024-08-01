@@ -42,7 +42,7 @@ export class GazetteDeclarationPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.gazetteDeclarationPooledTaskResult$ = this.store.pipe(select(selectGazetteDeclarationPooledTaskResult));
-        this.store.dispatch(findPooledGazetteDeclarationsAction({filter: '', page: 1}));
+        this.store.dispatch(findPooledGazetteDeclarationsAction({filter: '', limit:100, page: 1}));
     }
 
     viewTask(taskId: string) {
@@ -74,12 +74,12 @@ export class GazetteDeclarationPooledTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findPooledGazetteDeclarationsAction({filter: '', page}));
+        this.store.dispatch(findPooledGazetteDeclarationsAction({filter: '', limit:limit, page:page}));
     }
 
     filterPoolData(page: number = 1) {
         this.keyword = this.searchForm.controls['filter'].value;
-        this.store.dispatch(findPooledGazetteDeclarationsAction({filter: this.keyword, page}));
+        this.store.dispatch(findPooledGazetteDeclarationsAction({filter: this.keyword, limit:100, page:page}));
     }
 
     onGlobalFilter(event: Event) {

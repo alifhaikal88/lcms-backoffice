@@ -40,7 +40,7 @@ export class WithdrawalAmendmentAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.withdrawalAmendmentAssignedTaskResult$ = this.store.pipe(select(selectWithdrawalAmendmentAssignedTaskResult));
-        this.store.dispatch(findAssignedWithdrawalAmendmentsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedWithdrawalAmendmentsAction({filter: '', limit: 100, page: 1}));
     }
 
     viewTask(taskId: string) {
@@ -52,7 +52,7 @@ export class WithdrawalAmendmentAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedWithdrawalAmendmentsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedWithdrawalAmendmentsAction({filter: '', limit: 100, page: 1}));
     }
 
     resetForm() {
@@ -62,7 +62,7 @@ export class WithdrawalAmendmentAssignedTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedWithdrawalAmendmentsAction({filter: '', page}));
+        this.store.dispatch(findAssignedWithdrawalAmendmentsAction({filter: '', limit:limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

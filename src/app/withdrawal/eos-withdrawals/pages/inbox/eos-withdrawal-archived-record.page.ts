@@ -42,11 +42,12 @@ export class EosWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
         this.eosWithdrawalRecordResult$ = this.store.pipe(select(selectEosWithdrawalRecordResult));
         this.eosWithdrawalRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
     }
+
     ngAfterViewInit() {
         this.focusOnInput();
     }
 
-    viewRecord(evt:any) {
+    viewRecord(evt: any) {
         this.router.navigate(['/withdrawal/eos-withdrawals/records', evt.data.referenceNo]);
     }
 
@@ -56,6 +57,7 @@ export class EosWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit: 100,
             page: 1,
         }));
     }
@@ -91,6 +93,7 @@ export class EosWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit: limit,
             page: page,
         }));
         // }

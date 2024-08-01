@@ -99,7 +99,7 @@ export const findYearlyClosingByReferenceNoErrorAction = createAction(
 
 export const findAssignedYearlyClosingsAction = createAction(
     FIND_ASSIGNED_YEARLY_CLOSINGS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedYearlyClosingsSuccessAction = createAction(
     FIND_ASSIGNED_YEARLY_CLOSINGS_SUCCESS,
@@ -111,7 +111,7 @@ export const findAssignedYearlyClosingsErrorAction = createAction(
 
 export const findPooledYearlyClosingsAction = createAction(
     FIND_POOLED_YEARLY_CLOSINGS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledYearlyClosingsSuccessAction = createAction(
     FIND_POOLED_YEARLY_CLOSINGS_SUCCESS,
@@ -128,6 +128,7 @@ export const findArchivedYearlyClosingsAction = createAction(
         fromDate: Date,
         toDate: Date
         flowState: FlowState,
+        limit: number,
         page: number,
     }>());
 
@@ -152,7 +153,7 @@ export const countYearlyClosingTaskErrorAction = createAction(
 
 export const findPagedYearlyClosingsAction = createAction(
     FIND_PAGED_YEARLY_CLOSINGS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedYearlyClosingsSuccessAction = createAction(
     FIND_PAGED_YEARLY_CLOSINGS_SUCCESS,

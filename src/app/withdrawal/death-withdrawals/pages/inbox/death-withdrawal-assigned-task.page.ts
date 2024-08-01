@@ -42,7 +42,7 @@ export class DeathWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.deathWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectDeathWithdrawalAssignedTaskResult));
-        this.store.dispatch(findAssignedDeathWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedDeathWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     viewTask(taskId: string) {
@@ -54,7 +54,7 @@ export class DeathWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedDeathWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedDeathWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     resetForm() {
@@ -64,7 +64,7 @@ export class DeathWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedDeathWithdrawalsAction({filter: '', page}));
+        this.store.dispatch(findAssignedDeathWithdrawalsAction({filter: '', limit:limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

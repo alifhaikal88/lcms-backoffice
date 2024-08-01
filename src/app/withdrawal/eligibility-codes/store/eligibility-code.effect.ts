@@ -40,7 +40,7 @@ export class EligibilityCodeEffects {
     findPagedEligibilityCode$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedEligibilityCodesAction),
-            switchMap(action => this.withdrawalService.findPagedEligibilityCodes(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPagedEligibilityCodes(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedEligibilityCodesSuccessAction(result)),
                     catchError(error => of(findPagedEligibilityCodesErrorAction(error)))
@@ -73,7 +73,7 @@ export class EligibilityCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveEligibilityCodeSuccessAction(success),
-                        findPagedEligibilityCodesAction({filter: '', page: 1}),
+                        findPagedEligibilityCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class EligibilityCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateEligibilityCodeSuccessAction(success),
-                        findPagedEligibilityCodesAction({filter: '', page: 1}),
+                        findPagedEligibilityCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class EligibilityCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeEligibilityCodeSuccessAction(success),
-                        findPagedEligibilityCodesAction({filter: '', page: 1}),
+                        findPagedEligibilityCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

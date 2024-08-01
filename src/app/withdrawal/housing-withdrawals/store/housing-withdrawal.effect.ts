@@ -81,7 +81,7 @@ export class HousingWithdrawalEffects {
     findAssignedHousingWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedHousingWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findAssignedHousingWithdrawals(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findAssignedHousingWithdrawals(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedHousingWithdrawalsSuccessAction(result)),
                     catchError(err => of(
@@ -93,7 +93,7 @@ export class HousingWithdrawalEffects {
     findPooledHousingWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledHousingWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findPooledHousingWithdrawals(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPooledHousingWithdrawals(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledHousingWithdrawalsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -117,6 +117,7 @@ export class HousingWithdrawalEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page,
                 ).pipe(
                     map(result => findArchivedHousingWithdrawalsSuccessAction(result)),
@@ -173,7 +174,7 @@ export class HousingWithdrawalEffects {
         this.action$.pipe(
             ofType(findPagedHousingWithdrawalsAction),
             switchMap(action =>
-                this.withdrawalService.findPagedHousingWithdrawals(action.filter, action.page)
+                this.withdrawalService.findPagedHousingWithdrawals(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedHousingWithdrawalsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

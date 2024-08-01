@@ -38,7 +38,7 @@ export class YearlyClosingAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.yearlyClosingAssignedTaskResult$ = this.store.pipe(select(selectYearlyClosingAssignedTaskResult));
-        this.store.dispatch(findAssignedYearlyClosingsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedYearlyClosingsAction({filter: '', limit:100, page: 1}));
     }
 
     createTask() {
@@ -58,7 +58,7 @@ export class YearlyClosingAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedYearlyClosingsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedYearlyClosingsAction({filter: '', limit:100, page: 1}));
     }
 
     resetForm() {
@@ -68,7 +68,7 @@ export class YearlyClosingAssignedTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedYearlyClosingsAction({filter: '', page}));
+        this.store.dispatch(findAssignedYearlyClosingsAction({filter: '', limit:limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

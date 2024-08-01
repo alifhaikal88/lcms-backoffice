@@ -40,7 +40,8 @@ export class WithdrawalConfigurationEffects {
     findPagedWithdrawalConfiguration$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedWithdrawalConfigurationsAction),
-            switchMap(action => this.withdrawalService.findPagedWithdrawalConfigurations(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPagedWithdrawalConfigurations(
+                action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedWithdrawalConfigurationsSuccessAction(result)),
                     catchError(error => of(findPagedWithdrawalConfigurationsErrorAction(error)))
@@ -73,7 +74,7 @@ export class WithdrawalConfigurationEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveWithdrawalConfigurationSuccessAction(success),
-                        findPagedWithdrawalConfigurationsAction({filter: '', page: 1}),
+                        findPagedWithdrawalConfigurationsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +103,7 @@ export class WithdrawalConfigurationEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateWithdrawalConfigurationSuccessAction(success),
-                        findPagedWithdrawalConfigurationsAction({filter: '', page: 1}),
+                        findPagedWithdrawalConfigurationsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +132,7 @@ export class WithdrawalConfigurationEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeWithdrawalConfigurationSuccessAction(success),
-                        findPagedWithdrawalConfigurationsAction({filter: '', page: 1}),
+                        findPagedWithdrawalConfigurationsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

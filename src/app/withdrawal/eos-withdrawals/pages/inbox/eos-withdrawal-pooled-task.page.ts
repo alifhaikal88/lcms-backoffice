@@ -42,7 +42,7 @@ export class EosWithdrawalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.eosWithdrawalPooledTaskResult$ = this.store.pipe(select(selectEosWithdrawalPooledTaskResult));
-        this.store.dispatch(findPooledEosWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findPooledEosWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     claimTask(taskId: string) {
@@ -60,12 +60,12 @@ export class EosWithdrawalPooledTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findPooledEosWithdrawalsAction({filter: '', page}));
+        this.store.dispatch(findPooledEosWithdrawalsAction({filter: '', limit:limit, page:page}));
     }
 
     filterPoolData(page: number = 1) {
         this.keyword = this.searchForm.controls['filter'].value;
-        this.store.dispatch(findPooledEosWithdrawalsAction({filter: this.keyword, page}));
+        this.store.dispatch(findPooledEosWithdrawalsAction({filter: this.keyword, limit:100, page:page}));
     }
 
     onGlobalFilter(event: Event) {

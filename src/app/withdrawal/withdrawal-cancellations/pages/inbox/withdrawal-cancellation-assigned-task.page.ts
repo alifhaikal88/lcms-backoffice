@@ -40,7 +40,7 @@ export class WithdrawalCancellationAssignedTaskPage implements OnInit, OnDestroy
 
     ngOnInit() {
         this.withdrawalCancellationAssignedTaskResult$ = this.store.pipe(select(selectWithdrawalCancellationAssignedTaskResult));
-        this.store.dispatch(findAssignedWithdrawalCancellationsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedWithdrawalCancellationsAction({filter: '', limit: 100, page: 1}));
     }
 
     viewTask(taskId: string) {
@@ -52,7 +52,7 @@ export class WithdrawalCancellationAssignedTaskPage implements OnInit, OnDestroy
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedWithdrawalCancellationsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedWithdrawalCancellationsAction({filter: '', limit: 100, page: 1}));
     }
 
     resetForm() {
@@ -62,7 +62,7 @@ export class WithdrawalCancellationAssignedTaskPage implements OnInit, OnDestroy
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedWithdrawalCancellationsAction({filter: '', page}));
+        this.store.dispatch(findAssignedWithdrawalCancellationsAction({filter: '',limit:limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

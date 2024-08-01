@@ -80,7 +80,7 @@ export class EosWithdrawalEffects {
     findAssignedEosWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedEosWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findAssignedEosWithdrawals(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findAssignedEosWithdrawals(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedEosWithdrawalsSuccessAction(result)),
                     catchError(err => of(
@@ -92,7 +92,7 @@ export class EosWithdrawalEffects {
     findPooledEosWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledEosWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findPooledEosWithdrawals(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPooledEosWithdrawals(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledEosWithdrawalsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -116,6 +116,7 @@ export class EosWithdrawalEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page,
                 ).pipe(
                     map(result => findArchivedEosWithdrawalsSuccessAction(result)),
@@ -173,7 +174,7 @@ export class EosWithdrawalEffects {
         this.action$.pipe(
             ofType(findPagedEosWithdrawalsAction),
             switchMap(action =>
-                this.withdrawalService.findPagedEosWithdrawals(action.filter, action.page)
+                this.withdrawalService.findPagedEosWithdrawals(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedEosWithdrawalsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

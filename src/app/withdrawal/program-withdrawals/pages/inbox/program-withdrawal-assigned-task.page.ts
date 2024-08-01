@@ -43,7 +43,7 @@ export class ProgramWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.programWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectProgramWithdrawalAssignedTaskResult));
-        this.store.dispatch(findAssignedProgramWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedProgramWithdrawalsAction({filter: '', limit: 100, page: 1}));
         // this.store.dispatch(countAssignedProgramWithdrawalAction());
     }
 
@@ -60,7 +60,7 @@ export class ProgramWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedProgramWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedProgramWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     resetForm() {
@@ -70,7 +70,7 @@ export class ProgramWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedProgramWithdrawalsAction({filter: '', page}));
+        this.store.dispatch(findAssignedProgramWithdrawalsAction({filter: '', limit:limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

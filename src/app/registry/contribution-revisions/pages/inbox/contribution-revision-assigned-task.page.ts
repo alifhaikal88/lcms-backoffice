@@ -41,7 +41,7 @@ export class ContributionRevisionAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.contributionRevisionAssignedTaskResult$ = this.store.pipe(select(selectContributionRevisionAssignedTaskResult));
-        this.store.dispatch(findAssignedContributionRevisionsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedContributionRevisionsAction({filter: '', limit:100, page: 1}));
     }
 
     createTask() {
@@ -61,7 +61,7 @@ export class ContributionRevisionAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedContributionRevisionsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedContributionRevisionsAction({filter: '', limit:100, page: 1}));
     }
 
     resetForm() {

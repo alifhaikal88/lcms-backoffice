@@ -106,7 +106,7 @@ export const findDormantWithdrawalByReferenceNoErrorAction = createAction(
 
 export const findAssignedDormantWithdrawalsAction = createAction(
     FIND_ASSIGNED_DORMANT_WITHDRAWALS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedDormantWithdrawalsSuccessAction = createAction(
     FIND_ASSIGNED_DORMANT_WITHDRAWALS_SUCCESS,
@@ -118,7 +118,7 @@ export const findAssignedDormantWithdrawalsErrorAction = createAction(
 
 export const findPooledDormantWithdrawalsAction = createAction(
     FIND_POOLED_DORMANT_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPooledDormantWithdrawalsSuccessAction = createAction(
     FIND_POOLED_DORMANT_WITHDRAWALS_SUCCESS,
@@ -130,7 +130,7 @@ export const findPooledDormantWithdrawalsErrorAction = createAction(
 
 export const findArchivedDormantWithdrawalsAction = createAction(
     FIND_ARCHIVED_DORMANT_WITHDRAWALS,
-    props<{ filter: string, fromDate: Date, toDate: Date, flowState:FlowState, page: number}>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState:FlowState, limit:number, page: number}>());
 
 export const findArchivedDormantWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_DORMANT_WITHDRAWALS_SUCCESS,
@@ -153,7 +153,7 @@ export const countDormantWithdrawalTaskErrorAction = createAction(
 
 export const findPagedDormantWithdrawalsAction = createAction(
     FIND_PAGED_DORMANT_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedDormantWithdrawalsSuccessAction = createAction(
     FIND_PAGED_DORMANT_WITHDRAWALS_SUCCESS,

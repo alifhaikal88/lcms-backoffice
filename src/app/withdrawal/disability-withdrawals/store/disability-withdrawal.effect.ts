@@ -82,7 +82,7 @@ export class DisabilityWithdrawalEffects {
     findAssignedDisabilityWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedDisabilityWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findAssignedDisabilityWithdrawals(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findAssignedDisabilityWithdrawals(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedDisabilityWithdrawalsSuccessAction(result)),
                     catchError(err => of(
@@ -94,7 +94,7 @@ export class DisabilityWithdrawalEffects {
     findPooledDisabilityWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledDisabilityWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findPooledDisabilityWithdrawals(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPooledDisabilityWithdrawals(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledDisabilityWithdrawalsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -118,6 +118,7 @@ export class DisabilityWithdrawalEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page,
                 ).pipe(
                     map(result => findArchivedDisabilityWithdrawalsSuccessAction(result)),
@@ -174,7 +175,7 @@ export class DisabilityWithdrawalEffects {
         this.action$.pipe(
             ofType(findPagedDisabilityWithdrawalsAction),
             switchMap(action =>
-                this.withdrawalService.findPagedDisabilityWithdrawals(action.filter, action.page)
+                this.withdrawalService.findPagedDisabilityWithdrawals(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedDisabilityWithdrawalsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

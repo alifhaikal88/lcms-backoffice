@@ -37,7 +37,8 @@ export class WithdrawalChecklistEffects {
     findPagedWithdrawalChecklists$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedWithdrawalChecklistsAction),
-            switchMap(action => this.withdrawalService.findPagedWithdrawalChecklists(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPagedWithdrawalChecklists(
+                action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedWithdrawalChecklistsSuccessAction(result)),
                     catchError(error => of(findPagedWithdrawalChecklistsErrorAction(error)))

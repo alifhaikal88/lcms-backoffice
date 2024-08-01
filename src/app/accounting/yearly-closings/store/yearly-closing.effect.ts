@@ -73,7 +73,7 @@ export class YearlyClosingEffects {
     findAssignedYearlyClosingTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedYearlyClosingsAction),
-            switchMap(action => this.accountingService.findAssignedYearlyClosings(action.filter, action.page)
+            switchMap(action => this.accountingService.findAssignedYearlyClosings(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedYearlyClosingsSuccessAction(result)),
                     catchError(err => of(
@@ -85,7 +85,7 @@ export class YearlyClosingEffects {
     findPooledYearlyClosingTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledYearlyClosingsAction),
-            switchMap(action => this.accountingService.findPooledYearlyClosings(action.filter, action.page)
+            switchMap(action => this.accountingService.findPooledYearlyClosings(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledYearlyClosingsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -109,6 +109,7 @@ export class YearlyClosingEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page,
                 ).pipe(
                     map(result => findArchivedYearlyClosingsSuccessAction(result)),
@@ -166,7 +167,7 @@ export class YearlyClosingEffects {
         this.action$.pipe(
             ofType(findPagedYearlyClosingsAction),
             switchMap(action =>
-                this.accountingService.findPagedYearlyClosings(action.filter, action.page)
+                this.accountingService.findPagedYearlyClosings(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedYearlyClosingsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

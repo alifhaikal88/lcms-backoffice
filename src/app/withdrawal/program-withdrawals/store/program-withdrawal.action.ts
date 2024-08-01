@@ -108,7 +108,7 @@ export const findProgramWithdrawalByReferenceNoErrorAction = createAction(
 
 export const findAssignedProgramWithdrawalsAction = createAction(
     FIND_ASSIGNED_PROGRAM_WITHDRAWALS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedProgramWithdrawalsSuccessAction = createAction(
     FIND_ASSIGNED_PROGRAM_WITHDRAWALS_SUCCESS,
@@ -120,7 +120,7 @@ export const findAssignedProgramWithdrawalsErrorAction = createAction(
 
 export const findPooledProgramWithdrawalsAction = createAction(
     FIND_POOLED_PROGRAM_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPooledProgramWithdrawalsSuccessAction = createAction(
     FIND_POOLED_PROGRAM_WITHDRAWALS_SUCCESS,
@@ -132,7 +132,7 @@ export const findPooledProgramWithdrawalsErrorAction = createAction(
 
 export const findArchivedProgramWithdrawalsAction = createAction(
     FIND_ARCHIVED_PROGRAM_WITHDRAWALS,
-    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit:number, page: number }>());
 
 export const findArchivedProgramWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_PROGRAM_WITHDRAWALS_SUCCESS,
@@ -157,7 +157,7 @@ export const countProgramWithdrawalTaskErrorAction = createAction(
 
 export const findPagedProgramWithdrawalsAction = createAction(
     FIND_PAGED_PROGRAM_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedProgramWithdrawalsSuccessAction = createAction(
     FIND_PAGED_PROGRAM_WITHDRAWALS_SUCCESS,

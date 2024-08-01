@@ -8,8 +8,12 @@ import {EducationWithdrawalRecordSummaryResult} from "@app/shared/models/educati
 import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {EducationWithdrawalState} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.state";
-import { selectEducationWithdrawalRecordResult } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
-import { findArchivedEducationWithdrawalsAction } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
+import {
+    selectEducationWithdrawalRecordResult
+} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
+import {
+    findArchivedEducationWithdrawalsAction
+} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
 import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
@@ -56,6 +60,7 @@ export class EducationWithdrawalArchivedRecordPage implements OnInit, OnDestroy 
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit: 100,
             page: 1,
         }));
     }
@@ -84,6 +89,7 @@ export class EducationWithdrawalArchivedRecordPage implements OnInit, OnDestroy 
             flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            limit: limit,
             page: page,
         }));
     }

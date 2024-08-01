@@ -41,7 +41,7 @@ export class YearlyClosingPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.yearlyClosingPooledTaskResult$ = this.store.pipe(select(selectYearlyClosingPooledTaskResult));
-        this.store.dispatch(findPooledYearlyClosingsAction({filter: '', page: 1}));
+        this.store.dispatch(findPooledYearlyClosingsAction({filter: '', limit:100, page: 1}));
     }
 
     createTask() {
@@ -77,12 +77,12 @@ export class YearlyClosingPooledTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findPooledYearlyClosingsAction({filter: '', page}));
+        this.store.dispatch(findPooledYearlyClosingsAction({filter: '', limit:limit, page:page}));
     }
 
     filterPoolData(page: number = 1) {
         this.keyword = this.searchForm.controls['filter'].value;
-        this.store.dispatch(findPooledYearlyClosingsAction({filter: this.keyword, page}));
+        this.store.dispatch(findPooledYearlyClosingsAction({filter: this.keyword, limit:100, page:page}));
     }
 
     onGlobalFilter(event: Event) {

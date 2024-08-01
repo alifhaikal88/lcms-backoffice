@@ -567,9 +567,10 @@ export class WithdrawalService {
         return this.http.get<HajjWithdrawalTaskSummaryResult>(url);
     }
 
-    findArchivedHajjWithdrawalRecords(filter: string, limit: number, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<HajjWithdrawalRecordSummaryResult> {
+    findArchivedHajjWithdrawalRecords(filter: string, flowState: FlowState, fromDate: Date, toDate: Date, limit: number, page: number): Observable<HajjWithdrawalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/hajj-withdrawals/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
+        url += limit ? `&limit=` + limit : `&limit=1`;
         if (flowState) {
             url += `&flowState=${flowState}`;
         } else {
@@ -658,8 +659,9 @@ export class WithdrawalService {
         return this.http.get<EducationWithdrawalTaskSummaryResult>(url);
     }
 
-    findArchivedEducationWithdrawals(filter: string, limit: number, page: number, flowState: FlowState, fromDate: Date, toDate: Date): Observable<EducationWithdrawalRecordSummaryResult> {
+    findArchivedEducationWithdrawals(filter: string, flowState: FlowState, fromDate: Date, toDate: Date, limit: number, page: number): Observable<EducationWithdrawalRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/education-withdrawals/archived-records?filter=${filter}`;
+        url += limit ? `&limit=` + limit : `&limit=1`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
             url += `&flowState=${flowState}`;
@@ -1513,6 +1515,7 @@ export class WithdrawalService {
     findArchivedWithdrawalCancellations(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<WithdrawalCancellationRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/withdrawal-cancellations/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
+        url += limit ? `&limit=` + limit : `&limit=1`;
         if (flowState) {
             url += `&flowState=${flowState}`;
         } else {

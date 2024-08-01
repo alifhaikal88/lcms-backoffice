@@ -82,7 +82,7 @@ export class EducationWithdrawalEffects {
     findAssignedEducationWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedEducationWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findAssignedEducationWithdrawals(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findAssignedEducationWithdrawals(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedEducationWithdrawalsSuccessAction(result)),
                     catchError(err => of(
@@ -94,7 +94,7 @@ export class EducationWithdrawalEffects {
     findPooledEducationWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledEducationWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findPooledEducationWithdrawals(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPooledEducationWithdrawals(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledEducationWithdrawalsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -115,10 +115,11 @@ export class EducationWithdrawalEffects {
             switchMap(action =>
                 this.withdrawalService.findArchivedEducationWithdrawals(
                     action.filter,
-                    action.page,
                     action.flowState,
                     action.fromDate,
-                    action.toDate
+                    action.toDate,
+                    action.limit,
+                    action.page,
                 ).pipe(
                     map(result => findArchivedEducationWithdrawalsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -175,7 +176,7 @@ export class EducationWithdrawalEffects {
         this.action$.pipe(
             ofType(findPagedEducationWithdrawalsAction),
             switchMap(action =>
-                this.withdrawalService.findPagedEducationWithdrawals(action.filter, action.page)
+                this.withdrawalService.findPagedEducationWithdrawals(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedEducationWithdrawalsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

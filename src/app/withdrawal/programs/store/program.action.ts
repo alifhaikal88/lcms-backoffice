@@ -24,7 +24,7 @@ export const NAVIGATE_TO_PROGRAMS = '[Program] Navigate to Program';
 
 export const findPagedProgramsAction = createAction(
     FIND_PAGED_PROGRAMS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedProgramsSuccessAction = createAction(
     FIND_PAGED_PROGRAMS_SUCCESS,

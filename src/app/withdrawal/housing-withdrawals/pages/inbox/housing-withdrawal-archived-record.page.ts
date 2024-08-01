@@ -61,6 +61,7 @@ export class HousingWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit:100,
             page: 1,
         }));
     }
@@ -96,6 +97,7 @@ export class HousingWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit:limit,
             page: page,
         }));
         // }

@@ -38,7 +38,7 @@ export class MonthlyClosingAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.monthlyClosingAssignedTaskResult$ = this.store.pipe(select(selectMonthlyClosingAssignedTaskResult));
-        this.store.dispatch(findAssignedMonthlyClosingsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedMonthlyClosingsAction({filter: '', limit:100, page: 1}));
         // this.store.dispatch(countAssignedMonthlyClosingAction());
     }
 
@@ -59,7 +59,7 @@ export class MonthlyClosingAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedMonthlyClosingsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedMonthlyClosingsAction({filter: '', limit:100, page: 1}));
     }
 
     resetForm() {
@@ -69,7 +69,7 @@ export class MonthlyClosingAssignedTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedMonthlyClosingsAction({filter: '', page}));
+        this.store.dispatch(findAssignedMonthlyClosingsAction({filter: '', limit:limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

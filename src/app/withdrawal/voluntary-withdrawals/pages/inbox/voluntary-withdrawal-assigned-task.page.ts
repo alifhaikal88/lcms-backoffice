@@ -42,7 +42,7 @@ export class VoluntaryWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.voluntaryWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectVoluntaryWithdrawalAssignedTaskResult));
-        this.store.dispatch(findAssignedVoluntaryWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedVoluntaryWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     viewTask(taskId: string) {
@@ -54,7 +54,7 @@ export class VoluntaryWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedVoluntaryWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedVoluntaryWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     resetForm() {
@@ -64,7 +64,7 @@ export class VoluntaryWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedVoluntaryWithdrawalsAction({filter: '', page}));
+        this.store.dispatch(findAssignedVoluntaryWithdrawalsAction({filter: '', limit:limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

@@ -40,11 +40,11 @@ export class EligibilityCodeListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedEligibilityCodesAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedEligibilityCodesAction({filter: this.searchForm.controls['filter'].value, limit: 100, page: 1}));
     }
 
     reset() {
-        this.store.dispatch(findPagedEligibilityCodesAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedEligibilityCodesAction({filter: '', limit: 100, page: 1}));
         this.searchForm.controls['filter'].setValue('');
     }
 
@@ -54,7 +54,7 @@ export class EligibilityCodeListPage implements OnInit {
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedEligibilityCodesAction({
             filter: this.searchForm.controls['filter'].value,
-            page: computedPage,
+            limit:100, page: computedPage,
         }));
     }
 

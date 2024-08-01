@@ -41,7 +41,7 @@ export class GazetteDeclarationAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.gazetteDeclarationAssignedTaskResult$ = this.store.pipe(select(selectGazetteDeclarationAssignedTaskResult));
-        this.store.dispatch(findAssignedGazetteDeclarationsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedGazetteDeclarationsAction({filter: '', limit:100, page: 1}));
     }
 
     createTask() {
@@ -61,7 +61,7 @@ export class GazetteDeclarationAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedGazetteDeclarationsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedGazetteDeclarationsAction({filter: '', limit:100, page: 1}));
     }
 
     resetForm() {
@@ -71,7 +71,7 @@ export class GazetteDeclarationAssignedTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedGazetteDeclarationsAction({filter: '', page}));
+        this.store.dispatch(findAssignedGazetteDeclarationsAction({filter: '', limit:limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

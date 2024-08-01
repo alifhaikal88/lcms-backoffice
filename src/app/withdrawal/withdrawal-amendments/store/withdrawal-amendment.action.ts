@@ -86,7 +86,7 @@ export const findWithdrawalAmendmentByReferenceNoErrorAction = createAction(
 
 export const findAssignedWithdrawalAmendmentsAction = createAction(
     FIND_ASSIGNED_WITHDRAWAL_AMENDMENTS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedWithdrawalAmendmentsSuccessAction = createAction(
     FIND_ASSIGNED_WITHDRAWAL_AMENDMENTS_SUCCESS,
@@ -98,7 +98,7 @@ export const findAssignedWithdrawalAmendmentsErrorAction = createAction(
 
 export const findPooledWithdrawalAmendmentsAction = createAction(
     FIND_POOLED_WITHDRAWAL_AMENDMENTS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledWithdrawalAmendmentsSuccessAction = createAction(
     FIND_POOLED_WITHDRAWAL_AMENDMENTS_SUCCESS,
@@ -110,7 +110,7 @@ export const findPooledWithdrawalAmendmentsErrorAction = createAction(
 
 export const findArchivedWithdrawalAmendmentsAction = createAction(
     FIND_ARCHIVED_WITHDRAWAL_AMENDMENTS,
-    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number }>());
 
 export const findArchivedWithdrawalAmendmentsSuccessAction = createAction(
     FIND_ARCHIVED_WITHDRAWAL_AMENDMENTS_SUCCESS,
@@ -132,11 +132,9 @@ export const countWithdrawalAmendmentTaskErrorAction = createAction(
     props<ApplicationError>());
 
 
-
-
 export const findPagedWithdrawalAmendmentsAction = createAction(
     FIND_PAGED_WITHDRAWAL_AMENDMENTS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedWithdrawalAmendmentsSuccessAction = createAction(
     FIND_PAGED_WITHDRAWAL_AMENDMENTS_SUCCESS,

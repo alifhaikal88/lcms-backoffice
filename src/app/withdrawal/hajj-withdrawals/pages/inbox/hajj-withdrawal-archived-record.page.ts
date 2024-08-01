@@ -56,6 +56,7 @@ export class HajjWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit:100,
             page: 1,
         }));
     }
@@ -84,6 +85,7 @@ export class HajjWithdrawalArchivedRecordPage implements OnInit, OnDestroy {
             flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            limit:limit,
             page: page,
         }));
     }

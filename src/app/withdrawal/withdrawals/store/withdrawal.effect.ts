@@ -31,7 +31,7 @@ export class WithdrawalEffects {
     // findPagedWithdrawals$ = createEffect(() =>
     //     this.action$.pipe(
     //         ofType(findPagedWithdrawalsAction),
-    //         switchMap(action => this.withdrawalService.findPagedWithdrawals(action.filter, action.page)
+    //         switchMap(action => this.withdrawalService.findPagedWithdrawals(action.filter, action.limit, action.page)
     //             .pipe(
     //                 map((result) => findPagedWithdrawalsSuccessAction(result)),
     //                 catchError(error => of(findPagedWithdrawalsErrorAction(error)))

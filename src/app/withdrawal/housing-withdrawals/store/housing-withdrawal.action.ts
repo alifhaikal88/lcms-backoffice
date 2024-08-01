@@ -109,7 +109,7 @@ export const findHousingWithdrawalByReferenceNoErrorAction = createAction(
 
 export const findAssignedHousingWithdrawalsAction = createAction(
     FIND_ASSIGNED_HOUSING_WITHDRAWALS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedHousingWithdrawalsSuccessAction = createAction(
     FIND_ASSIGNED_HOUSING_WITHDRAWALS_SUCCESS,
@@ -121,7 +121,7 @@ export const findAssignedHousingWithdrawalsErrorAction = createAction(
 
 export const findPooledHousingWithdrawalsAction = createAction(
     FIND_POOLED_HOUSING_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledHousingWithdrawalsSuccessAction = createAction(
     FIND_POOLED_HOUSING_WITHDRAWALS_SUCCESS,
@@ -133,7 +133,7 @@ export const findPooledHousingWithdrawalsErrorAction = createAction(
 
 export const findArchivedHousingWithdrawalsAction = createAction(
     FIND_ARCHIVED_HOUSING_WITHDRAWALS,
-    props<{ filter: string, fromDate: Date, toDate: Date, flowState:FlowState, page: number }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit:number, page: number }>());
 
 export const findArchivedHousingWithdrawalsSuccessAction = createAction(
     FIND_ARCHIVED_HOUSING_WITHDRAWALS_SUCCESS,
@@ -156,7 +156,7 @@ export const countHousingWithdrawalTaskErrorAction = createAction(
 
 export const findPagedHousingWithdrawalsAction = createAction(
     FIND_PAGED_HOUSING_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedHousingWithdrawalsSuccessAction = createAction(
     FIND_PAGED_HOUSING_WITHDRAWALS_SUCCESS,

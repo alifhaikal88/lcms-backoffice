@@ -73,7 +73,7 @@ export class WithdrawalAmendmentEffects {
     findAssignedWithdrawalAmendmentTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedWithdrawalAmendmentsAction),
-            switchMap(action => this.withdrawalService.findAssignedWithdrawalAmendments(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findAssignedWithdrawalAmendments(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedWithdrawalAmendmentsSuccessAction(result)),
                     catchError(err => of(
@@ -85,7 +85,7 @@ export class WithdrawalAmendmentEffects {
     findPooledWithdrawalAmendmentTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledWithdrawalAmendmentsAction),
-            switchMap(action => this.withdrawalService.findPooledWithdrawalAmendments(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPooledWithdrawalAmendments(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledWithdrawalAmendmentsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -109,6 +109,7 @@ export class WithdrawalAmendmentEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page,
                 ).pipe(
                     map(result => findArchivedWithdrawalAmendmentsSuccessAction(result)),
@@ -165,7 +166,7 @@ export class WithdrawalAmendmentEffects {
         this.action$.pipe(
             ofType(findPagedWithdrawalAmendmentsAction),
             switchMap(action =>
-                this.withdrawalService.findPagedWithdrawalAmendments(action.filter, action.page)
+                this.withdrawalService.findPagedWithdrawalAmendments(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedWithdrawalAmendmentsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

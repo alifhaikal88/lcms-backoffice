@@ -25,7 +25,7 @@ export const REMOVE_UNIVERSITY_CODE_ERROR = '[UniversityCode] Remove University 
 
 export const findPagedUniversityCodesAction = createAction(
     FIND_PAGED_UNIVERSITY_CODES,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedUniversityCodesSuccessAction = createAction(
     FIND_PAGED_UNIVERSITY_CODES_SUCCESS,

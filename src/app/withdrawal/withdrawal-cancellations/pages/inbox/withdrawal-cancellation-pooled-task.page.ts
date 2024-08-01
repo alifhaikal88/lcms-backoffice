@@ -41,7 +41,7 @@ export class WithdrawalCancellationPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.withdrawalCancellationPooledTaskResult$ = this.store.pipe(select(selectWithdrawalCancellationPooledTaskResult));
-        this.store.dispatch(findPooledWithdrawalCancellationsAction({filter: '', page: 1}));
+        this.store.dispatch(findPooledWithdrawalCancellationsAction({filter: '', limit: 100, page: 1}));
     }
 
     viewTask(taskId: string) {
@@ -63,12 +63,12 @@ export class WithdrawalCancellationPooledTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findPooledWithdrawalCancellationsAction({filter: '', page}));
+        this.store.dispatch(findPooledWithdrawalCancellationsAction({filter: '', limit:limit, page:page}));
     }
 
     filterPoolData(page: number = 1) {
         this.keyword = this.searchForm.controls['filter'].value;
-        this.store.dispatch(findPooledWithdrawalCancellationsAction({filter: this.keyword, page}));
+        this.store.dispatch(findPooledWithdrawalCancellationsAction({filter: this.keyword, limit:100, page:page}));
     }
 
     onGlobalFilter(event: Event) {

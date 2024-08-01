@@ -42,7 +42,7 @@ export class EducationWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.educationWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectEducationWithdrawalAssignedTaskResult));
-        this.store.dispatch(findAssignedEducationWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedEducationWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     viewTask(taskId: string) {
@@ -54,7 +54,7 @@ export class EducationWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedEducationWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedEducationWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     resetForm() {
@@ -64,7 +64,7 @@ export class EducationWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedEducationWithdrawalsAction({filter: '', page}));
+        this.store.dispatch(findAssignedEducationWithdrawalsAction({filter: '', limit:limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

@@ -73,7 +73,7 @@ export class WithdrawalCancellationEffects {
     findAssignedWithdrawalCancellationTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedWithdrawalCancellationsAction),
-            switchMap(action => this.withdrawalService.findAssignedWithdrawalCancellations(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findAssignedWithdrawalCancellations(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedWithdrawalCancellationsSuccessAction(result)),
                     catchError(err => of(
@@ -85,7 +85,7 @@ export class WithdrawalCancellationEffects {
     findPooledWithdrawalCancellationTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledWithdrawalCancellationsAction),
-            switchMap(action => this.withdrawalService.findPooledWithdrawalCancellations(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPooledWithdrawalCancellations(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledWithdrawalCancellationsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -109,6 +109,7 @@ export class WithdrawalCancellationEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page,
                 ).pipe(
                     map(result => findArchivedWithdrawalCancellationsSuccessAction(result)),
@@ -165,7 +166,7 @@ export class WithdrawalCancellationEffects {
         this.action$.pipe(
             ofType(findPagedWithdrawalCancellationsAction),
             switchMap(action =>
-                this.withdrawalService.findPagedWithdrawalCancellations(action.filter, action.page)
+                this.withdrawalService.findPagedWithdrawalCancellations(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedWithdrawalCancellationsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

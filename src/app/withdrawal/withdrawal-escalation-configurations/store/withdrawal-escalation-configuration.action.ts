@@ -28,7 +28,7 @@ export const REMOVE_WITHDRAWAL_ESCALATION_CONFIGURATION_ERROR = '[WithdrawalEsca
 
 export const findPagedWithdrawalEscalationConfigurationsAction = createAction(
     FIND_PAGED_WITHDRAWAL_ESCALATION_CONFIGURATIONS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedWithdrawalEscalationConfigurationsSuccessAction = createAction(
     FIND_PAGED_WITHDRAWAL_ESCALATION_CONFIGURATIONS_SUCCESS,

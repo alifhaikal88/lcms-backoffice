@@ -26,7 +26,8 @@ export class WithdrawalTrackerEffects {
     findPagedWithdrawalTracker$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedWithdrawalTrackersAction),
-            switchMap(action => this.withdrawalService.findPagedWithdrawalTrackers(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPagedWithdrawalTrackers(
+                action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedWithdrawalTrackersSuccessAction(result)),
                     catchError(error => of(findPagedWithdrawalTrackersErrorAction(error)))

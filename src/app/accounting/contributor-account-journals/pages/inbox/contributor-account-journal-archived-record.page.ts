@@ -44,11 +44,12 @@ export class ContributorAccountJournalArchivedRecordPage implements OnInit, OnDe
         this.contributorAccountJournalRecordResult$ = this.store.pipe(select(selectContributorAccountJournalRecordResult));
         this.contributorAccountJournalRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
     }
+
     ngAfterViewInit() {
         this.focusOnInput();
     }
 
-    viewRecord(evt:any) {
+    viewRecord(evt: any) {
         this.router.navigate(['/accounting/contributor-account-journals/records', evt.data.referenceNo]);
     }
 
@@ -58,6 +59,7 @@ export class ContributorAccountJournalArchivedRecordPage implements OnInit, OnDe
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit: 100,
             page: 1,
         }));
     }
@@ -93,6 +95,7 @@ export class ContributorAccountJournalArchivedRecordPage implements OnInit, OnDe
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit: limit,
             page: page,
         }));
         // }

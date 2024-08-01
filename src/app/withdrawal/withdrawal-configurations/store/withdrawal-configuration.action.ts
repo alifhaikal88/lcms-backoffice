@@ -28,7 +28,7 @@ export const REMOVE_WITHDRAWAL_CONFIGURATION_ERROR = '[WithdrawalConfiguration] 
 
 export const findPagedWithdrawalConfigurationsAction = createAction(
     FIND_PAGED_WITHDRAWAL_CONFIGURATIONS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number , page: number }>());
 
 export const findPagedWithdrawalConfigurationsSuccessAction = createAction(
     FIND_PAGED_WITHDRAWAL_CONFIGURATIONS_SUCCESS,

@@ -90,7 +90,7 @@ export class ContributorAccountRolloverEffects {
     findAssignedContributorAccountRolloverTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedContributorAccountRolloversAction),
-            switchMap(action => this.accountingService.findAssignedContributorAccountRollovers(action.filter, action.page)
+            switchMap(action => this.accountingService.findAssignedContributorAccountRollovers(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedContributorAccountRolloversSuccessAction(result)),
                     catchError(err => of(findContributorAccountRolloverByReferenceNoErrorAction(err),
@@ -101,7 +101,7 @@ export class ContributorAccountRolloverEffects {
     findPooledContributorAccountRolloverTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledContributorAccountRolloversAction),
-            switchMap(action => this.accountingService.findPooledContributorAccountRollovers(action.filter, action.page)
+            switchMap(action => this.accountingService.findPooledContributorAccountRollovers(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledContributorAccountRolloversSuccessAction(result)),
                     catchError(err => of(findPooledContributorAccountRolloversErrorAction(err)))
@@ -118,6 +118,7 @@ export class ContributorAccountRolloverEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page,
                 ).pipe(
                     map(result => findArchivedContributorAccountRolloversSuccessAction(result)),
@@ -154,7 +155,7 @@ export class ContributorAccountRolloverEffects {
         this.action$.pipe(
             ofType(findPagedContributorAccountRolloversAction),
             switchMap(action =>
-                this.accountingService.findPagedContributorAccountRollovers(action.filter, action.page)
+                this.accountingService.findPagedContributorAccountRollovers(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedContributorAccountRolloversSuccessAction(result)),
                         catchError(err => of(findPagedContributorAccountRolloversErrorAction(err)))

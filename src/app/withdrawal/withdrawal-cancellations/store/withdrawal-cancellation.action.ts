@@ -86,7 +86,7 @@ export const findWithdrawalCancellationByReferenceNoErrorAction = createAction(
 
 export const findAssignedWithdrawalCancellationsAction = createAction(
     FIND_ASSIGNED_WITHDRAWAL_CANCELLATIONS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedWithdrawalCancellationsSuccessAction = createAction(
     FIND_ASSIGNED_WITHDRAWAL_CANCELLATIONS_SUCCESS,
@@ -98,7 +98,7 @@ export const findAssignedWithdrawalCancellationsErrorAction = createAction(
 
 export const findPooledWithdrawalCancellationsAction = createAction(
     FIND_POOLED_WITHDRAWAL_CANCELLATIONS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPooledWithdrawalCancellationsSuccessAction = createAction(
     FIND_POOLED_WITHDRAWAL_CANCELLATIONS_SUCCESS,
@@ -110,7 +110,7 @@ export const findPooledWithdrawalCancellationsErrorAction = createAction(
 
 export const findArchivedWithdrawalCancellationsAction = createAction(
     FIND_ARCHIVED_WITHDRAWAL_CANCELLATIONS,
-    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState,limit:number, page: number }>());
 
 export const findArchivedWithdrawalCancellationsSuccessAction = createAction(
     FIND_ARCHIVED_WITHDRAWAL_CANCELLATIONS_SUCCESS,
@@ -134,7 +134,7 @@ export const countWithdrawalCancellationTaskErrorAction = createAction(
 
 export const findPagedWithdrawalCancellationsAction = createAction(
     FIND_PAGED_WITHDRAWAL_CANCELLATIONS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedWithdrawalCancellationsSuccessAction = createAction(
     FIND_PAGED_WITHDRAWAL_CANCELLATIONS_SUCCESS,

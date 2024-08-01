@@ -24,7 +24,7 @@ export const NAVIGATE_TO_WITHDRAWAL_CHECKLISTS = '[WithdrawalChecklist] Navigate
 
 export const findPagedWithdrawalChecklistsAction = createAction(
     FIND_PAGED_WITHDRAWAL_CHECKLISTS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedWithdrawalChecklistsSuccessAction = createAction(
     FIND_PAGED_WITHDRAWAL_CHECKLISTS_SUCCESS,

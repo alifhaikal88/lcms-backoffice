@@ -80,7 +80,7 @@ export class FiftyWithdrawalEffects {
     findAssignedFiftyWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedFiftyWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findAssignedFiftyWithdrawals(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findAssignedFiftyWithdrawals(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedFiftyWithdrawalsSuccessAction(result)),
                     catchError(err => of(
@@ -92,7 +92,7 @@ export class FiftyWithdrawalEffects {
     findPooledFiftyWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledFiftyWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findPooledFiftyWithdrawals(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPooledFiftyWithdrawals(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledFiftyWithdrawalsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -117,6 +117,7 @@ export class FiftyWithdrawalEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page,
                 ).pipe(
                     map(result => findArchivedFiftyWithdrawalsSuccessAction(result)),
@@ -173,7 +174,7 @@ export class FiftyWithdrawalEffects {
         this.action$.pipe(
             ofType(findPagedFiftyWithdrawalsAction),
             switchMap(action =>
-                this.withdrawalService.findPagedFiftyWithdrawals(action.filter, action.page)
+                this.withdrawalService.findPagedFiftyWithdrawals(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedFiftyWithdrawalsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

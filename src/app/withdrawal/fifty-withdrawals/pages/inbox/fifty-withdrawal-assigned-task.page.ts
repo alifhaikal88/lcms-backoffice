@@ -42,7 +42,7 @@ export class FiftyWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.fiftyWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectFiftyWithdrawalAssignedTaskResult));
-        this.store.dispatch(findAssignedFiftyWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedFiftyWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     viewTask(taskId: string) {
@@ -54,7 +54,7 @@ export class FiftyWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedFiftyWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedFiftyWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     resetForm() {
@@ -64,7 +64,7 @@ export class FiftyWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedFiftyWithdrawalsAction({filter: '', page}));
+        this.store.dispatch(findAssignedFiftyWithdrawalsAction({filter: '', limit:limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

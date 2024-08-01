@@ -43,7 +43,7 @@ export class ContributorAccountJournalPooledTaskPage implements OnInit, OnDestro
 
     ngOnInit() {
         this.contributorAccountJournalPooledTaskResult$ = this.store.pipe(select(selectContributorAccountJournalPooledTaskResult));
-        this.store.dispatch(findPooledContributorAccountJournalsAction({filter: '', page: 1}));
+        this.store.dispatch(findPooledContributorAccountJournalsAction({filter: '', limit:100, page: 1}));
     }
 
     viewTask(taskId: string) {
@@ -65,12 +65,12 @@ export class ContributorAccountJournalPooledTaskPage implements OnInit, OnDestro
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findPooledContributorAccountJournalsAction({filter: '', page}));
+        this.store.dispatch(findPooledContributorAccountJournalsAction({filter: '',limit:limit, page}));
     }
 
     filterPoolData(page: number = 1) {
         this.keyword = this.searchForm.controls['filter'].value;
-        this.store.dispatch(findPooledContributorAccountJournalsAction({filter: this.keyword, page}));
+        this.store.dispatch(findPooledContributorAccountJournalsAction({filter: this.keyword, limit:100, page:page}));
     }
 
     onGlobalFilter(event: Event) {

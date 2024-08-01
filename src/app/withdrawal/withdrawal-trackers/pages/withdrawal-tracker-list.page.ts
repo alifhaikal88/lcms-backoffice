@@ -34,11 +34,11 @@ export class WithdrawalTrackerListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedWithdrawalTrackersAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedWithdrawalTrackersAction({filter: this.searchForm.controls['filter'].value, limit: 100, page: 1}));
     }
 
     reset() {
-        this.store.dispatch(findPagedWithdrawalTrackersAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedWithdrawalTrackersAction({filter: '', limit: 100, page: 1}));
         this.searchForm.controls['filter'].setValue('');
     }
 
@@ -48,7 +48,7 @@ export class WithdrawalTrackerListPage implements OnInit {
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedWithdrawalTrackersAction({
             filter: this.searchForm.controls['filter'].value,
-            page: computedPage,
+            limit:100, page: computedPage,
         }));
     }
 

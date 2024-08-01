@@ -100,7 +100,7 @@ export const findMonthlyClosingByReferenceNoErrorAction = createAction(
 
 export const findAssignedMonthlyClosingsAction = createAction(
     FIND_ASSIGNED_MONTHLY_CLOSINGS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedMonthlyClosingsSuccessAction = createAction(
     FIND_ASSIGNED_MONTHLY_CLOSINGS_SUCCESS,
@@ -112,7 +112,7 @@ export const findAssignedMonthlyClosingsErrorAction = createAction(
 
 export const findPooledMonthlyClosingsAction = createAction(
     FIND_POOLED_MONTHLY_CLOSINGS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledMonthlyClosingsSuccessAction = createAction(
     FIND_POOLED_MONTHLY_CLOSINGS_SUCCESS,
@@ -129,6 +129,7 @@ export const findArchivedMonthlyClosingsAction = createAction(
         fromDate: Date,
         toDate: Date,
         flowState: FlowState,
+        limit: number,
         page: number
     }>());
 
@@ -153,7 +154,7 @@ export const countMonthlyClosingTaskErrorAction = createAction(
 
 export const findPagedMonthlyClosingsAction = createAction(
     FIND_PAGED_MONTHLY_CLOSINGS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedMonthlyClosingsSuccessAction = createAction(
     FIND_PAGED_MONTHLY_CLOSINGS_SUCCESS,

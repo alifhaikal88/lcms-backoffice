@@ -128,7 +128,7 @@ export const findGazetteDeclarationByReferenceNoErrorAction = createAction(
 
 export const findAssignedGazetteDeclarationsAction = createAction(
     FIND_ASSIGNED_GAZETTE_DECLARATIONS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedGazetteDeclarationsSuccessAction = createAction(
     FIND_ASSIGNED_GAZETTE_DECLARATIONS_SUCCESS,
@@ -140,7 +140,7 @@ export const findAssignedGazetteDeclarationsErrorAction = createAction(
 
 export const findPooledGazetteDeclarationsAction = createAction(
     FIND_POOLED_GAZETTE_DECLARATIONS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledGazetteDeclarationsSuccessAction = createAction(
     FIND_POOLED_GAZETTE_DECLARATIONS_SUCCESS,
@@ -152,7 +152,7 @@ export const findPooledGazetteDeclarationsErrorAction = createAction(
 
 export const findArchivedGazetteDeclarationsAction = createAction(
     FIND_ARCHIVED_GAZETTE_DECLARATIONS,
-    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number }>());
 
 export const findArchivedGazetteDeclarationsSuccessAction = createAction(
     FIND_ARCHIVED_GAZETTE_DECLARATIONS_SUCCESS,
@@ -176,7 +176,7 @@ export const countGazetteDeclarationTaskErrorAction = createAction(
 
 export const findPagedGazetteDeclarationsAction = createAction(
     FIND_PAGED_GAZETTE_DECLARATIONS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedGazetteDeclarationsSuccessAction = createAction(
     FIND_PAGED_GAZETTE_DECLARATIONS_SUCCESS,

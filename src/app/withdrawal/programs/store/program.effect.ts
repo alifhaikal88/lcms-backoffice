@@ -37,7 +37,7 @@ export class ProgramEffects {
     findPagedPrograms$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedProgramsAction),
-            switchMap(action => this.withdrawalService.findPagedPrograms(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPagedPrograms(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedProgramsSuccessAction(result)),
                     catchError(error => of(findPagedProgramsErrorAction(error)))

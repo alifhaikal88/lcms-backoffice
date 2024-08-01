@@ -84,7 +84,7 @@ export class HajjWithdrawalEffects {
     findAssignedHajjWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedHajjWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findAssignedHajjWithdrawalTasks(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findAssignedHajjWithdrawalTasks(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedHajjWithdrawalsSuccessAction(result)),
                     catchError(err => of(
@@ -96,7 +96,7 @@ export class HajjWithdrawalEffects {
     findPooledHajjWithdrawalTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledHajjWithdrawalsAction),
-            switchMap(action => this.withdrawalService.findPooledHajjWithdrawalTasks(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPooledHajjWithdrawalTasks(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledHajjWithdrawalsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -135,10 +135,11 @@ export class HajjWithdrawalEffects {
             switchMap(action =>
                 this.withdrawalService.findArchivedHajjWithdrawalRecords(
                     action.filter,
-                    action.page,
                     action.flowState,
                     action.fromDate,
-                    action.toDate
+                    action.toDate,
+                    action.limit,
+                    action.page,
                 ).pipe(
                     map(result => findArchivedHajjWithdrawalsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -177,7 +178,7 @@ export class HajjWithdrawalEffects {
         this.action$.pipe(
             ofType(findPagedHajjWithdrawalsAction),
             switchMap(action =>
-                this.withdrawalService.findPagedHajjWithdrawals(action.filter, action.page)
+                this.withdrawalService.findPagedHajjWithdrawals(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedHajjWithdrawalsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

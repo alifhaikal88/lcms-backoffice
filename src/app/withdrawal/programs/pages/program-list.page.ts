@@ -49,22 +49,25 @@ export class ProgramListPage implements OnInit {
         const currentPage = (offset / limit) + 1;
 
         this.store.dispatch(findPagedProgramsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '', limit: 100,
             page: currentPage
+
         }));
     }
 
     search() {
         this.store.dispatch(findPagedProgramsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '', limit:100,
             page: 1
+
         }));
     }
 
     reset() {
         this.store.dispatch(findPagedProgramsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '', limit:100,
             page: 1
+
         }));
     }
 

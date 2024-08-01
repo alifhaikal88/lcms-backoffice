@@ -40,7 +40,7 @@ export class WithdrawalEscalationConfigurationEffects {
     findPagedWithdrawalEscalationConfiguration$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedWithdrawalEscalationConfigurationsAction),
-            switchMap(action => this.withdrawalService.findPagedWithdrawalEscalationConfigurations(action.filter, action.page)
+            switchMap(action => this.withdrawalService.findPagedWithdrawalEscalationConfigurations(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedWithdrawalEscalationConfigurationsSuccessAction(result)),
                     catchError(error => of(findPagedWithdrawalEscalationConfigurationsErrorAction(error)))
@@ -73,7 +73,7 @@ export class WithdrawalEscalationConfigurationEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveWithdrawalEscalationConfigurationSuccessAction(success),
-                        findPagedWithdrawalEscalationConfigurationsAction({filter: '', page: 1}),
+                        findPagedWithdrawalEscalationConfigurationsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class WithdrawalEscalationConfigurationEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateWithdrawalEscalationConfigurationSuccessAction(success),
-                        findPagedWithdrawalEscalationConfigurationsAction({filter: '', page: 1}),
+                        findPagedWithdrawalEscalationConfigurationsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class WithdrawalEscalationConfigurationEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeWithdrawalEscalationConfigurationSuccessAction(success),
-                        findPagedWithdrawalEscalationConfigurationsAction({filter: '', page: 1}),
+                        findPagedWithdrawalEscalationConfigurationsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

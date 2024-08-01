@@ -124,7 +124,8 @@ export class UniversityCodeLookup implements ControlValueAccessor, OnInit, OnCha
         const page = (offset / limit) + 1;
         this.store.dispatch(findPagedUniversityCodesAction({
             filter: this.filterCtl.value,
-            page,
+            limit:limit,
+            page:page,
         }));
     }
 

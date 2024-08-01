@@ -41,7 +41,7 @@ export class HajjWithdrawalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.hajjWithdrawalPooledTaskResult$ = this.store.pipe(select(selectHajjWithdrawalPooledTaskResult));
-        this.store.dispatch(findPooledHajjWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findPooledHajjWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     claimTask(taskId: string) {
@@ -69,12 +69,12 @@ export class HajjWithdrawalPooledTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findPooledHajjWithdrawalsAction({filter: '', page}));
+        this.store.dispatch(findPooledHajjWithdrawalsAction({filter: '', limit:limit, page:page}));
     }
 
     filterPoolData(page: number = 1) {
         this.keyword = this.searchForm.controls['filter'].value;
-        this.store.dispatch(findPooledHajjWithdrawalsAction({filter: this.keyword, page}));
+        this.store.dispatch(findPooledHajjWithdrawalsAction({filter: this.keyword, limit:100, page:page}));
     }
 
     onGlobalFilter(event: Event) {

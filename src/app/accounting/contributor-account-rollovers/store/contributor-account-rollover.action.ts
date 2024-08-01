@@ -123,7 +123,7 @@ export const findContributorAccountRolloverByReferenceNoErrorAction = createActi
 
 export const findAssignedContributorAccountRolloversAction = createAction(
     FIND_ASSIGNED_CONTRIBUTOR_ACCOUNT_ROLLOVERS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedContributorAccountRolloversSuccessAction = createAction(
     FIND_ASSIGNED_CONTRIBUTOR_ACCOUNT_ROLLOVERS_SUCCESS,
@@ -135,7 +135,7 @@ export const findAssignedContributorAccountRolloversErrorAction = createAction(
 
 export const findPooledContributorAccountRolloversAction = createAction(
     FIND_POOLED_CONTRIBUTOR_ACCOUNT_ROLLOVERS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledContributorAccountRolloversSuccessAction = createAction(
     FIND_POOLED_CONTRIBUTOR_ACCOUNT_ROLLOVERS_SUCCESS,
@@ -147,7 +147,7 @@ export const findPooledContributorAccountRolloversErrorAction = createAction(
 
 export const findArchivedContributorAccountRolloversAction = createAction(
     FIND_ARCHIVED_CONTRIBUTOR_ACCOUNT_ROLLOVERS,
-    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number, }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number, }>());
 
 export const findArchivedContributorAccountRolloversSuccessAction = createAction(
     FIND_ARCHIVED_CONTRIBUTOR_ACCOUNT_ROLLOVERS_SUCCESS,
@@ -170,7 +170,7 @@ export const countContributorAccountRolloverTaskErrorAction = createAction(
 
 export const findPagedContributorAccountRolloversAction = createAction(
     FIND_PAGED_CONTRIBUTOR_ACCOUNT_ROLLOVERS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedContributorAccountRolloversSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTOR_ACCOUNT_ROLLOVERS_SUCCESS,

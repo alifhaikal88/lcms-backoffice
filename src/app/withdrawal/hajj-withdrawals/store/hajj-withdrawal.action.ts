@@ -110,10 +110,11 @@ export const findArchivedHajjWithdrawalsAction = createAction(
     FIND_ARCHIVED_HAJJ_WITHDRAWALS,
     props<{
         filter: string,
-        page: number,
         fromDate: Date,
         toDate: Date,
         flowState: FlowState,
+        limit: number,
+        page: number,
     }>());
 
 export const findArchivedHajjWithdrawalsSuccessAction = createAction(
@@ -126,7 +127,7 @@ export const findArchivedHajjWithdrawalsErrorAction = createAction(
 
 export const findAssignedHajjWithdrawalsAction = createAction(
     FIND_ASSIGNED_HAJJ_WITHDRAWALS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedHajjWithdrawalsSuccessAction = createAction(
     FIND_ASSIGNED_HAJJ_WITHDRAWALS_SUCCESS,
@@ -138,7 +139,7 @@ export const findAssignedHajjWithdrawalsErrorAction = createAction(
 
 export const findPooledHajjWithdrawalsAction = createAction(
     FIND_POOLED_HAJJ_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledHajjWithdrawalsSuccessAction = createAction(
     FIND_POOLED_HAJJ_WITHDRAWALS_SUCCESS,
@@ -161,7 +162,7 @@ export const countHajjWithdrawalTaskErrorAction = createAction(
 
 export const findPagedHajjWithdrawalsAction = createAction(
     FIND_PAGED_HAJJ_WITHDRAWALS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedHajjWithdrawalsSuccessAction = createAction(
     FIND_PAGED_HAJJ_WITHDRAWALS_SUCCESS,

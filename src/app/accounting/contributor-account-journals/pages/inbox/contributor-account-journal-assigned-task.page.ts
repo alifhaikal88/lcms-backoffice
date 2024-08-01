@@ -40,7 +40,7 @@ export class ContributorAccountJournalAssignedTaskPage implements OnInit, OnDest
 
     ngOnInit() {
         this.contributorAccountJournalAssignedTaskResult$ = this.store.pipe(select(selectContributorAccountJournalAssignedTaskResult));
-        this.store.dispatch(findAssignedContributorAccountJournalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedContributorAccountJournalsAction({filter: '', limit:100, page: 1}));
         // this.store.dispatch(countAssignedContributorAccountJournalAction());
     }
 
@@ -57,7 +57,7 @@ export class ContributorAccountJournalAssignedTaskPage implements OnInit, OnDest
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedContributorAccountJournalsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedContributorAccountJournalsAction({filter: '', limit:100, page: 1}));
     }
 
     resetForm() {
@@ -67,7 +67,7 @@ export class ContributorAccountJournalAssignedTaskPage implements OnInit, OnDest
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedContributorAccountJournalsAction({filter: '', page}));
+        this.store.dispatch(findAssignedContributorAccountJournalsAction({filter: '', limit:limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

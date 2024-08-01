@@ -25,7 +25,7 @@ export const REMOVE_ESCALATION_CODE_ERROR = '[EscalationCode] Remove Escalation 
 
 export const findPagedEscalationCodesAction = createAction(
     FIND_PAGED_ESCALATION_CODES,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit:number, page: number }>());
 
 export const findPagedEscalationCodesSuccessAction = createAction(
     FIND_PAGED_ESCALATION_CODES_SUCCESS,

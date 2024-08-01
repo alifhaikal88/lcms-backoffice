@@ -43,7 +43,7 @@ export class EducationWithdrawalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.educationWithdrawalPooledTaskResult$ = this.store.pipe(select(selectEducationWithdrawalPooledTaskResult));
-        this.store.dispatch(findPooledEducationWithdrawalsAction({filter: '', page: 1}));
+        this.store.dispatch(findPooledEducationWithdrawalsAction({filter: '', limit: 100, page: 1}));
     }
 
     claimTask(taskId: string) {
@@ -71,12 +71,12 @@ export class EducationWithdrawalPooledTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findPooledEducationWithdrawalsAction({filter: '', page}));
+        this.store.dispatch(findPooledEducationWithdrawalsAction({filter: '', limit:limit, page:page}));
     }
 
     filterPoolData(page: number = 1) {
         this.keyword = this.searchForm.controls['filter'].value;
-        this.store.dispatch(findPooledEducationWithdrawalsAction({filter: this.keyword, page}));
+        this.store.dispatch(findPooledEducationWithdrawalsAction({filter: this.keyword, limit:100, page:page}));
     }
 
     onGlobalFilter(event: Event) {
