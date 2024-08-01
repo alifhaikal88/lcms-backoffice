@@ -8,7 +8,7 @@
          [value]="(userOnboardingApplicationRecordResult$ | async)?.data || []">
     <ng-template pTemplate="caption">
         <div class="flex flex-column">
-             <h5 class="m-0">Archived </h5>
+             <div class="inter-bold uppercase text-white">Archived </div>
              <div class="flex flex-column md:flex-column mt-6">
                 <form [formGroup]="searchForm">
                      <div class="field">
