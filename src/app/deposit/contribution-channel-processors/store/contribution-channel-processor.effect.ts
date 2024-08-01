@@ -108,7 +108,7 @@ export class ContributionChannelProcessorEffects {
     findAssignedContributionChannelProcessorTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedContributionChannelProcessorsAction),
-            switchMap(action => this.depositService.findAssignedContributionChannelProcessors(action.filter, action.page)
+            switchMap(action => this.depositService.findAssignedContributionChannelProcessors(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedContributionChannelProcessorsSuccessAction(result)),
                     catchError(err => of(
@@ -120,7 +120,7 @@ export class ContributionChannelProcessorEffects {
     findPooledContributionChannelProcessorTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledContributionChannelProcessorsAction),
-            switchMap(action => this.depositService.findPooledContributionChannelProcessors(action.filter, action.page)
+            switchMap(action => this.depositService.findPooledContributionChannelProcessors(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledContributionChannelProcessorsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -181,6 +181,7 @@ export class ContributionChannelProcessorEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page
                 ).pipe(
                     map(result => findArchivedContributionChannelProcessorsSuccessAction(result)),
@@ -200,7 +201,7 @@ export class ContributionChannelProcessorEffects {
         this.action$.pipe(
             ofType(findPagedContributionChannelProcessorsAction),
             switchMap(action =>
-                this.depositService.findPagedContributionChannelProcessors(action.filter, action.page)
+                this.depositService.findPagedContributionChannelProcessors(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedContributionChannelProcessorsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

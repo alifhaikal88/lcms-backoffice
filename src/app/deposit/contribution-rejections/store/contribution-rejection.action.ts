@@ -107,7 +107,7 @@ export const findContributionRejectionByReferenceNoErrorAction = createAction(
 
 export const findAssignedContributionRejectionsAction = createAction(
     FIND_ASSIGNED_CONTRIBUTION_REJECTIONS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedContributionRejectionsSuccessAction = createAction(
     FIND_ASSIGNED_CONTRIBUTION_REJECTIONS_SUCCESS,
@@ -119,7 +119,7 @@ export const findAssignedContributionRejectionsErrorAction = createAction(
 
 export const findPooledContributionRejectionsAction = createAction(
     FIND_POOLED_CONTRIBUTION_REJECTIONS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledContributionRejectionsSuccessAction = createAction(
     FIND_POOLED_CONTRIBUTION_REJECTIONS_SUCCESS,
@@ -136,6 +136,7 @@ export const findArchivedContributionRejectionsAction = createAction(
         fromDate: Date,
         toDate: Date,
         flowState: FlowState,
+        limit: number,
         page: number,
     }>());
 
@@ -160,7 +161,7 @@ export const countContributionRejectiontaskErrorAction = createAction(
 
 export const findPagedContributionRejectionsAction = createAction(
     FIND_PAGED_CONTRIBUTION_REJECTIONS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedContributionRejectionsSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTION_REJECTIONS_SUCCESS,

@@ -43,7 +43,7 @@ export class ContributionVerificationAssignedTaskPage implements OnInit, OnDestr
 
     ngOnInit() {
         this.contributionVerificationAssignedTaskResult$ = this.store.pipe(select(selectContributionVerificationAssignedTaskResult));
-        this.store.dispatch(findAssignedContributionVerificationsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedContributionVerificationsAction({filter: '', limit: 100, page:1}));
     }
 
     createTask() {
@@ -63,7 +63,7 @@ export class ContributionVerificationAssignedTaskPage implements OnInit, OnDestr
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedContributionVerificationsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedContributionVerificationsAction({filter: '', limit: 100, page:1}));
     }
 
     resetForm() {
@@ -73,7 +73,7 @@ export class ContributionVerificationAssignedTaskPage implements OnInit, OnDestr
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedContributionVerificationsAction({filter: '', page}));
+        this.store.dispatch(findAssignedContributionVerificationsAction({filter: '', limit: limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

@@ -52,6 +52,7 @@ export class ContributionChannelListPage implements OnInit {
 
         this.store.dispatch(findPagedContributionChannelsAction({
             filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            limit: limit,
             page: currentPage
         }));
     }
@@ -59,6 +60,7 @@ export class ContributionChannelListPage implements OnInit {
     search() {
         this.store.dispatch(findPagedContributionChannelsAction({
             filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            limit: 100,
             page: 1
         }));
     }
@@ -66,6 +68,7 @@ export class ContributionChannelListPage implements OnInit {
     reset() {
         this.store.dispatch(findPagedContributionChannelsAction({
             filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            limit: 100,
             page: 1
         }));
     }

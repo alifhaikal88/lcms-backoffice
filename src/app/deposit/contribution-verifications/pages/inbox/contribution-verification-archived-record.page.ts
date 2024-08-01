@@ -50,11 +50,12 @@ export class ContributionVerificationArchivedRecordPage implements OnInit, OnDes
         this.contributionVerificationRecordResult$ = this.store.pipe(select(selectContributionVerificationRecordResult));
         this.contributionVerificationRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
     }
+
     ngAfterViewInit() {
         this.focusOnInput();
     }
 
-    viewRecord(evt:any) {
+    viewRecord(evt: any) {
         this.router.navigate(['/deposit/contribution-verifications/records', evt.data.referenceNo]);
     }
 
@@ -64,6 +65,7 @@ export class ContributionVerificationArchivedRecordPage implements OnInit, OnDes
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit: 100,
             page: 1,
         }));
     }
@@ -99,6 +101,7 @@ export class ContributionVerificationArchivedRecordPage implements OnInit, OnDes
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit: limit,
             page: page,
         }));
         // }

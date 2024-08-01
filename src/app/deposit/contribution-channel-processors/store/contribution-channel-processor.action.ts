@@ -144,7 +144,7 @@ export const findContributionChannelProcessorByUuidErrorAction = createAction(
 
 export const findAssignedContributionChannelProcessorsAction = createAction(
     FIND_ASSIGNED_CONTRIBUTION_CHANNEL_PROCESSORS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedContributionChannelProcessorsSuccessAction = createAction(
     FIND_ASSIGNED_CONTRIBUTION_CHANNEL_PROCESSORS_SUCCESS,
@@ -156,7 +156,7 @@ export const findAssignedContributionChannelProcessorsErrorAction = createAction
 
 export const findPooledContributionChannelProcessorsAction = createAction(
     FIND_POOLED_CONTRIBUTION_CHANNEL_PROCESSORS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledContributionChannelProcessorsSuccessAction = createAction(
     FIND_POOLED_CONTRIBUTION_CHANNEL_PROCESSORS_SUCCESS,
@@ -173,6 +173,7 @@ export const findArchivedContributionChannelProcessorsAction = createAction(
         fromDate: Date,
         toDate: Date,
         flowState: FlowState
+        limit: number,
         page: number,
     }>());
 
@@ -197,7 +198,7 @@ export const countContributionChannelProcessorTaskErrorAction = createAction(
 
 export const findPagedContributionChannelProcessorsAction = createAction(
     FIND_PAGED_CONTRIBUTION_CHANNEL_PROCESSORS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedContributionChannelProcessorsSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTION_CHANNEL_PROCESSORS_SUCCESS,

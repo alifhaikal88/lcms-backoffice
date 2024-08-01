@@ -43,7 +43,7 @@ export class ContributionRejectionAssignedTaskPage implements OnInit, OnDestroy 
 
     ngOnInit() {
         this.contributionRejectionAssignedTaskResult$ = this.store.pipe(select(selectContributionRejectionAssignedTaskResult));
-        this.store.dispatch(findAssignedContributionRejectionsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedContributionRejectionsAction({filter: '', limit: 100, page:1}));
         // this.store.dispatch(countAssignedContributionRejectionAction());
     }
 
@@ -64,7 +64,7 @@ export class ContributionRejectionAssignedTaskPage implements OnInit, OnDestroy 
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedContributionRejectionsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedContributionRejectionsAction({filter: '', limit: 100, page:1}));
     }
 
     resetForm() {
@@ -74,7 +74,7 @@ export class ContributionRejectionAssignedTaskPage implements OnInit, OnDestroy 
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedContributionRejectionsAction({filter: '', page}));
+        this.store.dispatch(findAssignedContributionRejectionsAction({filter: '', limit: limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

@@ -88,7 +88,7 @@ export class ContributionRejectionEffects {
     findAssignedContributionRejectionTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedContributionRejectionsAction),
-            switchMap(action => this.depositService.findAssignedContributionRejections(action.filter, action.page)
+            switchMap(action => this.depositService.findAssignedContributionRejections(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedContributionRejectionsSuccessAction(result)),
                     catchError(err => of(
@@ -100,7 +100,7 @@ export class ContributionRejectionEffects {
     findPooledContributionRejectionTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledContributionRejectionsAction),
-            switchMap(action => this.depositService.findPooledContributionRejections(action.filter, action.page)
+            switchMap(action => this.depositService.findPooledContributionRejections(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledContributionRejectionsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -124,6 +124,7 @@ export class ContributionRejectionEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page
                 ).pipe(
                     map(result => findArchivedContributionRejectionsSuccessAction(result)),
@@ -180,7 +181,7 @@ export class ContributionRejectionEffects {
         this.action$.pipe(
             ofType(findPagedContributionRejectionsAction),
             switchMap(action =>
-                this.depositService.findPagedContributionRejections(action.filter, action.page)
+                this.depositService.findPagedContributionRejections(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedContributionRejectionsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

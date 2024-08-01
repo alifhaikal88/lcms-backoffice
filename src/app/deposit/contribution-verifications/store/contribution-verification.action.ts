@@ -128,7 +128,7 @@ export const findContributionVerificationByReferenceNoErrorAction = createAction
 
 export const findAssignedContributionVerificationsAction = createAction(
     FIND_ASSIGNED_CONTRIBUTION_VERIFICATIONS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedContributionVerificationsSuccessAction = createAction(
     FIND_ASSIGNED_CONTRIBUTION_VERIFICATIONS_SUCCESS,
@@ -140,7 +140,7 @@ export const findAssignedContributionVerificationsErrorAction = createAction(
 
 export const findPooledContributionVerificationsAction = createAction(
     FIND_POOLED_CONTRIBUTION_VERIFICATIONS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledContributionVerificationsSuccessAction = createAction(
     FIND_POOLED_CONTRIBUTION_VERIFICATIONS_SUCCESS,
@@ -157,6 +157,7 @@ export const findArchivedContributionVerificationsAction = createAction(
         fromDate: Date,
         toDate: Date,
         flowState: FlowState,
+        limit: number,
         page: number,
     }>());
 
@@ -181,7 +182,7 @@ export const countContributionVerificationtaskErrorAction = createAction(
 
 export const findPagedContributionVerificationsAction = createAction(
     FIND_PAGED_CONTRIBUTION_VERIFICATIONS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedContributionVerificationsSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTION_VERIFICATIONS_SUCCESS,

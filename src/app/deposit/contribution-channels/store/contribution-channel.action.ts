@@ -24,7 +24,7 @@ export const NAVIGATE_TO_CONTRIBUTION_CHANNELS = '[ContributionChannel] Navigate
 
 export const findPagedContributionChannelsAction = createAction(
     FIND_PAGED_CONTRIBUTION_CHANNELS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedContributionChannelsSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTION_CHANNELS_SUCCESS,

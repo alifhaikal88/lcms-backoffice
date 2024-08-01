@@ -37,7 +37,7 @@ export class ContributionChannelEffects {
     findPagedContributionChannels$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedContributionChannelsAction),
-            switchMap(action => this.depositService.findPagedContributionChannels(action.filter, action.page)
+            switchMap(action => this.depositService.findPagedContributionChannels(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedContributionChannelsSuccessAction(result)),
                     catchError(error => of(findPagedContributionChannelsErrorAction(error)))

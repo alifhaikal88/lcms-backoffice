@@ -51,11 +51,12 @@ export class ContributionChannelProcessorArchivedRecordPage implements OnInit, O
         this.contributionChannelProcessorRecordResult$ = this.store.pipe(select(selectContributionChannelProcessorRecordResult));
         this.contributionChannelProcessorRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
     }
+
     ngAfterViewInit() {
         this.focusOnInput();
     }
 
-    viewRecord(evt:any) {
+    viewRecord(evt: any) {
         this.router.navigate(['/deposit/contribution-channel-processors/records', evt.data.referenceNo]);
     }
 
@@ -65,6 +66,7 @@ export class ContributionChannelProcessorArchivedRecordPage implements OnInit, O
             flowState: this.searchForm.controls['flowState'].value,
             toDate: this.searchForm.controls['toDate'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
+            limit: 100,
             page: 1,
         }));
     }
@@ -100,6 +102,7 @@ export class ContributionChannelProcessorArchivedRecordPage implements OnInit, O
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit: limit,
             page: page,
         }));
         // }

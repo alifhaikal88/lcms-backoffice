@@ -48,11 +48,12 @@ export class ContributionRejectionArchivedRecordPage implements OnInit, OnDestro
         this.contributionRejectionRecordResult$ = this.store.pipe(select(selectContributionRejectionRecordResult));
         this.contributionRejectionRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
     }
+
     ngAfterViewInit() {
         this.focusOnInput();
     }
 
-    viewRecord(evt:any) {
+    viewRecord(evt: any) {
         this.router.navigate(['/deposit/contribution-rejections/records', evt.data.referenceNo]);
     }
 
@@ -62,6 +63,7 @@ export class ContributionRejectionArchivedRecordPage implements OnInit, OnDestro
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit: 100,
             page: 1,
         }));
     }
@@ -97,6 +99,7 @@ export class ContributionRejectionArchivedRecordPage implements OnInit, OnDestro
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit: limit,
             page: page,
         }));
         // }

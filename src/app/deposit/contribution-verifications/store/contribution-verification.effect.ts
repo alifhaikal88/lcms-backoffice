@@ -99,7 +99,7 @@ export class ContributionVerificationEffects {
     findAssignedContributionVerificationTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedContributionVerificationsAction),
-            switchMap(action => this.depositService.findAssignedContributionVerifications(action.filter, action.page)
+            switchMap(action => this.depositService.findAssignedContributionVerifications(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedContributionVerificationsSuccessAction(result)),
                     catchError(err => of(
@@ -111,7 +111,7 @@ export class ContributionVerificationEffects {
     findPooledContributionVerificationTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledContributionVerificationsAction),
-            switchMap(action => this.depositService.findPooledContributionVerifications(action.filter, action.page)
+            switchMap(action => this.depositService.findPooledContributionVerifications(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledContributionVerificationsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -172,6 +172,7 @@ export class ContributionVerificationEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page,
                 ).pipe(
                     map(result => findArchivedContributionVerificationsSuccessAction(result)),
@@ -191,7 +192,7 @@ export class ContributionVerificationEffects {
         this.action$.pipe(
             ofType(findPagedContributionVerificationsAction),
             switchMap(action =>
-                this.depositService.findPagedContributionVerifications(action.filter, action.page)
+                this.depositService.findPagedContributionVerifications(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedContributionVerificationsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

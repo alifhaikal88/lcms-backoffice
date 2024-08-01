@@ -44,7 +44,7 @@ export class ContributionChannelProcessorPooledTaskPage implements OnInit, OnDes
 
     ngOnInit() {
         this.contributionChannelProcessorPooledTaskResult$ = this.store.pipe(select(selectContributionChannelProcessorPooledTaskResult));
-        this.store.dispatch(findPooledContributionChannelProcessorsAction({filter: '', page: 1}));
+        this.store.dispatch(findPooledContributionChannelProcessorsAction({filter: '', limit: 100, page: 1}));
     }
 
     createTask() {
@@ -80,12 +80,16 @@ export class ContributionChannelProcessorPooledTaskPage implements OnInit, OnDes
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findPooledContributionChannelProcessorsAction({filter: '', page}));
+        this.store.dispatch(findPooledContributionChannelProcessorsAction({filter: '', limit: limit, page: page}));
     }
 
     filterPoolData(page: number = 1) {
         this.keyword = this.searchForm.controls['filter'].value;
-        this.store.dispatch(findPooledContributionChannelProcessorsAction({filter: this.keyword, page}));
+        this.store.dispatch(findPooledContributionChannelProcessorsAction({
+            filter: this.keyword,
+            limit: 100,
+            page: page
+        }));
     }
 
     onGlobalFilter(event: Event) {

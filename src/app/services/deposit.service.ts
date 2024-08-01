@@ -61,8 +61,8 @@ export class DepositService {
     // CONTRIBUTION CHANNEL
     // ============================================================================================
 
-    findPagedContributionChannels(filter: string, page: number): Observable<ContributionChannelResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contribution-channels?filter=${filter}&page=${page}`);
+    findPagedContributionChannels(filter: string, limit: number, page: number): Observable<ContributionChannelResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contribution-channels?filter=${filter}&limit=${limit}&page=${page}`);
         return this.http.get<ContributionChannelResult>(url);
     }
 
@@ -91,18 +91,19 @@ export class DepositService {
         return this.http.get<ContributionChannelProcessor>(url);
     }
 
-    findAssignedContributionChannelProcessors(filter: string, page: number): Observable<ContributionChannelProcessorTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contribution-channel-processors/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedContributionChannelProcessors(filter: string, limit: number, page: number): Observable<ContributionChannelProcessorTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributionChannelProcessorTaskSummaryResult>(url);
     }
 
-    findPooledContributionChannelProcessors(filter: string, page: number): Observable<ContributionChannelProcessorTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contribution-channel-processors/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledContributionChannelProcessors(filter: string, limit: number, page: number): Observable<ContributionChannelProcessorTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-channel-processors/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributionChannelProcessorTaskSummaryResult>(url);
     }
 
-    findArchivedContributionChannelProcessors(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ContributionChannelProcessorRecordSummaryResult> {
+    findArchivedContributionChannelProcessors(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<ContributionChannelProcessorRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contribution-channel-processors/archived-records?filter=${filter}`;
+        url += limit ? `&limit=` + limit : `&limit=1`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
             url += `&state=${flowState}`;
@@ -126,8 +127,8 @@ export class DepositService {
         );
     }
 
-    // findPagedContributionChannelProcessors(filter: string, page: number): Observable<ContributionChannelProcessorResult> {
-    //     const url = `${this.ENDPOINT_API}/contribution-channel-processors/contributionChannelProcessors?filter=${filter}&page=${page}`;
+    // findPagedContributionChannelProcessors(filter: string, limit:number, page: number): Observable<ContributionChannelProcessorResult> {
+    //     const url = `${this.ENDPOINT_API}/contribution-channel-processors/contributionChannelProcessors?filter=${filter}&limit=${limit}&page=${page}`;
     //     return this.http.get<ContributionChannelProcessorResult>(url);
     // }
 
@@ -204,8 +205,8 @@ export class DepositService {
         return this.http.get<ContributionChannelProcessor[]>(url);
     }
 
-    findPagedContributionChannelProcessors(filter: string, page: number): Observable<ContributionChannelProcessorResult> {
-        let url = `${this.ENDPOINT_API}/contribution-channel-processors?filter=${filter}&page=${page}`;
+    findPagedContributionChannelProcessors(filter: string, limit: number, page: number): Observable<ContributionChannelProcessorResult> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributionChannelProcessorResult>(url);
     }
 
@@ -291,11 +292,11 @@ export class DepositService {
     // CONTRIBUTION
     // ============================================================================================
 
-    findPagedContributions(filter: string, page: number): Observable<ContributionResult> {
+    findPagedContributions(filter: string, limit: number, page: number): Observable<ContributionResult> {
         // todo: fromDate, toDate
         var fromDate = '2024-01-01';
         var toDate = '2024-05-01';
-        const url = encodeURI(`${this.ENDPOINT_API}/contributions?filter=${filter}&fromDate=${fromDate}&toDate=${toDate}&page=${page}`);
+        const url = encodeURI(`${this.ENDPOINT_API}/contributions?filter=${filter}&fromDate=${fromDate}&toDate=${toDate}&limit=${limit}&page=${page}`);
         return this.http.get<ContributionResult>(url);
     }
 
@@ -318,18 +319,19 @@ export class DepositService {
         return this.http.get<ContributionVerification>(url);
     }
 
-    findAssignedContributionVerifications(filter: string, page: number): Observable<ContributionVerificationTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contribution-verifications/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedContributionVerifications(filter: string, limit: number, page: number): Observable<ContributionVerificationTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributionVerificationTaskSummaryResult>(url);
     }
 
-    findPooledContributionVerifications(filter: string, page: number): Observable<ContributionVerificationTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contribution-verifications/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledContributionVerifications(filter: string, limit: number, page: number): Observable<ContributionVerificationTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributionVerificationTaskSummaryResult>(url);
     }
 
-    findArchivedContributionVerifications(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ContributionVerificationRecordSummaryResult> {
+    findArchivedContributionVerifications(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<ContributionVerificationRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contribution-verifications/archived-records?filter=${filter}`;
+        url += limit ? `&limit=` + limit : `&limit=1`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
             url += `&state=${flowState}`;
@@ -353,8 +355,8 @@ export class DepositService {
         );
     }
 
-    findPagedContributionVerifications(filter: string, page: number): Observable<ContributionVerificationResult> {
-        const url = `${this.ENDPOINT_API}/contribution-verifications/contributionVerifications?filter=${filter}&page=${page}`;
+    findPagedContributionVerifications(filter: string, limit: number, page: number): Observable<ContributionVerificationResult> {
+        const url = `${this.ENDPOINT_API}/contribution-verifications/contributionVerifications?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributionVerificationResult>(url);
     }
 
@@ -453,18 +455,19 @@ export class DepositService {
         return this.http.get<ContributionRejection>(url);
     }
 
-    findAssignedContributionRejections(filter: string, page: number): Observable<ContributionRejectionTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contribution-rejections/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedContributionRejections(filter: string, limit: number, page: number): Observable<ContributionRejectionTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributionRejectionTaskSummaryResult>(url);
     }
 
-    findPooledContributionRejections(filter: string, page: number): Observable<ContributionRejectionTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/contribution-rejections/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledContributionRejections(filter: string, limit: number, page: number): Observable<ContributionRejectionTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributionRejectionTaskSummaryResult>(url);
     }
 
-    findArchivedContributionRejections(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ContributionRejectionRecordSummaryResult> {
+    findArchivedContributionRejections(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<ContributionRejectionRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contribution-rejections/archived-records?filter=${filter}`;
+        url += limit ? `&limit=` + limit : `&limit=1`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
             url += `&state=${flowState}`;
@@ -488,8 +491,8 @@ export class DepositService {
         );
     }
 
-    findPagedContributionRejections(filter: string, page: number): Observable<ContributionRejectionResult> {
-        const url = `${this.ENDPOINT_API}/contribution-rejections/contributionRejections?filter=${filter}&page=${page}`;
+    findPagedContributionRejections(filter: string, limit: number, page: number): Observable<ContributionRejectionResult> {
+        const url = `${this.ENDPOINT_API}/contribution-rejections/contributionRejections?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ContributionRejectionResult>(url);
     }
 

@@ -43,7 +43,7 @@ export class ContributionChannelProcessorAssignedTaskPage implements OnInit, OnD
 
     ngOnInit() {
         this.contributionChannelProcessorAssignedTaskResult$ = this.store.pipe(select(selectContributionChannelProcessorAssignedTaskResult));
-        this.store.dispatch(findAssignedContributionChannelProcessorsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedContributionChannelProcessorsAction({filter: '', limit: 100, page: 1}));
     }
 
     createTask() {
@@ -63,7 +63,7 @@ export class ContributionChannelProcessorAssignedTaskPage implements OnInit, OnD
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedContributionChannelProcessorsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedContributionChannelProcessorsAction({filter: '', limit: 100, page: 1}));
     }
 
     resetForm() {
@@ -73,7 +73,7 @@ export class ContributionChannelProcessorAssignedTaskPage implements OnInit, OnD
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedContributionChannelProcessorsAction({filter: '', page}));
+        this.store.dispatch(findAssignedContributionChannelProcessorsAction({filter: '', limit: limit, page: page}));
     }
 
     onGlobalFilter(event: Event) {

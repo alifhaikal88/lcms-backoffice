@@ -34,7 +34,7 @@ export class ContributionEffects {
     findPagedContributions$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedContributionsAction),
-            switchMap(action => this.depositService.findPagedContributions(action.filter, action.page)
+            switchMap(action => this.depositService.findPagedContributions(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedContributionsSuccessAction(result)),
                     catchError(error => of(findPagedContributionsErrorAction(error)))

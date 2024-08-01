@@ -21,7 +21,7 @@ export const NAVIGATE_TO_CONTRIBUTIONS = '[Contribution] Navigate to Contributio
 
 export const findPagedContributionsAction = createAction(
     FIND_PAGED_CONTRIBUTIONS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedContributionsSuccessAction = createAction(
     FIND_PAGED_CONTRIBUTIONS_SUCCESS,
