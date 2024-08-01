@@ -1,33 +1,4 @@
-<!--<div class="card shadow-1 flex flex-column" [style.borderColor]="'#64b5f6'"-->
-<!--     [style]="{'border-color': '#64b5f6', 'border-left': '4px solid'}">-->
-<!--    <div class="flex align-items-center">-->
-<!--        <div class="flex justify-content-center align-items-center p-2 border-round"-->
-<!--             [style.backgroundColor]="'#64b5f6'">-->
-<!--            <i [class]="'pi pi-file'" [style.color]="'#64b5f6'"></i>-->
-<!--        </div>-->
-<!--        <span class="text-xl ml-2 font-semibold" [style.color]="'#64b5f6'">{{ metric?.title }}</span>-->
-<!--    </div>-->
-
-<!--    <div class="grid mt-3">-->
-<!--        <div class="col-4 flex flex-column p-3 text-center"-->
-<!--             [class]="'border-right-1 surface-border'">-->
-<!--            <span class="text-color text-2xl font-semibold">{{ metric?.predormantCount }}</span>-->
-<!--            <span class="text-color font-semibold">Predormant</span>-->
-<!--        </div>-->
-<!--        <div class="col-4 flex flex-column p-3 text-center"-->
-<!--             [class]="'border-right-1 surface-border'">-->
-<!--            <span class="text-color text-2xl font-semibold">{{ metric?.dormantCount }}</span>-->
-<!--            <span class="text-color font-semibold">Dormant</span>-->
-<!--        </div>-->
-<!--        <div class="col-4 flex flex-column p-3 text-center"-->
-<!--             [class]="''">-->
-<!--            <span class="text-color text-2xl font-semibold">{{ metric?.gazettedCount }}</span>-->
-<!--            <span class="text-color font-semibold">Gazetted</span>-->
-<!--        </div>-->
-<!--    </div>-->
-<!--</div>-->
-
-<div class="card shadow-none flex flex-column justify-content-between p-4 h-11rem">
+<div class="card border-none border-round-2xl shadow-none border-none border-round-2xl shadow-none flex flex-column justify-content-between p-4 h-11rem">
     <div class="flex align-items-center gap-2 mb-3">
         <div>
             <i class="pi pi-user-minus font-bold"></i>
@@ -38,15 +9,16 @@
     <div class="grid">
         <div
             class="flex flex-column justify-content-between col-4 border-right-1 surface-border">
-            <span class="text-left text-color text-2xl font-semibold mb-4">RM {{ metric?.predormantCount }}</span>
+            <span class="text-left text-color text-2xl inter-bold uppercase mb-4">RM
+                {{ metric?.predormantCount }}</span>
             <span class="text-left text-color">Pre-Dormant</span>
         </div>
         <div class="flex flex-column justify-content-between col-4 border-right-1 surface-border">
-            <span class="text-left text-color text-2xl font-semibold mb-4">RM {{ metric?.dormantCount }}</span>
+            <span class="text-left text-color text-2xl inter-bold uppercase mb-4">RM {{ metric?.dormantCount }}</span>
             <span class="text-left text-color">Dormant</span>
         </div>
         <div class="flex flex-column justify-content-between col-4">
-            <span class="text-left text-color text-2xl font-semibold mb-4">RM {{ metric?.gazettedCount }}</span>
+            <span class="text-left text-color text-2xl inter-bold uppercase mb-4">RM {{ metric?.gazettedCount }}</span>
             <span class="text-left text-color">Gazette</span>
         </div>
     </div>
