@@ -20,6 +20,8 @@ import {LIMIT} from "@app/app.constants";
 export class ContributorListPage implements OnInit {
     contributors$: Observable<ContributorResult>;
     searchForm: FormGroup;
+    protected readonly LIMIT = LIMIT;
+    limit: number = this.LIMIT;
 
     constructor(
         private store: Store<any>,
@@ -50,14 +52,14 @@ export class ContributorListPage implements OnInit {
     }
 
     loadContributors($event: any) {
-        const limit =  $event.rows || 10;
+        this.limit =  $event.rows || 10;
         const offset = $event.first || 0;
-        const computedPage = (offset / limit) + 1;
+        const computedPage = (offset / this.limit) + 1;
         this.store.dispatch(findPagedContributorsAction({
             filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             contributorStatus: this.searchForm.controls['contributorStatus'].value,
             militaryService: this.searchForm.controls['militaryService'].value,
-            limit: limit,
+            limit: this.limit,
             page: computedPage
         }));
     }
@@ -68,7 +70,7 @@ export class ContributorListPage implements OnInit {
             filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             contributorStatus: this.searchForm.controls['contributorStatus'].value,
             militaryService: this.searchForm.controls['militaryService'].value,
-            limit: 100,
+            limit: this.limit,
             page: 1
         }));
     }
@@ -79,7 +81,7 @@ export class ContributorListPage implements OnInit {
             filter: '',
             contributorStatus: this.searchForm.controls['contributorStatus'].value,
             militaryService: this.searchForm.controls['militaryService'].value,
-            limit: 100,
+            limit: this.limit,
             page: 1
         }));
     }
@@ -92,5 +94,5 @@ export class ContributorListPage implements OnInit {
         var filter = (event.target as HTMLInputElement).value;
     }
 
-    protected readonly LIMIT = LIMIT;
+    // protected readonly LIMIT = LIMIT;
 }

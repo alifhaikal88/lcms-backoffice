@@ -18,6 +18,8 @@ export class ContributorAccountListPage implements OnInit {
     contributorAccounts$: Observable<ContributorAccountResult>;
     selected: ContributorAccount | null = null;
     searchForm: FormGroup;
+    protected readonly LIMIT = LIMIT;
+    limit: number = this.LIMIT;
 
     constructor(
         private store: Store<any>,
@@ -48,7 +50,7 @@ export class ContributorAccountListPage implements OnInit {
         this.store.dispatch(findPagedContributorAccountsAction({
             filter: this.searchForm.controls['filter'].value,
             accountStatus: this.searchForm.controls['accountStatus'].value,
-            limit: 100,
+            limit: this.limit,
             page: 1
         }));
     }
@@ -59,13 +61,13 @@ export class ContributorAccountListPage implements OnInit {
     }
 
     loadContributorAccounts($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
-        const computedPage = (offset / limit) + 1;
+        this.limit = +$event.rows || 10;
+        const offset = +$event.first || 0;
+        const computedPage = (offset / this.limit) + 1;
         this.store.dispatch(findPagedContributorAccountsAction({
             filter: this.searchForm.controls['filter'].value,
             accountStatus: this.searchForm.controls['accountStatus'].value,
-            limit: limit,
+            limit: this.limit,
             page: computedPage,
         }));
     }
