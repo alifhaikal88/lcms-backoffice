@@ -38,7 +38,7 @@ export class PartnerPaymentAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.partnerPaymentAssignedTaskResult$ = this.store.pipe(select(selectPartnerPaymentAssignedTaskResult));
-        this.store.dispatch(findAssignedPartnerPaymentsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedPartnerPaymentsAction({filter: '', limit: 100, page: 1}));
     }
 
     createTask() {
@@ -58,7 +58,7 @@ export class PartnerPaymentAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedPartnerPaymentsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedPartnerPaymentsAction({filter: '', limit: 100, page: 1}));
     }
 
     resetForm() {
@@ -68,7 +68,7 @@ export class PartnerPaymentAssignedTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedPartnerPaymentsAction({filter: '', page}));
+        this.store.dispatch(findAssignedPartnerPaymentsAction({filter: '', limit: 100, page:page}));
     }
 
     onGlobalFilter(event: Event) {

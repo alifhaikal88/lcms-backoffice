@@ -87,7 +87,7 @@ export class PartnerGarnishmentEffects {
     findAssignedPartnerGarnishmentTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedPartnerGarnishmentsAction),
-            switchMap(action => this.paymentService.findAssignedPartnerGarnishments(action.filter, action.page)
+            switchMap(action => this.paymentService.findAssignedPartnerGarnishments(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedPartnerGarnishmentsSuccessAction(result)),
                     catchError(err => of(
@@ -99,7 +99,7 @@ export class PartnerGarnishmentEffects {
     findPooledPartnerGarnishmentTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledPartnerGarnishmentsAction),
-            switchMap(action => this.paymentService.findPooledPartnerGarnishments(action.filter, action.page)
+            switchMap(action => this.paymentService.findPooledPartnerGarnishments(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledPartnerGarnishmentsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -124,6 +124,7 @@ export class PartnerGarnishmentEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page
                 ).pipe(
                     map(result => findArchivedPartnerGarnishmentsSuccessAction(result)),
@@ -180,7 +181,7 @@ export class PartnerGarnishmentEffects {
         this.action$.pipe(
             ofType(findPagedPartnerGarnishmentsAction),
             switchMap(action =>
-                this.paymentService.findPagedPartnerGarnishments(action.filter, action.page)
+                this.paymentService.findPagedPartnerGarnishments(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedPartnerGarnishmentsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({
@@ -363,7 +364,7 @@ export class PartnerGarnishmentEffects {
     addPartnerGarnishmentTransaction$ = createEffect(() =>
         this.action$.pipe(
             ofType(addPartnerGarnishmentTransactionAction),
-            switchMap(action => this.paymentService.addPartnerGarnishmentTransaction(action.garnishment,action.transaction)
+            switchMap(action => this.paymentService.addPartnerGarnishmentTransaction(action.garnishment, action.transaction)
                 .pipe(
                     map(success => addPartnerGarnishmentTransactionSuccessAction(success)),
                     catchError(error => of(addPartnerGarnishmentTransactionErrorAction(error)))
@@ -378,7 +379,7 @@ export class PartnerGarnishmentEffects {
     updatePartnerGarnishmentTransaction$ = createEffect(() =>
         this.action$.pipe(
             ofType(updatePartnerGarnishmentTransactionAction),
-            switchMap(action => this.paymentService.updatePartnerGarnishmentTransaction(action.garnishment,action.transaction)
+            switchMap(action => this.paymentService.updatePartnerGarnishmentTransaction(action.garnishment, action.transaction)
                 .pipe(
                     map(success => updatePartnerGarnishmentTransactionSuccessAction(success)),
                     catchError(error => of(updatePartnerGarnishmentTransactionErrorAction(error)))
@@ -393,7 +394,7 @@ export class PartnerGarnishmentEffects {
     deletePartnerGarnishmentTransaction$ = createEffect(() =>
         this.action$.pipe(
             ofType(deletePartnerGarnishmentTransactionAction),
-            switchMap(action => this.paymentService.deletePartnerGarnishmentTransaction(action.garnishment,action.transaction)
+            switchMap(action => this.paymentService.deletePartnerGarnishmentTransaction(action.garnishment, action.transaction)
                 .pipe(
                     map(success => deletePartnerGarnishmentTransactionSuccessAction(success)),
                     catchError(error => of(deletePartnerGarnishmentTransactionErrorAction(error)))

@@ -104,7 +104,10 @@ export class ReferralPaymentRegisterPage extends ReferralPaymentPage implements 
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(removeReferralPaymentTaskAction({taskId: this.referralPaymentTask.taskId, body: val}));
+                this.store.dispatch(removeReferralPaymentTaskAction({
+                    taskId: this.referralPaymentTask.taskId,
+                    body: val
+                }));
             }
         });
     }

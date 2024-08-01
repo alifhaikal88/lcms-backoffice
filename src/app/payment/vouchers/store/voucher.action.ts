@@ -24,7 +24,7 @@ export const DORMANT_VOUCHER_ERROR = '[Voucher] dormant Voucher error';
 
 export const findPagedVouchersAction = createAction(
     FIND_PAGED_VOUCHERS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedVouchersSuccessAction = createAction(
     FIND_PAGED_VOUCHERS_SUCCESS,

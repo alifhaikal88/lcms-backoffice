@@ -33,6 +33,7 @@ export class PartnerStatementViewerDialog implements OnInit, OnDestroy {
     show() {
         this.store.dispatch(findPagedPartnerStatementsAction({
             partner: this.partner,
+            limit: 100,
             page: 1,
         }))
     }
@@ -43,6 +44,7 @@ export class PartnerStatementViewerDialog implements OnInit, OnDestroy {
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedPartnerStatementsAction({
             partner: this.partner,
+            limit: limit,
             page: computedPage,
         }))
     }

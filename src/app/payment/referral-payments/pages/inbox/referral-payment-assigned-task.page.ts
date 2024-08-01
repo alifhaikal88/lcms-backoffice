@@ -38,7 +38,7 @@ export class ReferralPaymentAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.referralPaymentAssignedTaskResult$ = this.store.pipe(select(selectReferralPaymentAssignedTaskResult));
-        this.store.dispatch(findAssignedReferralPaymentsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedReferralPaymentsAction({filter: '', limit: 100, page: 1}));
     }
 
     createTask() {
@@ -58,7 +58,7 @@ export class ReferralPaymentAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedReferralPaymentsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedReferralPaymentsAction({filter: '', limit: 100, page: 1}));
     }
 
     resetForm() {
@@ -68,7 +68,7 @@ export class ReferralPaymentAssignedTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedReferralPaymentsAction({filter: '', page}));
+        this.store.dispatch(findAssignedReferralPaymentsAction({filter: '', limit: 100, page:page}));
     }
 
     onGlobalFilter(event: Event) {

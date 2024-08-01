@@ -42,7 +42,7 @@ export class PartnerPaymentPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.partnerPaymentPooledTaskResult$ = this.store.pipe(select(selectPartnerPaymentPooledTaskResult));
-        this.store.dispatch(findPooledPartnerPaymentsAction({filter: '', page: 1}));
+        this.store.dispatch(findPooledPartnerPaymentsAction({filter: '', limit: 100, page: 1}));
     }
 
     viewTask(taskId: string) {
@@ -74,12 +74,12 @@ export class PartnerPaymentPooledTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findPooledPartnerPaymentsAction({filter: '', page}));
+        this.store.dispatch(findPooledPartnerPaymentsAction({filter: '', limit: 100, page:page}));
     }
 
     filterPoolData(page: number = 1) {
         this.keyword = this.searchForm.controls['filter'].value;
-        this.store.dispatch(findPooledPartnerPaymentsAction({filter: this.keyword, page}));
+        this.store.dispatch(findPooledPartnerPaymentsAction({filter: this.keyword, limit: 100, page:page}));
     }
 
     onGlobalFilter(event: Event) {

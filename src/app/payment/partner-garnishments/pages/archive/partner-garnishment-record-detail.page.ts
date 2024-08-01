@@ -10,7 +10,9 @@ import {PartnerGarnishment} from "@app/shared/models/partner-garnishment.model";
 import {AppState} from "@app/core/core.state";
 import {selectPartnerGarnishment} from "@app/payment/partner-garnishments/store/partner-garnishment.selector";
 import {PaymentService} from "@app/services/payment.service";
-import {findPartnerGarnishmentByReferenceNoAction} from "@app/payment/partner-garnishments/store/partner-garnishment.action";
+import {
+    findPartnerGarnishmentByReferenceNoAction
+} from "@app/payment/partner-garnishments/store/partner-garnishment.action";
 
 @UntilDestroy()
 @Component({
@@ -22,7 +24,7 @@ export class PartnerGarnishmentRecordDetailPage implements OnInit, OnDestroy {
     partnerGarnishment: PartnerGarnishment | null;
     partnerGarnishment$!: Observable<PartnerGarnishment>;
     totalAmount = 0;
-    index= 0;
+    index = 0;
     displayAboutDialog: boolean = false;
 
     cols = [

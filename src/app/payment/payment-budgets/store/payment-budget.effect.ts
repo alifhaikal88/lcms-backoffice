@@ -56,7 +56,7 @@ export class PaymentBudgetEffects {
     //             .pipe(
     //                 mergeMap((success) => [
     //                     updatePaymentBudgetSuccessAction(success),
-    //                     findPagedPaymentBudgetsAction({filter: '', page: 1}),
+    //                     findPagedPaymentBudgetsAction({filter: '', limit: 100, page: 1}),
     //                     toastSuccessAction({
     //                         payload: {
     //                             life: 2000,

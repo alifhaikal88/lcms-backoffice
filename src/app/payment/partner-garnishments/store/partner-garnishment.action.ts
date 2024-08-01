@@ -107,7 +107,7 @@ export const findPartnerGarnishmentByReferenceNoErrorAction = createAction(
 
 export const findAssignedPartnerGarnishmentsAction = createAction(
     FIND_ASSIGNED_PARTNER_GARNISHMENTS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedPartnerGarnishmentsSuccessAction = createAction(
     FIND_ASSIGNED_PARTNER_GARNISHMENTS_SUCCESS,
@@ -119,7 +119,7 @@ export const findAssignedPartnerGarnishmentsErrorAction = createAction(
 
 export const findPooledPartnerGarnishmentsAction = createAction(
     FIND_POOLED_PARTNER_GARNISHMENTS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledPartnerGarnishmentsSuccessAction = createAction(
     FIND_POOLED_PARTNER_GARNISHMENTS_SUCCESS,
@@ -131,7 +131,7 @@ export const findPooledPartnerGarnishmentsErrorAction = createAction(
 
 export const findArchivedPartnerGarnishmentsAction = createAction(
     FIND_ARCHIVED_PARTNER_GARNISHMENTS,
-    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number }>());
 
 export const findArchivedPartnerGarnishmentsSuccessAction = createAction(
     FIND_ARCHIVED_PARTNER_GARNISHMENTS_SUCCESS,
@@ -153,10 +153,9 @@ export const countPartnerGarnishmentTaskErrorAction = createAction(
     props<ApplicationError>());
 
 
-
 export const findPagedPartnerGarnishmentsAction = createAction(
     FIND_PAGED_PARTNER_GARNISHMENTS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedPartnerGarnishmentsSuccessAction = createAction(
     FIND_PAGED_PARTNER_GARNISHMENTS_SUCCESS,

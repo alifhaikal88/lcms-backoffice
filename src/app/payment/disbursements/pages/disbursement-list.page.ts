@@ -61,6 +61,7 @@ export class DisbursementListPage implements OnInit {
             paymentMethod: this.searchForm.controls['paymentMethod'].value ? this.searchForm.controls['paymentMethod'].value : PaymentMethod.EFT,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            limit: limit,
             page: 1
         }));
     }
@@ -71,6 +72,7 @@ export class DisbursementListPage implements OnInit {
             paymentMethod: this.searchForm.controls['paymentMethod'].value ? this.searchForm.controls['paymentMethod'].value : PaymentMethod.EFT,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
+            limit: 100,
             page: 1
         }));
     }
@@ -80,7 +82,7 @@ export class DisbursementListPage implements OnInit {
             filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
             paymentMethod: this.searchForm.controls['paymentMethod'].value ? this.searchForm.controls['paymentMethod'].value : PaymentMethod.EFT,
             fromDate: this.searchForm.controls['fromDate'].value,
-            toDate: this.searchForm.controls['toDate'].value,
+            toDate: this.searchForm.controls['toDate'].value, limit: 100,
             page: 1
         }));
     }

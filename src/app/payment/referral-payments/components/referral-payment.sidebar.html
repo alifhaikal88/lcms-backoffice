@@ -5,10 +5,13 @@
                 class="mb-2 ltat-gradient cursor-pointer p-3 transition-duration-150 border-round-2xl flex align-items-center justify-content-center md:justify-content-start md:flex-1 flex-auto"
                 [ngClass]="{'ltat-gradient-active' : url === item.routerLink, '': url !==
                 item.routerLink}" (click)="navigate(item)">
-                <i [class]="item.icon || ''" class="md:mr-3 text-600 transition-duration-150 text-lg" [ngClass]="{'text-primary-50' : url === item.routerLink}"></i>
+                <i [class]="item.icon || ''" class="md:mr-3 text-600 transition-duration-150 text-lg"
+                   [ngClass]="{'text-primary-50' : url === item.routerLink}"></i>
                 <span class=" uppercase font-bold hidden md:inline" [ngClass]="{'text-primary-50' : url ===
-                item.routerLink}">{{item.label}}</span>
-                <span *ngIf="item.badge" class="ml-auto text-sm font-semibold bg-primary-50 text-primary-900 px-2 py-1 hidden md:inline" style="border-radius: 2rem">{{item.badge}}</span>
+                item.routerLink}">{{ item.label }}</span>
+                <span *ngIf="item.badge"
+                      class="ml-auto text-sm font-semibold bg-primary-50 text-primary-900 px-2 py-1 hidden md:inline"
+                      style="border-radius: 2rem">{{ item.badge }}</span>
             </li>
         </ul>
     </div>

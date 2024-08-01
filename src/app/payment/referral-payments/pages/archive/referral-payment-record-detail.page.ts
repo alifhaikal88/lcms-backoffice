@@ -22,7 +22,7 @@ export class ReferralPaymentRecordDetailPage implements OnInit, OnDestroy {
     referralPayment: ReferralPayment | null;
     referralPayment$!: Observable<ReferralPayment>;
     totalAmount = 0;
-    index= 0;
+    index = 0;
     displayAboutDialog: boolean = false;
 
     cols = [

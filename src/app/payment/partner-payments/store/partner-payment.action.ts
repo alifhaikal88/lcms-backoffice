@@ -124,7 +124,7 @@ export const findPartnerPaymentByReferenceNoErrorAction = createAction(
 
 export const findAssignedPartnerPaymentsAction = createAction(
     FIND_ASSIGNED_PARTNER_PAYMENTS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedPartnerPaymentsSuccessAction = createAction(
     FIND_ASSIGNED_PARTNER_PAYMENTS_SUCCESS,
@@ -136,7 +136,7 @@ export const findAssignedPartnerPaymentsErrorAction = createAction(
 
 export const findPooledPartnerPaymentsAction = createAction(
     FIND_POOLED_PARTNER_PAYMENTS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledPartnerPaymentsSuccessAction = createAction(
     FIND_POOLED_PARTNER_PAYMENTS_SUCCESS,
@@ -148,7 +148,7 @@ export const findPooledPartnerPaymentsErrorAction = createAction(
 
 export const findArchivedPartnerPaymentsAction = createAction(
     FIND_ARCHIVED_PARTNER_PAYMENTS,
-    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number }>());
 
 export const findArchivedPartnerPaymentsSuccessAction = createAction(
     FIND_ARCHIVED_PARTNER_PAYMENTS_SUCCESS,
@@ -170,10 +170,9 @@ export const countPartnerPaymentTaskErrorAction = createAction(
     props<ApplicationError>());
 
 
-
 export const findPagedPartnerPaymentsAction = createAction(
     FIND_PAGED_PARTNER_PAYMENTS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedPartnerPaymentsSuccessAction = createAction(
     FIND_PAGED_PARTNER_PAYMENTS_SUCCESS,

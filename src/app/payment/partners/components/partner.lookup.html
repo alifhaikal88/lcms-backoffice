@@ -25,40 +25,40 @@
         </div>
         <div class="field col-6">
             <input
-                   (keyup.enter)="search()"
-                   (keyup.escape)="reset()"
-                   [formControl]="filterCtl"
-                   id="searchTerm"
-                   name="searchTerm"
-                   pInputText
-                   type="text">
+                (keyup.enter)="search()"
+                (keyup.escape)="reset()"
+                [formControl]="filterCtl"
+                id="searchTerm"
+                name="searchTerm"
+                pInputText
+                type="text">
         </div>
     </div>
     <div class="p-card p-3 border-0 shadow-none">
         <p-table
-                 [lazy]="true"
-                 [selectionMode]="'single'"
-                 [totalRecords]="(partners$ | async)?.length || 0"
-                 [value]="(partners$ | async) || []">
+            [lazy]="true"
+            [selectionMode]="'single'"
+            [totalRecords]="(partners$ | async)?.length || 0"
+            [value]="(partners$ | async) || []">
 
             <ng-template pTemplate="header">
-            <tr>
-                <th class="text-left text-black-alpha-90">Partner</th>
-                <th class="col-1 text-center text-black-alpha-90">Select</th>
-            </tr>
+                <tr>
+                    <th class="text-left text-black-alpha-90">Partner</th>
+                    <th class="col-1 text-center text-black-alpha-90">Select</th>
+                </tr>
             </ng-template>
 
             <ng-template let-rowData pTemplate="body">
                 <tr [pSelectableRow]="rowData">
                     <td class="text-left">
-                        {{rowData?.name}}
+                        {{ rowData?.name }}
                     </td>
                     <td class="text-center">
                         <p-button pRipple
                                   class="ml-1 lcms-list-menu-icon"
                                   [pTooltip]="'View'"
                                   [icon]="'pi pi-check'"
-                                  (click)="doSelect(rowData)" >
+                                  (click)="doSelect(rowData)">
                         </p-button>
                     </td>
                 </tr>

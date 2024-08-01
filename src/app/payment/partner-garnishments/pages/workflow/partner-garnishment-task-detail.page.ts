@@ -6,7 +6,9 @@ import {skip} from 'rxjs/operators';
 import {AppState} from '@app/core/core.state';
 import {selectPartnerGarnishmentTask} from '@app/payment/partner-garnishments/store/partner-garnishment.selector';
 import {PartnerGarnishmentTaskSummary} from '@app/shared/models/partner-garnishment.model';
-import {findPartnerGarnishmentTaskByTaskIdAction} from '@app/payment/partner-garnishments/store/partner-garnishment.action';
+import {
+    findPartnerGarnishmentTaskByTaskIdAction
+} from '@app/payment/partner-garnishments/store/partner-garnishment.action';
 
 @Component({
     selector: 'lcms-partner-garnishment-task-detail-page',

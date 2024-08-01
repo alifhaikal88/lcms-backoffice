@@ -103,7 +103,7 @@ export class PartnerPaymentEffects {
     findAssignedPartnerPaymentTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findAssignedPartnerPaymentsAction),
-            switchMap(action => this.paymentService.findAssignedPartnerPayments(action.filter, action.page)
+            switchMap(action => this.paymentService.findAssignedPartnerPayments(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findAssignedPartnerPaymentsSuccessAction(result)),
                     catchError(err => of(
@@ -115,7 +115,7 @@ export class PartnerPaymentEffects {
     findPooledPartnerPaymentTasks$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPooledPartnerPaymentsAction),
-            switchMap(action => this.paymentService.findPooledPartnerPayments(action.filter, action.page)
+            switchMap(action => this.paymentService.findPooledPartnerPayments(action.filter, action.limit, action.page)
                 .pipe(
                     map(result => findPooledPartnerPaymentsSuccessAction(result)),
                     catchError(err => of(toastErrorAction({
@@ -140,6 +140,7 @@ export class PartnerPaymentEffects {
                     action.fromDate,
                     action.toDate,
                     action.flowState,
+                    action.limit,
                     action.page
                 ).pipe(
                     map(result => findArchivedPartnerPaymentsSuccessAction(result)),
@@ -196,7 +197,7 @@ export class PartnerPaymentEffects {
         this.action$.pipe(
             ofType(findPagedPartnerPaymentsAction),
             switchMap(action =>
-                this.paymentService.findPagedPartnerPayments(action.filter, action.page)
+                this.paymentService.findPagedPartnerPayments(action.filter, action.limit, action.page)
                     .pipe(
                         map(result => findPagedPartnerPaymentsSuccessAction(result)),
                         catchError(err => of(toastErrorAction({

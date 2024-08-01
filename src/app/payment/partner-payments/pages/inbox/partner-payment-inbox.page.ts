@@ -9,11 +9,11 @@ import {PartnerPaymentTaskStarter} from "@app/shared/models/partner-payment-task
 import {startPartnerPaymentTaskAction} from "@app/payment/partner-payments/store/partner-payment.action";
 
 @Component({
-    selector:'partner-payment-inbox',
+    selector: 'partner-payment-inbox',
     templateUrl: './partner-payment-inbox.page.html',
 })
 export class PartnerPaymentInboxPage {
-    displayDrafter:boolean = false;
+    displayDrafter: boolean = false;
 
     constructor(public fb: FormBuilder,
                 public store: Store<PaymentModuleState>,
@@ -23,7 +23,7 @@ export class PartnerPaymentInboxPage {
                 public paymentService: PaymentService) {
     }
 
-    onDraft(drafter:PartnerPaymentTaskStarter) {
+    onDraft(drafter: PartnerPaymentTaskStarter) {
         this.store.dispatch(startPartnerPaymentTaskAction(drafter))
     }
 }

@@ -68,6 +68,7 @@ export const findPagedDisbursementsAction = createAction(
         paymentMethod: PaymentMethod,
         fromDate: Date,
         toDate: Date,
+        limit: number,
         page: number
     }>());
 

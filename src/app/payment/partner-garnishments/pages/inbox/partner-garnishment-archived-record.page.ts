@@ -9,7 +9,9 @@ import {UntilDestroy, untilDestroyed} from "@ngneat/until-destroy";
 import {LIMIT} from "@app/app.constants";
 import {selectPartnerGarnishmentRecordResult} from "../../store/partner-garnishment.selector";
 import {PartnerGarnishmentState} from "@app/payment/partner-garnishments/store/partner-garnishment.state";
-import {findArchivedPartnerGarnishmentsAction} from "@app/payment/partner-garnishments/store/partner-garnishment.action";
+import {
+    findArchivedPartnerGarnishmentsAction
+} from "@app/payment/partner-garnishments/store/partner-garnishment.action";
 
 @UntilDestroy()
 @Component({
@@ -44,11 +46,12 @@ export class PartnerGarnishmentArchivedRecordPage implements OnInit, OnDestroy {
         this.partnerGarnishmentRecordResult$ = this.store.pipe(select(selectPartnerGarnishmentRecordResult));
         this.partnerGarnishmentRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
     }
+
     ngAfterViewInit() {
         this.focusOnInput();
     }
 
-    viewRecord(evt:any) {
+    viewRecord(evt: any) {
         this.router.navigate(['/payment/partner-garnishments/records', evt.data.referenceNo]);
     }
 
@@ -58,6 +61,7 @@ export class PartnerGarnishmentArchivedRecordPage implements OnInit, OnDestroy {
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit: 100,
             page: 1,
         }));
     }
@@ -93,6 +97,7 @@ export class PartnerGarnishmentArchivedRecordPage implements OnInit, OnDestroy {
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit: limit,
             page: page,
         }));
         // }

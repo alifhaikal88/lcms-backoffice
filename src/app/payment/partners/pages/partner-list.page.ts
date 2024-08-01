@@ -50,21 +50,21 @@ export class PartnerListPage implements OnInit {
         const currentPage = (offset / limit) + 1;
 
         this.store.dispatch(findPagedPartnersAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '', limit: limit,
             page: currentPage
         }));
     }
 
     search() {
         this.store.dispatch(findPagedPartnersAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '', limit:100,
             page: 1
         }));
     }
 
     reset() {
         this.store.dispatch(findPagedPartnersAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '', limit:100,
             page: 1
         }));
     }

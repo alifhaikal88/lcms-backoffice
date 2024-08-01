@@ -34,7 +34,7 @@ export const NAVIGATE_TO_PARTNERS = '[Partner] Navigate to Partner';
 
 export const findPagedPartnersAction = createAction(
     FIND_PAGED_PARTNERS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedPartnersSuccessAction = createAction(
     FIND_PAGED_PARTNERS_SUCCESS,
@@ -96,7 +96,7 @@ export const updatePartnerErrorAction = createAction(
 // related
 export const findPagedPartnerStatementsAction = createAction(
     FIND_PAGED_PARTNER_STATEMENTS,
-    props<{ partner: Partner, page: number }>());
+    props<{ partner: Partner, limit: number, page: number }>());
 
 export const findPagedPartnerStatementsSuccessAction = createAction(
     FIND_PAGED_PARTNER_STATEMENTS_SUCCESS,

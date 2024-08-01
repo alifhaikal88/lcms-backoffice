@@ -23,7 +23,7 @@ export const selectPaymentModuleState = createFeatureSelector<PaymentModuleState
 
 export interface PaymentModuleState {
     partnerState: PartnerState;
-    partnerGarnishmentState:PartnerGarnishmentState;
+    partnerGarnishmentState: PartnerGarnishmentState;
     partnerPaymentState: PartnerPaymentState;
     referralPaymentState: ReferralPaymentState;
     disbursementState: DisbursementState;
@@ -33,7 +33,7 @@ export interface PaymentModuleState {
 
 export const reducers: ActionReducerMap<PaymentModuleState> = {
     partnerState: partnerReducer,
-    partnerGarnishmentState:partnerGarnishmentReducer,
+    partnerGarnishmentState: partnerGarnishmentReducer,
     partnerPaymentState: partnerPaymentReducer,
     referralPaymentState: referralPaymentReducer,
     disbursementState: disbursementReducer,

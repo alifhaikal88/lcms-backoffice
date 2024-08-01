@@ -41,7 +41,7 @@ export class VoucherListPage implements OnInit {
             {label: 'Delete', icon: 'pi pi-fw pi-trash', command: () => this.doSomething()},
         ];
         this.store.dispatch(findPagedVouchersAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '', limit:100,
             page: 1
         }));
     }
@@ -56,7 +56,7 @@ export class VoucherListPage implements OnInit {
         const currentPage = (offset / limit) + 1;
 
         this.store.dispatch(findPagedVouchersAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '', limit: limit,
             page: currentPage
         }));
     }
@@ -64,6 +64,7 @@ export class VoucherListPage implements OnInit {
     search() {
         this.store.dispatch(findPagedVouchersAction({
             filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            limit:100,
             page: 1
         }));
     }
@@ -71,6 +72,7 @@ export class VoucherListPage implements OnInit {
     reset() {
         this.store.dispatch(findPagedVouchersAction({
             filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            limit:100,
             page: 1
         }));
     }

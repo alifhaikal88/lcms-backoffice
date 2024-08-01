@@ -133,7 +133,7 @@ export const findReferralPaymentByReferenceNoErrorAction = createAction(
 
 export const findAssignedReferralPaymentsAction = createAction(
     FIND_ASSIGNED_REFERRAL_PAYMENTS,
-    props<{ filter?: string, page?: number }>());
+    props<{ filter?: string, limit: number, page: number }>());
 
 export const findAssignedReferralPaymentsSuccessAction = createAction(
     FIND_ASSIGNED_REFERRAL_PAYMENTS_SUCCESS,
@@ -145,7 +145,7 @@ export const findAssignedReferralPaymentsErrorAction = createAction(
 
 export const findPooledReferralPaymentsAction = createAction(
     FIND_POOLED_REFERRAL_PAYMENTS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPooledReferralPaymentsSuccessAction = createAction(
     FIND_POOLED_REFERRAL_PAYMENTS_SUCCESS,
@@ -157,7 +157,7 @@ export const findPooledReferralPaymentsErrorAction = createAction(
 
 export const findArchivedReferralPaymentsAction = createAction(
     FIND_ARCHIVED_REFERRAL_PAYMENTS,
-    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number }>());
 
 export const findArchivedReferralPaymentsSuccessAction = createAction(
     FIND_ARCHIVED_REFERRAL_PAYMENTS_SUCCESS,
@@ -180,7 +180,7 @@ export const countReferralPaymentErrorAction = createAction(
 
 export const findPagedReferralPaymentsAction = createAction(
     FIND_PAGED_REFERRAL_PAYMENTS,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedReferralPaymentsSuccessAction = createAction(
     FIND_PAGED_REFERRAL_PAYMENTS_SUCCESS,
@@ -307,7 +307,6 @@ export const loadReferralPaymentAction = createAction(
 
 export const resetReferralPaymentAction = createAction(
     RESET_REFERRAL_PAYMENT);
-
 
 
 // related

@@ -7,7 +7,7 @@ import {PaymentModuleState} from "@app/payment/payment.state";
 import {PaymentService} from "@app/services/payment.service";
 
 @Component({
-    selector:'partner-payment-workflow-inbox',
+    selector: 'partner-payment-workflow-inbox',
     templateUrl: './partner-payment-workflow.page.html',
 })
 export class PartnerPaymentWorkflowPage {

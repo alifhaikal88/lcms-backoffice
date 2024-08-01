@@ -9,7 +9,9 @@ import {
     ViewContainerRef
 } from '@angular/core';
 import {FlowState} from '@app/shared/models/flow-state.enum';
-import {PartnerGarnishmentDraftPage} from '@app/payment/partner-garnishments/pages/workflow/partner-garnishment-draft.page';
+import {
+    PartnerGarnishmentDraftPage
+} from '@app/payment/partner-garnishments/pages/workflow/partner-garnishment-draft.page';
 import {Store} from '@ngrx/store';
 import {PartnerGarnishmentTaskSummary} from '@app/shared/models/partner-garnishment.model';
 import {PartnerGarnishmentState} from '@app/payment/partner-garnishments/store/partner-garnishment.state';

@@ -22,7 +22,7 @@ export class PartnerPaymentRecordDetailPage implements OnInit, OnDestroy {
     partnerPayment: PartnerPayment | null;
     partnerPayment$!: Observable<PartnerPayment>;
     totalAmount = 0;
-    index= 0;
+    index = 0;
     displayAboutDialog: boolean = false;
 
     cols = [

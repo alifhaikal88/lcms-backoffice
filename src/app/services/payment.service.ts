@@ -66,8 +66,8 @@ export class PaymentService {
     // PARTNER
     // ============================================================================================
 
-    findPagedPartners(filter: string, page: number): Observable<PartnerResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/partners?filter=${filter}&page=${page}`);
+    findPagedPartners(filter: string, limit: number, page: number): Observable<PartnerResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/partners?filter=${filter}&limit=${limit}&page=${page}`);
         return this.http.get<PartnerResult>(url);
     }
 
@@ -97,8 +97,8 @@ export class PaymentService {
     }
 
     // related
-    findPagedPartnerStatements(partner: Partner, page: number): Observable<PartnerStatementResult> {
-        const url = encodeURI(`${this.ENDPOINT_API}/partners/${partner.uuid}/partner-statements?&page=${page}`);
+    findPagedPartnerStatements(partner: Partner, limit: number, page: number): Observable<PartnerStatementResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/partners/${partner.uuid}/partner-statements?&limit=${limit}&page=${page}`);
         return this.http.get<PartnerStatementResult>(url);
     }
 
@@ -111,18 +111,19 @@ export class PaymentService {
         return this.http.get<PartnerGarnishment>(url);
     }
 
-    findAssignedPartnerGarnishments(filter: string, page: number): Observable<PartnerGarnishmentTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/partner-garnishments/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedPartnerGarnishments(filter: string, limit: number, page: number): Observable<PartnerGarnishmentTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<PartnerGarnishmentTaskSummaryResult>(url);
     }
 
-    findPooledPartnerGarnishments(filter: string, page: number): Observable<PartnerGarnishmentTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/partner-garnishments/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledPartnerGarnishments(filter: string, limit: number, page: number): Observable<PartnerGarnishmentTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<PartnerGarnishmentTaskSummaryResult>(url);
     }
 
-    findArchivedPartnerGarnishments(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<PartnerGarnishmentRecordSummaryResult> {
+    findArchivedPartnerGarnishments(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<PartnerGarnishmentRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/partner-garnishments/archived-records?filter=${filter}`;
+        url += limit ? `&limit=` + limit : `&limit=1`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
             url += `&state=${flowState}`;
@@ -146,8 +147,8 @@ export class PaymentService {
         );
     }
 
-    findPagedPartnerGarnishments(filter: string, page: number): Observable<PartnerGarnishmentResult> {
-        const url = `${this.ENDPOINT_API}/partner-garnishments/partner-garnishments?filter=${filter}&page=${page}`;
+    findPagedPartnerGarnishments(filter: string, limit: number, page: number): Observable<PartnerGarnishmentResult> {
+        const url = `${this.ENDPOINT_API}/partner-garnishments/partner-garnishments?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<PartnerGarnishmentResult>(url);
     }
 
@@ -275,18 +276,19 @@ export class PaymentService {
         return this.http.get<PartnerPayment>(url);
     }
 
-    findAssignedPartnerPayments(filter: string, page: number): Observable<PartnerPaymentTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/partner-payments/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedPartnerPayments(filter: string, limit: number, page: number): Observable<PartnerPaymentTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/partner-payments/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<PartnerPaymentTaskSummaryResult>(url);
     }
 
-    findPooledPartnerPayments(filter: string, page: number): Observable<PartnerPaymentTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/partner-payments/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledPartnerPayments(filter: string, limit: number, page: number): Observable<PartnerPaymentTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/partner-payments/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<PartnerPaymentTaskSummaryResult>(url);
     }
 
-    findArchivedPartnerPayments(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<PartnerPaymentRecordSummaryResult> {
+    findArchivedPartnerPayments(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<PartnerPaymentRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/partner-payments/archived-records?filter=${filter}`;
+        url += limit ? `&limit=` + limit : `&limit=1`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
             url += `&state=${flowState}`;
@@ -310,8 +312,8 @@ export class PaymentService {
         );
     }
 
-    findPagedPartnerPayments(filter: string, page: number): Observable<PartnerPaymentResult> {
-        const url = `${this.ENDPOINT_API}/partner-payments/partner-payments?filter=${filter}&page=${page}`;
+    findPagedPartnerPayments(filter: string, limit: number, page: number): Observable<PartnerPaymentResult> {
+        const url = `${this.ENDPOINT_API}/partner-payments/partner-payments?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<PartnerPaymentResult>(url);
     }
 
@@ -370,18 +372,19 @@ export class PaymentService {
         return this.http.get<ReferralPayment>(url);
     }
 
-    findAssignedReferralPayments(filter: string, page: number): Observable<ReferralPaymentTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/referral-payments/assigned-tasks?filter=${filter}&page=${page}`;
+    findAssignedReferralPayments(filter: string, limit: number, page: number): Observable<ReferralPaymentTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/referral-payments/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ReferralPaymentTaskSummaryResult>(url);
     }
 
-    findPooledReferralPayments(filter: string, page: number): Observable<ReferralPaymentTaskSummaryResult> {
-        const url = `${this.ENDPOINT_API}/referral-payments/pooled-tasks?filter=${filter}&page=${page}`;
+    findPooledReferralPayments(filter: string, limit: number, page: number): Observable<ReferralPaymentTaskSummaryResult> {
+        const url = `${this.ENDPOINT_API}/referral-payments/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ReferralPaymentTaskSummaryResult>(url);
     }
 
-    findArchivedReferralPayments(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, page: number): Observable<ReferralPaymentRecordSummaryResult> {
+    findArchivedReferralPayments(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<ReferralPaymentRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/referral-payments/archived-records?filter=${filter}`;
+        url += limit ? `&limit=` + limit : `&limit=1`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
             url += `&state=${flowState}`;
@@ -405,8 +408,8 @@ export class PaymentService {
         );
     }
 
-    findPagedReferralPayments(filter: string, page: number): Observable<ReferralPaymentResult> {
-        const url = `${this.ENDPOINT_API}/referral-payments/referral-payments?filter=${filter}&page=${page}`;
+    findPagedReferralPayments(filter: string, limit: number, page: number): Observable<ReferralPaymentResult> {
+        const url = `${this.ENDPOINT_API}/referral-payments/referral-payments?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ReferralPaymentResult>(url);
     }
 
@@ -516,8 +519,8 @@ export class PaymentService {
     // VOUCHER
     // ============================================================================================
 
-    findPagedVouchers(filter: string, page: number): Observable<VoucherResult> {
-        let url = `${this.ENDPOINT_API}/vouchers?filter=${filter}&page=${page}`;
+    findPagedVouchers(filter: string, limit: number, page: number): Observable<VoucherResult> {
+        let url = `${this.ENDPOINT_API}/vouchers?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<VoucherResult>(url);
     }
 
@@ -577,19 +580,19 @@ export class PaymentService {
         return this.http.get<DisbursementItem[]>(url);
     }
 
-    findDisbursedDisbursementItems(filter: string, page: number, fromDate: Date, toDate: Date): Observable<DisbursementItemResult> {
+    findDisbursedDisbursementItems(filter: string, limit: number, page: number, fromDate: Date, toDate: Date): Observable<DisbursementItemResult> {
         const fromDateStr = formatDate(fromDate);
         const toDateStr = formatDate(toDate);
 
         let url = `${this.ENDPOINT_API}/disbursements/disbursement-items?`;
-        url += `filter=${filter}&fromDate=${fromDateStr}&toDate=${toDateStr}&page=${page}&disbursed=true`;
+        url += `filter=${filter}&fromDate=${fromDateStr}&toDate=${toDateStr}&limit=${limit}&page=${page}&disbursed=true`;
         return this.http.get<DisbursementItemResult>(url);
     }
 
-    findPagedDisbursedDisbursementItems(filter: string, bankCode: string, fromDate: Date, toDate: Date, paymentMethod: PaymentMethod, page: number): Observable<DisbursementItemResult> {
+    findPagedDisbursedDisbursementItems(filter: string, bankCode: string, fromDate: Date, toDate: Date, paymentMethod: PaymentMethod, limit: number, page: number): Observable<DisbursementItemResult> {
 
         let url = `${this.ENDPOINT_API}/disbursements/paged-disbursement-items?`;
-        url += `filter=${filter}&page=${page}`;
+        url += `filter=${filter}&limit=${limit}&page=${page}`;
         if (paymentMethod) url += `&paymentMethod=${paymentMethod}`; else url += `&paymentMethod=`;
         if (fromDate) url += `&fromDate=${formatDate(fromDate)}`; else url += `&fromDate=`;
         if (toDate) url += `&toDate=${formatDate(toDate)}`; else url += `&toDate=`;

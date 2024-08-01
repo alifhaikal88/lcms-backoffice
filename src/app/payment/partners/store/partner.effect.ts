@@ -42,7 +42,7 @@ export class PartnerEffects {
     findPagedPartners$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedPartnersAction),
-            switchMap(action => this.paymentService.findPagedPartners(action.filter, action.page)
+            switchMap(action => this.paymentService.findPagedPartners(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedPartnersSuccessAction(result)),
                     catchError(error => of(findPagedPartnersErrorAction(error)))
@@ -105,7 +105,7 @@ export class PartnerEffects {
     findPagedPartnerStatements$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedPartnerStatementsAction),
-            switchMap(action => this.paymentService.findPagedPartnerStatements(action.partner, action.page)
+            switchMap(action => this.paymentService.findPagedPartnerStatements(action.partner,action.limit, action.page)
                 .pipe(
                     map((result) => findPagedPartnerStatementsSuccessAction(result)),
                     catchError(error => of(findPagedPartnerStatementsErrorAction(error)))

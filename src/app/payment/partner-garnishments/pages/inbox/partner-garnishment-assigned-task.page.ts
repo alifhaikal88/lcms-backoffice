@@ -11,7 +11,10 @@ import {PartnerGarnishmentTaskSummaryResult} from '@app/shared/models/partner-ga
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {PaymentModuleState} from '@app/payment/payment.state';
 import {PaymentService} from '@app/services/payment.service';
-import {countPartnerGarnishmentTaskAction, findAssignedPartnerGarnishmentsAction} from '../../store/partner-garnishment.action';
+import {
+    countPartnerGarnishmentTaskAction,
+    findAssignedPartnerGarnishmentsAction
+} from '../../store/partner-garnishment.action';
 
 @UntilDestroy()
 @Component({
@@ -38,7 +41,7 @@ export class PartnerGarnishmentAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.partnerGarnishmentAssignedTaskResult$ = this.store.pipe(select(selectPartnerGarnishmentAssignedTaskResult));
-        this.store.dispatch(findAssignedPartnerGarnishmentsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedPartnerGarnishmentsAction({filter: '', limit: 100, page: 1}));
     }
 
     createTask() {
@@ -58,7 +61,7 @@ export class PartnerGarnishmentAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedPartnerGarnishmentsAction({filter: '', page: 1}));
+        this.store.dispatch(findAssignedPartnerGarnishmentsAction({filter: '', limit: 100, page: 1}));
     }
 
     resetForm() {
@@ -68,7 +71,7 @@ export class PartnerGarnishmentAssignedTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedPartnerGarnishmentsAction({filter: '', page}));
+        this.store.dispatch(findAssignedPartnerGarnishmentsAction({filter: '', limit: 100, page:page}));
     }
 
     onGlobalFilter(event: Event) {

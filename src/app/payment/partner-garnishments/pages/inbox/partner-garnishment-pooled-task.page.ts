@@ -42,7 +42,7 @@ export class PartnerGarnishmentPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.partnerGarnishmentPooledTaskResult$ = this.store.pipe(select(selectPartnerGarnishmentPooledTaskResult));
-        this.store.dispatch(findPooledPartnerGarnishmentsAction({filter: '', page: 1}));
+        this.store.dispatch(findPooledPartnerGarnishmentsAction({filter: '', limit: 100, page: 1}));
     }
 
     viewTask(taskId: string) {
@@ -74,12 +74,12 @@ export class PartnerGarnishmentPooledTaskPage implements OnInit, OnDestroy {
         const limit = LIMIT;
         const offset = +$event.first;
         const page = (offset / limit) + 1;
-        this.store.dispatch(findPooledPartnerGarnishmentsAction({filter: '', page}));
+        this.store.dispatch(findPooledPartnerGarnishmentsAction({filter: '', limit: 100, page: page}));
     }
 
     filterPoolData(page: number = 1) {
         this.keyword = this.searchForm.controls['filter'].value;
-        this.store.dispatch(findPooledPartnerGarnishmentsAction({filter: this.keyword, page}));
+        this.store.dispatch(findPooledPartnerGarnishmentsAction({filter: this.keyword, limit: 100, page: page}));
     }
 
     onGlobalFilter(event: Event) {

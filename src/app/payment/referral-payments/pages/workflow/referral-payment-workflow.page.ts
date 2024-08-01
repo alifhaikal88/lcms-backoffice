@@ -7,7 +7,7 @@ import {PaymentModuleState} from "@app/payment/payment.state";
 import {PaymentService} from "@app/services/payment.service";
 
 @Component({
-    selector:'referral-payment-workflow-inbox',
+    selector: 'referral-payment-workflow-inbox',
     templateUrl: './referral-payment-workflow.page.html',
 })
 export class ReferralPaymentWorkflowPage {

@@ -9,11 +9,11 @@ import {ReferralPaymentTaskStarter} from "@app/shared/models/referral-payment-ta
 import {startReferralPaymentTaskAction} from "@app/payment/referral-payments/store/referral-payment.action";
 
 @Component({
-    selector:'referral-payment-inbox',
+    selector: 'referral-payment-inbox',
     templateUrl: './referral-payment-inbox.page.html',
 })
 export class ReferralPaymentInboxPage {
-    displayDrafter:boolean = false;
+    displayDrafter: boolean = false;
 
     constructor(public fb: FormBuilder,
                 public store: Store<PaymentModuleState>,
@@ -23,7 +23,7 @@ export class ReferralPaymentInboxPage {
                 public paymentService: PaymentService) {
     }
 
-    onDraft(drafter:ReferralPaymentTaskStarter) {
+    onDraft(drafter: ReferralPaymentTaskStarter) {
         this.store.dispatch(startReferralPaymentTaskAction(drafter))
     }
 }

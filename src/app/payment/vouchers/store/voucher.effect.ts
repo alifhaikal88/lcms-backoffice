@@ -35,7 +35,7 @@ export class VoucherEffects {
     findPagedVouchers$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedVouchersAction),
-            switchMap(action => this.paymentService.findPagedVouchers(action.filter, action.page)
+            switchMap(action => this.paymentService.findPagedVouchers(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedVouchersSuccessAction(result)),
                     catchError(error => of(lookupContributorsErrorAction(error)))

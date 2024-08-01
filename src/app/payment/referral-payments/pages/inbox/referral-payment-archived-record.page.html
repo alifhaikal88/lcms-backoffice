@@ -51,17 +51,17 @@
             <ng-template let-rowData pTemplate="body">
                 <tr>
                     <td class="text-left">
-                        {{rowData?.month | number:'2.0-0'}}/{{rowData?.year}}
+                        {{ rowData?.month | number:'2.0-0' }}/{{ rowData?.year }}
                     </td>
                     <td class="text-left">
-                        {{rowData?.paymentType | paymentTypePipe}}
+                        {{ rowData?.paymentType | paymentTypePipe }}
                     </td>
                     <td class="text-left">
-                        {{rowData?.description}}
+                        {{ rowData?.description }}
                     </td>
                     <td class="text-center">
                 <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">
-                    {{rowData?.flowState | flowStatePipe}}
+                    {{ rowData?.flowState | flowStatePipe }}
                 </span>
                     </td>
 
@@ -75,7 +75,7 @@
             <ng-template pTemplate="summary">
                 <div class="flex align-content-center justify-content-center">
                     In total there are
-                    {{ (referralPaymentRecordResult$|async)?.totalSize || 0}} assigned tasks
+                    {{ (referralPaymentRecordResult$|async)?.totalSize || 0 }} assigned tasks
                 </div>
             </ng-template>
         </p-table>

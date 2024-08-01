@@ -44,11 +44,12 @@ export class ReferralPaymentArchivedRecordPage implements OnInit, OnDestroy {
         this.referralPaymentRecordResult$ = this.store.pipe(select(selectReferralPaymentRecordResult));
         this.referralPaymentRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
     }
+
     ngAfterViewInit() {
         this.focusOnInput();
     }
 
-    viewRecord(evt:any) {
+    viewRecord(evt: any) {
         this.router.navigate(['/payment/referral-payments/records', evt.data.referenceNo]);
     }
 
@@ -58,6 +59,7 @@ export class ReferralPaymentArchivedRecordPage implements OnInit, OnDestroy {
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit: 100,
             page: 1,
         }));
     }
@@ -93,6 +95,7 @@ export class ReferralPaymentArchivedRecordPage implements OnInit, OnDestroy {
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
+            limit: limit,
             page: page,
         }));
         // }

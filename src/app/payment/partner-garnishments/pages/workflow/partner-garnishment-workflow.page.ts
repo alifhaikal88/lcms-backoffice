@@ -7,7 +7,7 @@ import {PaymentModuleState} from "@app/payment/payment.state";
 import {PaymentService} from "@app/services/payment.service";
 
 @Component({
-    selector:'partner-garnishment-workflow-inbox',
+    selector: 'partner-garnishment-workflow-inbox',
     templateUrl: './partner-garnishment-workflow.page.html',
 })
 export class PartnerGarnishmentWorkflowPage {

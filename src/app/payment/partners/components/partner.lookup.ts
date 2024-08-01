@@ -33,7 +33,7 @@ export const CONTROL_VALUE_ACCESSOR: any = {
 
 export class PartnerLookup implements ControlValueAccessor, OnInit, OnChanges, OnDestroy {
     @Input() visible: boolean = false;
-    @Input() readonly:boolean = false;
+    @Input() readonly: boolean = false;
     @Output() onSelect: EventEmitter<Partner> = new EventEmitter<Partner>();
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @ViewChild('fld', {static: true}) inputField!: ElementRef;
@@ -55,7 +55,7 @@ export class PartnerLookup implements ControlValueAccessor, OnInit, OnChanges, O
         this.store.dispatch(lookupPartnersAction({
             filter: this.filterCtl.value,
         }));
-        this.store.dispatch(lookupPartnersAction({ filter: '' }));
+        this.store.dispatch(lookupPartnersAction({filter: ''}));
         this.filterCtl.reset('');
     }
 
@@ -76,6 +76,7 @@ export class PartnerLookup implements ControlValueAccessor, OnInit, OnChanges, O
     registerOnChange(fn: any): void {
         this.onChange = fn;
     }
+
     registerOnTouched(fn: any): void {
     }
 
@@ -85,7 +86,7 @@ export class PartnerLookup implements ControlValueAccessor, OnInit, OnChanges, O
     doSelect(partner: Partner) {
         this.onSelect.emit(partner);
         this.writeValue(partner);
-        if(this.onChange) {
+        if (this.onChange) {
             this.onChange(partner);
         }
         this.hideDialog();
@@ -93,7 +94,7 @@ export class PartnerLookup implements ControlValueAccessor, OnInit, OnChanges, O
 
     showDialog = () => {
         this.visible = true;
-        this.store.dispatch(lookupPartnersAction({ filter: this.filterCtl.value || '' }));
+        this.store.dispatch(lookupPartnersAction({filter: this.filterCtl.value || ''}));
         setTimeout(() => this.focusOnInput(), 500);
     }
 

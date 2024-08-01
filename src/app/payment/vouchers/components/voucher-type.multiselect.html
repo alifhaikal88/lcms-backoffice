@@ -1,13 +1,13 @@
 <span class="md-inputfield">
     <p-multiSelect (ngModelChange)="writeValue($event)"
-                [ngModel]="option"
-                [options]="options"
-                id="voucherType">
+                   [ngModel]="option"
+                   [options]="options"
+                   id="voucherType">
         <ng-template let-item pTemplate="item">
-            <span>{{item.value | voucherTypePipe}}</span>
+            <span>{{ item.value | voucherTypePipe }}</span>
         </ng-template>
         <ng-template let-item pTemplate="selectedItem">
-            <span>{{item.value | voucherTypePipe}}</span>
+            <span>{{ item.value | voucherTypePipe }}</span>
         </ng-template>
     </p-multiSelect>
     <label [hidden]="hideFloatLabel" for="voucherType">Jenis Baucer</label>

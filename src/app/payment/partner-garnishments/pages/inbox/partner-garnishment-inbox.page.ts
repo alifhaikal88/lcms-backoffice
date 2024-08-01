@@ -9,11 +9,11 @@ import {PartnerGarnishmentTaskStarter} from "@app/shared/models/partner-garnishm
 import {startPartnerGarnishmentTaskAction} from "@app/payment/partner-garnishments/store/partner-garnishment.action";
 
 @Component({
-    selector:'partner-garnishment-inbox',
+    selector: 'partner-garnishment-inbox',
     templateUrl: './partner-garnishment-inbox.page.html',
 })
 export class PartnerGarnishmentInboxPage {
-    displayDrafter:boolean = false;
+    displayDrafter: boolean = false;
 
     constructor(public fb: FormBuilder,
                 public store: Store<PaymentModuleState>,
@@ -23,7 +23,7 @@ export class PartnerGarnishmentInboxPage {
                 public paymentService: PaymentService) {
     }
 
-    onDraft(drafter:PartnerGarnishmentTaskStarter) {
+    onDraft(drafter: PartnerGarnishmentTaskStarter) {
         this.store.dispatch(startPartnerGarnishmentTaskAction(drafter))
     }
 }
