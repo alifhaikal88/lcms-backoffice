@@ -25,12 +25,12 @@ export class SupersetService {
      * }
      * * @param requestBody
      */
-    login(requestBody:any): Observable<ApplicationSuccess> {
+    login(requestBody: any): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/api/v1/security/login`;
         return this.http.post<ApplicationSuccess>(url, requestBody);
     }
 
-    fetchGuestToken(requestBody:any): Observable<ApplicationSuccess> {
+    fetchGuestToken(requestBody: any): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/security/guest_token`;
         return this.http.post<ApplicationSuccess>(url, requestBody);
     }

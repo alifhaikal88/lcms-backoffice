@@ -33,7 +33,7 @@ import {
 import {ContributorRevisionTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
 import {ContributionRevisionTaskStarter} from "@app/shared/models/contribution-revision-task-starter.model";
 import {Contribution} from "@app/shared/models/contribution.model";
-import {ContributorAudit, ContributorAuditResult} from "@app/shared/models/contributor-audit.model";
+import {ContributorAuditResult} from "@app/shared/models/contributor-audit.model";
 import {ContributorAccountEntry} from "@app/shared/models/contributor-account-entry.model";
 import {
     ContributorAccountMonthlyClosingBalance

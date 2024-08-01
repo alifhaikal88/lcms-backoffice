@@ -92,12 +92,15 @@ export class AuthenticationService {
     private setSessionTimeOut(period) {
         localStorage.setItem(SESSION_EXPIRED, period);
     }
+
     private getSessionTimeOut() {
         return localStorage.getItem(SESSION_EXPIRED);
     }
+
     private removeSessionTimeOut() {
         localStorage.removeItem(SESSION_EXPIRED);
     }
+
     private getTimeout() {
         var item = localStorage.getItem(AUTH_USER);
         var user = JSON.parse(item);
@@ -105,14 +108,15 @@ export class AuthenticationService {
     }
 
     public refreshSessionTimeOut() {
-        if (this.getTimeout() ) {
+        if (this.getTimeout()) {
             var dt = new Date();
-            dt.setMinutes(dt.getMinutes() +  (parseInt(this.getTimeout())));
+            dt.setMinutes(dt.getMinutes() + (parseInt(this.getTimeout())));
             this.setSessionTimeOut(dt.getTime())
         }
     }
+
     public startSessionChecker() {
-        if (this.getTimeout() ) {
+        if (this.getTimeout()) {
             if (!this.timeoutTimer$) {
                 this.timeoutTimer$ = timer(5000, 5000)
                     .subscribe(() => {
@@ -121,6 +125,7 @@ export class AuthenticationService {
             }
         }
     }
+
     public stopSessionChecker() {
         if (this.timeoutTimer$) {
             this.timeoutTimer$.unsubscribe();

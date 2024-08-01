@@ -43,8 +43,11 @@ import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
 import {PaymentBudget} from "@app/shared/models/payment-budget.model";
 import {PartnerStatementResult} from "@app/shared/models/partner-statement.model";
 import {
-    PartnerGarnishment, PartnerGarnishmentRecordSummary,
-    PartnerGarnishmentRecordSummaryResult, PartnerGarnishmentResult, PartnerGarnishmentTaskSummary,
+    PartnerGarnishment,
+    PartnerGarnishmentRecordSummary,
+    PartnerGarnishmentRecordSummaryResult,
+    PartnerGarnishmentResult,
+    PartnerGarnishmentTaskSummary,
     PartnerGarnishmentTaskSummaryResult
 } from "@app/shared/models/partner-garnishment.model";
 import {PartnerGarnishmentTaskStarter} from "@app/shared/models/partner-garnishment-task-starter.model";

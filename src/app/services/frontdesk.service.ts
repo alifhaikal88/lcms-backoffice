@@ -34,7 +34,7 @@ export class FrontdeskService {
     // CONTRIBUTOR
     // ============================================================================================
 
-    findPagedContributors(filter: string, limit:number, page: number): Observable<ContributorResult> {
+    findPagedContributors(filter: string, limit: number, page: number): Observable<ContributorResult> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributors?filter=${filter}&limit=${limit}&page=${page}`);
         return this.http.get<ContributorResult>(url);
     }
@@ -132,12 +132,12 @@ export class FrontdeskService {
         return this.http.get<ProgramWithdrawal>(url);
     }
 
-    findAssignedProgramWithdrawals(filter: string, limit:number, page: number): Observable<ProgramWithdrawalTaskSummaryResult> {
+    findAssignedProgramWithdrawals(filter: string, limit: number, page: number): Observable<ProgramWithdrawalTaskSummaryResult> {
         const url = `${this.ENDPOINT_API}/program-withdrawals/assigned-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ProgramWithdrawalTaskSummaryResult>(url);
     }
 
-    findPooledProgramWithdrawals(filter: string, limit:number, page: number): Observable<ProgramWithdrawalTaskSummaryResult> {
+    findPooledProgramWithdrawals(filter: string, limit: number, page: number): Observable<ProgramWithdrawalTaskSummaryResult> {
         const url = `${this.ENDPOINT_API}/program-withdrawals/pooled-tasks?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<ProgramWithdrawalTaskSummaryResult>(url);
     }

@@ -10,6 +10,7 @@ export class RecoveryService {
 
     private RECOVERY_API: string = environment.endpoint + '/api/recovery';
     private http: HttpClient;
+
     constructor(public handler: HttpBackend) {
         this.http = new HttpClient(handler);
     }

@@ -55,7 +55,9 @@ export class UtilService {
     }
 
     formatDate(date, pattern: string = 'yyyy-MM-dd') {
-        if (date === undefined) { return null; }
+        if (date === undefined) {
+            return null;
+        }
         return angularFormatDate(date, pattern, 'en-US');
     }
 
