@@ -23,8 +23,6 @@
                 dataKey="id"
                 [value]="(contributorServices$|async)?.data || []"
                 [totalRecords]="(contributorServices$|async)?.totalSize || 0"
-                [paginator]="true"
-                [rows]="10"
                 [lazy]="true"
                 (onLazyLoad)="loadContributorServices($event)"
                 [globalFilterFields]="['code', 'description']"
@@ -93,6 +91,11 @@
                     </div>
                 </ng-template>
             </p-table>
+            <p-paginator
+                (onPageChange)="loadContributorServices($event)"
+                [rows]="LIMIT"
+                [totalRecords]="(contributorServices$|async)?.totalSize || 0"
+                [rowsPerPageOptions]="[10, 20, 30]"/>
         </div>
     </div>
 </div>

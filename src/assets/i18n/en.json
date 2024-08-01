@@ -1,4 +1,7 @@
 {
+    "general": {
+        "NA": "N/A"
+    },
     "dashboard": {
     },
     "registry": {
@@ -94,6 +97,11 @@
                     "saved": "Contributor details saved successfully.",
                     "error": "Error saving contributor details."
                 }
+            },
+            "accountBalances": {
+                "carumanAhli1": "Members Contribution 1 (60%)",
+                "carumanAhli2": "Members Contribution 2 (40%)",
+                "carumanKerajaan": "Government Contribution"
             }
         }
     },
