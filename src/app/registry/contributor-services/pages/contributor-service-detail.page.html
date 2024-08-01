@@ -170,7 +170,7 @@
                 [value]="[
                 { key: 'Discharge', value: contributorService?.dischargeCode?.code || ('general.NA' | translate) },
                 { key: 'EOS', value: contributorService?.eosCode?.code || ('general.NA' | translate) },
-
+                { key: 'Pension', value: contributorService?.eosCode?.pensioned || ('general.NA' | translate) },
                 { key: 'Reckonable Service', value: contributorService?.verifiedDays || ('general.NA' | translate)},
                 { key: 'Unreckonable Service', value: contributorService?.unverifiedDays || ('general.NA' | translate)}
                 ]">

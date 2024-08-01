@@ -30,7 +30,7 @@ import {ContributorServiceBatfReviser} from "@app/shared/models/contributor-serv
 export class ContributorServiceDetailPage implements OnInit, OnDestroy {
     contributorService$: Observable<ContributorService>;
     contributorService!: ContributorService;
-    contributorAccounts$: Observable<ContributorAccount[]>;
+    contributorAccounts$: Observable<ContributorAccount[]>; // todo: hi
     selectedYear: number = 2024; // todo: default using date-fns
     editorForm: FormGroup;
     displayAuditDialog = false;
