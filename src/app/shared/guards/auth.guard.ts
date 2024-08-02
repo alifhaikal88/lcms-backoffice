@@ -13,6 +13,7 @@ import {
 import {AuthenticationService} from '@app/services/authentication.service';
 import {logoutAction} from '@app/core/authentication/store/authentication.action';
 import {Store} from '@ngrx/store';
+import {InactivityService} from "@app/services/inactivity.service";
 
 @Injectable({
     providedIn: 'root'
@@ -21,6 +22,7 @@ export class AuthGuard implements CanActivate, CanActivateChild, CanLoad {
     constructor(
         private router: Router,
         private store: Store<any>,
+        private inactivityService: InactivityService,
         private authenticationService: AuthenticationService
     ) {
     }
@@ -46,8 +48,7 @@ export class AuthGuard implements CanActivate, CanActivateChild, CanLoad {
     async validate(routeData: Data | undefined): Promise<boolean> {
         if (this.authenticationService.isLoggedIn) {
             if (this.authenticationService.getRoles()) {
-                this.authenticationService.startSessionChecker();
-                // if (this.authenticationService.getRoles().includes('ROLE_STAFF')) {
+                this.inactivityService.setInactivityDuration(this.authenticationService.getAuthUser().profile.timeout)
                 return true;
                 // } else {
                 //     this.authenticationService.flushStorage();

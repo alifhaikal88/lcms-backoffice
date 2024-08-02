@@ -15,13 +15,6 @@ export class JwtHttpInterceptor implements HttpInterceptor {
             || request.body.toString() === '[object FormData]'
             || request.headers.has('Content-Type');
 
-
-        var index = request.url.indexOf("authenticated");
-        if (index == -1) {
-            this.authenticationService.startSessionChecker();
-            this.authenticationService.validateAndExtendSession();
-        }
-
         if (ignore) {
             return next.handle(request);
         }
