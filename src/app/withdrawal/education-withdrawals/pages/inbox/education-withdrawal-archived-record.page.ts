@@ -27,6 +27,8 @@ export class EducationWithdrawalArchivedRecordPage implements OnInit, OnDestroy 
     totalRecords = 0;
     searchFilter: string = '';
     dateRange: Date[] = [];
+    protected readonly LIMIT = LIMIT;
+    limit: number = this.LIMIT;
 
 
     constructor(public confirmationService: ConfirmationService,
@@ -60,7 +62,7 @@ export class EducationWithdrawalArchivedRecordPage implements OnInit, OnDestroy 
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
             flowState: this.searchForm.controls['flowState'].value,
-            limit: 100,
+            limit: this.limit,
             page: 1,
         }));
     }
@@ -81,15 +83,15 @@ export class EducationWithdrawalArchivedRecordPage implements OnInit, OnDestroy 
     }
 
     loadArchivedRecords($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
-        const page = (offset / limit) + 1;
+        this.limit = +$event.rows || 10;
+        const offset = +$event.first || 0;
+        const page = (offset / this.limit) + 1;
         this.store.dispatch(findArchivedEducationWithdrawalsAction({
             filter: this.searchForm.controls['filter'].value,
             flowState: this.searchForm.controls['flowState'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
-            limit: limit,
+            limit: this.limit,
             page: page,
         }));
     }
