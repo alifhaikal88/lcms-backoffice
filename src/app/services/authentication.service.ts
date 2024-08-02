@@ -15,7 +15,7 @@ import {environment} from "@app/environments/environment";
 import {AuthResult} from "@app/shared/models/auth-result.model";
 import {Injectable} from "@angular/core";
 import {Store} from "@ngrx/store";
-import {logoutAction, notifyTimeoutAction} from "@app/core/authentication/store/authentication.action";
+import {AuthenticatedUser} from "@app/shared/models/authenticated-user.model";
 
 @Injectable()
 export class AuthenticationService {
@@ -27,7 +27,7 @@ export class AuthenticationService {
     public parsedToken: any;
     private readonly httpOptions: any;
     private httpClient: HttpClient;
-    private timeoutTimer$: any;
+    // private timeoutTimer$: any;
 
     constructor(private http: HttpClient,
                 private handler: HttpBackend,
@@ -76,7 +76,7 @@ export class AuthenticationService {
         localStorage.removeItem(TOKEN_NAME);
         localStorage.removeItem(AUTH_STAFF);
         localStorage.removeItem(AUTH_USER);
-        this.removeSessionTimeOut();
+        // this.removeSessionTimeOut();
     }
 
     public getRoles(): string[] {
@@ -89,68 +89,8 @@ export class AuthenticationService {
         return localStorage.getItem(TOKEN_NAME);
     }
 
-    private setSessionTimeOut(period) {
-        localStorage.setItem(SESSION_EXPIRED, period);
-    }
-
-    private getSessionTimeOut() {
-        return localStorage.getItem(SESSION_EXPIRED);
-    }
-
-    private removeSessionTimeOut() {
-        localStorage.removeItem(SESSION_EXPIRED);
-    }
-
-    private getTimeout() {
-        var item = localStorage.getItem(AUTH_USER);
-        var user = JSON.parse(item);
-        return user.profile.timeout;
-    }
-
-    public refreshSessionTimeOut() {
-        if (this.getTimeout()) {
-            var dt = new Date();
-            dt.setMinutes(dt.getMinutes() + (parseInt(this.getTimeout())));
-            this.setSessionTimeOut(dt.getTime())
-        }
-    }
-
-    public startSessionChecker() {
-        if (this.getTimeout()) {
-            if (!this.timeoutTimer$) {
-                this.timeoutTimer$ = timer(5000, 5000)
-                    .subscribe(() => {
-                        this.validateSession();
-                    })
-            }
-        }
-    }
-
-    public stopSessionChecker() {
-        if (this.timeoutTimer$) {
-            this.timeoutTimer$.unsubscribe();
-            this.timeoutTimer$ = undefined;
-        }
-    }
-
-    private validateSession() {
-        var sessionTimeOut = this.getSessionTimeOut();
-        var dt = new Date(parseInt(sessionTimeOut));
-        var diff = dt.getTime() - new Date().getTime();
-
-        if (diff < (30 * 1000)) {
-            this.store.dispatch(notifyTimeoutAction());
-            return false;
-        } else if (new Date() > dt) {
-            this.store.dispatch(logoutAction());
-            return false;
-        }
-        return true;
-    }
-
-    public validateAndExtendSession() {
-        if (this.validateSession()) {
-            this.refreshSessionTimeOut()
-        }
+    public getAuthUser(): AuthenticatedUser {
+        var token = localStorage.getItem(AUTH_USER);
+        return JSON.parse(token);
     }
 }

@@ -26,6 +26,7 @@ import {TranslateHttpLoader} from "@ngx-translate/http-loader";
 import {TranslateLoader, TranslateModule} from "@ngx-translate/core";
 import {StorageModule} from "@app/storage/storage.module";
 import {ReportModule} from "@app/report/report.module";
+import {InactivityService} from "@app/services/inactivity.service";
 
 // AoT requires an exported function for factories
 export function HttpLoaderFactory(http: HttpClient) {
@@ -70,6 +71,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ],
     providers: [
         LoaderService,
+        InactivityService,
         {provide: LocationStrategy, useClass: HashLocationStrategy},
         {provide: HTTP_INTERCEPTORS, useClass: JwtHttpInterceptor, multi: true},
         {provide: HTTP_INTERCEPTORS, useClass: LoaderInterceptor, multi: true},
