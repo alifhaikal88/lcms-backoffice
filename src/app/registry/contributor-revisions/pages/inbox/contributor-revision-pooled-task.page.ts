@@ -25,6 +25,8 @@ export class ContributorRevisionPooledTaskPage implements OnInit, OnDestroy {
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
+    protected readonly LIMIT = LIMIT;
+    limit: number = this.LIMIT;
 
     constructor(public fb: FormBuilder,
                 public store: Store<RegistryModuleState>,
@@ -40,7 +42,7 @@ export class ContributorRevisionPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.contributorRevisionPooledTaskResult$ = this.store.pipe(select(selectContributorRevisionPooledTaskResult));
-        this.store.dispatch(findPooledContributorRevisionsAction({filter: '', limit: 100, page: 1}));
+        this.store.dispatch(findPooledContributorRevisionsAction({filter: '', limit: this.limit, page: 1}));
     }
 
     createTask() {
@@ -75,13 +77,13 @@ export class ContributorRevisionPooledTaskPage implements OnInit, OnDestroy {
     }
 
     loadPooledTasks($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
-        const page = (offset / limit) + 1;
-        this.store.dispatch(findPooledContributorRevisionsAction({filter: '', limit, page}));
+        this.limit = +$event.rows || 10;
+        const offset = +$event.first || 0;
+        const page = (offset / this.limit) + 1;
+        this.store.dispatch(findPooledContributorRevisionsAction({filter: '', limit: this.limit, page}));
     }
 
-    filterPoolData(page: number = 1, limit: number = 100) {
+    filterPoolData(page: number = 1, limit: number = this.limit) {
         this.keyword = this.searchForm.controls['filter'].value;
         this.store.dispatch(findPooledContributorRevisionsAction({filter: this.keyword, limit, page}));
     }

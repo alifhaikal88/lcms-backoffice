@@ -26,6 +26,8 @@ export class ContributorRevisionAssignedTaskPage implements OnInit, OnDestroy {
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
+    protected readonly LIMIT = LIMIT;
+    limit: number = this.LIMIT;
 
     constructor(public fb: FormBuilder,
                 public store: Store<RegistryModuleState>,
@@ -41,7 +43,7 @@ export class ContributorRevisionAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.contributorRevisionAssignedTaskResult$ = this.store.pipe(select(selectContributorRevisionAssignedTaskResult));
-        this.store.dispatch(findAssignedContributorRevisionsAction({filter: '', limit:100, page: 1}));
+        this.store.dispatch(findAssignedContributorRevisionsAction({filter: '', limit: this.limit, page: 1}));
     }
 
     createTask() {
@@ -61,17 +63,17 @@ export class ContributorRevisionAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedContributorRevisionsAction({filter: '', limit:100, page: 1}));
+        this.store.dispatch(findAssignedContributorRevisionsAction({filter: '', limit: this.limit, page: 1}));
     }
 
     resetForm() {
     }
 
     loadAssignedTasks($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
-        const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedContributorRevisionsAction({filter: '', page}));
+        this.limit = +$event.rows || 10;
+        const offset = +$event.first || 0;
+        const page = (offset / this.limit) + 1;
+        this.store.dispatch(findAssignedContributorRevisionsAction({filter: '', limit: this.limit, page}));
     }
 
     onGlobalFilter(event: Event) {
