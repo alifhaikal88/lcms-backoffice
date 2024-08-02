@@ -18,8 +18,6 @@
     (onLazyLoad)="loadAssignedTasks($event)"
     [lazyLoadOnInit]="false"
     [lazy]="true"
-    [paginator]="true"
-    [rows]="30"
     [totalRecords]="(contributionRevisionAssignedTaskResult$ | async)?.totalSize || 0"
     [value]="(contributionRevisionAssignedTaskResult$ | async)?.data || []">
     <ng-template let-columns pTemplate="header">
@@ -73,5 +71,10 @@
         </div>
     </ng-template>
 </p-table>
+<p-paginator
+    (onPageChange)="loadAssignedTasks($event)"
+    [rows]="LIMIT"
+    [totalRecords]="(contributionRevisionAssignedTaskResult$|async)?.totalSize || 0"
+    [rowsPerPageOptions]="[10, 20, 30]"/>
 
 
