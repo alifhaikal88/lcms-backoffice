@@ -27,6 +27,8 @@ export class EosWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
+    protected readonly LIMIT = LIMIT;
+    limit: number = this.LIMIT;
 
     constructor(public fb: FormBuilder,
                 public store: Store<WithdrawalModuleState>,
@@ -42,7 +44,7 @@ export class EosWithdrawalPooledTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.eosWithdrawalPooledTaskResult$ = this.store.pipe(select(selectEosWithdrawalPooledTaskResult));
-        this.store.dispatch(findPooledEosWithdrawalsAction({filter: '', limit: 100, page: 1}));
+        this.store.dispatch(findPooledEosWithdrawalsAction({filter: '', limit: this.limit, page: 1}));
     }
 
     claimTask(taskId: string) {
@@ -57,15 +59,15 @@ export class EosWithdrawalPooledTaskPage implements OnInit, OnDestroy {
     }
 
     loadPooledTasks($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
-        const page = (offset / limit) + 1;
-        this.store.dispatch(findPooledEosWithdrawalsAction({filter: '', limit:limit, page:page}));
+        this.limit = +$event.rows || 10;
+        const offset = +$event.first || 0;
+        const page = (offset / this.limit) + 1;
+        this.store.dispatch(findPooledEosWithdrawalsAction({filter: '', limit: this.limit, page:page}));
     }
 
     filterPoolData(page: number = 1) {
         this.keyword = this.searchForm.controls['filter'].value;
-        this.store.dispatch(findPooledEosWithdrawalsAction({filter: this.keyword, limit:100, page:page}));
+        this.store.dispatch(findPooledEosWithdrawalsAction({filter: this.keyword, limit: this.limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {

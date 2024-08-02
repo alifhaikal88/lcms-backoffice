@@ -36,8 +36,6 @@
                  (onLazyLoad)="loadArchivedRecords($event)"
                  [lazyLoadOnInit]="false"
                  [lazy]="true"
-                 [paginator]="true"
-                 [rows]="30"
                  [totalRecords]="(eosWithdrawalRecordResult$ | async)?.totalSize || 0"
                  [value]="(eosWithdrawalRecordResult$ | async)?.data || []">
             <ng-template let-columns pTemplate="header">
@@ -82,6 +80,11 @@
                 </div>
             </ng-template>
         </p-table>
+        <p-paginator
+            (onPageChange)="loadArchivedRecords($event)"
+            [rows]="LIMIT"
+            [totalRecords]="(eosWithdrawalRecordResult$|async)?.totalSize || 0"
+            [rowsPerPageOptions]="[10, 20, 30]"/>
     </div>
 </div>
 
