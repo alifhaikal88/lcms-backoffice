@@ -27,6 +27,8 @@ export class DeathWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
+    protected readonly LIMIT = LIMIT;
+    limit: number = this.LIMIT;
 
     constructor(public fb: FormBuilder,
                 public store: Store<WithdrawalModuleState>,
@@ -42,7 +44,7 @@ export class DeathWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.deathWithdrawalAssignedTaskResult$ = this.store.pipe(select(selectDeathWithdrawalAssignedTaskResult));
-        this.store.dispatch(findAssignedDeathWithdrawalsAction({filter: '', limit: 100, page: 1}));
+        this.store.dispatch(findAssignedDeathWithdrawalsAction({filter: '', limit: this.limit, page: 1}));
     }
 
     viewTask(taskId: string) {
@@ -54,17 +56,17 @@ export class DeathWithdrawalAssignedTaskPage implements OnInit, OnDestroy {
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedDeathWithdrawalsAction({filter: '', limit: 100, page: 1}));
+        this.store.dispatch(findAssignedDeathWithdrawalsAction({filter: '', limit: this.limit, page: 1}));
     }
 
     resetForm() {
     }
 
     loadAssignedTasks($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
-        const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedDeathWithdrawalsAction({filter: '', limit:limit, page:page}));
+        this.limit = +$event.rows || 10;
+        const offset = +$event.first || 0;
+        const page = (offset / this.limit) + 1;
+        this.store.dispatch(findAssignedDeathWithdrawalsAction({filter: '', limit: this.limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {
