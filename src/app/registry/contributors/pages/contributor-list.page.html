@@ -1,10 +1,9 @@
 <div class="grid">
     <div class="col-12">
-        <p-toolbar styleClass="mb-3">
+        <p-toolbar styleClass="mb-3 relative p-3 border-round-3xl border-none">
                 <ng-template pTemplate="left">
-                    <h3 class="mb-1 task-title-header"></h3>
-                    <h5 class="m-0">ATM Member's List</h5>
-<!--                    <h5 class="m-0">{{ 'registry.contributor.list.title' | translate }}</h5>-->
+                    <div class="inter-bold uppercase text-white">ATM Member's List</div>
+<!--                    <div class="inter-bold uppercase text-white">{{ 'registry.contributor.list.title' | translate }}</div>-->
                 </ng-template>
                 <ng-template pTemplate="right">
                     <form [formGroup]="searchForm">
@@ -23,7 +22,7 @@
                     </form>
                 </ng-template>
             </p-toolbar>
-        <div class="p-card p-4">
+        <div class="p-card p-3 border-none border-round-3xl shadow-none">
             <p-table
                 dataKey="id"
                 [value]="(contributors$|async)?.data || []"

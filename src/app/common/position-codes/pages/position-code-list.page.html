@@ -1,8 +1,8 @@
 <div class="grid">
     <div class="col-12">
-        <p-toolbar styleClass="mb-3">
+        <p-toolbar styleClass="mb-3 relative p-3 border-round-3xl border-none">
             <ng-template pTemplate="left">
-                <h5 class="m-0">Position Codes</h5>
+                <div class="inter-bold uppercase text-white">Position Codes</div>
             </ng-template>
             <ng-template pTemplate="right">
                 <form [formGroup]="searchForm">
@@ -28,7 +28,7 @@
         </p-toolbar>
 
         <div class="lcms-list">
-            <div class="p-card p-3">
+            <div class="p-card p-3 border-none border-round-3xl shadow-none">
                 <p-table
                     dataKey="id"
                     [value]="(positionCodes$|async)?.data || []"

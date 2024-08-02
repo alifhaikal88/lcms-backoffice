@@ -1,12 +1,12 @@
 <div class="grid mt-3">
     <div class="col-12 mt-7">
-        <h3>Withdrawal Widget</h3>
+        <div class="m-0 mb-2 inter-bold uppercase text-gray-800 text-3xl">Withdrawal Widget</div>
     </div>
     <div class="col-12 md:col-6 xl:col-3" *ngFor="let metric of taskSummaryMetrics">
         <lcms-task-summary-metric-card [metric]="metric"></lcms-task-summary-metric-card>
     </div>
     <div class="col-12 mt-7">
-        <h3>Recent Task Widget</h3>
+        <div class="m-0 mb-2 inter-bold uppercase text-gray-800 text-3xl">Recent Task Widget</div>
     </div>
     <div class="col-12 xl:col-6">
         <lcms-recent-withdrawal-task-card
@@ -19,13 +19,13 @@
         </lcms-recent-withdrawal-task-card>
     </div>
     <div class="col-12 mt-7">
-        <h3>Payment Widget</h3>
+        <div class="m-0 mb-2 inter-bold uppercase text-gray-800 text-3xl">Payment Widget</div>
     </div>
     <div class="col-12 xl:col-12">
         <lcms-recent-payment-budget-card/>
     </div>
     <div class="col-12 mt-7">
-        <h3>Graph Widget</h3>
+        <div class="m-0 mb-2 inter-bold uppercase text-gray-800 text-3xl">Graph Widget</div>
     </div>
     <div class="col-12 xl:col-12">
         <lcms-contribution-vs-barchart-card/>

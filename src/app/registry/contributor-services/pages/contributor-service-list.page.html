@@ -1,8 +1,8 @@
 <div class="grid">
     <div class="col-12">
-        <p-toolbar styleClass="mb-3">
+        <p-toolbar styleClass="mb-3 relative p-3 border-round-3xl border-none">
             <ng-template pTemplate="left">
-                <h5 class="m-0">Contributor Service List</h5>
+                <div class="inter-bold uppercase text-white">Contributor Service List</div>
             </ng-template>
             <ng-template pTemplate="right">
                 <form [formGroup]="searchForm">
@@ -18,7 +18,7 @@
                 </form>
             </ng-template>
         </p-toolbar>
-        <div class="p-card p-3">
+        <div class="p-card p-3 border-none border-round-3xl shadow-none">
             <p-table
                 dataKey="id"
                 [value]="(contributorServices$|async)?.data || []"
@@ -31,7 +31,8 @@
                 [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="col-1-5 text-left text-black-alpha-90">Military No</th>
+                        <th
+                            class="col-1-5 text-left text-black-alpha-90">Military No</th>
                         <th class="col-1-5 text-left text-black-alpha-90">Rank</th>
                         <th class="text-left text-black-alpha-90">Name</th>
                         <th class="col-1-5 text-left text-black-alpha-90">Nric No</th>
@@ -52,7 +53,7 @@
                             {{ rowData?.contributor?.name }}
                         </td>
                         <td class="text-left">
-                        <lcms-clipboard-copy [textToCopy]="rowData?.contributor?.nricNo"></lcms-clipboard-copy>
+                            <lcms-clipboard-copy [textToCopy]="rowData?.contributor?.nricNo"></lcms-clipboard-copy>
                         </td>
                         <td class="text-center">
                             <span
@@ -62,7 +63,7 @@
                         </td>
                         <td class="text-center">
                             <span [class]="'contributor-service-badge status-' + rowData?.serviceStatus.toLowerCase()">
-                                {{ rowData?.serviceStatus | contributorServiceStatusPipe}}
+                                {{ rowData?.serviceStatus | contributorServiceStatusPipe }}
                             </span>
                         </td>
                         <td class="text-center">

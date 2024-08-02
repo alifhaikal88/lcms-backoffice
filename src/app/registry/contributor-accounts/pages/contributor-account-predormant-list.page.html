@@ -1,8 +1,8 @@
 <div class="grid">
     <div class="col-12">
-        <p-toolbar styleClass="mb-3">
+        <p-toolbar styleClass="mb-3 relative p-3 border-round-3xl border-none">
             <ng-template pTemplate="left">
-                <h5 class="m-0">Pre-Dormant Accounts List</h5>
+                <div class="inter-bold uppercase text-white">Pre-Dormant Accounts List</div>
             </ng-template>
             <ng-template pTemplate="right">
                 <form [formGroup]="searchForm">
@@ -16,7 +16,7 @@
             </ng-template>
         </p-toolbar>
 
-        <div class="p-card p-3">
+        <div class="p-card p-3 border-none border-round-3xl shadow-none">
             <p-table
                 dataKey="id"
                 [value]="(contributorAccounts$|async)?.data || []"

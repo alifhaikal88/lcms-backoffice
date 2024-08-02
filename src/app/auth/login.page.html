@@ -1,19 +1,21 @@
 <div class="lcms-gradient-background flex justify-content-center align-items-center h-screen">
-    <div class="p-card lcms-login-card flex flex-column lg:flex-row justify-content-between align-items-center w-full max-w-6xl">
-        <div class="flex flex-column justify-content-between h-full p-8 w-full lg:w-1/2" [formGroup]="loginForm">
-            <div class="py-6 flex flex-row gap-3 align-content-center">
-                <img [src]="'assets/layout/images/ltat_logo_small.png'" height="70px" width="auto" alt="LCMS"
-                     class="mb-3"/>
-                <div class="lcms-login-title">LTAT Contribution Management System</div>
+    <div
+        class="p-8 p-card bg-white border-round-3xl overflow-hidden xl\:w-12 flex justify-content-between">
+        <div class="flex flex-column justify-content-between w-30rem"
+             [formGroup]="loginForm">
+            <div class="flex flex-row gap-3 align-items-center">
+                <img [src]="'assets/layout/images/ltat_logo_small.png'" height="50px" width="auto" alt="LCMS"/>
+                <div>
+                    <div class="m-0 line-height-1 inter-bold uppercase text-gray-800 text-3xl">LTAT Contribution <br>
+                        Management System</div>
+                </div>
             </div>
             <div class="flex flex-column gap-4">
-
-                <div class="flex flex-column gap-4 w-full">
+                <div class="flex flex-column gap-2 w-full">
                     <input
                         pInputText id="username"
                         placeholder="Staff ID"
                         formControlName="username"/>
-
                     <p-password
                         [toggleMask]="true"
                         promptLabel="Choose a password"
@@ -26,24 +28,29 @@
                     </p-password>
                 </div>
 
-                <div class="flex flex-column gap-4">
+                <div class="flex flex-column gap-2 w-25rem">
                     <button
                         pButton id="loginButton"
                         label="LOGIN" type="button"
-                        class="w-30rem p-3  l-button text-sm uppercase font-bold align-items-center border-round-3xl border-none" (click)="login()"></button>
+                        class="p-3 l-button text-sm uppercase font-bold align-items-center border-round-3xl border-none" (click)="login()"></button>
                     <button
                         pButton id="registerButton"
                         label="REGISTER"
                         type="button"
-                        class="w-30rem p-3 l-button text-sm uppercase font-bold align-items-center border-round-3xl border-none" (click)="login()"></button>
+                        class="p-3 l-button text-sm uppercase font-bold align-items-center border-round-3xl border-none" (click)="login()"></button>
                 </div>
 
-                <p>Forgot password? <a class="text-primary hover:underline cursor-pointer font-medium">Click here</a> to reset.</p>
+                <p class="flex justify-content-center align-items-center gap-2 text-sm pr-8">Forgot password? <a
+                    class="text-primary hover:underline cursor-pointer text-sm font-medium"> Click
+                    here to reset.</a></p>
 
             </div>
-
+            <p class="text-xs w-25rem">
+                <b>Disclaimer:</b> Unauthorized access to this system is prohibited and may be subject to criminal and
+                civil penalties. Information on this system is the property of LTAT and may be accessed only for approved purposes. By continuing to use this system, you represent that you are an authorized user and agree to comply with all applicable policies and regulations.
+            </p>
         </div>
-        <div class="p-8 flex flex-column align-items-end">
+        <div class="flex flex-column align-items-end">
             <img [src]="'assets/layout/images/login-image.webp'" alt="LCMS"
                  class="max-w-30rem hidden lg:block" />
         </div>

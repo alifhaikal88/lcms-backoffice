@@ -1,8 +1,8 @@
 <nav class="layout-breadcrumb">
-    <ol>
+    <ol class="gap-3 flex align-items-center m-0 p-0 list-none">
         <ng-template ngFor let-item let-last="last" [ngForOf]="breadcrumbs$ | async">
-            <li>{{item.label}}</li>
-            <li *ngIf="!last" class="layout-breadcrumb-chevron"> / </li>
+            <li class="text-xs uppercase font-bold">{{item.label}}</li>
+            <li *ngIf="!last" class="font-bold white-space-nowrap uppercase"> / </li>
         </ng-template>
     </ol>
 </nav>
