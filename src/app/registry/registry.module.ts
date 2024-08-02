@@ -170,11 +170,11 @@ import {EosCodeEditorDialog} from "@app/registry/eos-codes/components/eos-code-e
 import {EosCodeListPage} from "@app/registry/eos-codes/pages/eos-code-list.page";
 import {TranslateModule} from "@ngx-translate/core";
 import {
-    ContributorServiceBatdEditorDialog
-} from "@app/registry/contributor-services/components/contributor-service-batd-editor.dialog";
+    ContributorServiceServiceDeclarationEditorDialog
+} from "@app/registry/contributor-services/components/contributor-service-service-declaration-editor.dialog";
 import {
-    ContributorServiceBatfEditorDialog
-} from "@app/registry/contributor-services/components/contributor-service-batf-editor.dialog";
+    ContributorServiceHealthDeclarationEditorDialog
+} from "@app/registry/contributor-services/components/contributor-service-health-declaration-editor.dialog";
 import {DischargeCodeAutocomplete} from "@app/registry/discharge-codes/components/discharge-code.autocomplete";
 import {ContributorAuditViewerDialog} from "@app/registry/contributors/components/contributor-audit-viewer.dialog";
 import {
@@ -262,8 +262,8 @@ import {
         ContributorStatusStatusSelect,
         ContributorServiceListPage,
         ContributorServiceDetailPage,
-        ContributorServiceBatdEditorDialog,
-        ContributorServiceBatfEditorDialog,
+        ContributorServiceServiceDeclarationEditorDialog,
+        ContributorServiceHealthDeclarationEditorDialog,
         // contributor account
         ContributorAccountAuditViewerDialog,
         ContributorAccountStatusSelect,

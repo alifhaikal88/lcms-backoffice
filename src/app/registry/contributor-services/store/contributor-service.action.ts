@@ -4,9 +4,12 @@ import {ContributorService, ContributorServiceResult} from '@app/shared/models/c
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {ContributorServiceStatus} from "@app/shared/models/contributor-service-status.enum";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
-import {ContributorServiceBatdReviser} from "@app/shared/models/contributor-service-batd-reviser.model";
-import {ContributorServiceBatfReviser} from "@app/shared/models/contributor-service-batf-reviser.model";
+import {ContributorServiceServiceDeclarationReviser} from "@app/shared/models/contributor-service-service-declaration-reviser.model";
+import {ContributorServiceHealthDeclarationReviser} from "@app/shared/models/contributor-service-health-declaration-reviser.model";
 import {ContributorServiceAuditResult} from "@app/shared/models/contributor-service-audit.model";
+import {
+    ContributorServiceHealthDeclarationEditorDialog
+} from "@app/registry/contributor-services/components/contributor-service-health-declaration-editor.dialog";
 
 export const FIND_PAGED_CONTRIBUTOR_SERVICES = '[ContributorService] Find Paged Contributor Accounts';
 export const FIND_PAGED_CONTRIBUTOR_SERVICES_SUCCESS = '[ContributorService] Find Paged Contributor Accounts Success';
@@ -29,13 +32,13 @@ export const FIND_PAGED_CONTRIBUTOR_SERVICE_AUDITS = '[ContributorService] Find 
 export const FIND_PAGED_CONTRIBUTOR_SERVICE_AUDITS_SUCCESS = '[ContributorService] Find Contributor Service Audit  Success';
 export const FIND_PAGED_CONTRIBUTOR_SERVICE_AUDITS_ERROR = '[ContributorService] Find Contributor Service Audit  Error';
 
-// batd batf
-export const REVISE_CONTRIBUTOR_SERVICE_BATD = '[ContributorService] Revise Contributor Service BATD';
-export const REVISE_CONTRIBUTOR_SERVICE_BATD_SUCCESS = '[ContributorService] Revise Contributor Service BATD Success';
-export const REVISE_CONTRIBUTOR_SERVICE_BATD_ERROR = '[ContributorService] Revise Contributor Service BATD Error';
-export const REVISE_CONTRIBUTOR_SERVICE_BATF = '[ContributorService] Revise Contributor Service BATF';
-export const REVISE_CONTRIBUTOR_SERVICE_BATF_SUCCESS = '[ContributorService] Revise Contributor Service BATF Success';
-export const REVISE_CONTRIBUTOR_SERVICE_BATF_ERROR = '[ContributorService] Revise Contributor Service BATF Error';
+// ServiceDeclaration HealthDeclaration
+export const REVISE_CONTRIBUTOR_SERVICE_SERVICE_DECLARATION = '[ContributorService] Revise Contributor Service ServiceDeclaration';
+export const REVISE_CONTRIBUTOR_SERVICE_SERVICE_DECLARATION_SUCCESS = '[ContributorService] Revise Contributor Service ServiceDeclaration Success';
+export const REVISE_CONTRIBUTOR_SERVICE_SERVICE_DECLARATION_ERROR = '[ContributorService] Revise Contributor Service ServiceDeclaration Error';
+export const REVISE_CONTRIBUTOR_SERVICE_HEALTH_DECLARATION = '[ContributorService] Revise Contributor Service HealthDeclaration';
+export const REVISE_CONTRIBUTOR_SERVICE_HEALTH_DECLARATION_SUCCESS = '[ContributorService] Revise Contributor Service HealthDeclaration Success';
+export const REVISE_CONTRIBUTOR_SERVICE_HEALTH_DECLARATION_ERROR = '[ContributorService] Revise Contributor Service HealthDeclaration Error';
 
 
 export const findPagedContributorServicesAction = createAction(
@@ -104,26 +107,26 @@ export const findPagedContributorServiceAuditsErrorAction = createAction(
 
 
 // business
-export const reviseContributorServiceBatdAction = createAction(
-    REVISE_CONTRIBUTOR_SERVICE_BATD,
-    props<{ service: ContributorService, reviser: ContributorServiceBatdReviser }>());
+export const reviseContributorServiceServiceDeclarationAction = createAction(
+    REVISE_CONTRIBUTOR_SERVICE_SERVICE_DECLARATION,
+    props<{ service: ContributorService, reviser: ContributorServiceServiceDeclarationReviser }>());
 
-export const reviseContributorServiceBatdSuccessAction = createAction(
-    REVISE_CONTRIBUTOR_SERVICE_BATD_SUCCESS,
+export const reviseContributorServiceServiceDeclarationSuccessAction = createAction(
+    REVISE_CONTRIBUTOR_SERVICE_SERVICE_DECLARATION_SUCCESS,
     props<ApplicationSuccess>());
 
-export const reviseContributorServiceBatdErrorAction = createAction(
-    REVISE_CONTRIBUTOR_SERVICE_BATF_ERROR,
+export const reviseContributorServiceServiceDeclarationErrorAction = createAction(
+    REVISE_CONTRIBUTOR_SERVICE_HEALTH_DECLARATION_ERROR,
     props<ApplicationError>());
 
-export const reviseContributorServiceBatfAction = createAction(
-    REVISE_CONTRIBUTOR_SERVICE_BATF,
-    props<{ service: ContributorService, reviser: ContributorServiceBatfReviser }>());
+export const reviseContributorServiceHealthDeclarationAction = createAction(
+    REVISE_CONTRIBUTOR_SERVICE_HEALTH_DECLARATION,
+    props<{ service: ContributorService, reviser: ContributorServiceHealthDeclarationReviser }>());
 
-export const reviseContributorServiceBatfSuccessAction = createAction(
-    REVISE_CONTRIBUTOR_SERVICE_BATF_SUCCESS,
+export const reviseContributorServiceHealthDeclarationSuccessAction = createAction(
+    REVISE_CONTRIBUTOR_SERVICE_HEALTH_DECLARATION_SUCCESS,
     props<ApplicationSuccess>());
 
-export const reviseContributorServiceBatfErrorAction = createAction(
-    REVISE_CONTRIBUTOR_SERVICE_BATF_ERROR,
+export const reviseContributorServiceHealthDeclarationErrorAction = createAction(
+    REVISE_CONTRIBUTOR_SERVICE_HEALTH_DECLARATION_ERROR,
     props<ApplicationError>());

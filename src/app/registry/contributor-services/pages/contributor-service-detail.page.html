@@ -216,19 +216,19 @@
     [showDialog]="displayAuditDialog">
 </lcms-contributor-service-audit-viewer-dialog>
 
-<lcms-contributor-service-batd-editor-dialog
+<lcms-contributor-service-service-declaration-editor-dialog
     [contributorService]="this.contributorService"
-    (hideDialog)="hideBatdDialog()"
-    [showDialog]="displayBatdDialog"
-    (onReviseBatd)="onReviseBatd($event)">
-</lcms-contributor-service-batd-editor-dialog>
+    (hideDialog)="hideServiceDeclarationDialog()"
+    [showDialog]="displayServiceDeclarationDialog"
+    (onRevise)="onReviseServiceDeclaration($event)">
+</lcms-contributor-service-service-declaration-editor-dialog>
 
-<lcms-contributor-service-batf-editor-dialog
+<lcms-contributor-service-health-declaration-editor-dialog
     [contributorService]="this.contributorService"
-    (hideDialog)="hideBatfDialog()"
-    [showDialog]="displayBatfDialog"
-    (onReviseBatf)="onReviseBatf($event)">
-</lcms-contributor-service-batf-editor-dialog>
+    (hideDialog)="hideHealthDeclarationDialog()"
+    [showDialog]="displayHealthDeclarationDialog"
+    (onRevise)="onReviseHealthDeclaration($event)">
+</lcms-contributor-service-health-declaration-editor-dialog>
 
 <p-toast></p-toast>
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

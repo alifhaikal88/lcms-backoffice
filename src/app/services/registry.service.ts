@@ -50,8 +50,12 @@ import {ContributorAccountStatus} from "@app/shared/models/contributor-account-s
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 import {EosCode, EosCodeResult} from "@app/shared/models/eos-code.model";
 import {DischargeCode, DischargeCodeResult} from "@app/shared/models/discharge-code.model";
-import {ContributorServiceBatdReviser} from "@app/shared/models/contributor-service-batd-reviser.model";
-import {ContributorServiceBatfReviser} from "@app/shared/models/contributor-service-batf-reviser.model";
+import {
+    ContributorServiceServiceDeclarationReviser
+} from "@app/shared/models/contributor-service-service-declaration-reviser.model";
+import {
+    ContributorServiceHealthDeclarationReviser
+} from "@app/shared/models/contributor-service-health-declaration-reviser.model";
 import {ContributorServiceAuditResult} from "@app/shared/models/contributor-service-audit.model";
 import {ContributorAccountAuditResult} from "@app/shared/models/contributor-account-audit.model";
 import {MilitaryService} from "@app/shared/models/military-service.enum";
@@ -468,13 +472,13 @@ export class RegistryService {
     }
 
     // business
-    reviseContributorServiceBatd(service: ContributorService, reviser: ContributorServiceBatdReviser): Observable<ApplicationSuccess> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contributor-services/${service.uuid}/revise-batd`);
+    reviseContributorServiceServiceDeclaration(service: ContributorService, reviser: ContributorServiceServiceDeclarationReviser): Observable<ApplicationSuccess> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-services/${service.uuid}/revise-service-declaration`);
         return this.http.post<ApplicationSuccess>(url, reviser);
     }
 
-    reviseContributorServiceBatf(service: ContributorService, reviser: ContributorServiceBatfReviser): Observable<ApplicationSuccess> {
-        const url = encodeURI(`${this.ENDPOINT_API}/contributor-services/${service.uuid}/revise-batf`);
+    reviseContributorServiceHealthDeclaration(service: ContributorService, reviser: ContributorServiceHealthDeclarationReviser): Observable<ApplicationSuccess> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-services/${service.uuid}/revise-health-declaration`);
         return this.http.post<ApplicationSuccess>(url, reviser);
     }
 

@@ -2,7 +2,7 @@ import {DischargeCode} from "@app/shared/models/discharge-code.model";
 import {EosCode} from "@app/shared/models/eos-code.model";
 
 
-export interface ContributorServiceBatdReviser {
+export interface ContributorServiceServiceDeclarationReviser {
     affinLoan: boolean;
     governmentDebt: boolean;
     affinLoanAmount: number;
@@ -14,7 +14,7 @@ export interface ContributorServiceBatdReviser {
 }
 
 
-export const initContributorServiceBatdReviser: ContributorServiceBatdReviser = {
+export const initContributorServiceServiceDeclarationReviser: ContributorServiceServiceDeclarationReviser = {
     unverifiedDays: 0, verifiedDays: 0,
     affinLoan: false,
     affinLoanAmount: 0,

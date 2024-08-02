@@ -2,20 +2,20 @@ import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} fr
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
 import {ContributorService} from "@app/shared/models/contributor-service.model";
-import {ContributorServiceBatfReviser} from "@app/shared/models/contributor-service-batf-reviser.model";
+import {ContributorServiceHealthDeclarationReviser} from "@app/shared/models/contributor-service-health-declaration-reviser.model";
 
 @Component({
-    selector: 'lcms-contributor-service-batf-editor-dialog',
-    templateUrl: './contributor-service-batf-editor.dialog.html'
+    selector: 'lcms-contributor-service-health-declaration-editor-dialog',
+    templateUrl: './contributor-service-health-declaration-editor.dialog.html'
 })
 
-export class ContributorServiceBatfEditorDialog implements OnInit, OnDestroy {
+export class ContributorServiceHealthDeclarationEditorDialog implements OnInit, OnDestroy {
 
     editorForm: FormGroup;
     @ViewChild("dlg", {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() contributorService!: ContributorService | null;
-    @Output() onReviseBatf: EventEmitter<ContributorServiceBatfReviser> = new EventEmitter<ContributorServiceBatfReviser>();
+    @Output() onRevise: EventEmitter<ContributorServiceHealthDeclarationReviser> = new EventEmitter<ContributorServiceHealthDeclarationReviser>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
@@ -28,11 +28,11 @@ export class ContributorServiceBatfEditorDialog implements OnInit, OnDestroy {
     }
 
     doUpdate() {
-        const value: ContributorServiceBatfReviser = {
+        const value: ContributorServiceHealthDeclarationReviser = {
             ...this.contributorService,
             ...this.editorForm.value
         };
-        this.onReviseBatf.emit(value);
+        this.onRevise.emit(value);
         this.hide();
     }
 
@@ -51,6 +51,6 @@ export class ContributorServiceBatfEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onReviseBatf.unsubscribe();
+        this.onRevise.unsubscribe();
     }
 }

@@ -11,16 +11,20 @@ import {ContributorService} from "@app/shared/models/contributor-service.model";
 import {
     findContributorAccountsAction,
     findContributorServiceByUuidAction,
-    reviseContributorServiceBatdAction,
-    reviseContributorServiceBatfAction,
+    reviseContributorServiceServiceDeclarationAction,
+    reviseContributorServiceHealthDeclarationAction,
 } from "@app/registry/contributor-services/store/contributor-service.action";
 import {
     selectContributorAccounts,
     selectContributorService,
 } from "@app/registry/contributor-services/store/contributor-service.selector";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
-import {ContributorServiceBatdReviser} from "@app/shared/models/contributor-service-batd-reviser.model";
-import {ContributorServiceBatfReviser} from "@app/shared/models/contributor-service-batf-reviser.model";
+import {
+    ContributorServiceServiceDeclarationReviser
+} from "@app/shared/models/contributor-service-service-declaration-reviser.model";
+import {
+    ContributorServiceHealthDeclarationReviser
+} from "@app/shared/models/contributor-service-health-declaration-reviser.model";
 
 @UntilDestroy()
 @Component({
@@ -34,8 +38,8 @@ export class ContributorServiceDetailPage implements OnInit, OnDestroy {
     selectedYear: number = 2024; // todo: default using date-fns
     editorForm: FormGroup;
     displayAuditDialog = false;
-    displayBatdDialog = false;
-    displayBatfDialog = false;
+    displayServiceDeclarationDialog = false;
+    displayHealthDeclarationDialog = false;
     actionMenuItems!: MenuItem[];
     printMenuItems!: MenuItem[];
 
@@ -80,14 +84,14 @@ export class ContributorServiceDetailPage implements OnInit, OnDestroy {
     initializeActionMenu() {
         this.actionMenuItems = [
             {
-                id: 'reviseBatd',
-                label: 'Revise BATD',
-                command: (e) => this.showBatdDialog()
+                id: 'reviseServiceDeclaration',
+                label: 'Revise ServiceDeclaration',
+                command: (e) => this.showServiceDeclarationDialog()
             },
             {
-                id: 'reviseBatf',
-                label: 'Revise BATF',
-                command: (e) => this.showBatfDialog()
+                id: 'reviseHealthDeclaration',
+                label: 'Revise HealthDeclaration',
+                command: (e) => this.showHealthDeclarationDialog()
             },
             {
                 id: 'viewAudit',
@@ -112,20 +116,20 @@ export class ContributorServiceDetailPage implements OnInit, OnDestroy {
         this.router.navigate(['registry/contributor-accounts/', account.uuid]);
     }
 
-    showBatdDialog() {
-        this.displayBatdDialog = true;
+    showServiceDeclarationDialog() {
+        this.displayServiceDeclarationDialog = true;
     }
 
-    hideBatdDialog() {
-        this.displayBatdDialog = false;
+    hideServiceDeclarationDialog() {
+        this.displayServiceDeclarationDialog = false;
     }
 
-    showBatfDialog() {
-        this.displayBatfDialog = true;
+    showHealthDeclarationDialog() {
+        this.displayHealthDeclarationDialog = true;
     }
 
-    hideBatfDialog() {
-        this.displayBatfDialog = false;
+    hideHealthDeclarationDialog() {
+        this.displayHealthDeclarationDialog = false;
     }
 
     showAuditDialog() {
@@ -136,15 +140,15 @@ export class ContributorServiceDetailPage implements OnInit, OnDestroy {
         this.displayAuditDialog = false;
     }
 
-    onReviseBatd(reviser: ContributorServiceBatdReviser) {
-        this.store.dispatch(reviseContributorServiceBatdAction({
+    onReviseServiceDeclaration(reviser: ContributorServiceServiceDeclarationReviser) {
+        this.store.dispatch(reviseContributorServiceServiceDeclarationAction({
             service: this.contributorService,
             reviser: reviser,
         }))
     }
 
-    onReviseBatf(reviser: ContributorServiceBatfReviser) {
-        this.store.dispatch(reviseContributorServiceBatfAction({
+    onReviseHealthDeclaration(reviser: ContributorServiceHealthDeclarationReviser) {
+        this.store.dispatch(reviseContributorServiceHealthDeclarationAction({
             service: this.contributorService,
             reviser: reviser,
         }))

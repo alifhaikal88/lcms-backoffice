@@ -10,7 +10,8 @@ import {
     findContributorServiceByUuidAction,
     findContributorServiceByUuidErrorAction,
     findContributorServiceByUuidSuccessAction,
-    findPagedContributorServiceAuditsAction, findPagedContributorServiceAuditsErrorAction,
+    findPagedContributorServiceAuditsAction,
+    findPagedContributorServiceAuditsErrorAction,
     findPagedContributorServiceAuditsSuccessAction,
     findPagedContributorServicesAction,
     findPagedContributorServicesErrorAction,
@@ -18,12 +19,12 @@ import {
     lookupContributorServicesAction,
     lookupContributorServicesErrorAction,
     lookupContributorServicesSuccessAction,
-    reviseContributorServiceBatdAction,
-    reviseContributorServiceBatdErrorAction,
-    reviseContributorServiceBatdSuccessAction,
-    reviseContributorServiceBatfAction,
-    reviseContributorServiceBatfErrorAction,
-    reviseContributorServiceBatfSuccessAction,
+    reviseContributorServiceHealthDeclarationAction,
+    reviseContributorServiceHealthDeclarationErrorAction,
+    reviseContributorServiceHealthDeclarationSuccessAction,
+    reviseContributorServiceServiceDeclarationAction,
+    reviseContributorServiceServiceDeclarationErrorAction,
+    reviseContributorServiceServiceDeclarationSuccessAction,
 } from '@app/registry/contributor-services/store/contributor-service.action';
 import {Router} from "@angular/router";
 
@@ -97,24 +98,24 @@ export class ContributorServiceEffects {
         ));
 
 
-    // revise batd/batf
-    reviseContributorServiceBatd = createEffect(() =>
+    // revise ServiceDeclaration/HealthDeclaration
+    reviseContributorServiceServiceDeclaration = createEffect(() =>
         this.action$.pipe(
-            ofType(reviseContributorServiceBatdAction),
-            switchMap(action => this.registryService.reviseContributorServiceBatd(action.service, action.reviser)
+            ofType(reviseContributorServiceServiceDeclarationAction),
+            switchMap(action => this.registryService.reviseContributorServiceServiceDeclaration(action.service, action.reviser)
                 .pipe(
-                    map((success) => reviseContributorServiceBatdSuccessAction(success)),
-                    catchError(error => of(reviseContributorServiceBatdErrorAction(error)))
+                    map((success) => reviseContributorServiceServiceDeclarationSuccessAction(success)),
+                    catchError(error => of(reviseContributorServiceServiceDeclarationErrorAction(error)))
                 )
             )
         ));
-    reviseContributorServiceBatf = createEffect(() =>
+    reviseContributorServiceHealthDeclaration = createEffect(() =>
         this.action$.pipe(
-            ofType(reviseContributorServiceBatfAction),
-            switchMap(action => this.registryService.reviseContributorServiceBatf(action.service, action.reviser)
+            ofType(reviseContributorServiceHealthDeclarationAction),
+            switchMap(action => this.registryService.reviseContributorServiceHealthDeclaration(action.service, action.reviser)
                 .pipe(
-                    map((success) => reviseContributorServiceBatfSuccessAction(success)),
-                    catchError(error => of(reviseContributorServiceBatfErrorAction(error)))
+                    map((success) => reviseContributorServiceHealthDeclarationSuccessAction(success)),
+                    catchError(error => of(reviseContributorServiceHealthDeclarationErrorAction(error)))
                 )
             )
         ));
