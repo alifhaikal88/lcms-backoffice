@@ -23,8 +23,6 @@
             [lazyLoadOnInit]="false"
             [autoLayout]="true"
             [lazy]="true"
-            [paginator]="true"
-            [rows]="30"
             [totalRecords]="(programWithdrawalPooledTaskResult$ | async)?.totalSize || 0"
             [value]="(programWithdrawalPooledTaskResult$ | async)?.data || []">
             <ng-template let-columns pTemplate="header">
@@ -74,5 +72,10 @@
                 </div>
             </ng-template>
         </p-table>
+        <p-paginator
+            (onPageChange)="loadPooledTasks($event)"
+            [rows]="LIMIT"
+            [totalRecords]="(programWithdrawalPooledTaskResult$|async)?.totalSize || 0"
+            [rowsPerPageOptions]="[10, 20, 30]"/>
     </div>
 </div>
