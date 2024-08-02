@@ -1,6 +1,8 @@
 <div class="mb-5">
-    <p-toolbar>
-        <h5>Archived</h5>
+    <p-toolbar styleClass="mb-3 relative p-3 border-round-3xl border-none">
+        <ng-template pTemplate="left">
+            <div class="inter-bold uppercase text-white">Archived</div>
+        </ng-template>
         <form [formGroup]="searchForm" class="flex">
             <div class="mr-3">
                          <span class="block p-input-icon-left">
