@@ -140,6 +140,7 @@ import {RelationPipe} from "@app/shared/pipes/relation.pipe";
 import {TruncatePipe} from "@app/shared/pipes/truncate.pipe";
 import {InfoslideTooltip} from "@app/shared/components/infoslide.tooltip";
 import {BankruptcyStatusPipe} from "@app/shared/pipes/bankruptcy-status.pipe";
+import {ErrorCodesPipe} from "@app/shared/pipes/error-codes.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -249,6 +250,7 @@ const CUSTOM_PIPES: Pipe[] = [
     GenderPipe,
     ReligionPipe,
     RacePipe,
+    ErrorCodesPipe,
     MaritalPipe,
     NationalityPipe,
     RelationPipe,

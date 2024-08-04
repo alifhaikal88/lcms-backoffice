@@ -6,7 +6,7 @@ import {select, Store} from '@ngrx/store';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {filter} from 'rxjs/operators';
 import {ConfirmationService, MenuItem} from 'primeng/api';
-import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {ContributorAccount, Preeligibity} from "@app/shared/models/contributor-account.model";
 import {ContributorAccountEntry} from "@app/shared/models/contributor-account-entry.model";
 import {
     findContributorAccountByUuidAction,
@@ -43,7 +43,7 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
     yearlyContributorEntries$: Observable<ContributorAccountEntry[]>;
     contributorAccountMonthlyClosingBalances$: Observable<ContributorAccountMonthlyClosingBalance[]>;
     contributorAccountYearlyClosingBalances$: Observable<ContributorAccountYearlyClosingBalance[]>;
-    preEligibilities: { type: string, isEligible: boolean }[] = [];
+    preEligibilities: { type: string, eligibility: Preeligibity }[] = [];
     selectedYear: number = 2024;
     displayAuditDialog = false;
     editorForm: FormGroup;
@@ -90,11 +90,11 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
                 // this.store.dispatch(findContributorAccountYearlyClosingBalancesAction(account));
 
                 this.preEligibilities = [
-                    {type: 'Hajj Pre-Eligibility', isEligible: account.hajjWithdrawalPreeligibility},
-                    {type: 'Education Pre-Eligibility', isEligible: account.educationWithdrawalPreeligibility},
-                    {type: 'Housing Pre-Eligibility', isEligible: account.housingWithdrawalPreeligibility},
-                    {type: 'Fifty Pre-Eligibility', isEligible: account.fiftyWithdrawalPreeligibility},
-                    {type: 'Voluntary Pre-Eligibility', isEligible: account.voluntaryWithdrawalPreeligibility},
+                    {type: 'Hajj Pre-Eligibility', eligibility: account.hajjWithdrawalPreeligibility},
+                    {type: 'Education Pre-Eligibility', eligibility: account.educationWithdrawalPreeligibility},
+                    {type: 'Housing Pre-Eligibility', eligibility: account.housingWithdrawalPreeligibility},
+                    {type: 'Fifty Pre-Eligibility', eligibility: account.fiftyWithdrawalPreeligibility},
+                    {type: 'Voluntary Pre-Eligibility', eligibility: account.voluntaryWithdrawalPreeligibility},
                 ];
             });
     }

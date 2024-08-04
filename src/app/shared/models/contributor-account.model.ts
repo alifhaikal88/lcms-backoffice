@@ -5,6 +5,7 @@ import {ContributorAccountType} from "@app/shared/models/contributor-account-typ
 import {RankCode} from "@app/shared/models/rank-code.model";
 import {MilitaryServiceExtension} from "@app/shared/models/military-service-extension.enum";
 import {ContributorService} from "@app/shared/models/contributor-service.model";
+import {WithdrawalType} from "@app/shared/models/withdrawal-type.enum";
 
 export interface ContributorAccount extends MetaObject {
     uuid: string | null;
@@ -30,11 +31,17 @@ export interface ContributorAccount extends MetaObject {
     currentTcaBalance: number;
 
     // preeligibilities
-    hajjWithdrawalPreeligibility: boolean;
-    educationWithdrawalPreeligibility: boolean;
-    housingWithdrawalPreeligibility: boolean;
-    fiftyWithdrawalPreeligibility: boolean;
-    voluntaryWithdrawalPreeligibility: boolean;
+    hajjWithdrawalPreeligibility: Preeligibity;
+    educationWithdrawalPreeligibility: Preeligibity;
+    housingWithdrawalPreeligibility: Preeligibity;
+    fiftyWithdrawalPreeligibility: Preeligibity;
+    voluntaryWithdrawalPreeligibility: Preeligibity;
+}
+
+export interface Preeligibity {
+    allowed: boolean;
+    reasons: string[];
+
 }
 
 export interface ContributorAccountResult {
@@ -50,11 +57,11 @@ export const initContributorAccount: ContributorAccount = {
     lastContributionDate: undefined,
     currentT1Balance: 0, currentT2Balance: 0, currentTGBalance: 0,
     service: undefined,
-    educationWithdrawalPreeligibility: false,
-    fiftyWithdrawalPreeligibility: false,
-    hajjWithdrawalPreeligibility: false,
-    housingWithdrawalPreeligibility: false,
-    voluntaryWithdrawalPreeligibility: false,
+    educationWithdrawalPreeligibility: null,
+    fiftyWithdrawalPreeligibility: null,
+    hajjWithdrawalPreeligibility: null,
+    housingWithdrawalPreeligibility: null,
+    voluntaryWithdrawalPreeligibility: null,
     dormantDate: undefined,
     currentBalance: 0,
     currentOpeningBalance: 0,

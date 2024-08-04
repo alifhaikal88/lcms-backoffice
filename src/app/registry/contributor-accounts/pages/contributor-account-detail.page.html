@@ -131,13 +131,13 @@
                 <ng-template pTemplate="body" let-preEligibility>
                     <tr>
                         <td class="text-center">
-                            <i *ngIf="preEligibility.isEligible" class="pi pi-check text-success"></i>
-                            <i *ngIf="!preEligibility.isEligible" class="pi pi-times text-danger"></i>
+                            <i *ngIf="preEligibility.eligibility.allowed" class="pi pi-check text-success"></i>
+                            <i *ngIf="!preEligibility.eligibility.allowed" class="pi pi-times text-danger"></i>
                         </td>
                         <td>{{ preEligibility.type }}</td>
                         <td class="text-left">
-                            {{ preEligibility.isEligible ? 'Contributor is eligible for withdrawal.' :
-                            'Contributor is not eligible for withdrawal.' }}
+                            {{ preEligibility.eligibility.allowed ? 'Contributor is eligible for withdrawal.' :
+                            preEligibility.eligibility.reasons | errorCodePipe }}
                         </td>
                     </tr>
                 </ng-template>
