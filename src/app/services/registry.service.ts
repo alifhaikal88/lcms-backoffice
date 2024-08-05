@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {Contributor, ContributorResult} from "@app/shared/models/contributor.model";
@@ -615,7 +615,9 @@ export class RegistryService {
 
     startBundleContributorRevisionTask(revision: ContributorRevisionBundleTaskStarter): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributor-revisions/start-bundle-task`;
-        return this.http.post<ApplicationSuccess>(url, revision);
+        const formData = new FormData();
+        formData.append("file", revision.file);
+        return this.http.post<ApplicationSuccess>(url, formData);
     }
 
     completeContributorRevisionTask(taskId: string): Observable<ApplicationSuccess> {
@@ -654,6 +656,13 @@ export class RegistryService {
     }
 
     // business
+    downloadContributorRevisionTemplate(): Observable<ArrayBuffer> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/generate-template`;
+        return this.http.get(url, {
+            responseType: 'arraybuffer',
+            headers: new HttpHeaders().append('Content-Type', 'application/json')
+        });
+    }
 
     // =================================================================================================================
     // CONTRIBUTION REVISION
@@ -710,7 +719,7 @@ export class RegistryService {
     }
 
     startBundleContributionRevisionTask(file: File): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-revisions/bulk-start-task`;
+        const url = `${this.ENDPOINT_API}/contributor-revisions/start-bundle-task`;
         const formData = new FormData();
         formData.append("file", file);
         return this.http.post<ApplicationSuccess>(url, formData);

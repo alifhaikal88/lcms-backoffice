@@ -38,7 +38,7 @@
     </ng-template>
     <ng-template pTemplate="footer">
         <button (click)="hide()"
-                class="l-button w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"
+                class="ltat-button-secondary"
                 icon="pi pi-times"
                 label="Cancel"
                 pButton
@@ -47,6 +47,7 @@
         <button (click)="isEdit? updateDormantCode(): addDormantCode()"
                 [label]="isEdit? 'Update':'Save'"
                 [disabled]="editorForm.invalid"
+                class="ltat-button"
                 icon="pi pi-check"
                 pButton
                 pRipple>

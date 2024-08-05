@@ -74,7 +74,11 @@ export const RELOAD_CONTRIBUTOR_REVISION_PAGE = '[ContributorRevision] Reload Co
 export const LOAD_CONTRIBUTOR_REVISION = '[ContributorRevision] Load ContributorRevision';
 export const RESET_CONTRIBUTOR_REVISION = '[ContributorRevision] Reset ContributorRevision';
 
-// item
+// business
+export const DOWNLOAD_CONTRIBUTOR_REVISION_TEMPLATE = '[EmployeeRegistration] Download ContributorRevision  TEMPLATE';
+export const DOWNLOAD_CONTRIBUTOR_REVISION_TEMPLATE_SUCCESS = '[EmployeeRegistration] ContributorRevision  TEMPLATE Success';
+export const DOWNLOAD_CONTRIBUTOR_REVISION_TEMPLATE_ERROR = '[EmployeeRegistration] ContributorRevision TEMPLATE Error';
+
 
 export const findContributorRevisionByReferenceNoAction = createAction(
     FIND_CONTRIBUTOR_REVISION_BY_REFERENCE_NO,
@@ -288,4 +292,16 @@ export const loadContributorRevisionAction = createAction(
 export const resetContributorRevisionAction = createAction(
     RESET_CONTRIBUTOR_REVISION);
 
-//  item
+//  business
+
+export const downloadContributorRevisionTemplateAction = createAction(
+    DOWNLOAD_CONTRIBUTOR_REVISION_TEMPLATE);
+
+export const downloadContributorRevisionTemplateSuccessAction = createAction(
+    DOWNLOAD_CONTRIBUTOR_REVISION_TEMPLATE_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const downloadContributorRevisionErrorAction = createAction(
+    DOWNLOAD_CONTRIBUTOR_REVISION_TEMPLATE_ERROR,
+    props<ApplicationError>());
+

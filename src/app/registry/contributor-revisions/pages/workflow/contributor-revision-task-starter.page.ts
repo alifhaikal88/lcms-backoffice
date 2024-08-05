@@ -5,11 +5,10 @@ import {AppState} from '@app/core/core.state';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {ContributorRevisionSingleTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
 import {
+    downloadContributorRevisionTemplateAction,
+    startBundleContributorRevisionTaskAction,
     startSingleContributorRevisionTaskAction
 } from "@app/registry/contributor-revisions/store/contributor-revision.action";
-import {
-    startBundleContributionRevisionTaskAction
-} from "@app/registry/contribution-revisions/store/contribution-revision.action";
 import {FileUpload} from "primeng/fileupload";
 
 @Component({
@@ -50,22 +49,23 @@ export class ContributorRevisionTaskStarterPage implements OnInit {
     }
 
     doBundleDraft() {
-        const value: ContributorRevisionSingleTaskStarter = {
-            ...this.singleStartForm.value
-        };
-        this.store.dispatch(startBundleContributionRevisionTaskAction({
-            file:this.fileUpload.files[0]
+        this.store.dispatch(startBundleContributorRevisionTaskAction({
+            file: this.fileUpload.files[0]
         }));
         // if (this.fileUpload.files.length === 0) {
-            // this.showUploadErrorMsg = true;
-            // this.uploadErrorMsg = 'Choose file';
-            // return;
+        // this.showUploadErrorMsg = true;
+        // this.uploadErrorMsg = 'Choose file';
+        // return;
         // }
+    }
+
+    downloadTemplate() {
+        this.store.dispatch(downloadContributorRevisionTemplateAction());
     }
 
     onHandleFileUpload(file: File) {
         console.log('File uploaded:', file);
-        this.store.dispatch(startBundleContributionRevisionTaskAction({
+        this.store.dispatch(startBundleContributorRevisionTaskAction({
             file: file
         }))
     }

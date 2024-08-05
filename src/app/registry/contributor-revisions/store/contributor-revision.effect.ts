@@ -1,4 +1,4 @@
-import {catchError, concatMap, map, switchMap, withLatestFrom} from 'rxjs/operators';
+import {catchError, concatMap, map, switchMap, tap, withLatestFrom} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {select, Store} from '@ngrx/store';
 import {Router} from '@angular/router';
@@ -41,12 +41,10 @@ import {
     updateContributorRevisionAction,
     updateContributorRevisionSuccessAction,
     startBundleContributorRevisionTaskAction,
-    startBundleContributorRevisionTaskSuccessAction
+    startBundleContributorRevisionTaskSuccessAction,
+    downloadContributorRevisionTemplateAction,
+    downloadContributorRevisionTemplateSuccessAction, downloadContributorRevisionErrorAction
 } from "@app/registry/contributor-revisions/store/contributor-revision.action";
-import {
-    startBundleContributionRevisionTaskAction,
-    startBundleContributionRevisionTaskSuccessAction
-} from "@app/registry/contribution-revisions/store/contribution-revision.action";
 
 @Injectable()
 export class ContributorRevisionEffects {
@@ -213,7 +211,7 @@ export class ContributorRevisionEffects {
             switchMap((action) => this.registryService.startBundleContributorRevisionTask(action)
                 .pipe(
                     map((success) => {
-                        this.router.navigate(['registry/contributor-revisions/workflow/task', success.result]);
+                        this.router.navigate(['registry/contributor-revisions/inbox/assigned']);
                         return startBundleContributorRevisionTaskSuccessAction(success);
                     }),
                     catchError(err => of(
@@ -359,5 +357,32 @@ export class ContributorRevisionEffects {
             )
         )
     );
+
+
+    downloadContributorRevisionsAsXls$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(downloadContributorRevisionTemplateAction),
+            switchMap(submission =>
+                this.registryService.downloadContributorRevisionTemplate()
+                    .pipe(
+                        tap((data: ArrayBuffer) => {
+                            const blob = new Blob([data], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+                            const url = window.URL.createObjectURL(blob);
+                            const link = document.createElement('a');
+                            link.href = url;
+                            link.download = 'contributor_revision_template.xls';
+                            link.click();
+                            window.URL.revokeObjectURL(url);
+                        }),
+                        map(success => downloadContributorRevisionTemplateSuccessAction({
+                            message: '',
+                            status: '',
+                            result: ''
+                        })),
+                        catchError(err => of(downloadContributorRevisionErrorAction(err)))
+                    )
+            )
+        )
+    )
 
 }

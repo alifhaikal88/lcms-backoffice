@@ -57,11 +57,11 @@
                     </div>
 
                 </p-tabPanel>
-                <p-tabPanel header="Bulk">
+                <p-tabPanel header="Bundle">
                     <div class="mb-6">
                         <form [formGroup]="bundleStartForm">
                             <div class="field grid col-12">
-                                <label for="file" class="col-6 mb-2 md:col-2 md:mb-0">File</label>
+                                <label for="file" class="col-3 mb-2 md:col-2 md:mb-0">File</label>
                                 <div class="col-6 md:col-10">
                                     <p-fileUpload
                                         #fileUpload
@@ -76,12 +76,19 @@
                                         uploadLabel="Upload">
                                     </p-fileUpload>
                                 </div>
+                                <div class="col-3 md:col-3">
+                                    <button (click)="downloadTemplate()"
+                                            class="p-button-link"
+                                            label="Download template"
+                                            pButton
+                                            pRipple></button>
+                                </div>
                             </div>
                         </form>
                     </div>
                     <div class="p-card-footer flex justify-content-end flex-wrap">
                         <button (click)="doBundleDraft()"
-                                class="l-button-draft"
+                                class="ltat-button"
                                 label="Draft"
                                 pButton
                                 pRipple></button>

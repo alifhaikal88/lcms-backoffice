@@ -34,10 +34,10 @@ export const FIND_CONTRIBUTION_REVISION_TASK_BY_TASK_ID_ERROR = '[ContributionRe
 export const FIND_CONTRIBUTION_REVISION_RECORD_BY_RECORD_ID = '[ContributionRevision] Find ContributionRevision Record By Record Id';
 export const FIND_CONTRIBUTION_REVISION_RECORD_BY_RECORD_ID_SUCCESS = '[ContributionRevision] Find ContributionRevision Record By Record Id Success';
 export const FIND_CONTRIBUTION_REVISION_RECORD_BY_RECORD_ID_ERROR = '[ContributionRevision] Find ContributionRevision Record By Record Id Error';
-export const START_CONTRIBUTION_REVISION_TASK = '[ContributionRevision] Start ContributionRevision Task';
-export const START_CONTRIBUTION_REVISION_TASK_SUCCESS = '[ContributionRevision] Start ContributionRevision Task Success';
-export const START_CONTRIBUTION_REVISION_TASK_ERROR = '[ContributionRevision] Start ContributionRevision Task Error';
-export const START_BUNDLE_CONTRIBUTION_REVISION_TASK = '[ContributionRevision] Start ContributionRevision Task';
+export const START_SINGLE_CONTRIBUTION_REVISION_TASK = '[ContributionRevision] Start Single ContributionRevision Task';
+export const START_SINGLE_CONTRIBUTION_REVISION_TASK_SUCCESS = '[ContributionRevision] Start Single ContributionRevision Task Success';
+export const START_SINGLE_CONTRIBUTION_REVISION_TASK_ERROR = '[ContributionRevision] Start Single ContributionRevision Task Error';
+export const START_BUNDLE_CONTRIBUTION_REVISION_TASK = '[ContributionRevision] Start Bundle ContributionRevision Task';
 export const START_BUNDLE_CONTRIBUTION_REVISION_TASK_SUCCESS = '[ContributionRevision] Start Bundle ContributionRevision Task Success';
 export const START_BUNDLE_CONTRIBUTION_REVISION_TASK_ERROR = '[ContributionRevision] Start Bundle ContributionRevision Task Error';
 export const CLAIM_CONTRIBUTION_REVISION_TASK = '[ContributionRevision] Claim Bundle ContributionRevision Task';
@@ -209,27 +209,27 @@ export const cancelContributionRevisionTaskErrorAction = createAction(
     props<ApplicationError>());
 
 export const startSingleContributionRevisionTaskAction = createAction(
-    START_CONTRIBUTION_REVISION_TASK,
+    START_SINGLE_CONTRIBUTION_REVISION_TASK,
     props<ContributionRevisionTaskStarter>());
 
 export const startSingleContributionRevisionTaskSuccessAction = createAction(
-    START_CONTRIBUTION_REVISION_TASK_SUCCESS,
+    START_SINGLE_CONTRIBUTION_REVISION_TASK_SUCCESS,
     props<ApplicationSuccess>());
 
-export const startContributionRevisionTaskErrorAction = createAction(
-    START_CONTRIBUTION_REVISION_TASK_ERROR,
+export const startSingleContributionRevisionTaskErrorAction = createAction(
+    START_SINGLE_CONTRIBUTION_REVISION_TASK_ERROR,
     props<ApplicationError>());
 
 export const startBundleContributionRevisionTaskAction = createAction(
-    START_CONTRIBUTION_REVISION_TASK,
+    START_BUNDLE_CONTRIBUTION_REVISION_TASK,
     props<ContributionRevisionBundleTaskStarter>());
 
 export const startBundleContributionRevisionTaskSuccessAction = createAction(
-    START_CONTRIBUTION_REVISION_TASK_SUCCESS,
+    START_BUNDLE_CONTRIBUTION_REVISION_TASK_SUCCESS,
     props<ApplicationSuccess>());
 
 export const startBundleContributionRevisionTaskErrorAction = createAction(
-    START_CONTRIBUTION_REVISION_TASK_ERROR,
+    START_BUNDLE_CONTRIBUTION_REVISION_TASK_ERROR,
     props<ApplicationError>());
 
 export const updateContributionRevisionAction = createAction(
