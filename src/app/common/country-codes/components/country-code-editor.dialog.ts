@@ -49,7 +49,7 @@ export class CountryCodeEditorDialog implements OnInit, OnDestroy {
     show() {
         this.isEdit = this.countryCode != null;
         if (this.isEdit) {
-            this.editorForm.patchValue({countryCode: this.countryCode}); // todo
+            this.editorForm.patchValue(this.countryCode);
         }
     }
 

@@ -5,34 +5,32 @@
                 <div class="inter-bold uppercase text-white">Country Codes List</div>
             </ng-template>
             <ng-template pTemplate="right">
-                <div class="p-card-footer flex justify-content-end flex-wrap">
-                    <div class="mr-3">
-                         <span class="block p-input-icon-left">
-                             <i class="pi pi-search mr-3"></i>
-                             <input pInputText type="text"
-                                    placeholder="Search..."
-                                    formControlName="filter"/>
-                         </span>
+                <form [formGroup]="searchForm">
+                    <div class="my-0">
+                        <input pInputText type="text"
+                               formControlName="filter"
+                               placeholder="Search..."
+                               class="w-full sm:w-auto mr-2"/>
                     </div>
-                    <button pRipple pButton
-                            label="Reset"
-                            type="button"
-                            class="ltat-button mr-2"
-                            (click)="reset()">
-                    </button>
-                    <button pRipple pButton
-                            label="Search"
-                            type="button"
-                            class="ltat-button mr-2"
-                            (click)="search()">
-                    </button>
-                    <button pRipple pButton
-                            label="New"
-                            type="button"
-                            class="ltat-button-secondary"
-                            (click)="add()">
-                    </button>
-                </div>
+                </form>
+                <button pRipple pButton
+                        label="Reset"
+                        type="button"
+                        class="mr-2 ltat-button"
+                        (click)="reset()">
+                </button>
+                <button pRipple pButton
+                        label="Search"
+                        type="button"
+                        class="mr-2 ltat-button"
+                        (click)="search()">
+                </button>
+                <button pRipple pButton
+                        label="New"
+                        type="button"
+                        class="mr-2 ltat-button-secondary"
+                        (click)="add()">
+                </button>
             </ng-template>
         </p-toolbar>
 
@@ -48,9 +46,9 @@
                          [showCurrentPageReport]="true">
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="col-2 text-left text-black-alpha-90">Code</th>
-                            <th class="col-8 text-left text-black-alpha-90">Name</th>
-                            <th class="col-2 text-center text-black-alpha-90">Action</th>
+                            <th class="col-1-5 text-left text-black-alpha-90">Code</th>
+                            <th class="text-left text-black-alpha-90">Name</th>
+                            <th class="col-1-5 text-center text-black-alpha-90">Action</th>
                         </tr>
                     </ng-template>
                     <ng-template let-rowData pTemplate="body">
