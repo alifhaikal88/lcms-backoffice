@@ -110,11 +110,6 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
                 label: 'View Audits',
                 command: (e) => this.showAuditDialog()
             },
-            {
-                id: 'revise',
-                label: 'Fake Revise',
-                command: (e) => this.revise()
-            }
         ];
     }
 
