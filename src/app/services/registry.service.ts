@@ -615,7 +615,7 @@ export class RegistryService {
 
     startBundleContributorRevisionTask(revision: ContributorRevisionBundleTaskStarter): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contributor-revisions/start-bundle-task`;
-        return this.http.post<ApplicationSuccess>(url, revision.file);
+        return this.http.post<ApplicationSuccess>(url, revision);
     }
 
     completeContributorRevisionTask(taskId: string): Observable<ApplicationSuccess> {
