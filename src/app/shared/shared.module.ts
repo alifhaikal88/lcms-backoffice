@@ -141,6 +141,7 @@ import {TruncatePipe} from "@app/shared/pipes/truncate.pipe";
 import {InfoslideTooltip} from "@app/shared/components/infoslide.tooltip";
 import {BankruptcyStatusPipe} from "@app/shared/pipes/bankruptcy-status.pipe";
 import {ErrorCodesPipe} from "@app/shared/pipes/error-codes.pipe";
+import {ContributionTypePipe} from "@app/shared/pipes/contribution-type.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -256,6 +257,7 @@ const CUSTOM_PIPES: Pipe[] = [
     RelationPipe,
     PaymentMethodPipe,
     ContributorStatusPipe,
+    ContributionTypePipe,
     MilitaryForcePipe,
     MilitaryServicePipe,
     ContributorServiceStatusPipe,

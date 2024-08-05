@@ -15,14 +15,17 @@ export class EosCodeEditorDialog implements OnInit, OnDestroy {
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() eosCode: EosCode | null = null;
-    @Output() onAdd: EventEmitter<EosCode> = new EventEmitter<EosCode>();
+    @Output() onSave: EventEmitter<EosCode> = new EventEmitter<EosCode>();
     @Output() onUpdate: EventEmitter<EosCode> = new EventEmitter<EosCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
         this.editorForm = this.fb.group({
             code: [null, Validators.required],
-            description: [null, Validators.required]
+            description: [null, Validators.required],
+            employeeContribution: [false, Validators.required],
+            employerContribution: [false, Validators.required],
+            dndBenefit: [false, Validators.required],
         });
     }
 
@@ -42,14 +45,14 @@ export class EosCodeEditorDialog implements OnInit, OnDestroy {
         const tag: EosCode = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(tag);
         this.hide();
     }
 
     show() {
         this.isEdit = this.eosCode != null;
         if (this.isEdit) {
-            this.editorForm.patchValue({eosCode: this.eosCode}); // todo
+            this.editorForm.patchValue({eosCode: this.eosCode});
         }
     }
 
@@ -59,7 +62,7 @@ export class EosCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }

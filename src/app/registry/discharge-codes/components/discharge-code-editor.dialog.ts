@@ -22,7 +22,8 @@ export class DischargeCodeEditorDialog implements OnInit, OnDestroy {
     constructor(public fb: FormBuilder) {
         this.editorForm = this.fb.group({
             code: [null, Validators.required],
-            description: [null, Validators.required]
+            description: [null, Validators.required],
+            reason: [null, Validators.required]
         });
     }
 

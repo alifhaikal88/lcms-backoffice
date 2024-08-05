@@ -22,7 +22,13 @@
                 <button pRipple pButton
                         label="Search"
                         type="button"
+                        class="mr-2"
                         (click)="search()">
+                </button>
+                <button pRipple pButton
+                        label="New"
+                        type="button"
+                        (click)="show()">
                 </button>
             </ng-template>
         </p-toolbar>
@@ -93,8 +99,8 @@
 </div>
 
 <lcms-dormant-code-editor-dialog
-    (onAdd)="onSave($event)"
     (onClose)="hide()"
+    (onSave)="onSave($event)"
     (onUpdate)="onUpdate($event)"
     [dormantCode]="selected"
     [showDialog]="display">

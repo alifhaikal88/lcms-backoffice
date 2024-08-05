@@ -151,6 +151,7 @@ import {
 import {
     ContributionChannelProcessorCheckPage
 } from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-check.page";
+import {ContributionTypeSelect} from "@app/registry/contribution-codes/components/contribution-type.select";
 
 @NgModule({
     imports: [

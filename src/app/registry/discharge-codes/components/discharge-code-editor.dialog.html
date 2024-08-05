@@ -17,10 +17,21 @@
                        class="p-error">Code is required.</small>
             </div>
             <div class="field">
-                <label for="name">Name</label>
-                <input autofocus formControlName="description" id="name" pInputText required type="text"/>
+                <label for="description">Description</label>
+                <input autofocus formControlName="description" id="description" pInputText required type="text"/>
                 <small *ngIf="editorForm.controls['description'].touched && editorForm.controls['description'].invalid"
-                       class="p-error">Name is required.</small>
+                       class="p-error">Description is required.</small>
+            </div>
+            <div class="field">
+                <label for="reason">Reason</label>
+                <textarea
+                    [autoResize]="true"
+                    [cols]="70"
+                    [rows]="5"
+                    id="reason"
+                    formControlName="reason"
+                    pInputTextarea>
+                </textarea>
             </div>
         </form>
     </ng-template>

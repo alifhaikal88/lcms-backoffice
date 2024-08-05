@@ -15,7 +15,7 @@ export class EligibilityCodeEditorDialog implements OnInit, OnDestroy {
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() eligibilityCode: EligibilityCode | null = null;
-    @Output() onAdd: EventEmitter<EligibilityCode> = new EventEmitter<EligibilityCode>();
+    @Output() onSave: EventEmitter<EligibilityCode> = new EventEmitter<EligibilityCode>();
     @Output() onUpdate: EventEmitter<EligibilityCode> = new EventEmitter<EligibilityCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -42,7 +42,7 @@ export class EligibilityCodeEditorDialog implements OnInit, OnDestroy {
         const tag: EligibilityCode = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(tag);
         this.hide();
     }
 
@@ -59,7 +59,7 @@ export class EligibilityCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }

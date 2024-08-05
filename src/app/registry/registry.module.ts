@@ -191,6 +191,7 @@ import {BankruptcyStatusSelect} from "@app/registry/contributors/components/bank
 import {
     ContributorBankruptcyEditorDialog
 } from "@app/registry/contributors/components/contributor-bankruptcy-editor.dialog";
+import {ContributionTypeSelect} from "@app/registry/contribution-codes/components/contribution-type.select";
 
 @NgModule({
     imports: [
@@ -241,6 +242,7 @@ import {
         DormantCodeListPage,
         DormantCodeEditorDialog,
         // contributor code
+        ContributionTypeSelect,
         ContributionCodeAutocomplete,
         ContributionCodeListPage,
         ContributionCodeLookup,

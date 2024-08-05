@@ -16,6 +16,9 @@ import {
     lookupContributionChannelsErrorAction,
     lookupContributionChannelsSuccessAction,
     navigateToContributionChannelAction,
+    saveContributionChannelAction,
+    saveContributionChannelErrorAction,
+    saveContributionChannelSuccessAction,
     updateContributionChannelAction,
     updateContributionChannelErrorAction,
     updateContributionChannelSuccessAction
@@ -65,6 +68,17 @@ export class ContributionChannelEffects {
                     catchError(error => of(findContributionChannelByIdErrorAction(error))))),
         ));
 
+
+    saveContributionChannel$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(saveContributionChannelAction),
+            switchMap(ContributionChannel => this.depositService.saveContributionChannel(ContributionChannel)
+                .pipe(
+                    map(success => saveContributionChannelSuccessAction(success)),
+                    catchError(error => of(saveContributionChannelErrorAction(error)))
+                )
+            ),
+        ));
 
     updateContributionChannel$ = createEffect(() =>
         this.action$.pipe(

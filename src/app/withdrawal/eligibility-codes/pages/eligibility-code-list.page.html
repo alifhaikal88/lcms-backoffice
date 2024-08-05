@@ -22,7 +22,13 @@
                 <button pRipple pButton
                         label="Search"
                         type="button"
+                        class="mr-2"
                         (click)="search()">
+                </button>
+                <button pRipple pButton
+                        label="New"
+                        type="button"
+                        (click)="show()">
                 </button>
             </ng-template>
         </p-toolbar>
@@ -93,11 +99,11 @@
 </div>
 
 <lcms-eligibility-code-editor-dialog
-    (onAdd)="onSave($event)"
-    (onClose)="hide()"
-    (onUpdate)="onUpdate($event)"
+    [showDialog]="display"
     [eligibilityCode]="selected"
-    [showDialog]="display">
+    (onSave)="onSave($event)"
+    (onUpdate)="onUpdate($event)"
+    (onClose)="hide()">
 </lcms-eligibility-code-editor-dialog>
 
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
