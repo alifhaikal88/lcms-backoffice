@@ -4,42 +4,61 @@
           [(visible)]="showDialog"
           [blockScroll]="true"
           [focusOnShow]="false"
-          [header]="'Edit Day'"
+          [showHeader]="false"
           [modal]="true"
-          [style]="{width: '720px',height: '720px'}"
+          [style]="{width: '720px',height: '650px'}"
           styleClass="p-fluid">
+    <p-toolbar styleClass="my-4 mb-3 relative p-4 border-round-3xl border-none">
+        <ng-template pTemplate="left">
+            <div class="inter-bold uppercase text-white">Edit Day</div>
+        </ng-template>
+    </p-toolbar>
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">
-            <div class="field">
-                <label for="code">Code</label>
-                <div id="code">{{businessDay.code}}</div>
-            </div>
-            <div class="field">
-                <label for="description">Description</label>
-                <input autofocus pInputText required
-                       formControlName="description"
-                       id="description"
-                       type="text"/>
-            </div>
-            <div class="field">
-                <label for="remarks">Remarks</label>
-                <input autofocus pInputText required
-                       formControlName="remarks"
-                       id="remarks"
-                       type="text"/>
-            </div>
-            <div class="field">
-                <label for="dayType">Type</label>
-                <lcms-day-type-select
-                    id="dayType"
-                    formControlName="dayType">
-                </lcms-day-type-select>
+            <div class="formgrid grid mt-6">
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="code">Code</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <p id="code">{{ businessDay.code }}</p>
+                </div>
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="description">Description</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <input autofocus pInputText required
+                           formControlName="description"
+                           id="description"
+                           type="text"/>
+                </div>
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="remarks">Remarks</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <textarea
+                        [autoResize]="true"
+                        [cols]="70"
+                        [rows]="2"
+                        id="remarks"
+                        formControlName="remarks"
+                        pInputTextarea>
+                        </textarea>
+                </div>
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="dayType">Type</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <lcms-day-type-select
+                        id="dayType"
+                        formControlName="dayType">
+                    </lcms-day-type-select>
+                </div>
             </div>
         </form>
     </ng-template>
     <ng-template pTemplate="footer">
         <button (click)="hide()"
-                class="l-button w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"
+                class="ltat-button-secondary"
                 icon="pi pi-times"
                 label="Cancel"
                 pButton
@@ -48,6 +67,7 @@
         <button (click)="updateBusinessDay()"
                 [label]="'Update'"
                 [disabled]="editorForm.invalid"
+                class="ltat-button"
                 icon="pi pi-check"
                 pButton
                 pRipple>
