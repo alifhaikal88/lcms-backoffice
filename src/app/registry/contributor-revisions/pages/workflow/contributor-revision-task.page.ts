@@ -20,6 +20,9 @@ import {
 import {
     ContributorRevisionVerifyPage
 } from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-verify.page";
+import {
+    ContributorRevisionRegisterPage
+} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-register.page";
 
 @Component({
     selector: 'lcms-contributor-revision-task-page',
@@ -57,6 +60,7 @@ export class ContributorRevisionTaskPage implements OnDestroy, OnChanges {
                 case FlowState.REQUESTED:
                     break;
                 case FlowState.REGISTERED:
+                    this.componentRef = this.viewContainerRef.createComponent(ContributorRevisionRegisterPage);
                     break;
                 case FlowState.VERIFIED:
                     this.componentRef = this.viewContainerRef.createComponent(ContributorRevisionVerifyPage);

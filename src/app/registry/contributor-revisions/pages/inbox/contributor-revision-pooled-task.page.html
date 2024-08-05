@@ -31,8 +31,8 @@
     <ng-template let-columns pTemplate="header">
         <tr>
             <th class="col-1-5 text-left text-black-alpha-90">Ref No</th>
-            <th class="col-1-5 text-center text-black-alpha-90">Period</th>
-            <th class="col-1-5 text-center text-black-alpha-90">Category</th>
+            <th class="col-1-5 text-left text-black-alpha-90">MilitaryNo</th>
+            <th class="col-1-5 text-center text-black-alpha-90">Type</th>
             <th class="text-left text-black-alpha-90">Description</th>
             <th class="col-1-5 text-center text-black-alpha-90">Status</th>
             <th class="col-1-5 text-center text-black-alpha-90">Action</th>
@@ -41,13 +41,13 @@
     <ng-template let-rowData pTemplate="body">
         <tr>
             <td class="text-left">
-                {{ rowData?.referenceNo | uuidTruncate }}
+                {{ rowData?.referenceNo }}
             </td>
             <td class="text-left">
-                {{ rowData?.month | number:'2.0-0' }}/{{ rowData?.year }}
+                {{ rowData?.militaryNo }}
             </td>
-            <td class="text-left">
-                {{ rowData?.revisionCategory | contributorRevisionTypePipe }}
+            <td class="text-center">
+                {{ rowData?.revisionType | contributorRevisionTypePipe }}
             </td>
             <td class="text-left">
                 {{ rowData?.description }}
@@ -62,7 +62,7 @@
                           class="ml-1 lcms-list-menu-icon"
                           [pTooltip]="'Claim'"
                           [icon]="'pi pi-thumbs-up'"
-                          (click)="viewTask(rowData?.taskId)">
+                          (click)="claimTask(rowData?.taskId)">
                 </p-button>
             </td>
         </tr>

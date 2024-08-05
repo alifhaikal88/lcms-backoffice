@@ -192,6 +192,9 @@ import {
     ContributorBankruptcyEditorDialog
 } from "@app/registry/contributors/components/contributor-bankruptcy-editor.dialog";
 import {ContributionTypeSelect} from "@app/registry/contribution-codes/components/contribution-type.select";
+import {
+    ContributorRevisionRegisterPage
+} from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-register.page";
 
 @NgModule({
     imports: [
@@ -292,6 +295,7 @@ import {ContributionTypeSelect} from "@app/registry/contribution-codes/component
         ContributorRevisionTaskPage,
         ContributorRevisionTaskStarterPage,
         ContributorRevisionDraftPage,
+        ContributorRevisionRegisterPage,
         ContributorRevisionVerifyPage,
         ContributorRevisionTaskDetailPage,
         ContributorRevisionWorkflowPage,
