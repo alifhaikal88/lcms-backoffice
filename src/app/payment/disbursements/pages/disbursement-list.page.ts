@@ -68,7 +68,7 @@ export class DisbursementListPage implements OnInit {
 
     search() {
         this.store.dispatch(findPagedDisbursementsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             paymentMethod: this.searchForm.controls['paymentMethod'].value ? this.searchForm.controls['paymentMethod'].value : PaymentMethod.EFT,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
@@ -79,7 +79,7 @@ export class DisbursementListPage implements OnInit {
 
     reset() {
         this.store.dispatch(findPagedDisbursementsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             paymentMethod: this.searchForm.controls['paymentMethod'].value ? this.searchForm.controls['paymentMethod'].value : PaymentMethod.EFT,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value, limit: 100,

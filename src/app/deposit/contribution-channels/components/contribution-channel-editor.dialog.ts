@@ -2,6 +2,7 @@ import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} fr
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
 import {ContributionChannel} from "@app/shared/models/contribution-channel.model";
+import {ContributionChannelCategory} from "@app/shared/models/contribution-channel-category.enum";
 
 @Component({
     selector: 'lcms-contribution-channel-editor-dialog',
@@ -14,24 +15,26 @@ export class ContributionChannelEditorDialog implements OnInit, OnDestroy {
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() contributionChannel: ContributionChannel;
-    @Output() onCreate: EventEmitter<ContributionChannel> = new EventEmitter<ContributionChannel>();
+    @Output() onSave: EventEmitter<ContributionChannel> = new EventEmitter<ContributionChannel>();
     @Output() onUpdate: EventEmitter<ContributionChannel> = new EventEmitter<ContributionChannel>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
         this.editorForm = this.fb.group({
+            code: [null, Validators.required],
             description: [null, Validators.required],
+            channelCategory: [ContributionChannelCategory.ATM, Validators.required],
         });
     }
 
     ngOnInit() {
     }
 
-    doCreate() {
+    doSave() {
         const value: ContributionChannel = {
             ...this.editorForm.value
         };
-        this.onCreate.emit(value);
+        this.onSave.emit(value);
         this.hide();
     }
 

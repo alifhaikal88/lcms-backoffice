@@ -28,7 +28,7 @@ export class ProgramListPage implements OnInit {
         this.programs$ = this.store.pipe(select(selectProgramResult));
 
         this.searchForm = this.fb.group({
-            keyword: [null, Validators.required],
+            filter: [null, Validators.required],
         });
     }
 
@@ -49,7 +49,7 @@ export class ProgramListPage implements OnInit {
         const currentPage = (offset / limit) + 1;
 
         this.store.dispatch(findPagedProgramsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '', limit: 100,
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '', limit: 100,
             page: currentPage
 
         }));
@@ -57,7 +57,7 @@ export class ProgramListPage implements OnInit {
 
     search() {
         this.store.dispatch(findPagedProgramsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '', limit:100,
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '', limit:100,
             page: 1
 
         }));
@@ -65,7 +65,7 @@ export class ProgramListPage implements OnInit {
 
     reset() {
         this.store.dispatch(findPagedProgramsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '', limit:100,
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '', limit:100,
             page: 1
 
         }));

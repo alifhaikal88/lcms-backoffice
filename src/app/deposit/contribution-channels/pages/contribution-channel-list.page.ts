@@ -19,7 +19,8 @@ import {selectContributionChannelResult} from '@app/deposit/contribution-channel
 })
 export class ContributionChannelListPage implements OnInit {
     contributionChannels$: Observable<ContributionChannelResult>;
-    displayEditorDialog: boolean = false;
+    selected: ContributionChannelResult | null = null;
+    display: boolean = false;
     menuItems: MenuItem[] = [];
     searchForm: FormGroup;
 
@@ -31,7 +32,7 @@ export class ContributionChannelListPage implements OnInit {
         this.contributionChannels$ = this.store.pipe(select(selectContributionChannelResult));
 
         this.searchForm = this.fb.group({
-            keyword: [null, Validators.required],
+            filter: [null, Validators.required],
         });
     }
 
@@ -46,7 +47,7 @@ export class ContributionChannelListPage implements OnInit {
         const currentPage = (offset / limit) + 1;
 
         this.store.dispatch(findPagedContributionChannelsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             limit: limit,
             page: currentPage
         }));
@@ -54,7 +55,7 @@ export class ContributionChannelListPage implements OnInit {
 
     search() {
         this.store.dispatch(findPagedContributionChannelsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             limit: 100,
             page: 1
         }));
@@ -62,25 +63,26 @@ export class ContributionChannelListPage implements OnInit {
 
     reset() {
         this.store.dispatch(findPagedContributionChannelsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             limit: 100,
             page: 1
         }));
     }
 
-    create() {
-        this.showEditorDialog();
+    show() {
+        this.display = true;
     }
 
-    showEditorDialog() {
-        this.displayEditorDialog = true;
+    hide() {
+        this.display = true;
     }
 
-    hideEditorDialog() {
-        this.displayEditorDialog = true;
+    add() {
+        this.selected = null;
+        this.show();
     }
 
-    onCreate(channel:ContributionChannel) {
+    onSave(channel:ContributionChannel) {
         this.store.dispatch(saveContributionChannelAction(channel));
     }
 

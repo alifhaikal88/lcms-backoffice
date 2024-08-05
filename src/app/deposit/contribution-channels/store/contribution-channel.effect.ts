@@ -53,7 +53,7 @@ export class ContributionChannelEffects {
             ofType(lookupContributionChannelsAction),
             switchMap(action => this.depositService.lookupContributionChannels(action.filter)
                 .pipe(
-                    map((choices) => lookupContributionChannelsSuccessAction({choices:choices})),
+                    map((choices) => lookupContributionChannelsSuccessAction({choices: choices})),
                     catchError(error => of(lookupContributionChannelsErrorAction(error)))
                 )
             ),
@@ -74,7 +74,17 @@ export class ContributionChannelEffects {
             ofType(saveContributionChannelAction),
             switchMap(ContributionChannel => this.depositService.saveContributionChannel(ContributionChannel)
                 .pipe(
-                    map(success => saveContributionChannelSuccessAction(success)),
+                    concatMap(success => [
+                        saveContributionChannelSuccessAction(success),
+                        toastSuccessAction({
+                            payload: {
+                                life: 2000,
+                                severity: 'success',
+                                summary: 'Success',
+                                detail: 'Contribution channel has been saved'
+                            }
+                        })
+                    ]),
                     catchError(error => of(saveContributionChannelErrorAction(error)))
                 )
             ),

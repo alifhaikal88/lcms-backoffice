@@ -28,7 +28,7 @@ export class ContributorListPage implements OnInit {
         this.contributors$ = this.store.pipe(select(selectContributorResult));
 
         this.searchForm = this.fb.group({
-            keyword: [null, Validators.required],
+            filter: [null, Validators.required],
             year: [null, Validators.required],
         });
     }
@@ -50,7 +50,7 @@ export class ContributorListPage implements OnInit {
         const currentPage = (offset / limit) + 1;
 
         this.store.dispatch(findPagedContributorsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             limit: limit,
             page: currentPage
         }));
@@ -58,7 +58,7 @@ export class ContributorListPage implements OnInit {
 
     search() {
         this.store.dispatch(findPagedContributorsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             limit: 100,
             page: 1
         }));
@@ -66,7 +66,7 @@ export class ContributorListPage implements OnInit {
 
     reset() {
         this.store.dispatch(findPagedContributorsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             limit: 100,
             page: 1
         }));

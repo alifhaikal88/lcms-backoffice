@@ -278,6 +278,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         routerLink: ['/accounting/gazette-declarations/inbox']
                     },
                     {
+                        label: 'Program',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/withdrawal/programs']
+                    },
+                    {
                         label: 'Withdrawal Configuration',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/withdrawal/withdrawal-configurations']
@@ -354,21 +359,6 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                     //     icon: 'pi pi-fw pi-list',
                     //     routerLink: ['/withdrawal/withdrawal-escalation-configurations']
                     // },
-                    {
-                        label: 'Withdrawal Configurations',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['/withdrawal/withdrawal-configurations']
-                    },
-                    {
-                        label: 'Withdrawal Checklist',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['/withdrawal/withdrawal-checklists']
-                    },
-                    {
-                        label: 'Program',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['/withdrawal/programs']
-                    },
                     {
                         label: 'EOS Codes',
                         icon: 'pi pi-fw pi-list',

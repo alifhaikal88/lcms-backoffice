@@ -32,7 +32,7 @@ export class WithdrawalChecklistListPage implements OnInit {
         this.withdrawalChecklists$ = this.store.pipe(select(selectWithdrawalChecklistResult));
 
         this.searchForm = this.fb.group({
-            keyword: [null, Validators.required],
+            filter: [null, Validators.required],
         });
     }
 
@@ -53,7 +53,7 @@ export class WithdrawalChecklistListPage implements OnInit {
         const currentPage = (offset / limit) + 1;
 
         this.store.dispatch(findPagedWithdrawalChecklistsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             limit:100,
             page: currentPage
         }));
@@ -61,7 +61,7 @@ export class WithdrawalChecklistListPage implements OnInit {
 
     search() {
         this.store.dispatch(findPagedWithdrawalChecklistsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             limit:100,
             page: 1
         }));
@@ -69,7 +69,7 @@ export class WithdrawalChecklistListPage implements OnInit {
 
     reset() {
         this.store.dispatch(findPagedWithdrawalChecklistsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             limit:100,
             page: 1
         }));

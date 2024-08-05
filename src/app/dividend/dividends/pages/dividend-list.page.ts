@@ -28,7 +28,7 @@ export class DividendListPage implements OnInit {
         this.dividends$ = this.store.pipe(select(selectDividendResult));
 
         this.searchForm = this.fb.group({
-            keyword: [null, Validators.required],
+            filter: [null, Validators.required],
             year: [null, Validators.required],
         });
     }
@@ -50,21 +50,21 @@ export class DividendListPage implements OnInit {
         const currentPage = (offset / limit) + 1;
 
         this.store.dispatch(findPagedDividendsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             page: currentPage
         }));
     }
 
     search() {
         this.store.dispatch(findPagedDividendsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             page: 1
         }));
     }
 
     reset() {
         this.store.dispatch(findPagedDividendsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             page: 1
         }));
     }
