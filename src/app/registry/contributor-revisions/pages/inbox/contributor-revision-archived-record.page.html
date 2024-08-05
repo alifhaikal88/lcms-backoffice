@@ -39,7 +39,6 @@
     <ng-template let-columns pTemplate="header">
         <tr>
             <th class="col-1-5 text-left text-black-alpha-90">Ref No</th>
-            <th class="col-1-5 text-center text-black-alpha-90">Period</th>
             <th class="col-1-5 text-center text-black-alpha-90">Category</th>
             <th class="text-left text-black-alpha-90">Description</th>
             <th class="col-1-5 text-center text-black-alpha-90">Status</th>
@@ -49,7 +48,7 @@
     <ng-template let-rowData pTemplate="body">
         <tr>
             <td class="text-left">
-                {{rowData?.month | number:'2.0-0'}}/{{rowData?.year}}
+                {{rowData?.referenceNo}}
             </td>
             <td class="text-left">
                 {{rowData?.revisionCategory | contributorRevisionTypePipe}}

@@ -37,7 +37,6 @@ export class ContributorRevisionArchivedRecordPage implements OnInit, OnDestroy 
                 public router: Router) {
         this.searchForm = this.fb.group({
             filter: [''],
-            flowState: [null],
             fromDate: [new Date(new Date().getFullYear(), 0)],
             toDate: [new Date()],
         });
@@ -46,6 +45,7 @@ export class ContributorRevisionArchivedRecordPage implements OnInit, OnDestroy 
     ngOnInit() {
         this.contributorRevisionRecordResult$ = this.store.pipe(select(selectContributorRevisionRecordResult));
         this.contributorRevisionRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
+        this.search();
     }
 
     ngAfterViewInit() {
@@ -61,7 +61,6 @@ export class ContributorRevisionArchivedRecordPage implements OnInit, OnDestroy 
             filter: this.searchForm.controls['filter'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             limit: this.limit,
             page: 1,
         }));
@@ -97,7 +96,6 @@ export class ContributorRevisionArchivedRecordPage implements OnInit, OnDestroy 
             filter: this.searchForm.controls['filter'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             limit: this.limit,
             page: page,
         }));

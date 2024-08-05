@@ -578,14 +578,10 @@ export class RegistryService {
         return this.http.get<ContributorRevisionTaskSummaryResult>(url);
     }
 
-    findArchivedContributorRevisions(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<ContributorRevisionRecordSummaryResult> {
+    findArchivedContributorRevisions(filter: string, fromDate: Date, toDate: Date, limit: number, page: number): Observable<ContributorRevisionRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contributor-revisions/archived-records?filter=${filter}`;
+        url += limit ? `&limit=` + limit : `&limit=1`;
         url += page ? `&page=` + page : `&page=1`;
-        if (flowState) {
-            url += `&state=${flowState}`;
-        } else {
-            url += `&state=`;
-        }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
         return this.http.get<ContributorRevisionRecordSummaryResult>(url);
@@ -687,9 +683,9 @@ export class RegistryService {
         let url = `${this.ENDPOINT_API}/contribution-revisions/archived-records?filter=${filter}`;
         url += page ? `&page=` + page : `&page=1`;
         if (flowState) {
-            url += `&state=${flowState}`;
+            url += `&flowState=${flowState}`;
         } else {
-            url += `&state=`;
+            url += `&flowState=`;
         }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
