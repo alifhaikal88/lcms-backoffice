@@ -535,8 +535,9 @@ export class RegistryService {
     // audits
     findPagedContributorAccountAudits(fromDate: Date, toDate: Date, account: ContributorAccount, limit: number, page: number): Observable<ContributorAccountAuditResult> {
         let url = `${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/contributor-account-audits?`;
-        url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
+        url += fromDate ? `fromDate=` + formatDate(fromDate) : `fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
+        url += '&limit=' + limit;
         url += '&page=' + page;
         return this.http.get<ContributorAccountAuditResult>(url);
     }

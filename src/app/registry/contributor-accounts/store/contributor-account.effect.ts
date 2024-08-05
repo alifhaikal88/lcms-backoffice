@@ -43,18 +43,7 @@ import {
     reviseContributorAccountSuccessAction,
 } from '@app/registry/contributor-accounts/store/contributor-account.action';
 import {Router} from "@angular/router";
-import {
-    findPagedContributorServiceAuditsAction, findPagedContributorServiceAuditsErrorAction,
-    findPagedContributorServiceAuditsSuccessAction
-} from "@app/registry/contributor-services/store/contributor-service.action";
-import {
-    findContributorByIdAction,
-    reviseContributorAction, reviseContributorErrorAction,
-    reviseContributorSuccessAction
-} from "@app/registry/contributors/store/contributor.action";
-import {selectContributor} from "@app/registry/contributors/store/contributor.selector";
 import {TypedAction} from "@ngrx/store/src/models";
-import {Contributor} from "@app/shared/models/contributor.model";
 import {toastSuccessAction} from "@app/shared/store/toast.action";
 import {selectContributorAccount} from "@app/registry/contributor-accounts/store/contributor-account.selector";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";

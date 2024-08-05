@@ -30,6 +30,7 @@
                     <ng-template pTemplate="header">
                         <tr>
                             <th class="text-left text-black-alpha-90">Description</th>
+                            <th class="col-1 text-center text-black-alpha-90">User</th>
                             <th class="col-3 text-center text-black-alpha-90">Posted</th>
                         </tr>
                     </ng-template>
@@ -37,6 +38,9 @@
                         <tr>
                             <td class="text-left">
                                 {{ rowData?.description }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.user?.name }}
                             </td>
                             <td class="text-center">
                                 {{ rowData?.auditedDate | date:'yy-mm-dd hh:mm:ss' }}
