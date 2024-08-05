@@ -32,7 +32,7 @@ const reducer = createReducer(
         return {...state, contributionRevisionRecordResult: result};
     }),
     on(countContributorRevisionTaskSuccessAction, (state, count) => {
-        return {...state, contributionRevisionAssignedTaskCount: count};
+        return {...state, contributionRevisionTaskCount: count};
     }),
     on(findContributionRevisionTaskByTaskIdSuccessAction, (state, result) => {
         return {...state, contributionRevisionTask: result};
