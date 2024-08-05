@@ -16,7 +16,7 @@ export class ContributionCodeEditorDialog implements OnInit, OnDestroy {
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() contributionCode: ContributionCode | null = null;
-    @Output() onAdd: EventEmitter<ContributionCode> = new EventEmitter<ContributionCode>();
+    @Output() onSave: EventEmitter<ContributionCode> = new EventEmitter<ContributionCode>();
     @Output() onUpdate: EventEmitter<ContributionCode> = new EventEmitter<ContributionCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -42,17 +42,17 @@ export class ContributionCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     addContributionCode() {
-        const tag: ContributionCode = {
+        const code: ContributionCode = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(code);
         this.hide();
     }
 
     show() {
         this.isEdit = this.contributionCode != null;
         if (this.isEdit) {
-            this.editorForm.patchValue({contributionCode: this.contributionCode}); // todo
+            this.editorForm.patchValue(this.contributionCode);
         }
     }
 
@@ -62,7 +62,7 @@ export class ContributionCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }

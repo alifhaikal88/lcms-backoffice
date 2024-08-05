@@ -15,7 +15,7 @@ export class SectionCodeEditorDialog implements OnInit, OnDestroy {
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() sectionCode: SectionCode | null = null;
-    @Output() onAdd: EventEmitter<SectionCode> = new EventEmitter<SectionCode>();
+    @Output() onSave: EventEmitter<SectionCode> = new EventEmitter<SectionCode>();
     @Output() onUpdate: EventEmitter<SectionCode> = new EventEmitter<SectionCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -42,7 +42,7 @@ export class SectionCodeEditorDialog implements OnInit, OnDestroy {
         const tag: SectionCode = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(tag);
         this.hide();
     }
 
@@ -59,7 +59,7 @@ export class SectionCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }

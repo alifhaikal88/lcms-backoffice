@@ -114,7 +114,7 @@ export class CommonService {
     }
 
     saveCountryCode(countryCode: CountryCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/country-codes/${countryCode.id}`;
+        const url = `${this.ENDPOINT_API}/country-codes}`;
         return this.http.post<ApplicationSuccess>(url, countryCode);
     }
 

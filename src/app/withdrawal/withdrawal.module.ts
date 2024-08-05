@@ -699,10 +699,16 @@ import {TranslateModule} from "@ngx-translate/core";
             DisabilityWithdrawalEffects,
             WithdrawalAmendmentEffects,
             WithdrawalCancellationEffects,
+            UniversityCodeEffects,
         ]),
         TranslateModule,
     ],
     declarations: [
+        //university
+        UniversityCodeListPage,
+        UniversityCodeLookup,
+        UniversityCodeAutocomplete,
+        UniversityCodeEditorDialog,
         // withdrawal
         WithdrawalLandingPage,
         WithdrawalLookup,

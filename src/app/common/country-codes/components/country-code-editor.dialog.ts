@@ -15,7 +15,7 @@ export class CountryCodeEditorDialog implements OnInit, OnDestroy {
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() countryCode: CountryCode | null = null;
-    @Output() onAdd: EventEmitter<CountryCode> = new EventEmitter<CountryCode>();
+    @Output() onSave: EventEmitter<CountryCode> = new EventEmitter<CountryCode>();
     @Output() onUpdate: EventEmitter<CountryCode> = new EventEmitter<CountryCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -42,7 +42,7 @@ export class CountryCodeEditorDialog implements OnInit, OnDestroy {
         const tag: CountryCode = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(tag);
         this.hide();
     }
 
@@ -59,7 +59,7 @@ export class CountryCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }

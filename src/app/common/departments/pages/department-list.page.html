@@ -16,20 +16,26 @@
                 <button pRipple pButton
                         label="Reset"
                         type="button"
-                        class="mr-2 l-button bg-blue-600 w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"
+                        class="ltat-button mr-2"
                         (click)="reset()">
                 </button>
                 <button pRipple pButton
                         label="Search"
                         type="button"
-                        class="l-button bg-blue-600 w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"
+                        class="ltat-button mr-2"
                         (click)="search()">
+                </button>
+                <button pRipple pButton
+                        label="New"
+                        type="button"
+                        class="ltat-button-secondary"
+                        (click)="add()">
                 </button>
             </ng-template>
         </p-toolbar>
 
         <div class="lcms-list">
-            <div class="p-card px-3 py-3">
+            <div class="ltat-card">
                 <p-table
                     dataKey="id"
                     [value]="(departments$|async)?.data || []"
@@ -92,7 +98,7 @@
 </div>
 
 <lcms-department-editor-dialog
-    (onAdd)="onSave($event)"
+    (onSave)="onSave($event)"
     (onClose)="hide()"
     (onUpdate)="onUpdate($event)"
     [department]="selected"

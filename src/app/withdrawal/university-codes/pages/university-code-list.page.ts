@@ -3,7 +3,6 @@ import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
 import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
-import {UniversityCode, UniversityCodeResult} from '@app/shared/models/university-code.model';
 import {
     findPagedUniversityCodesAction,
     removeUniversityCodeAction,
@@ -11,9 +10,9 @@ import {
     updateUniversityCodeAction
 } from '@app/withdrawal/university-codes/store/university-code.action';
 import {selectUniversityCodeResult} from '@app/withdrawal/university-codes/store/university-code.selector';
+import {UniversityCode, UniversityCodeResult} from '@app/shared/models/university-code.model';
 import {LIMIT} from "@app/app.constants";
 import {FormBuilder, FormGroup} from "@angular/forms";
-import {downloadPdfReportAction} from "@app/report/store/report.action";
 
 @Component({
     selector: 'lcms-university-list-page',
@@ -21,7 +20,7 @@ import {downloadPdfReportAction} from "@app/report/store/report.action";
 })
 export class UniversityCodeListPage implements OnInit {
     universityCodes$: Observable<UniversityCodeResult>;
-    selected: UniversityCode | null = null;
+    selected!: UniversityCode;
     display: boolean = false;
     searchForm: FormGroup;
 
@@ -41,21 +40,30 @@ export class UniversityCodeListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedUniversityCodesAction({filter: this.searchForm.controls['filter'].value, limit: 100, page: 1}));
+        this.store.dispatch(findPagedUniversityCodesAction({
+            filter: this.searchForm.controls['filter'].value,
+            limit: 100,
+            page: 1
+        }));
     }
 
     reset() {
-        this.store.dispatch(findPagedUniversityCodesAction({filter: '', limit: 100, page: 1}));
+        this.store.dispatch(findPagedUniversityCodesAction({
+            filter: '',
+            limit: 100,
+            page: 1
+        }));
         this.searchForm.controls['filter'].setValue('');
     }
 
     loadUniversityCodes($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
+        const limit = $event.rows || 10;
+        const offset = $event.first || 0;
         const computedPage = (offset / limit) + 1;
         this.store.dispatch(findPagedUniversityCodesAction({
-            filter: this.searchForm.controls['filter'].value,
-            limit:100, page: computedPage,
+            filter: '',
+            limit: limit,
+            page: computedPage,
         }));
     }
 
@@ -68,7 +76,7 @@ export class UniversityCodeListPage implements OnInit {
     }
 
     add() {
-        this.selected = null;
+        //this.selected = null;
         this.show();
     }
 
@@ -80,7 +88,7 @@ export class UniversityCodeListPage implements OnInit {
     onSave(universityCode: UniversityCode): void {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
-            header: 'Save University Code',
+            header: 'Save State Code',
             accept: () => {
                 this.store.dispatch(saveUniversityCodeAction(universityCode));
             }
@@ -90,7 +98,7 @@ export class UniversityCodeListPage implements OnInit {
     onUpdate(universityCode: UniversityCode): void {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
-            header: 'Update University Code',
+            header: 'Update State Code',
             accept: () => {
                 this.store.dispatch(updateUniversityCodeAction(universityCode));
             }
@@ -100,21 +108,16 @@ export class UniversityCodeListPage implements OnInit {
     onDelete(universityCode: UniversityCode): void {
         this.confirmationService.confirm({
             message: 'Are you sure that you want to perform this action?',
-            header: 'Delete University Code',
+            header: 'Delete State Code',
             accept: () => {
                 this.store.dispatch(removeUniversityCodeAction(universityCode));
             }
         });
     }
 
-    print(){
-        let params:any;
-        this.store.dispatch(downloadPdfReportAction({
-            reportName: 'wdl_0004',
-            params: params
-        }));
-    }
     view(universityCode: UniversityCode) {
-        this.router.navigate(['/common/university-code', universityCode.code]);
+        this.router.navigate(['/data-management/university-codes', universityCode.code]);
     }
+
+    protected readonly LIMIT = LIMIT;
 }

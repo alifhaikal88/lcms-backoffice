@@ -19,7 +19,7 @@ import {selectContributionChannelResult} from '@app/deposit/contribution-channel
 })
 export class ContributionChannelListPage implements OnInit {
     contributionChannels$: Observable<ContributionChannelResult>;
-    selected: ContributionChannelResult | null = null;
+    selected: ContributionChannel | null = null;
     display: boolean = false;
     menuItems: MenuItem[] = [];
     searchForm: FormGroup;
@@ -37,8 +37,7 @@ export class ContributionChannelListPage implements OnInit {
     }
 
     ngOnInit(): void {
-        this.menuItems = [
-        ];
+        this.menuItems = [];
     }
 
     loadContributionChannels($event: any) {
@@ -82,8 +81,17 @@ export class ContributionChannelListPage implements OnInit {
         this.show();
     }
 
-    onSave(channel:ContributionChannel) {
+    edit(channel: ContributionChannel) {
+        this.selected = channel;
+        this.show();
+    }
+
+    onSave(channel: ContributionChannel) {
         this.store.dispatch(saveContributionChannelAction(channel));
+    }
+
+    onHide(hide: boolean) {
+        this.display = hide;
     }
 
     view(contribution: ContributionChannel) {

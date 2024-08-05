@@ -15,7 +15,7 @@ export class BankCodeEditorDialog implements OnInit, OnDestroy {
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() bankCode: BankCode | null = null;
-    @Output() onAdd: EventEmitter<BankCode> = new EventEmitter<BankCode>();
+    @Output() onSave: EventEmitter<BankCode> = new EventEmitter<BankCode>();
     @Output() onUpdate: EventEmitter<BankCode> = new EventEmitter<BankCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -42,7 +42,7 @@ export class BankCodeEditorDialog implements OnInit, OnDestroy {
         const tag: BankCode = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(tag);
         this.hide();
     }
 
@@ -59,7 +59,7 @@ export class BankCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }

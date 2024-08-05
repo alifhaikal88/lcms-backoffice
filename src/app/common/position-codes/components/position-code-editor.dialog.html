@@ -10,7 +10,7 @@
           styleClass="p-fluid">
     <p-toolbar styleClass="my-4 mb-3 relative p-4 border-round-3xl border-none">
         <ng-template pTemplate="left">
-            <div class="inter-bold uppercase text-white">Edit Position Code</div>
+            <div class="inter-bold uppercase text-white">{{ isEdit ? 'Edit Position Code' : 'New Position Code' }}</div>
         </ng-template>
     </p-toolbar>
     <ng-template pTemplate="content">
@@ -29,9 +29,11 @@
                     <label class="text-base" for="description">Description</label>
                 </div>
                 <div class="field col-8 mb-6">
-                    <input class="w-full" autofocus formControlName="description" id="description" pInputText required type="text"/>
-                    <small *ngIf="editorForm.controls['description'].touched && editorForm.controls['description'].invalid"
-                           class="p-error">Description is required.</small>
+                    <input class="w-full" autofocus formControlName="description" id="description" pInputText required
+                           type="text"/>
+                    <small
+                        *ngIf="editorForm.controls['description'].touched && editorForm.controls['description'].invalid"
+                        class="p-error">Description is required.</small>
                 </div>
             </div>
         </form>

@@ -196,6 +196,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         icon: 'pi pi-fw pi-folder',
                         routerLink: ['/withdrawal/withdrawal-cancellations/inbox']
                     },
+                    {
+                        label: 'University Codes',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/withdrawal/university-codes']
+                    },
                 ]
             },
             {separator: true},
@@ -415,11 +420,6 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         label: 'Position Codes',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/common/position-codes']
-                    },
-                    {
-                        label: 'University Codes',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['/common/university-codes']
                     },
                     {
                         label: 'Bank Codes',

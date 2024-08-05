@@ -15,7 +15,7 @@ export class DepartmentEditorDialog implements OnInit, OnDestroy {
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() department!: Department;
-    @Output() onAdd: EventEmitter<Department> = new EventEmitter<Department>();
+    @Output() onSave: EventEmitter<Department> = new EventEmitter<Department>();
     @Output() onUpdate: EventEmitter<Department> = new EventEmitter<Department>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -42,7 +42,7 @@ export class DepartmentEditorDialog implements OnInit, OnDestroy {
         const tag: Department = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(tag);
         this.hide();
     }
 
@@ -59,7 +59,7 @@ export class DepartmentEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }

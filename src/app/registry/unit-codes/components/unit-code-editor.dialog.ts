@@ -15,7 +15,7 @@ export class UnitCodeEditorDialog implements OnInit, OnDestroy {
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() unitCode: UnitCode | null = null;
-    @Output() onAdd: EventEmitter<UnitCode> = new EventEmitter<UnitCode>();
+    @Output() onSave: EventEmitter<UnitCode> = new EventEmitter<UnitCode>();
     @Output() onUpdate: EventEmitter<UnitCode> = new EventEmitter<UnitCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -42,7 +42,7 @@ export class UnitCodeEditorDialog implements OnInit, OnDestroy {
         const tag: UnitCode = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(tag);
         this.hide();
     }
 
@@ -59,7 +59,7 @@ export class UnitCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }

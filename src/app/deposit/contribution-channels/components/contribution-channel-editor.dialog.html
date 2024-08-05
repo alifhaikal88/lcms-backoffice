@@ -4,33 +4,45 @@
           [(visible)]="showDialog"
           [blockScroll]="true"
           [focusOnShow]="false"
-          [header]="'Edit'"
+          [showHeader]="false"
           [modal]="true"
-          [style]="{width: '720px',height: '420px'}"
+          [style]="{width: '720px',height: '650px'}"
           styleClass="p-fluid">
+    <p-toolbar styleClass="my-4 mb-3 relative p-4 border-round-3xl border-none">
+        <ng-template pTemplate="left">
+            <div class="inter-bold uppercase text-white">{{ isEdit ? 'Edit Contribution Channel' : 'New Contribution Channel' }}</div>
+        </ng-template>
+    </p-toolbar>
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">
-            <div class="field">
-                <label for="code">Code</label>
-                <input autofocus
-                formControlName="code"
-                id="code" pInputText
-                type="text"/>
-            </div>
-            <div class="field">
-                <label for="description">Description</label>
-                <input autofocus
-                formControlName="description"
-                id="description" pInputText
-                type="text"/>
-            </div>
-            <div class="field">
-                <label for="channelCategory">Category</label>
-                <lcms-contribution-channel-category-select
-                    id="channelCategory"
-                    formControlName="channelCategory"
-                    >
-                </lcms-contribution-channel-category-select>
+            <div class="formgrid grid mt-6">
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="code">Code</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <input autofocus
+                           formControlName="code"
+                           id="code" pInputText
+                           type="text"/>
+                </div>
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="description">Description</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <input autofocus
+                           formControlName="description"
+                           id="description" pInputText
+                           type="text"/>
+                </div>
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="channelCategory">Category</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <lcms-contribution-channel-category-select
+                        id="channelCategory"
+                        formControlName="channelCategory">
+                    </lcms-contribution-channel-category-select>
+                </div>
             </div>
         </form>
     </ng-template>

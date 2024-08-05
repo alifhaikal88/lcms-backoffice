@@ -85,7 +85,18 @@ export class ContributionChannelEffects {
                             }
                         })
                     ]),
-                    catchError(error => of(saveContributionChannelErrorAction(error)))
+                    catchError(error => of(
+                        saveContributionChannelErrorAction(error),
+                        toastSuccessAction({
+                            payload: {
+                                life: 2000,
+                                severity: 'error',
+                                summary: 'Error saving Contribution channel',
+                                detail: error.error.message,
+                            }
+                        })
+
+                    ))
                 )
             ),
         ));

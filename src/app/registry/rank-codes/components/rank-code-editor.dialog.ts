@@ -15,7 +15,7 @@ export class RankCodeEditorDialog implements OnInit, OnDestroy {
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() rankCode: RankCode | null = null;
-    @Output() onAdd: EventEmitter<RankCode> = new EventEmitter<RankCode>();
+    @Output() onSave: EventEmitter<RankCode> = new EventEmitter<RankCode>();
     @Output() onUpdate: EventEmitter<RankCode> = new EventEmitter<RankCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -42,7 +42,7 @@ export class RankCodeEditorDialog implements OnInit, OnDestroy {
         const tag: RankCode = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(tag);
         this.hide();
     }
 
@@ -59,7 +59,7 @@ export class RankCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }

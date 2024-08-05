@@ -18,7 +18,7 @@ export class ContributorAccountJournalEntryEditorDialog implements OnInit, OnDes
     @Input() showDialog: boolean = false;
     @Input() contributorAccountJournal!: ContributorAccountJournal;
     @Input() contributorAccountJournalEntry!: ContributorAccountJournalEntry | null;
-    @Output() onAdd: EventEmitter<ContributorAccountJournalEntry> = new EventEmitter<ContributorAccountJournalEntry>();
+    @Output() onSave: EventEmitter<ContributorAccountJournalEntry> = new EventEmitter<ContributorAccountJournalEntry>();
     @Output() onUpdate: EventEmitter<ContributorAccountJournalEntry> = new EventEmitter<ContributorAccountJournalEntry>();
     @Output() onDelete: EventEmitter<ContributorAccountJournalEntry> = new EventEmitter<ContributorAccountJournalEntry>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
@@ -49,7 +49,7 @@ export class ContributorAccountJournalEntryEditorDialog implements OnInit, OnDes
         const obj: ContributorAccountJournalEntry = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(obj);
+        this.onSave.emit(obj);
         this.hide();
     }
 
@@ -76,7 +76,7 @@ export class ContributorAccountJournalEntryEditorDialog implements OnInit, OnDes
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onDelete.unsubscribe();
     }

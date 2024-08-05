@@ -4,9 +4,9 @@
           [(visible)]="showDialog"
           [blockScroll]="true"
           [focusOnShow]="false"
-          [header]="isEdit? 'Edit Account Code' : 'Add Account Code'"
+          [showHeader]="false"
           [modal]="true"
-          [style]="{width: '720px'}"
+          [style]="{width: '720px',height: '650px'}"
           styleClass="p-fluid">
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">

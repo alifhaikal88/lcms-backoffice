@@ -15,7 +15,7 @@ export class WithdrawalEscalationConfigurationEditorDialog implements OnInit, On
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() configuration!: WithdrawalEscalationConfiguration;
-    @Output() onAdd: EventEmitter<WithdrawalEscalationConfiguration> = new EventEmitter<WithdrawalEscalationConfiguration>();
+    @Output() onSave: EventEmitter<WithdrawalEscalationConfiguration> = new EventEmitter<WithdrawalEscalationConfiguration>();
     @Output() onUpdate: EventEmitter<WithdrawalEscalationConfiguration> = new EventEmitter<WithdrawalEscalationConfiguration>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -42,7 +42,7 @@ export class WithdrawalEscalationConfigurationEditorDialog implements OnInit, On
         const tag: WithdrawalEscalationConfiguration = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(tag);
         this.hide();
     }
 
@@ -59,7 +59,7 @@ export class WithdrawalEscalationConfigurationEditorDialog implements OnInit, On
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }

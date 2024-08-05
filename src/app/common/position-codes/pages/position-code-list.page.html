@@ -16,87 +16,91 @@
                 <button pRipple pButton
                         label="Reset"
                         type="button"
-                        class="mr-2 l-button bg-blue-600 w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"
+                        class="mr-2 ltat-button"
                         (click)="reset()">
                 </button>
                 <button pRipple pButton
                         label="Search"
                         type="button"
-                        class="l-button bg-blue-600 w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"
+                        class="mr-2 ltat-button"
                         (click)="search()">
+                </button>
+                <button pRipple pButton
+                        label="New"
+                        type="button"
+                        class="mr-2 ltat-button-secondary"
+                        (click)="add()">
                 </button>
             </ng-template>
         </p-toolbar>
-
-        <div class="lcms-list">
-            <div class="p-card p-3 border-none border-round-3xl shadow-none">
-                <p-table
-                    dataKey="id"
-                    [value]="(positionCodes$|async)?.data || []"
-                    [lazy]="true"
-                    (onLazyLoad)="loadPositionCodes($event)"
-                    [globalFilterFields]="['code', 'description']"
-                    [rowHover]="true"
-                    [showCurrentPageReport]="true">
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th class="col-1 text-left text-black-alpha-90">Code</th>
-                            <th class="text-left text-black-alpha-90">Name</th>
-                            <th class="col-1 text-center text-black-alpha-90">Level</th>
-                            <th class="col-1 text-center text-black-alpha-90">Action</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template let-rowData pTemplate="body">
-                        <tr>
-                            <td class="text-left">
-                                {{ rowData?.code }}
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.description }}
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.level }}
-                            </td>
-                            <td class="text-center">
-                                <p-button (click)="update(rowData)"
-                                          [icon]="'pi pi-pencil'"
-                                          [pTooltip]="'Edit'"
-                                          class="ml-1 lcms-list-menu-icon"
-                                          pRipple>
-                                </p-button>
-                                <p-button (click)="onDelete(rowData)"
-                                          [icon]="'pi pi-trash'"
-                                          [pTooltip]="'Delete'"
-                                          class="ml-1 lcms-list-menu-icon"
-                                          pRipple>
-                                </p-button>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="summary">
-                        <div class="flex align-items-center justify-content-center">
-                            In total, there are {{ (positionCodes$|async)?.totalSize }}
-                            position codes.
-                        </div>
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
-                <p-paginator
-                    (onPageChange)="loadPositionCodes($event)"
-                    [rows]="LIMIT"
-                    [totalRecords]="(positionCodes$|async)?.totalSize || 0"
-                    [rowsPerPageOptions]="[10, 20, 30]"/>
-            </div>
+        <div class="ltat-card">
+            <p-table
+                class="ltat-table"
+                dataKey="id"
+                [value]="(positionCodes$|async)?.data || []"
+                [lazy]="true"
+                (onLazyLoad)="loadPositionCodes($event)"
+                [globalFilterFields]="['code', 'description']"
+                [rowHover]="true"
+                [showCurrentPageReport]="true">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-1 text-left text-black-alpha-90">Code</th>
+                        <th class="text-left text-black-alpha-90">Name</th>
+                        <th class="col-1 text-center text-black-alpha-90">Level</th>
+                        <th class="col-1 text-center text-black-alpha-90">Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body">
+                    <tr>
+                        <td class="text-left">
+                            {{ rowData?.code }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.description }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.level }}
+                        </td>
+                        <td class="text-center">
+                            <p-button (click)="update(rowData)"
+                                      [icon]="'pi pi-pencil'"
+                                      [pTooltip]="'Edit'"
+                                      class="ml-1 lcms-list-menu-icon"
+                                      pRipple>
+                            </p-button>
+                            <p-button (click)="onDelete(rowData)"
+                                      [icon]="'pi pi-trash'"
+                                      [pTooltip]="'Delete'"
+                                      class="ml-1 lcms-list-menu-icon"
+                                      pRipple>
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                    <div class="flex align-items-center justify-content-center">
+                        In total, there are {{ (positionCodes$|async)?.totalSize }}
+                        position codes.
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
+            <p-paginator
+                (onPageChange)="loadPositionCodes($event)"
+                [rows]="LIMIT"
+                [totalRecords]="(positionCodes$|async)?.totalSize || 0"
+                [rowsPerPageOptions]="[10, 20, 30]"/>
         </div>
     </div>
 </div>
 
 <lcms-position-code-editor-dialog
-    (onAdd)="onSave($event)"
+    (onSave)="onSave($event)"
     (onClose)="hide()"
     (onUpdate)="onUpdate($event)"
     [positionCode]="selected"

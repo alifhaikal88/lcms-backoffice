@@ -15,7 +15,7 @@ export class AccountCodeEditorDialog implements OnInit, OnDestroy {
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() accountCode: AccountCode | null = null;
-    @Output() onAdd: EventEmitter<AccountCode> = new EventEmitter<AccountCode>();
+    @Output() onSave: EventEmitter<AccountCode> = new EventEmitter<AccountCode>();
     @Output() onUpdate: EventEmitter<AccountCode> = new EventEmitter<AccountCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -42,7 +42,7 @@ export class AccountCodeEditorDialog implements OnInit, OnDestroy {
         const tag: AccountCode = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(tag);
         this.hide();
     }
 
@@ -59,7 +59,7 @@ export class AccountCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }

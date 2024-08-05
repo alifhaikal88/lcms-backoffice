@@ -15,7 +15,7 @@ export class EscalationCodeEditorDialog implements OnInit, OnDestroy {
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() escalationCode: EscalationCode | null = null;
-    @Output() onAdd: EventEmitter<EscalationCode> = new EventEmitter<EscalationCode>();
+    @Output() onSave: EventEmitter<EscalationCode> = new EventEmitter<EscalationCode>();
     @Output() onUpdate: EventEmitter<EscalationCode> = new EventEmitter<EscalationCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -42,7 +42,7 @@ export class EscalationCodeEditorDialog implements OnInit, OnDestroy {
         const tag: EscalationCode = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(tag);
         this.hide();
     }
 
@@ -59,7 +59,7 @@ export class EscalationCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }

@@ -9,13 +9,12 @@ import {PositionCode} from "@app/shared/models/position-code.model";
 })
 
 export class PositionCodeEditorDialog implements OnInit, OnDestroy {
-
     editorForm: FormGroup;
     isEdit: boolean = false;
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() positionCode!: PositionCode;
-    @Output() onAdd: EventEmitter<PositionCode> = new EventEmitter<PositionCode>();
+    @Output() onSave: EventEmitter<PositionCode> = new EventEmitter<PositionCode>();
     @Output() onUpdate: EventEmitter<PositionCode> = new EventEmitter<PositionCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -42,7 +41,7 @@ export class PositionCodeEditorDialog implements OnInit, OnDestroy {
         const tag: PositionCode = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(tag);
         this.hide();
     }
 
@@ -59,7 +58,7 @@ export class PositionCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }

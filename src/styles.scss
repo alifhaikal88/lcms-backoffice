@@ -375,10 +375,6 @@ p-password input {
 
 
 
-
-
-
-
 .l-button-draft {
     background-color: black;
     color: white;
@@ -401,6 +397,7 @@ p-password input {
     background-color: $lcms-light-blue-600;
     color: white;
 }
+
 
 
 
@@ -570,3 +567,69 @@ p-password input {
     border: 0 none;
 }
 
+
+.ltat-button {
+    @extend .p-button !optional;
+    @extend .bg-blue-600 !optional;
+    @extend .w-9rem !optional;
+    @extend .text-sm !optional;
+    @extend .uppercase !optional;
+    @extend .font-bold !optional;
+    @extend .d-flex !optional; // PrimeFlex class for display: flex;
+    @extend .align-items-center !optional;
+    @extend .border-round-3xl !optional;
+    @extend .border-none !optional;
+    // todo: use primeflex utility classes
+    padding: 0.75rem !important;
+    background-color: black;
+    color: white;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.ltat-button-secondary {
+    @extend .p-button-secondary !optional;
+    @extend .bg-gray-600 !optional;
+    @extend .w-9rem !optional;
+    @extend .text-sm !optional;
+    @extend .uppercase !optional;
+    @extend .font-bold !optional;
+    @extend .d-flex !optional; // PrimeFlex class for display: flex;
+    @extend .align-items-center !optional;
+    @extend .border-round-3xl !optional;
+    @extend .border-none !optional;
+    // todo: use primeflex utility classes
+    padding: 0.75rem !important;
+    background-color: black;
+    color: white;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.ltat-card {
+    @extend .p-card; // Extend PrimeNG p-card styles
+    // Extend PrimeFlex utility classes
+    @extend .p-3 !optional; // Adds padding: 1rem;
+    @extend .border-none !optional; // Removes border
+    @extend .border-round-3xl !optional; // Adds large border-radius
+    @extend .shadow-none !optional; // Removes shadow
+}
+
+.ltat-table {
+    width: 100%; // PrimeFlex does not directly offer a utility for 100% width, so set this directly
+    th, td {
+        @extend .p-py-2 !optional; // PrimeFlex for padding-y: 0.75rem
+        @extend .p-px-3 !optional;; // PrimeFlex for padding-x: 0.75rem
+        @extend .text-left !optional;; // PrimeFlex for text-align: left
+    }
+
+    th {
+        font-family: 'Inter', sans-serif;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: var(--gray-600);
+        background-color: #f1f1f1; // Custom background color for headers
+    }
+
+    td.text-center {
+        @extend .text-center; // PrimeFlex for text-align: center
+    }
+}

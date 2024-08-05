@@ -76,7 +76,7 @@ export class PositionCodeListPage implements OnInit {
     }
 
     add() {
-        //this.selected = null;
+        this.selected = null;
         this.show();
     }
 

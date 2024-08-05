@@ -15,7 +15,7 @@ export class StateCodeEditorDialog implements OnInit, OnDestroy {
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() stateCode!: StateCode;
-    @Output() onAdd: EventEmitter<StateCode> = new EventEmitter<StateCode>();
+    @Output() onSave: EventEmitter<StateCode> = new EventEmitter<StateCode>();
     @Output() onUpdate: EventEmitter<StateCode> = new EventEmitter<StateCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -42,7 +42,7 @@ export class StateCodeEditorDialog implements OnInit, OnDestroy {
         const tag: StateCode = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(tag);
         this.hide();
     }
 
@@ -59,7 +59,7 @@ export class StateCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }

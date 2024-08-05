@@ -109,6 +109,7 @@ import {PositionCodeEditorDialog} from "@app/common/position-codes/components/po
         BusinessYearAutocomplete,
         BusinessMonthAutocomplete,
         AccountCodeAutocomplete,
+        AccountCodeLookup,
     ],
     providers: [
         CommonService,

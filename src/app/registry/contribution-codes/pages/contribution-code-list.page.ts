@@ -72,7 +72,7 @@ export class ContributionCodeListPage implements OnInit {
         this.show();
     }
 
-    update(contributionCode: ContributionCode) {
+    edit(contributionCode: ContributionCode) {
         this.selected = contributionCode;
         this.show();
     }

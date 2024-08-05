@@ -15,7 +15,7 @@ export class DischargeCodeEditorDialog implements OnInit, OnDestroy {
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() dischargeCode: DischargeCode | null = null;
-    @Output() onAdd: EventEmitter<DischargeCode> = new EventEmitter<DischargeCode>();
+    @Output() onSave: EventEmitter<DischargeCode> = new EventEmitter<DischargeCode>();
     @Output() onUpdate: EventEmitter<DischargeCode> = new EventEmitter<DischargeCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -43,7 +43,7 @@ export class DischargeCodeEditorDialog implements OnInit, OnDestroy {
         const tag: DischargeCode = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(tag);
         this.hide();
     }
 
@@ -60,7 +60,7 @@ export class DischargeCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }
