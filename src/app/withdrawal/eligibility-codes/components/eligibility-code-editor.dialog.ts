@@ -49,7 +49,9 @@ export class EligibilityCodeEditorDialog implements OnInit, OnDestroy {
     show() {
         this.isEdit = this.eligibilityCode != null;
         if (this.isEdit) {
-            this.editorForm.patchValue({eligibilityCode: this.eligibilityCode}); // todo
+            this.editorForm.patchValue(this.eligibilityCode);
+        } else {
+            this.editorForm.reset();
         }
     }
 

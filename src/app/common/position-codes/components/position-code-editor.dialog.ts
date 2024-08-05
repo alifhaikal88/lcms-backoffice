@@ -49,6 +49,8 @@ export class PositionCodeEditorDialog implements OnInit, OnDestroy {
         this.isEdit = this.positionCode != null;
         if (this.isEdit) {
             this.editorForm.patchValue(this.positionCode);
+        } else {
+            this.editorForm.reset();
         }
     }
 

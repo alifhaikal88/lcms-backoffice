@@ -49,7 +49,9 @@ export class UniversityCodeEditorDialog implements OnInit, OnDestroy {
     show() {
         this.isEdit = this.universityCode != null;
         if (this.isEdit) {
-            this.editorForm.patchValue({universityCode: this.universityCode}); // todo
+            this.editorForm.patchValue(this.universityCode);
+        } else {
+            this.editorForm.reset();
         }
     }
 

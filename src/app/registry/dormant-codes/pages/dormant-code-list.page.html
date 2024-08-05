@@ -16,18 +16,19 @@
                 <button pRipple pButton
                         label="Reset"
                         type="button"
-                        class="mr-2 l-button bg-blue-600 w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"
+                        class="ltat-button mr-2"
                         (click)="reset()">
                 </button>
                 <button pRipple pButton
                         label="Search"
                         type="button"
-                        class="mr-2"
+                        class="ltat-button mr-2"
                         (click)="search()">
                 </button>
                 <button pRipple pButton
                         label="New"
                         type="button"
+                        class="ltat-button-secondary"
                         (click)="show()">
                 </button>
             </ng-template>
@@ -63,7 +64,7 @@
                             {{ rowData?.description }}
                         </td>
                         <td class="text-center">
-                            <p-button (click)="update(rowData)"
+                            <p-button (click)="edit(rowData)"
                                       [icon]="'pi pi-pencil'"
                                       [pTooltip]="'Edit'"
                                       class="ml-1 lcms-list-menu-icon"

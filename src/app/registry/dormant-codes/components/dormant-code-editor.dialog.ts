@@ -39,17 +39,17 @@ export class DormantCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     addDormantCode() {
-        const tag: DormantCode = {
+        const code: DormantCode = {
             ...this.editorForm.value
         };
-        this.onSave.emit(tag);
+        this.onSave.emit(code);
         this.hide();
     }
 
     show() {
         this.isEdit = this.dormantCode != null;
         if (this.isEdit) {
-            this.editorForm.patchValue({dormantCode: this.dormantCode}); // todo
+            this.editorForm.patchValue(this.dormantCode);
         }
     }
 

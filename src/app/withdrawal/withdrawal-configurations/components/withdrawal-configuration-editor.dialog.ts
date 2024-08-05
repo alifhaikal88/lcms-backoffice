@@ -50,6 +50,8 @@ export class WithdrawalConfigurationEditorDialog implements OnInit, OnDestroy {
         this.isEdit = this.configuration != null;
         if (this.isEdit) {
             this.editorForm.patchValue(this.configuration);
+        } else {
+            this.editorForm.reset();
         }
     }
 

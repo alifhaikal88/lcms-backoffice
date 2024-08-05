@@ -50,6 +50,8 @@ export class StateCodeEditorDialog implements OnInit, OnDestroy {
         this.isEdit = this.stateCode != null;
         if (this.isEdit) {
             this.editorForm.patchValue(this.stateCode);
+        } else {
+            this.editorForm.reset();
         }
     }
 

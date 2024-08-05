@@ -50,6 +50,8 @@ export class DepartmentEditorDialog implements OnInit, OnDestroy {
         this.isEdit = this.department != null;
         if (this.isEdit) {
             this.editorForm.patchValue(this.department);
+        } else {
+            this.editorForm.reset();
         }
     }
 

@@ -49,7 +49,9 @@ export class EscalationCodeEditorDialog implements OnInit, OnDestroy {
     show() {
         this.isEdit = this.escalationCode != null;
         if (this.isEdit) {
-            this.editorForm.patchValue({escalationCode: this.escalationCode}); // todo
+            this.editorForm.patchValue(this.escalationCode);
+        } else {
+            this.editorForm.reset();
         }
     }
 

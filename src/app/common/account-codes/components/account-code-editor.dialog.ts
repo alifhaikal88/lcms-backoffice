@@ -39,17 +39,19 @@ export class AccountCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     addAccountCode() {
-        const tag: AccountCode = {
+        const code: AccountCode = {
             ...this.editorForm.value
         };
-        this.onSave.emit(tag);
+        this.onSave.emit(code);
         this.hide();
     }
 
     show() {
         this.isEdit = this.accountCode != null;
         if (this.isEdit) {
-            this.editorForm.patchValue({accountCode: this.accountCode}); // todo
+            this.editorForm.patchValue(this.accountCode);
+        } else {
+            this.editorForm.reset();
         }
     }
 

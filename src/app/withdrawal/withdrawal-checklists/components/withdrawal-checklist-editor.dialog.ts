@@ -13,7 +13,7 @@ export class WithdrawalChecklistEditorDialog implements OnInit, OnDestroy {
     editorForm: FormGroup;
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
-    @Input() WithdrawalChecklist: WithdrawalChecklist;
+    @Input() withdrawalChecklist: WithdrawalChecklist;
     @Output() update: EventEmitter<WithdrawalChecklist> = new EventEmitter<WithdrawalChecklist>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -28,16 +28,15 @@ export class WithdrawalChecklistEditorDialog implements OnInit, OnDestroy {
 
     doUpdate() {
         const value: WithdrawalChecklist = {
-            ...this.WithdrawalChecklist,
+            ...this.withdrawalChecklist,
             ...this.editorForm.value
         };
         this.update.emit(value);
         this.hide();
     }
 
-
     show() {
-        this.editorForm.patchValue(this.WithdrawalChecklist);
+        this.editorForm.patchValue(this.withdrawalChecklist);
     }
 
     hide() {

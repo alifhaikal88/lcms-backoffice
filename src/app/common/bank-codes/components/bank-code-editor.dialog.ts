@@ -50,6 +50,8 @@ export class BankCodeEditorDialog implements OnInit, OnDestroy {
         this.isEdit = this.bankCode != null;
         if (this.isEdit) {
             this.editorForm.patchValue(this.bankCode);
+        } else {
+            this.editorForm.reset();
         }
     }
 

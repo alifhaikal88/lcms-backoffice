@@ -72,7 +72,7 @@ export class DormantCodeListPage implements OnInit {
         this.show();
     }
 
-    update(dormantCode: DormantCode) {
+    edit(dormantCode: DormantCode) {
         this.selected = dormantCode;
         this.show();
     }
