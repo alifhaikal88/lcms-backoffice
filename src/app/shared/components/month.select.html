@@ -1,8 +1,10 @@
 <span class="md-inputfield">
-<p-dropdown (ngModelChange)="writeValue($event)"
-            [ngModel]="option"
-            [options]="options"
-            [placeholder]="'Select month'"
-            [showClear]="false"
-            id="month"></p-dropdown>
+    <p-dropdown (ngModelChange)="writeValue($event)"
+                [ngModel]="option"
+                [options]="options"
+                [placeholder]="'Select month'"
+                [showClear]="false"
+                appendTo="body"
+                id="month">
+    </p-dropdown>
 </span>
