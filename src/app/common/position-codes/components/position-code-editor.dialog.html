@@ -16,19 +16,19 @@
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">
             <div class="formgrid grid mt-6">
-                <div class="field col-6 mb-6">
+                <div class="field col-4 mb-6 align-content-center">
                     <label class="text-base" for="code">Code</label>
                 </div>
-                <div class="field col-6 mb-6">
+                <div class="field col-8 mb-6">
                     <input class="w-full" autofocus formControlName="code" id="code" pInputText required type="text"/>
                     <small *ngIf="editorForm.controls['code'].touched && editorForm.controls['code'].invalid"
                            class="p-error">Code is required.</small>
                 </div>
 
-                <div class="field col-6 mb-6">
+                <div class="field col-4 mb-6 align-content-center">
                     <label class="text-base" for="description">Description</label>
                 </div>
-                <div class="field col-6 mb-6">
+                <div class="field col-8 mb-6">
                     <input class="w-full" autofocus formControlName="description" id="description" pInputText required type="text"/>
                     <small *ngIf="editorForm.controls['description'].touched && editorForm.controls['description'].invalid"
                            class="p-error">Description is required.</small>
