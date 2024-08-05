@@ -340,6 +340,9 @@ p-password input {
 }
 
 .l-number-card {
+    label {
+        color: white;
+    }
     &.p-card {
         p {
             font-size: 1.2rem !important;
