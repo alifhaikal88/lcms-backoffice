@@ -30,7 +30,7 @@ export class VoucherListPage implements OnInit {
         this.vouchers$ = this.store.pipe(select(selectVoucherResult));
 
         this.searchForm = this.fb.group({
-            keyword: [null, Validators.required],
+            filter: [null, Validators.required],
             voucherStatus: [VoucherStatus.PAID, Validators.required],
         });
     }
@@ -41,7 +41,7 @@ export class VoucherListPage implements OnInit {
             {label: 'Delete', icon: 'pi pi-fw pi-trash', command: () => this.doSomething()},
         ];
         this.store.dispatch(findPagedVouchersAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '', limit:100,
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '', limit:100,
             page: 1
         }));
     }
@@ -56,14 +56,14 @@ export class VoucherListPage implements OnInit {
         const currentPage = (offset / limit) + 1;
 
         this.store.dispatch(findPagedVouchersAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '', limit: limit,
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '', limit: limit,
             page: currentPage
         }));
     }
 
     search() {
         this.store.dispatch(findPagedVouchersAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             limit:100,
             page: 1
         }));
@@ -71,7 +71,7 @@ export class VoucherListPage implements OnInit {
 
     reset() {
         this.store.dispatch(findPagedVouchersAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             limit:100,
             page: 1
         }));

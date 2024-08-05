@@ -28,7 +28,7 @@ export class ContributionListPage implements OnInit {
         this.contributions$ = this.store.pipe(select(selectContributionResult));
 
         this.searchForm = this.fb.group({
-            keyword: [null, Validators.required],
+            filter: [null, Validators.required],
             year: [null, Validators.required],
         });
     }
@@ -50,7 +50,7 @@ export class ContributionListPage implements OnInit {
         const currentPage = (offset / limit) + 1;
 
         this.store.dispatch(findPagedContributionsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             limit: limit,
             page: currentPage
         }));
@@ -58,7 +58,7 @@ export class ContributionListPage implements OnInit {
 
     search() {
         this.store.dispatch(findPagedContributionsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             limit: 100,
             page: 1
         }));
@@ -66,7 +66,7 @@ export class ContributionListPage implements OnInit {
 
     reset() {
         this.store.dispatch(findPagedContributionsAction({
-            filter: this.searchForm.controls['keyword'].value ? this.searchForm.controls['keyword'].value : '',
+            filter: this.searchForm.controls['filter'].value ? this.searchForm.controls['filter'].value : '',
             limit: 100,
             page: 1
         }));
