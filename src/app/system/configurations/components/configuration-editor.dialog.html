@@ -4,29 +4,43 @@
           [(visible)]="showDialog"
           [blockScroll]="true"
           [focusOnShow]="false"
-          [header]="isEdit? 'Edit Configuration' : 'Add Configuration'"
+          [showHeader]="false"
           [modal]="true"
-          [style]="{width: '720px'}"
+          [style]="{width: '720px',height: '650px'}"
           styleClass="p-fluid">
+    <p-toolbar styleClass="my-4 mb-3 relative p-4 border-round-3xl border-none">
+        <ng-template pTemplate="left">
+            <div class="inter-bold uppercase text-white">{{ isEdit ? 'Edit Configuration' : 'Add Configuration' }}</div>
+        </ng-template>
+    </p-toolbar>
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">
-            <div class="field">
-                <label for="name">Code</label>
-                <input autofocus formControlName="code" id="code" pInputText required type="text"/>
-                <small *ngIf="editorForm.controls['code'].touched && editorForm.controls['code'].invalid"
-                       class="p-error">Code is required.</small>
-            </div>
-            <div class="field">
-                <label for="name">Description</label>
-                <input autofocus formControlName="description" id="description" pInputText required type="text"/>
-                <small *ngIf="editorForm.controls['description'].touched && editorForm.controls['description'].invalid"
-                       class="p-error">Description is required.</small>
+            <div class="formgrid grid mt-6">
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="code">Code</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <input class="w-full" autofocus formControlName="code" id="code" pInputText required type="text"/>
+                    <small *ngIf="editorForm.controls['code'].touched && editorForm.controls['code'].invalid"
+                           class="p-error">Code is required.</small>
+                </div>
+
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="description">Description</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <input class="w-full" autofocus formControlName="description" id="description" pInputText required
+                           type="text"/>
+                    <small
+                        *ngIf="editorForm.controls['description'].touched && editorForm.controls['description'].invalid"
+                        class="p-error">Description is required.</small>
+                </div>
             </div>
         </form>
     </ng-template>
     <ng-template pTemplate="footer">
         <button (click)="hide()"
-                class="l-button w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"
+                class="ltat-button-secondary"
                 icon="pi pi-times"
                 label="Cancel"
                 pButton
@@ -35,6 +49,7 @@
         <button (click)="isEdit? updateConfiguration(): addConfiguration()"
                 [label]="isEdit? 'Update':'Save'"
                 [disabled]="editorForm.invalid"
+                class="ltat-button"
                 icon="pi pi-check"
                 pButton
                 pRipple>
