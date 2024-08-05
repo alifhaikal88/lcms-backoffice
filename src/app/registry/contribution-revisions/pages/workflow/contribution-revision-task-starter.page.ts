@@ -4,7 +4,7 @@ import {Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {
-    startContributionRevisionTaskAction
+    startSingleContributionRevisionTaskAction
 } from "@app/registry/contribution-revisions/store/contribution-revision.action";
 import {ContributionRevisionTaskStarter} from "@app/shared/models/contribution-revision-task-starter.model";
 
@@ -35,6 +35,6 @@ export class ContributionRevisionTaskStarterPage implements OnInit {
         const value: ContributionRevisionTaskStarter = {
             ...this.editorForm.value
         };
-        this.store.dispatch(startContributionRevisionTaskAction(value));
+        this.store.dispatch(startSingleContributionRevisionTaskAction(value));
     }
 }

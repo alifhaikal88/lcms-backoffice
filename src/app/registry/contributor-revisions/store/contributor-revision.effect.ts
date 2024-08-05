@@ -36,11 +36,17 @@ import {
     releaseContributorRevisionTaskSuccessAction,
     removeContributorRevisionTaskAction,
     removeContributorRevisionTaskSuccessAction,
-    startContributorRevisionTaskAction,
+    startSingleContributorRevisionTaskAction,
     startContributorRevisionTaskSuccessAction,
     updateContributorRevisionAction,
-    updateContributorRevisionSuccessAction
+    updateContributorRevisionSuccessAction,
+    startBundleContributorRevisionTaskAction,
+    startBundleContributorRevisionTaskSuccessAction
 } from "@app/registry/contributor-revisions/store/contributor-revision.action";
+import {
+    startBundleContributionRevisionTaskAction,
+    startBundleContributionRevisionTaskSuccessAction
+} from "@app/registry/contribution-revisions/store/contribution-revision.action";
 
 @Injectable()
 export class ContributorRevisionEffects {
@@ -180,10 +186,10 @@ export class ContributorRevisionEffects {
             )
         ));
 
-    startContributorRevisionTask$ = createEffect(() =>
+    startSingleContributorRevisionTask$ = createEffect(() =>
         this.action$.pipe(
-            ofType(startContributorRevisionTaskAction),
-            switchMap(action => this.registryService.startContributorRevisionTask(action)
+            ofType(startSingleContributorRevisionTaskAction),
+            switchMap(action => this.registryService.startSingleContributorRevisionTask(action)
                 .pipe(
                     map((success: ApplicationSuccess) => {
                         this.router.navigate(['registry/contributor-revisions/workflow/task', success.result]);
@@ -200,6 +206,27 @@ export class ContributorRevisionEffects {
                 ))
         ));
 
+
+    startBundleContributorRevisionTask$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(startBundleContributorRevisionTaskAction),
+            switchMap((action) => this.registryService.startBundleContributorRevisionTask(action)
+                .pipe(
+                    map((success) => {
+                        this.router.navigate(['registry/contributor-revisions/workflow/task', success.result]);
+                        return startBundleContributorRevisionTaskSuccessAction(success);
+                    }),
+                    catchError(err => of(
+                        toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                )))
+    )
 
     completeContributorRevisionTask$ = createEffect(() =>
         this.action$.pipe(

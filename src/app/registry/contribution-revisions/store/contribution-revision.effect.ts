@@ -33,8 +33,10 @@ import {
     releaseContributionRevisionTaskSuccessAction,
     removeContributionRevisionTaskAction,
     removeContributionRevisionTaskSuccessAction,
-    startContributionRevisionTaskAction,
-    startContributionRevisionTaskSuccessAction,
+    startBundleContributionRevisionTaskAction,
+    startBundleContributionRevisionTaskSuccessAction,
+    startSingleContributionRevisionTaskAction,
+    startSingleContributionRevisionTaskSuccessAction,
     updateContributionRevisionAction,
     updateContributionRevisionSuccessAction,
 } from '@app/registry/contribution-revisions/store/contribution-revision.action';
@@ -179,14 +181,14 @@ export class ContributionRevisionEffects {
         ));
 
 
-    startContributionRevisionTask$ = createEffect(() =>
+    startSingleContributionRevisionTask$ = createEffect(() =>
         this.action$.pipe(
-            ofType(startContributionRevisionTaskAction),
-            switchMap(action => this.registryService.startContributionRevisionTask(action)
+            ofType(startSingleContributionRevisionTaskAction),
+            switchMap(action => this.registryService.startSingleContributionRevisionTask(action)
                 .pipe(
                     map((success: ApplicationSuccess) => {
                         this.router.navigate(['registry/contribution-revisions/workflow/task', success.result]);
-                        return startContributionRevisionTaskSuccessAction(success);
+                        return startSingleContributionRevisionTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
                         payload: {
@@ -199,6 +201,26 @@ export class ContributionRevisionEffects {
                 ))
         ));
 
+    startBundleContributionRevisionTask$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(startBundleContributionRevisionTaskAction),
+            switchMap((action) => this.registryService.startBundleContributionRevisionTask(action.file)
+                .pipe(
+                    map((success) => {
+                        this.router.navigate(['registry/contribution-revisions/workflow/task', success.result]);
+                        return startBundleContributionRevisionTaskSuccessAction(success);
+                    }),
+                    catchError(err => of(
+                        toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                )))
+    )
 
     completeContributionRevisionTask$ = createEffect(() =>
         this.action$.pipe(
@@ -293,8 +315,8 @@ export class ContributionRevisionEffects {
             ofType(updateContributionRevisionAction),
             switchMap(action => this.registryService.updateContributionRevision(action)
                 .pipe(
-                    concatMap((wokOrderRequest: ContributionRevision) => [
-                        updateContributionRevisionSuccessAction(wokOrderRequest)]),
+                    concatMap((revision: ContributionRevision) => [
+                        updateContributionRevisionSuccessAction(revision)]),
                     withLatestFrom(this.store.pipe(select(selectContributionRevision))),
                     map((latest) => latest[1]),
                     map((request) => findContributionRevisionByReferenceNoAction({referenceNo: request.referenceNo})),
@@ -311,21 +333,8 @@ export class ContributionRevisionEffects {
             ),
         ));
 
-    // countAssignedContributionRevisionTask = createEffect(() => this.action$.pipe(
-    //     ofType(countAssignedContributionRevisionAction),
-    //     switchMap(action =>
-    //         this.registryService.countAssignedContributionRevisionTask()
-    //             .pipe(
-    //                 map(result => countAssignedContributionRevisionSuccessAction({count: result})),
-    //                 catchError(err => of(toastErrorAction({
-    //                     payload: {
-    //                         life: 5000,
-    //                         severity: 'error',
-    //                         summary: 'Fail',
-    //                         detail: err.error.message
-    //                     }
-    //                 })))
-    //             )
-    //     )
-    // ));
+
+    // business
+
+
 }

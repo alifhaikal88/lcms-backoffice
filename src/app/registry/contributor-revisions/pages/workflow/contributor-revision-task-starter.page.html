@@ -14,46 +14,81 @@
             </div>
         </div>
         <div class="p-6 col-6 p-fluid flex flex-column justify-content-between">
-            <div class="mb-6">
-                <form [formGroup]="editorForm">
-                    <div class="field grid col-12">
-                        <label for="militaryNo" class="col-6 mb-2 md:col-2 md:mb-0">MilitaryNo</label>
-                        <div class="col-6 md:col-10">
-                            <input autofocus
-                                   formControlName="militaryNo"
-                                   id="militaryNo"
-                                   pInputText
-                                   type="text"/>
-                        </div>
+            <p-tabView>
+                <p-tabPanel header="Single">
+                    <div class="mb-6">
+                        <form [formGroup]="singleStartForm">
+                            <div class="field grid col-12">
+                                <label for="militaryNo" class="col-6 mb-2 md:col-2 md:mb-0">MilitaryNo</label>
+                                <div class="col-6 md:col-10">
+                                    <input autofocus
+                                           formControlName="militaryNo"
+                                           id="militaryNo"
+                                           pInputText
+                                           type="text"/>
+                                </div>
+                            </div>
+                            <div class="field grid col-12">
+                                <label for="revisionType" class="col-6 mb-2 md:col-2 md:mb-0">Type</label>
+                                <div class="col-6 md:col-10">
+                                    <lcms-contributor-revision-type-select
+                                        id="revisionType"
+                                        formControlName="revisionType">
+                                    </lcms-contributor-revision-type-select>
+                                </div>
+                            </div>
+                            <div class="field grid col-12">
+                                <label for="dormantCode" class="col-6 mb-2 md:col-2 md:mb-0">Dormant Code</label>
+                                <div class="col-6 md:col-10">
+                                    <lcms-dormant-code-autocomplete
+                                        id="dormantCode"
+                                        formControlName="dormantCode">
+                                    </lcms-dormant-code-autocomplete>
+                                </div>
+                            </div>
+                        </form>
                     </div>
-                    <div class="field grid col-12">
-                        <label for="revisionType" class="col-6 mb-2 md:col-2 md:mb-0">Type</label>
-                        <div class="col-6 md:col-10">
-                            <lcms-contributor-revision-type-select
-                                id="revisionType"
-                                formControlName="revisionType">
-                            </lcms-contributor-revision-type-select>
-                        </div>
+                    <div class="p-card-footer flex justify-content-end flex-wrap">
+                        <button (click)="doSingleDraft()"
+                                class="l-button-draft"
+                                label="Draft"
+                                pButton
+                                pRipple></button>
                     </div>
-                    <div class="field grid col-12">
-                        <label for="dormantCode" class="col-6 mb-2 md:col-2 md:mb-0">Dormant Code</label>
-                        <div class="col-6 md:col-10">
-                            <lcms-dormant-code-autocomplete
-                                id="dormantCode"
-                                formControlName="dormantCode">
-                            </lcms-dormant-code-autocomplete>
-                        </div>
-                    </div>
-                </form>
-            </div>
 
-            <div class="p-card-footer flex justify-content-end flex-wrap">
-                <button (click)="doDraft()"
-                        class="l-button-draft"
-                        label="Draft"
-                        pButton
-                        pRipple></button>
-            </div>
+                </p-tabPanel>
+                <p-tabPanel header="Bulk">
+                    <div class="mb-6">
+                        <form [formGroup]="bundleStartForm">
+                            <div class="field grid col-12">
+                                <label for="file" class="col-6 mb-2 md:col-2 md:mb-0">File</label>
+                                <div class="col-6 md:col-10">
+                                    <p-fileUpload
+                                        #fileUpload
+                                        [customUpload]="true"
+                                        [multiple]="false"
+                                        cancelLabel="Cancel"
+                                        chooseLabel="Select File"
+                                        [maxFileSize]="10000000"
+                                        mode="basic"
+                                        id="file"
+                                        name="file"
+                                        uploadLabel="Upload">
+                                    </p-fileUpload>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="p-card-footer flex justify-content-end flex-wrap">
+                        <button (click)="doBundleDraft()"
+                                class="l-button-draft"
+                                label="Draft"
+                                pButton
+                                pRipple></button>
+                    </div>
+                </p-tabPanel>
+            </p-tabView>
+
         </div>
     </div>
 </div>

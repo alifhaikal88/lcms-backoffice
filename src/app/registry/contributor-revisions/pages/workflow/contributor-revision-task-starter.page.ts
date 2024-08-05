@@ -1,12 +1,16 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {Store} from '@ngrx/store';
 import {AppState} from '@app/core/core.state';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {ContributorRevisionTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
+import {ContributorRevisionSingleTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
 import {
-    startContributorRevisionTaskAction
+    startSingleContributorRevisionTaskAction
 } from "@app/registry/contributor-revisions/store/contributor-revision.action";
+import {
+    startBundleContributionRevisionTaskAction
+} from "@app/registry/contribution-revisions/store/contribution-revision.action";
+import {FileUpload} from "primeng/fileupload";
 
 @Component({
     selector: 'lcms-contributor-revision-task-starter-page',
@@ -15,12 +19,19 @@ import {
 
 export class ContributorRevisionTaskStarterPage implements OnInit {
 
-    editorForm: FormGroup;
+    singleStartForm: FormGroup;
+    bundleStartForm: FormGroup;
+    @ViewChild('fileUpload') fileUpload: FileUpload;
 
     constructor(public route: ActivatedRoute,
                 public fb: FormBuilder,
                 public store: Store<AppState>) {
-        this.editorForm = this.fb.group({
+        this.singleStartForm = this.fb.group({
+            militaryNo: [null, Validators.required],
+            revisionType: [null, Validators.required],
+            dormantCode: [null, Validators.required],
+        });
+        this.bundleStartForm = this.fb.group({
             militaryNo: [null, Validators.required],
             revisionType: [null, Validators.required],
             dormantCode: [null, Validators.required],
@@ -31,10 +42,31 @@ export class ContributorRevisionTaskStarterPage implements OnInit {
     ngOnInit(): void {
     }
 
-    doDraft() {
-        const value: ContributorRevisionTaskStarter = {
-            ...this.editorForm.value
+    doSingleDraft() {
+        const value: ContributorRevisionSingleTaskStarter = {
+            ...this.singleStartForm.value
         };
-        this.store.dispatch(startContributorRevisionTaskAction(value));
+        this.store.dispatch(startSingleContributorRevisionTaskAction(value));
+    }
+
+    doBundleDraft() {
+        const value: ContributorRevisionSingleTaskStarter = {
+            ...this.singleStartForm.value
+        };
+        this.store.dispatch(startBundleContributionRevisionTaskAction({
+            file:this.fileUpload.files[0]
+        }));
+        // if (this.fileUpload.files.length === 0) {
+            // this.showUploadErrorMsg = true;
+            // this.uploadErrorMsg = 'Choose file';
+            // return;
+        // }
+    }
+
+    onHandleFileUpload(file: File) {
+        console.log('File uploaded:', file);
+        this.store.dispatch(startBundleContributionRevisionTaskAction({
+            file: file
+        }))
     }
 }

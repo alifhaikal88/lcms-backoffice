@@ -12,8 +12,9 @@ import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
-import {ContributorRevisionTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
+import {ContributorRevisionSingleTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
+import {ContributorRevisionBundleTaskStarter} from "@app/shared/models/contributor-revision-bundle-task-starter.model";
 
 export const FIND_ASSIGNED_CONTRIBUTOR_REVISIONS = '[ContributorRevision] Find Assigned ContributorRevisions';
 export const FIND_ASSIGNED_CONTRIBUTOR_REVISIONS_SUCCESS = '[ContributorRevision] Find Assigned ContributorRevisions Success';
@@ -34,9 +35,12 @@ export const FIND_CONTRIBUTOR_REVISION_TASK_BY_TASK_ID_ERROR = '[ContributorRevi
 export const FIND_CONTRIBUTOR_REVISION_RECORD_BY_RECORD_ID = '[ContributorRevision] Find ContributorRevision Record By Record Id';
 export const FIND_CONTRIBUTOR_REVISION_RECORD_BY_RECORD_ID_SUCCESS = '[ContributorRevision] Find ContributorRevision Record By Record Id Success';
 export const FIND_CONTRIBUTOR_REVISION_RECORD_BY_RECORD_ID_ERROR = '[ContributorRevision] Find ContributorRevision Record By Record Id Error';
-export const START_CONTRIBUTOR_REVISION_TASK = '[ContributorRevision] Start ContributorRevision Task';
-export const START_CONTRIBUTOR_REVISION_TASK_SUCCESS = '[ContributorRevision] Start ContributorRevision Task Success';
-export const START_CONTRIBUTOR_REVISION_TASK_ERROR = '[ContributorRevision] Start ContributorRevision Task Error';
+export const START_SINGLE_CONTRIBUTOR_REVISION_TASK = '[ContributorRevision] Start ContributorRevision Task';
+export const START_SINGLE_CONTRIBUTOR_REVISION_TASK_SUCCESS = '[ContributorRevision] Start ContributorRevision Task Success';
+export const START_SINGLE_CONTRIBUTOR_REVISION_TASK_ERROR = '[ContributorRevision] Start ContributorRevision Task Error';
+export const START_BUNDLE_CONTRIBUTOR_REVISION_TASK = '[ContributorRevision] Start ContributorRevision Task';
+export const START_BUNDLE_CONTRIBUTOR_REVISION_TASK_SUCCESS = '[ContributorRevision] Start ContributorRevision Task Success';
+export const START_BUNDLE_CONTRIBUTOR_REVISION_TASK_ERROR = '[ContributorRevision] Start ContributorRevision Task Error';
 export const CLAIM_CONTRIBUTOR_REVISION_TASK = '[ContributorRevision] Claim ContributorRevision Task';
 export const CLAIM_CONTRIBUTOR_REVISION_TASK_SUCCESS = '[ContributorRevision] Claim ContributorRevision Task Success';
 export const RELEASE_CONTRIBUTOR_REVISION_TASK = '[ContributorRevision] Release ContributorRevision Task';
@@ -211,16 +215,28 @@ export const cancelContributorRevisionTaskErrorAction = createAction(
     CANCEL_CONTRIBUTOR_REVISION_TASK_ERROR,
     props<ApplicationError>());
 
-export const startContributorRevisionTaskAction = createAction(
-    START_CONTRIBUTOR_REVISION_TASK,
-    props<ContributorRevisionTaskStarter>());
+export const startSingleContributorRevisionTaskAction = createAction(
+    START_SINGLE_CONTRIBUTOR_REVISION_TASK,
+    props<ContributorRevisionSingleTaskStarter>());
 
 export const startContributorRevisionTaskSuccessAction = createAction(
-    START_CONTRIBUTOR_REVISION_TASK_SUCCESS,
+    START_SINGLE_CONTRIBUTOR_REVISION_TASK_SUCCESS,
     props<ApplicationSuccess>());
 
-export const startContributorRevisionTaskErrorAction = createAction(
-    START_CONTRIBUTOR_REVISION_TASK_ERROR,
+export const startSingleContributorRevisionTaskErrorAction = createAction(
+    START_SINGLE_CONTRIBUTOR_REVISION_TASK_ERROR,
+    props<ApplicationError>());
+
+export const startBundleContributorRevisionTaskAction = createAction(
+    START_BUNDLE_CONTRIBUTOR_REVISION_TASK,
+    props<ContributorRevisionBundleTaskStarter>());
+
+export const startBundleContributorRevisionTaskSuccessAction = createAction(
+    START_BUNDLE_CONTRIBUTOR_REVISION_TASK_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const startBundleContributorRevisionTaskErrorAction = createAction(
+    START_BUNDLE_CONTRIBUTOR_REVISION_TASK_ERROR,
     props<ApplicationError>());
 
 export const updateContributorRevisionAction = createAction(

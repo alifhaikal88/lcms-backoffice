@@ -30,7 +30,7 @@ import {
     ContributionRevisionTaskSummary,
     ContributionRevisionTaskSummaryResult
 } from "@app/shared/models/contribution-revision.model";
-import {ContributorRevisionTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
+import {ContributorRevisionSingleTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
 import {ContributionRevisionTaskStarter} from "@app/shared/models/contribution-revision-task-starter.model";
 import {Contribution} from "@app/shared/models/contribution.model";
 import {ContributorAuditResult} from "@app/shared/models/contributor-audit.model";
@@ -59,6 +59,7 @@ import {
 import {ContributorServiceAuditResult} from "@app/shared/models/contributor-service-audit.model";
 import {ContributorAccountAuditResult} from "@app/shared/models/contributor-account-audit.model";
 import {MilitaryService} from "@app/shared/models/military-service.enum";
+import {ContributorRevisionBundleTaskStarter} from "@app/shared/models/contributor-revision-bundle-task-starter.model";
 
 @Injectable()
 export class RegistryService {
@@ -607,9 +608,14 @@ export class RegistryService {
         return this.http.get<ContributorRevisionResult>(url);
     }
 
-    startContributorRevisionTask(revision: ContributorRevisionTaskStarter): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contributor-revisions/start-task`;
+    startSingleContributorRevisionTask(revision: ContributorRevisionSingleTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/start-single-task`;
         return this.http.post<ApplicationSuccess>(url, revision);
+    }
+
+    startBundleContributorRevisionTask(revision: ContributorRevisionBundleTaskStarter): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/start-bundle-task`;
+        return this.http.post<ApplicationSuccess>(url, revision.file);
     }
 
     completeContributorRevisionTask(taskId: string): Observable<ApplicationSuccess> {
@@ -698,9 +704,16 @@ export class RegistryService {
         return this.http.get<ContributionRevisionResult>(url);
     }
 
-    startContributionRevisionTask(starter: ContributionRevisionTaskStarter): Observable<ApplicationSuccess> {
+    startSingleContributionRevisionTask(starter: ContributionRevisionTaskStarter): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/contribution-revisions/start-task`;
         return this.http.post<ApplicationSuccess>(url, starter);
+    }
+
+    startBundleContributionRevisionTask(file: File): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/bulk-start-task`;
+        const formData = new FormData();
+        formData.append("file", file);
+        return this.http.post<ApplicationSuccess>(url, formData);
     }
 
     completeContributionRevisionTask(taskId: string): Observable<ApplicationSuccess> {
@@ -740,4 +753,6 @@ export class RegistryService {
 
 
     // business
+
+
 }
