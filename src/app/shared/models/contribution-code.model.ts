@@ -22,7 +22,7 @@ export const initContributionCode: ContributionCode = {
     code: "",
     description: "",
     label: "",
-    contributionType: ContributionType.COMPULSORY,
+    contributionType: ContributionType.OPENING_BALANCE,
     accountCode: null,
     metaState: undefined,
     createdDate: undefined,

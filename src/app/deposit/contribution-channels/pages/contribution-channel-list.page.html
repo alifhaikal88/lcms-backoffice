@@ -22,7 +22,13 @@
                 <button pRipple pButton
                         label="Search"
                         type="button"
+                        class="mr-2"
                         (click)="search()">
+                </button>
+                <button pRipple pButton
+                        label="New"
+                        type="button"
+                        (click)="create()">
                 </button>
             </ng-template>
         </p-toolbar>
@@ -89,6 +95,11 @@
     </div>
 </div>
 
+<lcms-contribution-channel-editor-dialog
+    [showDialog] = "displayEditorDialog"
+    (hideDialog)="hideEditorDialog()"
+    (onCreate)="onCreate($event)">
+</lcms-contribution-channel-editor-dialog>
 <p-toast></p-toast>
 <p-confirmDialog></p-confirmDialog>
 

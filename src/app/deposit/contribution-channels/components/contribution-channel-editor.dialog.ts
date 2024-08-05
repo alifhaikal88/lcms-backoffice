@@ -13,8 +13,9 @@ export class ContributionChannelEditorDialog implements OnInit, OnDestroy {
     editorForm: FormGroup;
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
-    @Input() ContributionChannel: ContributionChannel;
-    @Output() update: EventEmitter<ContributionChannel> = new EventEmitter<ContributionChannel>();
+    @Input() contributionChannel: ContributionChannel;
+    @Output() onCreate: EventEmitter<ContributionChannel> = new EventEmitter<ContributionChannel>();
+    @Output() onUpdate: EventEmitter<ContributionChannel> = new EventEmitter<ContributionChannel>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
@@ -26,18 +27,26 @@ export class ContributionChannelEditorDialog implements OnInit, OnDestroy {
     ngOnInit() {
     }
 
-    doUpdate() {
+    doCreate() {
         const value: ContributionChannel = {
-            ...this.ContributionChannel,
             ...this.editorForm.value
         };
-        this.update.emit(value);
+        this.onCreate.emit(value);
+        this.hide();
+    }
+
+    doUpdate() {
+        const value: ContributionChannel = {
+            ...this.contributionChannel,
+            ...this.editorForm.value
+        };
+        this.onUpdate.emit(value);
         this.hide();
     }
 
 
     show() {
-        this.editorForm.patchValue(this.ContributionChannel);
+        this.editorForm.patchValue(this.contributionChannel);
     }
 
     hide() {
@@ -47,6 +56,6 @@ export class ContributionChannelEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.update.unsubscribe();
+        this.onUpdate.unsubscribe();
     }
 }

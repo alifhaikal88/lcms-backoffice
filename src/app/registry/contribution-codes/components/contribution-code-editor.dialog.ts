@@ -2,6 +2,7 @@ import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} fr
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
 import {ContributionCode} from "@app/shared/models/contribution-code.model";
+import {ContributionType} from "@app/shared/models/contribution-type.enum";
 
 @Component({
     selector: 'lcms-contribution-code-editor-dialog',
@@ -22,7 +23,9 @@ export class ContributionCodeEditorDialog implements OnInit, OnDestroy {
     constructor(public fb: FormBuilder) {
         this.editorForm = this.fb.group({
             code: [null, Validators.required],
-            description: [null, Validators.required]
+            description: [null, Validators.required],
+            contributionType: [ContributionType.OPENING_BALANCE, Validators.required],
+            accountCode: [null, Validators.required]
         });
     }
 

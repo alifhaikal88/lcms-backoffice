@@ -12,6 +12,9 @@ export const LOOKUP_CONTRIBUTION_CHANNELS_ERROR = '[ContributionChannel] Lookup 
 export const FIND_CONTRIBUTION_CHANNEL_BY_ID = '[ContributionChannel] Find ContributionChannel By Id ';
 export const FIND_CONTRIBUTION_CHANNEL_BY_ID_SUCCESS = '[ContributionChannel] Find ContributionChannel By Id Success';
 export const FIND_CONTRIBUTION_CHANNEL_BY_ID_ERROR = '[ContributionChannel] Find ContributionChannel By Id Error';
+export const SAVE_CONTRIBUTION_CHANNEL = '[ContributionChannel] Save ContributionChannel';
+export const SAVE_CONTRIBUTION_CHANNEL_SUCCESS = '[ContributionChannel] Save ContributionChannel Success';
+export const SAVE_CONTRIBUTION_CHANNEL_ERROR = '[ContributionChannel] Save ContributionChannel Error';
 export const UPDATE_CONTRIBUTION_CHANNEL = '[ContributionChannel] Update ContributionChannel';
 export const UPDATE_CONTRIBUTION_CHANNEL_SUCCESS = '[ContributionChannel] Update ContributionChannel Success';
 export const UPDATE_CONTRIBUTION_CHANNEL_ERROR = '[ContributionChannel] Update ContributionChannel Error';
@@ -55,6 +58,18 @@ export const findContributionChannelByIdSuccessAction = createAction(
 
 export const findContributionChannelByIdErrorAction = createAction(
     FIND_CONTRIBUTION_CHANNEL_BY_ID_ERROR,
+    props<ApplicationError>());
+
+export const saveContributionChannelAction = createAction(
+    SAVE_CONTRIBUTION_CHANNEL,
+    props<ContributionChannel>());
+
+export const saveContributionChannelSuccessAction = createAction(
+    SAVE_CONTRIBUTION_CHANNEL_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const saveContributionChannelErrorAction = createAction(
+    SAVE_CONTRIBUTION_CHANNEL_ERROR,
     props<ApplicationError>());
 
 export const updateContributionChannelAction = createAction(

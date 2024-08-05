@@ -15,7 +15,7 @@ export class DormantCodeEditorDialog implements OnInit, OnDestroy {
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
     @Input() dormantCode: DormantCode | null = null;
-    @Output() onAdd: EventEmitter<DormantCode> = new EventEmitter<DormantCode>();
+    @Output() onSave: EventEmitter<DormantCode> = new EventEmitter<DormantCode>();
     @Output() onUpdate: EventEmitter<DormantCode> = new EventEmitter<DormantCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -42,7 +42,7 @@ export class DormantCodeEditorDialog implements OnInit, OnDestroy {
         const tag: DormantCode = {
             ...this.editorForm.value
         };
-        this.onAdd.emit(tag);
+        this.onSave.emit(tag);
         this.hide();
     }
 
@@ -59,7 +59,7 @@ export class DormantCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
-        this.onAdd.unsubscribe();
+        this.onSave.unsubscribe();
         this.onUpdate.unsubscribe();
         this.onClose.unsubscribe();
     }

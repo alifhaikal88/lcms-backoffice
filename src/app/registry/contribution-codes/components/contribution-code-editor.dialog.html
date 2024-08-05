@@ -22,6 +22,20 @@
                 <small *ngIf="editorForm.controls['description'].touched && editorForm.controls['description'].invalid"
                        class="p-error">Name is required.</small>
             </div>
+            <div class="field">
+                <label for="name">Type</label>
+                <lcms-contribution-type-select
+                    id="contributionType"
+                    formControlName="contributionType">
+                </lcms-contribution-type-select>
+            </div>
+            <div class="field">
+                <label for="accountCode">Account Code</label>
+                <lcms-account-code-autocomplete
+                    id="accountCode"
+                    formControlName="accountCode">
+                </lcms-account-code-autocomplete>
+            </div>
         </form>
     </ng-template>
     <ng-template pTemplate="footer">

@@ -4,7 +4,7 @@ import {Observable} from 'rxjs';
 import {LIMIT} from '@app/app.constants';
 import {Router} from '@angular/router';
 import {
-    findPagedContributionChannelsAction
+    findPagedContributionChannelsAction, saveContributionChannelAction
 } from '@app/deposit/contribution-channels/store/contribution-channel.action';
 import {ContributionChannel, ContributionChannelResult} from '@app/shared/models/contribution-channel.model';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
@@ -19,6 +19,7 @@ import {selectContributionChannelResult} from '@app/deposit/contribution-channel
 })
 export class ContributionChannelListPage implements OnInit {
     contributionChannels$: Observable<ContributionChannelResult>;
+    displayEditorDialog: boolean = false;
     menuItems: MenuItem[] = [];
     searchForm: FormGroup;
 
@@ -36,13 +37,7 @@ export class ContributionChannelListPage implements OnInit {
 
     ngOnInit(): void {
         this.menuItems = [
-            {label: 'Remove', icon: 'pi pi-fw pi-ban', command: () => this.doSomething()},
-            {label: 'Delete', icon: 'pi pi-fw pi-trash', command: () => this.doSomething()},
         ];
-    }
-
-    doSomething(): void {
-
     }
 
     loadContributionChannels($event: any) {
@@ -71,6 +66,22 @@ export class ContributionChannelListPage implements OnInit {
             limit: 100,
             page: 1
         }));
+    }
+
+    create() {
+        this.showEditorDialog();
+    }
+
+    showEditorDialog() {
+        this.displayEditorDialog = true;
+    }
+
+    hideEditorDialog() {
+        this.displayEditorDialog = true;
+    }
+
+    onCreate(channel:ContributionChannel) {
+        this.store.dispatch(saveContributionChannelAction(channel));
     }
 
     view(contribution: ContributionChannel) {

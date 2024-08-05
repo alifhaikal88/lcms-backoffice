@@ -349,11 +349,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/dormant-codes']
                     },
-                    {
-                        label: 'Withdrawal Escalation Configurations',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['/withdrawal/withdrawal-escalation-configurations']
-                    },
+                    // {
+                    //     label: 'Withdrawal Escalation Configurations',
+                    //     icon: 'pi pi-fw pi-list',
+                    //     routerLink: ['/withdrawal/withdrawal-escalation-configurations']
+                    // },
                     {
                         label: 'Withdrawal Configurations',
                         icon: 'pi pi-fw pi-list',
@@ -374,11 +374,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/eos-codes']
                     },
-                    {
-                        label: 'Escalation Codes',
-                        icon: 'pi pi-fw pi-list',
-                        routerLink: ['/withdrawal/escalation-codes']
-                    },
+                    // {
+                    //     label: 'Escalation Codes',
+                    //     icon: 'pi pi-fw pi-list',
+                    //     routerLink: ['/withdrawal/escalation-codes']
+                    // },
                     {
                         label: 'Eligibility Codes',
                         icon: 'pi pi-fw pi-list',

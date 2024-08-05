@@ -22,6 +22,18 @@
                 <small *ngIf="editorForm.controls['description'].touched && editorForm.controls['description'].invalid"
                        class="p-error">Name is required.</small>
             </div>
+            <div class="field">
+                <label for="name">CA</label>
+                <p-checkbox id="employeeContribution" formControlName="employeeContribution" [binary]="true"></p-checkbox>
+            </div>
+            <div class="field">
+                <label for="name">CK</label>
+                <p-checkbox id="employerContribution" formControlName="employerContribution" [binary]="true"></p-checkbox>
+            </div>
+            <div class="field">
+                <label for="name">DND</label>
+                <p-checkbox id="dndBenefit" formControlName="dndBenefit" [binary]="true"></p-checkbox>
+            </div>
         </form>
     </ng-template>
     <ng-template pTemplate="footer">

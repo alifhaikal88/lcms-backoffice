@@ -6,16 +6,31 @@
           [focusOnShow]="false"
           [header]="'Edit'"
           [modal]="true"
-          [style]="{width: '720px',height: '620px'}"
+          [style]="{width: '720px',height: '420px'}"
           styleClass="p-fluid">
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">
             <div class="field">
-                <label for="price">Description</label>
+                <label for="code">Code</label>
+                <input autofocus
+                formControlName="code"
+                id="code" pInputText
+                type="text"/>
+            </div>
+            <div class="field">
+                <label for="description">Description</label>
                 <input autofocus
                 formControlName="description"
                 id="description" pInputText
                 type="text"/>
+            </div>
+            <div class="field">
+                <label for="category">Category</label>
+                <lcms-contribution-channel-category-select
+                    id="channelCategory"
+                    formControlName="channelCategory"
+                    >
+                </lcms-contribution-channel-category-select>
             </div>
         </form>
     </ng-template>

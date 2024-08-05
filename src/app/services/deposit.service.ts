@@ -76,9 +76,14 @@ export class DepositService {
         return this.http.get<ContributionChannel>(url);
     }
 
-    updateContributionChannel(contributionChannel: ContributionChannel): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/contribution-channels/${contributionChannel.id}`;
-        return this.http.put<ApplicationSuccess>(url, contributionChannel);
+    saveContributionChannel(channel: ContributionChannel): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-channels`;
+        return this.http.post<ApplicationSuccess>(url, channel);
+    }
+
+    updateContributionChannel(channel: ContributionChannel): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contribution-channels/${channel.id}`;
+        return this.http.put<ApplicationSuccess>(url, channel);
     }
 
     // ============================================================================================
