@@ -75,7 +75,7 @@ export class BankCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveBankCodeSuccessAction(success),
-                        findPagedBankCodesAction({filter: '', limit:100, page: 1}),
+                        findPagedBankCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -104,7 +104,7 @@ export class BankCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateBankCodeSuccessAction(success),
-                        findPagedBankCodesAction({filter: '', limit:100, page: 1}),
+                        findPagedBankCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -133,7 +133,7 @@ export class BankCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeBankCodeSuccessAction(success),
-                        findPagedBankCodesAction({filter: '', limit:100, page: 1}),
+                        findPagedBankCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

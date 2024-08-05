@@ -73,7 +73,7 @@ export class DepartmentEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveDepartmentSuccessAction(success),
-                        findPagedDepartmentsAction({filter: '', limit:100, page: 1}),
+                        findPagedDepartmentsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class DepartmentEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateDepartmentSuccessAction(success),
-                        findPagedDepartmentsAction({filter: '', limit:100, page: 1}),
+                        findPagedDepartmentsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class DepartmentEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeDepartmentSuccessAction(success),
-                        findPagedDepartmentsAction({filter: '', limit:100, page: 1}),
+                        findPagedDepartmentsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

@@ -40,6 +40,6 @@ export const reducers: ActionReducerMap<CommonState> = {
     accountCodeState: accountCodeReducer,
     departmentState: departmentReducer,
     positionCodeState: positionCodeReducer,
-    businessYearState:businessYearReducer,
-    businessMonthState:businessMonthReducer,
+    businessYearState: businessYearReducer,
+    businessMonthState: businessMonthReducer,
 };

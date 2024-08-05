@@ -62,7 +62,7 @@ export class PositionCodeEffects {
             ofType(lookupPositionCodesAction),
             switchMap(action => this.commonService.lookupPositionCodes(action.filter)
                 .pipe(
-                    map((choice) => lookupPositionCodesSuccessAction({choices:choice})),
+                    map((choice) => lookupPositionCodesSuccessAction({choices: choice})),
                     catchError(error => of(lookupPositionCodesErrorAction(error))))),
         ));
 
@@ -73,7 +73,7 @@ export class PositionCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         savePositionCodeSuccessAction(success),
-                        findPagedPositionCodesAction({filter: '', limit:100, page: 1}),
+                        findPagedPositionCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class PositionCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updatePositionCodeSuccessAction(success),
-                        findPagedPositionCodesAction({filter: '', limit:100, page: 1}),
+                        findPagedPositionCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class PositionCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removePositionCodeSuccessAction(success),
-                        findPagedPositionCodesAction({filter: '', limit:100, page: 1}),
+                        findPagedPositionCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

@@ -35,13 +35,13 @@
     </div>
     <div class="p-card p-3 border-0 shadow-none">
         <p-table
-                 (onLazyLoad)="loadData($event)"
-                 [lazy]="true"
-                 [paginator]="true"
-                 [rows]="10"
-                 [selectionMode]="'single'"
-                 [totalRecords]="(accountCodes$ | async)?.length || 0"
-                 [value]="(accountCodes$ | async) || []">
+            (onLazyLoad)="loadData($event)"
+            [lazy]="true"
+            [paginator]="true"
+            [rows]="10"
+            [selectionMode]="'single'"
+            [totalRecords]="(accountCodes$ | async)?.length || 0"
+            [value]="(accountCodes$ | async) || []">
 
             <ng-template let-columns pTemplate="header">
                 <tr>
@@ -64,7 +64,7 @@
                                   class="ml-1 lcms-list-menu-icon"
                                   [pTooltip]="'View'"
                                   [icon]="'pi pi-check'"
-                                  (click)="doSelect(rowData)" >
+                                  (click)="doSelect(rowData)">
                         </p-button>
                     </td>
                 </tr>

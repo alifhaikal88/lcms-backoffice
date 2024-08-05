@@ -61,7 +61,7 @@ export class DepartmentAutocomplete implements OnInit, OnDestroy {
         this.onChange(obj);
     }
 
-    onChange(val:any) {
+    onChange(val: any) {
     }
 
     ngOnDestroy() {

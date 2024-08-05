@@ -25,7 +25,7 @@ export const REMOVE_POSITION_CODE_ERROR = '[PositionCode] Remove State Code Erro
 
 export const findPagedPositionCodesAction = createAction(
     FIND_PAGED_POSITION_CODES,
-    props<{ filter: string, limit:number, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedPositionCodesSuccessAction = createAction(
     FIND_PAGED_POSITION_CODES_SUCCESS,

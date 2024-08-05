@@ -43,7 +43,8 @@ export class AccountCodeListPage implements OnInit {
         this.store.dispatch(findPagedAccountCodesAction({
             filter: this.searchForm.controls['filter'].value,
             limit: 100,
-            page: 1}));
+            page: 1
+        }));
     }
 
     reset() {

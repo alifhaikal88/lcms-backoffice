@@ -62,7 +62,7 @@ export class StateCodeEffects {
             ofType(lookupStateCodesAction),
             switchMap(action => this.commonService.lookupStateCodes(action.filter)
                 .pipe(
-                    map((choice) => lookupStateCodesSuccessAction({choices:choice})),
+                    map((choice) => lookupStateCodesSuccessAction({choices: choice})),
                     catchError(error => of(lookupStateCodesErrorAction(error))))),
         ));
 
@@ -73,7 +73,7 @@ export class StateCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveStateCodeSuccessAction(success),
-                        findPagedStateCodesAction({filter: '', limit:100, page: 1}),
+                        findPagedStateCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class StateCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateStateCodeSuccessAction(success),
-                        findPagedStateCodesAction({filter: '', limit:100, page: 1}),
+                        findPagedStateCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class StateCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeStateCodeSuccessAction(success),
-                        findPagedStateCodesAction({filter: '', limit:100, page: 1}),
+                        findPagedStateCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

@@ -73,7 +73,7 @@ export class BusinessYearEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateBusinessYearSuccessAction(success),
-                        findPagedBusinessYearsAction({filter: '', limit:100, page: 1}),
+                        findPagedBusinessYearsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class BusinessYearEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeBusinessYearSuccessAction(success),
-                        findPagedBusinessYearsAction({filter: '', limit:100, page: 1}),
+                        findPagedBusinessYearsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

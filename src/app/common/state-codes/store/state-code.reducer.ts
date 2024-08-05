@@ -16,7 +16,7 @@ const reducer = createReducer(
         return {...state, statecode};
     }),
     on(lookupStateCodesSuccessAction, (state, {choices}) => {
-        return {...state, stateCodeChoices:choices};
+        return {...state, stateCodeChoices: choices};
     }),
 );
 

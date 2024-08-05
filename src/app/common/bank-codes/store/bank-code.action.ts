@@ -25,7 +25,7 @@ export const REMOVE_BANK_CODE_ERROR = '[BankCode] Remove Bank Code Error';
 
 export const findPagedBankCodesAction = createAction(
     FIND_PAGED_BANK_CODES,
-    props<{ filter: string, limit:number, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedBankCodesSuccessAction = createAction(
     FIND_PAGED_BANK_CODES_SUCCESS,

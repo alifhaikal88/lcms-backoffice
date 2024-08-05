@@ -33,7 +33,7 @@ export const CONTROL_VALUE_ACCESSOR: any = {
 
 export class CountryCodeLookup implements ControlValueAccessor, OnInit, OnChanges, OnDestroy {
     @Input() visible: boolean = false;
-    @Input() readonly:boolean = false;
+    @Input() readonly: boolean = false;
     @Output() select: EventEmitter<CountryCode> = new EventEmitter<CountryCode>();
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @ViewChild('filterRef', {static: true}) filterEl!: ElementRef;
@@ -54,7 +54,7 @@ export class CountryCodeLookup implements ControlValueAccessor, OnInit, OnChange
     ngOnInit() {
         this.store.dispatch(findPagedCountryCodesAction({
             filter: this.filterCtl.value,
-            limit:100,
+            limit: 100,
             page: 1,
         }));
         this.focusOnInput();
@@ -108,7 +108,7 @@ export class CountryCodeLookup implements ControlValueAccessor, OnInit, OnChange
     search() {
         this.store.dispatch(findPagedCountryCodesAction({
             filter: this.filterCtl.value,
-            limit:100,
+            limit: 100,
             page: 1,
         }));
         this.focusOnInput();
@@ -125,7 +125,7 @@ export class CountryCodeLookup implements ControlValueAccessor, OnInit, OnChange
         const page = (offset / limit) + 1;
         this.store.dispatch(findPagedCountryCodesAction({
             filter: this.filterCtl.value,
-            limit:100,
+            limit: 100,
             page,
         }));
     }

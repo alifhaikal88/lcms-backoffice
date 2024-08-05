@@ -121,7 +121,7 @@ export class StateCodeLookup implements ControlValueAccessor, OnInit, OnChanges,
         const page = (offset / limit) + 1;
         this.store.dispatch(findPagedStateCodesAction({
             filter: this.filterCtl.value,
-            limit:100,
+            limit: 100,
             page,
         }));
     }

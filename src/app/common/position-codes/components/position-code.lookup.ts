@@ -124,7 +124,7 @@ export class PositionCodeLookup implements ControlValueAccessor, OnInit, OnChang
         const page = (offset / limit) + 1;
         this.store.dispatch(findPagedPositionCodesAction({
             filter: this.filterCtl.value,
-            limit:100,
+            limit: 100,
             page,
         }));
     }

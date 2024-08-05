@@ -18,5 +18,5 @@ export const initState: BusinessYearState = {
     businessYearResult: initBusinessYearResult,
     businessYear: initBusinessYear,
     businessYearChoices: initBusinessYears,
-    businessMonths:initBusinessMonths
+    businessMonths: initBusinessMonths
 };

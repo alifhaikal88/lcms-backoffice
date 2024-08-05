@@ -73,7 +73,7 @@ export class CountryCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveCountryCodeSuccessAction(success),
-                        findPagedCountryCodesAction({filter: '', limit:100, page: 1}),
+                        findPagedCountryCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class CountryCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateCountryCodeSuccessAction(success),
-                        findPagedCountryCodesAction({filter: '', limit:100, page: 1}),
+                        findPagedCountryCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class CountryCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeCountryCodeSuccessAction(success),
-                        findPagedCountryCodesAction({filter: '', limit:100, page: 1}),
+                        findPagedCountryCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

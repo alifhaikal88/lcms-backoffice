@@ -24,13 +24,13 @@
         </div>
         <div class="field col-6">
             <input
-                   (keyup.enter)="search()"
-                   (keyup.escape)="reset()"
-                   [formControl]="filterCtl"
-                   id="searchTerm"
-                   name="searchTerm"
-                   pInputText
-                   type="text">
+                (keyup.enter)="search()"
+                (keyup.escape)="reset()"
+                [formControl]="filterCtl"
+                id="searchTerm"
+                name="searchTerm"
+                pInputText
+                type="text">
         </div>
     </div>
     <div class="p-card p-3 border-0 shadow-none">
@@ -64,7 +64,7 @@
                                   class="ml-1 lcms-list-menu-icon"
                                   [pTooltip]="'View'"
                                   [icon]="'pi pi-check'"
-                                  (click)="doSelect(rowData)" >
+                                  (click)="doSelect(rowData)">
                         </p-button>
                     </td>
                 </tr>

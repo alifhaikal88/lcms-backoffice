@@ -76,7 +76,7 @@ export class AccountCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveAccountCodeSuccessAction(success),
-                        findPagedAccountCodesAction({filter: '', limit:100, page: 1}),
+                        findPagedAccountCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -105,7 +105,7 @@ export class AccountCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateAccountCodeSuccessAction(success),
-                        findPagedAccountCodesAction({filter: '', limit:100, page: 1}),
+                        findPagedAccountCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -134,7 +134,7 @@ export class AccountCodeEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeAccountCodeSuccessAction(success),
-                        findPagedAccountCodesAction({filter: '', limit:100, page: 1}),
+                        findPagedAccountCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

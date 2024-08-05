@@ -37,13 +37,13 @@
         <div class="lcms-list">
             <div class="p-card px-3 py-3">
                 <p-table
-                         dataKey="id"
-                         [value]="(bankCodes$|async)?.data || []"
-                         [lazy]="true"
-                         (onLazyLoad)="loadBankCodes($event)"
-                         [globalFilterFields]="['code', 'description']"
-                         [rowHover]="true"
-                         [showCurrentPageReport]="true">
+                    dataKey="id"
+                    [value]="(bankCodes$|async)?.data || []"
+                    [lazy]="true"
+                    (onLazyLoad)="loadBankCodes($event)"
+                    [globalFilterFields]="['code', 'description']"
+                    [rowHover]="true"
+                    [showCurrentPageReport]="true">
                     <ng-template pTemplate="header">
                         <tr>
                             <th class="col-1-5 text-left text-black-alpha-90">Code</th>

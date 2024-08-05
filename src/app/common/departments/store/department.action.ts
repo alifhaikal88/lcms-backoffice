@@ -25,7 +25,7 @@ export const REMOVE_DEPARTMENT_ERROR = '[Department] Remove Department Error';
 
 export const findPagedDepartmentsAction = createAction(
     FIND_PAGED_DEPARTMENTS,
-    props<{ filter: string, limit:number, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedDepartmentsSuccessAction = createAction(
     FIND_PAGED_DEPARTMENTS_SUCCESS,

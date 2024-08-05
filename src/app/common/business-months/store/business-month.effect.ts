@@ -70,7 +70,7 @@ export class BusinessMonthEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateBusinessMonthSuccessAction(success),
-                        findPagedBusinessMonthsAction({filter: '', limit:100, page: 1}),
+                        findPagedBusinessMonthsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -99,7 +99,7 @@ export class BusinessMonthEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeBusinessMonthSuccessAction(success),
-                        findPagedBusinessMonthsAction({filter: '', limit:100, page: 1}),
+                        findPagedBusinessMonthsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

@@ -33,7 +33,7 @@ export const CONTROL_VALUE_ACCESSOR: any = {
 
 export class BankCodeLookup implements ControlValueAccessor, OnInit, OnChanges, OnDestroy {
     @Input() visible: boolean = false;
-    @Input() readonly:boolean = false;
+    @Input() readonly: boolean = false;
     @Output() select: EventEmitter<BankCode> = new EventEmitter<BankCode>();
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @ViewChild('filterRef', {static: true}) filterEl!: ElementRef;
@@ -106,7 +106,7 @@ export class BankCodeLookup implements ControlValueAccessor, OnInit, OnChanges, 
     search() {
         this.store.dispatch(findPagedBankCodesAction({
             filter: this.filterCtl.value,
-            limit:100,
+            limit: 100,
             page: 1,
         }));
         this.focusOnInput();
@@ -123,7 +123,7 @@ export class BankCodeLookup implements ControlValueAccessor, OnInit, OnChanges, 
         const page = (offset / limit) + 1;
         this.store.dispatch(findPagedBankCodesAction({
             filter: this.filterCtl.value,
-            limit:100,
+            limit: 100,
             page,
         }));
     }
