@@ -4,7 +4,8 @@
             <div class="inter-bold uppercase text-white">My Task</div>
         </ng-template>
         <ng-template pTemplate="right">
-            <div class="mr-3">
+            <form [formGroup]="searchForm">
+                <div class="mr-3">
                          <span class="block p-input-icon-left">
                              <i class="pi pi-search mr-3"></i>
                              <input pInputText type="text"
@@ -16,7 +17,10 @@
                 pButton
                 pRipple
                 label="Start New"
-                class="ltat-button" routerLink="/withdrawal/hajj-withdrawals/workflow/new"></button>
+                class="ltat-button"
+                routerLink="/withdrawal/hajj-withdrawals/workflow/new">
+            </button>
+            </form>
         </ng-template>
     </p-toolbar>
 </div>
