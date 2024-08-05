@@ -259,7 +259,7 @@ export class ContributionVerificationEffects {
                 this.depositService.claimContributionVerificationTask(action.taskIds)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['deposit/contribution-verification-tasks/assigned']);
+                            this.router.navigate(['deposit/contribution-verification-tasks/inbox/assigned']);
                             return claimContributionVerificationTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -281,7 +281,7 @@ export class ContributionVerificationEffects {
                 this.depositService.releaseContributionVerificationTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['deposit/contribution-verification-tasks/assigned']);
+                            this.router.navigate(['deposit/contribution-verification-tasks/inbox/assigned']);
                             return releaseContributionVerificationTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -303,7 +303,7 @@ export class ContributionVerificationEffects {
             switchMap(action => this.depositService.removeContributionVerificationTask(action.taskId, action.body)
                 .pipe(
                     map(success => {
-                        this.router.navigate(['deposit/contribution-verification-tasks/assigned']);
+                        this.router.navigate(['deposit/contribution-verification-tasks/inbox/assigned']);
                         return removeContributionVerificationTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

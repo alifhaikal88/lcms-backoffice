@@ -232,7 +232,7 @@ export class ContributorRevisionEffects {
             switchMap(action => this.registryService.completeContributorRevisionTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['registry/contributor-revisions/assigned']);
+                        this.router.navigate(['registry/contributor-revisions/inbox/assigned']);
                         return completeContributorRevisionTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -255,7 +255,7 @@ export class ContributorRevisionEffects {
                 this.registryService.claimContributorRevisionTask(action.taskIds)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['registry/contributor-revision-tasks/assigned']);
+                            this.router.navigate(['registry/contributor-revisions/inbox/assigned']);
                             return claimContributorRevisionTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -277,7 +277,7 @@ export class ContributorRevisionEffects {
                 this.registryService.releaseContributorRevisionTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['registry/contributor-revision-tasks/assigned']);
+                            this.router.navigate(['registry/contributor-revisions/inbox/assigned']);
                             return releaseContributorRevisionTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -299,7 +299,7 @@ export class ContributorRevisionEffects {
             switchMap(action => this.registryService.removeContributorRevisionTask(action.taskId, action.body)
                 .pipe(
                     map(success => {
-                        this.router.navigate(['registry/contributor-revision-tasks/assigned']);
+                        this.router.navigate(['registry/contributor-revisions/inbox/assigned']);
                         return removeContributorRevisionTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

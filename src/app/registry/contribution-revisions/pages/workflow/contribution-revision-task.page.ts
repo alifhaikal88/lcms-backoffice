@@ -77,7 +77,7 @@ export class ContributionRevisionTaskPage implements OnDestroy, OnChanges {
                 case FlowState.QUERIED:
                     break;
             }
-            this.componentRef.instance.ContributionRevisionTask = this.contributionRevisionTask;
+            this.componentRef.instance.contributionRevisionTask = this.contributionRevisionTask;
             this.store.dispatch(loadContributionRevisionAction(this.contributionRevisionTask.document));
         }
     }

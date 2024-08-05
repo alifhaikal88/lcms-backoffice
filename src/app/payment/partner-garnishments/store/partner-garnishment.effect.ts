@@ -269,7 +269,7 @@ export class PartnerGarnishmentEffects {
                 this.paymentService.releasePartnerGarnishmentTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['payment/partner-garnishment-tasks/assigned']);
+                            this.router.navigate(['payment/partner-garnishment-tasks/inbox/assigned']);
                             return releasePartnerGarnishmentTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -291,7 +291,7 @@ export class PartnerGarnishmentEffects {
             switchMap(action => this.paymentService.removePartnerGarnishmentTask(action.taskId, action.body)
                 .pipe(
                     map(success => {
-                        this.router.navigate(['payment/partner-garnishment-tasks/assigned']);
+                        this.router.navigate(['payment/partner-garnishment-tasks/inbox/assigned']);
                         return removePartnerGarnishmentTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

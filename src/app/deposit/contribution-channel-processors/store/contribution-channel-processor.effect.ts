@@ -268,7 +268,7 @@ export class ContributionChannelProcessorEffects {
                 this.depositService.claimContributionChannelProcessorTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['deposit/contribution-channel-processor-tasks/assigned']);
+                            this.router.navigate(['deposit/contribution-channel-processor-tasks/inbox/assigned']);
                             return claimContributionChannelProcessorTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -290,7 +290,7 @@ export class ContributionChannelProcessorEffects {
                 this.depositService.releaseContributionChannelProcessorTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['deposit/contribution-channel-processor-tasks/assigned']);
+                            this.router.navigate(['deposit/contribution-channel-processor-tasks/inbox/assigned']);
                             return releaseContributionChannelProcessorTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({

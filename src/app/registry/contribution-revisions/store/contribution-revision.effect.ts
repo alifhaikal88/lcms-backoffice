@@ -228,7 +228,7 @@ export class ContributionRevisionEffects {
             switchMap(action => this.registryService.completeContributionRevisionTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['registry/contribution-revisions/assigned']);
+                        this.router.navigate(['registry/contribution-revisions/inbox/assigned']);
                         return completeContributionRevisionTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -251,7 +251,7 @@ export class ContributionRevisionEffects {
                 this.registryService.claimContributionRevisionTask(action.taskIds)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['registry/contribution-revision-tasks/assigned']);
+                            this.router.navigate(['registry/contribution-revision-tasks/inbox/assigned']);
                             return claimContributionRevisionTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({

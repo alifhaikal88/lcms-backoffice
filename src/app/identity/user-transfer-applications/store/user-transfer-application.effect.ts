@@ -190,7 +190,7 @@ export class UserTransferApplicationEffects {
             switchMap(starter => this.identityService.startUserTransferApplicationTask(starter)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['/identity/user-transfer-applications/assigned', success.result]);
+                        this.router.navigate(['/identity/user-transfer-applications/inbox/assigned', success.result]);
                         return startUserTransferApplicationTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -211,7 +211,7 @@ export class UserTransferApplicationEffects {
             switchMap(action => this.identityService.completeUserTransferApplicationTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['/identity/user-transfer-applications/assigned']);
+                        this.router.navigate(['/identity/user-transfer-applications/inbox/assigned']);
                         return completeUserTransferApplicationTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -234,7 +234,7 @@ export class UserTransferApplicationEffects {
                 this.identityService.claimUserTransferApplicationTask(action.taskIds)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['maintenance/user-application-tasks/assigned']);
+                            this.router.navigate(['maintenance/user-application-tasks/inbox/assigned']);
                             return claimUserTransferApplicationTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -256,7 +256,7 @@ export class UserTransferApplicationEffects {
                 this.identityService.releaseUserTransferApplicationTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['maintenance/user-application-tasks/assigned']);
+                            this.router.navigate(['maintenance/user-application-tasks/inbox/assigned']);
                             return releaseUserTransferApplicationTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -278,7 +278,7 @@ export class UserTransferApplicationEffects {
             switchMap(action => this.identityService.removeUserTransferApplicationTask(action.taskId, action.body)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['maintenance/user-application-tasks/assigned']);
+                        this.router.navigate(['maintenance/user-application-tasks/inbox/assigned']);
                         return removeUserTransferApplicationTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

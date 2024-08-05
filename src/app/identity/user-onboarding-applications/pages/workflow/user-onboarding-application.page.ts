@@ -105,7 +105,7 @@ export class UserOnboardingApplicationPage implements OnInit, OnDestroy, AfterVi
     }
 
     back() {
-        this.router.navigate(['identity/user-onboarding-applications/assigned']);
+        this.router.navigate(['identity/user-onboarding-applications/inbox/assigned']);
     }
 
     ngAfterViewInit() {

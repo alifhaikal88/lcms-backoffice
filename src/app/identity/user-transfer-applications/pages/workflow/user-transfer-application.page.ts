@@ -105,7 +105,7 @@ export class UserTransferApplicationPage implements OnInit, OnDestroy, AfterView
     }
 
     back() {
-        this.router.navigate(['identity/user-transfer-applications/assigned']);
+        this.router.navigate(['identity/user-transfer-applications/inbox/assigned']);
     }
 
     ngAfterViewInit() {

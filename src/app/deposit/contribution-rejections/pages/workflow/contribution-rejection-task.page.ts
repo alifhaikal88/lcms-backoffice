@@ -55,14 +55,12 @@ export class ContributionRejectionTaskPage implements OnDestroy, OnChanges {
             }
         } else {
             console.log(this.contributionRejectionTask?.flowState)
-             if (this.contributionRejectionTask?.flowState === FlowState.DRAFTED) {
-                 console.log(this.contributionRejectionTask);
+            if (this.contributionRejectionTask?.flowState === FlowState.DRAFTED) {
+                console.log(this.contributionRejectionTask);
                 this.componentRef = this.viewContainerRef.createComponent(ContributionRejectionDraftPage);
             }
             this.componentRef.instance.contributionRejectionTask = this.contributionRejectionTask;
-            // if(!this.contributionRejectionTask?.document){
-                this.store.dispatch(loadContributionRejectionAction(this.contributionRejectionTask.document));
-            // }
+            this.store.dispatch(loadContributionRejectionAction(this.contributionRejectionTask.document));
         }
     }
 

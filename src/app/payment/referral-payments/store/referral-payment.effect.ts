@@ -293,7 +293,7 @@ export class ReferralPaymentEffects {
                 this.paymentService.releaseReferralPaymentTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['payment/referral-payment-tasks/assigned']);
+                            this.router.navigate(['payment/referral-payment-tasks/inbox/assigned']);
                             return releaseReferralPaymentTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -315,7 +315,7 @@ export class ReferralPaymentEffects {
             switchMap(action => this.paymentService.removeReferralPaymentTask(action.taskId, action.body)
                 .pipe(
                     map(success => {
-                        this.router.navigate(['payment/referral-payment-tasks/assigned']);
+                        this.router.navigate(['payment/referral-payment-tasks/inbox/assigned']);
                         return removeReferralPaymentTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

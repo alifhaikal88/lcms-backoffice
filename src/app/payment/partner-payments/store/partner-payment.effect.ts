@@ -285,7 +285,7 @@ export class PartnerPaymentEffects {
                 this.paymentService.releasePartnerPaymentTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['payment/partner-payment-tasks/assigned']);
+                            this.router.navigate(['payment/partner-payment-tasks/inbox/assigned']);
                             return releasePartnerPaymentTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -307,7 +307,7 @@ export class PartnerPaymentEffects {
             switchMap(action => this.paymentService.removePartnerPaymentTask(action.taskId, action.body)
                 .pipe(
                     map(success => {
-                        this.router.navigate(['payment/partner-payment-tasks/assigned']);
+                        this.router.navigate(['payment/partner-payment-tasks/inbox/assigned']);
                         return removePartnerPaymentTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
