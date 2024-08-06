@@ -35,12 +35,10 @@
         </p-toolbar>
         <div class="lcms-list">
             <div class="p-card p-3 border-none border-round-3xl shadow-none">
-                <p-table #dt
+                <p-table
                          dataKey="id"
                          [value]="(sequenceGenerators$|async)?.data || []"
                          [totalRecords]="(sequenceGenerators$|async)?.totalSize || 0"
-                         [paginator]="true"
-                         [rows]="10"
                          [lazy]="true"
                          (onLazyLoad)="loadSequenceGenerators($event)"
                          [globalFilterFields]="['code', 'description']"
@@ -57,11 +55,9 @@
                     <ng-template let-rowData pTemplate="body">
                         <tr>
                             <td class="text-left">
-                                <span class="p-column-title">Code</span>
                                 {{ rowData?.code }}
                             </td>
                             <td class="text-left">
-                                <span class="p-column-title">Description</span>
                                 {{ rowData?.description }}
                             </td>
                             <td class="text-center">
@@ -96,6 +92,11 @@
                         </div>
                     </ng-template>
                 </p-table>
+                <p-paginator
+                    (onPageChange)="loadSequenceGenerators($event)"
+                    [rows]="LIMIT"
+                    [totalRecords]="(sequenceGenerators$|async)?.totalSize || 0"
+                    [rowsPerPageOptions]="[10, 20, 30]"/>
             </div>
         </div>
     </div>
