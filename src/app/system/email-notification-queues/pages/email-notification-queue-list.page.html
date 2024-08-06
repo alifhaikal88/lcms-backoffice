@@ -1,6 +1,6 @@
 <div class="grid">
     <div class="col-12">
-        <div class="p-card p-3 border-none border-round-3xl shadow-none">
+        <div class="list-card">
             <div class="p-fluid">
                 <form [formGroup]="searchForm">
                     <h5>Filter</h5>
@@ -30,7 +30,7 @@
     </div>
     <div class="col-12">
 
-        <p-toolbar styleClass="mb-3 relative p-4 border-round-3xl border-none">
+        <p-toolbar styleClass="app-toolbar">
             <ng-template pTemplate="left">
                 <div class="inter-bold uppercase text-white">Email Notification Queue</div>
             </ng-template>
@@ -41,7 +41,7 @@
             </ng-template>
         </p-toolbar>
         <div class="lcms-list">
-            <div class="p-card p-3 border-none border-round-3xl shadow-none">
+            <div class="list-card">
                 <p-table #dt
                          dataKey="id"
                          [value]="(emailNotificationQueues$|async)?.data || []"

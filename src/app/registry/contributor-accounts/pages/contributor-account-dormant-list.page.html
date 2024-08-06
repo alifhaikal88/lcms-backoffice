@@ -1,6 +1,6 @@
 <div class="grid">
     <div class="col-12">
-        <p-toolbar styleClass="mb-3 relative p-4 border-round-3xl border-none">
+        <p-toolbar styleClass="app-toolbar">
             <ng-template pTemplate="left">
                 <div class="inter-bold uppercase text-white">Dormant Account List</div>
             </ng-template>
@@ -16,7 +16,7 @@
             </ng-template>
         </p-toolbar>
 
-        <div class="p-card p-3 border-none border-round-3xl shadow-none">
+        <div class="list-card">
             <p-table
                 dataKey="id"
                 [value]="(contributorAccounts$|async)?.data || []"

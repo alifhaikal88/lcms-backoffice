@@ -244,9 +244,46 @@ p-password input {
 
 
 // **************************************8*********************************************************
+// Toolbar
+// **************************************8*********************************************************
+
+
+.app-toolbar {
+    @extend .p-card !optional;
+    @extend .mb-3 !optional;
+    @extend .p-4 !optional;
+    @extend .border-none !optional;
+    @extend .border-round-3xl !optional;
+    @extend .shadow-none !optional;
+    background: linear-gradient(-90deg, #000 0%, #212765 100%);
+    filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
+}
+
+
+// **************************************8*********************************************************
 // CARD
 // **************************************8*********************************************************
 
+
+.app-card {
+    @extend .p-card !optional;
+    @extend .mb-3 !optional;
+    @extend .p-5 !optional;
+    @extend .border-none !optional;
+    @extend .border-round-3xl !optional;
+    @extend .shadow-none !optional;
+    background-color: white;
+}
+
+.list-card {
+    @extend .p-card !optional;
+    @extend .mb-3 !optional;
+    @extend .p-3 !optional;
+    @extend .border-none !optional;
+    @extend .border-round-3xl !optional;
+    @extend .shadow-none !optional;
+    background-color: white;
+}
 
 .p-card .p-datatable .p-datatable-thead > tr > th {
     font-family: 'Inter', sans-serif;
