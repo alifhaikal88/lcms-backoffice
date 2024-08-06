@@ -42,7 +42,7 @@
     </ng-template>
     <ng-template pTemplate="footer">
         <button (click)="hide()"
-                class="ltat-button-secondary"
+                class="app-button-secondary"
                 icon="pi pi-times"
                 label="Cancel"
                 pButton
@@ -51,7 +51,7 @@
         <button (click)="isEdit? updateModule(): addModule()"
                 [label]="isEdit? 'Update':'Save'"
                 [disabled]="editorForm.invalid"
-                class="ltat-button"
+                class="app-button"
                 icon="pi pi-check"
                 pButton
                 pRipple>

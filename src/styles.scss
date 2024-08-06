@@ -605,7 +605,7 @@ p-password input {
 }
 
 
-.ltat-button {
+.app-button {
     @extend .p-button !optional;
     @extend .bg-blue-600 !optional;
     @extend .w-9rem !optional;
@@ -623,7 +623,7 @@ p-password input {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.ltat-button-secondary {
+.app-button-secondary {
     @extend .p-button-secondary !optional;
     @extend .bg-gray-600 !optional;
     @extend .w-9rem !optional;
