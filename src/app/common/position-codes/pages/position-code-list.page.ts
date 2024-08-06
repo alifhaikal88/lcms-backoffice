@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
-import {Observable} from 'rxjs';
+import {debounceTime, Observable} from 'rxjs';
 import {ConfirmationService} from 'primeng/api';
 import {Router} from '@angular/router';
 import {
@@ -37,6 +37,17 @@ export class PositionCodeListPage implements OnInit {
     }
 
     ngOnInit(): void {
+        this.search();
+        console.log(this.searchForm.value);  // Initial log to see what the form starts with
+
+        this.searchForm.valueChanges.pipe(
+            debounceTime(300) // debounce for 300 ms
+        ).subscribe(() => {
+            console.log(this.searchForm.value);  // Logs form values on every change after debouncing
+            if (this.searchForm.valid) {
+                this.search();
+            }
+        });
     }
 
     search() {
