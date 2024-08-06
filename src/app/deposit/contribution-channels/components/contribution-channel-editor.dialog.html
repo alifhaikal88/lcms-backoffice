@@ -6,7 +6,7 @@
           [focusOnShow]="false"
           [showHeader]="false"
           [modal]="true"
-          [style]="{width: '720px',height: '650px'}"
+          [style]="{width: '720px',height: '750px'}"
           styleClass="p-fluid">
     <p-toolbar styleClass="my-4 mb-3 relative p-4 border-round-3xl border-none">
         <ng-template pTemplate="left">
@@ -16,6 +16,7 @@
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">
             <div class="formgrid grid mt-6">
+
                 <div class="field col-4 mb-6 align-content-center">
                     <label class="text-base" for="code">Code</label>
                 </div>
@@ -25,6 +26,7 @@
                            id="code" pInputText
                            type="text"/>
                 </div>
+
                 <div class="field col-4 mb-6 align-content-center">
                     <label class="text-base" for="description">Description</label>
                 </div>
@@ -34,6 +36,47 @@
                            id="description" pInputText
                            type="text"/>
                 </div>
+
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="picName">PIC Name</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <input autofocus
+                           formControlName="picName"
+                           id="picName" pInputText
+                           type="text"/>
+                </div>
+
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="email">Email</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <input autofocus
+                           formControlName="email"
+                           id="email" pInputText
+                           type="text"/>
+                </div>
+
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="address">Address</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <input autofocus
+                           formControlName="address"
+                           id="address" pInputText
+                           type="text"/>
+                </div>
+
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="phone">Phone</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <input autofocus
+                           formControlName="address"
+                           id="phone" pInputText
+                           type="text"/>
+                </div>
+
                 <div class="field col-4 mb-6 align-content-center">
                     <label class="text-base" for="channelCategory">Category</label>
                 </div>
@@ -48,15 +91,19 @@
     </ng-template>
 
     <ng-template pTemplate="footer">
-        <button (click)="hide()" class="p-button-text" icon="pi pi-times"
+        <button (click)="hide()"
+                class="ltat-button-secondary"
+                icon="pi pi-times"
                 label="Cancel"
                 pButton
-                pRipple></button>
+                pRipple>
+        </button>
         <button (click)="doSave()"
-                class="p-button-text"
+                class="ltat-button"
                 icon="pi pi-check"
                 label="Update"
                 pButton
-                pRipple></button>
+                pRipple>
+        </button>
     </ng-template>
 </p-dialog>

@@ -33,7 +33,7 @@
                 </button>
             </ng-template>
         </p-toolbar>
-        <div class="p-card px-3 py-3">
+        <div class="p-card p-3 border-none border-round-3xl shadow-none">
             <p-table
                 dataKey="id"
                 [value]="(accountCodes$|async)?.data || []"

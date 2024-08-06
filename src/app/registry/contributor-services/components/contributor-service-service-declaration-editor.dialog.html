@@ -16,50 +16,51 @@
     <ng-template pTemplate="content">
         <form [formGroup]="editorForm">
             <div class="formgrid grid mt-6">
-                <div class="field col-6">
-                    <label class="text-base" for="eosCode">Please select the relevant EOS Code for
-                        this contributor.</label>
+                <div class="field col-4">
+                    <label class="text-base" for="eosCode">EOS Code</label>
                 </div>
-                <div class="field col-6 mb-6">
+                <div class="field col-8 mb-6">
                     <lcms-eos-code-autocomplete
                         id="eosCode"
                         formControlName="eosCode">
                     </lcms-eos-code-autocomplete>
                 </div>
-                <div class="field col-6">
-                    <label class="text-base" for="dischargeCode">Please select the relevant Discharge Code for
-                        this contributor.</label>
+
+                <div class="field col-4">
+                    <label class="text-base" for="dischargeCode">Discharge Code</label>
                 </div>
-                <div class="field col-6 mb-6">
+                <div class="field col-8 mb-6">
                     <lcms-discharge-code-autocomplete
                         id="dischargeCode"
                         formControlName="dischargeCode">
                     </lcms-discharge-code-autocomplete>
                 </div>
-                <div class="field col-6">
-                    <label class="text-base" for="affinLoanAmount">Kindly input the amount of loan the
-                        contributor owes to Affin Bank.</label>
+
+                <div class="field col-4">
+                    <label class="text-base" for="affinLoanAmount">Affin Loan Amount</label>
                 </div>
-                <div class="field col-6 mb-6">
+                <div class="field col-8 mb-6">
                     <input id="affinLoanAmount" type="number" pInputText formControlName="affinLoanAmount">
                 </div>
-                <div class="field col-6">
-                    <label class="text-base" for="governmentDebtAmount">Kindly input the amount of loan the
-                        contributor owes to the government.</label>
+
+                <div class="field col-4">
+                    <label class="text-base" for="governmentDebtAmount">Government Loan Amount</label>
                 </div>
-                <div class="field col-6 mb-6">
+                <div class="field col-8 mb-6">
                     <input id="governmentDebtAmount" type="number" pInputText formControlName="governmentDebtAmount">
                 </div>
-                <div class="field col-6">
-                    <label class="text-base" for="verifiedDays">Please input the verified days for the contributor.</label>
+
+                <div class="field col-4">
+                    <label class="text-base" for="verifiedDays">Reckonable Days</label>
                 </div>
-                <div class="field col-6 mb-6">
+                <div class="field col-8 mb-6">
                     <input id="verifiedDays" type="number" pInputText formControlName="verifiedDays">
                 </div>
-                <div class="field col-6">
-                    <label class="text-base" for="verifiedDays">Please input the unverified days for the contributor.</label>
+
+                <div class="field col-4">
+                    <label class="text-base" for="verifiedDays">Unreckonable Days</label>
                 </div>
-                <div class="field col-6">
+                <div class="field col-8">
                     <input id="unverifiedDays" type="number" pInputText formControlName="unverifiedDays">
                 </div>
             </div>
@@ -68,17 +69,20 @@
 
     <ng-template pTemplate="footer">
         <button (click)="hide()"
-                class="l-button w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"
+                class="ltat-button-secondary"
                 icon="pi pi-times"
                 label="Cancel"
                 pButton
-                pRipple></button>
+                pRipple>
+        </button>
+
         <button (click)="doUpdate()"
-                class="l-button w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"
+                class="ltat-button"
                 icon="pi pi-check"
                 label="Update"
                 pButton
-                pRipple></button>
+                pRipple>
+        </button>
     </ng-template>
 </p-dialog>
 
