@@ -258,6 +258,16 @@ p-password input {
     background-color: white;
 }
 
+.list-card {
+    @extend .p-card !optional;
+    @extend .mb-3 !optional;
+    @extend .p-3 !optional;
+    @extend .border-none !optional;
+    @extend .border-round-3xl !optional;
+    @extend .shadow-none !optional;
+    background-color: white;
+}
+
 .p-card .p-datatable .p-datatable-thead > tr > th {
     font-family: 'Inter', sans-serif;
     background: none;
