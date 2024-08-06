@@ -1,5 +1,5 @@
 
-<div class="p-card px-3 py-3">
+<div class="p-card p-3 border-none border-round-3xl shadow-none">
         <button (click)="goBack()"
                 icon="fa fa-arrow-left"
                 label="Back"
@@ -18,7 +18,7 @@
         </button>
 </div>
 
-<div class="p-card px-3 py-3">
+<div class="p-card p-3 border-none border-round-3xl shadow-none">
             <label>Search</label>
             <span>
             <lcms-group-lookup
@@ -29,7 +29,7 @@
             <span>{{ selectedGroup?.description}}</span>
 </div>
 
-<div class="p-card px-3 py-3">
+<div class="p-card p-3 border-none border-round-3xl shadow-none">
     <p-treeTable #tt [value]="treeNode">
         <ng-template pTemplate="header">
             <tr>
