@@ -247,6 +247,19 @@ p-password input {
 // CARD
 // **************************************8*********************************************************
 
+//p-card mb-3 p-5 border-none border-round-3xl shadow-none
+//
+//p-card p-5 border-none border-round-3xl shadow-none
+
+.app-card {
+    @extend .p-card !optional;
+    @extend .mb-3 !optional;
+    @extend .p-5 !optional;
+    @extend .border-none !optional;
+    @extend .border-round-3xl !optional;
+    @extend .shadow-none !optional;
+    background-color: white;
+}
 
 .p-card .p-datatable .p-datatable-thead > tr > th {
     font-family: 'Inter', sans-serif;
