@@ -118,6 +118,11 @@ export class SystemService {
         return this.http.get<Module>(url);
     }
 
+    updateModule(module: Module): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/modules/${module.id}`;
+        return this.http.put<ApplicationSuccess>(url, module);
+    }
+
     findGrantedModules(principal: Principal): Observable<GrantedModule[]> {
         const url = `${this.ENDPOINT_API}/modules/granted-modules/${principal.id}`;
         return this.http.get<GrantedModule[]>(url);

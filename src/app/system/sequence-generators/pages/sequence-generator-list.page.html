@@ -49,6 +49,10 @@
                         <tr>
                             <th class="col-1-5 text-left text-black-alpha-90">Code</th>
                             <th class="text-left text-black-alpha-90">Name</th>
+                            <th class="col-1 text-left text-black-alpha-90">Prefix</th>
+                            <th class="col-1 text-right text-black-alpha-90">Increment</th>
+                            <th class="col-1 text-right text-black-alpha-90">Current</th>
+                            <th class="col-3 text-left text-black-alpha-90">Format</th>
                             <th class="col-1-5 text-center text-black-alpha-90">Action</th>
                         </tr>
                     </ng-template>
@@ -59,6 +63,18 @@
                             </td>
                             <td class="text-left">
                                 {{ rowData?.description }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.prefix }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.currentValue }}
+                            </td>
+                            <td class="text-right">
+                                {{ rowData?.incrementValue }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.referenceFormat }}
                             </td>
                             <td class="text-center">
                                 <p-button (click)="update(rowData)"

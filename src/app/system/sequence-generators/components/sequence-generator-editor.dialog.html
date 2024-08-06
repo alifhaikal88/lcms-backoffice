@@ -6,7 +6,7 @@
           [focusOnShow]="false"
           [showHeader]="false"
           [modal]="true"
-          [style]="{width: '720px',height: '650px'}"
+          [style]="{width: '720px',height: '750px'}"
           styleClass="p-fluid">
     <p-toolbar styleClass="my-4 mb-3 relative p-4 border-round-3xl border-none">
         <ng-template pTemplate="left">
@@ -34,6 +34,54 @@
                     <small
                         *ngIf="editorForm.controls['description'].touched && editorForm.controls['description'].invalid"
                         class="p-error">Description is required.</small>
+                </div>
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="prefix">Prefix</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <input class="w-full" autofocus formControlName="prefix" id="prefix" pInputText required
+                           type="text"/>
+                    <small
+                        *ngIf="editorForm.controls['prefix'].touched && editorForm.controls['prefix'].invalid"
+                        class="p-error">Prefix is required.</small>
+                </div>
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="sequenceFormat">SequenceFormat</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <input class="w-full" autofocus formControlName="sequenceFormat" id="sequenceFormat" pInputText required
+                           type="text"/>
+                    <small
+                        *ngIf="editorForm.controls['sequenceFormat'].touched && editorForm.controls['sequenceFormat'].invalid"
+                        class="p-error">SequenceFormat is required.</small>
+                </div>
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="currentValue">CurrentValue</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <p-inputNumber autofocus
+                                   id="currentValue"
+                                   placeholder="Current Value"
+                                   formControlName="currentValue"
+                                   class="mr-2">
+                    </p-inputNumber>
+                    <small
+                        *ngIf="editorForm.controls['currentValue'].touched && editorForm.controls['currentValue'].invalid"
+                        class="p-error">CurrentValue is required.</small>
+                </div>
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="incrementValue">IncrementValue</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <p-inputNumber autofocus
+                                   id="incrementValue"
+                                   placeholder="Increment Value"
+                                   formControlName="incrementValue"
+                                   class="mr-2">
+                    </p-inputNumber>
+                    <small
+                        *ngIf="editorForm.controls['incrementValue'].touched && editorForm.controls['incrementValue'].invalid"
+                        class="p-error">IncrementValue is required.</small>
                 </div>
             </div>
         </form>

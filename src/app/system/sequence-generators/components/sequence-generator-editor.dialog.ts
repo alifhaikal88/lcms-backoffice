@@ -22,7 +22,11 @@ export class SequenceGeneratorEditorDialog implements OnInit, OnDestroy {
     constructor(public fb: FormBuilder) {
         this.editorForm = this.fb.group({
             code: [null, Validators.required],
-            description: [null, Validators.required]
+            description: [null, Validators.required],
+            currentValue: [1, Validators.required],
+            incrementValue: [1, Validators.required],
+            sequenceFormat: ['', Validators.required],
+            prefix: ['', Validators.required],
         });
     }
 

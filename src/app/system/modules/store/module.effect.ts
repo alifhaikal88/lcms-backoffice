@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {catchError, map, switchMap} from 'rxjs/operators';
+import {catchError, map, mergeMap, switchMap} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {
@@ -12,10 +12,12 @@ import {
     findModulesSuccessAction,
     findPagedModulesAction,
     findPagedModulesErrorAction,
-    findPagedModulesSuccessAction
+    findPagedModulesSuccessAction, updateModuleAction, updateModuleErrorAction, updateModuleSuccessAction
 } from './module.action';
 import {Router} from "@angular/router";
 import {SystemService} from "@app/services/system.service";
+import {Module} from "@app/shared/models/module.model";
+import {toastErrorAction, toastSuccessAction} from "@app/shared/store/toast.action";
 
 @Injectable()
 export class ModuleEffects {
@@ -84,34 +86,34 @@ export class ModuleEffects {
     //                     })))
     //             ))));
 
-    // updateModule$ = createEffect(() =>
-    //     this.action$.pipe(
-    //         ofType(updateModuleAction),
-    //         switchMap((module: Module) => this.systemService.updateModule(module)
-    //             .pipe(
-    //                 mergeMap((success) => [
-    //                     updateModuleSuccessAction(success),
-    //                     findPagedModulesAction({filter: '', page: 1}),
-    //                     toastSuccessAction({
-    //                         payload: {
-    //                             life: 2000,
-    //                             severity: 'success',
-    //                             summary: 'Success',
-    //                             detail: 'Module has been saved'
-    //                         }
-    //                     }),
-    //                 ]),
-    //                 catchError(err => of(
-    //                     updateModuleErrorAction(err),
-    //                     toastErrorAction({
-    //                         payload: {
-    //                             life: 5000,
-    //                             severity: 'error',
-    //                             summary: 'Fail',
-    //                             detail: err.error.message
-    //                         }
-    //                     })))
-    //             ))));
+    updateModule$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(updateModuleAction),
+            switchMap((module: Module) => this.systemService.updateModule(module)
+                .pipe(
+                    mergeMap((success) => [
+                        updateModuleSuccessAction(success),
+                        findPagedModulesAction({filter: '', page: 1}),
+                        toastSuccessAction({
+                            payload: {
+                                life: 2000,
+                                severity: 'success',
+                                summary: 'Success',
+                                detail: 'Module has been saved'
+                            }
+                        }),
+                    ]),
+                    catchError(err => of(
+                        updateModuleErrorAction(err),
+                        toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                ))));
 
     // removeModule$ = createEffect(() =>
     //     this.action$.pipe(
