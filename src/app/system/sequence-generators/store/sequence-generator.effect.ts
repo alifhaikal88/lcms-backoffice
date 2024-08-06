@@ -40,7 +40,7 @@ export class SequenceGeneratorEffects {
     findPagedSequenceGenerator$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedSequenceGeneratorsAction),
-            switchMap(action => this.systemService.findPagedSequenceGenerators(action.filter, action.page)
+            switchMap(action => this.systemService.findPagedSequenceGenerators(action.filter, action.limit, action.page)
                 .pipe(
                     map((result) => findPagedSequenceGeneratorsSuccessAction(result)),
                     catchError(error => of(findPagedSequenceGeneratorsErrorAction(error)))
@@ -73,7 +73,7 @@ export class SequenceGeneratorEffects {
                 .pipe(
                     mergeMap((success) => [
                         saveSequenceGeneratorSuccessAction(success),
-                        findPagedSequenceGeneratorsAction({filter: '', page: 1}),
+                        findPagedSequenceGeneratorsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -102,7 +102,7 @@ export class SequenceGeneratorEffects {
                 .pipe(
                     mergeMap((success) => [
                         updateSequenceGeneratorSuccessAction(success),
-                        findPagedSequenceGeneratorsAction({filter: '', page: 1}),
+                        findPagedSequenceGeneratorsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -131,7 +131,7 @@ export class SequenceGeneratorEffects {
                 .pipe(
                     mergeMap((success) => [
                         removeSequenceGeneratorSuccessAction(success),
-                        findPagedSequenceGeneratorsAction({filter: '', page: 1}),
+                        findPagedSequenceGeneratorsAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,

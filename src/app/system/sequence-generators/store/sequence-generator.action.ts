@@ -25,7 +25,7 @@ export const REMOVE_STATE_CODE_ERROR = '[SequenceGenerator] Remove Sequence Gene
 
 export const findPagedSequenceGeneratorsAction = createAction(
     FIND_PAGED_STATE_CODES,
-    props<{ filter: string, page: number }>());
+    props<{ filter: string, limit: number, page: number }>());
 
 export const findPagedSequenceGeneratorsSuccessAction = createAction(
     FIND_PAGED_STATE_CODES_SUCCESS,

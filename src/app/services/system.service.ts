@@ -31,8 +31,8 @@ export class SystemService {
     // SEQUENCE GENERATOR
     // ===================================================================================================================
 
-    findPagedSequenceGenerators(filter: string, page: number): Observable<SequenceGeneratorResult> {
-        const url = `${this.ENDPOINT_API}/sequence-generators?filter=${filter}&page=${page}`;
+    findPagedSequenceGenerators(filter: string, limit: number, page: number): Observable<SequenceGeneratorResult> {
+        const url = `${this.ENDPOINT_API}/sequence-generators?filter=${filter}&limit=${limit}&page=${page}`;
         return this.http.get<SequenceGeneratorResult>(url);
     }
 

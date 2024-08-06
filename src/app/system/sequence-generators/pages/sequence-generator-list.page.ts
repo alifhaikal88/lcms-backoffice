@@ -39,14 +39,17 @@ export class SequenceGeneratorListPage implements OnInit {
     }
 
     ngOnInit(): void {
+        this.search();
     }
 
     search() {
-        this.store.dispatch(findPagedSequenceGeneratorsAction({filter: this.searchForm.controls['filter'].value, page: 1}));
+        this.store.dispatch(findPagedSequenceGeneratorsAction({filter: this.searchForm.controls['filter'].value,
+            limit:100,
+            page: 1}));
     }
 
     reset() {
-        this.store.dispatch(findPagedSequenceGeneratorsAction({filter: '', page: 1}));
+        this.store.dispatch(findPagedSequenceGeneratorsAction({filter: '', limit: 100, page: 1}));
         this.searchForm.controls['filter'].setValue('');
     }
 
@@ -56,6 +59,7 @@ export class SequenceGeneratorListPage implements OnInit {
         const computedPage = (offset / this.limit) + 1;
         this.store.dispatch(findPagedSequenceGeneratorsAction({
             filter: '',
+            limit: 100,
             page: computedPage,
         }));
     }

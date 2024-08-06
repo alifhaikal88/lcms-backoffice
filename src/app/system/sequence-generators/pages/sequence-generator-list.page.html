@@ -2,7 +2,7 @@
     <div class="col-12">
         <p-toolbar styleClass="mb-3 relative p-4 border-round-3xl border-none">
             <ng-template pTemplate="left">
-                <div class="inter-bold uppercase text-white">Sequence Generators</div>
+                <div class="inter-bold uppercase text-white">SequenceGenerators</div>
             </ng-template>
             <ng-template pTemplate="right">
                 <form [formGroup]="searchForm">
@@ -32,13 +32,39 @@
                         (click)="add()">
                 </button>
             </ng-template>
+            <!--            <ng-template let-rowData pTemplate="body">-->
+            <!--                <tr>-->
+            <!--                    <td class="text-left">-->
+            <!--                        {{ rowData?.code }}-->
+            <!--                    </td>-->
+            <!--                    <td class="text-left">-->
+            <!--                        {{ rowData?.description }}-->
+            <!--                    </td>-->
+            <!--                    <td class="text-center">-->
+            <!--                        <p-button (click)="update(rowData)"-->
+            <!--                                  [icon]="'pi pi-pencil'"-->
+            <!--                                  [pTooltip]="'Edit'"-->
+            <!--                                  class="ml-1"-->
+            <!--                                  pRipple>-->
+            <!--                        </p-button>-->
+            <!--                        <p-button (click)="onDelete(rowData)"-->
+            <!--                                  [icon]="'pi pi-trash'"-->
+            <!--                                  [pTooltip]="'Delete'"-->
+            <!--                                  class="ml-1"-->
+            <!--                                  pRipple>-->
+            <!--                        </p-button>-->
+            <!--                    </td>-->
+            <!--                </tr>-->
+            <!--            </ng-template>-->
         </p-toolbar>
         <div class="lcms-list">
             <div class="p-card p-3 border-none border-round-3xl shadow-none">
-                <p-table
+                <p-table #dt
                          dataKey="id"
                          [value]="(sequenceGenerators$|async)?.data || []"
                          [totalRecords]="(sequenceGenerators$|async)?.totalSize || 0"
+                         [paginator]="true"
+                         [rows]="10"
                          [lazy]="true"
                          (onLazyLoad)="loadSequenceGenerators($event)"
                          [globalFilterFields]="['code', 'description']"
@@ -80,8 +106,7 @@
                         <tr>
                             <td colspan="12" class="bg-white border-0">
                                 <div class="flex align-items-center justify-content-center mt-6">
-                                    In total, there are {{ (sequenceGenerators$|async)?.totalSize }}
-                                    Sequence Generators.
+                                    In total, there are {{ (sequenceGenerators$|async)?.totalSize }} sequenceGenerator codes.
                                 </div>
                             </td>
                         </tr>
@@ -92,11 +117,6 @@
                         </div>
                     </ng-template>
                 </p-table>
-                <p-paginator
-                    (onPageChange)="loadSequenceGenerators($event)"
-                    [rows]="LIMIT"
-                    [totalRecords]="(sequenceGenerators$|async)?.totalSize || 0"
-                    [rowsPerPageOptions]="[10, 20, 30]"/>
             </div>
         </div>
     </div>
