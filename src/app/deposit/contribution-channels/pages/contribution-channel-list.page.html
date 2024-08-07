@@ -10,21 +10,9 @@
                         <input pInputText type="text"
                                formControlName="filter"
                                placeholder="Search..."
-                               class="w-full sm:w-auto mr-2"/>
+                               class="app-search-bar"/>
                     </div>
                 </form>
-                <button pRipple pButton
-                        label="Reset"
-                        type="button"
-                        class="app-button mr-2"
-                        (click)="reset()">
-                </button>
-                <button pRipple pButton
-                        label="Search"
-                        type="button"
-                        class="app-button mr-2"
-                        (click)="search()">
-                </button>
                 <button pRipple pButton
                         label="New"
                         type="button"
@@ -84,7 +72,7 @@
                 <ng-template pTemplate="footer">
                     <tr>
                         <td colspan="12" class="bg-white border-0">
-                            <div class="flex align-items-center justify-content-center mt-6">
+                            <div class="flex align-items-center justify-content-center">
                                 In total, there are {{ (contributionChannels$|async)?.totalSize }}
                                 contribution channel codes.
                             </div>

@@ -127,6 +127,13 @@ p-password input {
     }
 }
 
+.app-search-bar {
+    @extend .w-12rem !optional;
+    @extend .mr-2 !optional;
+    padding: 0.75rem !important;
+    height: 2.75rem !important;
+}
+
 
 // **************************************8*********************************************************
 // BUTTON
@@ -140,11 +147,12 @@ p-password input {
     @extend .text-sm !optional;
     @extend .uppercase !optional;
     @extend .font-bold !optional;
-    @extend .d-flex !optional; // PrimeFlex class for display: flex;
+    @extend .d-flex !optional;
     @extend .align-items-center !optional;
     @extend .border-round-3xl !optional;
     @extend .border-none !optional;
     // todo: use primeflex utility classes
+    height: 2.75rem !important;
     padding: 0.75rem !important;
     background-color: black;
     color: white;
@@ -158,11 +166,12 @@ p-password input {
     @extend .text-sm !optional;
     @extend .uppercase !optional;
     @extend .font-bold !optional;
-    @extend .d-flex !optional; // PrimeFlex class for display: flex;
+    @extend .d-flex !optional;
     @extend .align-items-center !optional;
     @extend .border-round-3xl !optional;
     @extend .border-none !optional;
     // todo: use primeflex utility classes
+    height: 2.75rem !important;
     padding: 0.75rem !important;
     background-color: black;
     color: white;
