@@ -96,7 +96,6 @@ body {
 
 
 .lcms-gradient-background {
-    //background: linear-gradient(90deg, #000 0%, #212765 100%);
     background-color:hsla(240,100%,13%,1);
     background-image:
         radial-gradient(at 100% 3%, hsla(240,100%,23%,1) 0px, transparent 50%),
@@ -133,6 +132,42 @@ p-password input {
 // BUTTON
 // **************************************8*********************************************************
 
+
+.app-button {
+    @extend .p-button !optional;
+    @extend .bg-blue-600 !optional;
+    @extend .w-9rem !optional;
+    @extend .text-sm !optional;
+    @extend .uppercase !optional;
+    @extend .font-bold !optional;
+    @extend .d-flex !optional; // PrimeFlex class for display: flex;
+    @extend .align-items-center !optional;
+    @extend .border-round-3xl !optional;
+    @extend .border-none !optional;
+    // todo: use primeflex utility classes
+    padding: 0.75rem !important;
+    background-color: black;
+    color: white;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-button-secondary {
+    @extend .p-button-secondary !optional;
+    @extend .bg-gray-600 !optional;
+    @extend .w-9rem !optional;
+    @extend .text-sm !optional;
+    @extend .uppercase !optional;
+    @extend .font-bold !optional;
+    @extend .d-flex !optional; // PrimeFlex class for display: flex;
+    @extend .align-items-center !optional;
+    @extend .border-round-3xl !optional;
+    @extend .border-none !optional;
+    // todo: use primeflex utility classes
+    padding: 0.75rem !important;
+    background-color: black;
+    color: white;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
 
 .ltat-gradient {
     background: linear-gradient(90deg, #ffffff 0%, #9BC2E6 100%);
@@ -178,23 +213,15 @@ p-password input {
 // **************************************8*********************************************************
 
 
-.p-toolbar {
+.app-toolbar {
+    @extend .p-card !optional;
+    @extend .mb-3 !optional;
+    @extend .p-4 !optional;
+    @extend .border-none !optional;
+    @extend .border-round-3xl !optional;
+    @extend .shadow-none !optional;
     background: linear-gradient(-90deg, #000 0%, #212765 100%);
     filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
-
-    input[pInputText],
-    p-password input {
-        border: 1px solid var(--gray-300);
-        width: 25rem;
-        border-radius: 2rem !important;
-        padding: 0.5rem;
-        font-size: 1rem;
-        color: var(--gray-900);
-
-        &::placeholder {
-            color: var(--gray-500);
-        }
-    }
 }
 
 
@@ -244,23 +271,6 @@ p-password input {
 
 
 // **************************************8*********************************************************
-// Toolbar
-// **************************************8*********************************************************
-
-
-.app-toolbar {
-    @extend .p-card !optional;
-    @extend .mb-3 !optional;
-    @extend .p-4 !optional;
-    @extend .border-none !optional;
-    @extend .border-round-3xl !optional;
-    @extend .shadow-none !optional;
-    background: linear-gradient(-90deg, #000 0%, #212765 100%);
-    filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
-}
-
-
-// **************************************8*********************************************************
 // CARD
 // **************************************8*********************************************************
 
@@ -275,7 +285,7 @@ p-password input {
     background-color: white;
 }
 
-.list-card {
+.app-list-card {
     @extend .p-card !optional;
     @extend .mb-3 !optional;
     @extend .p-3 !optional;
@@ -562,20 +572,6 @@ p-password input {
     margin: 0 5px; /* Adjust the spacing around the arrow icon */
     color: $neutral-8; /* Match the arrow color with the badge outline */
 }
-
-//h2 {
-//    margin: 0;
-//    padding: 0;
-//}
-//
-//h5 {
-//    margin: 0;
-//    padding: 0;
-//}
-
-
-
-
 
 .p-tabview .p-tabview-nav {
     padding-bottom: 2rem;
