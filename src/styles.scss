@@ -225,7 +225,8 @@ p-password input {
 .app-toolbar {
     @extend .p-card !optional;
     @extend .mb-3 !optional;
-    @extend .p-4 !optional;
+    @extend .py-4 !optional;
+    @extend .px-5 !optional;
     @extend .border-none !optional;
     @extend .border-round-3xl !optional;
     @extend .shadow-none !optional;
@@ -236,8 +237,9 @@ p-password input {
 .app-editor-toolbar {
     @extend .p-card !optional;
     @extend .mb-3 !optional;
-    @extend .p-4 !optional;
     @extend .my-4 !optional;
+    @extend .py-4 !optional;
+    @extend .px-5 !optional;
     @extend .border-none !optional;
     @extend .border-round-3xl !optional;
     @extend .shadow-none !optional;
@@ -318,7 +320,8 @@ p-password input {
 .p-card .p-datatable .p-datatable-thead > tr > th {
     @extend .inter-bold;
     @extend .text-base !optional;
-    @extend .p-4 !optional;
+    @extend .py-5 !optional;
+    @extend .px-5 !optional;
     @extend .uppercase !optional;
     background: none;
     color: var(--gray-600);
@@ -329,7 +332,8 @@ p-password input {
     @extend .h-5rem !optional;
     @extend .text-base !optional;
     //@extend .p-0 !optional;
-    @extend .p-4 !optional;
+    @extend .py-4 !optional;
+    @extend .px-5 !optional;
 }
 
 //.p-datatable-thead > tr > th {
