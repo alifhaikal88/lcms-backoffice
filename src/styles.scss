@@ -236,9 +236,7 @@ p-password input {
 .app-editor-toolbar {
     @extend .p-card !optional;
     @extend .mb-3 !optional;
-    @extend .my-4 !optional;
-    @extend .py-4 !optional;
-    @extend .px-5 !optional;
+    @extend .h-5rem !optional;
     @extend .border-none !optional;
     @extend .border-round-3xl !optional;
     @extend .shadow-none !optional;
