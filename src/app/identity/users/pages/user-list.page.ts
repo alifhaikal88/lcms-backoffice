@@ -13,7 +13,6 @@ import {
 } from '@app/identity/users/store/user.action';
 import {LIMIT} from '@app/app.constants';
 import {UserDetail} from "@app/shared/models/user-registerer.model";
-import {findPagedBankCodesAction} from "@app/common/bank-codes/store/bank-code.action";
 import {FormGroup} from "@angular/forms";
 
 @Component({
@@ -48,9 +47,8 @@ export class UserListPage implements OnInit {
     }
 
     search() {
-        this.store.dispatch(findPagedBankCodesAction({
+        this.store.dispatch(findPagedUsersAction({
             filter: this.searchForm.controls['filter'].value,
-            limit: 100,
             page: 1
         }));
     }

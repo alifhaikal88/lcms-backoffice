@@ -1,9 +1,9 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {FormBuilder, FormGroup} from '@angular/forms';
+import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
-import {Observable} from 'rxjs';
+import {debounceTime, Observable} from 'rxjs';
 import {take} from 'rxjs/operators';
 import {selectContributorRevisionAssignedTaskResult,} from '../../store/contributor-revision.selector';
 import {LIMIT} from '@app/app.constants';
@@ -15,6 +15,7 @@ import {
     countContributorRevisionTaskAction,
     findAssignedContributorRevisionsAction
 } from '../../store/contributor-revision.action';
+
 
 @UntilDestroy()
 @Component({
@@ -29,7 +30,8 @@ export class ContributorRevisionAssignedTaskPage implements OnInit, OnDestroy {
     protected readonly LIMIT = LIMIT;
     limit: number = this.LIMIT;
 
-    constructor(public fb: FormBuilder,
+    constructor(
+        public fb: FormBuilder,
                 public store: Store<RegistryModuleState>,
                 public route: ActivatedRoute,
                 public router: Router,
@@ -44,6 +46,25 @@ export class ContributorRevisionAssignedTaskPage implements OnInit, OnDestroy {
     ngOnInit() {
         this.contributorRevisionAssignedTaskResult$ = this.store.pipe(select(selectContributorRevisionAssignedTaskResult));
         this.store.dispatch(findAssignedContributorRevisionsAction({filter: '', limit: this.limit, page: 1}));
+        this.search();
+        console.log(this.searchForm.value);  // Initial log to see what the form starts with
+
+        this.searchForm.valueChanges.pipe(
+            debounceTime(300) // debounce for 300 ms
+        ).subscribe(() => {
+            console.log(this.searchForm.value);  // Logs form values on every change after debouncing
+            if (this.searchForm.valid) {
+                this.search();
+            }
+        });
+    }
+
+    search() {
+        this.store.dispatch(findAssignedContributorRevisionsAction({
+            filter: this.searchForm.controls['filter'].value,
+            limit: 100,
+            page: 1
+        }));
     }
 
     createTask() {
