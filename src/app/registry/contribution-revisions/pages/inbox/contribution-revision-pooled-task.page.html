@@ -41,13 +41,13 @@
     <ng-template let-rowData pTemplate="body">
         <tr>
             <td class="text-left">
-                {{ rowData?.referenceNo | uuidTruncate }}
+                {{ rowData?.referenceNo }}
             </td>
-            <td class="text-left">
-                {{ rowData?.month | number:'2.0-0' }}/{{ rowData?.year }}
+            <td class="text-center">
+                {{ rowData?.revisionType | contributionRevisionTypePipe }}
             </td>
-            <td class="text-left">
-                {{ rowData?.revisionCategory | contributionRevisionTypePipe }}
+            <td class="text-center">
+                {{ rowData?.revisionAction | contributionRevisionActionPipe }}
             </td>
             <td class="text-left">
                 {{ rowData?.description }}
@@ -62,7 +62,7 @@
                           class="ml-1 lcms-list-menu-icon"
                           [pTooltip]="'Claim'"
                           [icon]="'pi pi-thumbs-up'"
-                          (click)="viewTask(rowData?.taskId)">
+                          (click)="claimTask(rowData?.taskId)">
                 </p-button>
             </td>
         </tr>

@@ -45,14 +45,6 @@ export class ContributorRevisionPooledTaskPage implements OnInit, OnDestroy {
         this.store.dispatch(findPooledContributorRevisionsAction({filter: '', limit: this.limit, page: 1}));
     }
 
-    createTask() {
-        this.router.navigate(['ContributorRevision/ContributorRevision-tasks/pooled/new']);
-    }
-
-    viewTask(taskId: string) {
-        this.router.navigate(['ContributorRevision/ContributorRevision-tasks/pooled', taskId]);
-    }
-
     claimTask(taskId: string) {
         this.registryService.claimContributorRevisionTask(taskId)
             .pipe(take(1))
@@ -61,8 +53,6 @@ export class ContributorRevisionPooledTaskPage implements OnInit, OnDestroy {
                 this.store.dispatch(countContributorRevisionTaskAction());
             });
     }
-
-
 
     completeTask(taskId: string) {
         this.registryService.completeContributorRevisionTask(taskId)

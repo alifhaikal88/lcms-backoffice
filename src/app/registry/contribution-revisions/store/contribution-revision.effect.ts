@@ -249,7 +249,7 @@ export class ContributionRevisionEffects {
         this.action$.pipe(
             ofType(claimContributionRevisionTaskAction),
             switchMap(action =>
-                this.registryService.claimContributionRevisionTask(action.taskIds)
+                this.registryService.claimContributionRevisionTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
                             this.router.navigate(['registry/contribution-revision-tasks/inbox/assigned']);

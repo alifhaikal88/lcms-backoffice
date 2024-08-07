@@ -50,19 +50,14 @@ export class ContributionRevisionTaskPage implements OnDestroy, OnChanges {
                     this.componentRef = this.viewContainerRef.createComponent(ContributionRevisionDraftPage);
                     break;
                 case FlowState.PREPARED:
-                    this.componentRef = this.viewContainerRef.createComponent(ContributionRevisionDraftPage);
                     break;
                 case FlowState.REQUESTED:
-                    this.componentRef = this.viewContainerRef.createComponent(ContributionRevisionDraftPage);
                     break;
                 case FlowState.REGISTERED:
-                    this.componentRef = this.viewContainerRef.createComponent(ContributionRevisionDraftPage);
                     break;
                 case FlowState.VERIFIED:
-                    this.componentRef = this.viewContainerRef.createComponent(ContributionRevisionDraftPage);
                     break;
                 case FlowState.CHECKED:
-                    this.componentRef = this.viewContainerRef.createComponent(ContributionRevisionDraftPage);
                     break;
                 case FlowState.APPROVED:
                     break;

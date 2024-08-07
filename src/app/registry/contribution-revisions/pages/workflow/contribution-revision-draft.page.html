@@ -28,12 +28,16 @@
     <div class="formgrid grid">
         <div class="field col-3 mb-6">
             <label class="text-gray-900 uppercase text-sm font-bold">Military No</label>
-            <p>{{ contributionRevision.contributor?.militaryNo || 'N/A' }}</p>
+            <p>
+                <lcms-clipboard-copy [textToCopy]="contributionRevision.contributor?.militaryNo"></lcms-clipboard-copy>
+            </p>
         </div>
 
         <div class="field col-3 mb-6">
             <label class="text-gray-900 uppercase text-sm font-bold">NRIC No</label>
-            <p>{{ contributionRevision.contributor?.nricNo || 'N/A' }}</p>
+            <p>
+                <lcms-clipboard-copy [textToCopy]="contributionRevision.contributor?.nricNo"></lcms-clipboard-copy>
+            </p>
         </div>
 
         <div class="field col-3 mb-6">
@@ -47,40 +51,9 @@
         </div>
 
         <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Contribution Type</label>
-            <p>{{ contributionRevision.contributor?.currentAccount?.accountType || 'N/A' }}</p>
+            <label class="text-gray-900 uppercase text-sm font-bold">Revision Action</label>
+            <p>{{ contributionRevision.revisionAction || 'N/A' }}</p>
         </div>
-
-        <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Service</label>
-            <p>{{ contributionRevision.contributor?.currentService?.militaryService || 'N/A' }}</p>
-        </div>
-
-        <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Enlistment Date</label>
-            <p>{{ contributionRevision.contributor?.currentService?.startDate | date:'yyyy-MM-dd' || 'N/A' }}</p>
-        </div>
-
-        <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Last Contribution Date</label>
-            <p>{{ contributionRevision.contributor?.currentAccount?.lastContributionDate | date:'yyyy-MM-dd' || 'N/A' }}</p>
-        </div>
-
-        <div class="field col-3">
-            <label class="text-gray-900 uppercase text-sm font-bold">Rank</label>
-            <p>{{ contributionRevision.contributor?.currentService?.rankCode?.description || 'N/A' }}</p>
-        </div>
-
-        <div class="field col-3">
-            <label class="text-gray-900 uppercase text-sm font-bold">Affin Loan Amount</label>
-            <p>{{ contributionRevision.contributor?.currentService?.affinLoanAmount ? (contributionRevision.contributor?.currentService?.affinLoanAmount | currency:'MYR':'symbol-narrow':'1.2-2') : 'N/A' }}</p>
-        </div>
-
-        <div class="field col-3">
-            <label class="text-gray-900 uppercase text-sm font-bold">Government Debt Amount</label>
-            <p>{{ contributionRevision.contributor?.currentService?.governmentDebtAmount ? (contributionRevision.contributor?.currentService?.governmentDebtAmount | currency:'MYR':'symbol-narrow':'1.2-2') : 'N/A' }}</p>
-        </div>
-
     </div>
 
 </div>

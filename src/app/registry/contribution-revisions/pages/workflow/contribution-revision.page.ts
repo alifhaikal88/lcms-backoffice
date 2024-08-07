@@ -33,7 +33,7 @@ export class ContributionRevisionPage implements OnInit, OnDestroy, AfterViewIni
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
-    states: FlowState[] = [FlowState.DRAFTED, FlowState.REGISTERED, FlowState.VERIFIED];
+    states: FlowState[] = [FlowState.DRAFTED, FlowState.REGISTERED, FlowState.APPROVED];
 
     constructor(public confirmationService: ConfirmationService,
                 public registryService: RegistryService,

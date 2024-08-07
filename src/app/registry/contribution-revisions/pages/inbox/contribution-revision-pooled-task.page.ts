@@ -48,12 +48,13 @@ export class ContributionRevisionPooledTaskPage implements OnInit, OnDestroy {
         this.store.dispatch(findPooledContributionRevisionsAction({filter: '', limit: this.limit, page: 1}));
     }
 
-    createTask() {
-        this.router.navigate(['ContributionRevision/contribution-revision-tasks/pooled/new']);
-    }
-
-    viewTask(taskId: string) {
-        this.router.navigate(['ContributionRevision/contribution-revision-tasks/pooled', taskId]);
+    claimTask(taskId: string) {
+        this.registryService.claimContributionRevisionTask(taskId)
+            .pipe(take(1))
+            .subscribe(() => {
+                this.filterPoolData();
+                this.store.dispatch(countContributionRevisionTaskAction());
+            });
     }
 
     completeTask(taskId: string) {
