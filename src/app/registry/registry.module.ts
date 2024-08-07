@@ -195,6 +195,12 @@ import {ContributionTypeSelect} from "@app/registry/contribution-codes/component
 import {
     ContributorRevisionRegisterPage
 } from "@app/registry/contributor-revisions/pages/workflow/contributor-revision-register.page";
+import {
+    ContributionRevisionReportPage
+} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-report.page";
+import {
+    ContributorRevisionReportPage
+} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-report.page";
 
 @NgModule({
     imports: [
@@ -283,8 +289,8 @@ import {
         ContributorAccountDormantListPage,
         // todo: detail, list
         //contributor revision
+        ContributorRevisionReportPage,
         ContributorRevisionTypeSelect,
-        ContributionRevisionActionSelect,
         ContributorRevisionInboxPage,
         ContributorRevisionWorkflowPage,
         ContributorRevisionSidebar,
@@ -302,6 +308,8 @@ import {
         ContributorRevisionRecordDetailPage,
         ContributorRevisionEditorDialog,
         // contribution revision
+        ContributionRevisionReportPage,
+        ContributionRevisionActionSelect,
         ContributionRevisionTypeSelect,
         ContributionRevisionActionSelect,
         ContributionRevisionEditorDialog,

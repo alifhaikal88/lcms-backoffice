@@ -61,6 +61,13 @@ import {ContributorServiceListPage} from "@app/registry/contributor-services/pag
 import {ContributorServiceDetailPage} from "@app/registry/contributor-services/pages/contributor-service-detail.page";
 import {DischargeCodeListPage} from "@app/registry/discharge-codes/pages/discharge-code-list.page";
 import {EosCodeListPage} from "@app/registry/eos-codes/pages/eos-code-list.page";
+import {HajjWithdrawalReportPage} from "@app/withdrawal/hajj-withdrawals/pages/inbox/hajj-withdrawal-report.page";
+import {
+    ContributionRevisionReportPage
+} from "@app/registry/contribution-revisions/pages/inbox/contribution-revision-report.page";
+import {
+    ContributorRevisionReportPage
+} from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-report.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -164,6 +171,11 @@ import {EosCodeListPage} from "@app/registry/eos-codes/pages/eos-code-list.page"
                         data: {breadcrumb: 'Archived Tasks'},
                         component: ContributorRevisionArchivedRecordPage,
                     },
+                    {
+                        path: 'report',
+                        data: {breadcrumb: 'Report'},
+                        component: ContributorRevisionReportPage,
+                    },
                 ]
 
             },
@@ -208,6 +220,11 @@ import {EosCodeListPage} from "@app/registry/eos-codes/pages/eos-code-list.page"
                         path: 'archived',
                         data: {breadcrumb: 'Archived Tasks'},
                         component: ContributionRevisionArchivedRecordPage,
+                    },
+                    {
+                        path: 'report',
+                        data: {breadcrumb: 'Report'},
+                        component: ContributionRevisionReportPage,
                     },
                 ]
             },
