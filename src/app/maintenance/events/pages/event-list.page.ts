@@ -32,6 +32,17 @@ export class EventListPage implements OnInit {
     }
 
     ngOnInit(): void {
+        this.search();
+        console.log(this.searchForm.value);  // Initial log to see what the form starts with
+
+        this.searchForm.valueChanges.pipe(
+            debounceTime(300) // debounce for 300 ms
+        ).subscribe(() => {
+            console.log(this.searchForm.value);  // Logs form values on every change after debouncing
+            if (this.searchForm.valid) {
+                this.search();
+            }
+        });
     }
 
     search() {
