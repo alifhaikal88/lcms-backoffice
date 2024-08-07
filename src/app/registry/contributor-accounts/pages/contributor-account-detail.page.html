@@ -101,10 +101,11 @@
                 </ng-template>
             </p-table>
         </p-tabPanel>
-        <p-tabPanel header="TCA Account Balances">
+        <p-tabPanel header="TCA Account">
             <p-table
                 [value]="[
-                { type: 'Caruman TCA', amount: contributorAccount?.currentTcaBalance}]">
+                { type: 'Caruman TCA', amount: contributorAccount?.additionalAmount},
+                { type: 'Baki Caruman TCA', amount: contributorAccount?.currentTcaBalance}]">
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="text-left text-black-alpha-90">Type</th>

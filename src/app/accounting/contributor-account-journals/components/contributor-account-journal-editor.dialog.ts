@@ -15,8 +15,8 @@ export class ContributorAccountJournalEditorDialog implements OnInit, OnDestroy 
     @Input() showDialog: boolean = false;
     @Input() contributorAccountJournal!: ContributorAccountJournal | null;
 
-    @Output() update: EventEmitter<ContributorAccountJournal> = new EventEmitter<ContributorAccountJournal>();
-    @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
+    @Output() onUpdate: EventEmitter<ContributorAccountJournal> = new EventEmitter<ContributorAccountJournal>();
+    @Output() onHide: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
         this.editorForm = this.fb.group({
@@ -32,7 +32,7 @@ export class ContributorAccountJournalEditorDialog implements OnInit, OnDestroy 
             ...this.contributorAccountJournal,
             ...this.editorForm.value
         };
-        this.update.emit(value);
+        this.onUpdate.emit(value);
         this.hide();
     }
 
@@ -47,10 +47,10 @@ export class ContributorAccountJournalEditorDialog implements OnInit, OnDestroy 
     hide() {
         this.editorForm.reset();
         this.showDialog = false;
-        this.hideDialog.emit(this.showDialog);
+        this.onHide.emit(this.showDialog);
     }
 
     ngOnDestroy() {
-        this.update.unsubscribe();
+        this.onUpdate.unsubscribe();
     }
 }

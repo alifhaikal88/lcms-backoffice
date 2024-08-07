@@ -1,71 +1,126 @@
+<div class="app-card">
+    <div class="flex justify-content-between align-items-center">
+        <div class="flex-column">
+            <div class="m-0 mb-2 inter-bold uppercase text-gray-800 text-3xl">{{ contributionRevision.contributor.name }}</div>
+            <lcms-clipboard-copy [textToCopy]="contributionRevision.referenceNo"></lcms-clipboard-copy>
+        </div>
+        <div class="flex align-items-center">
+            <lcms-flow-state-badge
+                [states]="states"
+                [currentState]="contributionRevisionTask?.flowState">
+            </lcms-flow-state-badge>
+            <div>
+                <p-button
+                    icon="pi pi-ellipsis-v"
+                    styleClass="p-button-rounded p-button-text p-button-md"
+                    class="lcms-task-menu-icon"
+                    (click)="onShowMenu($event,actionContextMenu)">
+                </p-button>
+                <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+            </div>
+        </div>
+    </div>
+
+    <p-divider>
+        <div class="my-3"></div>
+    </p-divider>
+
+    <div class="formgrid grid">
+        <div class="field col-3 mb-6">
+            <label class="text-gray-900 uppercase text-sm font-bold">Military No</label>
+            <p>{{ contributionRevision.contributor?.militaryNo || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="text-gray-900 uppercase text-sm font-bold">NRIC No</label>
+            <p>{{ contributionRevision.contributor?.nricNo || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="text-gray-900 uppercase text-sm font-bold">Old IC</label>
+            <p>{{ contributionRevision.contributor?.icNo || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="text-gray-900 uppercase text-sm font-bold">Revision Type</label>
+            <p>{{ contributionRevision.revisionType || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="text-gray-900 uppercase text-sm font-bold">Contribution Type</label>
+            <p>{{ contributionRevision.contributor?.currentAccount?.accountType || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="text-gray-900 uppercase text-sm font-bold">Service</label>
+            <p>{{ contributionRevision.contributor?.currentService?.militaryService || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="text-gray-900 uppercase text-sm font-bold">Enlistment Date</label>
+            <p>{{ contributionRevision.contributor?.currentService?.startDate | date:'yyyy-MM-dd' || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="text-gray-900 uppercase text-sm font-bold">Last Contribution Date</label>
+            <p>{{ contributionRevision.contributor?.currentAccount?.lastContributionDate | date:'yyyy-MM-dd' || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3">
+            <label class="text-gray-900 uppercase text-sm font-bold">Rank</label>
+            <p>{{ contributionRevision.contributor?.currentService?.rankCode?.description || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3">
+            <label class="text-gray-900 uppercase text-sm font-bold">Affin Loan Amount</label>
+            <p>{{ contributionRevision.contributor?.currentService?.affinLoanAmount ? (contributionRevision.contributor?.currentService?.affinLoanAmount | currency:'MYR':'symbol-narrow':'1.2-2') : 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3">
+            <label class="text-gray-900 uppercase text-sm font-bold">Government Debt Amount</label>
+            <p>{{ contributionRevision.contributor?.currentService?.governmentDebtAmount ? (contributionRevision.contributor?.currentService?.governmentDebtAmount | currency:'MYR':'symbol-narrow':'1.2-2') : 'N/A' }}</p>
+        </div>
+
+    </div>
+
+</div>
+
 <div class="grid">
     <div class="col-12">
-        <div class="app-list-card">
-            <div class="app-card">
-                <h5>{{ contributionRevisionTask?.referenceNo}}: Contribution Revision </h5>
-                <div>
-                    <p-chip label="{{contributionRevisionTask.flowState}}" styleClass="status-chip-approved mr-2"></p-chip>
-                    <p-button
-                        icon="pi pi-print"
-                        styleClass="p-button-rounded p-button-text p-button-md"
-                        (click)="onShowMenu($event,printContextMenu)">
-                    </p-button>
-                    <p-button
-                        icon="pi pi-ellipsis-v"
-                        styleClass="p-button-rounded p-button-text  p-button-md"
-                        (click)="onShowMenu($event,actionContextMenu)">
-                    </p-button>
-                    <p-button
-                        icon="pi pi-times"
-                        styleClass="p-button-rounded p-button-text  p-button-md"
-                        (click)="back()">
-                    </p-button>
-                    <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
-                    <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
-                </div>
+        <div class="flex justify-content-between py-3">
+            <div>
+                <button pButton pRipple
+                        (click)="goBack()"
+                        label="Back"
+                        icon="pi pi-angle-double-left"
+                        class="l-button w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"></button>
             </div>
-            <p-divider></p-divider>
-            <div class="formgrid grid">
-                <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Description</label>
-                    <p>{{ contributionRevisionTask.document.description }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Category</label>
-                    <p>{{ contributionRevisionTask.document.revisionType }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Action</label>
-                    <p>{{ contributionRevisionTask.document.revisionAction }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">MilitaryNo</label>
-                    <p>{{ contributionRevisionTask.document.contributor?.militaryNo }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Name</label>
-                    <p>{{ contributionRevisionTask.document.contributor?.name }}</p>
-                </div>
-                <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Amount</label>
-                    <p>{{ contributionRevisionTask.document.contributionAmount | number:'1.2-2'}}</p>
-                </div>
-            </div>
-            <div class="p-card-footer flex justify-content-end flex-wrap">
+            <div>
+                <button pButton pRipple
+                        (click)="completeTask()"
+                        icon="pi pi-check"
+                        label="Draft"
+                        class="l-button w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"></button>
             </div>
         </div>
     </div>
 </div>
 
-<lcms-about-dialog
-    (onClose)="hideAboutDialog()"
-    [display]="displayAboutDialog"
-    [flowData]="contributionRevision.flowData">
-</lcms-about-dialog>
+
+<ng-container *ngIf="contributionRevision">
+    <lcms-about-dialog
+        (onClose)="hideAboutDialog()"
+        [display]="displayAboutDialog"
+        [flowData]="contributionRevision.flowData">
+    </lcms-about-dialog>
+</ng-container>
 
 <lcms-contribution-revision-editor-dialog
     (hideDialog)="hideEditorDialog()"
     [showDialog]="displayEditorDialog"
     [contributionRevision]="contributionRevision"
-    (update)="onUpdate($event)">
+    (onUpdate)="onUpdate($event)">
 </lcms-contribution-revision-editor-dialog>
+
+
+

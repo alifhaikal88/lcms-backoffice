@@ -7,7 +7,6 @@ import {
     ContributorRevisionTaskSummary,
     ContributorRevisionTaskSummaryResult
 } from '@app/shared/models/contributor-revision.model';
-import {FlowState} from '@app/shared/models/flow-state.enum';
 import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {ApplicationError} from '@app/shared/models/application-error.model';
@@ -25,9 +24,9 @@ export const FIND_POOLED_CONTRIBUTOR_REVISIONS_ERROR = '[ContributorRevision] Fi
 export const FIND_ARCHIVED_CONTRIBUTOR_REVISIONS = '[ContributorRevision] Find Archived ContributorRevisions';
 export const FIND_ARCHIVED_CONTRIBUTOR_REVISIONS_SUCCESS = '[ContributorRevision] Find Archived ContributorRevisions Success';
 export const FIND_ARCHIVED_CONTRIBUTOR_REVISIONS_ERROR = '[ContributorRevision] Find Archived ContributorRevisions Error';
-export const COUNT_CONTRIBUTOR_REVISION_TASK = '[ContributorRevision] Count Assigned ContributorRevisions Task';
-export const COUNT_CONTRIBUTOR_REVISION_TASK_SUCCESS = '[ContributorRevision] Count Assigned ContributorRevisions Task Success';
-export const COUNT_CONTRIBUTOR_REVISION_TASK_ERROR = '[ContributorRevision] Count Assigned ContributorRevisions Task Error';
+export const COUNT_CONTRIBUTOR_REVISION_TASK = '[ContributorRevision] Count ContributorRevisions Task';
+export const COUNT_CONTRIBUTOR_REVISION_TASK_SUCCESS = '[ContributorRevision] Count ContributorRevisions Task Success';
+export const COUNT_CONTRIBUTOR_REVISION_TASK_ERROR = '[ContributorRevision] Count ContributorRevisions Task Error';
 
 export const FIND_CONTRIBUTOR_REVISION_TASK_BY_TASK_ID = '[ContributorRevision] Find ContributorRevision Task By Task Id';
 export const FIND_CONTRIBUTOR_REVISION_TASK_BY_TASK_ID_SUCCESS = '[ContributorRevision] Find ContributorRevision Task By Task Id Success';

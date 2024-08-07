@@ -14,6 +14,8 @@ import {
     claimContributionRevisionTaskSuccessAction,
     completeContributionRevisionTaskAction,
     completeContributionRevisionTaskSuccessAction,
+    countContributionRevisionTaskAction,
+    countContributionRevisionTaskSuccessAction,
     findArchivedContributionRevisionsAction,
     findArchivedContributionRevisionsSuccessAction,
     findAssignedContributionRevisionsAction,
@@ -144,7 +146,6 @@ export class ContributionRevisionEffects {
                     action.filter,
                     action.fromDate,
                     action.toDate,
-                    action.flowState,
                     action.limit,
                     action.page,
                 ).pipe(
@@ -334,6 +335,24 @@ export class ContributionRevisionEffects {
         ));
 
 
+    countContributionRevisionTask = createEffect(() => this.action$.pipe(
+            ofType(countContributionRevisionTaskAction),
+            switchMap(action =>
+                this.registryService.countContributionRevisionTask()
+                    .pipe(
+                        map(result => countContributionRevisionTaskSuccessAction(result)),
+                        catchError(err => of(toastErrorAction({
+                            payload: {
+                                life: 5000,
+                                severity: 'error',
+                                summary: 'Fail',
+                                detail: err.error.message
+                            }
+                        })))
+                    )
+            )
+        )
+    )
     // business
 
 

@@ -12,6 +12,7 @@ import {UntilDestroy} from '@ngneat/until-destroy';
 import {
     updateContributionRevisionAction,
 } from '@app/registry/contribution-revisions/store/contribution-revision.action';
+import {FlowState} from "@app/shared/models/flow-state.enum";
 
 @UntilDestroy()
 @Component({
@@ -32,6 +33,7 @@ export class ContributionRevisionPage implements OnInit, OnDestroy, AfterViewIni
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
+    states: FlowState[] = [FlowState.DRAFTED, FlowState.REGISTERED, FlowState.VERIFIED];
 
     constructor(public confirmationService: ConfirmationService,
                 public registryService: RegistryService,

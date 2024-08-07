@@ -177,10 +177,10 @@
 </ng-container>
 
 <lcms-contributor-account-journal-editor-dialog
-    (hideDialog)="hideEditorDialog()"
+    (onHide)="hideEditorDialog()"
     [showDialog]="displayEditorDialog"
     [contributorAccountJournal]="contributorAccountJournal"
-    (update)="onUpdate($event)">
+    (onUpdate)="onUpdate($event)">
 </lcms-contributor-account-journal-editor-dialog>
 
 <lcms-contributor-account-journal-entry-editor-dialog

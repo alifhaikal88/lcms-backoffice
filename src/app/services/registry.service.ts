@@ -680,14 +680,10 @@ export class RegistryService {
         return this.http.get<ContributionRevisionTaskSummaryResult>(url);
     }
 
-    findArchivedContributionRevisions(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<ContributionRevisionRecordSummaryResult> {
+    findArchivedContributionRevisions(filter: string, fromDate: Date, toDate: Date, limit: number, page: number): Observable<ContributionRevisionRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contribution-revisions/archived-records?filter=${filter}`;
+        url += limit ? `&limit=` + limit : `&limit=1`;
         url += page ? `&page=` + page : `&page=1`;
-        if (flowState) {
-            url += `&flowState=${flowState}`;
-        } else {
-            url += `&flowState=`;
-        }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
         return this.http.get<ContributionRevisionRecordSummaryResult>(url);

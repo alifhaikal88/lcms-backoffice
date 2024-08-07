@@ -15,7 +15,7 @@ export class ContributorAccountRolloverEditorDialog implements OnInit, OnDestroy
     @Input() showDialog: boolean = false;
     @Input() contributorAccountRollover!: ContributorAccountRollover | null;
 
-    @Output() update: EventEmitter<ContributorAccountRollover> = new EventEmitter<ContributorAccountRollover>();
+    @Output() onUpdate: EventEmitter<ContributorAccountRollover> = new EventEmitter<ContributorAccountRollover>();
     @Output() hideDialog: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
@@ -32,7 +32,7 @@ export class ContributorAccountRolloverEditorDialog implements OnInit, OnDestroy
             ...this.contributorAccountRollover,
             ...this.editorForm.value
         };
-        this.update.emit(value);
+        this.onUpdate.emit(value);
         this.hide();
     }
 
@@ -51,6 +51,6 @@ export class ContributorAccountRolloverEditorDialog implements OnInit, OnDestroy
     }
 
     ngOnDestroy() {
-        this.update.unsubscribe();
+        this.onUpdate.unsubscribe();
     }
 }

@@ -14,6 +14,7 @@ import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {ContributionRevisionTaskStarter} from "@app/shared/models/contribution-revision-task-starter.model";
 import {ContributionRevisionBundleTaskStarter} from "@app/shared/models/contribution-revision-bundle-task-starter.model";
+import {TaskCount} from "@app/shared/models/task-count.model";
 
 export const FIND_ASSIGNED_CONTRIBUTION_REVISIONS = '[ContributionRevision] Find Assigned ContributionRevisions';
 export const FIND_ASSIGNED_CONTRIBUTION_REVISIONS_SUCCESS = '[ContributionRevision] Find Assigned ContributionRevisions Success';
@@ -24,9 +25,9 @@ export const FIND_POOLED_CONTRIBUTION_REVISIONS_ERROR = '[ContributionRevision] 
 export const FIND_ARCHIVED_CONTRIBUTION_REVISIONS = '[ContributionRevision] Find Archived ContributionRevisions';
 export const FIND_ARCHIVED_CONTRIBUTION_REVISIONS_SUCCESS = '[ContributionRevision] Find Archived ContributionRevisions Success';
 export const FIND_ARCHIVED_CONTRIBUTION_REVISIONS_ERROR = '[ContributionRevision] Find Archived ContributionRevisions Error';
-export const COUNT_CONTRIBUTION_REVISION_TASK = '[ContributionRevision] Count Assigned ContributionRevisions Task';
-export const COUNT_CONTRIBUTION_REVISION_TASK_SUCCESS = '[ContributionRevision] Count Assigned ContributionRevisions Task Success';
-export const COUNT_CONTRIBUTION_REVISION_TASK_ERROR = '[ContributionRevision] Count Assigned ContributionRevisions Task Error';
+export const COUNT_CONTRIBUTION_REVISION_TASK = '[ContributionRevision] Count ContributionRevisions Task';
+export const COUNT_CONTRIBUTION_REVISION_TASK_SUCCESS = '[ContributionRevision] Count ContributionRevisions Task Success';
+export const COUNT_CONTRIBUTION_REVISION_TASK_ERROR = '[ContributionRevision] Count ContributionRevisions Task Error';
 
 export const FIND_CONTRIBUTION_REVISION_TASK_BY_TASK_ID = '[ContributionRevision] Find ContributionRevision Task By Task Id';
 export const FIND_CONTRIBUTION_REVISION_TASK_BY_TASK_ID_SUCCESS = '[ContributionRevision] Find ContributionRevision Task By Task Id Success';
@@ -114,7 +115,7 @@ export const findPooledContributionRevisionsErrorAction = createAction(
 
 export const findArchivedContributionRevisionsAction = createAction(
     FIND_ARCHIVED_CONTRIBUTION_REVISIONS,
-    props<{ filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number }>());
+    props<{ filter: string, fromDate: Date, toDate: Date, limit: number, page: number }>());
 
 export const findArchivedContributionRevisionsSuccessAction = createAction(
     FIND_ARCHIVED_CONTRIBUTION_REVISIONS_SUCCESS,
@@ -129,7 +130,7 @@ export const countContributionRevisionTaskAction = createAction(
 
 export const countContributionRevisionTaskSuccessAction = createAction(
     COUNT_CONTRIBUTION_REVISION_TASK_SUCCESS,
-    props<{ count: number }>());
+    props<TaskCount>());
 
 export const countContributionRevisionTaskErrorAction = createAction(
     COUNT_CONTRIBUTION_REVISION_TASK_ERROR,

@@ -13,8 +13,8 @@ import {
     initState
 } from '@app/registry/contribution-revisions/store/contribution-revision.state';
 import {
-    countContributorRevisionTaskSuccessAction
-} from "@app/registry/contributor-revisions/store/contributor-revision.action";
+    countContributionRevisionTaskSuccessAction
+} from "@app/registry/contribution-revisions/store/contribution-revision.action";
 
 
 const reducer = createReducer(
@@ -31,7 +31,7 @@ const reducer = createReducer(
     on(findArchivedContributionRevisionsSuccessAction, (state, result) => {
         return {...state, contributionRevisionRecordResult: result};
     }),
-    on(countContributorRevisionTaskSuccessAction, (state, count) => {
+    on(countContributionRevisionTaskSuccessAction, (state, count) => {
         return {...state, contributionRevisionTaskCount: count};
     }),
     on(findContributionRevisionTaskByTaskIdSuccessAction, (state, result) => {

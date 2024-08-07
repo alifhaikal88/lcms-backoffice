@@ -37,7 +37,6 @@ export class ContributionRevisionArchivedRecordPage implements OnInit, OnDestroy
                 public router: Router) {
         this.searchForm = this.fb.group({
             filter: [''],
-            flowState: [null],
             fromDate: [new Date(new Date().getFullYear(), 0)],
             toDate: [new Date()],
         });
@@ -46,7 +45,9 @@ export class ContributionRevisionArchivedRecordPage implements OnInit, OnDestroy
     ngOnInit() {
         this.contributionRevisionRecordResult$ = this.store.pipe(select(selectContributionRevisionRecordResult));
         this.contributionRevisionRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
+        this.search();
     }
+
     ngAfterViewInit() {
         this.focusOnInput();
     }
@@ -60,7 +61,6 @@ export class ContributionRevisionArchivedRecordPage implements OnInit, OnDestroy
             filter: this.searchForm.controls['filter'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             limit: this.limit,
             page: 1,
         }));
@@ -69,7 +69,6 @@ export class ContributionRevisionArchivedRecordPage implements OnInit, OnDestroy
     resetSearchForm() {
         this.searchForm.reset({
             filter: '',
-            flowState: ' ',
             fromDate: new Date(new Date().getFullYear(), 0),
             toDate: new Date()
         });
@@ -77,12 +76,6 @@ export class ContributionRevisionArchivedRecordPage implements OnInit, OnDestroy
         // this.hasSearch = false;
         this.search();
     }
-
-    // private focusOnInput() {
-    //     setTimeout(() => {
-    //         this.filterElm.nativeElement.focus();
-    //     }, 0);
-    // }
 
     focusOnInput() {
     }
@@ -96,15 +89,10 @@ export class ContributionRevisionArchivedRecordPage implements OnInit, OnDestroy
             filter: this.searchForm.controls['filter'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             limit: this.limit,
             page: page,
         }));
         // }
-    }
-
-    onGlobalFilter(event: Event) {
-        var filter = (event.target as HTMLInputElement).value;
     }
 
     ngOnDestroy() {
