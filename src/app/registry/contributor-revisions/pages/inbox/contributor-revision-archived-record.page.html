@@ -3,31 +3,30 @@
         <ng-template pTemplate="left">
             <div class="inter-bold uppercase text-white">Archived</div>
         </ng-template>
-        <form [formGroup]="searchForm" class="flex">
-            <div class="mr-3">
-                         <span class="block p-input-icon-left">
-                             <i class="pi pi-search mr-3"></i>
-                             <input pInputText type="text"
-                                    placeholder="Search..."
-                                    formControlName="filter"/>
-                         </span>
-            </div>
-            <div class="mr-3">
-                <p-calendar
-                    [showIcon]="false"
-                    formControlName="fromDate"
-                    placeholder="Select From Date">
-                </p-calendar>
-            </div>
-            <div class="mr-3">
-                <p-calendar
-                    [showIcon]="false"
-                    formControlName="toDate"
-                    placeholder="Select To Date">
-                </p-calendar>
-            </div>
-            <p-button label="Search" icon="pi pi-search"></p-button>
-        </form>
+        <ng-template pTemplate="right">
+            <form [formGroup]="searchForm" class="flex">
+                <div class="my-0">
+                    <input pInputText type="text"
+                           placeholder="Search..."
+                           formControlName="filter"
+                           class="app-search-bar"/>
+                </div>
+                <div class="mr-3">
+                    <p-calendar
+                        [showIcon]="false"
+                        formControlName="fromDate"
+                        placeholder="Select From Date">
+                    </p-calendar>
+                </div>
+                <div class="mr-3">
+                    <p-calendar
+                        [showIcon]="false"
+                        formControlName="toDate"
+                        placeholder="Select To Date">
+                    </p-calendar>
+                </div>
+            </form>
+        </ng-template>
     </p-toolbar>
 </div>
 <p-table #tbl

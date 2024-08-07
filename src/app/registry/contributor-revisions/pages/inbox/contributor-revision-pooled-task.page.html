@@ -1,25 +1,23 @@
-<div class="mb-5">
-    <p-toolbar styleClass="app-toolbar">
-        <ng-template pTemplate="left">
-            <div class="inter-bold uppercase text-white">Open</div>
-        </ng-template>
-        <ng-template pTemplate="right">
-            <div class="mr-3">
-                         <span class="block p-input-icon-left">
-                             <i class="pi pi-search mr-3"></i>
-                             <input pInputText type="text"
-                                    placeholder="Search..."
-                                    formControlName="filter"/>
-                         </span>
+<p-toolbar styleClass="app-toolbar">
+    <ng-template pTemplate="left">
+        <div class="inter-bold uppercase text-white">Open</div>
+    </ng-template>
+    <ng-template pTemplate="right">
+        <form [formGroup]="searchForm">
+            <div class="my-0">
+                <input pInputText type="text"
+                       placeholder="Search..."
+                       formControlName="filter"
+                       class="app-search-bar"/>
             </div>
-            <button
-                    pButton
-                    pRipple
-                    label="Start New"
-                    class="app-button" routerLink="/registry/contributor-revisions/workflow/new"></button>
-        </ng-template>
-    </p-toolbar>
-</div>
+        </form>
+        <button
+            pButton
+            pRipple
+            label="Start New"
+            class="app-button" routerLink="/registry/contributor-revisions/workflow/new"></button>
+    </ng-template>
+</p-toolbar>
 <p-table
     (onLazyLoad)="loadPooledTasks($event)"
     [lazyLoadOnInit]="false"
