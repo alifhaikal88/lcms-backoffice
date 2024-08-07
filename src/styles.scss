@@ -288,7 +288,7 @@ p-password input {
 .app-list-card {
     @extend .p-card !optional;
     @extend .mb-3 !optional;
-    @extend .p-3 !optional;
+    @extend .p-4 !optional;
     @extend .border-none !optional;
     @extend .border-round-3xl !optional;
     @extend .shadow-none !optional;
@@ -296,27 +296,28 @@ p-password input {
 }
 
 .p-card .p-datatable .p-datatable-thead > tr > th {
-    font-family: 'Inter', sans-serif;
+    @extend .inter-bold;
+    @extend .text-base !optional;
+    @extend .px-0 !optional;
+    @extend .pb-4 !optional;
+    @extend .uppercase !optional;
     background: none;
-    padding: 1rem 1.5rem;
-    color: #fff;
-    font-size: 1rem;
-    text-transform: uppercase;
+    color: var(--gray-600);
 }
 
 .p-card .p-datatable .p-datatable-tbody > tr > td {
-    font-family: 'Inter', sans-serif;
-    height: 50px !important;
-    padding: 0 1.5rem;
-    font-size: 1rem !important;
+    @extend .inter;
+    @extend .h-5rem !optional;
+    @extend .text-base !optional;
+    @extend .p-0 !optional;
 }
 
-.p-datatable-thead > tr > th {
-    font-family: 'Inter', sans-serif;
-    text-transform: uppercase;
-    font-weight: 800;
-    color: var(--gray-600);
-}
+//.p-datatable-thead > tr > th {
+//    font-family: 'Inter', sans-serif;
+//    text-transform: uppercase;
+//    font-weight: 800;
+//    color: var(--gray-600);
+//}
 
 .card .pi-dollar:before {
     font-family: 'Inter', sans-serif;
