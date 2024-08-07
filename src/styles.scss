@@ -54,16 +54,16 @@ body {
 // **************************************8*********************************************************
 
 
-.inter{
+.inter {
     font-family: 'Inter', sans-serif;
 }
 
-.inter-medium{
+.inter-medium {
     font-family: 'Inter', sans-serif;
     font-weight: 600 !important;
 }
 
-.inter-bold{
+.inter-bold {
     font-family: 'Inter', sans-serif;
     font-weight: 900 !important;
 }
@@ -86,22 +86,20 @@ body {
     }
 }
 
-.draft-background{
-    background-color:hsla(236,84%,24%,1);
-    background-image:
-        radial-gradient(at 3% 100%, hsla(240,96%,18%,1) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, hsla(222,64%,35%,1) 0px, transparent 50%),
-        radial-gradient(at 1% 2%, hsla(343,93%,27%,1) 0px, transparent 50%);
+.draft-background {
+    background-color: hsla(236, 84%, 24%, 1);
+    background-image: radial-gradient(at 3% 100%, hsla(240, 96%, 18%, 1) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(222, 64%, 35%, 1) 0px, transparent 50%),
+    radial-gradient(at 1% 2%, hsla(343, 93%, 27%, 1) 0px, transparent 50%);
 }
 
 
 .lcms-gradient-background {
-    background-color:hsla(240,100%,13%,1);
-    background-image:
-        radial-gradient(at 100% 3%, hsla(240,100%,23%,1) 0px, transparent 50%),
-        radial-gradient(at 0% 100%, hsla(167,0%,0%,1) 0px, transparent 50%),
-        radial-gradient(at 91% 94%, hsla(240,100%,50%,1) 0px, transparent 50%),
-        radial-gradient(at 3% 0%, hsla(343,100%,50%,1) 0px, transparent 50%);
+    background-color: hsla(240, 100%, 13%, 1);
+    background-image: radial-gradient(at 100% 3%, hsla(240, 100%, 23%, 1) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, hsla(167, 0%, 0%, 1) 0px, transparent 50%),
+    radial-gradient(at 91% 94%, hsla(240, 100%, 50%, 1) 0px, transparent 50%),
+    radial-gradient(at 3% 0%, hsla(343, 100%, 50%, 1) 0px, transparent 50%);
     background-size: 200% 200%;
     animation: moveBackground 15s linear infinite;
 
@@ -337,12 +335,17 @@ p-password input {
     @extend .px-5 !optional;
 }
 
-//.p-datatable-thead > tr > th {
-//    font-family: 'Inter', sans-serif;
-//    text-transform: uppercase;
-//    font-weight: 800;
-//    color: var(--gray-600);
-//}
+.app-starter-card {
+    @extend .flex !optional;
+    @extend .justify-content-between !optional;
+    @extend .p-card !optional;
+    @extend .p-0 !optional;
+    @extend .h-30rem !optional;
+    @extend .border-none !optional;
+    @extend .border-round-3xl !optional;
+    @extend .shadow-none !optional;
+    background-color: white;
+}
 
 .card .pi-dollar:before {
     font-family: 'Inter', sans-serif;
@@ -370,7 +373,7 @@ p-password input {
     .pi-angle-double-left,
     .pi-chevron-down,
     .pi-chevron-right,
-    .pi-eye{
+    .pi-eye {
         color: black !important;
         font-size: 1.5rem !important;
     }
@@ -383,7 +386,7 @@ p-password input {
 
     .pi-chevron-down,
     .pi-chevron-right,
-    .pi-eye{
+    .pi-eye {
         color: white !important;
         font-size: 1.1rem !important;
     }
@@ -393,6 +396,7 @@ p-password input {
     label {
         color: white;
     }
+
     &.p-card {
         p {
             font-size: 1.2rem !important;
@@ -425,17 +429,18 @@ p-password input {
 }
 
 
-
-
 .p-table {
     width: 100% !important;
+
     th, td {
         padding: 0.75rem !important;
         text-align: left !important;
     }
+
     th {
         background-color: #f1f1f1 !important;
     }
+
     td.text-center {
         text-align: center !important;
     }
@@ -445,7 +450,6 @@ p-password input {
     padding: 20px;
     background-color: #fff;
 }
-
 
 
 .l-button-draft {
@@ -472,19 +476,10 @@ p-password input {
 }
 
 
-
-
-
 /* Withdrawal Task End */
 
 
-
-
-
 /* Tooltip Start */
-
-
-
 
 
 .lcms-hover-container {
@@ -523,25 +518,13 @@ p-password input {
 }
 
 
-
-
-
 /* Tootip End */
-
-
-
 
 
 /* Task Button Start */
 
 
-
-
-
 /* Task Button End */
-
-
-
 
 
 //.lcms-budget-card {
@@ -614,7 +597,7 @@ p-password input {
     padding: 0;
 }
 
-.p-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link{
+.p-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link {
     font-weight: bold;
     border: none;
     color: black;
