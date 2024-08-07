@@ -66,7 +66,6 @@ export class ContributorRevisionTaskPage implements OnDestroy, OnChanges {
                     this.componentRef = this.viewContainerRef.createComponent(ContributorRevisionVerifyPage);
                     break;
                 case FlowState.CHECKED:
-                    this.componentRef = this.viewContainerRef.createComponent(ContributorRevisionDraftPage);
                     break;
                 case FlowState.APPROVED:
                     break;
