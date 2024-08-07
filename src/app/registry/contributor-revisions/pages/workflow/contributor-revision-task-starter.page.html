@@ -19,18 +19,23 @@
                     <div class="mb-6">
                         <form [formGroup]="singleStartForm">
                             <div class="field grid col-12">
-                                <label for="militaryNo" class="col-6 mb-2 md:col-2 md:mb-0">MilitaryNo</label>
-                                <div class="col-6 md:col-10">
+                                <div class="align-content-center col-4 mb-2">
+                                    <label for="militaryNo">MilitaryNo</label>
+                                </div>
+                                <div class="col-8">
                                     <input autofocus
                                            formControlName="militaryNo"
                                            id="militaryNo"
+                                           class="w-full"
                                            pInputText
                                            type="text"/>
                                 </div>
                             </div>
                             <div class="field grid col-12">
-                                <label for="revisionType" class="col-6 mb-2 md:col-2 md:mb-0">Type</label>
-                                <div class="col-6 md:col-10">
+                                <div class="align-content-center col-4 mb-2">
+                                    <label for="revisionType">Type</label>
+                                </div>
+                                <div class="col-8">
                                     <lcms-contributor-revision-type-select
                                         id="revisionType"
                                         formControlName="revisionType">
@@ -38,8 +43,10 @@
                                 </div>
                             </div>
                             <div class="field grid col-12">
-                                <label for="dormantCode" class="col-6 mb-2 md:col-2 md:mb-0">Dormant Code</label>
-                                <div class="col-6 md:col-10">
+                                <div class="align-content-center col-4 mb-2">
+                                    <label for="dormantCode">Dormant Code</label>
+                                </div>
+                                <div class="col-8">
                                     <lcms-dormant-code-autocomplete
                                         id="dormantCode"
                                         formControlName="dormantCode">
