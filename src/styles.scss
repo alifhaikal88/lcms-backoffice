@@ -315,7 +315,7 @@ p-password input {
 
 .p-card .p-datatable .p-datatable-thead > tr > th {
     @extend .inter-bold;
-    @extend .text-base !optional;
+    @extend .text-sm !optional;
     @extend .py-4 !optional;
     @extend .px-5 !optional;
     @extend .uppercase !optional;
