@@ -224,8 +224,7 @@ p-password input {
     @extend .p-card !optional;
     @extend .mb-3 !optional;
     @extend .h-5rem !optional;
-    //@extend .py-4 !optional;
-    //@extend .px-5 !optional;
+    @extend .px-4 !optional;
     @extend .border-none !optional;
     @extend .border-round-3xl !optional;
     @extend .shadow-none !optional;
@@ -235,7 +234,7 @@ p-password input {
 
 .app-editor-toolbar {
     @extend .p-card !optional;
-    @extend .mb-3 !optional;
+    @extend .my-5 !optional;
     @extend .h-5rem !optional;
     @extend .border-none !optional;
     @extend .border-round-3xl !optional;
@@ -317,7 +316,7 @@ p-password input {
 .p-card .p-datatable .p-datatable-thead > tr > th {
     @extend .inter-bold;
     @extend .text-base !optional;
-    @extend .py-5 !optional;
+    @extend .py-4 !optional;
     @extend .px-5 !optional;
     @extend .uppercase !optional;
     background: none;
@@ -326,10 +325,8 @@ p-password input {
 
 .p-card .p-datatable .p-datatable-tbody > tr > td {
     @extend .inter;
-    @extend .h-5rem !optional;
+    @extend .h-3rem !optional;
     @extend .text-base !optional;
-    //@extend .p-0 !optional;
-    @extend .py-4 !optional;
     @extend .px-5 !optional;
 }
 
