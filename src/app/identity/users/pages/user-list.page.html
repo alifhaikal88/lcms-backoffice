@@ -4,10 +4,16 @@
             <ng-template pTemplate="left">
                 <div class="inter-bold uppercase text-white">User</div>
             </ng-template>
-<!--            <ng-template pTemplate="right">-->
-<!--                <div class="my-0">-->
-<!--                    <button (click)="add()" pButton pRipple label="New" icon="pi pi-plus" class="p-button-success mr-2"></button></div>-->
-<!--            </ng-template>-->
+            <ng-template pTemplate="right">
+                <form [formGroup]="searchForm">
+                    <div class="my-0">
+                        <input pInputText type="text"
+                               formControlName="filter"
+                               placeholder="Search..."
+                               class="w-full sm:w-auto mr-2"/>
+                    </div>
+                </form>
+            </ng-template>
         </p-toolbar>
         <div class="lcms-list">
             <div class="app-list-card">

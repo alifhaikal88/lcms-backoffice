@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
-import {Observable} from 'rxjs';
+import {debounceTime, Observable} from 'rxjs';
 import {Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Group, GroupResult} from '@app/shared/models/group.model';
@@ -8,6 +8,8 @@ import {selectGroupResult} from '@app/identity/groups/store/group.selector';
 import {findPagedGroupsAction, removeGroupAction, updateGroupAction} from '@app/identity/groups/store/group.action';
 import {LIMIT} from '@app/app.constants';
 import {GroupRegisterer} from "@app/shared/models/group-registerer.model";
+import {findPagedBankCodesAction} from "@app/common/bank-codes/store/bank-code.action";
+import {FormGroup} from "@angular/forms";
 
 @Component({
     selector: 'lcms-group-list-page',
@@ -17,6 +19,7 @@ export class GroupListPage implements OnInit {
     groups$!: Observable<GroupResult>;
     selected: Group | null;
     display: boolean = false;
+    searchForm: FormGroup;
 
     constructor(
         private store: Store<any>,
@@ -37,6 +40,14 @@ export class GroupListPage implements OnInit {
                 this.search();
             }
         });
+    }
+
+    search() {
+        this.store.dispatch(findPagedBankCodesAction({
+            filter: this.searchForm.controls['filter'].value,
+            limit: 100,
+            page: 1
+        }));
     }
 
     show() {

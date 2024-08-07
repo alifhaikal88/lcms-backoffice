@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
-import {Observable} from 'rxjs';
+import {debounceTime, Observable} from 'rxjs';
 import {LIMIT} from '@app/app.constants';
 import {Router} from '@angular/router';
 import {findPagedDividendsAction} from '@app/dividend/dividends/store/dividend.action';

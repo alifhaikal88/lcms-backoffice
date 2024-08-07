@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
-import {Observable} from 'rxjs';
+import {debounceTime, Observable} from 'rxjs';
 import {Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {User, UserResult} from '@app/shared/models/user.model';
@@ -13,6 +13,8 @@ import {
 } from '@app/identity/users/store/user.action';
 import {LIMIT} from '@app/app.constants';
 import {UserDetail} from "@app/shared/models/user-registerer.model";
+import {findPagedBankCodesAction} from "@app/common/bank-codes/store/bank-code.action";
+import {FormGroup} from "@angular/forms";
 
 @Component({
     selector: 'lcms-user-list-page',
@@ -22,6 +24,7 @@ export class UserListPage implements OnInit {
     users$!: Observable<UserResult>;
     selected: User | null;
     display: boolean = false;
+    searchForm: FormGroup;
 
     constructor(
         private store: Store<any>,
@@ -42,6 +45,14 @@ export class UserListPage implements OnInit {
                 this.search();
             }
         });
+    }
+
+    search() {
+        this.store.dispatch(findPagedBankCodesAction({
+            filter: this.searchForm.controls['filter'].value,
+            limit: 100,
+            page: 1
+        }));
     }
 
     show() {

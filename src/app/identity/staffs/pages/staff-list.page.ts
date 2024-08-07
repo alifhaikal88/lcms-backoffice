@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
-import {Observable} from 'rxjs';
+import {debounceTime, Observable} from 'rxjs';
 import {Router} from '@angular/router';
 import {ConfirmationService} from 'primeng/api';
 import {Staff, StaffResult} from '@app/shared/models/staff.model';
