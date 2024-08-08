@@ -10,7 +10,7 @@
                         <input pInputText type="text"
                                formControlName="filter"
                                placeholder="Search..."
-                               class="w-full sm:w-auto mr-2"/>
+                              class="app-search-bar"/>
                         <lcms-contributor-account-status-select
                             formControlName="accountStatus">
                         </lcms-contributor-account-status-select>
@@ -31,7 +31,7 @@
                 [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="col-1-5 text-left text-black-alpha-90">Account No</th>
+                        <th class="col-2 text-left text-black-alpha-90">Account No</th>
                         <th class="text-left text-black-alpha-90">Name</th>
                         <th class="col-1-5 text-center text-black-alpha-90">Type</th>
                         <th class="col-1-5 text-center text-black-alpha-90">Start Date</th>

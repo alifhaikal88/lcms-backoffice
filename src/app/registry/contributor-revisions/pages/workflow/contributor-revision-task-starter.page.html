@@ -1,102 +1,99 @@
-<div class="mt-1 mb-3 col-11 w-full flex-column justify-content-center align-items-center align-content-center">
-    <div class="col-12 p-0 m-0">
-        <p-toolbar styleClass="app-toolbar">
-            <ng-template pTemplate="left">
-                <div class="inter-bold uppercase text-white">Start Contributor Revision Task</div>
-            </ng-template>
-        </p-toolbar>
-    </div>
-    <div class="h-30rem p-card p-0 col-12 flex justify-content-between">
-        <div
-            class="flex flex-column justify-content-center align-items-center border-round-left-2xl col-6 gap-4 draft-background">
-            <div>
-                <h3 class="text-white">Contributor Revision</h3>
-            </div>
-        </div>
-        <div class="p-6 col-6 p-fluid flex flex-column justify-content-between">
-            <p-tabView>
-                <p-tabPanel header="Single">
-                    <div class="mb-6">
-                        <form [formGroup]="singleStartForm">
-                            <div class="field grid col-12">
-                                <label for="militaryNo" class="col-6 mb-2 md:col-2 md:mb-0">MilitaryNo</label>
-                                <div class="col-6 md:col-10">
-                                    <input autofocus
-                                           formControlName="militaryNo"
-                                           id="militaryNo"
-                                           pInputText
-                                           type="text"/>
-                                </div>
+<p-toolbar styleClass="app-toolbar">
+    <ng-template pTemplate="left">
+        <div class="inter-bold uppercase text-white">Start Contributor Revision Task</div>
+    </ng-template>
+</p-toolbar>
+<div class="app-starter-card">
+    <div class="border-round-left-3xl col-6 draft-background"></div>
+    <div class="p-6 col-6 p-fluid flex flex-column justify-content-between">
+        <p-tabView>
+            <p-tabPanel header="Single">
+                <div class="my-4">
+                    <form [formGroup]="singleStartForm">
+                        <div class="field grid col-12 p-0 mb-6">
+                            <div class="align-content-center col-4 mb-2">
+                                <label for="militaryNo">MilitaryNo</label>
                             </div>
-                            <div class="field grid col-12">
-                                <label for="revisionType" class="col-6 mb-2 md:col-2 md:mb-0">Type</label>
-                                <div class="col-6 md:col-10">
-                                    <lcms-contributor-revision-type-select
-                                        id="revisionType"
-                                        formControlName="revisionType">
-                                    </lcms-contributor-revision-type-select>
-                                </div>
+                            <div class="col-8">
+                                <input autofocus
+                                       formControlName="militaryNo"
+                                       id="militaryNo"
+                                       class="w-full"
+                                       pInputText
+                                       type="text"/>
                             </div>
-                            <div class="field grid col-12">
-                                <label for="dormantCode" class="col-6 mb-2 md:col-2 md:mb-0">Dormant Code</label>
-                                <div class="col-6 md:col-10">
-                                    <lcms-dormant-code-autocomplete
-                                        id="dormantCode"
-                                        formControlName="dormantCode">
-                                    </lcms-dormant-code-autocomplete>
-                                </div>
+                        </div>
+                        <div class="field grid col-12 p-0  mb-6">
+                            <div class="align-content-center col-4 mb-2">
+                                <label for="revisionType">Type</label>
                             </div>
-                        </form>
-                    </div>
-                    <div class="p-card-footer flex justify-content-end flex-wrap">
-                        <button (click)="doSingleDraft()"
-                                class="l-button-draft"
-                                label="Draft"
-                                pButton
-                                pRipple></button>
-                    </div>
+                            <div class="col-8">
+                                <lcms-contributor-revision-type-select
+                                    id="revisionType"
+                                    formControlName="revisionType">
+                                </lcms-contributor-revision-type-select>
+                            </div>
+                        </div>
+                        <div class="field grid col-12 p-0 mb-6">
+                            <div class="align-content-center col-4 mb-2">
+                                <label for="dormantCode">Dormant Code</label>
+                            </div>
+                            <div class="col-8">
+                                <lcms-dormant-code-autocomplete
+                                    id="dormantCode"
+                                    formControlName="dormantCode">
+                                </lcms-dormant-code-autocomplete>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="p-card-footer flex justify-content-end flex-wrap">
+                    <button (click)="doSingleDraft()"
+                            class="l-button-draft"
+                            label="Draft"
+                            pButton
+                            pRipple>
+                    </button>
+                </div>
+            </p-tabPanel>
+            <p-tabPanel header="Bundle">
+                <div class="flex flex-column justify-content-between h-22rem">
+                    <form [formGroup]="bundleStartForm">
+                        <div class="flex justify-content-between align-items-center">
+                            <div class="">
+                                <label for="file">File</label>
+                            </div>
+                            <p-fileUpload
+                                #fileUpload
+                                [customUpload]="true"
+                                [multiple]="false"
+                                cancelLabel="Cancel"
+                                chooseLabel="Select File"
+                                [maxFileSize]="10000000"
+                                mode="basic"
+                                id="file"
+                                name="file"
+                                uploadLabel="Upload">
+                            </p-fileUpload>
+                            <!--                                <div class="col-3 md:col-3">-->
+                            <!--                                    <button (click)="downloadTemplate()"-->
+                            <!--                                            class="p-button-link"-->
+                            <!--                                            label="Download template"-->
+                            <!--                                            pButton-->
+                            <!--                                            pRipple></button>-->
+                            <!--                                </div>-->
+                        </div>
+                    </form>
+                    <button (click)="doBundleDraft()"
+                            class="l-button-draft"
+                            label="Draft"
+                            pButton
+                            pRipple>
+                    </button>
+                </div>
+            </p-tabPanel>
+        </p-tabView>
 
-                </p-tabPanel>
-                <p-tabPanel header="Bundle">
-                    <div class="mb-6">
-                        <form [formGroup]="bundleStartForm">
-                            <div class="field grid col-12">
-                                <label for="file" class="col-3 mb-2 md:col-2 md:mb-0">File</label>
-                                <div class="col-6 md:col-10">
-                                    <p-fileUpload
-                                        #fileUpload
-                                        [customUpload]="true"
-                                        [multiple]="false"
-                                        cancelLabel="Cancel"
-                                        chooseLabel="Select File"
-                                        [maxFileSize]="10000000"
-                                        mode="basic"
-                                        id="file"
-                                        name="file"
-                                        uploadLabel="Upload">
-                                    </p-fileUpload>
-                                </div>
-                                <div class="col-3 md:col-3">
-                                    <button (click)="downloadTemplate()"
-                                            class="p-button-link"
-                                            label="Download template"
-                                            pButton
-                                            pRipple></button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                    <div class="p-card-footer flex justify-content-end flex-wrap">
-                        <button (click)="doBundleDraft()"
-                                class="app-button"
-                                label="Draft"
-                                pButton
-                                pRipple></button>
-                    </div>
-                </p-tabPanel>
-            </p-tabView>
-
-        </div>
     </div>
 </div>
 
