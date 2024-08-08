@@ -4,14 +4,16 @@
             <div class="inter-bold uppercase text-white">My Task</div>
         </ng-template>
         <ng-template pTemplate="right">
-            <div class="mr-3">
-                         <span class="block p-input-icon-left">
-                             <i class="pi pi-search mr-3"></i>
-                             <input pInputText type="text"
-                                    placeholder="Search..."
-                                    formControlName="filter"/>
-                         </span>
-            </div>
+            <form [formGroup]="searchForm">
+                <div class="mr-3">
+                     <span class="block p-input-icon-left">
+                         <i class="pi pi-search mr-3"></i>
+                         <input pInputText type="text"
+                                placeholder="Search..."
+                                formControlName="filter"/>
+                     </span>
+                </div>
+            </form>
             <button
                 pButton
                 pRipple
