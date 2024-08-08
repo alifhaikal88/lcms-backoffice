@@ -1,6 +1,7 @@
 import {Pipe, PipeTransform} from '@angular/core';
 import {ContributorRevisionAction} from "@app/shared/models/contributor-revision-action.enum";
 
+// @Deprecated
 @Pipe({name: 'contributorRevisionActionPipe'})
 export class ContributorRevisionActionPipe implements PipeTransform {
 

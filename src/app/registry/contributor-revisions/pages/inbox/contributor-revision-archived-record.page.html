@@ -36,22 +36,26 @@
     <ng-template let-columns pTemplate="header">
         <tr>
             <th class="col-1-5 text-left text-black-alpha-90">Ref No</th>
+            <th class="col-1-5 text-center text-black-alpha-90">Military No</th>
+            <th class="text-left text-black-alpha-90">Name</th>
             <th class="col-1-5 text-center text-black-alpha-90">Type</th>
-            <th class="text-left text-black-alpha-90">Description</th>
             <th class="col-1-5 text-center text-black-alpha-90">Status</th>
-<!--            <th class="col-1 text-center text-black-alpha-90">Action</th>-->
-         </tr>
+            <!--            <th class="col-1 text-center text-black-alpha-90">Action</th>-->
+        </tr>
     </ng-template>
     <ng-template let-rowData pTemplate="body">
         <tr>
             <td class="text-left">
                 {{ rowData?.referenceNo }}
             </td>
-            <td class="text-center">
-                {{ rowData?.revisionType | contributorRevisionTypePipe }}
+            <td class="text-left">
+                {{ rowData?.militaryNo }}
             </td>
             <td class="text-left">
-                {{ rowData?.description }}
+                {{ rowData?.name }}
+            </td>
+            <td class="text-center">
+                {{ rowData?.revisionType | contributorRevisionTypePipe }}
             </td>
             <td class="text-center">
                 <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">
