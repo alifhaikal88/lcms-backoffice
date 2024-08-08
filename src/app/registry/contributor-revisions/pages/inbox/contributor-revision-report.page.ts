@@ -17,44 +17,9 @@ export class ContributorRevisionReportPage {
     selectedReport: ReportModel;
     reports: ReportModel[] = [
         {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
-        },
-        {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
-        },
-        {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
-        },
-        {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
-        },
-        {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
-        },
-        {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
-        },
-        {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
-        },
-        {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
+            name: ReportConstants.RGT_0004,
+            title: 'Contributor Revision Report',
+            params: [ReportParamType.P_EXPORT_JXLS]
         },
     ];
     reportForm: FormGroup;
@@ -68,9 +33,7 @@ export class ContributorRevisionReportPage {
 
     ngOnInit() {
         this.createForm();
-        // this.isReportDownloading$ = this.store.pipe(select(selectIsReportDownloading));
         var authUser: Observable<AuthenticatedUser> = this.identityService.authenticatedUser();
-        // this.reportForm.patchValue({P_PREPARER_NAME: authUser.realName, P_PREPARER_POSITION: ''});
     }
 
     selectReport(name: any) {
