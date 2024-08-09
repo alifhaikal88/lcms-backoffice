@@ -1,7 +1,7 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {ContributorRevisionPage} from '@app/registry/contributor-revisions/pages/workflow/contributor-revision.page';
 import {
-    completeContributorRevisionTaskAction,
+    completeContributorRevisionTaskAction, findContributorRevisionTransactionsAction,
     removeContributorRevisionTaskAction
 } from '@app/registry/contributor-revisions/store/contributor-revision.action';
 import {TaskRemover} from '@app/shared/models/task-remover.model';
@@ -10,18 +10,18 @@ import {select} from '@ngrx/store';
 import {selectContributorRevision,} from '@app/registry/contributor-revisions/store/contributor-revision.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {Observable} from "rxjs";
-import {ContributorBeneficiary} from "@app/shared/models/contributor-beneficiary.model";
 import {
     selectContributor,
-    selectContributorBeneficiaries
 } from "@app/registry/contributors/store/contributor.selector";
 import {
     findContributionsAction,
-    findContributorBeneficiariesAction,
 } from '@app/registry/contributors/store/contributor.action';
 import {filter} from "rxjs/operators";
 import {Contributor} from "@app/shared/models/contributor.model";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {
+    selectContributionRejectionTransactions
+} from "@app/deposit/contribution-rejections/store/contribution-rejection.selector";
 
 
 @UntilDestroy()
@@ -30,16 +30,14 @@ import {ContributorAccount} from "@app/shared/models/contributor-account.model";
     templateUrl: './contributor-revision-draft.page.html',
 })
 export class ContributorRevisionDraftPage extends ContributorRevisionPage implements OnInit, AfterViewInit {
-
     contributorAccount!: ContributorAccount;
     contributor$: Observable<Contributor>;
     contributor!: Contributor;
-    contributorBeneficiaries$: Observable<ContributorBeneficiary[]>;
 
     override ngOnInit() {
-        this.contributorBeneficiaries$ = this.store.pipe(select(selectContributorBeneficiaries));
         this.contributor$ = this.store.pipe(select(selectContributor));
         this.contributorRevision$ = this.store.pipe(select(selectContributorRevision));
+        this.contributorRevisionTransactions$ = this.store.pipe(select(selectContributionRejectionTransactions));
         this.contributorRevision$.pipe(untilDestroyed(this)).subscribe(revision => {
             this.contributorRevision = revision;
             if (this.contributorRevision && this.contributorRevision.referenceNo) {
@@ -55,17 +53,9 @@ export class ContributorRevisionDraftPage extends ContributorRevisionPage implem
             .subscribe(contributor => {
                 console.log(contributor);
                 this.contributor = contributor;
-                this.store.dispatch(findContributorBeneficiariesAction(contributor));
-                this.store.dispatch(findContributionsAction(contributor));
                 this.initializeActionMenu();
                 this.setupActionMenu();
             });
-
-        this.contributorBeneficiaries$.pipe(
-            untilDestroyed(this)
-        ).subscribe(beneficiaries => {
-            console.log(`this is`, beneficiaries);
-        });
     }
 
     override ngAfterViewInit() {
@@ -128,7 +118,10 @@ export class ContributorRevisionDraftPage extends ContributorRevisionPage implem
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(removeContributorRevisionTaskAction({taskId: this.contributorRevisionTask.taskId, body: val}));
+                this.store.dispatch(removeContributorRevisionTaskAction({
+                    taskId: this.contributorRevisionTask.taskId,
+                    body: val
+                }));
             }
         });
     }

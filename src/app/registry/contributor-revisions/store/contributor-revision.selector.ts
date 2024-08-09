@@ -9,3 +9,4 @@ export const selectContributorRevisionAssignedTaskResult = createSelector(select
 export const selectContributorRevisionPooledTaskResult = createSelector(selectContributorRevisionState, state => state.contributorRevisionTaskResult);
 export const selectContributorRevisionTask = createSelector(selectContributorRevisionState, state => state.contributorRevisionTask);
 export const selectContributorRevisionRecordResult = createSelector(selectContributorRevisionState, state => state.contributorRevisionRecordResult);
+export const selectContributorRevisionTransactions = createSelector(selectContributorRevisionState, state => state.contributorRevisionTransactions);

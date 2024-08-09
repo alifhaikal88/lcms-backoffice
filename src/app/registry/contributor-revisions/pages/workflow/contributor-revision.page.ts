@@ -11,6 +11,7 @@ import {RegistryService} from '@app/services/registry.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {updateContributorRevisionAction,} from '@app/registry/contributor-revisions/store/contributor-revision.action';
 import {FlowState} from "@app/shared/models/flow-state.enum";
+import {ContributorRevisionTransaction} from "@app/shared/models/contributor-revision-transaction.model";
 
 @UntilDestroy()
 @Component({
@@ -23,8 +24,8 @@ export class ContributorRevisionPage implements OnInit, OnDestroy, AfterViewInit
     totalAmount = 0;
     contributorRevision$!: Observable<ContributorRevision>;
     contributorRevision: ContributorRevision | null;
+    contributorRevisionTransactions$!: Observable<ContributorRevisionTransaction[]>;
     displayEditorDialog = false;
-    displayItemEditorDialog = false;
     displayAboutDialog = false;
     displayRemoveDialog = false;
     displayQueryDialog = false;

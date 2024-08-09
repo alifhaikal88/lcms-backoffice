@@ -14,6 +14,7 @@ import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {ContributorRevisionSingleTaskStarter} from "@app/shared/models/contributor-revision-task-starter.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
 import {ContributorRevisionBundleTaskStarter} from "@app/shared/models/contributor-revision-bundle-task-starter.model";
+import {ContributorRevisionTransaction} from "@app/shared/models/contributor-revision-transaction.model";
 
 export const FIND_ASSIGNED_CONTRIBUTOR_REVISIONS = '[ContributorRevision] Find Assigned ContributorRevisions';
 export const FIND_ASSIGNED_CONTRIBUTOR_REVISIONS_SUCCESS = '[ContributorRevision] Find Assigned ContributorRevisions Success';
@@ -72,6 +73,21 @@ export const NEW_CONTRIBUTOR_REVISION_TASK = '[ContributorRevision] New Contribu
 export const RELOAD_CONTRIBUTOR_REVISION_PAGE = '[ContributorRevision] Reload ContributorRevision page';
 export const LOAD_CONTRIBUTOR_REVISION = '[ContributorRevision] Load ContributorRevision';
 export const RESET_CONTRIBUTOR_REVISION = '[ContributorRevision] Reset ContributorRevision';
+
+// transaction
+export const FIND_CONTRIBUTOR_REVISION_TRANSACTIONS = '[ContributorRevision] Find Contributor_Revision Transactions';
+export const FIND_CONTRIBUTOR_REVISION_TRANSACTIONS_SUCCESS = '[ContributorRevision] Find Contributor_Revision TransactionsSuccess';
+export const FIND_CONTRIBUTOR_REVISION_TRANSACTIONS_ERROR = '[ContributorRevision] Find Contributor_Revision Transactions Error';
+export const ADD_CONTRIBUTOR_REVISION_TRANSACTION = '[ContributorRevision] Add Contributor_Revision Transaction';
+export const ADD_CONTRIBUTOR_REVISION_TRANSACTION_SUCCESS = '[ContributorRevision] Add Contributor_Revision Transaction Success';
+export const ADD_CONTRIBUTOR_REVISION_TRANSACTION_ERROR = '[ContributorRevision] Add Contributor_Revision Transaction Error';
+export const UPDATE_CONTRIBUTOR_REVISION_TRANSACTION = '[ContributorRevision] Update Contributor_Revision Transaction';
+export const UPDATE_CONTRIBUTOR_REVISION_TRANSACTION_SUCCESS = '[ContributorRevision] Update Contributor_Revision Transaction Success';
+export const UPDATE_CONTRIBUTOR_REVISION_TRANSACTION_ERROR = '[ContributorRevision] Update Contributor_Revision Transaction Error';
+export const DELETE_CONTRIBUTOR_REVISION_TRANSACTION = '[ContributorRevision] Delete Contributor_Revision Transaction';
+export const DELETE_CONTRIBUTOR_REVISION_TRANSACTION_SUCCESS = '[ContributorRevision] Delete Contributor_Revision Transaction Success';
+export const DELETE_CONTRIBUTOR_REVISION_TRANSACTION_ERROR = '[ContributorRevision] Delete Contributor_Revision Transaction Error';
+
 
 // business
 export const DOWNLOAD_CONTRIBUTOR_REVISION_TEMPLATE = '[EmployeeRegistration] Download ContributorRevision  TEMPLATE';
@@ -289,6 +305,65 @@ export const loadContributorRevisionAction = createAction(
 
 export const resetContributorRevisionAction = createAction(
     RESET_CONTRIBUTOR_REVISION);
+
+
+// transaction
+export const findContributorRevisionTransactionsAction = createAction(
+    FIND_CONTRIBUTOR_REVISION_TRANSACTIONS,
+    props<ContributorRevision>());
+
+export const findContributorRevisionTransactionsSuccessAction = createAction(
+    FIND_CONTRIBUTOR_REVISION_TRANSACTIONS_SUCCESS,
+    props<{ transactions: ContributorRevisionTransaction[] }>());
+
+export const findContributorRevisionTransactionsErrorAction = createAction(
+    FIND_CONTRIBUTOR_REVISION_TRANSACTIONS_ERROR,
+    props<ApplicationError>());
+
+export const addContributorRevisionTransactionAction = createAction(
+    ADD_CONTRIBUTOR_REVISION_TRANSACTION,
+    props<{
+        revision: ContributorRevision,
+        transaction: ContributorRevisionTransaction
+    }>());
+
+export const addContributorRevisionTransactionSuccessAction = createAction(
+    ADD_CONTRIBUTOR_REVISION_TRANSACTION_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const addContributorRevisionTransactionErrorAction = createAction(
+    ADD_CONTRIBUTOR_REVISION_TRANSACTION_ERROR,
+    props<ApplicationError>());
+
+export const updateContributorRevisionTransactionAction = createAction(
+    UPDATE_CONTRIBUTOR_REVISION_TRANSACTION,
+    props<{
+        revision: ContributorRevision,
+        transaction: ContributorRevisionTransaction }>());
+
+export const updateContributorRevisionTransactionSuccessAction = createAction(
+    UPDATE_CONTRIBUTOR_REVISION_TRANSACTION_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const updateContributorRevisionTransactionErrorAction = createAction(
+    UPDATE_CONTRIBUTOR_REVISION_TRANSACTION_ERROR,
+    props<ApplicationError>());
+
+export const deleteContributorRevisionTransactionAction = createAction(
+    DELETE_CONTRIBUTOR_REVISION_TRANSACTION,
+    props<{
+        revision: ContributorRevision,
+        transaction: ContributorRevisionTransaction
+    }>());
+
+export const deleteContributorRevisionTransactionSuccessAction = createAction(
+    DELETE_CONTRIBUTOR_REVISION_TRANSACTION_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const deleteContributorRevisionTransactionErrorAction = createAction(
+    DELETE_CONTRIBUTOR_REVISION_TRANSACTION_ERROR,
+    props<ApplicationError>());
+
 
 //  business
 

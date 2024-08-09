@@ -11,6 +11,10 @@ import {
     initContributorRevisionTaskSummary
 } from '@app/shared/models/contributor-revision.model';
 import {initTaskCount, TaskCount} from "@app/shared/models/task-count.model";
+import {
+    ContributorRevisionTransaction,
+    initContributorRevisionTransactions
+} from "@app/shared/models/contributor-revision-transaction.model";
 
 export interface ContributorRevisionState {
     contributorRevisionTaskCount: TaskCount;
@@ -19,6 +23,7 @@ export interface ContributorRevisionState {
     contributorRevisionRecordResult: ContributorRevisionRecordSummaryResult;
     contributorRevisionResult: ContributorRevisionResult;
     contributorRevision: ContributorRevision;
+    contributorRevisionTransactions: ContributorRevisionTransaction[];
 }
 
 export const initState: ContributorRevisionState = {
@@ -28,4 +33,5 @@ export const initState: ContributorRevisionState = {
     contributorRevisionRecordResult: initContributorRevisionRecordResult,
     contributorRevisionResult: initContributorRevisionResult,
     contributorRevision: initContributorRevision,
+    contributorRevisionTransactions: initContributorRevisionTransactions,
 };

@@ -4,8 +4,11 @@ import {select, Store} from '@ngrx/store';
 import {Router} from '@angular/router';
 import {AppState} from '@app/core/core.state';
 import {RegistryService} from '@app/services/registry.service';
-import {ContributorRevision} from '@app/shared/models/contributor-revision.model';
-import {selectContributorRevision} from '@app/registry/contributor-revisions/store/contributor-revision.selector';
+import {ContributorRevision, ContributorRevisionTaskSummary} from '@app/shared/models/contributor-revision.model';
+import {
+    selectContributorRevision,
+    selectContributorRevisionTask
+} from '@app/registry/contributor-revisions/store/contributor-revision.selector';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {toastErrorAction} from '@app/shared/store/toast.action';
@@ -43,8 +46,22 @@ import {
     startBundleContributorRevisionTaskAction,
     startBundleContributorRevisionTaskSuccessAction,
     downloadContributorRevisionTemplateAction,
-    downloadContributorRevisionTemplateSuccessAction, downloadContributorRevisionErrorAction
+    downloadContributorRevisionTemplateSuccessAction,
+    downloadContributorRevisionErrorAction,
+    findContributorRevisionTransactionsAction,
+    findContributorRevisionTransactionsSuccessAction,
+    findContributorRevisionTransactionsErrorAction,
+    addContributorRevisionTransactionAction,
+    addContributorRevisionTransactionSuccessAction,
+    addContributorRevisionTransactionErrorAction,
+    updateContributorRevisionTransactionAction,
+    updateContributorRevisionTransactionSuccessAction,
+    updateContributorRevisionTransactionErrorAction,
+    deleteContributorRevisionTransactionAction,
+    deleteContributorRevisionTransactionSuccessAction, deleteContributorRevisionTransactionErrorAction
 } from "@app/registry/contributor-revisions/store/contributor-revision.action";
+import {TypedAction} from "@ngrx/store/src/models";
+import {Payment} from "@app/shared/models/payment.model";
 
 @Injectable()
 export class ContributorRevisionEffects {
@@ -357,6 +374,65 @@ export class ContributorRevisionEffects {
         )
     );
 
+
+    // transactions
+    findContributorRevisionTransactions$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributorRevisionTransactionsAction),
+            switchMap(payment => this.registryService.findContributorRevisionTransactions(payment)
+                .pipe(
+                    map((result) => findContributorRevisionTransactionsSuccessAction({transactions: result})),
+                    catchError(error => of(findContributorRevisionTransactionsErrorAction(error))))),
+        ));
+
+
+    addContributorRevisionTransaction$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(addContributorRevisionTransactionAction),
+            switchMap(action => this.registryService.addContributorRevisionTransaction(action.revision, action.transaction)
+                .pipe(
+                    map(success => addContributorRevisionTransactionSuccessAction(success)),
+                    catchError(error => of(addContributorRevisionTransactionErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributorRevisionTask))),
+            concatMap(([action, task]: [TypedAction<any>, ContributorRevisionTaskSummary]) => [
+                findContributorRevisionTransactionsAction(task.document)
+            ])
+        ));
+
+    updateContributorRevisionTransaction$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(updateContributorRevisionTransactionAction),
+            switchMap(action => this.registryService.updateContributorRevisionTransaction(action.revision, action.transaction)
+                .pipe(
+                    map(success => updateContributorRevisionTransactionSuccessAction(success)),
+                    catchError(error => of(updateContributorRevisionTransactionErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributorRevision))),
+            concatMap(([action, revision]: [TypedAction<any>, ContributorRevision]) => [
+                findContributorRevisionByReferenceNoAction({referenceNo: revision.referenceNo})
+            ])
+        ));
+
+    deleteContributorRevisionTransaction$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(deleteContributorRevisionTransactionAction),
+            switchMap(action => this.registryService.deleteContributorRevisionTransaction(action.revision, action.transaction)
+                .pipe(
+                    map(success => deleteContributorRevisionTransactionSuccessAction(success)),
+                    catchError(error => of(deleteContributorRevisionTransactionErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributorRevision))),
+            concatMap(([action, revision]: [TypedAction<any>, ContributorRevision]) => [
+                findContributorRevisionByReferenceNoAction({referenceNo: revision.referenceNo})
+            ])
+        ));
+
+
+    // business
 
     downloadContributorRevisionsAsXls$ = createEffect(() =>
         this.action$.pipe(

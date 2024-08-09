@@ -1,14 +1,16 @@
 <div class="app-card">
     <div class="flex justify-content-between align-items-center">
         <div class="flex-column">
-            <div class="m-0 mb-2 inter-bold uppercase text-gray-800 text-3xl">{{ contributorRevision.contributor.name }}</div>
+            <div
+                class="m-0 mb-2 inter-bold uppercase text-gray-800 text-3xl">{{ contributorRevision.contributor.name }}
+            </div>
             <lcms-clipboard-copy [textToCopy]="contributorRevision.referenceNo"></lcms-clipboard-copy>
         </div>
         <div class="flex align-items-center">
-                        <lcms-flow-state-badge
-                            [states]="states"
-                            [currentState]="contributorRevisionTask?.flowState">
-                        </lcms-flow-state-badge>
+            <lcms-flow-state-badge
+                [states]="states"
+                [currentState]="contributorRevisionTask?.flowState">
+            </lcms-flow-state-badge>
             <div>
                 <p-button
                     icon="pi pi-ellipsis-v"
@@ -109,80 +111,39 @@
                 </ng-template>
             </p-table>
         </p-tabPanel>
-<!--        <p-tabPanel header="Beneficiaries">-->
-<!--            <p-table-->
-<!--                [value]="(contributorBeneficiaries$|async) || []"-->
-<!--                dataKey="id">-->
-<!--                <ng-template pTemplate="header">-->
-<!--                    <tr>-->
-<!--                        <th class="col-0-5"></th>-->
-<!--                        <th class="col-2 text-black-alpha-90">NRIC</th>-->
-<!--                        <th class="col-6 text-left text-black-alpha-90">Name</th>-->
-<!--                        <th class="col-2 text-left text-black-alpha-90">Phone</th>-->
-<!--                        <th class="col-2 text-center text-black-alpha-90">Relation</th>-->
-<!--                    </tr>-->
-<!--                </ng-template>-->
-<!--                <ng-template let-rowData pTemplate="body" let-expanded="expanded">-->
-<!--                    <tr>-->
-<!--                        <td>-->
-<!--                            <p-button-->
-<!--                                pRipple-->
-<!--                                class="lcms-list-menu-icon"-->
-<!--                                [pRowToggler]="rowData"-->
-<!--                                [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'">-->
-<!--                            </p-button>-->
-<!--                        </td>-->
-<!--                        <td class="text-left">-->
-<!--                            {{ rowData?.identityNo }}-->
-<!--                        </td>-->
-<!--                        <td class="text-left">-->
-<!--                            {{ rowData?.name }}-->
-<!--                        </td>-->
-<!--                        <td class="text-left">-->
-<!--                            {{ rowData?.phone }}-->
-<!--                        </td>-->
-<!--                        <td class="text-center">-->
-<!--                            {{ rowData?.relation | relationPipe }}-->
-<!--                        </td>-->
-<!--                    </tr>-->
-<!--                </ng-template>-->
-<!--                <ng-template pTemplate="rowexpansion" let-rowData>-->
-<!--                    <tr>-->
-<!--                        <td colspan="6">-->
-<!--                            <div class="formgrid grid py-6">-->
-<!--                                <div class="field col-4">-->
-<!--                                    <label class="text-gray-900 uppercase text-sm font-bold">Address 1</label>-->
-<!--                                    <p>{{ rowData?.address1 }}</p>-->
-<!--                                    <p>{{ rowData?.postcode }}</p>-->
-<!--                                </div>-->
-<!--                            </div>-->
-<!--                            <div class="formgrid grid">-->
-<!--                                <div class="field col-4">-->
-<!--                                    <label class="text-gray-900 uppercase text-sm font-bold">Address 2</label>-->
-<!--                                    <p>{{ rowData?.address2 }}</p>-->
-<!--                                    <p>{{ rowData?.postcode }}</p>-->
-<!--                                </div>-->
-<!--                            </div>-->
-<!--                            <div class="formgrid grid">-->
-<!--                                <div class="field col-4">-->
-<!--                                    <label class="text-gray-900 uppercase text-sm font-bold">Address 3</label>-->
-<!--                                    <p>{{ rowData?.address3 }}</p>-->
-<!--                                    <p>{{ rowData?.postcode }}</p>-->
-<!--                                </div>-->
-<!--                            </div>-->
-<!--                        </td>-->
-<!--                    </tr>-->
-<!--                </ng-template>-->
-<!--                <ng-template pTemplate="summary">-->
-<!--                </ng-template>-->
-<!--                <ng-template pTemplate="emptymessage">-->
-<!--                    <div class="p-d-flex p-ai-center p-jc-between">-->
-<!--                        No data.-->
-<!--                    </div>-->
-<!--                </ng-template>-->
-<!--            </p-table>-->
-
-<!--        </p-tabPanel>-->
+        <p-tabPanel header="SPBL Journal">
+            <p-table
+                [value]="(contributorRevisionTransactions$|async) || []"
+                dataKey="id">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-8 text-left">Code</th>
+                        <th class="col-2 text-right">Debit</th>
+                        <th class="col-2 text-right">Credit</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body">
+                    <tr>
+                        <td class="text-left">
+                            {{ rowData?.accountCode?.code }} {{ rowData?.accountCode?.description }}
+                        </td>
+                        <td class="text-right">
+                            {{ rowData?.debit | number:'1.2-2' }}
+                        </td>
+                        <td class="text-right">
+                            {{ rowData?.credit | number:'1.2-2' }}
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="summary">
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
+        </p-tabPanel>
     </p-tabView>
 </div>
 

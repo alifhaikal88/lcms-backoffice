@@ -60,6 +60,9 @@ import {ContributorServiceAuditResult} from "@app/shared/models/contributor-serv
 import {ContributorAccountAuditResult} from "@app/shared/models/contributor-account-audit.model";
 import {MilitaryService} from "@app/shared/models/military-service.enum";
 import {ContributorRevisionBundleTaskStarter} from "@app/shared/models/contributor-revision-bundle-task-starter.model";
+import {Payment} from "@app/shared/models/payment.model";
+import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
+import {ContributorRevisionTransaction} from "@app/shared/models/contributor-revision-transaction.model";
 
 @Injectable()
 export class RegistryService {
@@ -660,6 +663,28 @@ export class RegistryService {
             headers: new HttpHeaders().append('Content-Type', 'application/json')
         });
     }
+
+    // transactions
+    findContributorRevisionTransactions(revision: ContributorRevision): Observable<ContributorRevisionTransaction[]> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/${revision.uuid}/contributor-revision-transactions`;
+        return this.http.get<ContributorRevisionTransaction[]>(url);
+    }
+
+    addContributorRevisionTransaction(revision: ContributorRevision, transaction: ContributorRevisionTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/${revision.uuid}/contributor-revision-transactions`;
+        return this.http.post<ApplicationSuccess>(url, transaction);
+    }
+
+    updateContributorRevisionTransaction(revision: ContributorRevision, transaction: ContributorRevisionTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions/${revision.uuid}/contributor-revision-transactions/${transaction.id}`;
+        return this.http.put<ApplicationSuccess>(url, transaction);
+    }
+
+    deleteContributorRevisionTransaction(revision: ContributorRevision, transaction: ContributorRevisionTransaction): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/contributor-revisions//${revision.uuid}/contributor-revision-transactions/${transaction.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
 
     // =================================================================================================================
     // CONTRIBUTION REVISION
