@@ -152,7 +152,6 @@ p-password input {
     // todo: use primeflex utility classes
     height: 2.75rem !important;
     padding: 0.75rem !important;
-    background-color: black;
     color: white;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -328,6 +327,17 @@ p-password input {
     @extend .h-3rem !optional;
     @extend .text-base !optional;
     @extend .px-5 !optional;
+}
+
+.app-login-card {
+    @extend .flex !optional;
+    @extend .justify-content-between !optional;
+    @extend .p-card !optional;
+    @extend .p-8 !optional;
+    @extend .border-none !optional;
+    @extend .border-round-3xl !optional;
+    @extend .shadow-none !optional;
+    background-color: white;
 }
 
 .app-starter-card {
@@ -512,26 +522,6 @@ p-password input {
     }
 }
 
-
-/* Tootip End */
-
-
-/* Task Button Start */
-
-
-/* Task Button End */
-
-
-//.lcms-budget-card {
-//    color: $neutral-1;
-//    background-color: $neutral-8;
-//}
-
-//.lcms-number-card {
-//    color: $neutral-1;
-//    background-color: $lcms-dark-blue-500;
-//}
-
 .badge-container {
     display: flex;
     align-items: center;
@@ -638,6 +628,49 @@ p-password input {
     background-color: black;
     color: white;
     transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-button-login {
+    @extend .p-button !optional;
+    @extend .bg-black-alpha-90 !optional;
+    @extend .text-white !optional;
+    @extend .text-sm !optional;
+    @extend .uppercase !optional;
+    @extend .font-bold !optional;
+    @extend .d-flex !optional; // PrimeFlex class for display: flex;
+    @extend .align-items-center !optional;
+    @extend .border-round-3xl !optional;
+    @extend .border-none !optional;
+    @extend .transition-delay-900 !optional;
+    @extend .p-3 !optional;
+}
+
+.app-button-workflow {
+    @extend .p-button !optional;
+    @extend .bg-black-alpha-90 !optional;
+    @extend .w-9rem !optional;
+    @extend .text-white !optional;
+    @extend .text-sm !optional;
+    @extend .uppercase !optional;
+    @extend .font-bold !optional;
+    @extend .d-flex !optional; // PrimeFlex class for display: flex;
+    @extend .align-items-center !optional;
+    @extend .border-round-3xl !optional;
+    @extend .border-none !optional;
+    @extend .transition-delay-900 !optional;
+    padding: 0.75rem !important;
+}
+
+.l-button {
+    padding: 0.75rem !important;
+    background-color: black;
+    color: white;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.l-button:hover {
+    background-color: $lcms-light-blue-600;
+    color: white;
 }
 
 .ltat-card {
