@@ -3,21 +3,21 @@ import {ApplicationError} from '@app/shared/models/application-error.model';
 import {ApplicationSuccess} from '@app/shared/models/application-success.model';
 import {JournalTransactionQueue, JournalTransactionQueueResult} from "@app/shared/models/journal-transaction-queue.model";
 
-export const FIND_PAGED_JOURNAL_TRANSACTION_QUEUES = '[JournalTransactionQueue] Find Paged Email Notification Queue';
-export const FIND_PAGED_JOURNAL_TRANSACTION_QUEUES_SUCCESS = '[JournalTransactionQueue] Find Paged Email Notification Queue Success';
-export const FIND_PAGED_JOURNAL_TRANSACTION_QUEUES_ERROR = '[JournalTransactionQueue] Find Paged Email Notification Queue Error';
-export const FIND_JOURNAL_TRANSACTION_QUEUE_BY_UUID = '[JournalTransactionQueue] Find Email Notification Queue By UUID';
-export const FIND_JOURNAL_TRANSACTION_QUEUE_BY_UUID_SUCCESS = '[JournalTransactionQueue] Find Email Notification Queue By UUID Success';
-export const FIND_JOURNAL_TRANSACTION_QUEUE_BY_UUID_ERROR = '[JournalTransactionQueue] Find Email Notification Queue By UUID Error';
-export const SAVE_JOURNAL_TRANSACTION_QUEUE = '[JournalTransactionQueue] Save Email Notification Queue';
-export const SAVE_JOURNAL_TRANSACTION_QUEUE_SUCCESS = '[JournalTransactionQueue] Save Email Notification Queue Success';
-export const SAVE_JOURNAL_TRANSACTION_QUEUE_ERROR = '[JournalTransactionQueue] Save Email Notification Queue Error';
-export const UPDATE_JOURNAL_TRANSACTION_QUEUE = '[JournalTransactionQueue] Update Email Notification Queue';
-export const UPDATE_JOURNAL_TRANSACTION_QUEUE_SUCCESS = '[JournalTransactionQueue] Update Email Notification Queue Success';
-export const UPDATE_JOURNAL_TRANSACTION_QUEUE_ERROR = '[JournalTransactionQueue] Update Email Notification Queue Error';
-export const REMOVE_JOURNAL_TRANSACTION_QUEUE = '[JournalTransactionQueue] Remove Email Notification Queue';
-export const REMOVE_JOURNAL_TRANSACTION_QUEUE_SUCCESS = '[JournalTransactionQueue] Remove Email Notification Queue Success';
-export const REMOVE_JOURNAL_TRANSACTION_QUEUE_ERROR = '[JournalTransactionQueue] Remove Email Notification Queue Error';
+export const FIND_PAGED_JOURNAL_TRANSACTION_QUEUES = '[JournalTransactionQueue] Find Paged Journal Transaction Queue';
+export const FIND_PAGED_JOURNAL_TRANSACTION_QUEUES_SUCCESS = '[JournalTransactionQueue] Find Paged Journal Transaction Queue Success';
+export const FIND_PAGED_JOURNAL_TRANSACTION_QUEUES_ERROR = '[JournalTransactionQueue] Find Paged Journal Transaction Queue Error';
+export const FIND_JOURNAL_TRANSACTION_QUEUE_BY_UUID = '[JournalTransactionQueue] Find Journal Transaction Queue By UUID';
+export const FIND_JOURNAL_TRANSACTION_QUEUE_BY_UUID_SUCCESS = '[JournalTransactionQueue] Find Journal Transaction Queue By UUID Success';
+export const FIND_JOURNAL_TRANSACTION_QUEUE_BY_UUID_ERROR = '[JournalTransactionQueue] Find Journal Transaction Queue By UUID Error';
+export const SAVE_JOURNAL_TRANSACTION_QUEUE = '[JournalTransactionQueue] Save Journal Transaction Queue';
+export const SAVE_JOURNAL_TRANSACTION_QUEUE_SUCCESS = '[JournalTransactionQueue] Save Journal Transaction Queue Success';
+export const SAVE_JOURNAL_TRANSACTION_QUEUE_ERROR = '[JournalTransactionQueue] Save Journal Transaction Queue Error';
+export const UPDATE_JOURNAL_TRANSACTION_QUEUE = '[JournalTransactionQueue] Update Journal Transaction Queue';
+export const UPDATE_JOURNAL_TRANSACTION_QUEUE_SUCCESS = '[JournalTransactionQueue] Update Journal Transaction Queue Success';
+export const UPDATE_JOURNAL_TRANSACTION_QUEUE_ERROR = '[JournalTransactionQueue] Update Journal Transaction Queue Error';
+export const REMOVE_JOURNAL_TRANSACTION_QUEUE = '[JournalTransactionQueue] Remove Journal Transaction Queue';
+export const REMOVE_JOURNAL_TRANSACTION_QUEUE_SUCCESS = '[JournalTransactionQueue] Remove Journal Transaction Queue Success';
+export const REMOVE_JOURNAL_TRANSACTION_QUEUE_ERROR = '[JournalTransactionQueue] Remove Journal Transaction Queue Error';
 
 
 export const findPagedJournalTransactionQueuesAction = createAction(

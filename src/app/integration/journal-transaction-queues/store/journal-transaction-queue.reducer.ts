@@ -12,10 +12,10 @@ import {
 const reducer = createReducer(
     initState,
     on(findPagedJournalTransactionQueuesSuccessAction, (state, result) => {
-        return {...state, JournalTransactionQueueResult: result};
+        return {...state, journalTransactionQueueResult: result};
     }),
     on(findJournalTransactionQueueByUuidSuccessAction, (state, queue) => {
-        return {...state, JournalTransactionQueue: queue};
+        return {...state, journalTransactionQueue: queue};
     }),
 );
 
