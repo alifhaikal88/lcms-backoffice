@@ -12,7 +12,10 @@
             </div>
             <div class="mr-3">
                 <p-calendar
-                    [showIcon]="false"
+                    [showIcon]="true"
+                    [styleClass]="'app-dropdown'"
+                    [iconDisplay]="'input'"
+                    inputId="icondisplay"
                     appendTo="body"
                     formControlName="fromDate"
                     placeholder="Select From Date">
@@ -20,7 +23,10 @@
             </div>
             <div class="mr-3">
                 <p-calendar
-                    [showIcon]="false"
+                    [showIcon]="true"
+                    [styleClass]="'app-dropdown'"
+                    [iconDisplay]="'input'"
+                    inputId="icondisplay"
                     appendTo="body"
                     formControlName="toDate"
                     placeholder="Select To Date">

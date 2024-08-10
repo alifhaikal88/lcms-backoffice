@@ -4,23 +4,29 @@
     </ng-template>
     <ng-template pTemplate="right">
         <form [formGroup]="searchForm" class="flex">
-            <div class="my-0">
+            <div>
                 <input pInputText type="text"
                        placeholder="Search..."
                        formControlName="filter"
                        class="app-search-bar"/>
             </div>
-            <div class="mr-3">
+            <div class="mr-2">
                 <p-calendar
-                    [showIcon]="false"
+                    [showIcon]="true"
+                    [styleClass]="'app-dropdown'"
+                    [iconDisplay]="'input'"
+                    inputId="icondisplay"
                     appendTo="body"
                     formControlName="fromDate"
                     placeholder="Select From Date">
                 </p-calendar>
             </div>
-            <div class="mr-3">
+            <div>
                 <p-calendar
-                    [showIcon]="false"
+                    [showIcon]="true"
+                    [styleClass]="'app-dropdown'"
+                    [iconDisplay]="'input'"
+                    inputId="icondisplay"
                     appendTo="body"
                     formControlName="toDate"
                     placeholder="Select To Date">
@@ -29,7 +35,7 @@
         </form>
     </ng-template>
 </p-toolbar>
-<p-table #tbl
+<p-table
          (onLazyLoad)="loadArchivedRecords($event)"
          [lazyLoadOnInit]="false"
          [lazy]="true"
