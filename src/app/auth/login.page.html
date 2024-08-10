@@ -1,6 +1,6 @@
 <div class="lcms-gradient-background flex justify-content-center align-items-center h-screen">
     <div
-        class="p-8 p-card bg-white border-round-3xl overflow-hidden xl\:w-12 flex justify-content-between">
+        class="app-login-card">
         <div class="flex flex-column justify-content-between w-30rem"
              [formGroup]="loginForm">
             <div class="flex flex-row gap-3 align-items-center">
@@ -32,12 +32,12 @@
                     <button
                         pButton id="loginButton"
                         label="LOGIN" type="button"
-                        class="p-3 l-button text-sm uppercase font-bold align-items-center border-round-3xl border-none" (click)="login()"></button>
+                        class="app-button-login hover:bg-blue-300" (click)="login()"></button>
                     <button
                         pButton id="registerButton"
                         label="REGISTER"
                         type="button"
-                        class="p-3 l-button text-sm uppercase font-bold align-items-center border-round-3xl border-none" (click)="login()"></button>
+                        class="app-button-login hover:bg-blue-300" (click)="login()"></button>
                 </div>
 
                 <p class="flex justify-content-center align-items-center gap-2 text-sm pr-8">Forgot password? <a
