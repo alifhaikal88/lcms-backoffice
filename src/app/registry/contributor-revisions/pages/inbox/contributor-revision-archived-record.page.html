@@ -38,17 +38,18 @@
 <p-table
          (onLazyLoad)="loadArchivedRecords($event)"
          [lazyLoadOnInit]="false"
+         [autoLayout]="true"
          [lazy]="true"
          [totalRecords]="(contributorRevisionRecordResult$ | async)?.totalSize || 0"
          [value]="(contributorRevisionRecordResult$ | async)?.data || []">
     <ng-template let-columns pTemplate="header">
         <tr>
             <th class="col-1-5 text-left text-black-alpha-90">Ref No</th>
-            <th class="col-1-5 text-center text-black-alpha-90">Military No</th>
+            <th class="col-2 text-left text-black-alpha-90">Military No</th>
             <th class="text-left text-black-alpha-90">Name</th>
-            <th class="col-1-5 text-center text-black-alpha-90">Type</th>
-            <th class="col-1-5 text-center text-black-alpha-90">Status</th>
-            <!--            <th class="col-1 text-center text-black-alpha-90">Action</th>-->
+            <th class="col-1 text-center text-black-alpha-90">Type</th>
+            <th class="col-1 text-center text-black-alpha-90">Status</th>
+            <th class="col-1 text-center text-black-alpha-90">Action</th>
         </tr>
     </ng-template>
     <ng-template let-rowData pTemplate="body">
@@ -70,14 +71,14 @@
                     {{ rowData?.flowState | flowStatePipe }}
                 </span>
             </td>
-<!--            <td class="text-center">-->
-<!--                <p-button pRipple-->
-<!--                                      class="ml-1 lcms-list-menu-icon"-->
-<!--                          [pTooltip]="'View'"-->
-<!--                          [icon]="'pi pi-eye'"-->
-<!--                          (click)="viewRecord(rowData?.taskId)">-->
-<!--                </p-button>-->
-<!--            </td>-->
+            <td class="text-center">
+                <p-button pRipple
+                                      class="ml-1 lcms-list-menu-icon"
+                          [pTooltip]="'View'"
+                          [icon]="'pi pi-eye'"
+                          (click)="viewRecord(rowData?.taskId)">
+                </p-button>
+            </td>
         </tr>
     </ng-template>
     <ng-template pTemplate="emptymessage">
