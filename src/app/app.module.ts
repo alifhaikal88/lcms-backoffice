@@ -27,6 +27,7 @@ import {TranslateLoader, TranslateModule} from "@ngx-translate/core";
 import {StorageModule} from "@app/storage/storage.module";
 import {ReportModule} from "@app/report/report.module";
 import {InactivityService} from "@app/services/inactivity.service";
+import {IntegrationModule} from "@app/integration/integration.module";
 
 // AoT requires an exported function for factories
 export function HttpLoaderFactory(http: HttpClient) {
@@ -66,6 +67,7 @@ export function HttpLoaderFactory(http: HttpClient) {
         FrontdeskModule,
         DashboardModule,
         TranslateModule,
+        IntegrationModule,
         StorageModule,
         ReportModule
     ],

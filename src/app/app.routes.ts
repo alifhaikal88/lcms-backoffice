@@ -73,6 +73,11 @@ const routes: Routes = [
                 loadChildren: () => import('./maintenance/maintenance.module').then(m => m.MaintenanceModule)
             },
             {
+                path: 'integration',
+                data: {breadcrumb: 'Integration'},
+                loadChildren: () => import('./integration/integration.module').then(m => m.IntegrationModule)
+            },
+            {
                 path: 'frontdesk',
                 data: {breadcrumb: 'Frontdesk'},
                 loadChildren: () => import('@app/frontdesk/frontdesk.module').then(m => m.FrontdeskModule)

@@ -444,6 +444,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                 icon: 'pi pi-fw pi-camera',
                 items: [
                     {
+                        label: 'Journal Transaction Queue',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/integration/journal-transaction-queues']
+                    },
+                    {
                         label: 'SMS Queue',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/maintenance/events']

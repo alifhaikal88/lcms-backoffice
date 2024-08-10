@@ -1,0 +1,85 @@
+<div class="grid">
+    <div class="col-12">
+        <p-toolbar styleClass="app-toolbar">
+            <ng-template pTemplate="left">
+                <div class="inter-bold uppercase text-white">Journal Transaction Queue</div>
+            </ng-template>
+            <ng-template pTemplate="right">
+                <div class="my-0">
+                </div>
+            </ng-template>
+        </p-toolbar>
+        <div class="lcms-list">
+            <div class="app-list-card">
+                <p-table #dt
+                         dataKey="id"
+                         [value]="(journalTransactionQueues$|async)?.data || []"
+                         [totalRecords]="(journalTransactionQueues$|async)?.totalSize || 0"
+                         [paginator]="true"
+                         [rows]="10"
+                         [lazy]="true"
+                         (onLazyLoad)="loadJournalTransactionQueues($event)"
+                         [globalFilterFields]="['code', 'description']"
+                         [rowHover]="true"
+                         [showCurrentPageReport]="true"
+                         [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="col-2 text-left">Code</th>
+                            <th class="col-8 text-left">Name</th>
+                            <th class="col-2 text-center">Action</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template let-rowData pTemplate="body">
+                        <tr>
+                            <td class="text-left">
+                                {{ rowData?.code }}
+                            </td>
+                            <td class="text-left">
+                                {{ rowData?.description }}
+                            </td>
+                            <td class="text-center">
+                                <p-button (click)="update(rowData)"
+                                          [icon]="'pi pi-pencil'"
+                                          [pTooltip]="'Edit'"
+                                          class="ml-1 lcms-list-menu-icon"
+                                          pRipple>
+                                </p-button>
+                                <p-button (click)="onDelete(rowData)"
+                                          [icon]="'pi pi-trash'"
+                                          [pTooltip]="'Delete'"
+                                          class="ml-1 lcms-list-menu-icon"
+                                          pRipple>
+                                </p-button>
+                            </td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="summary">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            In total there are
+                            {{ (journalTransactionQueues$|async)?.totalSize }}
+                            JournalTransactionQueues.
+                        </div>
+                    </ng-template>
+                    <ng-template pTemplate="emptymessage">
+                        <div class="p-d-flex p-ai-center p-jc-between">
+                            No data.
+                        </div>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<lcms-journal-transaction-queue-editor-dialog
+    (onAdd)="onSave($event)"
+    (onClose)="hide()"
+    (onUpdate)="onUpdate($event)"
+    [queue]="selected"
+    [showDialog]="display">
+</lcms-journal-transaction-queue-editor-dialog>
+
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
+<p-toast></p-toast>
