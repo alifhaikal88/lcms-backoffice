@@ -1,6 +1,7 @@
 <span class="md-inputfield">
     <p-dropdown (ngModelChange)="writeValue($event)"
-                [ngModel]="option" 
+            [styleClass]="'app-dropdown'"
+                [ngModel]="option"
                 [options]="options"
                 [placeholder]="'Select type'"
                 [showClear]="true"

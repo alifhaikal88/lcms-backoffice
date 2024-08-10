@@ -132,6 +132,12 @@ p-password input {
     height: 2.75rem !important;
 }
 
+.app-dropdown {
+    @extend .w-12rem !optional;
+    @extend .border-round-3xl !optional;
+    height: 2.75rem !important;
+}
+
 
 // **************************************8*********************************************************
 // BUTTON
