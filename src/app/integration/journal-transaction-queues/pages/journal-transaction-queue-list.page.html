@@ -11,7 +11,7 @@
         </p-toolbar>
         <div class="lcms-list">
             <div class="app-list-card">
-                <p-table #dt
+                <p-table
                          dataKey="id"
                          [value]="(journalTransactionQueues$|async)?.data || []"
                          [totalRecords]="(journalTransactionQueues$|async)?.totalSize || 0"
@@ -26,12 +26,12 @@
 
                     <ng-template pTemplate="header">
                         <tr>
-                            <th class="col-1 text-left">Source No</th>
+                            <th class="col-2 text-left">Source No</th>
                             <th class="text-left">Account Code</th>
                             <th class="col-1 text-right">Debit</th>
                             <th class="col-1 text-right">Credit</th>
-                            <th class="col-3 text-center">Date</th>
-                            <th class="col-2 text-center">Action</th>
+                            <th class="col-1 text-center">Date</th>
+                            <th class="col-1 text-center">Action</th>
                         </tr>
                     </ng-template>
                     <ng-template let-rowData pTemplate="body">
