@@ -49,6 +49,7 @@
 
             <div class="p-0 m-0 col-12 flex justify-content-center">
                 <button (click)="doDraft()"
+                        [disabled]="editorForm.invalid"
                         class="l-button-draft"
                         label="Draft"
                         pButton

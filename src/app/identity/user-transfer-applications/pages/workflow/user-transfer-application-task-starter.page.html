@@ -34,6 +34,7 @@
         </div>
         <div class="p-card-footer flex justify-content-end flex-wrap">
             <button (click)="doDraft()"
+                    [disabled]="editorForm.invalid"
                     class="p-button"
                     icon="pi pi-check"
                     label="Draft"
