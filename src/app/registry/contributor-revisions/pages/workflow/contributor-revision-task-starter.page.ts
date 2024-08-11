@@ -17,7 +17,6 @@ import {FileUpload} from "primeng/fileupload";
 })
 
 export class ContributorRevisionTaskStarterPage implements OnInit {
-
     singleStartForm: FormGroup;
     bundleStartForm: FormGroup;
     @ViewChild('fileUpload') fileUpload: FileUpload;

@@ -1,70 +1,70 @@
-<div class="mt-1 mb-3 col-11 w-full flex-column justify-content-center align-items-center align-content-center">
-    <div class="col-12 p-0 m-0">
-        <p-toolbar styleClass="app-toolbar">
-            <ng-template pTemplate="left">
-                <div class="inter-bold uppercase text-white">Start Contribution Revision Task</div>
-            </ng-template>
-        </p-toolbar>
-    </div>
-    <div class="app-starter-card">
-        <div
-            class="flex flex-column justify-content-center align-items-center border-round-left-2xl col-6 gap-4 draft-background">
-            <div>
-                <h3 class="text-white">Contribution Revision</h3>
+<p-toolbar styleClass="app-toolbar">
+    <ng-template pTemplate="left">
+        <div class="inter-bold uppercase text-white">Start Contribution Revision Task</div>
+    </ng-template>
+</p-toolbar>
+<div class="app-starter-card">
+    <div class="border-round-left-3xl col-6 draft-background"></div>
+    <div class="p-6 col-6 p-fluid flex flex-column justify-content-between">
+        <form [formGroup]="editorForm">
+            <div class="field grid col-12 p-0 mb-6">
+                <div class="align-content-center col-4 mb-2">
+                    <label for="militaryNo">Military No</label>
+                </div>
+                <div class="col-8">
+                    <input autofocus
+                           formControlName="militaryNo"
+                           id="militaryNo"
+                           class="app-search-bar w-full"
+                           pInputText
+                           type="text"/>
+                </div>
             </div>
-        </div>
-        <div class="p-6 col-6 p-fluid">
-            <div class="mb-6">
-                <form [formGroup]="editorForm">
-                    <div class="field grid col-12">
-                        <label for="militaryNo" class="col-6 mb-2 md:col-2 md:mb-0">MilitaryNo</label>
-                        <div class="col-6 md:col-10">
-                            <input autofocus
-                                   formControlName="militaryNo"
-                                   id="militaryNo"
-                                   pInputText
-                                   type="text"/>
-                        </div>
-                    </div>
-                    <div class="field grid col-12">
-                        <label for="revisionType" class="col-6 mb-2 md:col-2 md:mb-0">Type</label>
-                        <div class="col-6 md:col-10">
-                            <lcms-contribution-revision-type-select
-                                id="revisionType"
-                                formControlName="revisionType">
-                            </lcms-contribution-revision-type-select>
-                        </div>
-                    </div>
-                    <div class="field grid col-12">
-                        <label for="revisionAction" class="col-6 mb-2 md:col-2 md:mb-0">Action</label>
-                        <div class="col-6 md:col-10">
-                            <lcms-contribution-revision-action-select
-                                id="revisionAction"
-                                formControlName="revisionAction">
-                            </lcms-contribution-revision-action-select>
-                        </div>
-                    </div>
-                    <div class="field grid col-12">
-                        <label for="contributionAmount" class="col-6 mb-2 md:col-2 md:mb-0">Contribution Amount</label>
-                        <div class="col-6 md:col-10">
-                            <p-inputNumber autofocus
-                                           formControlName="contributionAmount"
-                                           id="contributionAmount"
-                                           [minFractionDigits]="2"
-                                           [maxFractionDigits]="2">
-                            </p-inputNumber>
-                        </div>
-                    </div>
-                </form>
+            <div class="field grid col-12 p-0 mb-6">
+                <div class="align-content-center col-4 mb-2">
+                    <label for="revisionType">Type</label>
+                </div>
+                <div class="col-8">
+                    <lcms-contribution-revision-type-select
+                        id="revisionType"
+                        formControlName="revisionType">
+                    </lcms-contribution-revision-type-select>
+                </div>
             </div>
+            <div class="field grid col-12 p-0 mb-6">
+                <div class="align-content-center col-4 mb-2">
+                    <label for="revisionAction">Action</label>
+                </div>
+                <div class="col-8">
+                    <lcms-contribution-revision-action-select
+                        id="revisionAction"
+                        formControlName="revisionAction">
+                    </lcms-contribution-revision-action-select>
+                </div>
+            </div>
+            <div class="field grid col-12 p-0 mb-6">
+                <div class="align-content-center col-4 mb-2">
+                    <label for="contributionAmount">Contribution Amount</label>
+                </div>
+                <div class="col-8">
+                    <p-inputNumber autofocus
+                                   [styleClass]="'app-dropdown w-full'"
+                                   formControlName="contributionAmount"
+                                   id="contributionAmount"
+                                   [minFractionDigits]="2"
+                                   [maxFractionDigits]="2">
+                    </p-inputNumber>
+                </div>
+            </div>
+        </form>
 
-            <div class="p-0 m-0 col-12 flex justify-content-center">
-                <button (click)="doDraft()"
-                        class="l-button-draft"
-                        label="Draft"
-                        pButton
-                        pRipple></button>
-            </div>
+        <div class="p-0 m-0 col-12 flex justify-content-center">
+            <button (click)="doDraft()"
+                    [disabled]="editorForm.invalid"
+                    class="l-button-draft"
+                    label="Draft"
+                    pButton
+                    pRipple></button>
         </div>
     </div>
 </div>

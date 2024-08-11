@@ -1,11 +1,9 @@
-<span class="md-inputfield">
-    <p-dropdown (ngModelChange)="writeValue($event)"
-            [styleClass]="'app-dropdown'"
-                [ngModel]="option"
-                [options]="options"
-                [placeholder]="'Select type'"
-                [showClear]="false"
-                id="revisionType">
-    </p-dropdown>
-    <label [hidden]="hideFloatLabel" for="revisionType">Revision Type</label>
-</span>
+<p-dropdown (ngModelChange)="writeValue($event)"
+            [styleClass]="'app-dropdown w-full'"
+            [ngModel]="option"
+            [options]="options"
+            [placeholder]="'Select type'"
+            [showClear]="false"
+            id="revisionType">
+</p-dropdown>
+<label [hidden]="hideFloatLabel" for="revisionType">Revision Type</label>

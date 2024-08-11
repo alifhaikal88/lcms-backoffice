@@ -12,7 +12,7 @@
                     <form [formGroup]="singleStartForm">
                         <div class="field grid col-12 p-0 mb-6">
                             <div class="align-content-center col-4 mb-2">
-                                <label for="militaryNo">MilitaryNo</label>
+                                <label for="militaryNo">Military No</label>
                             </div>
                             <div class="col-8">
                                 <input autofocus
@@ -83,6 +83,7 @@
                 </div>
                 <div class="p-card-footer flex justify-content-end flex-wrap">
                     <button (click)="doSingleDraft()"
+                            [disabled]="singleStartForm.invalid"
                             class="l-button-draft"
                             label="Draft"
                             pButton
@@ -119,6 +120,7 @@
                         </div>
                     </form>
                     <button (click)="doBundleDraft()"
+                            [disabled]="bundleStartForm.invalid"
                             class="l-button-draft"
                             label="Draft"
                             pButton
