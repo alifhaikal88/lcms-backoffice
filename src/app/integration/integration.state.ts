@@ -7,6 +7,12 @@ import {
 import {
     journalTransactionQueueReducer
 } from "@app/integration/journal-transaction-queues/store/journal-transaction-queue.reducer";
+import {
+    receiptTransactionQueueReducer
+} from "@app/integration/receipt-transaction-queues/store/receipt-transaction-queue.reducer";
+import {
+    ReceiptTransactionQueueState
+} from "@app/integration/receipt-transaction-queues/store/receipt-transaction-queue.state";
 
 export const FEATURE_NAME = 'integration';
 export const selectIntegrationModuleState = createFeatureSelector<IntegrationModuleState>(
@@ -15,10 +21,12 @@ export const selectIntegrationModuleState = createFeatureSelector<IntegrationMod
 
 export interface IntegrationModuleState {
     journalTransactionQueueState: JournalTransactionQueueState;
+    receiptTransactionQueueState: ReceiptTransactionQueueState;
 }
 
 export const reducers: ActionReducerMap<IntegrationModuleState> = {
     journalTransactionQueueState: journalTransactionQueueReducer,
+    receiptTransactionQueueState: receiptTransactionQueueReducer,
 };
 
 export interface State extends AppState {

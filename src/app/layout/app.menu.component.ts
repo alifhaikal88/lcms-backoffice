@@ -449,6 +449,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         routerLink: ['/integration/journal-transaction-queues']
                     },
                     {
+                        label: 'Receipt Transaction Queue',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/integration/receipt-transaction-queues']
+                    },
+                    {
                         label: 'SMS Queue',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/maintenance/events']
