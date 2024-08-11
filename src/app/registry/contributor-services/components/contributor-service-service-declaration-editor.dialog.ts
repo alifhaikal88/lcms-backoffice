@@ -21,7 +21,6 @@ export class ContributorServiceServiceDeclarationEditorDialog implements OnInit,
         this.editorForm = this.fb.group({
             affinLoan: [false, Validators.required],
             governmentDebt: [false, Validators.required],
-            affinLoanAmount: [0.00, Validators.required],
             governmentDebtAmount: [0.00, Validators.required],
             verifiedDays: [0, Validators.required],
             unverifiedDays: [0, Validators.required],

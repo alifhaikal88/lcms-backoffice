@@ -23,7 +23,6 @@ export interface ContributorService extends MetaObject {
     eosCode: EosCode | null;
     affinLoan: boolean;
     governmentDebt: boolean;
-    affinLoanAmount: number;
     governmentDebtAmount: number;
     verifiedDays: number;
     unverifiedDays: number;
@@ -40,8 +39,9 @@ export interface ContributorServiceResult {
 export const initContributorServices: ContributorService[] = [];
 
 export const initContributorService: ContributorService = {
+    eosCode: undefined,
     unfit: false,
-    affinLoanAmount: 0, eosCode: undefined, governmentDebtAmount: 0,
+    governmentDebtAmount: 0,
     commissionedDate: undefined,
     rankCode: undefined,
     serviceStatus: undefined,

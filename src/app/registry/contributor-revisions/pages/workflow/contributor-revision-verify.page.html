@@ -74,11 +74,6 @@
         </div>
 
         <div class="field col-3">
-            <label class="text-gray-900 uppercase text-sm font-bold">Affin Loan Amount</label>
-            <p>{{ contributorRevision.contributor?.currentService?.affinLoanAmount ? (contributorRevision.contributor?.currentService?.affinLoanAmount | currency:'MYR':'symbol-narrow':'1.2-2') : 'N/A' }}</p>
-        </div>
-
-        <div class="field col-3">
             <label class="text-gray-900 uppercase text-sm font-bold">Government Debt Amount</label>
             <p>{{ contributorRevision.contributor?.currentService?.governmentDebtAmount ? (contributorRevision.contributor?.currentService?.governmentDebtAmount | currency:'MYR':'symbol-narrow':'1.2-2') : 'N/A' }}</p>
         </div>
