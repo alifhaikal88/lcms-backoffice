@@ -5,6 +5,9 @@ import {select, Store} from '@ngrx/store';
 import {of} from 'rxjs';
 import {RegistryService} from '@app/services/registry.service';
 import {
+    findContributionInstructionsAction,
+    findContributionInstructionsErrorAction,
+    findContributionInstructionsSuccessAction,
     findContributorAccountByUuidAction,
     findContributorAccountByUuidErrorAction,
     findContributorAccountByUuidSuccessAction,
@@ -121,6 +124,18 @@ export class ContributorAccountEffects {
                 .pipe(
                     map((withdrawals) => findWithdrawalsSuccessAction({withdrawals: withdrawals})),
                     catchError(error => of(findWithdrawalsErrorAction(error)))
+                )
+            )
+        ));
+
+    // instructions
+    findContributionInstructions$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(findContributionInstructionsAction),
+            switchMap(account => this.registryService.findContributionInstructions(account)
+                .pipe(
+                    map((contributionInstructions) => findContributionInstructionsSuccessAction({instructions: contributionInstructions})),
+                    catchError(error => of(findContributionInstructionsErrorAction(error)))
                 )
             )
         ));

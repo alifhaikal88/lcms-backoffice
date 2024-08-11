@@ -63,6 +63,7 @@ import {ContributorRevisionBundleTaskStarter} from "@app/shared/models/contribut
 import {Payment} from "@app/shared/models/payment.model";
 import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
 import {ContributorRevisionTransaction} from "@app/shared/models/contributor-revision-transaction.model";
+import {ContributionInstruction} from "@app/shared/models/contribution-instruction.model";
 
 @Injectable()
 export class RegistryService {
@@ -518,6 +519,11 @@ export class RegistryService {
     findContributorAccountByUuid(uuid: string): Observable<ContributorAccount> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${uuid}`);
         return this.http.get<ContributorAccount>(url);
+    }
+
+    findContributionInstructions(account: ContributorAccount): Observable<ContributionInstruction[]> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contributor-accounts/${account.uuid}/contribution-instructions`);
+        return this.http.get<ContributionInstruction[]>(url);
     }
 
     findWithdrawals(account: ContributorAccount): Observable<Withdrawal[]> {

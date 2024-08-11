@@ -10,6 +10,7 @@ export const selectContributorAccountChoices = createSelector(selectContributorA
 export const selectContributorAccount = createSelector(selectContributorAccountState, state => state.contributorAccount);
 export const selectContributorAccountAuditResult = createSelector(selectContributorAccountState, state => state.contributorAccountAuditResult);
 export const selectWithdrawals = createSelector(selectContributorAccountState, state => state.withdrawals);
+export const selectContributionInstructions = createSelector(selectContributorAccountState, state => state.contributionInstructions);
 export const selectCurrentContributorAccountEntries = createSelector(selectContributorAccountState, state => state.currentContributorAccountEntries);
 export const selectYearlyContributorAccountEntries = createSelector(selectContributorAccountState, state => state.yearlyContributorAccountEntries);
 export const selectContributionAccountMonthlyClosingBalances = createSelector(selectContributorAccountState, state => state.contributorAccountMonthlyClosingBalances);

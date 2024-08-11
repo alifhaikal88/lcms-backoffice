@@ -1,7 +1,9 @@
 <div class="app-card">
     <div class="flex justify-content-between align-items-center">
         <div class="flex-column">
-            <div class="m-0 mb-2 inter-bold uppercase text-gray-800 text-3xl">{{ contributorAccount?.contributor?.name }}</div>
+            <div
+                class="m-0 mb-2 inter-bold uppercase text-gray-800 text-3xl">{{ contributorAccount?.contributor?.name }}
+            </div>
             <lcms-clipboard-copy [textToCopy]="contributorAccount?.accountNo"></lcms-clipboard-copy>
         </div>
         <div class="flex align-items-center">
@@ -43,7 +45,8 @@
         <div class="field col-3 mb-6">
             <label class="text-gray-900 uppercase text-sm font-bold">NRIC</label>
             <p class="text-base">
-                <lcms-infoslide-tooltip [label]="contributorAccount?.contributor?.nricNo" [data]="contributorAccount?.contributor"></lcms-infoslide-tooltip>
+                <lcms-infoslide-tooltip [label]="contributorAccount?.contributor?.nricNo"
+                                        [data]="contributorAccount?.contributor"></lcms-infoslide-tooltip>
             </p>
         </div>
         <div class="field col-3 mb-6">
@@ -75,8 +78,10 @@
         </div>
         <div class="field col-3 m-0">
             <label class="text-gray-900 uppercase text-sm font-bold">Dormant Date</label>
-            <p class="text-base">{{ contributorAccount?.dormantDate ? contributorAccount.dormantDate :
-                'N/A' }}</p>
+            <p class="text-base">{{
+                    contributorAccount?.dormantDate ? contributorAccount.dormantDate :
+                        'N/A'
+                }}</p>
         </div>
     </div>
 </div>
@@ -139,12 +144,37 @@
                         </td>
                         <td>{{ preEligibility.type }}</td>
                         <td class="text-left">
-                            {{ preEligibility?.eligibility?.allowed ? 'Contributor is eligible for withdrawal.' :
-                            preEligibility?.eligibility?.reasons | errorCodePipe }}
+                            {{
+                                preEligibility?.eligibility?.allowed ? 'Contributor is eligible for withdrawal.' :
+                                    preEligibility?.eligibility?.reasons | errorCodePipe
+                            }}
                         </td>
                     </tr>
                 </ng-template>
             </p-table>
+        </p-tabPanel>
+        <p-tabPanel header="Instructions">
+            <p-table [value]="(contributionInstructions$|async)">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="text-left text-black-alpha-90">Source No</th>
+                        <th class="col-2 text-center text-black-alpha-90">Action</th>
+                        <th class="col-2 text-center text-black-alpha-90">Date Requested</th>
+                        <th class="col-2 text-center text-black-alpha-90">Date Effective</th>
+                        <th class="col-2 text-right text-black-alpha-90">Amount</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data>
+                    <tr>
+                        <td class="text-left">{{ data.sourceNo }}</td>
+                        <td class="text-center">{{ data.revisionAction | contributionRevisionActionPipe }}</td>
+                        <td class="text-center">{{ data.instructedDate | date:'yyyy-mm-dd' }}</td>
+                        <td class="text-center">{{ data.effectiveDate | date:'yyyy-mm-dd' }}</td>
+                        <td class="text-right">{{ data.instructedAmount | number:'1.1-2' }}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+
         </p-tabPanel>
         <p-tabPanel header="Withdrawals">
             <p-table [value]="(withdrawals$|async)">
@@ -159,7 +189,7 @@
                 </ng-template>
                 <ng-template pTemplate="body" let-data>
                     <tr>
-                        <td class="text-left" >{{ data.referenceNo }}</td>
+                        <td class="text-left">{{ data.referenceNo }}</td>
                         <td class="text-center">{{ data.withdrawalType }}</td>
                         <td class="text-center">{{ data.requestedDate | date:'yyyy-mm-dd' }}</td>
                         <td class="text-center">{{ data.withdrawalStatus }}</td>

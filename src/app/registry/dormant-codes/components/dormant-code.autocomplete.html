@@ -11,10 +11,10 @@
                 appendTo="body"
                 class="ui-autocomplete-dd"
                 id="dormantCode">
-    <ng-template let-value pTemplate="item">
-        <span>{{value?.code}} - {{value?.description}}</span>
+    <ng-template let-option pTemplate="item">
+        <span>{{option?.code}} - {{option?.description}}</span>
     </ng-template>
-    <ng-template let-value pTemplate="selectedItem">
-        <span>{{value?.code}} - {{value?.description}}</span>
+    <ng-template let-option pTemplate="selectedItem">
+        <span>{{option?.code}} - {{option?.description}}</span>
     </ng-template>
 </p-autoComplete>

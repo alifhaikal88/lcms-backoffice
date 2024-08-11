@@ -9,13 +9,14 @@ import {ConfirmationService, MenuItem} from 'primeng/api';
 import {ContributorAccount, Preeligibity} from "@app/shared/models/contributor-account.model";
 import {ContributorAccountEntry} from "@app/shared/models/contributor-account-entry.model";
 import {
+    findContributionInstructionsAction,
     findContributorAccountByUuidAction,
     findCurrentContributorAccountEntriesAction,
     findWithdrawalsAction, reviseContributorAccountAction
 } from "@app/registry/contributor-accounts/store/contributor-account.action";
 import {
     selectContributionAccountMonthlyClosingBalances,
-    selectContributionAccountYearlyClosingBalances,
+    selectContributionAccountYearlyClosingBalances, selectContributionInstructions,
     selectContributorAccount,
     selectCurrentContributorAccountEntries,
     selectWithdrawals,
@@ -29,6 +30,7 @@ import {
 } from "@app/shared/models/contributor-account-yearly-closing-balance.model";
 import {ContextMenu} from 'primeng/contextmenu';
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
+import {ContributionInstruction} from "@app/shared/models/contribution-instruction.model";
 
 @UntilDestroy()
 @Component({
@@ -38,6 +40,7 @@ import {Withdrawal} from "@app/shared/models/withdrawal.model";
 export class ContributorAccountDetailPage implements OnInit, OnDestroy {
     contributorAccount$: Observable<ContributorAccount>;
     contributorAccount!: ContributorAccount;
+    contributionInstructions$: Observable<ContributionInstruction[]>;
     withdrawals$: Observable<Withdrawal[]>;
     currentContributorEntries$: Observable<ContributorAccountEntry[]>;
     yearlyContributorEntries$: Observable<ContributorAccountEntry[]>;
@@ -57,6 +60,7 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
         private fb: FormBuilder,
         private confirmationService: ConfirmationService) {
         this.contributorAccount$ = this.store.pipe(select(selectContributorAccount));
+        this.contributionInstructions$ = this.store.pipe(select(selectContributionInstructions));
         this.withdrawals$ = this.store.pipe(select(selectWithdrawals));
         this.currentContributorEntries$ = this.store.pipe(select(selectCurrentContributorAccountEntries));
         this.yearlyContributorEntries$ = this.store.pipe(select(selectYearlyContributorAccountEntries));
@@ -81,6 +85,7 @@ export class ContributorAccountDetailPage implements OnInit, OnDestroy {
             .subscribe(account => {
                 this.contributorAccount = account;
                 this.store.dispatch(findWithdrawalsAction(account));
+                this.store.dispatch(findContributionInstructionsAction(account));
                 this.store.dispatch(findCurrentContributorAccountEntriesAction(account));
                 // this.store.dispatch(findYearlyContributorAccountEntriesAction({
                 //     year: this.selectedYear,

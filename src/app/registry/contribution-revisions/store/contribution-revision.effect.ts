@@ -35,8 +35,6 @@ import {
     releaseContributionRevisionTaskSuccessAction,
     removeContributionRevisionTaskAction,
     removeContributionRevisionTaskSuccessAction,
-    startBundleContributionRevisionTaskAction,
-    startBundleContributionRevisionTaskSuccessAction,
     startSingleContributionRevisionTaskAction,
     startSingleContributionRevisionTaskSuccessAction,
     updateContributionRevisionAction,
@@ -188,7 +186,8 @@ export class ContributionRevisionEffects {
             switchMap(action => this.registryService.startSingleContributionRevisionTask(action)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['registry/contribution-revisions/workflow/task', success.result]);
+                        // source: mywira
+                        this.router.navigate(['/registry/contribution-revisions/inbox/assigned']);
                         return startSingleContributionRevisionTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -202,34 +201,13 @@ export class ContributionRevisionEffects {
                 ))
         ));
 
-    startBundleContributionRevisionTask$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(startBundleContributionRevisionTaskAction),
-            switchMap((action) => this.registryService.startBundleContributionRevisionTask(action.file)
-                .pipe(
-                    map((success) => {
-                        this.router.navigate(['registry/contribution-revisions/workflow/task', success.result]);
-                        return startBundleContributionRevisionTaskSuccessAction(success);
-                    }),
-                    catchError(err => of(
-                        toastErrorAction({
-                            payload: {
-                                life: 5000,
-                                severity: 'error',
-                                summary: 'Fail',
-                                detail: err.error.message
-                            }
-                        })))
-                )))
-    )
-
     completeContributionRevisionTask$ = createEffect(() =>
         this.action$.pipe(
             ofType(completeContributionRevisionTaskAction),
             switchMap(action => this.registryService.completeContributionRevisionTask(action.taskId)
                 .pipe(
                     map((success: ApplicationSuccess) => {
-                        this.router.navigate(['registry/contribution-revisions/inbox/assigned']);
+                        this.router.navigate(['/registry/contribution-revisions/inbox/assigned']);
                         return completeContributionRevisionTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({
@@ -252,7 +230,7 @@ export class ContributionRevisionEffects {
                 this.registryService.claimContributionRevisionTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['registry/contribution-revision-tasks/inbox/assigned']);
+                            this.router.navigate(['/registry/contribution-revision-tasks/inbox/assigned']);
                             return claimContributionRevisionTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -274,7 +252,7 @@ export class ContributionRevisionEffects {
                 this.registryService.releaseContributionRevisionTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['registry/contribution-revision-tasks/assigned']);
+                            this.router.navigate(['/registry/contribution-revision-tasks/assigned']);
                             return releaseContributionRevisionTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
@@ -296,7 +274,7 @@ export class ContributionRevisionEffects {
             switchMap(action => this.registryService.removeContributionRevisionTask(action.taskId, action.body)
                 .pipe(
                     map(success => {
-                        this.router.navigate(['registry/contribution-revision-tasks/assigned']);
+                        this.router.navigate(['/registry/contribution-revision-tasks/assigned']);
                         return removeContributionRevisionTaskSuccessAction(success);
                     }),
                     catchError(err => of(toastErrorAction({

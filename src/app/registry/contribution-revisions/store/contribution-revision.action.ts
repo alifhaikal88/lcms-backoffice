@@ -38,9 +38,6 @@ export const FIND_CONTRIBUTION_REVISION_RECORD_BY_RECORD_ID_ERROR = '[Contributi
 export const START_SINGLE_CONTRIBUTION_REVISION_TASK = '[ContributionRevision] Start Single ContributionRevision Task';
 export const START_SINGLE_CONTRIBUTION_REVISION_TASK_SUCCESS = '[ContributionRevision] Start Single ContributionRevision Task Success';
 export const START_SINGLE_CONTRIBUTION_REVISION_TASK_ERROR = '[ContributionRevision] Start Single ContributionRevision Task Error';
-export const START_BUNDLE_CONTRIBUTION_REVISION_TASK = '[ContributionRevision] Start Bundle ContributionRevision Task';
-export const START_BUNDLE_CONTRIBUTION_REVISION_TASK_SUCCESS = '[ContributionRevision] Start Bundle ContributionRevision Task Success';
-export const START_BUNDLE_CONTRIBUTION_REVISION_TASK_ERROR = '[ContributionRevision] Start Bundle ContributionRevision Task Error';
 export const CLAIM_CONTRIBUTION_REVISION_TASK = '[ContributionRevision] Claim Bundle ContributionRevision Task';
 export const CLAIM_CONTRIBUTION_REVISION_TASK_SUCCESS = '[ContributionRevision] Claim ContributionRevision Task Success';
 export const RELEASE_CONTRIBUTION_REVISION_TASK = '[ContributionRevision] Release ContributionRevision Task';
@@ -219,18 +216,6 @@ export const startSingleContributionRevisionTaskSuccessAction = createAction(
 
 export const startSingleContributionRevisionTaskErrorAction = createAction(
     START_SINGLE_CONTRIBUTION_REVISION_TASK_ERROR,
-    props<ApplicationError>());
-
-export const startBundleContributionRevisionTaskAction = createAction(
-    START_BUNDLE_CONTRIBUTION_REVISION_TASK,
-    props<ContributionRevisionBundleTaskStarter>());
-
-export const startBundleContributionRevisionTaskSuccessAction = createAction(
-    START_BUNDLE_CONTRIBUTION_REVISION_TASK_SUCCESS,
-    props<ApplicationSuccess>());
-
-export const startBundleContributionRevisionTaskErrorAction = createAction(
-    START_BUNDLE_CONTRIBUTION_REVISION_TASK_ERROR,
     props<ApplicationError>());
 
 export const updateContributionRevisionAction = createAction(

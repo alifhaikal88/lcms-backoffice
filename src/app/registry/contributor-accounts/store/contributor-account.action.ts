@@ -12,6 +12,7 @@ import {ContributorAccountStatus} from "@app/shared/models/contributor-account-s
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 import {ContributorAccountAuditResult} from "@app/shared/models/contributor-account-audit.model";
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
+import {ContributionInstruction} from "@app/shared/models/contribution-instruction.model";
 
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS = '[ContributorAccount] Find Paged Contributor Accounts';
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNTS_SUCCESS = '[ContributorAccount] Find Paged Contributor Accounts Success';
@@ -37,6 +38,11 @@ export const FIND_WITHDRAWALS = '[ContributorAccount] Find withdrawals';
 export const FIND_WITHDRAWALS_SUCCESS = '[ContributorAccount] Find withdrawals success';
 export const FIND_WITHDRAWALS_ERROR = '[ContributorAccount] Find withdrawals error';
 
+// contribution instructions
+export const FIND_CONTRIBUTION_INSTRUCTIONS = '[ContributorAccount] Find contribution_instructions';
+export const FIND_CONTRIBUTION_INSTRUCTIONS_SUCCESS = '[ContributorAccount] Find contribution_instructions success';
+export const FIND_CONTRIBUTION_INSTRUCTIONS_ERROR = '[ContributorAccount] Find contribution_instructions error';
+
 // current entries
 export const FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES = '[ContributorAccount] Find Current Contributor Account Entries';
 export const FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES_SUCCESS = '[ContributorAccount] Find Current Contributor Account Entries Success';
@@ -46,7 +52,6 @@ export const FIND_CURRENT_CONTRIBUTOR_ACCOUNT_ENTRIES_ERROR = '[ContributorAccou
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNT_AUDITS = '[ContributorAccount] Find Contributor Account Audit';
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNT_AUDITS_SUCCESS = '[ContributorAccount] Find Contributor Account Audit  Success';
 export const FIND_PAGED_CONTRIBUTOR_ACCOUNT_AUDITS_ERROR = '[ContributorAccount] Find Contributor Account Audit  Error';
-
 
 // yearly entries
 export const FIND_YEARLY_CONTRIBUTOR_ACCOUNT_ENTRIES = '[ContributorAccount] Find Yearly Contributor Account Entries';
@@ -62,7 +67,6 @@ export const FIND_CONTRIBUTOR_ACCOUNT_MONTHLY_CLOSING_BALANCE_ERROR = '[Contribu
 export const FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE = '[ContributorAccount] Find Yearly Contributor Account Entries';
 export const FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE_SUCCESS = '[ContributorAccount] Find Yearly Contributor Account Entries Success';
 export const FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE_ERROR = '[ContributorAccount] Find Yearly Contributor Account Entries Error';
-
 
 // revise
 export const REVISE_CONTRIBUTOR_ACCOUNT = '[ContributorAccount] Revise Contributor Account ';
@@ -146,6 +150,19 @@ export const findWithdrawalsErrorAction = createAction(
     FIND_WITHDRAWALS_ERROR,
     props<ApplicationError>());
 
+// contribution_instruction
+export const findContributionInstructionsAction = createAction(
+    FIND_CONTRIBUTION_INSTRUCTIONS,
+    props<ContributorAccount>());
+
+export const findContributionInstructionsSuccessAction = createAction(
+    FIND_CONTRIBUTION_INSTRUCTIONS_SUCCESS,
+    props<{ instructions: ContributionInstruction[] }>());
+
+export const findContributionInstructionsErrorAction = createAction(
+    FIND_CONTRIBUTION_INSTRUCTIONS_ERROR,
+    props<ApplicationError>());
+
 
 // current entries
 export const findCurrentContributorAccountEntriesAction = createAction(
@@ -212,7 +229,6 @@ export const findContributorAccountYearlyClosingBalancesSuccessAction = createAc
 export const findContributorAccountYearlyClosingBalancesErrorAction = createAction(
     FIND_CONTRIBUTOR_ACCOUNT_YEARLY_CLOSING_BALANCE_ERROR,
     props<ApplicationError>());
-
 
 
 // dummy revise

@@ -1,5 +1,6 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {
+    findContributionInstructionsSuccessAction,
     findContributorAccountByUuidAction,
     findContributorAccountByUuidSuccessAction,
     findContributorAccountMonthlyClosingBalancesSuccessAction,
@@ -41,6 +42,9 @@ const reducer = createReducer(
     }),
     on(findWithdrawalsSuccessAction, (state, {withdrawals}) => {
         return {...state, withdrawals: withdrawals};
+    }),
+    on(findContributionInstructionsSuccessAction, (state, {instructions}) => {
+        return {...state, contributionInstructions: instructions};
     }),
     on(findCurrentContributorAccountEntriesSuccessAction, (state, {entries}) => {
         return {...state, currentContributorAccountEntries: entries};
