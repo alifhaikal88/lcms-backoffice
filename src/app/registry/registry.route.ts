@@ -68,6 +68,7 @@ import {
 import {
     ContributorRevisionReportPage
 } from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-report.page";
+import {InstructionCodeListPage} from "@app/registry/instruction-codes/pages/instruction-code-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -100,6 +101,11 @@ import {
                 path: 'dormant-codes',
                 data: {breadcrumb: 'Dormant Code List'},
                 component: DormantCodeListPage
+            },
+            {
+                path: 'instruction-codes',
+                data: {breadcrumb: 'Instruction Code List'},
+                component: InstructionCodeListPage
             },
             {
                 path: 'contribution-codes',

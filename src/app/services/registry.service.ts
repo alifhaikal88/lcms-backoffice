@@ -64,6 +64,7 @@ import {Payment} from "@app/shared/models/payment.model";
 import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
 import {ContributorRevisionTransaction} from "@app/shared/models/contributor-revision-transaction.model";
 import {ContributionInstruction} from "@app/shared/models/contribution-instruction.model";
+import {InstructionCode, InstructionCodeResult} from "@app/shared/models/instruction-code.model";
 
 @Injectable()
 export class RegistryService {
@@ -306,6 +307,45 @@ export class RegistryService {
 
     removeDormantCode(dormantCode: DormantCode): Observable<ApplicationSuccess> {
         const url = `${this.ENDPOINT_API}/dormant-codes/${dormantCode.id}`;
+        return this.http.delete<ApplicationSuccess>(url);
+    }
+
+    // ============================================================================================
+    // INSTRUCTION CODE
+    // ============================================================================================
+
+    findPagedInstructionCodes(filter: string, limit: number, page: number): Observable<InstructionCodeResult> {
+        const url = `${this.ENDPOINT_API}/instruction-codes?filter=${filter}&limit=${limit}&page=${page}`;
+        return this.http.get<InstructionCodeResult>(url);
+    }
+
+    lookupInstructionCodes(filter: string): Observable<InstructionCode[]> {
+        const url = `${this.ENDPOINT_API}/instruction-codes/lookup?filter=${filter}`;
+        return this.http.get<InstructionCode[]>(url);
+    }
+
+    findInstructionCodeById(id: number): Observable<InstructionCode> {
+        const url = `${this.ENDPOINT_API}/instruction-codes/${id}`;
+        return this.http.get<InstructionCode>(url);
+    }
+
+    findInstructionCodeByCode(code: string): Observable<InstructionCode> {
+        const url = `${this.ENDPOINT_API}/instruction-codes/${code}`;
+        return this.http.get<InstructionCode>(url);
+    }
+
+    saveInstructionCode(instructionCode: InstructionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/instruction-codes`;
+        return this.http.post<ApplicationSuccess>(url, instructionCode);
+    }
+
+    updateInstructionCode(instructionCode: InstructionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/instruction-codes/${instructionCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, instructionCode);
+    }
+
+    removeInstructionCode(instructionCode: InstructionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/instruction-codes/${instructionCode.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 

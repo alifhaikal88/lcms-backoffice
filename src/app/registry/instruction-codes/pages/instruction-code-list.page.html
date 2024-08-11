@@ -1,0 +1,99 @@
+<div class="grid">
+    <div class="col-12">
+        <p-toolbar styleClass="app-toolbar">
+            <ng-template pTemplate="left">
+                <div class="inter-bold uppercase text-white">Instruction Codes</div>
+            </ng-template>
+            <ng-template pTemplate="right">
+                <form [formGroup]="searchForm">
+                    <div class="my-0">
+                        <input pInputText type="text"
+                               formControlName="filter"
+                               placeholder="Search..."
+                              class="app-search-bar"/>
+                    </div>
+                </form>
+                <button pRipple pButton
+                        label="New"
+                        type="button"
+                        class="app-button"
+                        (click)="add()">
+                </button>
+            </ng-template>
+        </p-toolbar>
+        <div class="app-list-card">
+            <p-table
+                dataKey="id"
+                [value]="(instructionCodes$|async)?.data || []"
+                [totalRecords]="(instructionCodes$|async)?.totalSize || 0"
+                [paginator]="true"
+                [rows]="10"
+                [lazy]="true"
+                (onLazyLoad)="loadInstructionCodes($event)"
+                [globalFilterFields]="['code', 'description']"
+                [rowHover]="true"
+                [showCurrentPageReport]="true"
+                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-2 text-left text-black-alpha-90">Code</th>
+                        <th class="col-8 text-left text-black-alpha-90">Name</th>
+                        <th class="col-1 text-center text-black-alpha-90">Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template let-rowData pTemplate="body">
+                    <tr>
+                        <td class="text-left">
+                            <span class="p-column-title">Code</span>
+                            {{ rowData?.code }}
+                        </td>
+                        <td class="text-left">
+                            <span class="p-column-title">Description</span>
+                            {{ rowData?.description }}
+                        </td>
+                        <td class="text-center">
+                            <p-button (click)="edit(rowData)"
+                                      [icon]="'pi pi-pencil'"
+                                      [pTooltip]="'Edit'"
+                                      class="ml-1 lcms-list-menu-icon"
+                                      pRipple>
+                            </p-button>
+                            <p-button (click)="onDelete(rowData)"
+                                      [icon]="'pi pi-trash'"
+                                      [pTooltip]="'Delete'"
+                                      class="ml-1 lcms-list-menu-icon"
+                                      pRipple>
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td colspan="12" class="bg-white border-0">
+                            <div class="flex align-items-center justify-content-center">
+                                In total, there are {{ (instructionCodes$|async)?.totalSize }}
+                                instruction codes.
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<lcms-instruction-code-editor-dialog
+    (onClose)="hide()"
+    (onSave)="onSave($event)"
+    (onUpdate)="onUpdate($event)"
+    [instructionCode]="selected"
+    [showDialog]="display">
+</lcms-instruction-code-editor-dialog>
+
+<p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
+<p-toast></p-toast>

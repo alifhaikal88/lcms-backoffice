@@ -201,6 +201,10 @@ import {
 import {
     ContributorRevisionReportPage
 } from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-report.page";
+import {InstructionCodeEffects} from "@app/registry/instruction-codes/store/instruction-code.effect";
+import {InstructionCodeListPage} from "@app/registry/instruction-codes/pages/instruction-code-list.page";
+import {InstructionCodeAutocomplete} from "@app/registry/instruction-codes/components/instruction-code.autocomplete";
+import {InstructionCodeEditorDialog} from "@app/registry/instruction-codes/components/instruction-code-editor.dialog";
 
 @NgModule({
     imports: [
@@ -215,6 +219,7 @@ import {
             UnitCodeEffects,
             RankCodeEffects,
             DormantCodeEffects,
+            InstructionCodeEffects,
             DischargeCodeEffects,
             EosCodeEffects,
             ContributionCodeEffects,
@@ -250,6 +255,10 @@ import {
         DormantCodeAutocomplete,
         DormantCodeListPage,
         DormantCodeEditorDialog,
+        // instruction
+        InstructionCodeAutocomplete,
+        InstructionCodeListPage,
+        InstructionCodeEditorDialog,
         // contributor code
         ContributionTypeSelect,
         ContributionCodeAutocomplete,

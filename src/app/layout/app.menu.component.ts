@@ -359,6 +359,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/registry/dormant-codes']
                     },
+                    {
+                        label: 'Instruction Codes',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/registry/instruction-codes']
+                    },
                     // {
                     //     label: 'Withdrawal Escalation Configurations',
                     //     icon: 'pi pi-fw pi-list',

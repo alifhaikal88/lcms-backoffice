@@ -1,0 +1,56 @@
+<p-dialog #dlg
+          (onHide)="hide()"
+          (onShow)="show()"
+          [(visible)]="showDialog"
+          [blockScroll]="true"
+          [focusOnShow]="false"
+          [showHeader]="false"
+          [modal]="true"
+          [style]="{width: '720px',height: '650px'}"
+          styleClass="p-fluid">
+   <p-toolbar styleClass="app-editor-toolbar">
+        <ng-template pTemplate="left">
+            <div class="inter-bold uppercase text-white">{{ isEdit ? 'Edit Instruction Code' : 'New Instruction Code' }}</div>
+        </ng-template>
+    </p-toolbar>
+    <ng-template pTemplate="content">
+        <form [formGroup]="editorForm">
+            <div class="formgrid grid mt-6">
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="code">Code</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <input autofocus formControlName="code" id="code" pInputText required type="text"/>
+                    <small *ngIf="editorForm.controls['code'].touched && editorForm.controls['code'].invalid"
+                           class="p-error">Code is required.</small>
+                </div>
+                <div class="field col-4 mb-6 align-content-center">
+                    <label class="text-base" for="description">Description</label>
+                </div>
+                <div class="field col-8 mb-6">
+                    <input autofocus formControlName="description" id="description" pInputText required type="text"/>
+                    <small
+                        *ngIf="editorForm.controls['description'].touched && editorForm.controls['description'].invalid"
+                        class="p-error">Description is required.</small>
+                </div>
+            </div>
+        </form>
+    </ng-template>
+    <ng-template pTemplate="footer">
+        <button (click)="hide()"
+                class="app-button-secondary"
+                icon="pi pi-times"
+                label="Cancel"
+                pButton
+                pRipple>
+        </button>
+        <button (click)="isEdit? updateInstructionCode(): addInstructionCode()"
+                [label]="isEdit? 'Update':'Save'"
+                [disabled]="editorForm.invalid"
+                class="app-button"
+                icon="pi pi-check"
+                pButton
+                pRipple>
+        </button>
+    </ng-template>
+</p-dialog>

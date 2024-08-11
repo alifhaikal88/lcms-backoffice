@@ -1,0 +1,20 @@
+<p-autoComplete
+                (completeMethod)="search($event)"
+                (ngModelChange)="writeValue($event)"
+                [dropdown]="true"
+                [emptyMessage]="'No Record'"
+                [forceSelection]="true"
+                [multiple]="false"
+                [ngModel]="option"
+                [placeholder]="placeHolder"
+                [suggestions]="options"
+                appendTo="body"
+                class="ui-autocomplete-dd"
+                id="instructionCode">
+    <ng-template let-option pTemplate="item">
+        <span>{{option?.code}} - {{option?.description}}</span>
+    </ng-template>
+    <ng-template let-option pTemplate="selectedItem">
+        <span>{{option?.code}} - {{option?.description}}</span>
+    </ng-template>
+</p-autoComplete>
