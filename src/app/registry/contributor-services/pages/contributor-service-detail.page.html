@@ -63,7 +63,7 @@
         <div class="field col-4 m-0">
             <label class="text-gray-900 uppercase text-sm font-bold">Rank</label>
             <p>{{ contributorService?.rankCode?.code }} - {{ contributorService?.rankCode?.description }}
-                - {{ contributorService?.rankCode?.officer ? 'Officer' : 'LLP' }}</p>
+                - {{ contributorService?.rankCode?.rankType | rankTypePipe }}</p>
         </div>
     </div>
     <div class="p-card-footer flex justify-content-end flex-wrap">

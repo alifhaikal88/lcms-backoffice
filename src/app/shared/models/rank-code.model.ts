@@ -1,12 +1,13 @@
 import {MetaObject} from '@app/shared/models/meta-object.model';
 import {MilitaryService} from "@app/shared/models/military-service.enum";
+import {RankType} from "@app/shared/models/rank-type.enum";
 
 export interface RankCode extends MetaObject {
     code: string;
     grade: string;
     description: string;
     militaryService: MilitaryService;
-    officer: boolean;
+    rankType: RankType;
 }
 
 export interface RankCodeResult {
@@ -16,7 +17,8 @@ export interface RankCodeResult {
 }
 
 export const initRankCode: RankCode = {
-    militaryService: undefined, grade: "", officer: false,
+    rankType: undefined,
+    militaryService: undefined, grade: "",
     id: null,
     code: "",
     description: ""
