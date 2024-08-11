@@ -29,11 +29,12 @@ export class ContributorRevisionTaskStarterPage implements OnInit {
             militaryNo: [null, Validators.required],
             revisionType: [null, Validators.required],
             dormantCode: [null, Validators.required],
+            dormantVerificationDate: [null],
+            dormantDeclarationDate: [null],
         });
+
         this.bundleStartForm = this.fb.group({
-            militaryNo: [null, Validators.required],
-            revisionType: [null, Validators.required],
-            dormantCode: [null, Validators.required],
+            file: [null, Validators.required],
         });
 
     }

@@ -12,6 +12,8 @@ export interface ContributorRevision extends FlowObject {
     militaryNo: string;
     revisionType: ContributorRevisionType;
     dormantCode: DormantCode;
+    dormantVerificationDate: Date;
+    dormantDeclarationDate: Date;
     contributor: Contributor | null;
     account: ContributorAccount | null;
 }
@@ -67,6 +69,7 @@ export const initContributorRevisionRecordResult: ContributorRevisionRecordSumma
 };
 
 export const initContributorRevision: ContributorRevision = {
+    dormantDeclarationDate: undefined, dormantVerificationDate: undefined,
     account: undefined, dormantCode: undefined,
     militaryNo: "", contributor: undefined, revisionType: undefined,
     uuid: "",

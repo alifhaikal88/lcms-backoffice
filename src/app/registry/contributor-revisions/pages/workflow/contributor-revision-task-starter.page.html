@@ -45,6 +45,40 @@
                                 </lcms-dormant-code-autocomplete>
                             </div>
                         </div>
+                        <div class="field grid col-12 p-0 mb-6">
+                            <div class="align-content-center col-4 mb-2">
+                                <label for="dormantVerificationDate">Verification Date</label>
+                            </div>
+                            <div class="col-8">
+                                <p-calendar
+                                    [showIcon]="true"
+                                    [styleClass]="'app-dropdown'"
+                                    [iconDisplay]="'input'"
+                                    id="dormantVerificationDate"
+                                    inputId="icondisplay"
+                                    appendTo="body"
+                                    formControlName="dormantVerificationDate"
+                                    placeholder="Select From Date">
+                                </p-calendar>
+                            </div>
+                        </div>
+                        <div class="field grid col-12 p-0 mb-6">
+                            <div class="align-content-center col-4 mb-2">
+                                <label for="dormantDeclarationDate">Declaration Date</label>
+                            </div>
+                            <div class="col-8">
+                                <p-calendar
+                                    [showIcon]="true"
+                                    [styleClass]="'app-dropdown'"
+                                    [iconDisplay]="'input'"
+                                    id="dormantDeclarationDate"
+                                    inputId="icondisplay"
+                                    appendTo="body"
+                                    formControlName="dormantDeclarationDate"
+                                    placeholder="Select From Date">
+                                </p-calendar>
+                            </div>
+                        </div>
                     </form>
                 </div>
                 <div class="p-card-footer flex justify-content-end flex-wrap">
