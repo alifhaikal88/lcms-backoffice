@@ -22,9 +22,7 @@ export class TodayPaymentBudgetProgressBarCard implements OnInit, OnDestroy {
             untilDestroyed(this))
             .subscribe(metric => {
                     this.metric = metric;
-                    console.log(this.metric);
                     this.percentage = (metric.accumulatedAmount / metric.budgetedAmount) * 100;
-                    console.log(this.percentage);
                 }
             );
     }
