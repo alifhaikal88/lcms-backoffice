@@ -69,18 +69,24 @@
         <p-tabPanel header="Additional Information">
             <p-table
                 [value]="[
+                { key: 'Source No', value: contributionRevision?.account?.currentMonthlyInstruction?.sourceNo },
                 { key: 'Type', value: contributionRevision?.account?.currentMonthlyInstruction?.instructionType },
-                { key: 'Amount', value: contributionRevision?.account?.currentMonthlyInstruction?.instructedAmount }]">
+                { key: 'Amount', value: contributionRevision?.account?.currentMonthlyInstruction?.instructedAmount },
+                { key: 'Instructed Date', value:
+                contributionRevision?.account?.currentMonthlyInstruction?.instructedDate },
+                { key: 'Effective Date', value:
+                contributionRevision?.account?.currentMonthlyInstruction?.effectiveDate },
+                ]">
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="text-left text-black-alpha-90">Type</th>
-                        <th class="col-2 text-right text-black-alpha-90">Total Amount</th>
+                        <th class="col-2 text-right text-black-alpha-90">Value</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowData>
                     <tr>
-                        <td class="text-left">{{ rowData?.value | number:'1.2-2' }}</td>
-                        <td class="text-right">{{ rowData?.value | number:'1.2-2' }}</td>
+                        <td class="text-left">{{ rowData?.key }}</td>
+                        <td class="text-right">{{ rowData?.value }}</td>
                     </tr>
                 </ng-template>
             </p-table>
