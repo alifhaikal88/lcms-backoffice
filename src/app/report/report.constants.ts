@@ -4,6 +4,7 @@ export enum ReportConstants {
     RGT_0002 = 'rgt_0002', //- contributor account by account status
     RGT_0003 = 'rgt_0003', //- contribution channel list
     RGT_0004 = 'rgt_0004', //- contributor revision list
+    RGT_0005 = 'rgt_0005', //- current contribution rev by type
 
     FDK_0001 = 'fdk_0001', //- withdrawal tracker by approved date month/year
 

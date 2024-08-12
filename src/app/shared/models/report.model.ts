@@ -32,6 +32,7 @@ export enum ReportOutputTarget {
     P_LINK = "link"
 }
 export enum ReportParamType {
+    P_INSTRUCTION_TYPE = 'P_INSTRUCTION_TYPE',
     P_FROM_DATE = 'P_FROM_DATE',
     P_TO_DATE = 'P_TO_DATE',
     P_YEAR = 'P_YEAR',

@@ -1,0 +1,9 @@
+<p-dropdown (ngModelChange)="writeValue($event)"
+            [styleClass]="'app-dropdown w-full'"
+            [ngModel]="option"
+            [options]="options"
+            [placeholder]="'Select action'"
+            [showClear]="false"
+            id="instructionType">
+</p-dropdown>
+<label [hidden]="hideFloatLabel" for="instructionType">Type</label>

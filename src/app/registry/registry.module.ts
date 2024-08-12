@@ -205,6 +205,12 @@ import {InstructionCodeEffects} from "@app/registry/instruction-codes/store/inst
 import {InstructionCodeListPage} from "@app/registry/instruction-codes/pages/instruction-code-list.page";
 import {InstructionCodeAutocomplete} from "@app/registry/instruction-codes/components/instruction-code.autocomplete";
 import {InstructionCodeEditorDialog} from "@app/registry/instruction-codes/components/instruction-code-editor.dialog";
+import {
+    ContributionInstructionTypeSelect
+} from "@app/registry/contribution-instructions/components/contribution-instruction-type.select";
+import {
+    ContributionInstructionActionSelect
+} from "@app/registry/contribution-instructions/components/contribution-instruction-action.select";
 
 @NgModule({
     imports: [
@@ -275,6 +281,9 @@ import {InstructionCodeEditorDialog} from "@app/registry/instruction-codes/compo
         ContributorLookup,
         ContributorListPage,
         ContributorDetailPage,
+        // contribution instruction
+        ContributionInstructionTypeSelect,
+        ContributionInstructionActionSelect,
         // contributor service
         ContributorServiceAuditViewerDialog,
         ContributorServiceAutocomplete,

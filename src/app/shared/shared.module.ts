@@ -143,6 +143,8 @@ import {BankruptcyStatusPipe} from "@app/shared/pipes/bankruptcy-status.pipe";
 import {ErrorCodesPipe} from "@app/shared/pipes/error-codes.pipe";
 import {ContributionTypePipe} from "@app/shared/pipes/contribution-type.pipe";
 import {RankTypePipe} from "@app/shared/pipes/rank-type.pipe";
+import {ContributionInstructionTypePipe} from "@app/shared/pipes/contribution-instruction-type.pipe";
+import {ContributionInstructionActionPipe} from "@app/shared/pipes/contribution-instruction-action.pipe";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -273,6 +275,8 @@ const CUSTOM_PIPES: Pipe[] = [
     ContributionRevisionActionPipe,
     ContributorRevisionTypePipe,
     ContributorRevisionActionPipe,
+    ContributionInstructionTypePipe,
+    ContributionInstructionActionPipe,
     BusinessDayTypePipePipe,
     WithdrawalSourcePipe,
     WithdrawalReasonPipe,

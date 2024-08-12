@@ -17,44 +17,9 @@ export class ContributionRevisionReportPage {
     selectedReport: ReportModel;
     reports: ReportModel[] = [
         {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
-        },
-        {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
-        },
-        {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
-        },
-        {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
-        },
-        {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
-        },
-        {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
-        },
-        {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
-        },
-        {
-            name: ReportConstants.WDL_0001,
-            title: 'Some report',
-            params: [ReportParamType.P_FROM_DATE, ReportParamType.P_EXPORT_JXLS]
+            name: ReportConstants.RGT_0005,
+            title: 'Caruman Terkini',
+            params: [ReportParamType.P_INSTRUCTION_TYPE, ReportParamType.P_EXPORT_JXLS]
         },
     ];
     reportForm: FormGroup;
@@ -68,9 +33,7 @@ export class ContributionRevisionReportPage {
 
     ngOnInit() {
         this.createForm();
-        // this.isReportDownloading$ = this.store.pipe(select(selectIsReportDownloading));
         var authUser: Observable<AuthenticatedUser> = this.identityService.authenticatedUser();
-        // this.reportForm.patchValue({P_PREPARER_NAME: authUser.realName, P_PREPARER_POSITION: ''});
     }
 
     selectReport(name: any) {
@@ -79,6 +42,7 @@ export class ContributionRevisionReportPage {
 
     private createForm() {
         this.reportForm = this.fb.group({
+            P_INSTRUCTION_TYPE: [0],
             P_DATE: [new Date()],
             P_FROM_DATE: [new Date(new Date().getFullYear(), 0)],
             P_MONTH: [1],
@@ -90,6 +54,7 @@ export class ContributionRevisionReportPage {
 
     resetForm() {
         this.reportForm.reset({
+            P_INSTRUCTION_TYPE: [0],
             P_DATE: [new Date()],
             P_FROM_DATE: [new Date(new Date().getFullYear(), 0)],
             P_MONTH: [1],
@@ -108,9 +73,9 @@ export class ContributionRevisionReportPage {
             else if (reportParamType === ReportParamType.P_YEAR) params.P_YEAR = this.reportForm.get("P_YEAR").value;
             else if (reportParamType === ReportParamType.P_FROM_DATE) params.P_FROM_DATE = formatDate(this.reportForm.value.P_FROM_DATE);
             else if (reportParamType === ReportParamType.P_TO_DATE) params.P_TO_DATE = formatDate(this.reportForm.value.P_TO_DATE);
+            else if (reportParamType === ReportParamType.P_INSTRUCTION_TYPE) params.P_INSTRUCTION_TYPE = this.reportForm.get("P_MONTH").value;
         }
 
         this.reportHelper.openReport(selectedReport, params);
     }
-
 }
