@@ -5,14 +5,10 @@
         </ng-template>
         <ng-template pTemplate="right">
             <form [formGroup]="searchForm">
-                <div class="mr-3">
-                     <span class="block p-input-icon-left">
-                         <i class="pi pi-search mr-3"></i>
-                         <input pInputText type="text"
-                                placeholder="Search..."
-                                formControlName="filter"/>
-                     </span>
-                </div>
+                <input pInputText type="text"
+                       placeholder="Search..."
+                       formControlName="filter"
+                       class="app-search-bar"/>
             </form>
             <button
                     pButton

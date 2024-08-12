@@ -4,12 +4,10 @@
     </ng-template>
     <ng-template pTemplate="right">
         <form [formGroup]="searchForm" class="flex">
-            <div class="my-0">
-                <input pInputText type="text"
+            <input pInputText type="text"
                        placeholder="Search..."
                        formControlName="filter"
                        class="app-search-bar"/>
-            </div>
             <div class="mr-3">
                 <p-calendar
                     [showIcon]="true"
