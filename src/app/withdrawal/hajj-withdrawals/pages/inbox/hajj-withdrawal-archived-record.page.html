@@ -5,31 +5,32 @@
         </ng-template>
         <ng-template pTemplate="right">
             <form [formGroup]="searchForm" class="flex">
-                <div class="mr-3">
-                 <span class="block p-input-icon-left">
-                     <i class="pi pi-search mr-3"></i>
-                     <input pInputText type="text"
-                            placeholder="Search..."
-                            formControlName="filter"/>
-                 </span>
-                </div>
-                <div class="mr-3">
+                <input pInputText type="text"
+                       placeholder="Search..."
+                       formControlName="filter"
+                       class="app-search-bar"/>
+                <div class="mr-2">
                     <p-calendar
-                        [showIcon]="false"
+                        [iconDisplay]="'input'"
+                        inputId="icondisplay"
+                        [styleClass]="'app-dropdown'"
+                        [showIcon]="true"
                         appendTo="body"
                         formControlName="fromDate"
                         placeholder="Select From Date">
                     </p-calendar>
                 </div>
-                <div class="mr-3">
+                <div>
                     <p-calendar
-                        [showIcon]="false"
+                        [iconDisplay]="'input'"
+                        inputId="icondisplay"
+                        [styleClass]="'app-dropdown'"
+                        [showIcon]="true"
                         appendTo="body"
                         formControlName="toDate"
                         placeholder="Select To Date">
                     </p-calendar>
                 </div>
-                <p-button label="Search" icon="pi pi-search"></p-button>
             </form>
         </ng-template>
     </p-toolbar>
@@ -44,11 +45,11 @@
                  [value]="(hajjWithdrawalRecordResult$ | async)?.data || []">
             <ng-template let-columns pTemplate="header">
                 <tr>
-                    <th class="col-1-5  text-left text-black-alpha-90">Ref No</th>
+                    <th class="col-1-5 text-left text-black-alpha-90">Ref No</th>
                     <th class="col-2 text-left text-black-alpha-90">Military No</th>
                     <th class="text-left text-black-alpha-90">Name</th>
-                    <th class="col-1-5  text-center text-black-alpha-90">Date</th>
-                    <th class="col-1-5  text-center text-black-alpha-90">Status</th>
+                    <th class="col-2 text-center text-black-alpha-90">Date</th>
+                    <th class="col-1 text-center text-black-alpha-90">Status</th>
 
                 </tr>
             </ng-template>

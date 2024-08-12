@@ -392,14 +392,32 @@ p-password input {
 
 .lcms-list-menu-icon {
     .p-button-icon-only {
-        background: black !important;
+        background: none !important;
+        border: none !important;
     }
 
-    .pi-chevron-down,
-    .pi-chevron-right,
+    .pi-chevron-down {
+        color: darkblue !important;
+        font-size: 1.2rem !important;
+        font-weight: bold !important;
+    }
+
+    .pi-chevron-right {
+        color: darkblue !important;
+        font-size: 1.2rem !important;
+        font-weight: bold !important;
+    }
+
     .pi-eye {
-        color: white !important;
-        font-size: 1.1rem !important;
+        color: darkblue !important;
+        font-size: 1.5rem !important;
+        font-weight: bold !important;
+    }
+
+    .pi-thumbs-up {
+        color: darkblue !important;
+        font-size: 1.5rem !important;
+        font-weight: bold !important;
     }
 }
 
