@@ -5,14 +5,10 @@
         </ng-template>
         <ng-template pTemplate="right">
             <form [formGroup]="searchForm">
-                <div class="mr-3">
-                     <span class="block p-input-icon-left">
-                         <i class="pi pi-search mr-3"></i>
-                         <input pInputText type="text"
-                                placeholder="Search..."
-                                formControlName="filter"/>
-                     </span>
-                </div>
+                <input pInputText type="text"
+                       placeholder="Search..."
+                       formControlName="filter"
+                       class="app-search-bar"/>
             </form>
             <button
                     pButton
@@ -35,8 +31,8 @@
                 <th class="col-1-5  text-left text-black-alpha-90">Ref No</th>
                 <th class="text-left text-black-alpha-90">Name</th>
                 <th class="col-1-5  text-center text-black-alpha-90">Dates</th>
-                <th class="col-1-5  text-center text-black-alpha-90">Status</th>
-                <th class="col-1-5  text-center text-black-alpha-90">Action</th>
+                <th class="col-1 text-center text-black-alpha-90">Status</th>
+                <th class="col-1 text-center text-black-alpha-90">Action</th>
             </tr>
         </ng-template>
         <ng-template let-rowData pTemplate="body">

@@ -4,12 +4,10 @@
     </ng-template>
     <ng-template pTemplate="right">
         <form [formGroup]="searchForm">
-            <div class="my-0">
-                <input pInputText type="text"
+            <input pInputText type="text"
                        placeholder="Search..."
                        formControlName="filter"
                        class="app-search-bar"/>
-            </div>
         </form>
         <button
             pButton
@@ -57,7 +55,7 @@
             </td>
             <td class="text-center">
                 <p-button pRipple
-                          class="ml-1 lcms-list-menu-icon"
+                          class="lcms-list-menu-icon"
                           [pTooltip]="'Claim'"
                           [icon]="'pi pi-thumbs-up'"
                           (click)="claimTask(rowData?.taskId)">

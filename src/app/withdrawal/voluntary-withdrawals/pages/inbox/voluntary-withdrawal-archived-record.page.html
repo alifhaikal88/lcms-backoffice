@@ -5,12 +5,10 @@
         </ng-template>
         <form [formGroup]="searchForm" class="flex">
             <div class="mr-3">
-                         <span class="block p-input-icon-left">
-                             <i class="pi pi-search mr-3"></i>
-                             <input pInputText type="text"
-                                    placeholder="Search..."
-                                    formControlName="filter"/>
-                         </span>
+                         <input pInputText type="text"
+                       placeholder="Search..."
+                       formControlName="filter"
+                       class="app-search-bar"/>
             </div>
             <div class="mr-3">
                 <p-calendar
@@ -50,7 +48,7 @@
             <ng-template let-columns pTemplate="header">
                 <tr>
                     <th class="col-1-5 text-left text-black-alpha-90">Ref No</th>
-                    <th class="col-1-5 text-left text-black-alpha-90">Military No</th>
+                    <th class="col-2 text-left text-black-alpha-90">Military No</th>
                     <th class="col-1-5 text-center text-black-alpha-90">Period</th>
                     <th class="text-left text-black-alpha-90">Description</th>
                     <th class="col-1-5 text-center text-black-alpha-90">Status</th>

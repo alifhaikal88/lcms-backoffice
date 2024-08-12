@@ -9,6 +9,9 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {selectContributionRevision,} from '@app/registry/contribution-revisions/store/contribution-revision.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
+import {Observable} from "rxjs";
+import {selectContributorAccount} from "@app/registry/contributor-accounts/store/contributor-account.selector";
 
 @UntilDestroy()
 @Component({
@@ -16,9 +19,12 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
     templateUrl: './contribution-revision-draft.page.html',
 })
 export class ContributionRevisionDraftPage extends ContributionRevisionPage implements OnInit, AfterViewInit {
+    contributorAccount$: Observable<ContributorAccount>;
+    contributorAccount!: ContributorAccount;
 
     override ngOnInit() {
         this.contributionRevision$ = this.store.pipe(select(selectContributionRevision));
+        this.contributorAccount$ = this.store.pipe(select(selectContributorAccount));
 
         this.contributionRevision$.pipe(untilDestroyed(this)).subscribe(revision => {
             console.log(this.contributionRevision);

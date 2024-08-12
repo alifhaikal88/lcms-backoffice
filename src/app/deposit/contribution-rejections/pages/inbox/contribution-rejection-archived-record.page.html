@@ -5,12 +5,10 @@
         </ng-template>
         <form [formGroup]="searchForm" class="flex">
             <div class="mr-3">
-                         <span class="block p-input-icon-left">
-                             <i class="pi pi-search mr-3"></i>
-                             <input pInputText type="text"
-                                    placeholder="Search..."
-                                    formControlName="filter"/>
-                         </span>
+                         <input pInputText type="text"
+                       placeholder="Search..."
+                       formControlName="filter"
+                       class="app-search-bar"/>
             </div>
             <div class="mr-3">
                 <p-calendar
@@ -71,7 +69,7 @@
             </td>
             <td class="text-center">
                 <p-button pRipple
-                                      class="ml-1 lcms-list-menu-icon"
+                                      class="lcms-list-menu-icon"
                           [pTooltip]="'View'"
                           [icon]="'pi pi-eye'"
                           (click)="viewRecord(rowData?.taskId)">

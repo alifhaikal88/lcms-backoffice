@@ -4,13 +4,11 @@
     </ng-template>
     <ng-template pTemplate="right">
         <form [formGroup]="searchForm" class="flex">
-            <div class="my-0">
-                <input pInputText type="text"
+            <input pInputText type="text"
                        placeholder="Search..."
                        formControlName="filter"
                        class="app-search-bar"/>
-            </div>
-            <div class="mr-3">
+            <div class="mr-2">
                 <p-calendar
                     [showIcon]="true"
                     [styleClass]="'app-dropdown'"
@@ -21,7 +19,7 @@
                     placeholder="Select From Date">
                 </p-calendar>
             </div>
-            <div class="mr-3">
+            <div>
                 <p-calendar
                     [showIcon]="true"
                     [styleClass]="'app-dropdown'"
@@ -44,7 +42,7 @@
     <ng-template let-columns pTemplate="header">
         <tr>
             <th class="col-1-5 text-left text-black-alpha-90">Ref No</th>
-            <th class="col-1-5 text-left text-black-alpha-90">Military No</th>
+            <th class="col-2 text-left text-black-alpha-90">Military No</th>
             <th class="text-left text-black-alpha-90">Name</th>
             <th class="col-1-5 text-center text-black-alpha-90">Type</th>
             <th class="col-1 text-center text-black-alpha-90">Action</th>
@@ -76,7 +74,7 @@
             </td>
             <!--            <td class="text-center">-->
             <!--                <p-button pRipple-->
-            <!--                                      class="ml-1 lcms-list-menu-icon"-->
+            <!--                                      class="lcms-list-menu-icon"-->
             <!--                          [pTooltip]="'View'"-->
             <!--                          [icon]="'pi pi-eye'"-->
             <!--                          (click)="viewRecord(rowData?.taskId)">-->
