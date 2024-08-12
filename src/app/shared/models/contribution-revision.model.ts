@@ -6,12 +6,14 @@ import {initFlowData} from "@app/shared/models/flow-data.model";
 import {ContributionRevisionType} from "@app/shared/models/contribution-revision-type.enum";
 import {Contributor} from "@app/shared/models/contributor.model";
 import {ContributionRevisionAction} from "@app/shared/models/contribution-revision-action.enum";
+import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 
 export interface ContributionRevision extends FlowObject {
     month: number;
     year: number;
     contributionAmount: number;
     contributor: Contributor | null;
+    account: ContributorAccount | null;
     revisionType: ContributionRevisionType;
     revisionAction: ContributionRevisionAction;
 }
@@ -68,6 +70,7 @@ export const initContributionRevisionRecordResult: ContributionRevisionRecordSum
 };
 
 export const initContributionRevision: ContributionRevision = {
+    account: undefined,
     uuid: "",
     contributionAmount: 0,
     cancelComment: "",

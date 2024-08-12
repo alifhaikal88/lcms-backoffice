@@ -11,7 +11,12 @@ import {selectContributionRevision,} from '@app/registry/contribution-revisions/
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
 import {Observable} from "rxjs";
-import {selectContributorAccount} from "@app/registry/contributor-accounts/store/contributor-account.selector";
+import {
+    selectContributionInstructions,
+    selectContributorAccount
+} from "@app/registry/contributor-accounts/store/contributor-account.selector";
+import {ContributionInstruction} from "@app/shared/models/contribution-instruction.model";
+
 
 @UntilDestroy()
 @Component({
@@ -23,12 +28,14 @@ export class ContributionRevisionDraftPage extends ContributionRevisionPage impl
     contributorAccount!: ContributorAccount;
 
     override ngOnInit() {
-        this.contributionRevision$ = this.store.pipe(select(selectContributionRevision));
-        this.contributorAccount$ = this.store.pipe(select(selectContributorAccount));
-
-        this.contributionRevision$.pipe(untilDestroyed(this)).subscribe(revision => {
-            console.log(this.contributionRevision);
+        this.store.pipe(
+            select(selectContributionRevision),
+            untilDestroyed(this)
+        ).subscribe(revision => {
             this.contributionRevision = revision;
+            this.contributorAccount$ = this.store.pipe(select(selectContributorAccount));
+
+
             if (this.contributionRevision && this.contributionRevision.referenceNo) {
                 this.initializeActionMenu();
                 this.initializePrintMenu();
@@ -96,7 +103,10 @@ export class ContributionRevisionDraftPage extends ContributionRevisionPage impl
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(removeContributionRevisionTaskAction({taskId: this.contributionRevisionTask.taskId, body: val}));
+                this.store.dispatch(removeContributionRevisionTaskAction({
+                    taskId: this.contributionRevisionTask.taskId,
+                    body: val
+                }));
             }
         });
     }
