@@ -11,7 +11,7 @@ export const CONTROL_VALUE_ACCESSOR: any = {
 
 @Component({
     selector: 'lcms-contribution-instruction-action-select',
-    templateUrl: './contribution-instruction-type.select.html',
+    templateUrl: './contribution-instruction-action.select.html',
     providers: [CONTROL_VALUE_ACCESSOR, ContributionInstructionActionPipe]
 })
 
