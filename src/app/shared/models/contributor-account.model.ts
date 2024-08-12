@@ -6,6 +6,7 @@ import {RankCode} from "@app/shared/models/rank-code.model";
 import {MilitaryServiceExtension} from "@app/shared/models/military-service-extension.enum";
 import {ContributorService} from "@app/shared/models/contributor-service.model";
 import {WithdrawalType} from "@app/shared/models/withdrawal-type.enum";
+import {ContributionInstruction} from "@app/shared/models/contribution-instruction.model";
 
 export interface ContributorAccount extends MetaObject {
     uuid: string | null;
@@ -13,8 +14,8 @@ export interface ContributorAccount extends MetaObject {
     militaryNo: string;
     accountType: ContributorAccountType;
     accountStatus: ContributorAccountStatus;
-    contributionAmount:number;
-    additionalAmount:number;
+    contributionAmount: number;
+    additionalAmount: number;
     lastContributionDate: Date | null;
     startDate: Date | null;
     dormantDate: Date | null;
@@ -23,6 +24,11 @@ export interface ContributorAccount extends MetaObject {
     service: ContributorService | null
     rankCode: RankCode;
     serviceExtension: MilitaryServiceExtension;
+
+    // transient
+    currentMonthlyInstruction: ContributionInstruction;
+    currentTcaInstruction: ContributionInstruction;
+    currentVoluntaryInstruction: ContributionInstruction;
 
     // transient
     currentOpeningBalance: number;
@@ -55,6 +61,7 @@ export interface ContributorAccountResult {
 export const initContributorAccounts: ContributorAccount[] = [];
 
 export const initContributorAccount: ContributorAccount = {
+    currentMonthlyInstruction: undefined, currentTcaInstruction: undefined, currentVoluntaryInstruction: undefined,
     additionalAmount: 0, contributionAmount: 0,
     currentTcaBalance: 0,
     lastContributionDate: undefined,
