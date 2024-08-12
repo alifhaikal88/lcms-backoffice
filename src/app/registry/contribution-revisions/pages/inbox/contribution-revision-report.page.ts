@@ -7,6 +7,7 @@ import {AuthenticatedUser} from "@app/shared/models/authenticated-user.model";
 import {formatDate} from "@app/utils";
 import {ReportConstants} from "@app/report/report.constants";
 import {ReportHelper} from "@app/report/report.helper";
+import {ContributionInstructionType} from "@app/shared/models/contribution-instruction-type.enum";
 
 @Component({
     selector: 'contribution-revision-report',
@@ -69,11 +70,16 @@ export class ContributionRevisionReportPage {
         params._$type = this.reportForm.get("P_EXPORT_FORMAT").value;
         for (let i = 0; i < selectedReport.params.length; i++) {
             var reportParamType = selectedReport.params[i];
-            if (reportParamType === ReportParamType.P_MONTH) params.P_MONTH = this.reportForm.get("P_MONTH").value;
-            else if (reportParamType === ReportParamType.P_YEAR) params.P_YEAR = this.reportForm.get("P_YEAR").value;
+            if (reportParamType === ReportParamType.P_INSTRUCTION_TYPE) {
+                var key;
+                var value = this.reportForm.get("P_INSTRUCTION_TYPE").value;
+                if (value === ContributionInstructionType.MONTHLY.toString()) key = 0;
+                else if (value === ContributionInstructionType.TCA.toString()) key = 1;
+                else if (value === ContributionInstructionType.VOLUNTARY.toString()) key = 2;
+                params.P_INSTRUCTION_TYPE = key;
+            } else if (reportParamType === ReportParamType.P_YEAR) params.P_YEAR = this.reportForm.get("P_YEAR").value;
             else if (reportParamType === ReportParamType.P_FROM_DATE) params.P_FROM_DATE = formatDate(this.reportForm.value.P_FROM_DATE);
             else if (reportParamType === ReportParamType.P_TO_DATE) params.P_TO_DATE = formatDate(this.reportForm.value.P_TO_DATE);
-            else if (reportParamType === ReportParamType.P_INSTRUCTION_TYPE) params.P_INSTRUCTION_TYPE = this.reportForm.get("P_MONTH").value;
         }
 
         this.reportHelper.openReport(selectedReport, params);
