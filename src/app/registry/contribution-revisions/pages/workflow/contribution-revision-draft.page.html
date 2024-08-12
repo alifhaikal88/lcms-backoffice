@@ -66,7 +66,7 @@
 
 <div class="app-card">
     <p-tabView>
-        <p-tabPanel header="Additional Information">
+        <p-tabPanel header="Monthly Instruction">
             <p-table
                 [value]="[
                 { key: 'Source No', value: contributionRevision?.account?.currentMonthlyInstruction?.sourceNo },
@@ -93,25 +93,26 @@
         </p-tabPanel>
 
         <p-tabPanel header="TCA Instruction">
-            <p-table [value]=" [contributorAccount$ | async]">
+            <p-table
+                [value]="[
+                { key: 'Source No', value: contributionRevision?.account?.currentTcaInstruction?.sourceNo },
+                { key: 'Type', value: contributionRevision?.account?.currentTcaInstruction?.instructionType },
+                { key: 'Amount', value: contributionRevision?.account?.currentTcaInstruction?.instructedAmount },
+                { key: 'Instructed Date', value:
+                contributionRevision?.account?.currentTcaInstruction?.instructedDate },
+                { key: 'Effective Date', value:
+                contributionRevision?.account?.currentTcaInstruction?.effectiveDate },
+                ]">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="col-2 text-left text-black-alpha-90">Source No</th>
                         <th class="text-left text-black-alpha-90">Type</th>
-                        <th class="col-1 text-center text-black-alpha-90">Action</th>
-                        <th class="col-2 text-center text-black-alpha-90">Date Requested</th>
-                        <th class="col-2 text-center text-black-alpha-90">Date Effective</th>
-                        <th class="col-1 text-right text-black-alpha-90">Amount</th>
+                        <th class="col-2 text-right text-black-alpha-90">Value</th>
                     </tr>
                 </ng-template>
-                <ng-template pTemplate="body" let-data>
+                <ng-template pTemplate="body" let-rowData>
                     <tr>
-                        <td class="text-left">{{ data?.sourceNo }}</td>
-                        <td class="text-center">{{ data?.instructionType }}</td>
-                        <td class="text-center">{{ data?.instructionAction }}</td>
-                        <td class="text-center">{{ data?.instructedDate | date:'yyyy-MM-dd' }}</td>
-                        <td class="text-center">{{ data?.effectiveDate | date:'yyyy-MM-dd' }}</td>
-                        <td class="text-right">{{ data?.instructedAmount | number:'1.2-2' }}</td>
+                        <td class="text-left">{{ rowData?.key }}</td>
+                        <td class="text-right">{{ rowData?.value }}</td>
                     </tr>
                 </ng-template>
             </p-table>
