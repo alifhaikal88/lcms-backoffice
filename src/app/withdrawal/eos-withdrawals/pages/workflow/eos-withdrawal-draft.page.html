@@ -28,12 +28,12 @@
     <div class="formgrid grid" *ngIf="eosWithdrawalTask && eosWithdrawalTask.document as
         document">
         <div class="field col-4  mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Military No</label>
+            <label class="app-card-label">Military No</label>
             <p>{{ document.militaryNo }}</p>
         </div>
 
         <div class="field col-4 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Contributor</label>
+            <label class="app-card-label">Contributor</label>
             <p class="font-bold">
                 <lcms-infoslide-tooltip [label]="document?.contributor.name"
                                         [data]="document?.contributor"></lcms-infoslide-tooltip>
@@ -41,7 +41,7 @@
         </div>
 
         <div class="field col-4 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Account</label>
+            <label class="app-card-label">Account</label>
             <p class="font-bold">
                 <lcms-infoslide-tooltip [label]="document?.account.accountNo"
                                         [data]="document?.account"></lcms-infoslide-tooltip>
@@ -49,17 +49,17 @@
         </div>
 
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">End of Service Date</label>
+            <label class="app-card-label">End of Service Date</label>
             <p>End Of Service Date</p>
         </div>
 
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Source</label>
+            <label class="app-card-label">Source</label>
             <p>{{ document.withdrawalSource }}</p>
         </div>
 
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Service</label>
+            <label class="app-card-label">Service</label>
             <p>{{ document.contributor?.currentService?.militaryService }}</p>
         </div>
 
@@ -90,32 +90,32 @@
         <div class="app-card">
             <div class="grid">
                 <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">Entitled</label>
+                    <label class="app-card-label">Entitled</label>
                     <p>{{ eosWithdrawalTask.document.entitledAmount | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">Approved</label>
+                    <label class="app-card-label">Approved</label>
                     <p>{{ eosWithdrawalTask.document.approvedAmount | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">From Contribution</label>
+                    <label class="app-card-label">From Contribution</label>
                     <p>{{ eosWithdrawalTask.document.contributionPortion | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">From Dividend</label>
+                    <label class="app-card-label">From Dividend</label>
                     <p>{{ eosWithdrawalTask.document.dividendPortion | number:'1.2-2' }} </p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">Account No</label>
+                    <label class="app-card-label">Account No</label>
                     <p>{{ eosWithdrawalTask.document.account?.accountNo }}</p>
                 </div>
 
                 <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">Account Status</label>
+                    <label class="app-card-label">Account Status</label>
                     <p>{{ eosWithdrawalTask.document.account?.accountStatus }}</p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">Account Type</label>
+                    <label class="app-card-label">Account Type</label>
                     <p>{{ eosWithdrawalTask.document.account?.accountType }}</p>
                 </div>            </div>
         </div>

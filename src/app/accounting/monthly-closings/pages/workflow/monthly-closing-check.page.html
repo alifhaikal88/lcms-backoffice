@@ -27,23 +27,23 @@
             <p-divider></p-divider>
             <div class="formgrid grid">
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Closing Month</label>
+                    <label class="app-card-label">Closing Month</label>
                     <p>{{ monthlyClosingTask.closingMonth.code }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Opening Month</label>
+                    <label class="app-card-label">Opening Month</label>
                     <p>{{ monthlyClosingTask.openingMonth.code }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Total Balance</label>
+                    <label class="app-card-label">Total Balance</label>
                     <p>{{ monthlyClosing.totalBalance | number:'1.2-2' }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Total Deposit</label>
+                    <label class="app-card-label">Total Deposit</label>
                     <p>{{ monthlyClosing.totalDeposit | number:'1.2-2' }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Total Withdrawal</label>
+                    <label class="app-card-label">Total Withdrawal</label>
                     <p>{{ monthlyClosing.totalWithdrawal | number:'1.2-2' }}</p>
                 </div>
             </div>

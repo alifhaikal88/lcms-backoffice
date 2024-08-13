@@ -25,40 +25,40 @@
     <div class="formgrid grid lcms-task-card-field" *ngIf="contributionChannelProcessorTask && contributionChannelProcessorTask.document as
              document">
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Period</label>
+            <label class="app-card-label">Period</label>
             <p>{{ contributionChannelProcessor?.year }}
                 /{{ contributionChannelProcessor?.month | number:'2.0-0' }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Channel</label>
+            <label class="app-card-label">Channel</label>
             <p>{{ contributionChannelProcessor?.channel?.code }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Total Received</label>
+            <label class="app-card-label">Total Received</label>
             <p>{{ contributionChannelProcessor?.receivedAmount | number:'1.0-2' }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Total Record</label>
+            <label class="app-card-label">Total Record</label>
             <p>{{ contributionChannelProcessor?.totalRecord | number:'1.0-2' }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Total Amount</label>
+            <label class="app-card-label">Total Amount</label>
             <p>{{ contributionChannelProcessor?.totalAmount | number:'1.2-2' }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Total Rejected</label>
+            <label class="app-card-label">Total Rejected</label>
             <p>{{ contributionChannelProcessor?.totalRejectedRecord | number:'1.0-2' }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Total Rejected</label>
+            <label class="app-card-label">Total Rejected</label>
             <p>{{ contributionChannelProcessor?.totalRejectedAmount | number:'1.2-2' }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Total Accepted</label>
+            <label class="app-card-label">Total Accepted</label>
             <p>{{ contributionChannelProcessor?.totalAcceptedRecord | number:'1.0-2' }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Total Accepted</label>
+            <label class="app-card-label">Total Accepted</label>
             <p>{{ contributionChannelProcessor?.totalAcceptedAmount | number:'1.2-2' }}</p>
         </div>
     </div>
@@ -240,11 +240,11 @@
         <div class="l-number-card p-card">
             <div class="grid">
                 <div class="field col-12">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Total Record</label>
+                    <label class="app-card-label">Total Record</label>
                     <p>{{ contributionChannelProcessorTask.document.totalRecord | number:'1.0-2' }}</p>
                 </div>
                 <div class="field col-12">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Total Amount</label>
+                    <label class="app-card-label">Total Amount</label>
                     <p>{{ contributionChannelProcessorTask.document.totalAmount | number:'1.2-2' }}</p>
                 </div>
             </div>

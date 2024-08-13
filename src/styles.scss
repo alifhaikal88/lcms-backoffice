@@ -68,6 +68,13 @@ body {
     font-weight: 900 !important;
 }
 
+.app-card-label {
+    @extend .text-gray-900 !optional;
+    @extend .uppercase !optional;
+    @extend .text-sm !optional;
+    @extend .font-bold !optional;
+}
+
 
 // **************************************8*********************************************************
 // BACKGROUND ANIMATION

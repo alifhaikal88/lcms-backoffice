@@ -29,52 +29,52 @@
 
     <div class="formgrid grid">
         <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Military No</label>
+            <label class="app-card-label">Military No</label>
             <p>{{ contributorRevision.contributor?.militaryNo || 'N/A' }}</p>
         </div>
 
         <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">NRIC No</label>
+            <label class="app-card-label">NRIC No</label>
             <p>{{ contributorRevision.contributor?.nricNo || 'N/A' }}</p>
         </div>
 
         <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Old IC</label>
+            <label class="app-card-label">Old IC</label>
             <p>{{ contributorRevision.contributor?.icNo || 'N/A' }}</p>
         </div>
 
         <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Revision Type</label>
+            <label class="app-card-label">Revision Type</label>
             <p>{{ contributorRevision.revisionType || 'N/A' }}</p>
         </div>
 
         <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Contributor Type</label>
+            <label class="app-card-label">Contributor Type</label>
             <p>{{ contributorRevision.contributor?.currentAccount?.accountType || 'N/A' }}</p>
         </div>
 
         <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Service</label>
+            <label class="app-card-label">Service</label>
             <p>{{ contributorRevision.contributor?.currentService?.militaryService || 'N/A' }}</p>
         </div>
 
         <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Enlistment Date</label>
+            <label class="app-card-label">Enlistment Date</label>
             <p>{{ contributorRevision.contributor?.currentService?.startDate | date:'yyyy-MM-dd' || 'N/A' }}</p>
         </div>
 
         <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Last Contribution Date</label>
+            <label class="app-card-label">Last Contribution Date</label>
             <p>{{ contributorRevision.contributor?.currentAccount?.lastContributionDate | date:'yyyy-MM-dd' || 'N/A' }}</p>
         </div>
 
         <div class="field col-3">
-            <label class="text-gray-900 uppercase text-sm font-bold">Rank</label>
+            <label class="app-card-label">Rank</label>
             <p>{{ contributorRevision.contributor?.currentService?.rankCode?.description || 'N/A' }}</p>
         </div>
 
         <div class="field col-3">
-            <label class="text-gray-900 uppercase text-sm font-bold">Government Debt Amount</label>
+            <label class="app-card-label">Government Debt Amount</label>
             <p>{{ contributorRevision.contributor?.currentService?.governmentDebtAmount ? (contributorRevision.contributor?.currentService?.governmentDebtAmount | currency:'MYR':'symbol-narrow':'1.2-2') : 'N/A' }}</p>
         </div>
 
