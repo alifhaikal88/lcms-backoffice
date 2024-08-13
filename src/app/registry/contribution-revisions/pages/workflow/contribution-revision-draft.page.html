@@ -27,36 +27,36 @@
 
     <div class="formgrid grid">
         <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Military No</label>
+            <label class="app-card-label">Military No</label>
             <p>
                 <lcms-clipboard-copy [textToCopy]="contributionRevision.contributor?.militaryNo"></lcms-clipboard-copy>
             </p>
         </div>
 
         <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">NRIC No</label>
+            <label class="app-card-label">NRIC No</label>
             <p>
                 <lcms-clipboard-copy [textToCopy]="contributionRevision.contributor?.nricNo"></lcms-clipboard-copy>
             </p>
         </div>
 
         <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Old IC</label>
+            <label class="app-card-label">Old IC</label>
             <p>{{ contributionRevision.contributor?.icNo || 'N/A' }}</p>
         </div>
 
         <div class="field col-3 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Revision Type</label>
+            <label class="app-card-label">Revision Type</label>
             <p>{{ contributionRevision.revisionType || 'N/A' }}</p>
         </div>
 
         <div class="field col-3">
-            <label class="text-gray-900 uppercase text-sm font-bold">Revision Action</label>
+            <label class="app-card-label">Revision Action</label>
             <p>{{ contributionRevision.revisionAction || 'N/A' }}</p>
         </div>
 
         <div class="field col-3">
-            <label class="text-gray-900 uppercase text-sm font-bold">Contribution Amount</label>
+            <label class="app-card-label">Contribution Amount</label>
             <p>{{ contributionRevision.contributionAmount | number:'1.2-2' }}</p>
         </div>
 
@@ -135,7 +135,7 @@
                 <button pButton pRipple
                         (click)="completeTask()"
                         icon="pi pi-check"
-                        label="Register"
+                        label="Draft"
                         class="app-button-workflow"></button>
             </div>
         </div>

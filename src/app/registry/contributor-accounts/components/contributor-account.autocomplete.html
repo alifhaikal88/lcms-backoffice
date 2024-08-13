@@ -17,19 +17,19 @@
         <ng-template let-value pTemplate="item">
             <div class="grid">
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Account</label>
+                    <label class="app-card-label">Account</label>
                     <p>{{ value?.accountNo }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Military No</label>
+                    <label class="app-card-label">Military No</label>
                     <p>{{ value?.contributor?.name }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Rank</label>
+                    <label class="app-card-label">Rank</label>
                     <p>{{ value?.rankCode?.code }}-{{ value?.rankCode?.description }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Service</label>
+                    <label class="app-card-label">Service</label>
                     <p>{{ value?.rankCode?.militaryService }}</p>
                 </div>
             </div>

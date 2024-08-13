@@ -27,11 +27,11 @@
             <p-divider></p-divider>
             <div class="formgrid grid">
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Type</label>
+                    <label class="app-card-label">Type</label>
                     <p>{{ referralPaymentTask.paymentType | paymentTypePipe }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Description</label>
+                    <label class="app-card-label">Description</label>
                     <p>{{ referralPaymentTask.document.description }}</p>
                 </div>
             </div>
@@ -103,29 +103,29 @@
                             <td colspan="6">
                                 <div class="formgrid grid">
                                     <div class="field col-6">
-                                        <label class="text-gray-900 uppercase text-sm font-bold">Account No</label>
+                                        <label class="app-card-label">Account No</label>
                                         <p>{{ rowData?.bankAccountNo }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-900 uppercase text-sm font-bold">Bank Code</label>
+                                        <label class="app-card-label">Bank Code</label>
                                         <p>{{ rowData?.bankCode?.code }}-{{ rowData?.bankCode?.description }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-900 uppercase text-sm font-bold">Address</label>
+                                        <label class="app-card-label">Address</label>
                                         <p>{{ rowData?.address1 }}</p>
                                         <p>{{ rowData?.address2 }}</p>
                                         <p>{{ rowData?.address3 }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-900 uppercase text-sm font-bold">Phone</label>
+                                        <label class="app-card-label">Phone</label>
                                         <p>{{ rowData?.phone }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-900 uppercase text-sm font-bold">Mobile</label>
+                                        <label class="app-card-label">Mobile</label>
                                         <p>{{ rowData?.mobile }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-900 uppercase text-sm font-bold">Email</label>
+                                        <label class="app-card-label">Email</label>
                                         <p>{{ rowData?.email }}</p>
                                     </div>
                                 </div>

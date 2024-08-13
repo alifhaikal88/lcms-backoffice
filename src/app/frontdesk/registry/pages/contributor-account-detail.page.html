@@ -34,49 +34,49 @@
     </div>
             <div class="formgrid grid">
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Military No</label>
+                    <label class="app-card-label">Military No</label>
                     <p>
                         <lcms-clipboard-copy [textToCopy]="contributorAccount?.militaryNo"></lcms-clipboard-copy>
                     </p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Start Date</label>
+                    <label class="app-card-label">Start Date</label>
                     <p>{{ contributorAccount?.startDate }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Dormant Date</label>
+                    <label class="app-card-label">Dormant Date</label>
                     <p class="text-base">{{ contributorAccount?.dormantDate ? contributorAccount.dormantDate :
                         'N/A' }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">End Date</label>
+                    <label class="app-card-label">End Date</label>
                     <p>{{ contributorAccount?.endDate }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Name</label>
+                    <label class="app-card-label">Name</label>
                     <p>{{ contributorAccount?.contributor?.name }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">NRIC</label>
+                    <label class="app-card-label">NRIC</label>
                     <p>
                         <lcms-clipboard-copy
                             [textToCopy]="contributorAccount?.contributor?.nricNo"></lcms-clipboard-copy>
                     </p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Service</label>
+                    <label class="app-card-label">Service</label>
                     <p>{{ contributorAccount?.service?.militaryService }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Rank</label>
+                    <label class="app-card-label">Rank</label>
                     <p>{{ contributorAccount?.service?.rankCode?.code }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Current Opening Balance</label>
+                    <label class="app-card-label">Current Opening Balance</label>
                     <p>{{ contributorAccount?.currentOpeningBalance | number:'1.2-2' }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Current Balance</label>
+                    <label class="app-card-label">Current Balance</label>
                     <p>{{ contributorAccount?.currentBalance | number:'1.2-2' }}</p>
                 </div>
             </div>
@@ -93,35 +93,35 @@
             <p-tabPanel header="Preeligibilities">
                 <div class="formgrid grid">
                     <div class="field col-4">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Hajj Preeligibility</label>
+                        <label class="app-card-label">Hajj Preeligibility</label>
                         <p>
                             <i *ngIf=" contributorAccount?.hajjWithdrawalPreeligibility " class="pi pi-check"></i>
                             <i *ngIf="! contributorAccount?.hajjWithdrawalPreeligibility " class="pi pi-times"></i>
                         </p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Education Preeligibility</label>
+                        <label class="app-card-label">Education Preeligibility</label>
                         <p>
                             <i *ngIf=" contributorAccount?.educationWithdrawalPreeligibility " class="pi pi-check"></i>
                             <i *ngIf="! contributorAccount?.educationWithdrawalPreeligibility " class="pi pi-times"></i>
                         </p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Housing Preeligibility</label>
+                        <label class="app-card-label">Housing Preeligibility</label>
                         <p>
                             <i *ngIf=" contributorAccount?.housingWithdrawalPreeligibility " class="pi pi-check"></i>
                             <i *ngIf="! contributorAccount?.housingWithdrawalPreeligibility " class="pi pi-times"></i>
                         </p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Fifty Preeligibility</label>
+                        <label class="app-card-label">Fifty Preeligibility</label>
                         <p>
                             <i *ngIf=" contributorAccount?.fiftyWithdrawalPreeligibility " class="pi pi-check"></i>
                             <i *ngIf="! contributorAccount?.fiftyWithdrawalPreeligibility " class="pi pi-times"></i>
                         </p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Voluntary Preeligibility</label>
+                        <label class="app-card-label">Voluntary Preeligibility</label>
                         <p>
                             <i *ngIf=" contributorAccount?.voluntaryWithdrawalPreeligibility " class="pi pi-check"></i>
                             <i *ngIf="! contributorAccount?.voluntaryWithdrawalPreeligibility " class="pi pi-times"></i>

@@ -28,15 +28,15 @@
 
     <div class="formgrid grid lcms-task-card-fields">
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Payment Method</label>
+            <label class="app-card-label">Payment Method</label>
             <p>{{ disbursement?.paymentMethod }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Total Amount</label>
+            <label class="app-card-label">Total Amount</label>
             <p>{{ disbursement?.totalAmount | number:'1.2-2' }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Total Record</label>
+            <label class="app-card-label">Total Record</label>
             <p>{{ disbursement?.totalRecord }}</p>
         </div>
     </div>
@@ -90,28 +90,28 @@
                                 <td colspan="7">
                                     <div class="formgrid grid">
                                         <div class="field col-6">
-                                            <label class="text-gray-900 uppercase text-sm font-bold">Total
+                                            <label class="app-card-label">Total
                                                 Amount</label>
                                             <p>{{ rowData?.voucher?.amount | number: '1.2-2' }}</p>
                                         </div>
                                         <div class="field col-6">
-                                            <label class="text-gray-900 uppercase text-sm font-bold">Identity No</label>
+                                            <label class="app-card-label">Identity No</label>
                                             <p>{{ rowData?.voucher?.identityNo }}</p>
                                         </div>
                                         <div class="field col-6">
-                                            <label class="text-gray-900 uppercase text-sm font-bold">Name</label>
+                                            <label class="app-card-label">Name</label>
                                             <p>{{ rowData?.voucher?.name }}</p>
                                         </div>
                                         <div class="field col-6">
-                                            <label class="text-gray-900 uppercase text-sm font-bold">Mobile</label>
+                                            <label class="app-card-label">Mobile</label>
                                             <p>{{ rowData?.voucher?.mobile }}</p>
                                         </div>
                                         <div class="field col-6">
-                                            <label class="text-gray-900 uppercase text-sm font-bold">Phone</label>
+                                            <label class="app-card-label">Phone</label>
                                             <p>{{ rowData?.voucher?.phone }}</p>
                                         </div>
                                         <div class="field col-6">
-                                            <label class="text-gray-900 uppercase text-sm font-bold">Email</label>
+                                            <label class="app-card-label">Email</label>
                                             <p>{{ rowData?.voucher?.email }}</p>
                                         </div>
                                     </div>
@@ -134,7 +134,7 @@
         <div class="l-number-card p-card">
             <div class="grid">
                 <div class="field col-12">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Testing</label>
+                    <label class="app-card-label">Testing</label>
                     <p>This is just a testing area for financial data</p>
                 </div>
             </div>

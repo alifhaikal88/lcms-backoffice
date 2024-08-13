@@ -211,6 +211,12 @@ import {
 import {
     ContributionInstructionActionSelect
 } from "@app/registry/contribution-instructions/components/contribution-instruction-action.select";
+import {
+    ContributionRevisionRegisterPage
+} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-register.page";
+import {
+    ContributionRevisionCheckPage
+} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-check.page";
 
 @NgModule({
     imports: [
@@ -341,6 +347,8 @@ import {
         ContributionRevisionTaskPage,
         ContributionRevisionTaskStarterPage,
         ContributionRevisionDraftPage,
+        ContributionRevisionRegisterPage,
+        ContributionRevisionCheckPage,
         ContributionRevisionTaskDetailPage,
         ContributionRevisionRecordDetailPage,
     ],
