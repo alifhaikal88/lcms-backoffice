@@ -428,66 +428,6 @@ p-password input {
     }
 }
 
-.l-number-card {
-    label {
-        color: white;
-    }
-
-    &.p-card {
-        p {
-            font-size: 1.2rem !important;
-            font-weight: 700 !important;
-            color: white !important;
-        }
-
-        background: linear-gradient(90deg, #000 0%, #212765 100%);
-        filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
-        height: 100%;
-    }
-}
-
-.l-tab-list .footer-total,
-.l-tab-list .footer-total-value {
-    font-family: 'Inter', sans-serif;
-    font-weight: 900;
-    padding: 1rem 1.5rem;
-}
-
-.l-tab-list .footer-total {
-    font-size: 1rem; /* Adjust as needed */
-    text-transform: uppercase;
-}
-
-.l-tab-list .footer-total-value {
-    font-size: 1rem; /* Adjust as needed */
-    text-transform: uppercase;
-    text-align: right;
-}
-
-
-.p-table {
-    width: 100% !important;
-
-    th, td {
-        padding: 0.75rem !important;
-        text-align: left !important;
-    }
-
-    th {
-        background-color: #f1f1f1 !important;
-    }
-
-    td.text-center {
-        text-align: center !important;
-    }
-}
-
-.custom-tab-panel {
-    padding: 20px;
-    background-color: #fff;
-}
-
-
 .l-button-draft {
     background-color: black;
     color: white;
