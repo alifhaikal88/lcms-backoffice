@@ -86,38 +86,37 @@
             </p-tabView>
         </div>
     </div>
-    <div class="flex-grow">
-        <div class="app-card">
-            <div class="grid">
-                <div class="field col-12">
+    <div class="app-card flex-grow-1">
+          <div class="flex flex-column justify-content-between flex-grow-1">
+                <div class="mb-6">
                     <label class="app-card-label">Entitled</label>
                     <p>{{ eosWithdrawalTask.document.entitledAmount | number:'1.2-2' }} </p>
                 </div>
-                <div class="field col-12">
+                <div class="mb-6">
                     <label class="app-card-label">Approved</label>
                     <p>{{ eosWithdrawalTask.document.approvedAmount | number:'1.2-2' }} </p>
                 </div>
-                <div class="field col-12">
+                <div class="mb-6">
                     <label class="app-card-label">From Contribution</label>
                     <p>{{ eosWithdrawalTask.document.contributionPortion | number:'1.2-2' }} </p>
                 </div>
-                <div class="field col-12">
+                <div class="mb-6">
                     <label class="app-card-label">From Dividend</label>
                     <p>{{ eosWithdrawalTask.document.dividendPortion | number:'1.2-2' }} </p>
                 </div>
-                <div class="field col-12">
+                <div class="mb-6">
                     <label class="app-card-label">Account No</label>
                     <p>{{ eosWithdrawalTask.document.account?.accountNo }}</p>
                 </div>
 
-                <div class="field col-12">
+                <div class="mb-6">
                     <label class="app-card-label">Account Status</label>
                     <p>{{ eosWithdrawalTask.document.account?.accountStatus }}</p>
                 </div>
-                <div class="field col-12">
+                <div>
                     <label class="app-card-label">Account Type</label>
                     <p>{{ eosWithdrawalTask.document.account?.accountType }}</p>
-                </div>            </div>
+            </div>
         </div>
     </div>
 </div>
