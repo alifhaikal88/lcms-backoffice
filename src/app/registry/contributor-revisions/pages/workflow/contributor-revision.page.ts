@@ -21,7 +21,8 @@ import {ContributorRevisionTransaction} from "@app/shared/models/contributor-rev
 export class ContributorRevisionPage implements OnInit, OnDestroy, AfterViewInit {
     @Input() contributorRevisionTask!: ContributorRevisionTaskSummary;
     mainForm: FormGroup;
-    totalAmount = 0;
+    totalDebit = 0;
+    totalCredit = 0;
     contributorRevision$!: Observable<ContributorRevision>;
     contributorRevision: ContributorRevision | null;
     contributorRevisionTransactions$!: Observable<ContributorRevisionTransaction[]>;

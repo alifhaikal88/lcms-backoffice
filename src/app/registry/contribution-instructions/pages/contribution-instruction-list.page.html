@@ -36,7 +36,7 @@
                         <th class="col-1-5 text-center text-black-alpha-90">Action</th>
                         <th class="col-1-5 text-center text-black-alpha-90">Date</th>
                         <th class="col-1-5 text-right text-black-alpha-90">Amount</th>
-                        <th class="col-1 text-center text-black-alpha-90">Action</th>
+<!--                        <th class="col-1 text-center text-black-alpha-90">Action</th>-->
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-rowData>
@@ -59,14 +59,14 @@
                         <td class="text-right">
                             {{ rowData?.instructedAmount | number:'1.2-2' }}
                         </td>
-                        <td class="text-center">
-                            <p-button pRipple
-                                      class="ml-1"
-                                      [pTooltip]="'View'"
-                                      [icon]="'pi pi-eye'"
-                                      (click)="view(rowData)">
-                            </p-button>
-                        </td>
+<!--                        <td class="text-center">-->
+<!--                            <p-button pRipple-->
+<!--                                      class="ml-1"-->
+<!--                                      [pTooltip]="'View'"-->
+<!--                                      [icon]="'pi pi-eye'"-->
+<!--                                      (click)="view(rowData)">-->
+<!--                            </p-button>-->
+<!--                        </td>-->
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="emptymessage">

@@ -42,7 +42,7 @@ export const lookupDormantCodesAction = createAction(
 
 export const lookupDormantCodesSuccessAction = createAction(
     LOOKUP_DORMANT_CODES_SUCCESS,
-    props<{ dormantCodes: DormantCode[] }>());
+    props<{ choices: DormantCode[] }>());
 
 export const lookupDormantCodesErrorAction = createAction(
     LOOKUP_DORMANT_CODES_ERROR,

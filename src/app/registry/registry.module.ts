@@ -223,6 +223,7 @@ import {
 import {
     ContributionInstructionEffects
 } from "@app/registry/contribution-instructions/store/contribution-instruction.effect";
+import {DormantCodeDropdown} from "@app/registry/dormant-codes/components/dormant-code.dropdown";
 
 @NgModule({
     imports: [
@@ -271,6 +272,7 @@ import {
         RankCodeListPage,
         RankCodeEditorDialog,
         // dormant
+        DormantCodeDropdown,
         DormantCodeAutocomplete,
         DormantCodeListPage,
         DormantCodeEditorDialog,

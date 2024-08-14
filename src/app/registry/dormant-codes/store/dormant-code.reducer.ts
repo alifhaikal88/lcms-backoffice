@@ -12,8 +12,8 @@ const reducer = createReducer(
     on(findPagedDormantCodesSuccessAction, (state, result) => {
         return {...state, dormantCodeResult: result};
     }),
-    on(lookupDormantCodesSuccessAction, (state, {dormantCodes}) => {
-        return {...state, dormantCodes};
+    on(lookupDormantCodesSuccessAction, (state, {choices}) => {
+        return {...state, dormantCodeChoices:choices};
     }),
     on(findDormantCodeByCodeSuccessAction, (state, dormantCode) => {
         return {...state, dormantCode};

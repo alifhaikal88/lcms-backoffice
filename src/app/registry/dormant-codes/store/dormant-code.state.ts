@@ -8,12 +8,12 @@ import {
 
 export interface DormantCodeState {
     dormantCodeResult: DormantCodeResult;
-    dormantCodes: DormantCode[];
+    dormantCodeChoices: DormantCode[];
     dormantCode: DormantCode;
 }
 
 export const initState: DormantCodeState = {
     dormantCode: initDormantCode,
-    dormantCodes: initDormantCodes,
+    dormantCodeChoices: initDormantCodes,
     dormantCodeResult: initDormantCodeResult,
 };

@@ -13,10 +13,8 @@ import {
 } from '@app/registry/contributor-revisions/store/contributor-revision.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {Observable} from "rxjs";
-import {ContributorBeneficiary} from "@app/shared/models/contributor-beneficiary.model";
 import {
     selectContributor,
-    selectContributorBeneficiaries
 } from "@app/registry/contributors/store/contributor.selector";
 import {
     findContributionsAction,
@@ -25,9 +23,6 @@ import {
 import {filter} from "rxjs/operators";
 import {Contributor} from "@app/shared/models/contributor.model";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
-import {
-    selectContributionRejectionTransactions
-} from "@app/deposit/contribution-rejections/store/contribution-rejection.selector";
 
 
 @UntilDestroy()
@@ -65,6 +60,11 @@ export class ContributorRevisionVerifyPage extends ContributorRevisionPage imple
                 this.initializeActionMenu();
                 this.setupActionMenu();
             });
+
+        this.contributorRevisionTransactions$.pipe(untilDestroyed(this)).subscribe(txs => {
+            this.totalDebit = txs.reduce((sum, current) => sum + (current.debit || 0), 0);
+            this.totalCredit = txs.reduce((sum, current) => sum + (current.credit || 0), 0);
+        });
     }
 
     override ngAfterViewInit() {
@@ -127,7 +127,10 @@ export class ContributorRevisionVerifyPage extends ContributorRevisionPage imple
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(removeContributorRevisionTaskAction({taskId: this.contributorRevisionTask.taskId, body: val}));
+                this.store.dispatch(removeContributorRevisionTaskAction({
+                    taskId: this.contributorRevisionTask.taskId,
+                    body: val
+                }));
             }
         });
     }

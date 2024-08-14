@@ -62,7 +62,7 @@ export class DormantCodeEffects {
             ofType(lookupDormantCodesAction),
             switchMap(action => this.registryService.lookupDormantCodes(action.filter)
                 .pipe(
-                    map((dormantCodes) => lookupDormantCodesSuccessAction({dormantCodes})),
+                    map((dormantCodes) => lookupDormantCodesSuccessAction({choices: dormantCodes})),
                     catchError(error => of(lookupDormantCodesErrorAction(error))))),
         ));
 

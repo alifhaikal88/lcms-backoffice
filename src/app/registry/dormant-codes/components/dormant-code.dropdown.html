@@ -1,0 +1,17 @@
+<p-dropdown [options]="options"
+            [(ngModel)]="option"
+            (onChange)="writeValue($event.value)"
+            optionLabel="description"
+            placeholder="Select code"
+            [showClear]="false"
+            appendTo="body"
+            filterBy="description"
+            filterMatchMode="contains"
+            id="dormantCode">
+    <ng-template let-option pTemplate="item">
+        <span>{{ option?.code }} - {{ option?.description | titlecase }}</span>
+    </ng-template>
+    <ng-template let-option pTemplate="selectedItem">
+        <span>{{ option?.code }} - {{ option?.description | titlecase }}</span>
+    </ng-template>
+</p-dropdown>
