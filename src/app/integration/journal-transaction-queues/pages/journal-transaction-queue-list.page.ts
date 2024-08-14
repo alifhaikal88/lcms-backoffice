@@ -28,6 +28,8 @@ export class JournalTransactionQueueListPage implements OnInit {
     selected!: JournalTransactionQueue;
     display: boolean = false;
     searchForm: FormGroup;
+    protected readonly LIMIT = LIMIT;
+    limit: number = this.LIMIT;
 
     constructor(
         private store: Store<any>,
@@ -68,13 +70,24 @@ export class JournalTransactionQueueListPage implements OnInit {
         this.searchForm.controls['filter'].setValue('');
     }
 
+    // loadJournalTransactionQueues($event: any) {
+    //     const limit = LIMIT;
+    //     const offset = +$event.first;
+    //     const computedPage = (offset / limit) + 1;
+    //     this.store.dispatch(findPagedJournalTransactionQueuesAction({
+    //         filter: '',
+    //         limit: 100,
+    //         page: computedPage,
+    //     }));
+    // }
+
     loadJournalTransactionQueues($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
-        const computedPage = (offset / limit) + 1;
+        this.limit =  $event.rows || 10;
+        const offset = $event.first || 0;
+        const computedPage = (offset / this.limit) + 1;
         this.store.dispatch(findPagedJournalTransactionQueuesAction({
             filter: '',
-            limit: 100,
+            limit: this.limit,
             page: computedPage,
         }));
     }
