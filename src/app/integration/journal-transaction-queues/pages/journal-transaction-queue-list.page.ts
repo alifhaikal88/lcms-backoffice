@@ -39,28 +39,33 @@ export class JournalTransactionQueueListPage implements OnInit {
         this.journalTransactionQueues$ = this.store.pipe(select(selectJournalTransactionQueueResult));
 
         this.searchForm = this.fb.group({
-            filter: [''],
+            filter: ['']
         });
     }
 
     ngOnInit(): void {
         this.search();
-        console.log(this.searchForm.value);  // Initial log to see what the form starts with
-
         this.searchForm.valueChanges.pipe(
-            debounceTime(300) // debounce for 300 ms
+            debounceTime(300)  // Waits for 300ms after the last keystroke before emitting the latest string
         ).subscribe(() => {
-            console.log(this.searchForm.value);  // Logs form values on every change after debouncing
             if (this.searchForm.valid) {
                 this.search();
             }
         });
     }
 
+    // search() {
+    //     this.store.dispatch(findPagedJournalTransactionQueuesAction({
+    //         filter: this.searchForm.controls['filter'].value,
+    //         limit: 100,
+    //         page: 1
+    //     }));
+    // }
+
     search() {
         this.store.dispatch(findPagedJournalTransactionQueuesAction({
             filter: this.searchForm.controls['filter'].value,
-            limit: 100,
+            limit: this.LIMIT,
             page: 1
         }));
     }
@@ -69,17 +74,6 @@ export class JournalTransactionQueueListPage implements OnInit {
         this.store.dispatch(findPagedJournalTransactionQueuesAction({filter: '', limit: 100, page: 1}));
         this.searchForm.controls['filter'].setValue('');
     }
-
-    // loadJournalTransactionQueues($event: any) {
-    //     const limit = LIMIT;
-    //     const offset = +$event.first;
-    //     const computedPage = (offset / limit) + 1;
-    //     this.store.dispatch(findPagedJournalTransactionQueuesAction({
-    //         filter: '',
-    //         limit: 100,
-    //         page: computedPage,
-    //     }));
-    // }
 
     loadJournalTransactionQueues($event: any) {
         this.limit =  $event.rows || 10;
@@ -142,5 +136,9 @@ export class JournalTransactionQueueListPage implements OnInit {
 
     view(queue: JournalTransactionQueue) {
         this.router.navigate(['/integration/journal-transaction-queues', queue.id]);
+    }
+
+    onGlobalFilter(event: Event) {
+        var filter = (event.target as HTMLInputElement).value;
     }
 }

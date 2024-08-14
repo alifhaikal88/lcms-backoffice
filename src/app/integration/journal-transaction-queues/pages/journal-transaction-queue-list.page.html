@@ -3,8 +3,14 @@
         <div class="inter-bold uppercase text-white">Journal Transaction Queue</div>
     </ng-template>
     <ng-template pTemplate="right">
-        <div class="my-0">
-        </div>
+        <form [formGroup]="searchForm">
+            <div class="my-0">
+                <input pInputText type="text"
+                       formControlName="filter"
+                       placeholder="Search..."
+                       class="app-search-bar"/>
+            </div>
+        </form>
     </ng-template>
 </p-toolbar>
 <div class="app-list-card">
