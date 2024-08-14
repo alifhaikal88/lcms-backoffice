@@ -1,0 +1,162 @@
+<div class="app-card">
+    <div class="flex justify-content-between align-items-center">
+        <div class="flex-column">
+            <div class="m-0 mb-2 inter-bold uppercase text-gray-800 text-3xl">{{ contributionRevision.contributor.name }}</div>
+            <lcms-clipboard-copy [textToCopy]="contributionRevision.referenceNo"></lcms-clipboard-copy>
+        </div>
+        <div class="flex align-items-center">
+            <lcms-flow-state-badge
+                [states]="states"
+                [currentState]="contributionRevisionTask?.flowState">
+            </lcms-flow-state-badge>
+            <div>
+                <p-button
+                    icon="pi pi-ellipsis-v"
+                    styleClass="p-button-rounded p-button-text p-button-md"
+                    class="lcms-task-menu-icon"
+                    (click)="onShowMenu($event,actionContextMenu)">
+                </p-button>
+                <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
+            </div>
+        </div>
+    </div>
+
+    <div class="py-3">
+        <p-divider></p-divider>
+    </div>
+
+    <div class="formgrid grid">
+        <div class="field col-3 mb-6">
+            <label class="app-card-label">Military No</label>
+            <p>
+                <lcms-clipboard-copy [textToCopy]="contributionRevision.contributor?.militaryNo"></lcms-clipboard-copy>
+            </p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="app-card-label">NRIC No</label>
+            <p>
+                <lcms-clipboard-copy [textToCopy]="contributionRevision.contributor?.nricNo"></lcms-clipboard-copy>
+            </p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="app-card-label">Old IC</label>
+            <p>{{ contributionRevision.contributor?.icNo || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
+            <label class="app-card-label">Revision Type</label>
+            <p>{{ contributionRevision.revisionType || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3">
+            <label class="app-card-label">Revision Action</label>
+            <p>{{ contributionRevision.revisionAction || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3">
+            <label class="app-card-label">Contribution Amount</label>
+            <p>{{ contributionRevision.contributionAmount | number:'1.2-2' }}</p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="app-card">
+    <p-tabView>
+        <p-tabPanel header="Monthly Instruction">
+            <p-table
+                [value]="[
+                { key: 'Source No', value: contributionRevision?.account?.currentMonthlyInstruction?.sourceNo },
+                { key: 'Type', value: contributionRevision?.account?.currentMonthlyInstruction?.instructionType },
+                { key: 'Amount', value: contributionRevision?.account?.currentMonthlyInstruction?.instructedAmount },
+                { key: 'Instructed Date', value:
+                contributionRevision?.account?.currentMonthlyInstruction?.instructedDate },
+                { key: 'Effective Date', value:
+                contributionRevision?.account?.currentMonthlyInstruction?.effectiveDate },
+                ]">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="text-left text-black-alpha-90">Type</th>
+                        <th class="col-2 text-right text-black-alpha-90">Value</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData>
+                    <tr>
+                        <td class="text-left">{{ rowData?.key }}</td>
+                        <td class="text-right">{{ rowData?.value }}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </p-tabPanel>
+
+        <p-tabPanel header="TCA Instruction">
+            <p-table
+                [value]="[
+                { key: 'Source No', value: contributionRevision?.account?.currentTcaInstruction?.sourceNo },
+                { key: 'Type', value: contributionRevision?.account?.currentTcaInstruction?.instructionType },
+                { key: 'Amount', value: contributionRevision?.account?.currentTcaInstruction?.instructedAmount },
+                { key: 'Instructed Date', value:
+                contributionRevision?.account?.currentTcaInstruction?.instructedDate },
+                { key: 'Effective Date', value:
+                contributionRevision?.account?.currentTcaInstruction?.effectiveDate },
+                ]">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="text-left text-black-alpha-90">Type</th>
+                        <th class="col-2 text-right text-black-alpha-90">Value</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData>
+                    <tr>
+                        <td class="text-left">{{ rowData?.key }}</td>
+                        <td class="text-right">{{ rowData?.value }}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </p-tabPanel>
+    </p-tabView>
+</div>
+
+
+<div class="grid">
+    <div class="col-12">
+        <div class="flex justify-content-between py-3">
+            <div>
+                <button pButton pRipple
+                        (click)="goBack()"
+                        label="Back"
+                        icon="pi pi-angle-double-left"
+                        class="app-button-workflow"></button>
+            </div>
+            <div>
+                <button pButton pRipple
+                        (click)="completeTask()"
+                        icon="pi pi-check"
+                        label="Check"
+                        class="app-button-workflow"></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<ng-container *ngIf="contributionRevision">
+    <lcms-about-dialog
+        (onClose)="hideAboutDialog()"
+        [display]="displayAboutDialog"
+        [flowData]="contributionRevision.flowData">
+    </lcms-about-dialog>
+</ng-container>
+
+<lcms-contribution-revision-editor-dialog
+    (hideDialog)="hideEditorDialog()"
+    [showDialog]="displayEditorDialog"
+    [contributionRevision]="contributionRevision"
+    (onUpdate)="onUpdate($event)">
+</lcms-contribution-revision-editor-dialog>
+
+
+

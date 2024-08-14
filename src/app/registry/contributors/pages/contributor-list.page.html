@@ -1,110 +1,113 @@
-<div class="grid">
-    <div class="col-12">
-        <p-toolbar styleClass="app-toolbar">
-                <ng-template pTemplate="left">
-                    <div class="inter-bold uppercase text-white">ATM Member's List</div>
-<!--                    <div class="inter-bold uppercase text-white">{{ 'registry.contributor.list.title' | translate }}</div>-->
-                </ng-template>
-                <ng-template pTemplate="right">
-                    <form [formGroup]="searchForm">
-                        <div class="my-0">
-                            <input pInputText type="text"
-                                   formControlName="filter"
-                                   placeholder="Search..."
-                                   class="app-search-bar"/>
-                            <lcms-contributor-status-select
-                                formControlName="contributorStatus">
-                            </lcms-contributor-status-select>
-<!--                            <lcms-contributor-service-select-->
-<!--                                formControlName="militaryService">-->
-<!--                            </lcms-contributor-service-select>-->
-                        </div>
-                    </form>
-                </ng-template>
-            </p-toolbar>
-        <div class="app-list-card">
-            <p-table
-                dataKey="id"
-                [value]="(contributors$|async)?.data || []"
-                [lazy]="true"
-                (onLazyLoad)="loadContributors($event)"
-                [globalFilterFields]="['contributorNo']"
-                [rowHover]="true"
-                [showCurrentPageReport]="true">
-                <ng-template pTemplate="header">
-                    <tr>
-                        <th class="text-left col-2 text-black-alpha-90">{{
-                                'registry.contributor.list.columns.militaryNo' | translate }}</th>
-                        <th class="col-2 text-left text-black-alpha-90">{{ 'registry.contributor.list.columns.rank' |
-                            translate }}</th>
-                        <th class="text-left text-black-alpha-90">{{ 'registry.contributor.list.columns.name' | translate }}</th>
-                        <th class="text-left col-2 text-black-alpha-90">{{ 'registry.contributor.list.columns.nricNo'
-                            | translate }}</th>
-                        <th class="col-1 text-center text-black-alpha-90">Service</th>
-                        <th class="col-1 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.status' | translate }}</th>
-                        <th class="col-1 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.action' | translate }}</th>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="body" let-rowData>
-                    <tr>
-                        <td class="text-left">
-                            <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
-                        </td>
+<p-toolbar styleClass="app-toolbar">
+    <ng-template pTemplate="left">
+        <div class="inter-bold uppercase text-white">ATM Member's List</div>
+        <!--                    <div class="inter-bold uppercase text-white">{{ 'registry.contributor.list.title' | translate }}</div>-->
+    </ng-template>
+    <ng-template pTemplate="right">
+        <form [formGroup]="searchForm">
+            <div class="my-0">
+                <input pInputText type="text"
+                       formControlName="filter"
+                       placeholder="Search..."
+                       class="app-search-bar"/>
+                <lcms-contributor-status-select
+                    formControlName="contributorStatus">
+                </lcms-contributor-status-select>
+                <!--                            <lcms-contributor-service-select-->
+                <!--                                formControlName="militaryService">-->
+                <!--                            </lcms-contributor-service-select>-->
+            </div>
+        </form>
+    </ng-template>
+</p-toolbar>
 
-                        <td class="text-left">
-                            {{ rowData?.currentService?.rankCode?.description }}
-                        </td>
+<div class="app-list-card">
+    <p-table
+        dataKey="id"
+        [value]="(contributors$|async)?.data || []"
+        [lazy]="true"
+        (onLazyLoad)="loadContributors($event)"
+        [globalFilterFields]="['contributorNo']"
+        [rowHover]="true"
+        [showCurrentPageReport]="true">
+        <ng-template pTemplate="header">
+            <tr>
+                <th class="text-left col-2 text-black-alpha-90">{{
+                        'registry.contributor.list.columns.militaryNo' | translate
+                    }}
+                </th>
+                <th class="col-2 text-left text-black-alpha-90">{{
+                        'registry.contributor.list.columns.rank' |
+                            translate
+                    }}
+                </th>
+                <th class="text-left text-black-alpha-90">{{ 'registry.contributor.list.columns.name' | translate }}</th>
+                <th class="text-left col-2 text-black-alpha-90">{{
+                        'registry.contributor.list.columns.nricNo'
+                            | translate
+                    }}
+                </th>
+                <th class="col-1 text-center text-black-alpha-90">Service</th>
+                <th class="col-1 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.status' | translate }}</th>
+                <th class="col-1 text-center text-black-alpha-90">{{ 'registry.contributor.list.columns.action' | translate }}</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rowData>
+            <tr>
+                <td class="text-left">
+                    <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
+                </td>
 
-                        <td class="text-left">
-                            {{ rowData?.name | truncate:20 }}
-                        </td>
+                <td class="text-left">
+                    {{ rowData?.currentService?.rankCode?.description }}
+                </td>
 
-                        <td class="text-left">
-                            <lcms-clipboard-copy [textToCopy]="rowData?.nricNo"></lcms-clipboard-copy>
-                        </td>
+                <td class="text-left">
+                    {{ rowData?.name | truncate:20 }}
+                </td>
 
-                        <td class="text-center">
+                <td class="text-left">
+                    <lcms-clipboard-copy [textToCopy]="rowData?.nricNo"></lcms-clipboard-copy>
+                </td>
+
+                <td class="text-center">
                             <span
                                 [class]="'contributor-service-badge military-service-' + rowData?.currentService?.militaryService.toLowerCase()">
                             {{ rowData?.currentService?.militaryService | militaryServicePipe }}
                             </span>
-                        </td>
+                </td>
 
-                        <td class="text-center">
+                <td class="text-center">
                             <span [class]="'contributor-badge status-' + rowData?.contributorStatus.toLowerCase()">
                                 {{ rowData?.contributorStatus | contributorStatusPipe }}
                             </span>
-                        </td>
-                        <td class="text-center">
-                            <p-button pRipple
-                                      class="lcms-list-menu-icon"
-                                      [pTooltip]="'View'"
-                                      [icon]="'pi pi-eye'"
-                                      (click)="view(rowData)">
-                            </p-button>
-                        </td>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="summary">
-                    <div class="flex align-items-center justify-content-center">
-                        In total there are
-                        {{ (contributors$|async)?.totalSize }}
-                        ATM Members.
-                    </div>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                    <div class="p-d-flex p-ai-center p-jc-between">
-                        No data.
-                    </div>
-                </ng-template>
-            </p-table>
-            <p-paginator
-                (onPageChange)="loadContributors($event)"
-                [rows]="LIMIT"
-                [totalRecords]="(contributors$|async)?.totalSize || 0"
-                [rowsPerPageOptions]="[10, 20, 30]"/>
-        </div>
-    </div>
+                </td>
+                <td class="text-center">
+                    <p-button pRipple
+                              class="lcms-list-menu-icon"
+                              [pTooltip]="'View'"
+                              [icon]="'pi pi-eye'"
+                              (click)="view(rowData)">
+                    </p-button>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+            <div class="flex align-items-center justify-content-center text-base">
+                In total there are
+                {{ (contributors$|async)?.totalSize }}
+                ATM Members.
+            </div>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <div class="flex align-items-center justify-content-center text-base">No data.</div>
+        </ng-template>
+    </p-table>
+    <p-paginator
+        (onPageChange)="loadContributors($event)"
+        [rows]="LIMIT"
+        [totalRecords]="(contributors$|async)?.totalSize || 0"
+        [rowsPerPageOptions]="[10, 20, 30]"/>
 </div>
 
 <p-toast></p-toast>

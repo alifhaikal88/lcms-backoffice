@@ -12,7 +12,6 @@
             <div>
                 <p-button
                     icon="pi pi-ellipsis-v"
-                    styleClass="p-button-rounded p-button-text p-button-md"
                     class="lcms-task-menu-icon"
                     (click)="onShowMenu($event,actionContextMenu)">
                 </p-button>
@@ -28,25 +27,25 @@
     <div class="formgrid grid"
          *ngIf="educationWithdrawalTask && educationWithdrawalTask?.document as document">
         <div class="field col-4 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Military No</label>
+            <label class="app-card-label">Military No</label>
             <p>{{ document.militaryNo }}</p>
         </div>
         <div class="field col-4 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Contributor</label>
+            <label class="app-card-label">Contributor</label>
             <p class="font-bold">
                 <lcms-infoslide-tooltip [label]="document?.contributor.name"
                                         [data]="document?.contributor"></lcms-infoslide-tooltip>
             </p>
         </div>
         <div class="field col-4 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Account</label>
+            <label class="app-card-label">Account</label>
             <p class="font-bold">
                 <lcms-infoslide-tooltip [label]="document?.account.accountNo"
                                         [data]="document?.account"></lcms-infoslide-tooltip>
             </p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">University</label>
+            <label class="app-card-label">University</label>
             <p>{{ document.universityCode?.description }}</p>
         </div>
         <div class="field col-4">
@@ -54,7 +53,7 @@
             <p>{{ document.withdrawalSource }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Service</label>
+            <label class="app-card-label">Service</label>
             <p>{{ document.contributor?.currentService?.militaryService }}</p>
         </div>
     </div>
@@ -62,7 +61,7 @@
 
 <div class="flex gap-3">
     <div class="col-9 flex flex-column p-0">
-        <div class="p-card mb-3 p-5 border-none border-round-3xl shadow-none flex-column flex-grow-1 flex-shrink-0 flex-auto">
+        <div class="app-card flex-auto">
             <p-tabView>
                 <p-tabPanel header="Documents">
                     <lcms-education-withdrawal-document-table [educationWithdrawal]="this.educationWithdrawal"
@@ -81,65 +80,60 @@
             </p-tabView>
         </div>
     </div>
-    <div class="flex-grow">
-        <div class="l-number-card p-card mb-3 p-5 border-none border-round-3xl shadow-none">
-            <div class="grid">
-                <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">Entitled</label>
+    <div class="app-card flex-grow-1">
+          <div class="flex flex-column justify-content-between flex-grow-1">
+                <div class="mb-6">
+                    <label class="app-card-label">Entitled</label>
                     <p>{{ educationWithdrawalTask?.document.entitledAmount | number:'1.2-2' }} </p>
                 </div>
-                <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">Approved</label>
+                <div class="mb-6">
+                    <label class="app-card-label">Approved</label>
                     <p>{{ educationWithdrawalTask?.document.approvedAmount | number:'1.2-2' }} </p>
                 </div>
-                <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">From Contribution</label>
+                <div class="mb-6">
+                    <label class="app-card-label">From Contribution</label>
                     <p>{{ educationWithdrawalTask?.document.contributionPortion | number:'1.2-2' }} </p>
                 </div>
-                <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">From Dividend</label>
+                <div class="mb-6">
+                    <label class="app-card-label">From Dividend</label>
                     <p>{{ educationWithdrawalTask?.document.dividendPortion | number:'1.2-2' }} </p>
                 </div>
-                <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">Account No</label>
+                <div class="mb-6">
+                    <label class="app-card-label">Account No</label>
                     <p>{{ educationWithdrawalTask?.document.account?.accountNo }}</p>
                 </div>
 
-                <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">Account Status</label>
+                <div class="mb-6">
+                    <label class="app-card-label">Account Status</label>
                     <p>{{ educationWithdrawalTask?.document.account?.accountStatus }}</p>
                 </div>
-                <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">Account Type</label>
+                <div>
+                    <label class="app-card-label">Account Type</label>
                     <p>{{ educationWithdrawalTask?.document.account?.accountType }}</p>
-                </div>            </div>
+            </div>
         </div>
     </div>
 </div>
 
-<div class="grid">
-    <div class="col-12">
-        <div class="flex justify-content-between py-3">
-            <div>
-                <button pButton pRipple
-                        (click)="goBack()"
-                        label="Back"
-                        icon="pi pi-angle-double-left"
-                        class="app-button-workflow"></button>
-            </div>
-            <div>
-                <button pButton pRipple
-                        (click)="rejectTask()"
-                        label="Reject"
-                        icon="pi pi-trash"
-                        class="app-button-workflow mr-2"></button>
-                <button pButton pRipple
-                        (click)="completeTask()"
-                        icon="pi pi-check"
-                        label="Verify"
-                        class="l-button w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"></button>
-            </div>
-        </div>
+<div class="flex justify-content-between">
+    <div>
+        <button pButton pRipple
+                (click)="goBack()"
+                label="Back"
+                icon="pi pi-angle-double-left"
+                class="app-button-workflow"></button>
+    </div>
+    <div>
+        <button pButton pRipple
+                (click)="rejectTask()"
+                label="Reject"
+                icon="pi pi-trash"
+                class="app-button-workflow mr-2"></button>
+        <button pButton pRipple
+                (click)="completeTask()"
+                icon="pi pi-check"
+                label="Verify"
+                class="app-button-workflow"></button>
     </div>
 </div>
 

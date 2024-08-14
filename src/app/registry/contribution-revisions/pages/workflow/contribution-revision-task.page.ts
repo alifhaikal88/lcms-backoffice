@@ -17,6 +17,12 @@ import {
     loadContributionRevisionAction,
     resetContributionRevisionAction
 } from "@app/registry/contribution-revisions/store/contribution-revision.action";
+import {
+    ContributionRevisionRegisterPage
+} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-register.page";
+import {
+    ContributionRevisionCheckPage
+} from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-check.page";
 
 @Component({
     selector: 'lcms-contribution-revision-task-page',
@@ -54,10 +60,12 @@ export class ContributionRevisionTaskPage implements OnDestroy, OnChanges {
                 case FlowState.REQUESTED:
                     break;
                 case FlowState.REGISTERED:
+                    this.componentRef = this.viewContainerRef.createComponent(ContributionRevisionRegisterPage);
                     break;
                 case FlowState.VERIFIED:
                     break;
                 case FlowState.CHECKED:
+                    this.componentRef = this.viewContainerRef.createComponent(ContributionRevisionCheckPage);
                     break;
                 case FlowState.APPROVED:
                     break;

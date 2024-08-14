@@ -1,104 +1,97 @@
-<div class="grid">
-    <div class="col-12">
-        <p-toolbar styleClass="app-toolbar">
-            <ng-template pTemplate="left">
-                <div class="inter-bold uppercase text-white">Contributor Service List</div>
-            </ng-template>
-            <ng-template pTemplate="right">
-                <form [formGroup]="searchForm">
-                    <div class="my-0">
-                        <input pInputText type="text"
-                               formControlName="filter"
-                               placeholder="Search..."
-                              class="app-search-bar"/>
-                        <lcms-contributor-service-status-select
-                            formControlName="serviceStatus">
-                        </lcms-contributor-service-status-select>
-                    </div>
-                </form>
-            </ng-template>
-        </p-toolbar>
-        <div class="app-list-card">
-            <p-table
-                dataKey="id"
-                [value]="(contributorServices$|async)?.data || []"
-                [totalRecords]="(contributorServices$|async)?.totalSize || 0"
-                [lazy]="true"
-                (onLazyLoad)="loadContributorServices($event)"
-                [globalFilterFields]="['code', 'description']"
-                [rowHover]="true"
-                [showCurrentPageReport]="true"
-                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
-                <ng-template pTemplate="header">
-                    <tr>
-                        <th
-                            class="col-2 text-left text-black-alpha-90">Military No</th>
-                        <th class="col-2 text-left text-black-alpha-90">Rank</th>
-                        <th class="text-left text-black-alpha-90">Name</th>
-                        <th class="col-2 text-left text-black-alpha-90">Nric No</th>
-                        <th class="col-1 text-center text-black-alpha-90">Service</th>
-                        <th class="col-1 text-center text-black-alpha-90">Status</th>
-                        <th class="col-1 text-center text-black-alpha-90">Action</th>
-                    </tr>
-                </ng-template>
-                <ng-template let-rowData pTemplate="body">
-                    <tr>
-                        <td class="text-left">
-                            <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
-                        </td>
-                        <td class="text-left">
-                            {{ rowData?.rankCode?.description }}
-                        </td>
-                        <td class="text-left">
-                            {{ rowData?.contributor?.name }}
-                        </td>
-                        <td class="text-left">
-                            <lcms-clipboard-copy [textToCopy]="rowData?.contributor?.nricNo"></lcms-clipboard-copy>
-                        </td>
-                        <td class="text-center">
+<p-toolbar styleClass="app-toolbar">
+    <ng-template pTemplate="left">
+        <div class="inter-bold uppercase text-white">Contributor Service List</div>
+    </ng-template>
+    <ng-template pTemplate="right">
+        <form [formGroup]="searchForm">
+            <div class="my-0">
+                <input pInputText type="text"
+                       formControlName="filter"
+                       placeholder="Search..."
+                       class="app-search-bar"/>
+                <lcms-contributor-service-status-select
+                    formControlName="serviceStatus">
+                </lcms-contributor-service-status-select>
+            </div>
+        </form>
+    </ng-template>
+</p-toolbar>
+
+<div class="app-list-card">
+    <p-table
+        dataKey="id"
+        [value]="(contributorServices$|async)?.data || []"
+        [totalRecords]="(contributorServices$|async)?.totalSize || 0"
+        [lazy]="true"
+        (onLazyLoad)="loadContributorServices($event)"
+        [globalFilterFields]="['code', 'description']"
+        [rowHover]="true"
+        [showCurrentPageReport]="true"
+        [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+        <ng-template pTemplate="header">
+            <tr>
+                <th
+                    class="col-2 text-left text-black-alpha-90">Military No</th>
+                <th class="col-2 text-left text-black-alpha-90">Rank</th>
+                <th class="text-left text-black-alpha-90">Name</th>
+                <th class="col-2 text-left text-black-alpha-90">Nric No</th>
+                <th class="col-1 text-center text-black-alpha-90">Service</th>
+                <th class="col-1 text-center text-black-alpha-90">Status</th>
+                <th class="col-1 text-center text-black-alpha-90">Action</th>
+            </tr>
+        </ng-template>
+        <ng-template let-rowData pTemplate="body">
+            <tr>
+                <td class="text-left">
+                    <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
+                </td>
+                <td class="text-left">
+                    {{ rowData?.rankCode?.description }}
+                </td>
+                <td class="text-left">
+                    {{ rowData?.contributor?.name }}
+                </td>
+                <td class="text-left">
+                    <lcms-clipboard-copy [textToCopy]="rowData?.contributor?.nricNo"></lcms-clipboard-copy>
+                </td>
+                <td class="text-center">
                             <span
                                 [class]="'contributor-service-badge military-service-' + rowData?.rankCode?.militaryService.toLowerCase()">
                             {{ rowData?.rankCode?.militaryService | militaryServicePipe }}
                             </span>
-                        </td>
-                        <td class="text-center">
+                </td>
+                <td class="text-center">
                             <span [class]="'contributor-service-badge status-' + rowData?.serviceStatus.toLowerCase()">
                                 {{ rowData?.serviceStatus | contributorServiceStatusPipe }}
                             </span>
-                        </td>
-                        <td class="text-center">
-                            <p-button pRipple
-                                      class="lcms-list-menu-icon"
-                                      [pTooltip]="'View'"
-                                      [icon]="'pi pi-eye'"
-                                      (click)="view(rowData)">
-                            </p-button>
-                        </td>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="footer">
-                    <tr>
-                        <td colspan="12" class="bg-white border-0">
-                            <div class="flex align-items-center justify-content-center">
-                                In total, there are {{ (contributorServices$|async)?.totalSize }} contributor
-                                accounts.
-                            </div>
-                        </td>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                    <div class="p-d-flex p-ai-center p-jc-between">
-                        No data.
-                    </div>
-                </ng-template>
-            </p-table>
-            <p-paginator
-                (onPageChange)="loadContributorServices($event)"
-                [rows]="LIMIT"
-                [totalRecords]="(contributorServices$|async)?.totalSize || 0"
-                [rowsPerPageOptions]="[10, 20, 30]"/>
-        </div>
-    </div>
+                </td>
+                <td class="text-center">
+                    <p-button pRipple
+                              class="lcms-list-menu-icon"
+                              [pTooltip]="'View'"
+                              [icon]="'pi pi-eye'"
+                              (click)="view(rowData)">
+                    </p-button>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+            <div class="flex align-items-center justify-content-center text-base">
+                In total, there are {{ (contributorServices$|async)?.totalSize }} contributor
+                accounts.
+            </div>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <div class="p-d-flex p-ai-center p-jc-between">
+                No data.
+            </div>
+        </ng-template>
+    </p-table>
+    <p-paginator
+        (onPageChange)="loadContributorServices($event)"
+        [rows]="LIMIT"
+        [totalRecords]="(contributorServices$|async)?.totalSize || 0"
+        [rowsPerPageOptions]="[10, 20, 30]"/>
 </div>
 
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>

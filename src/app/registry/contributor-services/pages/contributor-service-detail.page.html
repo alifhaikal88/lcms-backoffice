@@ -17,19 +17,16 @@
             </p-chip>
             <p-button
                 icon="pi pi-print"
-                styleClass="p-button-rounded p-button-text p-button-md mr-2"
                 class="lcms-task-menu-icon"
                 (click)="onShowMenu($event,printContextMenu)">
             </p-button>
             <p-button
                 icon="pi pi-ellipsis-v"
-                styleClass="p-button-rounded p-button-text p-button-md mr-2"
                 class="lcms-task-menu-icon"
                 (click)="onShowMenu($event,actionContextMenu)">
             </p-button>
             <p-button
                 icon="pi pi-angle-double-left"
-                styleClass="p-button-rounded p-button-text p-button-md"
                 class="lcms-task-menu-icon"
                 (click)="back()">
             </p-button>
@@ -42,26 +39,26 @@
     </div>
     <div class="formgrid grid lcms-task-card-field">
         <div class="field col-4 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">NRIC</label>
+            <label class="app-card-label">NRIC</label>
             <p>
                 <lcms-infoslide-tooltip [label]="contributorService?.contributor?.nricNo"
                                         [data]="contributorService?.contributor"></lcms-infoslide-tooltip>
             </p>
         </div>
         <div class="field col-4 mb-6">
-            <label class="text-gray-900 uppercase text-sm font-bold">Start Date</label>
+            <label class="app-card-label">Start Date</label>
             <p>{{ contributorService?.startDate ? contributorService?.startDate : ('general.NA' | translate) }}</p>
         </div>
         <div class="field col-4 m-0">
-            <label class="text-gray-900 uppercase text-sm font-bold">Commissioned Date</label>
+            <label class="app-card-label">Commissioned Date</label>
             <p>{{ contributorService?.commissionedDate ? contributorService?.commissionedDate : ('general.NA' | translate) }}</p>
         </div>
         <div class="field col-4 m-0">
-            <label class="text-gray-900 uppercase text-sm font-bold">End Date</label>
+            <label class="app-card-label">End Date</label>
             <p>{{ contributorService?.endDate ? contributorService?.endDate : ('general.NA' | translate) }}</p>
         </div>
         <div class="field col-4 m-0">
-            <label class="text-gray-900 uppercase text-sm font-bold">Rank</label>
+            <label class="app-card-label">Rank</label>
             <p>{{ contributorService?.rankCode?.code }} - {{ contributorService?.rankCode?.description }}
                 - {{ contributorService?.rankCode?.rankType | rankTypePipe }}</p>
         </div>
@@ -132,23 +129,23 @@
                         <td colspan="6">
                             <div class="formgrid grid py-6">
                                 <div class="field col-6 mb-6">
-                                    <label class="text-gray-900 uppercase text-sm font-bold">Opening Balance</label>
+                                    <label class="app-card-label">Opening Balance</label>
                                     <p>{{ rowData?.openingBalance ? rowData?.openingBalance : ('general.NA' | translate) }}</p>
                                 </div>
                                 <div class="field col-6 mb-6">
-                                    <label class="text-gray-900 uppercase text-sm font-bold">Current Balance</label>
+                                    <label class="app-card-label">Current Balance</label>
                                     <p>{{ rowData?.currentBalance ? rowData?.currentBalance : ('general.NA' | translate) }}</p>
                                 </div>
                                 <div class="field col-6 mb-6">
-                                    <label class="text-gray-900 uppercase text-sm font-bold">Start</label>
+                                    <label class="app-card-label">Start</label>
                                     <p>{{ rowData?.startDate ? rowData?.startDate : ('general.NA' | translate) }}</p>
                                 </div>
                                 <div class="field col-6 mb-6">
-                                    <label class="text-gray-900 uppercase text-sm font-bold">Dormant</label>
+                                    <label class="app-card-label">Dormant</label>
                                     <p>{{ rowData?.dormantDate ? rowData?.dormantDate : ('general.NA' | translate) }}</p>
                                 </div>
                                 <div class="field col-6">
-                                    <label class="text-gray-900 uppercase text-sm font-bold">End</label>
+                                    <label class="app-card-label">End</label>
                                     <p>{{ rowData?.endDate ? rowData?.endDate : ('general.NA' | translate) }}</p>
                                 </div>
                             </div>

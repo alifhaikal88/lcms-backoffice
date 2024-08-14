@@ -17,40 +17,40 @@
             <p-divider></p-divider>
             <div class="formgrid grid">
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Military No</label>
+                    <label class="app-card-label">Military No</label>
                     <p>{{ programWithdrawalTask?.document.militaryNo }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Name</label>
+                    <label class="app-card-label">Name</label>
                     <p>{{ programWithdrawalTask?.document.contributor?.name }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Status</label>
+                    <label class="app-card-label">Status</label>
                     <p>{{ programWithdrawalTask?.document.contributor?.contributorStatus }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Service</label>
+                    <label class="app-card-label">Service</label>
                     <p>{{ programWithdrawalTask?.document.contributor?.currentService?.militaryService }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Source</label>
+                    <label class="app-card-label">Source</label>
                     <p>{{ programWithdrawalTask?.document.withdrawalSource }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Type</label>
+                    <label class="app-card-label">Type</label>
                     <p>{{ programWithdrawalTask?.document.withdrawalType }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Status</label>
+                    <label class="app-card-label">Status</label>
                     <p>{{ programWithdrawalTask?.document.withdrawalStatus }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Program</label>
+                    <label class="app-card-label">Program</label>
                     <p>{{ programWithdrawalTask?.document.program?.code }}
                         - {{ programWithdrawalTask?.document.program?.description }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Program Date</label>
+                    <label class="app-card-label">Program Date</label>
                     <p>{{ programWithdrawalTask?.document.program?.startDate | date:'yyyy-MM-dd' }}
                         - {{ programWithdrawalTask?.document.program?.endDate | date:'yyyy-MM-dd' }}</p>
                 </div>
@@ -75,32 +75,32 @@
         <div>
             <div class="p-card flex-column flex-grow-1 flex-shrink-1 flex-auto mt-2 px-3 py-3l-number-card">
                 <div class="formgrid grid">
-                    <div class="field col-12">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Entitled</label>
+                    <div class="mb-6">
+                        <label class="app-card-label">Entitled</label>
                         <p>{{ programWithdrawalTask?.document.entitledAmount | number:'1.2-2' }} </p>
                     </div>
-                    <div class="field col-12">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Approved</label>
+                    <div class="mb-6">
+                        <label class="app-card-label">Approved</label>
                         <p>{{ programWithdrawalTask?.document.approvedAmount | number:'1.2-2' }} </p>
                     </div>
-                    <div class="field col-12">
-                        <label class="text-gray-900 uppercase text-sm font-bold">From Contribution</label>
+                    <div class="mb-6">
+                        <label class="app-card-label">From Contribution</label>
                         <p>{{ programWithdrawalTask?.document.contributionPortion | number:'1.2-2' }} </p>
                     </div>
-                    <div class="field col-12">
-                        <label class="text-gray-900 uppercase text-sm font-bold">From Dividend</label>
+                    <div class="mb-6">
+                        <label class="app-card-label">From Dividend</label>
                         <p>{{ programWithdrawalTask?.document.dividendPortion | number:'1.2-2' }} </p>
                     </div>
-                    <div class="field col-12">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Account No</label>
+                    <div class="mb-6">
+                        <label class="app-card-label">Account No</label>
                         <p>{{ programWithdrawalTask?.document.account?.accountNo }}</p>
                     </div>
-                    <div class="field col-12">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Account Status</label>
+                    <div class="mb-6">
+                        <label class="app-card-label">Account Status</label>
                         <p>{{ programWithdrawalTask?.document.account?.accountStatus }}</p>
                     </div>
-                    <div class="field col-12">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Account Type</label>
+                    <div class="mb-6">
+                        <label class="app-card-label">Account Type</label>
                         <p>{{ programWithdrawalTask?.document.account?.accountType }}</p>
                     </div>
                 </div>

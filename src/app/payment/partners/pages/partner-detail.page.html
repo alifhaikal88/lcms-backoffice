@@ -12,19 +12,16 @@
             </p-chip>
             <p-button
                 icon="pi pi-print"
-                styleClass="p-button-rounded p-button-text p-button-md mr-2"
                 class="lcms-task-menu-icon"
                 (click)="onShowMenu($event,printContextMenu)">
             </p-button>
             <p-button
                 icon="pi pi-ellipsis-v"
-                styleClass="p-button-rounded p-button-text p-button-md mr-2"
                 class="lcms-task-menu-icon"
                 (click)="onShowMenu($event,actionContextMenu)">
             </p-button>
             <p-button
                 icon="pi pi-times"
-                styleClass="p-button-rounded p-button-text p-button-md"
                 class="lcms-task-menu-icon"
                 (click)="back()">
             </p-button>
@@ -37,21 +34,21 @@
 
     <div class="formgrid grid lcms-task-card-field">
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Code</label>
+            <label class="app-card-label">Code</label>
             <p>
                 <lcms-clipboard-copy [textToCopy]="partner?.identityNo"></lcms-clipboard-copy>
             </p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Name</label>
+            <label class="app-card-label">Name</label>
             <p>{{ partner?.name }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Method</label>
+            <label class="app-card-label">Method</label>
             <p>{{ partner?.paymentMethod | paymentMethodPipe }}</p>
         </div>
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Current Balance</label>
+            <label class="app-card-label">Current Balance</label>
             <p>{{ partner?.currentBalance | number:'1.2-2' }}</p>
         </div>
     </div>
@@ -63,39 +60,39 @@
             <p-tabPanel header="Additional Infos">
                 <div class="formgrid grid">
                     <div class="field col-4">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Email</label>
+                        <label class="app-card-label">Email</label>
                         <p>{{ partner?.email }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Phone</label>
+                        <label class="app-card-label">Phone</label>
                         <p>{{ partner?.phone }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Mobile</label>
+                        <label class="app-card-label">Mobile</label>
                         <p>{{ partner?.mobile }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Address1</label>
+                        <label class="app-card-label">Address1</label>
                         <p>{{ partner?.address1 }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Address2</label>
+                        <label class="app-card-label">Address2</label>
                         <p>{{ partner?.address2 }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Address3</label>
+                        <label class="app-card-label">Address3</label>
                         <p>{{ partner?.address3 }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Postcode</label>
+                        <label class="app-card-label">Postcode</label>
                         <p>{{ partner?.postcode }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Bank</label>
+                        <label class="app-card-label">Bank</label>
                         <p>{{ partner?.bankCode?.code }}</p>
                     </div>
                     <div class="field col-4">
-                        <label class="text-gray-900 uppercase text-sm font-bold">Bank Account No</label>
+                        <label class="app-card-label">Bank Account No</label>
                         <p>{{ partner?.bankAccountNo }}</p>
                     </div>
                 </div>

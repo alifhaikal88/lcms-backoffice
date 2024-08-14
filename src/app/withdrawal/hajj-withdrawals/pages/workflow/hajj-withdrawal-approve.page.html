@@ -12,7 +12,6 @@
             <div>
                 <p-button
                     icon="pi pi-ellipsis-v"
-                    styleClass="p-button-rounded p-button-text p-button-md"
                     class="lcms-task-menu-icon"
                     (click)="onShowMenu($event,actionContextMenu)">
                 </p-button>
@@ -26,26 +25,26 @@
     <div class="formgrid grid lcms-task-card-field" *ngIf="hajjWithdrawalTask && hajjWithdrawalTask.document as
         document">
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Military No</label>
+            <label class="app-card-label">Military No</label>
             <p>{{ document.militaryNo }}</p>
         </div>
 
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Contributor</label>
+            <label class="app-card-label">Contributor</label>
             <p>
                 <lcms-contributor-tooltip [contributor]="document.contributor"></lcms-contributor-tooltip>
             </p>
         </div>
 
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Account</label>
+            <label class="app-card-label">Account</label>
             <p>
                 <lcms-contributor-account-tooltip [account]="document.account"></lcms-contributor-account-tooltip>
             </p>
         </div>
 
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Hajj Verified Date</label>
+            <label class="app-card-label">Hajj Verified Date</label>
             <p>{{ document.verifiedDate | date:'yyyy-MM-dd' }}</p>
         </div>
 
@@ -55,22 +54,22 @@
         </div>
 
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Source</label>
+            <label class="app-card-label">Source</label>
             <p>{{ document.withdrawalSource }}</p>
         </div>
 
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Service</label>
+            <label class="app-card-label">Service</label>
             <p>{{ document.contributor?.currentService?.militaryService }}</p>
         </div>
 
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Status</label>
+            <label class="app-card-label">Status</label>
             <p>{{ document.withdrawalStatus }}</p>
         </div>
 
         <div class="field col-4">
-            <label class="text-gray-900 uppercase text-sm font-bold">Status</label>
+            <label class="app-card-label">Status</label>
             <p>{{ document.contributor?.contributorStatus }}</p>
         </div>
     </div>
@@ -95,11 +94,11 @@
                 <p-tabPanel header="Additonal Information">
                     <div class="formgrid grid">
                         <div class="field col-4">
-                            <label class="text-gray-900 uppercase text-sm font-bold">Departure</label>
+                            <label class="app-card-label">Departure</label>
                             <p>{{ hajjWithdrawal?.departureDate | date:'yyyy-MM-dd' }}</p>
                         </div>
                         <div class="field col-4">
-                            <label class="text-gray-900 uppercase text-sm font-bold">Arrival</label>
+                            <label class="app-card-label">Arrival</label>
                             <p>{{ hajjWithdrawal?.arrivalDate | date:'yyyy-MM-dd' }}</p>
                         </div>
                     </div>
@@ -116,33 +115,33 @@
     <div class="flex-grow">
         <div class="l-number-card p-card">
             <div class="grid">
-                <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">Entitled</label>
+                <div class="mb-6">
+                    <label class="app-card-label">Entitled</label>
                     <p>{{ hajjWithdrawalTask.document.entitledAmount | number:'1.2-2' }} </p>
                 </div>
-                <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">Approved</label>
+                <div class="mb-6">
+                    <label class="app-card-label">Approved</label>
                     <p>{{ hajjWithdrawalTask.document.approvedAmount | number:'1.2-2' }} </p>
                 </div>
-                <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">From Contribution</label>
+                <div class="mb-6">
+                    <label class="app-card-label">From Contribution</label>
                     <p>{{ hajjWithdrawalTask.document.contributionPortion | number:'1.2-2' }} </p>
                 </div>
-                <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">From Dividend</label>
+                <div class="mb-6">
+                    <label class="app-card-label">From Dividend</label>
                     <p>{{ hajjWithdrawalTask.document.dividendPortion | number:'1.2-2' }} </p>
                 </div>
-                <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">Account No</label>
+                <div class="mb-6">
+                    <label class="app-card-label">Account No</label>
                     <p>{{ hajjWithdrawalTask.document.account?.accountNo }}</p>
                 </div>
 
-                <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">Account Status</label>
+                <div class="mb-6">
+                    <label class="app-card-label">Account Status</label>
                     <p>{{ hajjWithdrawalTask.document.account?.accountStatus }}</p>
                 </div>
-                <div class="field col-12">
-                    <label class="text-white uppercase text-sm font-bold">Account Type</label>
+                <div>
+                    <label class="app-card-label">Account Type</label>
                     <p>{{ hajjWithdrawalTask.document.account?.accountType }}</p>
                 </div>            </div>
         </div>
@@ -169,7 +168,7 @@
                     (click)="completeTask()"
                     icon="pi pi-check"
                     label="Approve"
-                    class="l-button w-9rem text-sm uppercase font-bold align-items-center border-round-3xl border-none"></button>
+                    class="app-button-workflow"></button>
             </div>
         </div>
     </div>

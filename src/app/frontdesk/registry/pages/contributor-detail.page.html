@@ -29,17 +29,17 @@
             <p-divider></p-divider>
             <div class="formgrid grid">
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Military No</label>
+                    <label class="app-card-label">Military No</label>
                     <p>
                         <lcms-clipboard-copy [textToCopy]="contributor?.militaryNo"></lcms-clipboard-copy>
                     </p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Name</label>
+                    <label class="app-card-label">Name</label>
                     <p>{{ contributor?.name }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Force</label>
+                    <label class="app-card-label">Force</label>
                     <p>
                     <span
                         [class]="'contributor-service-badge military-force-' + contributor?.currentService?.militaryForce.toLowerCase()">
@@ -48,7 +48,7 @@
                     </p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Service</label>
+                    <label class="app-card-label">Service</label>
                     <p>
                     <span
                         [class]="'contributor-service-badge military-service-' + contributor?.currentService?.militaryService.toLowerCase()">
@@ -57,19 +57,19 @@
                     </p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Marital</label>
+                    <label class="app-card-label">Marital</label>
                     <p>{{ contributor?.marital | maritalPipe }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Race</label>
+                    <label class="app-card-label">Race</label>
                     <p>{{ contributor?.race | racePipe }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Gender</label>
+                    <label class="app-card-label">Gender</label>
                     <p>{{ contributor?.gender | genderPipe }}</p>
                 </div>
                 <div class="field col-4">
-                    <label class="text-gray-900 uppercase text-sm font-bold">Religion</label>
+                    <label class="app-card-label">Religion</label>
                     <p>{{ contributor?.religion | religionPipe }}</p>
                 </div>
             </div>
@@ -138,15 +138,15 @@
                             <td colspan="5">
                                 <div class="formgrid grid">
                                     <div class="field col-6">
-                                        <label class="text-gray-900 uppercase text-sm font-bold">Start</label>
+                                        <label class="app-card-label">Start</label>
                                         <p>{{ rowData?.startDate }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-900 uppercase text-sm font-bold">End</label>
+                                        <label class="app-card-label">End</label>
                                         <p>{{ rowData?.endDate }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-900 uppercase text-sm font-bold">Rank</label>
+                                        <label class="app-card-label">Rank</label>
                                         <p>{{ rowData?.rankCode?.code }} - {{ rowData?.rankCode?.description }}</p>
                                     </div>
                                 </div>
@@ -228,23 +228,23 @@
                             <td colspan="6">
                                 <div class="formgrid grid">
                                     <div class="field col-6">
-                                        <label class="text-gray-900 uppercase text-sm font-bold">Opening Balance</label>
+                                        <label class="app-card-label">Opening Balance</label>
                                         <p>{{ rowData?.openingBalance }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-900 uppercase text-sm font-bold">Current Balance</label>
+                                        <label class="app-card-label">Current Balance</label>
                                         <p>{{ rowData?.currentBalance }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-900 uppercase text-sm font-bold">Start</label>
+                                        <label class="app-card-label">Start</label>
                                         <p>{{ rowData?.startDate }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-900 uppercase text-sm font-bold">Dormant</label>
+                                        <label class="app-card-label">Dormant</label>
                                         <p>{{ rowData?.dormantDate }}</p>
                                     </div>
                                     <div class="field col-6">
-                                        <label class="text-gray-900 uppercase text-sm font-bold">End</label>
+                                        <label class="app-card-label">End</label>
                                         <p>{{ rowData?.endDate }}</p>
                                     </div>
                                 </div>
