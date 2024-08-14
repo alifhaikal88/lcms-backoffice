@@ -1,101 +1,98 @@
-<div class="grid">
-    <div class="col-12">
-        <p-toolbar styleClass="app-toolbar">
-            <ng-template pTemplate="left">
-                <div class="inter-bold uppercase text-white">Contributor Account List</div>
-            </ng-template>
-            <ng-template pTemplate="right">
-                <form [formGroup]="searchForm">
-                    <div class="my-0">
-                        <input pInputText type="text"
-                               formControlName="filter"
-                               placeholder="Search..."
-                              class="app-search-bar"/>
-                        <lcms-contributor-account-status-select
-                            formControlName="accountStatus">
-                        </lcms-contributor-account-status-select>
-                    </div>
-                </form>
-            </ng-template>
-        </p-toolbar>
-        <div class="app-list-card">
-            <p-table
-                dataKey="id"
-                [value]="(contributorAccounts$|async)?.data || []"
-                [totalRecords]="(contributorAccounts$|async)?.totalSize || 0"
-                [lazy]="true"
-                (onLazyLoad)="loadContributorAccounts($event)"
-                [globalFilterFields]="['code', 'description']"
-                [rowHover]="true"
-                [showCurrentPageReport]="true"
-                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
-                <ng-template pTemplate="header">
-                    <tr>
-                        <th class="col-2 text-left text-black-alpha-90">Account No</th>
-                        <th class="text-left text-black-alpha-90">Name</th>
-                        <th class="col-1-5 text-center text-black-alpha-90">Type</th>
-                        <th class="col-1-5 text-center text-black-alpha-90">Start Date</th>
-                        <th class="col-1-5 text-center text-black-alpha-90">End Date</th>
-                        <th class="col-1-5 text-center text-black-alpha-90">Status</th>
-                        <th class="col-1 text-center text-black-alpha-90">Action</th>
-                    </tr>
-                </ng-template>
-                <ng-template let-rowData pTemplate="body">
-                    <tr>
-                        <td class="text-left">
-                            <lcms-clipboard-copy [textToCopy]="rowData?.accountNo"></lcms-clipboard-copy>
-                        </td>
-                        <td class="text-left">
-                            {{ rowData?.contributor?.name }}
-                        </td>
-                        <td class="text-center">
+<p-toolbar styleClass="app-toolbar">
+    <ng-template pTemplate="left">
+        <div class="inter-bold uppercase text-white">Contributor Account List</div>
+    </ng-template>
+    <ng-template pTemplate="right">
+        <form [formGroup]="searchForm">
+            <div class="my-0">
+                <input pInputText type="text"
+                       formControlName="filter"
+                       placeholder="Search..."
+                       class="app-search-bar"/>
+                <lcms-contributor-account-status-select
+                    formControlName="accountStatus">
+                </lcms-contributor-account-status-select>
+            </div>
+        </form>
+    </ng-template>
+</p-toolbar>
+
+<div class="app-list-card">
+    <p-table
+        dataKey="id"
+        [value]="(contributorAccounts$|async)?.data || []"
+        [totalRecords]="(contributorAccounts$|async)?.totalSize || 0"
+        [lazy]="true"
+        (onLazyLoad)="loadContributorAccounts($event)"
+        [globalFilterFields]="['code', 'description']"
+        [rowHover]="true"
+        [showCurrentPageReport]="true"
+        [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+        <ng-template pTemplate="header">
+            <tr>
+                <th class="col-2 text-left text-black-alpha-90">Account No</th>
+                <th class="text-left text-black-alpha-90">Name</th>
+                <th class="col-1-5 text-center text-black-alpha-90">Type</th>
+                <th class="col-1-5 text-center text-black-alpha-90">Start Date</th>
+                <th class="col-1-5 text-center text-black-alpha-90">End Date</th>
+                <th class="col-1-5 text-center text-black-alpha-90">Status</th>
+                <th class="col-1 text-center text-black-alpha-90">Action</th>
+            </tr>
+        </ng-template>
+        <ng-template let-rowData pTemplate="body">
+            <tr>
+                <td class="text-left">
+                    <lcms-clipboard-copy [textToCopy]="rowData?.accountNo"></lcms-clipboard-copy>
+                </td>
+                <td class="text-left">
+                    {{ rowData?.contributor?.name }}
+                </td>
+                <td class="text-center">
                             <span [class]="'contributor-account-badge type-' + rowData?.accountType.toLowerCase()">
                                 {{ rowData?.accountType | contributorAccountTypePipe }}
                             </span>
-                        </td>
-                        <td class="text-center">
-                            {{ rowData?.startDate }}
-                        </td>
-                        <td class="text-center">
-                            {{ rowData?.endDate }}
-                        </td>
-                        <td class="text-center">
+                </td>
+                <td class="text-center">
+                    {{ rowData?.startDate }}
+                </td>
+                <td class="text-center">
+                    {{ rowData?.endDate }}
+                </td>
+                <td class="text-center">
                             <span [class]="'contributor-account-badge status-' + rowData?.accountStatus.toLowerCase()">
                                 {{ rowData?.accountStatus | contributorAccountStatusPipe }}
                             </span>
-                        </td>
-                        <td class="text-center">
-                            <p-button pRipple
-                                      class="lcms-list-menu-icon"
-                                      [pTooltip]="'View'"
-                                      [icon]="'pi pi-eye'"
-                                      (click)="view(rowData)">
-                            </p-button>
-                        </td>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="footer">
-                    <tr>
-                        <td colspan="12" class="bg-white border-0">
-                            <div class="flex align-items-center justify-content-center">
-                                In total there are {{ (contributorAccounts$|async)?.totalSize }} contributor accounts.
-                            </div>
-                        </td>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                    <div class="flex align-content-center justify-content-center">
-                        No data.
+                </td>
+                <td class="text-center">
+                    <p-button pRipple
+                              class="lcms-list-menu-icon"
+                              [pTooltip]="'View'"
+                              [icon]="'pi pi-eye'"
+                              (click)="view(rowData)">
+                    </p-button>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+            <tr>
+                <td colspan="12" class="bg-white border-0">
+                    <div class="flex align-items-center justify-content-center">
+                        In total there are {{ (contributorAccounts$|async)?.totalSize }} contributor accounts.
                     </div>
-                </ng-template>
-            </p-table>
-            <p-paginator
-                (onPageChange)="loadContributorAccounts($event)"
-                [rows]="LIMIT"
-                [totalRecords]="(contributorAccounts$|async)?.totalSize || 0"
-                [rowsPerPageOptions]="[10, 20, 30]"/>
-        </div>
-    </div>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <div class="flex align-content-center justify-content-center">
+                No data.
+            </div>
+        </ng-template>
+    </p-table>
+    <p-paginator
+        (onPageChange)="loadContributorAccounts($event)"
+        [rows]="LIMIT"
+        [totalRecords]="(contributorAccounts$|async)?.totalSize || 0"
+        [rowsPerPageOptions]="[10, 20, 30]"/>
 </div>
 
 <p-confirmDialog [style]="{ width: '450px' }"></p-confirmDialog>
