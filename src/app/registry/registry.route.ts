@@ -69,6 +69,9 @@ import {
     ContributorRevisionReportPage
 } from "@app/registry/contributor-revisions/pages/inbox/contributor-revision-report.page";
 import {InstructionCodeListPage} from "@app/registry/instruction-codes/pages/instruction-code-list.page";
+import {
+    ContributionInstructionListPage
+} from "@app/registry/contribution-instructions/pages/contribution-instruction-list.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -151,6 +154,11 @@ import {InstructionCodeListPage} from "@app/registry/instruction-codes/pages/ins
                 path: 'contributor-accounts/:uuid',
                 data: {breadcrumb: 'Contributor Account Detail'},
                 component: ContributorAccountDetailPage
+            },
+            {
+                path: 'contribution-instructions',
+                data: {breadcrumb: 'Contributor Instruction List'},
+                component: ContributionInstructionListPage
             },
             {
                 path: 'contributor-revisions/inbox',

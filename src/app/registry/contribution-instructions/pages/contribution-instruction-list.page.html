@@ -1,0 +1,85 @@
+<div class="grid">
+    <div class="col-12">
+        <p-toolbar styleClass="app-toolbar">
+            <ng-template pTemplate="left">
+                <div class="inter-bold uppercase text-white">Contribution Instructions</div>
+            </ng-template>
+            <ng-template pTemplate="right">
+                <form [formGroup]="searchForm">
+                    <div class="my-0">
+                        <input pInputText type="text"
+                               formControlName="filter"
+                               placeholder="Search..."
+                              class="app-search-bar"/>
+                    </div>
+                </form>
+            </ng-template>
+        </p-toolbar>
+        <div class="app-list-card">
+            <p-table
+                dataKey="id"
+                [value]="(contributionInstructions$|async)?.data || []"
+                [totalRecords]="(contributionInstructions$|async)?.totalSize || 0"
+                [paginator]="true"
+                [rows]="10"
+                [lazy]="true"
+                (onLazyLoad)="loadContributionInstructions($event)"
+                [globalFilterFields]="['contributionNo']"
+                [rowHover]="true"
+                [showCurrentPageReport]="true"
+                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-1-5 text-left text-black-alpha-90">Military No</th>
+                        <th class="text-left text-black-alpha-90">Name</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">Type</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">Action</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">Date</th>
+                        <th class="col-1-5 text-right text-black-alpha-90">Amount</th>
+                        <th class="col-1 text-center text-black-alpha-90">Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData>
+                    <tr>
+                        <td class="text-left">
+                            {{ rowData?.account?.militaryNo }}
+                        </td>
+                        <td class="text-left">
+                            {{ rowData?.account?.name }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.instructionType | contributionInstructionTypePipe }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.instructionAction | contributionInstructionActionPipe }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.instructedDate | date:'yyyy-MM-dd' }}
+                        </td>
+                        <td class="text-right">
+                            {{ rowData?.instructedAmount | number:'1.2-2' }}
+                        </td>
+                        <td class="text-center">
+                            <p-button pRipple
+                                      class="ml-1"
+                                      [pTooltip]="'View'"
+                                      [icon]="'pi pi-eye'"
+                                      (click)="view(rowData)">
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+
+</div>
+
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+

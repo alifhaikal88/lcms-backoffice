@@ -63,7 +63,10 @@ import {ContributorRevisionBundleTaskStarter} from "@app/shared/models/contribut
 import {Payment} from "@app/shared/models/payment.model";
 import {PaymentTransaction} from "@app/shared/models/payment-transaction.model";
 import {ContributorRevisionTransaction} from "@app/shared/models/contributor-revision-transaction.model";
-import {ContributionInstruction} from "@app/shared/models/contribution-instruction.model";
+import {
+    ContributionInstruction,
+    ContributionInstructionResult
+} from "@app/shared/models/contribution-instruction.model";
 import {InstructionCode, InstructionCodeResult} from "@app/shared/models/instruction-code.model";
 
 @Injectable()
@@ -398,11 +401,6 @@ export class RegistryService {
         return this.http.get<ContributorResult>(url);
     }
 
-    // findPagedContributors(filter: string, contributorStatus: ContributorStatus, limit: number, page: number): Observable<ContributorResult> {
-    //     const url = encodeURI(`${this.ENDPOINT_API}/contributors?filter=${filter}&contributorStatus=${contributorStatus}&limit=${limit}&page=${page}`);
-    //     return this.http.get<ContributorResult>(url);
-    // }
-
     lookupContributors(filter: string): Observable<Contributor[]> {
         const url = encodeURI(`${this.ENDPOINT_API}/contributors/lookup?filter=${filter}`);
         return this.http.get<Contributor[]>(url);
@@ -608,6 +606,14 @@ export class RegistryService {
         return this.http.post<ApplicationSuccess>(url, null);
     }
 
+    // =================================================================================================================
+    // CONTRIBUTION INSTRUCTION
+    // =================================================================================================================
+
+    findPagedContributionInstructions(filter: string, limit: number, page: number): Observable<ContributionInstructionResult> {
+        const url = encodeURI(`${this.ENDPOINT_API}/contribution-instructions?filter=${filter}&limit=${limit}&page=${page}`);
+        return this.http.get<ContributionInstructionResult>(url);
+    }
 
     // =================================================================================================================
     // CONTRIBUTOR REVISION

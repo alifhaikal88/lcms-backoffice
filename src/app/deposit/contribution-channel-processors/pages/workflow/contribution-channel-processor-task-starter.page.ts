@@ -26,7 +26,6 @@ export class ContributionChannelProcessorTaskStarterPage implements OnInit {
         this.editorForm = this.fb.group({
             month: [null, Validators.required],
             year: [null, Validators.required],
-            description: [null, Validators.required],
             channel: [null, Validators.required],
         });
 

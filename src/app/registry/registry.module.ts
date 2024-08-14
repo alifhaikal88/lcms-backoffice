@@ -217,6 +217,12 @@ import {
 import {
     ContributionRevisionCheckPage
 } from "@app/registry/contribution-revisions/pages/workflow/contribution-revision-check.page";
+import {
+    ContributionInstructionListPage
+} from "@app/registry/contribution-instructions/pages/contribution-instruction-list.page";
+import {
+    ContributionInstructionEffects
+} from "@app/registry/contribution-instructions/store/contribution-instruction.effect";
 
 @NgModule({
     imports: [
@@ -238,6 +244,7 @@ import {
             ContributorEffects,
             ContributorServiceEffects,
             ContributorAccountEffects,
+            ContributionInstructionEffects,
             ContributorRevisionEffects,
             ContributionRevisionEffects,
         ]),
@@ -277,6 +284,8 @@ import {
         ContributionCodeListPage,
         ContributionCodeLookup,
         ContributionCodeEditorDialog,
+        // contribution instruction
+        ContributionInstructionListPage,
         // contributor
         BankruptcyStatusSelect,
         ContributorBankruptcyEditorDialog,

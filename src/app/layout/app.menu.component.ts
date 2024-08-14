@@ -109,6 +109,11 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         routerLink: ['/deposit/contributions']
                     },
                     {
+                        label: 'Contribution Instructions',
+                        icon: 'pi pi-fw pi-list',
+                        routerLink: ['/registry/contribution-instructions']
+                    },
+                    {
                         label: 'Penerimaan Caruman',
                         icon: 'pi pi-fw pi-list',
                         routerLink: ['/deposit/contribution-channel-processors/inbox']
