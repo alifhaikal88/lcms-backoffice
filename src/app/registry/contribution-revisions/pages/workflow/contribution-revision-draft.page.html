@@ -66,6 +66,32 @@
 
 <div class="app-card">
     <p-tabView>
+        <p-tabPanel header="Voluntary Instruction">
+            <p-table
+                [value]="[
+                { key: 'Source No', value: contributionRevision?.account?.currentVoluntaryInstruction?.sourceNo },
+                { key: 'Type', value: contributionRevision?.account?.currentVoluntaryInstruction?.instructionType },
+                { key: 'Amount', value: contributionRevision?.account?.currentVoluntaryInstruction?.instructedAmount },
+                { key: 'Instructed Date', value:
+                contributionRevision?.account?.currentVoluntaryInstruction?.instructedDate },
+                { key: 'Effective Date', value:
+                contributionRevision?.account?.currentVoluntaryInstruction?.effectiveDate },
+                ]">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="text-left text-black-alpha-90">Type</th>
+                        <th class="col-2 text-right text-black-alpha-90">Value</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData>
+                    <tr>
+                        <td class="text-left">{{ rowData?.key }}</td>
+                        <td class="text-right">{{ rowData?.value }}</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </p-tabPanel>
+
         <p-tabPanel header="Monthly Instruction">
             <p-table
                 [value]="[
