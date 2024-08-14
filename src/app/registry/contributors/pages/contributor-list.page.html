@@ -93,16 +93,14 @@
             </tr>
         </ng-template>
         <ng-template pTemplate="summary">
-            <div class="flex align-items-center justify-content-center">
+            <div class="flex align-items-center justify-content-center text-base">
                 In total there are
                 {{ (contributors$|async)?.totalSize }}
                 ATM Members.
             </div>
         </ng-template>
         <ng-template pTemplate="emptymessage">
-            <div class="p-d-flex p-ai-center p-jc-between">
-                No data.
-            </div>
+            <div class="flex align-items-center justify-content-center text-base">No data.</div>
         </ng-template>
     </p-table>
     <p-paginator

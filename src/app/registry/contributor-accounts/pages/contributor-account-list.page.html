@@ -73,14 +73,10 @@
                 </td>
             </tr>
         </ng-template>
-        <ng-template pTemplate="footer">
-            <tr>
-                <td colspan="12" class="bg-white border-0">
-                    <div class="flex align-items-center justify-content-center">
-                        In total there are {{ (contributorAccounts$|async)?.totalSize }} contributor accounts.
-                    </div>
-                </td>
-            </tr>
+        <ng-template pTemplate="summary">
+            <div class="flex align-items-center justify-content-center text-base">
+                In total there are {{ (contributorAccounts$|async)?.totalSize }} contributor accounts.
+            </div>
         </ng-template>
         <ng-template pTemplate="emptymessage">
             <div class="flex align-content-center justify-content-center">
