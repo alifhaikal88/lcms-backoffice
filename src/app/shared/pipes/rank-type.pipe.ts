@@ -10,7 +10,7 @@ export class RankTypePipe implements PipeTransform {
         }
 
         switch (RankType[value.toString() as keyof typeof RankType]) {
-            case RankType[RankType.NON_OFFICER] : {
+            case RankType[RankType.OTHER_RANK] : {
                 return 'LLP';
             }
             case RankType[RankType.OFFICER] : {

@@ -1,4 +1,4 @@
 export enum RankType {
-    NON_OFFICER = 'NON_OFFICER',
+    OTHER_RANK = 'OTHER_RANK',
     OFFICER = 'OFFICER',
 }
