@@ -14,6 +14,7 @@ import {
 } from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {selectProgramWithdrawal,} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {noop} from "rxjs";
 
 @UntilDestroy()
 @Component({
@@ -45,7 +46,7 @@ export class ProgramWithdrawalRegisterPage extends ProgramWithdrawalPage impleme
             {
                 id: 'print',
                 label: 'Print',
-                command: (e) => this.downloadOrder()
+                command: (e) => noop
             },
         ];
     }
@@ -85,42 +86,6 @@ export class ProgramWithdrawalRegisterPage extends ProgramWithdrawalPage impleme
         if (contextMenu?.model?.length !== 0) {
             contextMenu?.show(event);
         }
-    }
-
-    downloadOrder() {
-    }
-
-    completeTask() {
-        console.log(this.programWithdrawalTask);
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(completeProgramWithdrawalTaskAction({taskId: this.programWithdrawalTask.taskId}));
-            }
-        });
-    }
-
-    rejectTask() {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-            }
-        });
-    }
-
-    removeTask(val: TaskRemover) {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(removeProgramWithdrawalTaskAction({taskId: this.programWithdrawalTask.taskId, body: val}));
-            }
-        });
     }
 
     doPickup(): void {

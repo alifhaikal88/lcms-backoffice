@@ -16,6 +16,7 @@ import {
 import {selectProgramWithdrawal,} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {Attachment} from "@app/storage/models/attachment.model";
+import {noop} from "rxjs";
 
 @UntilDestroy()
 @Component({
@@ -47,12 +48,12 @@ export class ProgramWithdrawalDraftPage extends ProgramWithdrawalPage implements
             {
                 id: 'print',
                 label: 'Print',
-                command: (e) => this.downloadOrder()
+                command: (e) => noop
             },
             {
                 id: 'print',
                 label: 'Print',
-                command: (e) => this.downloadOrder()
+                command: (e) => noop
             },
         ];
     }
@@ -92,45 +93,6 @@ export class ProgramWithdrawalDraftPage extends ProgramWithdrawalPage implements
         if (contextMenu?.model?.length !== 0) {
             contextMenu?.show(event);
         }
-    }
-
-    downloadOrder() {
-    }
-
-    completeTask() {
-        console.log(this.programWithdrawalTask);
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(completeProgramWithdrawalTaskAction({taskId: this.programWithdrawalTask.taskId}));
-            }
-        });
-    }
-
-    rejectTask() {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-            }
-        });
-    }
-
-    removeTask(val: TaskRemover) {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(removeProgramWithdrawalTaskAction({
-                    taskId: this.programWithdrawalTask.taskId,
-                    body: val
-                }));
-            }
-        });
     }
 
     doPickup(): void {

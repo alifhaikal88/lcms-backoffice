@@ -27,6 +27,11 @@ import {
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {DeathWithdrawalBeneficiary} from "@app/shared/models/death-withdrawal-beneficiary.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
+import {TaskRemover} from "@app/shared/models/task-remover.model";
+import {
+    releaseHajjWithdrawalTaskAction,
+    removeHajjWithdrawalTaskAction
+} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -183,6 +188,30 @@ export class DeathWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
         this.router.navigate(['/withdrawal/death-withdrawals/inbox/assigned']);
     }
 
+    removeTask(val: TaskRemover) {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(removeHajjWithdrawalTaskAction({
+                    taskId: this.deathWithdrawalTask.taskId,
+                    body: val
+                }));
+            }
+        });
+    }
+
+    releaseTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(releaseHajjWithdrawalTaskAction({taskId: this.deathWithdrawalTask.taskId}));
+            }
+        });
+    }
     ngAfterViewInit() {
     }
 

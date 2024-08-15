@@ -14,6 +14,7 @@ import {
 } from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action";
 import {selectVoluntaryWithdrawal,} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {noop} from "rxjs";
 
 @UntilDestroy()
 @Component({
@@ -45,12 +46,12 @@ export class VoluntaryWithdrawalVerifyPage extends VoluntaryWithdrawalPage imple
             {
                 id: 'print',
                 label: 'Print',
-                command: (e) => this.downloadOrder()
+                command: (e) => noop
             },
             {
                 id: 'print',
                 label: 'Print',
-                command: (e) => this.downloadOrder()
+                command: (e) => noop
             },
         ];
     }
@@ -90,45 +91,6 @@ export class VoluntaryWithdrawalVerifyPage extends VoluntaryWithdrawalPage imple
         if (contextMenu?.model?.length !== 0) {
             contextMenu?.show(event);
         }
-    }
-
-    downloadOrder() {
-    }
-
-    completeTask() {
-        console.log(this.voluntaryWithdrawalTask);
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(completeVoluntaryWithdrawalTaskAction({taskId: this.voluntaryWithdrawalTask.taskId}));
-            }
-        });
-    }
-
-    rejectTask() {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-            }
-        });
-    }
-
-    removeTask(val: TaskRemover) {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(removeVoluntaryWithdrawalTaskAction({
-                    taskId: this.voluntaryWithdrawalTask.taskId,
-                    body: val
-                }));
-            }
-        });
     }
 
     doPickup(): void {

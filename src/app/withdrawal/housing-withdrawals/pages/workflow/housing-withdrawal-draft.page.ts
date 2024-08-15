@@ -16,6 +16,7 @@ import {
 import {selectHousingWithdrawal,} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {Attachment} from "@app/storage/models/attachment.model";
+import {noop} from "rxjs";
 
 @UntilDestroy()
 @Component({
@@ -47,12 +48,12 @@ export class HousingWithdrawalDraftPage extends HousingWithdrawalPage implements
             {
                 id: 'print',
                 label: 'Print',
-                command: (e) => this.downloadOrder()
+                command: (e) => noop
             },
             {
                 id: 'print',
                 label: 'Print',
-                command: (e) => this.downloadOrder()
+                command: (e) => noop
             },
         ];
     }
@@ -92,45 +93,6 @@ export class HousingWithdrawalDraftPage extends HousingWithdrawalPage implements
         if (contextMenu?.model?.length !== 0) {
             contextMenu?.show(event);
         }
-    }
-
-    downloadOrder() {
-    }
-
-    completeTask() {
-        console.log(this.housingWithdrawalTask);
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(completeHousingWithdrawalTaskAction({taskId: this.housingWithdrawalTask.taskId}));
-            }
-        });
-    }
-
-    rejectTask() {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-            }
-        });
-    }
-
-    removeTask(val: TaskRemover) {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(removeHousingWithdrawalTaskAction({
-                    taskId: this.housingWithdrawalTask.taskId,
-                    body: val
-                }));
-            }
-        });
     }
 
     doPickup(): void {

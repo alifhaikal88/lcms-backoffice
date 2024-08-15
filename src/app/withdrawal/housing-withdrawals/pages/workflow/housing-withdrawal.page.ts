@@ -20,6 +20,12 @@ import {
 } from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.selector";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
+import {TaskRemover} from "@app/shared/models/task-remover.model";
+import {
+    releaseHajjWithdrawalTaskAction,
+    removeHajjWithdrawalTaskAction
+} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
+import {completeHajjWithdrawalTaskAction} from "@app/frontdesk/withdrawals/store/withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -121,6 +127,52 @@ export class HousingWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
 
     back() {
         this.router.navigate(['/withdrawal/housing-withdrawals/inbox/assigned']);
+    }
+
+    rejectTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+            }
+        });
+    }
+
+    removeTask(val: TaskRemover) {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(removeHajjWithdrawalTaskAction({
+                    taskId: this.housingWithdrawalTask.taskId,
+                    body: val
+                }));
+            }
+        });
+    }
+
+    releaseTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(releaseHajjWithdrawalTaskAction({taskId: this.housingWithdrawalTask.taskId}));
+            }
+        });
+    }
+
+    completeTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(completeHajjWithdrawalTaskAction({taskId: this.housingWithdrawalTask.taskId}));
+            }
+        });
     }
 
     ngAfterViewInit() {
