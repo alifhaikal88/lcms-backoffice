@@ -1,0 +1,52 @@
+<p-dialog #dlg
+          (onHide)="hide()"
+          (onShow)="show()"
+          [(visible)]="showDialog"
+          [blockScroll]="true"
+          [focusOnShow]="false"
+          [showHeader]="false"
+          [header]="'Edit BATF'"
+          [modal]="true"
+          [style]="{width: '720px',height: '620px'}"
+          styleClass="p-fluid">
+   <p-toolbar styleClass="app-editor-toolbar">
+        <ng-template pTemplate="left">
+            <div class="inter-bold uppercase text-white">Edit BATF</div>
+        </ng-template>
+    </p-toolbar>
+    <ng-template pTemplate="content">
+        <form [formGroup]="editorForm">
+            <div class="formgrid grid mt-6">
+                <div class="field col-11">
+                    <label class="text-base">Please check this box if the contributor is unfit for service.</label>
+                </div>
+                <div class="field-checkbox col-1">
+                    <p-checkbox id="unfit" formControlName="unfit"></p-checkbox>
+                </div>
+            </div>
+        </form>
+    </ng-template>
+<!--    <ng-template pTemplate="content">-->
+<!--        <form [formGroup]="editorForm">-->
+<!--            <div class="field-checkbox">-->
+<!--                <p-checkbox id="unfit" formControlName="unfit"></p-checkbox>-->
+<!--                <label for="unfit">Unfit for service</label>-->
+<!--            </div>-->
+<!--        </form>-->
+<!--    </ng-template>-->
+
+    <ng-template pTemplate="footer">
+        <button (click)="hide()"
+                class="app-button-secondary"
+                icon="pi pi-times"
+                label="Cancel"
+                pButton
+                pRipple></button>
+        <button (click)="doUpdate()"
+                class="app-button-workflow"
+                icon="pi pi-check"
+                label="Update"
+                pButton
+                pRipple></button>
+    </ng-template>
+</p-dialog>

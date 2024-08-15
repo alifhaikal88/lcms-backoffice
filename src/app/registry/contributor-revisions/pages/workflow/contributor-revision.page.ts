@@ -9,9 +9,15 @@ import {Router} from '@angular/router';
 import {ContributorRevision, ContributorRevisionTaskSummary} from '@app/shared/models/contributor-revision.model';
 import {RegistryService} from '@app/services/registry.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
-import {updateContributorRevisionAction,} from '@app/registry/contributor-revisions/store/contributor-revision.action';
+import {
+    completeContributorRevisionTaskAction,
+    releaseContributorRevisionTaskAction,
+    removeContributorRevisionTaskAction,
+    updateContributorRevisionAction,
+} from '@app/registry/contributor-revisions/store/contributor-revision.action';
 import {FlowState} from "@app/shared/models/flow-state.enum";
 import {ContributorRevisionTransaction} from "@app/shared/models/contributor-revision-transaction.model";
+import {TaskRemover} from "@app/shared/models/task-remover.model";
 
 @UntilDestroy()
 @Component({
@@ -98,6 +104,42 @@ export class ContributorRevisionPage implements OnInit, OnDestroy, AfterViewInit
 
     back() {
         this.router.navigate(['registry/contributor-revisions/inbox/assigned']);
+    }
+
+    completeTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(completeContributorRevisionTaskAction({taskId: this.contributorRevisionTask.taskId}));
+            }
+        });
+    }
+
+    releaseTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(releaseContributorRevisionTaskAction({taskId: this.contributorRevisionTask.taskId}));
+            }
+        });
+    }
+
+    removeTask(val: TaskRemover) {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(removeContributorRevisionTaskAction({
+                    taskId: this.contributorRevisionTask.taskId,
+                    body: val
+                }));
+            }
+        });
     }
 
     ngAfterViewInit() {

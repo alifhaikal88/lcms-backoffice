@@ -9,7 +9,7 @@ import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {selectContributorRevision,} from '@app/registry/contributor-revisions/store/contributor-revision.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {Observable} from "rxjs";
+import {noop, Observable} from "rxjs";
 import {
     selectContributor,
 } from "@app/registry/contributors/store/contributor.selector";
@@ -66,7 +66,7 @@ export class ContributorRevisionDraftPage extends ContributorRevisionPage implem
             {
                 id: 'print',
                 label: 'Print',
-                command: (e) => this.downloadOrder()
+                command: (e) => noop
             },
         ];
     }
@@ -96,33 +96,5 @@ export class ContributorRevisionDraftPage extends ContributorRevisionPage implem
         if (contextMenu?.model?.length !== 0) {
             contextMenu?.show(event);
         }
-    }
-
-    downloadOrder() {
-    }
-
-    completeTask() {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(completeContributorRevisionTaskAction({taskId: this.contributorRevisionTask.taskId}));
-            }
-        });
-    }
-
-    removeTask(val: TaskRemover) {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(removeContributorRevisionTaskAction({
-                    taskId: this.contributorRevisionTask.taskId,
-                    body: val
-                }));
-            }
-        });
     }
 }

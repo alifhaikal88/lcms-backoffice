@@ -109,29 +109,4 @@ export class ContributorRevisionVerifyPage extends ContributorRevisionPage imple
 
     downloadOrder() {
     }
-
-    completeTask() {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(completeContributorRevisionTaskAction({taskId: this.contributorRevisionTask.taskId}));
-            }
-        });
-    }
-
-    removeTask(val: TaskRemover) {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(removeContributorRevisionTaskAction({
-                    taskId: this.contributorRevisionTask.taskId,
-                    body: val
-                }));
-            }
-        });
-    }
 }
