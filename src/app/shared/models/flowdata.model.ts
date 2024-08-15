@@ -1,6 +1,5 @@
-import {MetaObject} from './meta-object.model';
 
-export interface FlowData extends MetaObject {
+export interface Flowdata {
     drafter?: string;
     draftedDate?: Date;
     drafterPosition?: string;
@@ -25,22 +24,16 @@ export interface FlowData extends MetaObject {
     remover?: string;
     removedDate?: Date;
     removerPosition?: string;
-    lowerQuerier?: string;
-    lowerQueriedDate?: Date;
-    lowerQuerierPosition?: string;
     querier?: string;
     queriedDate?: Date;
     querierPosition?: string;
-    upperQuerier?: string;
-    upperQueriedDate?: Date;
-    upperQuerierPosition?: string;
     canceller?: string;
     cancelledDate?: Date;
     cancellerPosition?: string;
 }
 
 
-export const initFlowData: FlowData = {
+export const initFlowdata: Flowdata = {
     approvedDate: undefined,
     approver: "",
     approverPosition: "",
@@ -53,9 +46,6 @@ export const initFlowData: FlowData = {
     draftedDate: undefined,
     drafter: "",
     drafterPosition: "",
-    lowerQueriedDate: undefined,
-    lowerQuerier: "",
-    lowerQuerierPosition: "",
     preparedDate: undefined,
     preparer: "",
     preparerPosition: "",
@@ -71,9 +61,6 @@ export const initFlowData: FlowData = {
     requestedDate: undefined,
     requester: "",
     requesterPosition: "",
-    upperQueriedDate: undefined,
-    upperQuerier: "",
-    upperQuerierPosition: "",
     verifiedDate: undefined,
     verifier: "",
     verifierPosition: ""

@@ -76,7 +76,7 @@ export const initDividendCalculation: DividendCalculation = {
     declaredDate: undefined, totalDividendAmount: 0, year: undefined,
     uuid: "",
     description: "",
-    flowData: undefined,
+    flowdata: undefined,
     flowState: undefined,
     referenceNo: "",
     sourceNo: ""
@@ -92,7 +92,7 @@ export const initDividendCalculationTaskSummary: DividendCalculationTaskSummary 
     closingYear: undefined,
     description: "",
     document: undefined,
-    flowData: undefined,
+    flowdata: undefined,
     flowState: undefined,
     openingMonth: undefined,
     openingYear: undefined,

@@ -1,23 +1,15 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {ContributorRevisionPage} from '@app/registry/contributor-revisions/pages/workflow/contributor-revision.page';
-import {
-    completeContributorRevisionTaskAction,
-    removeContributorRevisionTaskAction
-} from '@app/registry/contributor-revisions/store/contributor-revision.action';
-import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {selectContributorRevision,} from '@app/registry/contributor-revisions/store/contributor-revision.selector';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {noop, Observable} from "rxjs";
-import {ContributorBeneficiary} from "@app/shared/models/contributor-beneficiary.model";
 import {
     selectContributor,
-    selectContributorBeneficiaries
 } from "@app/registry/contributors/store/contributor.selector";
 import {
     findContributionsAction,
-    findContributorBeneficiariesAction,
 } from '@app/registry/contributors/store/contributor.action';
 import {filter} from "rxjs/operators";
 import {Contributor} from "@app/shared/models/contributor.model";
@@ -34,10 +26,8 @@ export class ContributorRevisionRegisterPage extends ContributorRevisionPage imp
     contributorAccount!: ContributorAccount;
     contributor$: Observable<Contributor>;
     contributor!: Contributor;
-    contributorBeneficiaries$: Observable<ContributorBeneficiary[]>;
 
     override ngOnInit() {
-        this.contributorBeneficiaries$ = this.store.pipe(select(selectContributorBeneficiaries));
         this.contributor$ = this.store.pipe(select(selectContributor));
         this.contributorRevision$ = this.store.pipe(select(selectContributorRevision));
         this.contributorRevision$.pipe(untilDestroyed(this)).subscribe(revision => {
@@ -55,17 +45,10 @@ export class ContributorRevisionRegisterPage extends ContributorRevisionPage imp
             .subscribe(contributor => {
                 console.log(contributor);
                 this.contributor = contributor;
-                this.store.dispatch(findContributorBeneficiariesAction(contributor));
                 this.store.dispatch(findContributionsAction(contributor));
                 this.initializeActionMenu();
                 this.setupActionMenu();
             });
-
-        this.contributorBeneficiaries$.pipe(
-            untilDestroyed(this)
-        ).subscribe(beneficiaries => {
-            console.log(`this is`, beneficiaries);
-        });
     }
 
     override ngAfterViewInit() {
@@ -92,6 +75,11 @@ export class ContributorRevisionRegisterPage extends ContributorRevisionPage imp
                 id: 'edit',
                 label: 'Edit',
                 command: (e) => this.showEditorDialog()
+            },
+            {
+                id: 'about',
+                label: 'About',
+                command: (e) => this.showAboutDialog()
             },
         ];
     }

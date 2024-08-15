@@ -1,6 +1,6 @@
 import {FlowState} from './flow-state.enum';
 import {MetaObject} from './meta-object.model';
-import {FlowData} from "./flow-data.model";
+import {Flowdata} from "./flowdata.model";
 
 export interface FlowObject extends MetaObject {
     uuid: string;
@@ -11,6 +11,6 @@ export interface FlowObject extends MetaObject {
     queryComment?: string;
     cancelComment?: string;
     flowState: FlowState;
-    flowData: FlowData;
+    flowdata: Flowdata;
     queryFlowState?: FlowState;
 }

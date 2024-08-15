@@ -2,7 +2,7 @@ import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Task} from '@app/shared/models/task.model';
 import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
-import {initFlowData} from "@app/shared/models/flow-data.model";
+import {initFlowdata} from "@app/shared/models/flowdata.model";
 import {ContributorAccountJournalCategory} from "@app/shared/models/contributor-account-journal-category.enum";
 import {BusinessMonth} from "@app/shared/models/business-month.model";
 import {BusinessYear} from "@app/shared/models/business-year.model";
@@ -69,7 +69,7 @@ export const initContributorAccountJournal: ContributorAccountJournal = {
     cancelComment: "",
     createdDate: undefined,
     description: "",
-    flowData: undefined,
+    flowdata: undefined,
     flowState: undefined,
     id: undefined,
     journalCategory: ContributorAccountJournalCategory.CONTRIBUTION,
@@ -106,7 +106,7 @@ export const initContributorAccountJournalTaskSummary: ContributorAccountJournal
     sourceNo: "",
     description: "",
     document: initContributorAccountJournal,
-    flowData: initFlowData,
+    flowdata: initFlowdata,
     flowState: FlowState.DRAFTED,
     // extended
     month:undefined,

@@ -1,10 +1,5 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
 import {ContributorRevisionPage} from '@app/registry/contributor-revisions/pages/workflow/contributor-revision.page';
-import {
-    completeContributorRevisionTaskAction, findContributorRevisionTransactionsAction,
-    removeContributorRevisionTaskAction
-} from '@app/registry/contributor-revisions/store/contributor-revision.action';
-import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {selectContributorRevision,} from '@app/registry/contributor-revisions/store/contributor-revision.selector';
@@ -13,9 +8,6 @@ import {noop, Observable} from "rxjs";
 import {
     selectContributor,
 } from "@app/registry/contributors/store/contributor.selector";
-import {
-    findContributionsAction,
-} from '@app/registry/contributors/store/contributor.action';
 import {filter} from "rxjs/operators";
 import {Contributor} from "@app/shared/models/contributor.model";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
@@ -82,6 +74,11 @@ export class ContributorRevisionDraftPage extends ContributorRevisionPage implem
                 id: 'edit',
                 label: 'Edit',
                 command: (e) => this.showEditorDialog()
+            },
+            {
+                id: 'about',
+                label: 'About',
+                command: (e) => this.showAboutDialog()
             },
         ];
     }

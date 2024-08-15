@@ -2,7 +2,7 @@ import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Task} from '@app/shared/models/task.model';
 import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
-import {initFlowData} from "@app/shared/models/flow-data.model";
+import {initFlowdata} from "@app/shared/models/flowdata.model";
 import {PaymentType} from "@app/shared/models/payment-type.enum";
 import {PaymentCategory} from "@app/shared/models/payment-category.enum";
 
@@ -72,7 +72,7 @@ export const initPayment: Payment = {
     cancelComment: "",
     createdDate: undefined,
     description: "",
-    flowData: undefined,
+    flowdata: undefined,
     flowState: undefined,
     id: undefined,
     paymentType: undefined,
@@ -109,7 +109,7 @@ export const initPaymentTaskSummary: PaymentTaskSummary = {
     sourceNo: "",
     description: "",
     document: initPayment,
-    flowData: initFlowData,
+    flowdata: initFlowdata,
     flowState: FlowState.DRAFTED
     // extended
 

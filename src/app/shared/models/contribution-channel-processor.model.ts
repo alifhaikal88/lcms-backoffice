@@ -2,7 +2,7 @@ import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Task} from '@app/shared/models/task.model';
 import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
-import {initFlowData} from "@app/shared/models/flow-data.model";
+import {initFlowdata} from "@app/shared/models/flowdata.model";
 import {ContributionChannel} from "@app/shared/models/contribution-channel.model";
 import {ContributionChannelProcessorStatus} from "@app/shared/models/contribution-channel-processor-status.model";
 
@@ -87,7 +87,7 @@ export const initContributionChannelProcessor: ContributionChannelProcessor = {
     cancelComment: "",
     createdDate: undefined,
     description: "",
-    flowData: undefined,
+    flowdata: undefined,
     flowState: undefined,
     id: undefined,
     label: "",
@@ -124,7 +124,7 @@ export const initContributionChannelProcessorTaskSummary: ContributionChannelPro
     sourceNo: "",
     description: "",
     document: initContributionChannelProcessor,
-    flowData: initFlowData,
+    flowdata: initFlowdata,
     flowState: FlowState.DRAFTED,
     // extended
     month: 0,

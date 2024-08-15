@@ -1,7 +1,7 @@
 import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Task} from '@app/shared/models/task.model';
 import {Record} from '@app/shared/models/record.model';
-import {initFlowData} from "@app/shared/models/flow-data.model";
+import {initFlowdata} from "@app/shared/models/flowdata.model";
 import {UniversityCode} from "@app/shared/models/university-code.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 import {Contributor} from "@app/shared/models/contributor.model";
@@ -81,7 +81,7 @@ export const initEducationWithdrawal: EducationWithdrawal = {
     description: "",
     referenceNo: "",
     sourceNo: "",
-    flowData: initFlowData,
+    flowdata: initFlowdata,
     flowState: FlowState.DRAFTED
 
 };
@@ -102,6 +102,6 @@ export const initEducationWithdrawalTaskSummary: EducationWithdrawalTaskSummary 
     referenceNo: "",
     sourceNo: "",
     description: "",
-    flowData: initFlowData,
+    flowdata: initFlowdata,
     flowState: FlowState.DRAFTED
 };

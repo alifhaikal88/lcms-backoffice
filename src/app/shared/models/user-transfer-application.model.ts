@@ -2,7 +2,7 @@ import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Task} from '@app/shared/models/task.model';
 import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
-import {initFlowData} from "@app/shared/models/flow-data.model";
+import {initFlowdata} from "@app/shared/models/flowdata.model";
 import {Department} from "@app/shared/models/department.model";
 import {User} from "@app/shared/models/user.model";
 
@@ -68,7 +68,7 @@ export const initUserTransferApplication: UserTransferApplication = {
     description: "",
     referenceNo: "",
     sourceNo: "",
-    flowData: initFlowData,
+    flowdata: initFlowdata,
     flowState: FlowState.DRAFTED
 
 };
@@ -89,6 +89,6 @@ export const initUserTransferApplicationTaskSummary: UserTransferApplicationTask
     name: "",
     email: "",
     document: initUserTransferApplication,
-    flowData: initFlowData,
+    flowdata: initFlowdata,
     flowState: FlowState.DRAFTED
 };

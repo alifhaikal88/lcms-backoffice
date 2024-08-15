@@ -2,7 +2,7 @@ import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Task} from '@app/shared/models/task.model';
 import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
-import {initFlowData} from "@app/shared/models/flow-data.model";
+import {initFlowdata} from "@app/shared/models/flowdata.model";
 import {ContributionRevisionType} from "@app/shared/models/contribution-revision-type.enum";
 import {Contributor} from "@app/shared/models/contributor.model";
 import {ContributionRevisionAction} from "@app/shared/models/contribution-revision-action.enum";
@@ -77,7 +77,7 @@ export const initContributionRevision: ContributionRevision = {
     contributor: undefined,
     createdDate: undefined,
     description: "",
-    flowData: undefined,
+    flowdata: undefined,
     flowState: undefined,
     id: undefined,
     revisionType: ContributionRevisionType.VOLUNTARY,
@@ -116,7 +116,7 @@ export const initContributionRevisionTaskSummary: ContributionRevisionTaskSummar
     sourceNo: "",
     description: "",
     document: initContributionRevision,
-    flowData: initFlowData,
+    flowdata: initFlowdata,
     flowState: FlowState.DRAFTED
     // extended
 };

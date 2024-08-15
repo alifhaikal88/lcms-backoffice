@@ -1,7 +1,7 @@
 import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Task} from '@app/shared/models/task.model';
 import {Record} from '@app/shared/models/record.model';
-import {initFlowData} from "@app/shared/models/flow-data.model";
+import {initFlowdata} from "@app/shared/models/flowdata.model";
 import {Partner} from "@app/shared/models/partner.model";
 import {Payment} from "@app/shared/models/payment.model";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
@@ -72,7 +72,7 @@ export const initPartnerGarnishment: PartnerGarnishment = {
     cancelComment: "",
     createdDate: undefined,
     description: "",
-    flowData: undefined,
+    flowdata: undefined,
     flowState: undefined,
     id: undefined,
     label: "",
@@ -108,7 +108,7 @@ export const initPartnerGarnishmentTaskSummary: PartnerGarnishmentTaskSummary = 
     sourceNo: "",
     description: "",
     document: initPartnerGarnishment,
-    flowData: initFlowData,
+    flowdata: initFlowdata,
     flowState: FlowState.DRAFTED,
     // extended
     partner: undefined

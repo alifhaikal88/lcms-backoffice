@@ -4,13 +4,13 @@ import {
     ChangeDetectorRef,
     Component,
     EventEmitter,
-    Input,
+    Input, OnChanges,
     OnDestroy,
     OnInit,
-    Output
+    Output, SimpleChanges
 } from '@angular/core';
 import {FormBuilder} from '@angular/forms';
-import {FlowData} from "@app/shared/models/flow-data.model";
+import {Flowdata} from "@app/shared/models/flowdata.model";
 
 @Component({
     selector: 'lcms-about-dialog',
@@ -18,25 +18,31 @@ import {FlowData} from "@app/shared/models/flow-data.model";
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 
-export class AboutDialog implements OnInit, OnDestroy, AfterViewInit {
-
-    @Input() flowData!: FlowData;
+export class AboutDialog implements OnInit, OnDestroy, OnChanges, AfterViewInit {
+    @Input() flowdata!: Flowdata;
     @Input() display: boolean = false;
     @Input() showDrafter: boolean = true;
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
-    interval;
+    // interval;
 
     constructor(public fb: FormBuilder,
                 public cdr: ChangeDetectorRef) {
-        this.interval = setInterval(() => {
-            this.cdr.markForCheck();
-        }, 1000);
+        // this.interval = setInterval(() => {
+        //     this.cdr.markForCheck();
+        // }, 1000);
     }
 
     ngOnInit() {
     }
 
     ngAfterViewInit(): void {
+        console.log(this.flowdata);
+    }
+
+    ngOnChanges(changes: SimpleChanges) {
+        if (changes['flowdata']) {
+            console.log('Data:', changes['flowdata'].currentValue);
+        }
     }
 
     onShow() {
@@ -48,6 +54,6 @@ export class AboutDialog implements OnInit, OnDestroy, AfterViewInit {
 
     ngOnDestroy(): void {
         this.onClose.unsubscribe();
-        clearInterval(this.interval)
+        // clearInterval(this.interval)
     }
 }

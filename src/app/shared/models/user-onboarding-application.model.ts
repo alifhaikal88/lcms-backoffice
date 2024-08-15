@@ -2,7 +2,7 @@ import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Task} from '@app/shared/models/task.model';
 import {FlowObject} from '@app/shared/models/flow-object.model';
 import {Record} from '@app/shared/models/record.model';
-import {initFlowData} from "@app/shared/models/flow-data.model";
+import {initFlowdata} from "@app/shared/models/flowdata.model";
 import {Department} from "@app/shared/models/department.model";
 
 export interface UserOnboardingApplication extends FlowObject {
@@ -69,7 +69,7 @@ export const initUserOnboardingApplication: UserOnboardingApplication = {
     email: "",
     department: null,
     sourceNo: "",
-    flowData: initFlowData,
+    flowdata: initFlowdata,
     flowState: FlowState.DRAFTED
 
 };
@@ -90,6 +90,6 @@ export const initUserOnboardingApplicationTaskSummary: UserOnboardingApplication
     name: "",
     email: "",
     document: initUserOnboardingApplication,
-    flowData: initFlowData,
+    flowdata: initFlowdata,
     flowState: FlowState.DRAFTED
 };

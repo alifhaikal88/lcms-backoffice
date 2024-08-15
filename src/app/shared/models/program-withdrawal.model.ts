@@ -1,7 +1,7 @@
 import {FlowState} from '@app/shared/models/flow-state.enum';
 import {Task} from '@app/shared/models/task.model';
 import {Record} from '@app/shared/models/record.model';
-import {initFlowData} from "@app/shared/models/flow-data.model";
+import {initFlowdata} from "@app/shared/models/flowdata.model";
 import {Program} from "@app/shared/models/program.model";
 import {Withdrawal} from "@app/shared/models/withdrawal.model";
 import {Contributor} from "@app/shared/models/contributor.model";
@@ -76,7 +76,7 @@ export const initProgramWithdrawal: ProgramWithdrawal = {
     militaryNo: "",
     contributor: null,
     sourceNo: "",
-    flowData: initFlowData,
+    flowdata: initFlowdata,
     flowState: FlowState.DRAFTED
 
 };
@@ -96,6 +96,6 @@ export const initProgramWithdrawalTaskSummary: ProgramWithdrawalTaskSummary = {
     sourceNo: "",
     description: "",
     document: initProgramWithdrawal,
-    flowData: initFlowData,
+    flowdata: initFlowdata,
     flowState: FlowState.DRAFTED
 };
