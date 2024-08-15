@@ -11,7 +11,7 @@ import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
-    addDeathWithdrawalBeneficiaryAction,
+    addDeathWithdrawalBeneficiaryAction, completeDeathWithdrawalTaskAction,
     deleteDeathWithdrawalBeneficiaryAction,
     updateDeathWithdrawalAction,
     updateDeathWithdrawalBeneficiaryAction
@@ -29,9 +29,9 @@ import {DeathWithdrawalBeneficiary} from "@app/shared/models/death-withdrawal-be
 import {FlowState} from "@app/shared/models/flow-state.enum";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
 import {
-    releaseHajjWithdrawalTaskAction,
-    removeHajjWithdrawalTaskAction
-} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
+    releaseDeathWithdrawalTaskAction,
+    removeDeathWithdrawalTaskAction
+} from "@app/withdrawal/death-withdrawals/store/death-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -188,13 +188,25 @@ export class DeathWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
         this.router.navigate(['/withdrawal/death-withdrawals/inbox/assigned']);
     }
 
+
+
+    rejectTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+            }
+        });
+    }
+
     removeTask(val: TaskRemover) {
         this.confirmationService.confirm({
             message: 'Are sure you want to perform this action?',
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(removeHajjWithdrawalTaskAction({
+                this.store.dispatch(removeDeathWithdrawalTaskAction({
                     taskId: this.deathWithdrawalTask.taskId,
                     body: val
                 }));
@@ -208,10 +220,22 @@ export class DeathWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(releaseHajjWithdrawalTaskAction({taskId: this.deathWithdrawalTask.taskId}));
+                this.store.dispatch(releaseDeathWithdrawalTaskAction({taskId: this.deathWithdrawalTask.taskId}));
             }
         });
     }
+
+    completeTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(completeDeathWithdrawalTaskAction({taskId: this.deathWithdrawalTask.taskId}));
+            }
+        });
+    }
+
     ngAfterViewInit() {
     }
 

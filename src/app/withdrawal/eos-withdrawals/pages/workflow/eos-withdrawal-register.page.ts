@@ -14,6 +14,7 @@ import {
 } from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
 import {selectEosWithdrawal,} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {noop} from "rxjs";
 
 @UntilDestroy()
 @Component({
@@ -45,12 +46,12 @@ export class EosWithdrawalRegisterPage extends EosWithdrawalPage implements OnIn
             {
                 id: 'print',
                 label: 'Print',
-                command: (e) => this.downloadOrder()
+                command: (e) => noop
             },
             {
                 id: 'print',
                 label: 'Print',
-                command: (e) => this.downloadOrder()
+                command: (e) => noop
             },
         ];
     }
@@ -90,45 +91,6 @@ export class EosWithdrawalRegisterPage extends EosWithdrawalPage implements OnIn
         if (contextMenu?.model?.length !== 0) {
             contextMenu?.show(event);
         }
-    }
-
-    downloadOrder() {
-    }
-
-    completeTask() {
-        console.log(this.eosWithdrawalTask);
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(completeEosWithdrawalTaskAction({taskId: this.eosWithdrawalTask.taskId}));
-            }
-        });
-    }
-
-    rejectTask() {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-            }
-        });
-    }
-
-    removeTask(val: TaskRemover) {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(removeEosWithdrawalTaskAction({
-                    taskId: this.eosWithdrawalTask.taskId,
-                    body: val
-                }));
-            }
-        });
     }
 
     doPickup(): void {

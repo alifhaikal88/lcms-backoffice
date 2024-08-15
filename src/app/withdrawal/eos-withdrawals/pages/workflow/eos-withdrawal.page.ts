@@ -10,7 +10,11 @@ import {EosWithdrawal, EosWithdrawalTaskSummary} from '@app/shared/models/eos-wi
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
-import {updateEosWithdrawalAction} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
+import {
+    completeEosWithdrawalTaskAction,
+    completeEosWithdrawalTaskSuccessAction,
+    updateEosWithdrawalAction
+} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
@@ -20,6 +24,11 @@ import {
 } from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.selector";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
+import {TaskRemover} from "@app/shared/models/task-remover.model";
+import {
+    releaseEosWithdrawalTaskAction,
+    removeEosWithdrawalTaskAction
+} from "@app/withdrawal/eos-withdrawals/store/eos-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -122,6 +131,53 @@ export class EosWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     back() {
         this.router.navigate(['/withdrawal/eos-withdrawals/inbox/assigned']);
     }
+
+    rejectTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+            }
+        });
+    }
+
+    removeTask(val: TaskRemover) {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(removeEosWithdrawalTaskAction({
+                    taskId: this.eosWithdrawalTask.taskId,
+                    body: val
+                }));
+            }
+        });
+    }
+
+    releaseTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(releaseEosWithdrawalTaskAction({taskId: this.eosWithdrawalTask.taskId}));
+            }
+        });
+    }
+
+    completeTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(completeEosWithdrawalTaskAction({taskId: this.eosWithdrawalTask.taskId}));
+            }
+        });
+    }
+
 
     ngAfterViewInit() {
     }

@@ -10,7 +10,10 @@ import {VoluntaryWithdrawal, VoluntaryWithdrawalTaskSummary} from '@app/shared/m
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
-import {updateVoluntaryWithdrawalAction} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action";
+import {
+    completeVoluntaryWithdrawalTaskAction,
+    updateVoluntaryWithdrawalAction
+} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
@@ -22,10 +25,9 @@ import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-documen
 import {FlowState} from "@app/shared/models/flow-state.enum";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
 import {
-    releaseHajjWithdrawalTaskAction,
-    removeHajjWithdrawalTaskAction
-} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
-import {completeHajjWithdrawalTaskAction} from "@app/frontdesk/withdrawals/store/withdrawal.action";
+    releaseVoluntaryWithdrawalTaskAction,
+    removeVoluntaryWithdrawalTaskAction
+} from "@app/withdrawal/voluntary-withdrawals/store/voluntary-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -146,7 +148,7 @@ export class VoluntaryWithdrawalPage implements OnInit, OnDestroy, AfterViewInit
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(removeHajjWithdrawalTaskAction({
+                this.store.dispatch(removeVoluntaryWithdrawalTaskAction({
                     taskId: this.voluntaryWithdrawalTask.taskId,
                     body: val
                 }));
@@ -160,7 +162,7 @@ export class VoluntaryWithdrawalPage implements OnInit, OnDestroy, AfterViewInit
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(releaseHajjWithdrawalTaskAction({taskId: this.voluntaryWithdrawalTask.taskId}));
+                this.store.dispatch(releaseVoluntaryWithdrawalTaskAction({taskId: this.voluntaryWithdrawalTask.taskId}));
             }
         });
     }
@@ -171,7 +173,7 @@ export class VoluntaryWithdrawalPage implements OnInit, OnDestroy, AfterViewInit
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(completeHajjWithdrawalTaskAction({taskId: this.voluntaryWithdrawalTask.taskId}));
+                this.store.dispatch(completeVoluntaryWithdrawalTaskAction({taskId: this.voluntaryWithdrawalTask.taskId}));
             }
         });
     }

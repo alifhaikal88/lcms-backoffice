@@ -10,7 +10,10 @@ import {ProgramWithdrawal, ProgramWithdrawalTaskSummary} from '@app/shared/model
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
-import {updateProgramWithdrawalAction} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
+import {
+    completeProgramWithdrawalTaskAction,
+    updateProgramWithdrawalAction
+} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
@@ -22,10 +25,9 @@ import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-documen
 import {FlowState} from "@app/shared/models/flow-state.enum";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
 import {
-    releaseHajjWithdrawalTaskAction,
-    removeHajjWithdrawalTaskAction
-} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
-import {completeHajjWithdrawalTaskAction} from "@app/frontdesk/withdrawals/store/withdrawal.action";
+    releaseProgramWithdrawalTaskAction,
+    removeProgramWithdrawalTaskAction
+} from "@app/withdrawal/program-withdrawals/store/program-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -145,7 +147,7 @@ export class ProgramWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(removeHajjWithdrawalTaskAction({
+                this.store.dispatch(removeProgramWithdrawalTaskAction({
                     taskId: this.programWithdrawalTask.taskId,
                     body: val
                 }));
@@ -159,7 +161,7 @@ export class ProgramWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(releaseHajjWithdrawalTaskAction({taskId: this.programWithdrawalTask.taskId}));
+                this.store.dispatch(releaseProgramWithdrawalTaskAction({taskId: this.programWithdrawalTask.taskId}));
             }
         });
     }
@@ -170,7 +172,7 @@ export class ProgramWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(completeHajjWithdrawalTaskAction({taskId: this.programWithdrawalTask.taskId}));
+                this.store.dispatch(completeProgramWithdrawalTaskAction({taskId: this.programWithdrawalTask.taskId}));
             }
         });
     }

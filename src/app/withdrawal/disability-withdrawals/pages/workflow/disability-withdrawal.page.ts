@@ -11,6 +11,7 @@ import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
+    completeDisabilityWithdrawalTaskAction,
     updateDisabilityWithdrawalAction
 } from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.action";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
@@ -22,6 +23,11 @@ import {
 } from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.selector";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
+import {TaskRemover} from "@app/shared/models/task-remover.model";
+import {
+    releaseDisabilityWithdrawalTaskAction,
+    removeDisabilityWithdrawalTaskAction
+} from "@app/withdrawal/disability-withdrawals/store/disability-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -123,6 +129,54 @@ export class DisabilityWithdrawalPage implements OnInit, OnDestroy, AfterViewIni
 
     back() {
         this.router.navigate(['/withdrawal/disability-withdrawals/inbox/assigned']);
+    }
+
+
+
+    rejectTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+            }
+        });
+    }
+
+    removeTask(val: TaskRemover) {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(removeDisabilityWithdrawalTaskAction({
+                    taskId: this.disabilityWithdrawalTask.taskId,
+                    body: val
+                }));
+            }
+        });
+    }
+
+    releaseTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(releaseDisabilityWithdrawalTaskAction({taskId: this.disabilityWithdrawalTask.taskId}));
+            }
+        });
+    }
+
+    completeTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(completeDisabilityWithdrawalTaskAction({taskId: this.disabilityWithdrawalTask.taskId}));
+            }
+        });
     }
 
     ngAfterViewInit() {

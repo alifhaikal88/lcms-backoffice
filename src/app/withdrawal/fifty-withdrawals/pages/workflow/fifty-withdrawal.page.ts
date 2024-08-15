@@ -10,7 +10,10 @@ import {FiftyWithdrawal, FiftyWithdrawalTaskSummary} from '@app/shared/models/fi
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
-import {updateFiftyWithdrawalAction} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
+import {
+    completeFiftyWithdrawalTaskAction,
+    updateFiftyWithdrawalAction
+} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
@@ -22,10 +25,9 @@ import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-documen
 import {FlowState} from "@app/shared/models/flow-state.enum";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
 import {
-    releaseHajjWithdrawalTaskAction,
-    removeHajjWithdrawalTaskAction
-} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
-import {completeHajjWithdrawalTaskAction} from "@app/frontdesk/withdrawals/store/withdrawal.action";
+    releaseFiftyWithdrawalTaskAction,
+    removeFiftyWithdrawalTaskAction
+} from "@app/withdrawal/fifty-withdrawals/store/fifty-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -129,7 +131,6 @@ export class FiftyWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
         this.router.navigate(['/withdrawal/fifty-withdrawals/inbox/assigned']);
     }
 
-
     rejectTask() {
         this.confirmationService.confirm({
             message: 'Are sure you want to perform this action?',
@@ -146,7 +147,7 @@ export class FiftyWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(removeHajjWithdrawalTaskAction({
+                this.store.dispatch(removeFiftyWithdrawalTaskAction({
                     taskId: this.fiftyWithdrawalTask.taskId,
                     body: val
                 }));
@@ -160,7 +161,7 @@ export class FiftyWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(releaseHajjWithdrawalTaskAction({taskId: this.fiftyWithdrawalTask.taskId}));
+                this.store.dispatch(releaseFiftyWithdrawalTaskAction({taskId: this.fiftyWithdrawalTask.taskId}));
             }
         });
     }
@@ -171,11 +172,10 @@ export class FiftyWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(completeHajjWithdrawalTaskAction({taskId: this.fiftyWithdrawalTask.taskId}));
+                this.store.dispatch(completeFiftyWithdrawalTaskAction({taskId: this.fiftyWithdrawalTask.taskId}));
             }
         });
     }
-
 
     ngAfterViewInit() {
     }

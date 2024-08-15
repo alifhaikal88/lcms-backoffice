@@ -14,6 +14,7 @@ import {
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
 import {selectDormantWithdrawal,} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.selector";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
+import {noop} from "rxjs";
 
 @UntilDestroy()
 @Component({
@@ -45,12 +46,12 @@ export class DormantWithdrawalVerifyPage extends DormantWithdrawalPage implement
             {
                 id: 'print',
                 label: 'Print',
-                command: (e) => this.downloadOrder()
+                command: (e) => noop
             },
             {
                 id: 'print',
                 label: 'Print',
-                command: (e) => this.downloadOrder()
+                command: (e) => noop
             },
         ];
     }
@@ -90,45 +91,6 @@ export class DormantWithdrawalVerifyPage extends DormantWithdrawalPage implement
         if (contextMenu?.model?.length !== 0) {
             contextMenu?.show(event);
         }
-    }
-
-    downloadOrder() {
-    }
-
-    completeTask() {
-        console.log(this.dormantWithdrawalTask);
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(completeDormantWithdrawalTaskAction({taskId: this.dormantWithdrawalTask.taskId}));
-            }
-        });
-    }
-
-    rejectTask() {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-            }
-        });
-    }
-
-    removeTask(val: TaskRemover) {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(removeDormantWithdrawalTaskAction({
-                    taskId: this.dormantWithdrawalTask.taskId,
-                    body: val
-                }));
-            }
-        });
     }
 
     doPickup(): void {

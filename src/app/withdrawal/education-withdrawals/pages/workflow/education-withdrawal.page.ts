@@ -10,7 +10,11 @@ import {EducationWithdrawal, EducationWithdrawalTaskSummary} from '@app/shared/m
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
-import {updateEducationWithdrawalAction} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
+import {
+    completeEducationWithdrawalTaskAction,
+    releaseEducationWithdrawalTaskAction, removeEducationWithdrawalTaskAction,
+    updateEducationWithdrawalAction
+} from "@app/withdrawal/education-withdrawals/store/education-withdrawal.action";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
@@ -20,6 +24,7 @@ import {
 } from "@app/withdrawal/education-withdrawals/store/education-withdrawal.selector";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
+import {TaskRemover} from "@app/shared/models/task-remover.model";
 
 @UntilDestroy()
 @Component({
@@ -121,6 +126,52 @@ export class EducationWithdrawalPage implements OnInit, OnDestroy, AfterViewInit
 
     back() {
         this.router.navigate(['/withdrawal/education-withdrawals/inbox/assigned']);
+    }
+
+    rejectTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+            }
+        });
+    }
+
+    removeTask(val: TaskRemover) {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(removeEducationWithdrawalTaskAction({
+                    taskId: this.educationWithdrawalTask.taskId,
+                    body: val
+                }));
+            }
+        });
+    }
+
+    releaseTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(releaseEducationWithdrawalTaskAction({taskId: this.educationWithdrawalTask.taskId}));
+            }
+        });
+    }
+
+    completeTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(completeEducationWithdrawalTaskAction({taskId: this.educationWithdrawalTask.taskId}));
+            }
+        });
     }
 
     ngAfterViewInit() {

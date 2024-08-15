@@ -10,7 +10,10 @@ import {HousingWithdrawal, HousingWithdrawalTaskSummary} from '@app/shared/model
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
-import {updateHousingWithdrawalAction} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action";
+import {
+    completeHousingWithdrawalTaskAction,
+    updateHousingWithdrawalAction
+} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
@@ -22,10 +25,9 @@ import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-documen
 import {FlowState} from "@app/shared/models/flow-state.enum";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
 import {
-    releaseHajjWithdrawalTaskAction,
-    removeHajjWithdrawalTaskAction
-} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
-import {completeHajjWithdrawalTaskAction} from "@app/frontdesk/withdrawals/store/withdrawal.action";
+    releaseHousingWithdrawalTaskAction,
+    removeHousingWithdrawalTaskAction
+} from "@app/withdrawal/housing-withdrawals/store/housing-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -145,7 +147,7 @@ export class HousingWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(removeHajjWithdrawalTaskAction({
+                this.store.dispatch(removeHousingWithdrawalTaskAction({
                     taskId: this.housingWithdrawalTask.taskId,
                     body: val
                 }));
@@ -159,7 +161,7 @@ export class HousingWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(releaseHajjWithdrawalTaskAction({taskId: this.housingWithdrawalTask.taskId}));
+                this.store.dispatch(releaseHousingWithdrawalTaskAction({taskId: this.housingWithdrawalTask.taskId}));
             }
         });
     }
@@ -170,7 +172,7 @@ export class HousingWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(completeHajjWithdrawalTaskAction({taskId: this.housingWithdrawalTask.taskId}));
+                this.store.dispatch(completeHousingWithdrawalTaskAction({taskId: this.housingWithdrawalTask.taskId}));
             }
         });
     }

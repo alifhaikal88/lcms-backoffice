@@ -10,7 +10,10 @@ import {DormantWithdrawal, DormantWithdrawalTaskSummary} from '@app/shared/model
 import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
-import {updateDormantWithdrawalAction} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
+import {
+    completeDormantWithdrawalTaskAction,
+    updateDormantWithdrawalAction
+} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
 import {WithdrawalTransaction} from "@app/shared/models/withdrawal-transaction.model";
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {
@@ -20,6 +23,11 @@ import {
 } from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.selector";
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
+import {TaskRemover} from "@app/shared/models/task-remover.model";
+import {
+    releaseDormantWithdrawalTaskAction,
+    removeDormantWithdrawalTaskAction
+} from "@app/withdrawal/dormant-withdrawals/store/dormant-withdrawal.action";
 
 @UntilDestroy()
 @Component({
@@ -121,6 +129,53 @@ export class DormantWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
 
     back() {
         this.router.navigate(['/withdrawal/dormant-withdrawals/inbox/assigned']);
+    }
+
+
+    rejectTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+            }
+        });
+    }
+
+    removeTask(val: TaskRemover) {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(removeDormantWithdrawalTaskAction({
+                    taskId: this.dormantWithdrawalTask.taskId,
+                    body: val
+                }));
+            }
+        });
+    }
+
+    releaseTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(releaseDormantWithdrawalTaskAction({taskId: this.dormantWithdrawalTask.taskId}));
+            }
+        });
+    }
+
+    completeTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(completeDormantWithdrawalTaskAction({taskId: this.dormantWithdrawalTask.taskId}));
+            }
+        });
     }
 
     ngAfterViewInit() {
