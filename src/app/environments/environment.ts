@@ -7,8 +7,8 @@ export const environment = {
     production: false,
     lang: 'en',
     currency: 'RM',
-    // endpoint: 'http://159.223.47.172:8080/lcms-platform',
-    endpoint: 'http://127.0.0.1:8083/lcms-platform',
+    endpoint: 'http://159.223.47.172:8080/lcms-platform',
+    // endpoint: 'http://127.0.0.1:8083/lcms-platform',
     session: {
         idleTimeout: 10, // m
         // inutes
