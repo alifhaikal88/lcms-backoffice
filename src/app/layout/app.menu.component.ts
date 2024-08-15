@@ -360,9 +360,9 @@ export class AppMenuComponent implements OnInit, AfterViewInit {
                         routerLink: ['/common/account-codes']
                     },
                     {
-                        label: 'Dormant Codes',
+                        label: 'Revision Codes',
                         icon: 'pi pi-angle-double-right',
-                        routerLink: ['/registry/dormant-codes']
+                        routerLink: ['/registry/revision-codes']
                     },
                     {
                         label: 'Instruction Codes',

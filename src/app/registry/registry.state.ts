@@ -17,8 +17,8 @@ import {contributorReducer} from "@app/registry/contributors/store/contributor.r
 import {contributorAccountReducer} from "@app/registry/contributor-accounts/store/contributor-account.reducer";
 import {contributorRevisionReducer} from "@app/registry/contributor-revisions/store/contributor-revision.reducer";
 import {contributionRevisionReducer} from "@app/registry/contribution-revisions/store/contribution-revision.reducer";
-import {DormantCodeState} from "@app/registry/dormant-codes/store/dormant-code.state";
-import {dormantCodeReducer} from "@app/registry/dormant-codes/store/dormant-code.reducer";
+import {RevisionCodeState} from "@app/registry/revision-codes/store/revision-code.state";
+import {revisionCodeReducer} from "@app/registry/revision-codes/store/revision-code.reducer";
 import {ContributorServiceState} from "@app/registry/contributor-services/store/contributor-service.state";
 import {contributorServiceReducer} from "@app/registry/contributor-services/store/contributor-service.reducer";
 import {DischargeCodeState} from "@app/registry/discharge-codes/store/discharge-code.state";
@@ -45,7 +45,7 @@ export interface RegistryModuleState {
     sectionCodeState: SectionCodeState;
     unitCodeState: UnitCodeState;
     rankCodeState: RankCodeState;
-    dormantCodeState: DormantCodeState;
+    revisionCodeState: RevisionCodeState;
     instructionCodeState: InstructionCodeState;
     contributionCodeState: ContributionCodeState;
     contributorState: ContributorState;
@@ -62,7 +62,7 @@ export const reducers: ActionReducerMap<RegistryModuleState> = {
     sectionCodeState: sectionCodeReducer,
     unitCodeState: unitCodeReducer,
     rankCodeState: rankCodeReducer,
-    dormantCodeState: dormantCodeReducer,
+    revisionCodeState: revisionCodeReducer,
     instructionCodeState: instructionCodeReducer,
     contributionCodeState: contributionCodeReducer,
     contributorState: contributorReducer,

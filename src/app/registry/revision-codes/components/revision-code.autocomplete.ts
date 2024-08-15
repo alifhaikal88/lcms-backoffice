@@ -1,50 +1,48 @@
 import {Component, forwardRef, Input, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {NG_VALUE_ACCESSOR} from '@angular/forms';
 import {select, Store} from '@ngrx/store';
-import {AutoComplete} from 'primeng/autocomplete';
+import {AutoComplete, AutoCompleteCompleteEvent} from 'primeng/autocomplete';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {lookupDormantCodesAction} from '@app/registry/dormant-codes/store/dormant-code.action';
-import {DormantCode} from '@app/shared/models/dormant-code.model';
-import {selectDormantCodeChoices} from "@app/registry/dormant-codes/store/dormant-code.selector";
+import {RevisionCode} from '@app/shared/models/revision-code.model';
+import {lookupRevisionCodesAction} from "@app/registry/revision-codes/store/revision-code.action";
+import {selectRevisionCodeChoices} from "@app/registry/revision-codes/store/revision-code.selector";
 
 export const CONTROL_VALUE_ACCESSOR: any = {
     provide: NG_VALUE_ACCESSOR,
-    useExisting: forwardRef(() => DormantCodeDropdown),
+    useExisting: forwardRef(() => RevisionCodeAutocomplete),
     multi: true
 };
 
 @UntilDestroy()
 @Component({
-    selector: 'lcms-dormant-code-dropdown',
-    templateUrl: './dormant-code.dropdown.html',
+    selector: 'lcms-revision-code-autocomplete',
+    templateUrl: './revision-code.autocomplete.html',
     providers: [CONTROL_VALUE_ACCESSOR]
 })
-export class DormantCodeDropdown implements OnInit, OnDestroy {
+export class RevisionCodeAutocomplete implements OnInit, OnDestroy {
 
     @Input() hideFloatLabel = false;
     @Input() placeHolder: string = "";
     @ViewChild(AutoComplete, {static: false}) autoComplete!: AutoComplete;
-    options: DormantCode[] = [];
-    option: DormantCode | null = null;
+    options: RevisionCode[] = [];
+    option: RevisionCode | null = null;
 
     constructor(
         public store: Store<any>) {
     }
 
     ngOnInit() {
-        this.store.dispatch(lookupDormantCodesAction({filter: ''})); // Fetch all data initially
         this.store.pipe(
             untilDestroyed(this),
-            select(selectDormantCodeChoices))
-            .subscribe((choices: DormantCode[]) => {
-                this.options = choices;
+            select(selectRevisionCodeChoices))
+            .subscribe((RevisionCodes: RevisionCode[]) => {
+                this.options = RevisionCodes;
             });
     }
 
-    search(event: any) {
-        this.store.dispatch(lookupDormantCodesAction({filter: event.query}));
+    search(evt: AutoCompleteCompleteEvent) {
+        this.store.dispatch(lookupRevisionCodesAction({filter: evt.query}));
     }
-
 
     registerOnChange(fn: any): void {
         this.onChange = fn;

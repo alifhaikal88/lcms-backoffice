@@ -6,30 +6,30 @@ import {of} from 'rxjs';
 import {toastErrorAction, toastSuccessAction} from '@app/shared/store/toast.action';
 import {RegistryService} from '@app/services/registry.service';
 import {
-    findDormantCodeByCodeAction,
-    findDormantCodeByCodeErrorAction,
-    findDormantCodeByCodeSuccessAction,
-    findPagedDormantCodesAction,
-    findPagedDormantCodesErrorAction,
-    findPagedDormantCodesSuccessAction,
-    lookupDormantCodesAction,
-    lookupDormantCodesErrorAction,
-    lookupDormantCodesSuccessAction,
-    removeDormantCodeAction,
-    removeDormantCodeErrorAction,
-    removeDormantCodeSuccessAction,
-    saveDormantCodeAction,
-    saveDormantCodeErrorAction,
-    saveDormantCodeSuccessAction,
-    updateDormantCodeAction,
-    updateDormantCodeErrorAction,
-    updateDormantCodeSuccessAction
-} from '@app/registry/dormant-codes/store/dormant-code.action';
-import {DormantCode} from '@app/shared/models/dormant-code.model';
+    findRevisionCodeByCodeAction,
+    findRevisionCodeByCodeErrorAction,
+    findRevisionCodeByCodeSuccessAction,
+    findPagedRevisionCodesAction,
+    findPagedRevisionCodesErrorAction,
+    findPagedRevisionCodesSuccessAction,
+    lookupRevisionCodesAction,
+    lookupRevisionCodesErrorAction,
+    lookupRevisionCodesSuccessAction,
+    removeRevisionCodeAction,
+    removeRevisionCodeErrorAction,
+    removeRevisionCodeSuccessAction,
+    saveRevisionCodeAction,
+    saveRevisionCodeErrorAction,
+    saveRevisionCodeSuccessAction,
+    updateRevisionCodeAction,
+    updateRevisionCodeErrorAction,
+    updateRevisionCodeSuccessAction
+} from '@app/registry/revision-codes/store/revision-code.action';
+import {RevisionCode} from '@app/shared/models/revision-code.model';
 import {Router} from "@angular/router";
 
 @Injectable()
-export class DormantCodeEffects {
+export class RevisionCodeEffects {
 
     constructor(private action$: Actions,
                 private store: Store<any>,
@@ -37,43 +37,43 @@ export class DormantCodeEffects {
                 private registryService: RegistryService) {
     }
 
-    findPagedDormantCode$ = createEffect(() =>
+    findPagedRevisionCode$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findPagedDormantCodesAction),
-            switchMap(action => this.registryService.findPagedDormantCodes(action.filter, action.limit, action.page)
+            ofType(findPagedRevisionCodesAction),
+            switchMap(action => this.registryService.findPagedRevisionCodes(action.filter, action.limit, action.page)
                 .pipe(
-                    map((result) => findPagedDormantCodesSuccessAction(result)),
-                    catchError(error => of(findPagedDormantCodesErrorAction(error)))
+                    map((result) => findPagedRevisionCodesSuccessAction(result)),
+                    catchError(error => of(findPagedRevisionCodesErrorAction(error)))
                 )
             )
         ));
 
-    findDormantCode$ = createEffect(() =>
+    findRevisionCode$ = createEffect(() =>
         this.action$.pipe(
-            ofType(findDormantCodeByCodeAction),
-            switchMap(action => this.registryService.findDormantCodeById(action.id)
+            ofType(findRevisionCodeByCodeAction),
+            switchMap(action => this.registryService.findRevisionCodeById(action.id)
                 .pipe(
-                    map((result) => findDormantCodeByCodeSuccessAction(result)),
-                    catchError(error => of(findDormantCodeByCodeErrorAction(error))))),
+                    map((result) => findRevisionCodeByCodeSuccessAction(result)),
+                    catchError(error => of(findRevisionCodeByCodeErrorAction(error))))),
         ));
 
-    lookupDormantCodes$ = createEffect(() =>
+    lookupRevisionCodes$ = createEffect(() =>
         this.action$.pipe(
-            ofType(lookupDormantCodesAction),
-            switchMap(action => this.registryService.lookupDormantCodes(action.filter)
+            ofType(lookupRevisionCodesAction),
+            switchMap(action => this.registryService.lookupRevisionCodes(action.filter)
                 .pipe(
-                    map((dormantCodes) => lookupDormantCodesSuccessAction({choices: dormantCodes})),
-                    catchError(error => of(lookupDormantCodesErrorAction(error))))),
+                    map((revisionCodes) => lookupRevisionCodesSuccessAction({choices: revisionCodes})),
+                    catchError(error => of(lookupRevisionCodesErrorAction(error))))),
         ));
 
-    saveDormantCode$ = createEffect(() =>
+    saveRevisionCode$ = createEffect(() =>
         this.action$.pipe(
-            ofType(saveDormantCodeAction),
-            switchMap((dormantCode: DormantCode) => this.registryService.saveDormantCode(dormantCode)
+            ofType(saveRevisionCodeAction),
+            switchMap((revisionCode: RevisionCode) => this.registryService.saveRevisionCode(revisionCode)
                 .pipe(
                     mergeMap((success) => [
-                        saveDormantCodeSuccessAction(success),
-                        findPagedDormantCodesAction({filter: '', limit: 100, page: 1}),
+                        saveRevisionCodeSuccessAction(success),
+                        findPagedRevisionCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -84,7 +84,7 @@ export class DormantCodeEffects {
                         }),
                     ]),
                     catchError(err => of(
-                        saveDormantCodeErrorAction(err),
+                        saveRevisionCodeErrorAction(err),
                         toastErrorAction({
                             payload: {
                                 life: 5000,
@@ -95,14 +95,14 @@ export class DormantCodeEffects {
                         })))
                 ))));
 
-    updateDormantCode$ = createEffect(() =>
+    updateRevisionCode$ = createEffect(() =>
         this.action$.pipe(
-            ofType(updateDormantCodeAction),
-            switchMap((dormantCode: DormantCode) => this.registryService.updateDormantCode(dormantCode)
+            ofType(updateRevisionCodeAction),
+            switchMap((revisionCode: RevisionCode) => this.registryService.updateRevisionCode(revisionCode)
                 .pipe(
                     mergeMap((success) => [
-                        updateDormantCodeSuccessAction(success),
-                        findPagedDormantCodesAction({filter: '', limit: 100, page: 1}),
+                        updateRevisionCodeSuccessAction(success),
+                        findPagedRevisionCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -113,7 +113,7 @@ export class DormantCodeEffects {
                         }),
                     ]),
                     catchError(err => of(
-                        updateDormantCodeErrorAction(err),
+                        updateRevisionCodeErrorAction(err),
                         toastErrorAction({
                             payload: {
                                 life: 5000,
@@ -124,14 +124,14 @@ export class DormantCodeEffects {
                         })))
                 ))));
 
-    removeDormantCode$ = createEffect(() =>
+    removeRevisionCode$ = createEffect(() =>
         this.action$.pipe(
-            ofType(removeDormantCodeAction),
-            switchMap((dormantCode: DormantCode) => this.registryService.removeDormantCode(dormantCode)
+            ofType(removeRevisionCodeAction),
+            switchMap((revisionCode: RevisionCode) => this.registryService.removeRevisionCode(revisionCode)
                 .pipe(
                     mergeMap((success) => [
-                        removeDormantCodeSuccessAction(success),
-                        findPagedDormantCodesAction({filter: '', limit: 100, page: 1}),
+                        removeRevisionCodeSuccessAction(success),
+                        findPagedRevisionCodesAction({filter: '', limit: 100, page: 1}),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -142,7 +142,7 @@ export class DormantCodeEffects {
                         }),
                     ]),
                     catchError(err => of(
-                        removeDormantCodeErrorAction(err),
+                        removeRevisionCodeErrorAction(err),
                         toastErrorAction({
                             payload: {
                                 life: 5000,

@@ -1,22 +1,22 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Dialog} from 'primeng/dialog';
-import {DormantCode} from "@app/shared/models/dormant-code.model";
+import {RevisionCode} from "@app/shared/models/revision-code.model";
 
 @Component({
-    selector: 'lcms-dormant-code-editor-dialog',
-    templateUrl: './dormant-code-editor.dialog.html'
+    selector: 'lcms-revision-code-editor-dialog',
+    templateUrl: './revision-code-editor.dialog.html'
 })
 
-export class DormantCodeEditorDialog implements OnInit, OnDestroy {
+export class RevisionCodeEditorDialog implements OnInit, OnDestroy {
 
     editorForm: FormGroup;
     isEdit: boolean = false;
     @ViewChild('dlg', {static: true}) dialog!: Dialog;
     @Input() showDialog: boolean = false;
-    @Input() dormantCode: DormantCode | null = null;
-    @Output() onSave: EventEmitter<DormantCode> = new EventEmitter<DormantCode>();
-    @Output() onUpdate: EventEmitter<DormantCode> = new EventEmitter<DormantCode>();
+    @Input() revisionCode: RevisionCode | null = null;
+    @Output() onSave: EventEmitter<RevisionCode> = new EventEmitter<RevisionCode>();
+    @Output() onUpdate: EventEmitter<RevisionCode> = new EventEmitter<RevisionCode>();
     @Output() onClose: EventEmitter<boolean> = new EventEmitter<boolean>();
 
     constructor(public fb: FormBuilder) {
@@ -29,17 +29,17 @@ export class DormantCodeEditorDialog implements OnInit, OnDestroy {
     ngOnInit() {
     }
 
-    updateDormantCode() {
-        const value: DormantCode = {
-            ...this.dormantCode,
+    updateRevisionCode() {
+        const value: RevisionCode = {
+            ...this.revisionCode,
             ...this.editorForm.value
         };
         this.onUpdate.emit(value);
         this.hide();
     }
 
-    addDormantCode() {
-        const code: DormantCode = {
+    addRevisionCode() {
+        const code: RevisionCode = {
             ...this.editorForm.value
         };
         this.onSave.emit(code);
@@ -47,9 +47,9 @@ export class DormantCodeEditorDialog implements OnInit, OnDestroy {
     }
 
     show() {
-        this.isEdit = this.dormantCode != null;
+        this.isEdit = this.revisionCode != null;
         if (this.isEdit) {
-            this.editorForm.patchValue(this.dormantCode);
+            this.editorForm.patchValue(this.revisionCode);
         }
     }
 

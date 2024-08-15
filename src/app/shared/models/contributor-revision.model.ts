@@ -6,14 +6,14 @@ import {initFlowdata} from "@app/shared/models/flowdata.model";
 import {Contributor} from "@app/shared/models/contributor.model";
 import {ContributorRevisionType} from "@app/shared/models/contributor-revision-type.enum";
 import {ContributorAccount} from "@app/shared/models/contributor-account.model";
-import {DormantCode} from "@app/shared/models/dormant-code.model";
+import {RevisionCode} from "@app/shared/models/revision-code.model";
 
 export interface ContributorRevision extends FlowObject {
     militaryNo: string;
     revisionType: ContributorRevisionType;
-    dormantCode: DormantCode;
-    dormantVerificationDate: Date;
-    dormantDeclarationDate: Date;
+    revisionCode: RevisionCode;
+    verificationDate: Date;
+    declarationDate: Date;
     contributor: Contributor | null;
     account: ContributorAccount | null;
 }
@@ -69,8 +69,8 @@ export const initContributorRevisionRecordResult: ContributorRevisionRecordSumma
 };
 
 export const initContributorRevision: ContributorRevision = {
-    dormantDeclarationDate: undefined, dormantVerificationDate: undefined,
-    account: undefined, dormantCode: undefined,
+    declarationDate: undefined, verificationDate: undefined,
+    account: undefined, revisionCode: undefined,
     militaryNo: "", contributor: undefined, revisionType: undefined,
     uuid: "",
     cancelComment: "",

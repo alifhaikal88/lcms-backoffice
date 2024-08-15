@@ -56,7 +56,7 @@ import {
 import {
     ContributorAccountDormantListPage
 } from "@app/registry/contributor-accounts/pages/contributor-account-dormant-list.page";
-import {DormantCodeListPage} from "@app/registry/dormant-codes/pages/dormant-code-list.page";
+import {RevisionCodeListPage} from "@app/registry/revision-codes/pages/revision-code-list.page";
 import {ContributorServiceListPage} from "@app/registry/contributor-services/pages/contributor-service-list.page";
 import {ContributorServiceDetailPage} from "@app/registry/contributor-services/pages/contributor-service-detail.page";
 import {DischargeCodeListPage} from "@app/registry/discharge-codes/pages/discharge-code-list.page";
@@ -101,9 +101,9 @@ import {
                 component: RankCodeListPage
             },
             {
-                path: 'dormant-codes',
+                path: 'revision-codes',
                 data: {breadcrumb: 'Dormant Code List'},
-                component: DormantCodeListPage
+                component: RevisionCodeListPage
             },
             {
                 path: 'instruction-codes',

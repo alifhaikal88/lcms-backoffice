@@ -41,7 +41,7 @@ import {
 import {
     ContributorAccountYearlyClosingBalance
 } from "@app/shared/models/contributor-account-yearly-closing-balance.model";
-import {DormantCode, DormantCodeResult} from "@app/shared/models/dormant-code.model";
+import {RevisionCode, RevisionCodeResult} from "@app/shared/models/revision-code.model";
 import {TaskCount} from "@app/shared/models/task-count.model";
 import {ContributorService, ContributorServiceResult} from "@app/shared/models/contributor-service.model";
 import {ContributorStatus} from "@app/shared/models/contributor-status.enum";
@@ -278,38 +278,38 @@ export class RegistryService {
     // DORMANT CODE
     // ============================================================================================
 
-    findPagedDormantCodes(filter: string, limit: number, page: number): Observable<DormantCodeResult> {
-        const url = `${this.ENDPOINT_API}/dormant-codes?filter=${filter}&limit=${limit}&page=${page}`;
-        return this.http.get<DormantCodeResult>(url);
+    findPagedRevisionCodes(filter: string, limit: number, page: number): Observable<RevisionCodeResult> {
+        const url = `${this.ENDPOINT_API}/revision-codes?filter=${filter}&limit=${limit}&page=${page}`;
+        return this.http.get<RevisionCodeResult>(url);
     }
 
-    lookupDormantCodes(filter: string): Observable<DormantCode[]> {
-        const url = `${this.ENDPOINT_API}/dormant-codes/lookup?filter=${filter}`;
-        return this.http.get<DormantCode[]>(url);
+    lookupRevisionCodes(filter: string): Observable<RevisionCode[]> {
+        const url = `${this.ENDPOINT_API}/revision-codes/lookup?filter=${filter}`;
+        return this.http.get<RevisionCode[]>(url);
     }
 
-    findDormantCodeById(id: number): Observable<DormantCode> {
-        const url = `${this.ENDPOINT_API}/dormant-codes/${id}`;
-        return this.http.get<DormantCode>(url);
+    findRevisionCodeById(id: number): Observable<RevisionCode> {
+        const url = `${this.ENDPOINT_API}/revision-codes/${id}`;
+        return this.http.get<RevisionCode>(url);
     }
 
-    findDormantCodeByCode(code: string): Observable<DormantCode> {
-        const url = `${this.ENDPOINT_API}/dormant-codes/${code}`;
-        return this.http.get<DormantCode>(url);
+    findRevisionCodeByCode(code: string): Observable<RevisionCode> {
+        const url = `${this.ENDPOINT_API}/revision-codes/${code}`;
+        return this.http.get<RevisionCode>(url);
     }
 
-    saveDormantCode(dormantCode: DormantCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/dormant-codes`;
-        return this.http.post<ApplicationSuccess>(url, dormantCode);
+    saveRevisionCode(revisionCode: RevisionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/revision-codes`;
+        return this.http.post<ApplicationSuccess>(url, revisionCode);
     }
 
-    updateDormantCode(dormantCode: DormantCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/dormant-codes/${dormantCode.id}`;
-        return this.http.put<ApplicationSuccess>(url, dormantCode);
+    updateRevisionCode(revisionCode: RevisionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/revision-codes/${revisionCode.id}`;
+        return this.http.put<ApplicationSuccess>(url, revisionCode);
     }
 
-    removeDormantCode(dormantCode: DormantCode): Observable<ApplicationSuccess> {
-        const url = `${this.ENDPOINT_API}/dormant-codes/${dormantCode.id}`;
+    removeRevisionCode(revisionCode: RevisionCode): Observable<ApplicationSuccess> {
+        const url = `${this.ENDPOINT_API}/revision-codes/${revisionCode.id}`;
         return this.http.delete<ApplicationSuccess>(url);
     }
 

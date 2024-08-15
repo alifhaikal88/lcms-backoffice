@@ -132,10 +132,10 @@ import {
 import {
     ContributorAccountPredormantListPage
 } from "@app/registry/contributor-accounts/pages/contributor-account-predormant-list.page";
-import {DormantCodeEffects} from "@app/registry/dormant-codes/store/dormant-code.effect";
-import {DormantCodeAutocomplete} from "@app/registry/dormant-codes/components/dormant-code.autocomplete";
-import {DormantCodeListPage} from "@app/registry/dormant-codes/pages/dormant-code-list.page";
-import {DormantCodeEditorDialog} from "@app/registry/dormant-codes/components/dormant-code-editor.dialog";
+import {RevisionCodeEffects} from "@app/registry/revision-codes/store/revision-code.effect";
+import {RevisionCodeAutocomplete} from "@app/registry/revision-codes/components/revision-code.autocomplete";
+import {RevisionCodeListPage} from "@app/registry/revision-codes/pages/revision-code-list.page";
+import {RevisionCodeEditorDialog} from "@app/registry/revision-codes/components/revision-code-editor.dialog";
 import {
     ContributorAccountAllocationSelect
 } from "@app/registry/contributor-accounts/components/contributor-account-allocation.select";
@@ -223,7 +223,7 @@ import {
 import {
     ContributionInstructionEffects
 } from "@app/registry/contribution-instructions/store/contribution-instruction.effect";
-import {DormantCodeDropdown} from "@app/registry/dormant-codes/components/dormant-code.dropdown";
+import {RevisionCodeDropdown} from "@app/registry/revision-codes/components/revision-code.dropdown";
 
 @NgModule({
     imports: [
@@ -237,7 +237,7 @@ import {DormantCodeDropdown} from "@app/registry/dormant-codes/components/dorman
             SectionCodeEffects,
             UnitCodeEffects,
             RankCodeEffects,
-            DormantCodeEffects,
+            RevisionCodeEffects,
             InstructionCodeEffects,
             DischargeCodeEffects,
             EosCodeEffects,
@@ -272,10 +272,10 @@ import {DormantCodeDropdown} from "@app/registry/dormant-codes/components/dorman
         RankCodeListPage,
         RankCodeEditorDialog,
         // dormant
-        DormantCodeDropdown,
-        DormantCodeAutocomplete,
-        DormantCodeListPage,
-        DormantCodeEditorDialog,
+        RevisionCodeDropdown,
+        RevisionCodeAutocomplete,
+        RevisionCodeListPage,
+        RevisionCodeEditorDialog,
         // instruction
         InstructionCodeAutocomplete,
         InstructionCodeListPage,
@@ -367,7 +367,7 @@ import {DormantCodeDropdown} from "@app/registry/dormant-codes/components/dorman
         ContributorLookup,
         ContributorTooltip,
         ContributionCodeAutocomplete,
-        DormantCodeAutocomplete,
+        RevisionCodeAutocomplete,
         ContributorAccountStatusSelect,
         ContributorAccountTooltip,
         ContributorAccountAutocomplete,
