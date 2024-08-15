@@ -115,19 +115,19 @@ export class HajjWithdrawalPreparePage extends HajjWithdrawalPage implements OnI
         });
     }
 
-    removeTask(val: TaskRemover) {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(removeHajjWithdrawalTaskAction({
-                    taskId: this.hajjWithdrawalTask.taskId,
-                    body: val
-                }));
-            }
-        });
-    }
+    // removeTask(val: TaskRemover) {
+    //     this.confirmationService.confirm({
+    //         message: 'Are sure you want to perform this action?',
+    //         header: 'Confirm',
+    //         icon: 'pi pi-exclamation-triangle',
+    //         accept: () => {
+    //             this.store.dispatch(removeHajjWithdrawalTaskAction({
+    //                 taskId: this.hajjWithdrawalTask.taskId,
+    //                 body: val
+    //             }));
+    //         }
+    //     });
+    // }
 
     doPickup(): void {
         this.store.dispatch(pickupWithdrawalDocumentAction(this.hajjWithdrawal));

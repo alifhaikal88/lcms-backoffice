@@ -9,7 +9,7 @@ import {
     findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
-    pickupWithdrawalDocumentAction,
+    pickupWithdrawalDocumentAction, releaseHajjWithdrawalTaskAction,
     removeHajjWithdrawalTaskAction,
     uploadWithdrawalDocumentsAction
 } from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
@@ -103,7 +103,9 @@ export class HajjWithdrawalDraftPage extends HajjWithdrawalPage implements OnIni
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.store.dispatch(completeHajjWithdrawalTaskAction({taskId: this.hajjWithdrawalTask.taskId}));
+                this.store.dispatch(completeHajjWithdrawalTaskAction({
+                    taskId: this.hajjWithdrawalTask.taskId
+                }));
             }
         });
     }
@@ -114,20 +116,6 @@ export class HajjWithdrawalDraftPage extends HajjWithdrawalPage implements OnIni
             header: 'Confirm',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-            }
-        });
-    }
-
-    removeTask(val: TaskRemover) {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(removeHajjWithdrawalTaskAction({
-                    taskId: this.hajjWithdrawalTask.taskId,
-                    body: val
-                }));
             }
         });
     }
