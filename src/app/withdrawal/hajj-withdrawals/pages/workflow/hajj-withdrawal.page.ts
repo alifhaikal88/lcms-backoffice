@@ -11,6 +11,7 @@ import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
+    releaseHajjWithdrawalTaskAction,
     removeHajjWithdrawalTaskAction,
     updateHajjWithdrawalAction
 } from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
@@ -24,6 +25,9 @@ import {
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
+import {
+    releaseContributorRevisionTaskAction
+} from "@app/registry/contributor-revisions/store/contributor-revision.action";
 
 @UntilDestroy()
 @Component({
@@ -136,6 +140,17 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
                     taskId: this.hajjWithdrawalTask.taskId,
                     body: val
                 }));
+            }
+        });
+    }
+
+    releaseTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(releaseHajjWithdrawalTaskAction({taskId: this.hajjWithdrawalTask.taskId}));
             }
         });
     }

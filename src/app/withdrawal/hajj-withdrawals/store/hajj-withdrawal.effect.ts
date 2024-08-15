@@ -266,7 +266,7 @@ export class HajjWithdrawalEffects {
                 this.withdrawalService.releaseHajjWithdrawalTask(action.taskId)
                     .pipe(
                         map((success: ApplicationSuccess) => {
-                            this.router.navigate(['/withdrawal/hajj-withdrawal-tasks/assigned']);
+                            this.router.navigate(['/withdrawal/hajj-withdrawals/inbox/pooled']);
                             return releaseHajjWithdrawalTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
