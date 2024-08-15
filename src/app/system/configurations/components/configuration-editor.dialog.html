@@ -20,7 +20,9 @@
                     <label class="text-base" for="code">Code</label>
                 </div>
                 <div class="field col-8 mb-6">
-                    <input class="w-full" autofocus formControlName="code" id="code" pInputText required type="text"/>
+                    <input class="w-full" autofocus formControlName="code" id="code"
+                           required readonly
+                           pInputText type="text"/>
                     <small *ngIf="editorForm.controls['code'].touched && editorForm.controls['code'].invalid"
                            class="p-error">Code is required.</small>
                 </div>
