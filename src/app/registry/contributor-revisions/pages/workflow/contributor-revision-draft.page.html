@@ -75,6 +75,14 @@
             <label class="app-card-label">Government Debt Amount</label>
             <p>{{ contributorRevision.contributor?.currentService?.governmentDebtAmount ? (contributorRevision.contributor?.currentService?.governmentDebtAmount | currency:'MYR':'symbol-narrow':'1.2-2') : 'N/A' }}</p>
         </div>
+        <div class="field col-3">
+            <label class="app-card-label">Dormant Verification Date</label>
+            <p>{{  contributorRevision.dormantVerificationDate | date:'yyyy-MM-dd' }}</p>
+        </div>
+        <div class="field col-3">
+            <label class="app-card-label">Dormant Declaration Date</label>
+            <p>{{  contributorRevision.dormantDeclarationDate | date:'yyyy-MM-dd' }}</p>
+        </div>
 
     </div>
 

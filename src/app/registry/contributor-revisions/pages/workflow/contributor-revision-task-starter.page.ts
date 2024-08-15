@@ -33,7 +33,7 @@ export class ContributorRevisionTaskStarterPage implements OnInit {
         });
 
         this.bundleStartForm = this.fb.group({
-            file: [null, Validators.required],
+            file: [null],
         });
 
     }
