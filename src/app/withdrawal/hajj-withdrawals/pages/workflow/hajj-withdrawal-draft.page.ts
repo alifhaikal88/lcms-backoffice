@@ -17,6 +17,7 @@ import {selectHajjWithdrawal,} from "@app/withdrawal/hajj-withdrawals/store/hajj
 import {WithdrawalDocument} from "@app/shared/models/withdrawal-document.model";
 import {filter} from "rxjs/operators";
 import {Attachment} from "@app/storage/models/attachment.model";
+import {noop} from "rxjs";
 
 @UntilDestroy()
 @Component({
@@ -48,12 +49,12 @@ export class HajjWithdrawalDraftPage extends HajjWithdrawalPage implements OnIni
             {
                 id: 'print',
                 label: 'Print',
-                command: (e) => this.downloadOrder()
+                command: (e) => noop
             },
             {
                 id: 'print',
                 label: 'Print',
-                command: (e) => this.downloadOrder()
+                command: (e) => noop
             },
         ];
     }
@@ -93,9 +94,6 @@ export class HajjWithdrawalDraftPage extends HajjWithdrawalPage implements OnIni
         if (contextMenu?.model?.length !== 0) {
             contextMenu?.show(event);
         }
-    }
-
-    downloadOrder() {
     }
 
     completeTask() {
