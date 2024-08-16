@@ -64,6 +64,11 @@
         </div>
 
         <div class="field col-3 mb-6">
+            <label class="app-card-label">Discharged Date</label>
+            <p>{{ contributorRevision.contributor?.currentService?.endDate | date:'yyyy-MM-dd' || 'N/A' }}</p>
+        </div>
+
+        <div class="field col-3 mb-6">
             <label class="app-card-label">Last Contribution Date</label>
             <p>{{ contributorRevision.contributor?.currentAccount?.lastContributionDate | date:'yyyy-MM-dd' || 'N/A' }}</p>
         </div>
