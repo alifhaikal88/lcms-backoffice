@@ -16,11 +16,9 @@ import {
 } from "@app/storage/store/storage.action";
 import {selectAttachmentFilter} from "@app/storage/store/storage.selector";
 import {AttachmentService} from "@app/services/attachment.service";
-import {
-    findPagedCountryCodesAction,
-    saveCountryCodeErrorAction
-} from "@app/common/country-codes/store/country-code.action";
+import {saveCountryCodeErrorAction} from "@app/common/country-codes/store/country-code.action";
 import {toastErrorAction, toastSuccessAction} from "@app/shared/store/toast.action";
+import {AttachmentFilter} from "@app/storage/models/attachment.model";
 
 @Injectable()
 export class AttachmentEffect {
@@ -28,11 +26,14 @@ export class AttachmentEffect {
     findPagedAttachments$ = createEffect(() =>
         this.action$.pipe(
             ofType(findPagedAttachmentsAction),
-            switchMap((payload) => this.attachmentService.findPagedAttachments(payload.metaObject, payload.filter, payload.pagingConfig)
-                .pipe(
-                    map((result) => findPagedAttachmentsSuccessAction( result)),
-                    catchError(error => of(findPagedAttachmentsErrorAction(error)))
-                )
+            switchMap((payload) => {
+                    console.log(payload)
+                    return this.attachmentService.findPagedAttachments(payload.metaObject, payload.filter, payload.pagingConfig)
+                        .pipe(
+                            map((result) => findPagedAttachmentsSuccessAction(result)),
+                            catchError(error => of(findPagedAttachmentsErrorAction(error)))
+                        )
+                }
             )
         ));
 
@@ -42,11 +43,10 @@ export class AttachmentEffect {
             switchMap((payload) => this.attachmentService.addAttachment( payload.metaObject,
                 payload.attachment)
                 .pipe(
-                    mergeMap((success) => [
+                    withLatestFrom(this.store.pipe(select(selectAttachmentFilter))),
+                    mergeMap(([obj, payload]: [any, AttachmentFilter]) => [
                         addAttachmentSuccessAction( {message: ''}),
-                        findPagedCountryCodesAction({filter: '',
-                            limit:100,
-                            page: 1}),
+                        findPagedAttachmentsAction(payload),
                         toastSuccessAction({
                             payload: {
                                 life: 2000,
@@ -77,7 +77,7 @@ export class AttachmentEffect {
             )
                 .pipe(
                     withLatestFrom(this.store.pipe(select(selectAttachmentFilter))),
-                    mergeMap(([obj, payload]) => [
+                    mergeMap(([obj, payload]: [any, AttachmentFilter]) => [
                         removeAttachmentSuccessAction( {message: ''}),
                         findPagedAttachmentsAction(payload),
                         toastSuccessAction({

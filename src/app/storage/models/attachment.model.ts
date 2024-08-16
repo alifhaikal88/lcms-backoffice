@@ -44,3 +44,8 @@ export const initAttachment: Attachment = {
     mimeType: null,
     file: null
 };
+
+export const initAttachmentResult: AttachmentResult = {
+    data: [], totalSize: 0
+}
+

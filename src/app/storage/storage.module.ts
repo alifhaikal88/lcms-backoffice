@@ -1,51 +1,38 @@
 import {NgModule} from '@angular/core';
-import {EffectsModule} from '@ngrx/effects';
-import {StoreModule} from '@ngrx/store';
 import {SharedModule} from "@app/shared/shared.module";
-import {AttachmentService} from "@app/services/attachment.service";
-import {FEATURE_NAME, reducers} from "@app/storage/store";
-import {AttachmentEffect} from "@app/storage/store/storage.effect";
 import {CommonModule} from "@app/common/common.module";
+import {StorageRoutingModule} from "@app/storage/storage.route";
 import {AttachmentListComponent} from "@app/storage/components/attachment-list.component";
+import {AttachmentEffect} from "@app/storage/store/storage.effect";
+import {EffectsModule} from "@ngrx/effects";
+import {ATTACHMENT_FEATURE_NAME,} from "@app/storage/store";
+import {StoreModule} from "@ngrx/store";
+import {AttachmentService} from "@app/services/attachment.service";
+import {attachmentReducers} from "@app/storage/store/storage.reducer";
+import {LfPage} from "@app/storage/pages/lf-page.component";
+import {LfService} from "@app/services/lf.service";
 
-
-// @NgModule({
-//     imports: [
-//         // SharedModule,
-//         // StoreModule.forFeature(FEATURE_NAME, reducers),
-//         // EffectsModule.forFeature([
-//         //     AttachmentEffect,
-//         // ]),
-//         // CommonModule,
-//     ],
-//     declarations: [
-//         // AttachmentListComponent
-//     ],
-//     exports: [
-//         // AttachmentListComponent
-//     ],
-//     entryComponents: [],
-//     providers: [
-//         // AttachmentService
-//     ]
-// })
 
 @NgModule({
     imports: [
         SharedModule,
-        CommonModule,
-        StoreModule.forFeature(FEATURE_NAME, reducers),
+        StorageRoutingModule,
+        StoreModule.forFeature(ATTACHMENT_FEATURE_NAME, attachmentReducers),
         EffectsModule.forFeature([
-            AttachmentEffect
+            AttachmentEffect,
         ]),
+        CommonModule,
     ],
     declarations: [
+        LfPage,
         AttachmentListComponent
+
     ],
     exports: [
         AttachmentListComponent
     ],
     providers: [
+        LfService,
         AttachmentService
     ]
 })

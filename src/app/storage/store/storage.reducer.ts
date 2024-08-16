@@ -1,29 +1,20 @@
-import {AttachmentFilter, AttachmentResult, initAttachmentFilter} from "@app/storage/models/attachment.model";
-import {FIND_PAGED_ATTACHMENTS, FIND_PAGED_ATTACHMENTS_SUCCESS} from "@app/storage/store/storage.action";
+import {findPagedAttachmentsAction, findPagedAttachmentsSuccessAction} from "@app/storage/store/storage.action";
+import {Action, createReducer, on} from "@ngrx/store";
+import {AttachmentState, initAttachmentState} from "@app/storage/store/storage.state";
 
 
-export function attachmentResultReducer(state = {data: [], totalSize: 0},
-                                               action): AttachmentResult {
-    switch (action.type) {
-        case FIND_PAGED_ATTACHMENTS_SUCCESS:
-            return {
-                data: [...action.payload.data],
-                totalSize: action.payload.totalSize
-            };
-        default: {
-            return state;
-        }
-    }
+const reducer = createReducer(
+    initAttachmentState,
+    on(findPagedAttachmentsSuccessAction, (state, result) => {
+        return {...state, attachments: result};
+    }),
+    on(findPagedAttachmentsAction, (state, result) => {
+        var result1 = {...state, attachmentFilter: result};
+        console.log(result1)
+        return result1;
+    }),
+);
+
+export function attachmentReducers(state: AttachmentState | undefined, action: Action) {
+    return reducer(state, action);
 }
-
-export function attachmentFilterReducer(state = initAttachmentFilter,
-                                               action): AttachmentFilter {
-    switch (action.type) {
-        case FIND_PAGED_ATTACHMENTS:
-            return action.payload;
-        default: {
-            return state;
-        }
-    }
-}
-

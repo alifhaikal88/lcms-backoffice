@@ -7,16 +7,15 @@ import {MetaObject} from "@app/shared/models/meta-object.model";
 import {Observable} from "rxjs";
 import {Attachment, AttachmentResult, initAttachment} from "@app/storage/models/attachment.model";
 import {selectAttachments} from "@app/storage/store/storage.selector";
-import {untilDestroyed} from "@ngneat/until-destroy";
 import {addAttachmentAction, findPagedAttachmentsAction, removeAttachmentAction} from "@app/storage/store";
 
 @Component({
-    selector: 'lcms-attachment-list',
+    selector: 'icoms-attachment-list',
     template: `
         <div class="ui-button-toolbar-mb" *ngIf="!readonly">
             <button (click)="showDialog()"
-                    [label]="'Tambah Lampiran'"
-                    icon="fa fa-plus"
+                    [label]="'Upload New'"
+                    icon="pi pi-plus"
                     pButton
                     type="button">
             </button>
@@ -40,33 +39,33 @@ import {addAttachmentAction, findPagedAttachmentsAction, removeAttachmentAction}
                     <td>
                         {{rowData?.attachmentDescription}}
                     </td>
-                    <td>
+                    <td class="text-center">
                         <button (click)="downloadFile(rowData)"
                                 [style.height]="'2.0em'"
                                 [style.width]="'2.0em'"
-                                icon="fa fa-download"
+                                icon="pi pi-download"
                                 pButton
-                                pTooltip="Muat turun"></button>
+                                pTooltip="Download"></button>
                         <button (click)="openFile(rowData)" *ngIf="rowData?.mimeType == 'application/pdf'"
                                 [style.height]="'2.0em'"
                                 [style.width]="'2.0em'"
-                                icon="fa fa-file-image-o"
+                                icon="pi pi-file-o"
                                 pButton
                                 pTooltip="Papar Lampiran"></button>
                         <button (click)="deleteFile(rowData)" *ngIf="!readonly"
                                 [style.height]="'2.0em'"
                                 [style.width]="'2.0em'"
-                                class="ui-button-danger"
-                                icon="fa fa-times"
+                                class="p-button-danger"
+                                icon="pi pi-times"
                                 pButton
-                                pTooltip="Hapus item"></button>
+                                pTooltip="Delete"></button>
                     </td>
                 </tr>
             </ng-template>
             <ng-template pTemplate="emptymessage" let-columns>
                 <tr>
                     <td [attr.colspan]="columns.length">
-                        Tiada Rekod
+                        No record
                     </td>
                 </tr>
             </ng-template>
@@ -88,21 +87,21 @@ import {addAttachmentAction, findPagedAttachmentsAction, removeAttachmentAction}
                   [modal]="true"
                   [responsive]="true"
                   [style]="{width: '600px'}"
-                  header="Butiran Lampiran"
+                  header="Supporting Document Upload"
                   showEffect="fade">
             <ng-container [formGroup]="uploadEditorForm">
                 <p-message *ngIf="showUploadErrorMsg" severity="error" text="{{uploadErrorMsg}}"></p-message>
                 <p-message *ngIf="showUploadSuccessMsg" severity="success" text="{{uploadSuccessMsg}}"></p-message>
 
-                <div class="ui-g ui-fluid">
+                <div class="ui-g p-fluid">
                     <div class="ui-g-12">
                         <div class="ui-g-1">
-                            <label class="required" for="description">Keterangan</label>
+                            <label class="required" for="description">Description</label>
                         </div>
-                        <div class="ui-g-12">
+                        <div class="col-12 md:col-12">
                             <input
                                 formControlName="description"
-                                placeholder="Sila masukkan keterangan lampiran"
+                                placeholder="Add supporting documents description"
                                 id="description"
                                 pInputText
                                 type="text"/>
@@ -113,26 +112,26 @@ import {addAttachmentAction, findPagedAttachmentsAction, removeAttachmentAction}
                                       [customUpload]="true"
                                       (onSelect)="onFileSelected($event)"
                                       [multiple]="false"
-                                      cancelLabel="Batal"
-                                      chooseLabel="Pilih Fail"
+                                      cancelLabel="Cancel"
+                                      chooseLabel="Select File"
                                       [maxFileSize]=10000000
                                       mode="basic"
                                       name="files"
-                                      uploadLabel="Muat Naik">
+                                      uploadLabel="Upload">
                         </p-fileUpload>
                     </div>
                 </div>
             </ng-container>
             <p-footer>
                 <div class="ui-dialog-buttonpane ui-helper-clearfix">
-                    <button (click)="saveItem()" [disabled]="!uploadEditorForm.valid" [label]="'Simpan'"
+                    <button (click)="saveItem()" [disabled]="!uploadEditorForm.valid" [label]="'Save'"
                             icon="fa fa-check"
                             pButton
                             type="button"></button>
                 </div>
             </p-footer>
         </p-dialog>
-        <p-confirmDialog header="Pengesahan" icon="pi pi-exclamation-triangle" key="removeAttachmentConfirmDialog"
+        <p-confirmDialog header="Confirmation" icon="pi pi-exclamation-triangle" key="removeAttachmentConfirmDialog"
                          width="425"></p-confirmDialog>
     `
 })
@@ -146,8 +145,8 @@ export class AttachmentListComponent implements OnInit, OnChanges {
 
     totalRecords: number;
     cols = [
-        {field: 'description', header: 'Keterangan', style: {width: '10%'}},
-        {field: 'action', header: '', style: {width: '10%'}},
+        {field: 'description', header: 'Description', style: {width: '70%'}},
+        {field: 'action', header: '', style: {width: '30%'}},
     ];
 
     showUploadErrorMsg: boolean = false;
@@ -171,13 +170,20 @@ export class AttachmentListComponent implements OnInit, OnChanges {
     ngOnInit() {
         this.selectAttachments$ = this.store.pipe(select(selectAttachments));
 
-        this.store.pipe(
-            select(selectAttachments),
-            untilDestroyed(this),
-        ).subscribe(result => {
+        this.selectAttachments$.subscribe(result => {
             this.totalRecords = result.totalSize;
             this.onLoaded.emit(result);
         });
+
+        // this.store.pipe(
+        //     select(selectAttachments),
+        //     untilDestroyed(this),
+        // ).subscribe(result => {
+        //     console.log('6')
+        //     console.log(result)
+        //     this.totalRecords = result.totalSize;
+        //     this.onLoaded.emit(result);
+        // });
 
         this.uploadEditorForm = this.fb.group({
             description: [null],
@@ -198,7 +204,6 @@ export class AttachmentListComponent implements OnInit, OnChanges {
 
     loadAttachment() {
         if (this.metaObject) {
-
             this.store.dispatch(findPagedAttachmentsAction({
                 metaObject: this.metaObject,
                 filter: '',
@@ -258,24 +263,15 @@ export class AttachmentListComponent implements OnInit, OnChanges {
         }
     }
 
-    private stringToByteArray(base64: string): Uint8Array {
-        var byteCharacters = atob(base64);
-        var byteNumbers = new Array(byteCharacters.length);
-        for (var i = 0; i < byteCharacters.length; i++) {
-            byteNumbers[i] = byteCharacters.charCodeAt(i);
-        }
-        return new Uint8Array(byteNumbers);
-    }
-
     deleteFile(attachment: Attachment) {
         this.confirmationService.confirm({
-            message: 'Anda pasti untuk menghapuskan lampiran ini?',
-            acceptLabel: 'Ya',
-            rejectLabel: 'Tidak',
+            message: 'Are you sure to remove this document?',
+            acceptLabel: 'Yes',
+            rejectLabel: 'No',
             key: 'removeAttachmentConfirmDialog',
             accept: () => {
                 this.store.dispatch(
-                    removeAttachmentAction( {
+                    removeAttachmentAction({
                         metaObject: this.metaObject,
                         attachment: attachment,
                     })
@@ -283,7 +279,6 @@ export class AttachmentListComponent implements OnInit, OnChanges {
             }
         });
     }
-
 
     // upload dialog
     onHideUploadDialog() {
@@ -330,12 +325,21 @@ export class AttachmentListComponent implements OnInit, OnChanges {
         attachment.attachmentDescription = description;
 
         this.store.dispatch(
-            addAttachmentAction( {
+            addAttachmentAction({
                 metaObject: this.metaObject,
                 attachment: attachment
             })
         );
 
         this.onHideUploadDialog();
+    }
+
+    private stringToByteArray(base64: string): Uint8Array {
+        var byteCharacters = atob(base64);
+        var byteNumbers = new Array(byteCharacters.length);
+        for (var i = 0; i < byteCharacters.length; i++) {
+            byteNumbers[i] = byteCharacters.charCodeAt(i);
+        }
+        return new Uint8Array(byteNumbers);
     }
 }
