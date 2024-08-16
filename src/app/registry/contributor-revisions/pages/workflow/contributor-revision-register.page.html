@@ -45,7 +45,7 @@
 
         <div class="field col-3 mb-6">
             <label class="app-card-label">Revision Type</label>
-            <p>{{ contributorRevision.revisionType || 'N/A' }}</p>
+            <p>{{ contributorRevision.revisionType | contributorRevisionTypePipe }}</p>
         </div>
 
         <div class="field col-3 mb-6">
@@ -78,11 +78,11 @@
             <p>{{ contributorRevision.contributor?.currentService?.governmentDebtAmount ? (contributorRevision.contributor?.currentService?.governmentDebtAmount | currency:'MYR':'symbol-narrow':'1.2-2') : 'N/A' }}</p>
         </div>
         <div class="field col-3">
-            <label class="app-card-label">Dormant Verification Date</label>
+            <label class="app-card-label">Verification Date</label>
             <p>{{ contributorRevision.verificationDate | date:'yyyy-MM-dd' }}</p>
         </div>
         <div class="field col-3">
-            <label class="app-card-label">Dormant Declaration Date</label>
+            <label class="app-card-label">Declaration Date</label>
             <p>{{ contributorRevision.declarationDate | date:'yyyy-MM-dd' }}</p>
         </div>
 

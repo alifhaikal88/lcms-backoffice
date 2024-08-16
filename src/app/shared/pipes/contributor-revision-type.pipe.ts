@@ -10,14 +10,20 @@ export class ContributorRevisionTypePipe implements PipeTransform {
         }
 
         switch (ContributorRevisionType[value.toString() as keyof typeof ContributorRevisionType]) {
-            case ContributorRevisionType[ContributorRevisionType.DORMANT] : {
-                return 'DORMANT';
+            case ContributorRevisionType[ContributorRevisionType.OPEN_TO_DORMANT] : {
+                return 'OPEN -> DORMANT';
             }
-            case ContributorRevisionType[ContributorRevisionType.REACTIVATE] : {
-                return 'REACTIVATE';
+            case ContributorRevisionType[ContributorRevisionType.OPEN_TO_STOP] : {
+                return 'OPEN -> STOP';
+            }
+            case ContributorRevisionType[ContributorRevisionType.DORMANT_TO_OPEN] : {
+                return 'DORMANT -> OPEN';
+            }
+            case ContributorRevisionType[ContributorRevisionType.DORMANT_TO_STOP] : {
+                return 'DORMANT -> STOP';
             }
             default: {
-
+                return 'N/A';
                 return value;
             }
         }

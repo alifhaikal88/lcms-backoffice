@@ -28,8 +28,8 @@ export class ContributorRevisionTaskStarterPage implements OnInit {
             militaryNo: [null, Validators.required],
             revisionType: [null, Validators.required],
             revisionCode: [null, Validators.required],
-            dormantVerificationDate: [null],
-            dormantDeclarationDate: [null],
+            verificationDate: [null],
+            declarationDate: [null],
         });
 
         this.bundleStartForm = this.fb.group({

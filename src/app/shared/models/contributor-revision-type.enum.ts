@@ -1,4 +1,6 @@
 export enum ContributorRevisionType {
-    DORMANT = 'DORMANT',
-    REACTIVATE = 'REACTIVATE',
+    OPEN_TO_DORMANT = 'OPEN_TO_DORMANT',
+    OPEN_TO_STOP = 'OPEN_TO_STOP',
+    DORMANT_TO_OPEN = 'DORMANT_TO_OPEN',
+    DORMANT_TO_STOP = 'DORMANT_TO_STOP',
 }
