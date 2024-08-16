@@ -35,64 +35,62 @@
             </ng-template>
         </p-toolbar>
 
-        <div class="lcms-list">
-            <div class="ltat-card">
-                <p-table
-                    dataKey="id"
-                    [value]="(disbursements$|async)?.data || []"
-                    [totalRecords]="(disbursements$|async)?.totalSize || 0"
-                    [paginator]="true"
-                    [rows]="10"
-                    [lazy]="true"
-                    (onLazyLoad)="loadDisbursements($event)"
-                    [globalFilterFields]="['batchNo']"
-                    [rowHover]="true"
-                    [showCurrentPageReport]="true"
-                    [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th class="col-1 text-left">Batch No</th>
-                            <th class="text-center">Payment Method</th>
-                            <th class="col-2 text-right">Total Amount</th>
-                            <th class="col-2 text-right">Total Record</th>
-                            <th class="col-1-5 text-center">Status</th>
-                            <th class="col-1-5 text-center">Action</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="body" let-rowData>
-                        <tr>
-                            <td class="text-left">
-                                {{ rowData?.batchNo }}
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.paymentMethod }}
-                            </td>
-                            <td class="text-right">
-                                {{ rowData?.totalAmount | number:'1.1-2' }}
-                            </td>
-                            <td class="text-right">
-                                {{ rowData?.totalRecord | number:'1.0' }}
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.disbursementStatus }}
-                            </td>
-                            <td class="text-center">
-                                <p-button pRipple
-                                          class="ml-1"
-                                          [pTooltip]="'View'"
-                                          [icon]="'pi pi-eye'"
-                                          (click)="view(rowData)">
-                                </p-button>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
-            </div>
+        <div class="app-list-card">
+            <p-table
+                dataKey="id"
+                [value]="(disbursements$|async)?.data || []"
+                [totalRecords]="(disbursements$|async)?.totalSize || 0"
+                [paginator]="true"
+                [rows]="10"
+                [lazy]="true"
+                (onLazyLoad)="loadDisbursements($event)"
+                [globalFilterFields]="['batchNo']"
+                [rowHover]="true"
+                [showCurrentPageReport]="true"
+                [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th class="col-1 text-left">Batch No</th>
+                        <th class="text-center">Payment Method</th>
+                        <th class="col-2 text-right">Total Amount</th>
+                        <th class="col-2 text-right">Total Record</th>
+                        <th class="col-1-5 text-center">Status</th>
+                        <th class="col-1-5 text-center">Action</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData>
+                    <tr>
+                        <td class="text-left">
+                            {{ rowData?.batchNo }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.paymentMethod }}
+                        </td>
+                        <td class="text-right">
+                            {{ rowData?.totalAmount | number:'1.1-2' }}
+                        </td>
+                        <td class="text-right">
+                            {{ rowData?.totalRecord | number:'1.0' }}
+                        </td>
+                        <td class="text-center">
+                            {{ rowData?.disbursementStatus }}
+                        </td>
+                        <td class="text-center">
+                            <p-button pRipple
+                                      class="ml-1"
+                                      [pTooltip]="'View'"
+                                      [icon]="'pi pi-eye'"
+                                      (click)="view(rowData)">
+                            </p-button>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <div class="p-d-flex p-ai-center p-jc-between">
+                        No data.
+                    </div>
+                </ng-template>
+            </p-table>
         </div>
     </div>
 </div>

@@ -4,7 +4,7 @@
     </ng-template>
 </p-toolbar>
 <div class="app-starter-card">
-    <div class="border-round-left-3xl col-6 draft-background"></div>
+    <div class="border-round-left-3xl col-6 app-task-background"></div>
     <div class="p-6 col-6 p-fluid flex flex-column justify-content-between">
         <form [formGroup]="editorForm">
             <div class="field grid col-12 p-0 mb-6">
@@ -51,7 +51,7 @@
         <div class="p-0 m-0 col-12 flex justify-content-center">
             <button (click)="doDraft()"
                     [disabled]="editorForm.invalid"
-                    class="l-button-draft"
+                    class="app-button-task-starter"
                     label="Draft"
                     pButton
                     pRipple></button>

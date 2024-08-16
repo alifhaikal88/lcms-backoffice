@@ -93,7 +93,7 @@ body {
     }
 }
 
-.draft-background {
+.app-task-background {
     background-color: hsla(236, 84%, 24%, 1);
     background-image: radial-gradient(at 3% 100%, hsla(240, 96%, 18%, 1) 0px, transparent 50%),
     radial-gradient(at 100% 0%, hsla(222, 64%, 35%, 1) 0px, transparent 50%),
@@ -101,7 +101,7 @@ body {
 }
 
 
-.lcms-gradient-background {
+.app-animated-background {
     background-color: hsla(240, 100%, 13%, 1);
     background-image: radial-gradient(at 100% 3%, hsla(240, 100%, 23%, 1) 0px, transparent 50%),
     radial-gradient(at 0% 100%, hsla(167, 0%, 0%, 1) 0px, transparent 50%),
@@ -158,13 +158,13 @@ p-password input {
     @extend .text-sm !optional;
     @extend .uppercase !optional;
     @extend .font-bold !optional;
-    @extend .d-flex !optional;
+    @extend .d-flex !optional; // PrimeFlex class for display: flex;
     @extend .align-items-center !optional;
     @extend .border-round-3xl !optional;
     @extend .border-none !optional;
     // todo: use primeflex utility classes
-    height: 2.75rem !important;
     padding: 0.75rem !important;
+    background-color: black;
     color: white;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -176,23 +176,76 @@ p-password input {
     @extend .text-sm !optional;
     @extend .uppercase !optional;
     @extend .font-bold !optional;
-    @extend .d-flex !optional;
+    @extend .d-flex !optional; // PrimeFlex class for display: flex;
     @extend .align-items-center !optional;
     @extend .border-round-3xl !optional;
     @extend .border-none !optional;
     // todo: use primeflex utility classes
-    height: 2.75rem !important;
     padding: 0.75rem !important;
     background-color: black;
     color: white;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.ltat-gradient {
+.app-button-login {
+    @extend .p-button !optional;
+    @extend .bg-black-alpha-90 !optional;
+    @extend .text-white !optional;
+    @extend .text-sm !optional;
+    @extend .uppercase !optional;
+    @extend .font-bold !optional;
+    @extend .d-flex !optional; // PrimeFlex class for display: flex;
+    @extend .align-items-center !optional;
+    @extend .border-round-3xl !optional;
+    @extend .border-none !optional;
+    @extend .transition-delay-900 !optional;
+    @extend .p-3 !optional;
+}
+
+.app-button-workflow {
+    @extend .p-button !optional;
+    @extend .bg-black-alpha-90 !optional;
+    @extend .w-9rem !optional;
+    @extend .text-white !optional;
+    @extend .text-sm !optional;
+    @extend .uppercase !optional;
+    @extend .font-bold !optional;
+    @extend .d-flex !optional; // PrimeFlex class for display: flex;
+    @extend .align-items-center !optional;
+    @extend .border-round-3xl !optional;
+    @extend .border-none !optional;
+    @extend .transition-delay-900 !optional;
+    padding: 0.75rem !important;
+}
+
+.app-button-task-starter {
+    @extend .bg-black-alpha-90 !optional;
+    @extend .text-white !optional;
+    @extend .inter-bold !optional;
+    @extend .text-base !optional;
+    @extend .uppercase !optional;
+    @extend .p-4 !optional;
+    @extend .align-items-center !optional;
+}
+
+
+// **************************************8*********************************************************
+// SIDEBAR
+// **************************************8*********************************************************
+
+
+.app-inbox-sidebar {
+    @extend .mb-2 !optional;
+    @extend .cursor-pointer !optional;
+    @extend .p-3 !optional;
+    @extend .transition-duration-150 !optional;
+    @extend .border-round-2xl !optional;
+    @extend .flex !optional;
+    @extend .flex-auto !optional;
     background: linear-gradient(90deg, #ffffff 0%, #9BC2E6 100%);
 }
 
-.ltat-gradient-active {
+.app-inbox-sidebar-active {
     background: linear-gradient(90deg, #000 0%, #616ef6 100%);
 }
 
@@ -270,7 +323,7 @@ p-password input {
 
 
 // **************************************8*********************************************************
-// SIDEBAR
+// SIDE MENU
 // **************************************8*********************************************************
 
 
@@ -428,29 +481,6 @@ p-password input {
     }
 }
 
-.l-button-draft {
-    background-color: black;
-    color: white;
-    font-family: 'Inter', sans-serif !important;
-    font-size: 0.9rem !important;
-    font-weight: 900 !important;
-    text-transform: uppercase !important;
-    padding: 1.25rem !important;
-    align-items: center;
-}
-
-.l-button {
-    padding: 0.75rem !important;
-    background-color: black;
-    color: white;
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.l-button:hover {
-    background-color: $lcms-light-blue-600;
-    color: white;
-}
-
 
 /* Withdrawal Task End */
 
@@ -543,7 +573,6 @@ p-password input {
     border: none;
 }
 
-
 .p-tabview .p-tabview-nav li .p-tabview-nav-link {
     text-transform: uppercase;
     font-size: 1rem;
@@ -559,117 +588,3 @@ p-password input {
     color: black;
 }
 
-.p-tabview .p-tabview-panels {
-    padding: 0;
-    border: 0 none;
-}
-
-
-.app-button {
-    @extend .p-button !optional;
-    @extend .bg-blue-600 !optional;
-    @extend .w-9rem !optional;
-    @extend .text-sm !optional;
-    @extend .uppercase !optional;
-    @extend .font-bold !optional;
-    @extend .d-flex !optional; // PrimeFlex class for display: flex;
-    @extend .align-items-center !optional;
-    @extend .border-round-3xl !optional;
-    @extend .border-none !optional;
-    // todo: use primeflex utility classes
-    padding: 0.75rem !important;
-    background-color: black;
-    color: white;
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.app-button-secondary {
-    @extend .p-button-secondary !optional;
-    @extend .bg-gray-600 !optional;
-    @extend .w-9rem !optional;
-    @extend .text-sm !optional;
-    @extend .uppercase !optional;
-    @extend .font-bold !optional;
-    @extend .d-flex !optional; // PrimeFlex class for display: flex;
-    @extend .align-items-center !optional;
-    @extend .border-round-3xl !optional;
-    @extend .border-none !optional;
-    // todo: use primeflex utility classes
-    padding: 0.75rem !important;
-    background-color: black;
-    color: white;
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.app-button-login {
-    @extend .p-button !optional;
-    @extend .bg-black-alpha-90 !optional;
-    @extend .text-white !optional;
-    @extend .text-sm !optional;
-    @extend .uppercase !optional;
-    @extend .font-bold !optional;
-    @extend .d-flex !optional; // PrimeFlex class for display: flex;
-    @extend .align-items-center !optional;
-    @extend .border-round-3xl !optional;
-    @extend .border-none !optional;
-    @extend .transition-delay-900 !optional;
-    @extend .p-3 !optional;
-}
-
-.app-button-workflow {
-    @extend .p-button !optional;
-    @extend .bg-black-alpha-90 !optional;
-    @extend .w-9rem !optional;
-    @extend .text-white !optional;
-    @extend .text-sm !optional;
-    @extend .uppercase !optional;
-    @extend .font-bold !optional;
-    @extend .d-flex !optional; // PrimeFlex class for display: flex;
-    @extend .align-items-center !optional;
-    @extend .border-round-3xl !optional;
-    @extend .border-none !optional;
-    @extend .transition-delay-900 !optional;
-    padding: 0.75rem !important;
-}
-
-.l-button {
-    padding: 0.75rem !important;
-    background-color: black;
-    color: white;
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.l-button:hover {
-    background-color: $lcms-light-blue-600;
-    color: white;
-}
-
-.ltat-card {
-    @extend .p-card; // Extend PrimeNG p-card styles
-    // Extend PrimeFlex utility classes
-    @extend .p-3 !optional; // Adds padding: 1rem;
-    @extend .border-none !optional; // Removes border
-    @extend .border-round-3xl !optional; // Adds large border-radius
-    @extend .shadow-none !optional; // Removes shadow
-}
-
-.ltat-table {
-    width: 100%; // PrimeFlex does not directly offer a utility for 100% width, so set this directly
-    th, td {
-        @extend .p-py-2 !optional; // PrimeFlex for padding-y: 0.75rem
-        @extend .p-px-3 !optional;; // PrimeFlex for padding-x: 0.75rem
-        @extend .text-left !optional;; // PrimeFlex for text-align: left
-    }
-
-    th {
-        font-family: 'Inter', sans-serif;
-        text-transform: uppercase;
-        font-weight: 800;
-        color: var(--gray-600);
-        background-color: #f1f1f1; // Custom background color for headers
-    }
-
-    td.text-center {
-        @extend .text-center; // PrimeFlex for text-align: center
-    }
-}

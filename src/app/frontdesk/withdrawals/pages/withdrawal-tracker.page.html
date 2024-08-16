@@ -19,7 +19,7 @@
             </div>
         </form>
         <button type="submit" pButton label="Search" (click)="searchWithdrawal()"
-                class="l-button-draft"></button>
+                class="app-button-task-starter"></button>
     </div>
     <ng-container *ngIf="withdrawalTracker.uuid">
         <p-divider/>
@@ -112,7 +112,7 @@
                 </div>
             </div>
         </form>
-        <button type="submit" pButton label="Search" (click)="searchWithdrawalsByMilitaryNo()" class="l-button-draft"></button>
+        <button type="submit" pButton label="Search" (click)="searchWithdrawalsByMilitaryNo()" class="app-button-task-starter"></button>
     </div>
 
     <ng-container *ngIf="(withdrawalTrackers$|async).length > 0">
@@ -188,7 +188,7 @@
                 </div>
             </div>
         </form>
-        <button type="submit" pButton label="Search" (click)="searchWithdrawalsByMilitaryNo()" class="l-button-draft"></button>
+        <button type="submit" pButton label="Search" (click)="searchWithdrawalsByMilitaryNo()" class="app-button-task-starter"></button>
     </div>
 
     <ng-container *ngIf="(withdrawalTrackers$|async).length > 0">
