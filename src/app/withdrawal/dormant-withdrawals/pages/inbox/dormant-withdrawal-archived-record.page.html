@@ -87,6 +87,7 @@
             </ng-template>
         </p-table>
         <p-paginator
+        [styleClass]="'border-round-3xl'"
         (onPageChange)="loadArchivedRecords($event)"
         [rows]="LIMIT"
         [totalRecords]="(dormantWithdrawalRecordResult$|async)?.totalSize || 0"

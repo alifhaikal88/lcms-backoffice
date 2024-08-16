@@ -6,7 +6,7 @@
                     <h5> {{ yearlyClosingTask?.referenceNo }}: {{ yearlyClosingTask?.description }} </h5>
                 </div>
                 <div class="flex">
-                    <div class="badge-container">
+                    <div class="app-badge-container">
                         <ng-container *ngFor="let state of states; let i = index; let last = last;">
                             <div class="badge-item">
                                 <p-badge [value]="state.status"

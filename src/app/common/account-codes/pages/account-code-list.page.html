@@ -51,13 +51,13 @@
                             <p-button (click)="update(rowData)"
                                       [icon]="'pi pi-pencil'"
                                       [pTooltip]="'Edit'"
-                                      class="lcms-list-menu-icon"
+                                      class="app-list-menu-icon"
                                       pRipple>
                             </p-button>
                             <p-button (click)="onDelete(rowData)"
                                       [icon]="'pi pi-trash'"
                                       [pTooltip]="'Delete'"
-                                      class="lcms-list-menu-icon"
+                                      class="app-list-menu-icon"
                                       pRipple>
                             </p-button>
                         </td>
@@ -80,7 +80,8 @@
                 </ng-template>
             </p-table>
             <p-paginator
-                (onPageChange)="loadAccountCodes($event)"
+                [styleClass]="'border-round-3xl'"
+        (onPageChange)="loadAccountCodes($event)"
                 [rows]="LIMIT"
                 [totalRecords]="(accountCodes$|async)?.totalSize || 0"
                 [rowsPerPageOptions]="[10, 20, 30]"/>

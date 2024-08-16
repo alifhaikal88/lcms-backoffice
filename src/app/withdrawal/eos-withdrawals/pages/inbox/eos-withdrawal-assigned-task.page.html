@@ -72,6 +72,7 @@
         </p-table>
     </div>
     <p-paginator
+        [styleClass]="'border-round-3xl'"
         (onPageChange)="loadAssignedTasks($event)"
         [rows]="LIMIT"
         [totalRecords]="(eosWithdrawalAssignedTaskResult$|async)?.totalSize || 0"

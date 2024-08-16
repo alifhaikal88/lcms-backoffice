@@ -86,7 +86,8 @@
             </ng-template>
         </p-table>
         <p-paginator
-            (onPageChange)="loadArchivedRecords($event)"
+            [styleClass]="'border-round-3xl'"
+        (onPageChange)="loadArchivedRecords($event)"
             [rows]="LIMIT"
             [totalRecords]="(housingWithdrawalRecordResult$|async)?.totalSize || 0"
             [rowsPerPageOptions]="[10, 20, 30]"/>

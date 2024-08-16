@@ -16,17 +16,17 @@
             </p-chip>
             <p-button
                 icon="pi pi-print"
-                class="lcms-task-menu-icon"
+                class="app-task-menu-icon"
                 (click)="onShowMenu($event,printContextMenu)">
             </p-button>
             <p-button
                 icon="pi pi-ellipsis-v"
-                class="lcms-task-menu-icon"
+                class="app-task-menu-icon"
                 (click)="onShowMenu($event,actionContextMenu)">
             </p-button>
             <p-button
                 icon="pi pi-angle-double-left"
-                class="lcms-task-menu-icon"
+                class="app-task-menu-icon"
                 (click)="back()">
             </p-button>
             <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>

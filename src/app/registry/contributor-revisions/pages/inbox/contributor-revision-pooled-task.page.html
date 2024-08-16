@@ -55,7 +55,7 @@
             </td>
             <td class="text-center">
                 <p-button pRipple
-                          class="lcms-list-menu-icon"
+                          class="app-list-menu-icon"
                           [pTooltip]="'Claim'"
                           [icon]="'pi pi-thumbs-up'"
                           (click)="claimTask(rowData?.taskId)">
@@ -76,7 +76,8 @@
     </ng-template>
 </p-table>
 <p-paginator
-    (onPageChange)="loadPooledTasks($event)"
+    [styleClass]="'border-round-3xl'"
+        (onPageChange)="loadPooledTasks($event)"
     [rows]="LIMIT"
     [totalRecords]="(contributorRevisionPooledTaskResult$|async)?.totalSize || 0"
     [rowsPerPageOptions]="[10, 20, 30]"/>

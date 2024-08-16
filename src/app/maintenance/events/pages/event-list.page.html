@@ -51,7 +51,7 @@
                                 <p-button (click)="view(rowData)"
                                           [icon]="'pi pi-eye'"
                                           [pTooltip]="'View'"
-                                          class="lcms-list-menu-icon"
+                                          class="app-list-menu-icon"
                                           pRipple>
                                 </p-button>
                             </td>
@@ -73,7 +73,8 @@
                     </ng-template>
                 </p-table>
                 <p-paginator
-                    (onPageChange)="loadEvents($event)"
+                    [styleClass]="'border-round-3xl'"
+        (onPageChange)="loadEvents($event)"
                     [rows]="LIMIT"
                     [totalRecords]="(events$|async)?.totalSize || 0"
                     [rowsPerPageOptions]="[10, 20, 30]"/>

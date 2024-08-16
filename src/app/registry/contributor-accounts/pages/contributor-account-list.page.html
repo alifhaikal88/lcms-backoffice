@@ -65,7 +65,7 @@
                 </td>
                 <td class="text-center">
                     <p-button pRipple
-                              class="lcms-list-menu-icon"
+                              class="app-list-menu-icon"
                               [pTooltip]="'View'"
                               [icon]="'pi pi-eye'"
                               (click)="view(rowData)">
@@ -85,6 +85,7 @@
         </ng-template>
     </p-table>
     <p-paginator
+        [styleClass]="'border-round-3xl'"
         (onPageChange)="loadContributorAccounts($event)"
         [rows]="LIMIT"
         [totalRecords]="(contributorAccounts$|async)?.totalSize || 0"

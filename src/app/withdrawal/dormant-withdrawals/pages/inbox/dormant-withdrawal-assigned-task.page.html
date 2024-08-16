@@ -71,7 +71,8 @@
             </ng-template>
         </p-table>
         <p-paginator
-            (onPageChange)="loadAssignedTasks($event)"
+            [styleClass]="'border-round-3xl'"
+        (onPageChange)="loadAssignedTasks($event)"
             [rows]="LIMIT"
             [totalRecords]="(dormantWithdrawalAssignedTaskResult$|async)?.totalSize || 0"
             [rowsPerPageOptions]="[10, 20, 30]"/>

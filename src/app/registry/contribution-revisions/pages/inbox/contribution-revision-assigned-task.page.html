@@ -59,7 +59,7 @@
             </td>
             <td class="text-center">
                 <p-button pRipple
-                          class="lcms-list-menu-icon"
+                          class="app-list-menu-icon"
                           [pTooltip]="'View'"
                           [icon]="'pi pi-eye'"
                           (click)="viewTask(rowData?.taskId)">
@@ -80,7 +80,8 @@
     </ng-template>
 </p-table>
 <p-paginator
-    (onPageChange)="loadAssignedTasks($event)"
+    [styleClass]="'border-round-3xl'"
+        (onPageChange)="loadAssignedTasks($event)"
     [rows]="LIMIT"
     [totalRecords]="(contributionRevisionAssignedTaskResult$|async)?.totalSize || 0"
     [rowsPerPageOptions]="[10, 20, 30]"/>

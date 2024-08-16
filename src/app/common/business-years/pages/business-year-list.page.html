@@ -45,7 +45,7 @@
                             <p-button (click)="view(rowData)"
                                       [icon]="'pi pi-pencil'"
                                       [pTooltip]="'Edit'"
-                                      class="lcms-list-menu-icon"
+                                      class="app-list-menu-icon"
                                       pRipple>
                             </p-button>
                         </td>
@@ -65,7 +65,8 @@
                 </ng-template>
             </p-table>
             <p-paginator
-                (onPageChange)="loadBusinessYears($event)"
+                [styleClass]="'border-round-3xl'"
+        (onPageChange)="loadBusinessYears($event)"
                 [rows]="LIMIT"
                 [totalRecords]="(businessYears$|async)?.totalSize || 0"
                 [rowsPerPageOptions]="[10, 20, 30]"/>
