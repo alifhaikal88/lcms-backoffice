@@ -259,32 +259,37 @@ p-password input {
 // **************************************8*********************************************************
 
 .app-flowstate-arrow {
-    margin: 0 5px; /* Adjust the spacing around the arrow icon */
-    color: $neutral-8; /* Match the arrow color with the badge outline */
+    @extend .my-0 !optional;
+    @extend .mx-2 !optional;
+    @extend .text-gray-500 !optional;
 }
 
 .pi-camera {
     content: url('/assets/icons/money-in.svg');
-    display: inline-block;
-    width: 1.5em;
+    @extend .inline-block !optional;
+    @extend .text-xl !optional;
 }
 
 .pi-shield {
     content: url('/assets/icons/money-out.svg');
-    display: inline-block;
-    width: 1.5em;
+    @extend .inline-block !optional;
+    @extend .text-xl !optional;
 }
 
 .pi-dollar {
-    font-size: 1.5em !important; /* Adjust the size as needed */
+    @extend .text-xl !optional;
 }
 
 .pi-percentage {
-    font-size: 1.1em !important; /* Adjust the size as needed */
+    @extend .text-sm !optional;
 }
 
 .pi-home {
-    font-size: 1.5em !important; /* Adjust the size as needed */
+    @extend .text-xl !optional;
+}
+
+.pi-database {
+    @extend .text-lg !optional;
 }
 
 .app-task-menu-icon {
@@ -372,6 +377,10 @@ p-password input {
 
 
 .layout-sidebar {
+    @extend .flex !optional;
+    @extend .flex-column !optional;
+    @extend .align-items-center !optional;
+    @extend .justify-content-center !optional;
     background: linear-gradient(180deg, #000 0%, #212765 100%);
     filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
 }
@@ -462,4 +471,3 @@ p-password input {
     @extend .inter-medium !optional;
     @extend .border-none !optional;
 }
-
