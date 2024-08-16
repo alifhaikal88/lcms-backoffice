@@ -28,20 +28,16 @@ $gutter: 1rem; //for primeflex grid system
 /* branding */
 
 
-.p-component {
-    border-radius: 1.5rem
-}
-
 body {
-    background-color: #D9D9D9;
-    font-family: 'Inter', sans-serif;
+    @extend .bg-gray-300 !optional;
+    @extend .inter !optional;
 }
 
 .layout-content {
-    padding-left: 3rem;
-    padding-right: 1rem;
-    padding-top: 5rem;
-    flex: 1 1 auto;
+    @extend .pl-6 !optional;
+    @extend .pr-3  !optional;
+    @extend .pt-8 !optional;
+    @extend .flex-auto !optional;
 }
 
 * {
@@ -118,24 +114,38 @@ body {
 // **************************************8*********************************************************
 
 
-input[pInputText],
+.app-login-input {
+    @extend .w-25rem !optional;
+    @extend .border-1 !optional;
+    @extend .border-200 !optional;
+    @extend .border-round-3xl !optional;
+    @extend .py-3 !optional;
+    @extend .px-4 !optional;
+    @extend .text-sm !optional;
+}
+
 p-password input {
-    border: 1px solid var(--gray-300);
-    width: 25rem;
-    border-radius: 2rem !important;
-    padding: 0.8rem;
-    font-size: 1rem;
-    color: var(--gray-900);
+    @extend .w-25rem !optional;
+    @extend .border-1 !optional;
+    @extend .border-200 !optional;
+    @extend .border-round-3xl !optional;
+    @extend .py-3 !optional;
+    @extend .px-4 !optional;
+    @extend .text-sm !optional;
 
     &::placeholder {
-        color: var(--gray-500);
+        @extend .text-gray-500 !optional;
     }
 }
 
 .app-search-bar {
+    @extend .border-200 !optional;
+    @extend .border-round-3xl !optional;
+    @extend .p-3 !optional;
+    @extend .text-sm !optional;
     @extend .w-12rem !optional;
     @extend .mr-2 !optional;
-    padding: 0.75rem !important;
+    @extend .h-3rem !optional;
     height: 2.75rem !important;
 }
 
@@ -155,43 +165,37 @@ p-password input {
     @extend .p-button !optional;
     @extend .bg-blue-600 !optional;
     @extend .w-9rem !optional;
-    @extend .text-sm !optional;
+    @extend .text-xs !optional;
     @extend .uppercase !optional;
     @extend .font-bold !optional;
     @extend .d-flex !optional; // PrimeFlex class for display: flex;
     @extend .align-items-center !optional;
     @extend .border-round-3xl !optional;
     @extend .border-none !optional;
-    // todo: use primeflex utility classes
-    padding: 0.75rem !important;
-    background-color: black;
-    color: white;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    @extend .p-3 !optional;
+    @extend .text-white !optional;
 }
 
 .app-button-secondary {
     @extend .p-button-secondary !optional;
     @extend .bg-gray-600 !optional;
     @extend .w-9rem !optional;
-    @extend .text-sm !optional;
+    @extend .text-xs !optional;
     @extend .uppercase !optional;
     @extend .font-bold !optional;
     @extend .d-flex !optional; // PrimeFlex class for display: flex;
     @extend .align-items-center !optional;
     @extend .border-round-3xl !optional;
     @extend .border-none !optional;
-    // todo: use primeflex utility classes
-    padding: 0.75rem !important;
-    background-color: black;
-    color: white;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    @extend .p-3 !optional;
+    @extend .text-white !optional;
 }
 
 .app-button-login {
     @extend .p-button !optional;
     @extend .bg-black-alpha-90 !optional;
     @extend .text-white !optional;
-    @extend .text-sm !optional;
+    @extend .text-xs !optional;
     @extend .uppercase !optional;
     @extend .font-bold !optional;
     @extend .d-flex !optional; // PrimeFlex class for display: flex;
@@ -205,9 +209,9 @@ p-password input {
 .app-button-workflow {
     @extend .p-button !optional;
     @extend .bg-black-alpha-90 !optional;
-    @extend .w-9rem !optional;
+    @extend .w-8rem !optional;
     @extend .text-white !optional;
-    @extend .text-sm !optional;
+    @extend .text-xs !optional;
     @extend .uppercase !optional;
     @extend .font-bold !optional;
     @extend .d-flex !optional; // PrimeFlex class for display: flex;
@@ -215,7 +219,7 @@ p-password input {
     @extend .border-round-3xl !optional;
     @extend .border-none !optional;
     @extend .transition-delay-900 !optional;
-    padding: 0.75rem !important;
+    @extend .p-3 !optional;
 }
 
 .app-button-task-starter {
@@ -254,6 +258,10 @@ p-password input {
 // ICONS
 // **************************************8*********************************************************
 
+.app-flowstate-arrow {
+    margin: 0 5px; /* Adjust the spacing around the arrow icon */
+    color: $neutral-8; /* Match the arrow color with the badge outline */
+}
 
 .pi-camera {
     content: url('/assets/icons/money-in.svg');
@@ -277,6 +285,55 @@ p-password input {
 
 .pi-home {
     font-size: 1.5em !important; /* Adjust the size as needed */
+}
+
+.app-task-menu-icon {
+    .p-button-icon-only {
+        @extend .bg-transparent !optional;
+        @extend .border-none !optional;
+    }
+
+    .pi-ellipsis-v,
+    .pi-print,
+    .pi-times,
+    .pi-angle-double-left,
+    .pi-chevron-down,
+    .pi-chevron-right,
+    .pi-eye {
+        @extend .text-black-alpha-90 !optional;
+        @extend .text-xl !optional;
+    }
+}
+
+.app-list-menu-icon {
+    .p-button-icon-only {
+        @extend .bg-transparent !optional;
+        @extend .border-none !optional;
+    }
+
+    .pi-chevron-down {
+        @extend .text-black-alpha-90 !optional;
+        @extend .text-lg !optional;
+        @extend .font-bold !optional;
+    }
+
+    .pi-chevron-right {
+        @extend .text-black-alpha-90 !optional;
+        @extend .text-lg !optional;
+        @extend .font-bold !optional;
+    }
+
+    .pi-eye {
+        @extend .text-black-alpha-90 !optional;
+        @extend .text-xl !optional;
+        @extend .font-bold !optional;
+    }
+
+    .pi-thumbs-up {
+        @extend .text-black-alpha-90 !optional;
+        @extend .text-xl !optional;
+        @extend .font-bold !optional;
+    }
 }
 
 
@@ -310,29 +367,9 @@ p-password input {
 
 
 // **************************************8*********************************************************
-// TOPBAR
-// **************************************8*********************************************************
-
-
-@media screen and (min-width: 992px) {
-    .layout-wrapper.layout-compact .layout-topbar {
-        width: calc(100% - 5rem);
-        margin-left: 7rem;
-    }
-}
-
-
-// **************************************8*********************************************************
 // SIDE MENU
 // **************************************8*********************************************************
 
-
-.layout-wrapper.layout-compact .layout-sidebar .layout-menu .layout-root-menuitem > ul {
-    min-width: 23rem;
-    max-height: none;
-    overflow: visible;
-    border-radius: 15px;
-}
 
 .layout-sidebar {
     background: linear-gradient(180deg, #000 0%, #212765 100%);
@@ -340,17 +377,7 @@ p-password input {
 }
 
 .layout-wrapper.layout-compact .layout-menu .layout-root-menuitem {
-    margin-bottom: 2em;
-}
-
-@media screen and (min-width: $breakpoint) {
-    .layout-wrapper {
-        &.layout-compact {
-            .layout-sidebar {
-                width: 7rem;
-            }
-        }
-    }
+   @extend .mb-5 !optional;
 }
 
 
@@ -366,7 +393,7 @@ p-password input {
     @extend .border-none !optional;
     @extend .border-round-3xl !optional;
     @extend .shadow-none !optional;
-    background-color: white;
+    @extend .bg-white !optional;
 }
 
 .app-list-card {
@@ -375,7 +402,7 @@ p-password input {
     @extend .border-none !optional;
     @extend .border-round-3xl !optional;
     @extend .shadow-none !optional;
-    background-color: white;
+    @extend .bg-white !optional;
 }
 
 .p-card .p-datatable .p-datatable-thead > tr > th {
@@ -384,8 +411,7 @@ p-password input {
     @extend .py-4 !optional;
     @extend .px-5 !optional;
     @extend .uppercase !optional;
-    background: none;
-    color: var(--gray-600);
+    @extend .bg-transparent !optional;
 }
 
 .p-card .p-datatable .p-datatable-tbody > tr > td {
@@ -403,7 +429,7 @@ p-password input {
     @extend .border-none !optional;
     @extend .border-round-3xl !optional;
     @extend .shadow-none !optional;
-    background-color: white;
+    @extend .bg-white !optional;
 }
 
 .app-starter-card {
@@ -411,180 +437,29 @@ p-password input {
     @extend .justify-content-between !optional;
     @extend .p-card !optional;
     @extend .p-0 !optional;
-    //@extend .h-30rem !optional;
     @extend .border-none !optional;
     @extend .border-round-3xl !optional;
     @extend .shadow-none !optional;
-    background-color: white;
-}
-
-.card .pi-dollar:before {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.0rem !important;
-}
-
-.card .pi-dollar {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.0rem !important;
-}
-
-.p-datatable-thead .p-component {
-    font-family: 'Inter', sans-serif;
-}
-
-
-.lcms-task-menu-icon {
-    .p-button-icon-only {
-        background: none !important;
-    }
-
-    .pi-ellipsis-v,
-    .pi-print,
-    .pi-times,
-    .pi-angle-double-left,
-    .pi-chevron-down,
-    .pi-chevron-right,
-    .pi-eye {
-        color: black !important;
-        font-size: 1.5rem !important;
-    }
-}
-
-.lcms-list-menu-icon {
-    .p-button-icon-only {
-        background: none !important;
-        border: none !important;
-    }
-
-    .pi-chevron-down {
-        color: darkblue !important;
-        font-size: 1.2rem !important;
-        font-weight: bold !important;
-    }
-
-    .pi-chevron-right {
-        color: darkblue !important;
-        font-size: 1.2rem !important;
-        font-weight: bold !important;
-    }
-
-    .pi-eye {
-        color: darkblue !important;
-        font-size: 1.5rem !important;
-        font-weight: bold !important;
-    }
-
-    .pi-thumbs-up {
-        color: darkblue !important;
-        font-size: 1.5rem !important;
-        font-weight: bold !important;
-    }
-}
-
-
-/* Withdrawal Task End */
-
-
-/* Tooltip Start */
-
-
-.lcms-hover-container {
-    position: relative;
-    display: inline-block;
-
-    .text-container {
-        font-weight: 600;
-        color: var(--text-color);
-    }
-
-    & .p-card {
-        background: linear-gradient(90deg, #212765 0%, #616ef6 100%);
-    }
-
-    .info-card-content {
-        .info-list {
-            li {
-                .label {
-                    color: white;
-                }
-
-                .value {
-                    color: white;
-                    font-weight: bold;
-                }
-            }
-        }
-
-        .p-button-text {
-            text-align: center;
-            font-weight: bold;
-            color: var(--primary-color);
-        }
-    }
-}
-
-.badge-container {
-    display: flex;
-    align-items: center;
-    justify-content: center; /* Ensure the badges and icons are centered */
-    border: 3px dash $neutral-6; /* Set border style */
-    border-radius: 50px; /* Adjust the border-radius value as desired */
-}
-
-.state-badge-off .p-badge {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Inter', sans-serif;
-    font-weight: 900;
-    text-transform: uppercase;
-    color: $neutral-6; /* Text color */
-    background-color: #fff; /* Background color (white) */
-    border: 2px solid $neutral-3; /* Set border style */
-    border-radius: 20px;
-    font-size: 12px; /* Increase badge text size */
-    padding: 1rem 1rem 1rem 1rem; /* Adjust badge size */
-    width: 7rem;
-}
-
-.state-badge-on .p-badge {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Inter', sans-serif;
-    font-weight: 900;
-    text-transform: uppercase;
-    color: black;
-    background-color: white; /* Background color (white) */
-    border-radius: 20px;
-    font-size: 12px; /* Increase badge text size */
-    border: 4px solid black;
-    padding: 1rem 1rem 1rem 1rem; /* Adjust badge size */
-    width: 7rem;
-}
-
-.arrow-icon {
-    margin: 0 5px; /* Adjust the spacing around the arrow icon */
-    color: $neutral-8; /* Match the arrow color with the badge outline */
+    @extend .bg-white !optional;
 }
 
 .p-tabview .p-tabview-nav {
-    padding-bottom: 2rem;
-    border: none;
+    @extend .pb-5 !optional;
+    @extend .border-none !optional;
 }
 
 .p-tabview .p-tabview-nav li .p-tabview-nav-link {
-    text-transform: uppercase;
-    font-size: 1rem;
-    border: none;
-    margin-right: 3rem;
-    color: $neutral-6;
-    padding: 0;
+    @extend .p-0 !optional;
+    @extend .border-none !optional;
+    @extend .uppercase !optional;
+    @extend .mr-6 !optional;
+    @extend .text-sm !optional;
+    @extend .text-gray-400 !optional;
 }
 
 .p-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link {
-    font-weight: bold;
-    border: none;
-    color: black;
+    @extend .text-black-alpha-90 !optional;
+    @extend .inter-medium !optional;
+    @extend .border-none !optional;
 }
 

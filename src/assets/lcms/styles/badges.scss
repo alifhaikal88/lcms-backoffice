@@ -126,31 +126,26 @@
 // CONTRIBUTOR
 // ************************************************************************************************
 .contributor-badge {
-    border-radius: var(--border-radius);
-    padding: .25em .5rem;
-    text-transform: uppercase;
-    font-weight: 700;
-    font-size: 12px;
+    @extend .py-2 !optional;
+    @extend .px-3 !optional;
+    @extend .uppercase !optional;
+    @extend .font-bold !optional;
+    @extend .text-sm !optional;
+    @extend .border-round-3xl !optional;
     letter-spacing: .3px;
 
     // status
     &.status-shadow {
         background: var(--gray-500);
         color: black;
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
     &.status-active {
         background: var(--green-800);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
     &.status-inactive {
         background: var(--red-500);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
 }
 
@@ -735,4 +730,52 @@
         border-radius: 20px;
         padding: 0.5rem 1rem;
     }
+}
+
+
+// **************************************8*********************************************************
+// BADGES
+// **************************************8*********************************************************
+
+
+.app-badge-container {
+    @extend .flex !optional;
+    @extend .align-items-center !optional;
+    @extend .justify-content-center !optional;
+    @extend .border-none !optional;
+    @extend .border-round-3xl !optional;
+}
+
+.state-badge-off .p-badge {
+    @extend .flex !optional;
+    @extend .align-items-center !optional;
+    @extend .justify-content-center !optional;
+    @extend .border-round-3xl !optional;
+    @extend .inter !optional;
+    @extend .text-xs !optional;
+    @extend .uppercase !optional;
+    @extend .font-bold !optional;
+    @extend .bg-white !optional;
+    @extend .p-3 !optional;
+    @extend .w-6rem !optional;
+    @extend .border-100 !optional;
+    @extend .border-2 !optional;
+    @extend .text-black-alpha-20 !optional;
+}
+
+.state-badge-on .p-badge {
+    @extend .flex !optional;
+    @extend .align-items-center !optional;
+    @extend .justify-content-center !optional;
+    @extend .border-round-3xl !optional;
+    @extend .inter !optional;
+    @extend .text-xs !optional;
+    @extend .uppercase !optional;
+    @extend .font-bold !optional;
+    @extend .bg-white !optional;
+    @extend .p-3 !optional;
+    @extend .w-6rem !optional;
+    @extend .border-900 !optional;
+    @extend .border-3 !optional;
+    @extend .text-black-alpha-90 !optional;
 }
