@@ -11,6 +11,7 @@ import {WithdrawalService} from '@app/services/withdrawal.service';
 import {UntilDestroy} from '@ngneat/until-destroy';
 import {TaskQuerier} from '@app/shared/models/task-querier.model';
 import {
+    completeHajjWithdrawalTaskAction,
     releaseHajjWithdrawalTaskAction,
     removeHajjWithdrawalTaskAction,
     updateHajjWithdrawalAction
@@ -25,9 +26,6 @@ import {
 import {WithdrawalDocumentChecklist} from "@app/shared/models/withdrawal-document-checklist.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
 import {TaskRemover} from "@app/shared/models/task-remover.model";
-import {
-    releaseContributorRevisionTaskAction
-} from "@app/registry/contributor-revisions/store/contributor-revision.action";
 
 @UntilDestroy()
 @Component({
@@ -66,6 +64,54 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
     }
 
     ngOnInit() {
+    }
+
+    removeTask(val: TaskRemover) {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(removeHajjWithdrawalTaskAction({
+                    taskId: this.hajjWithdrawalTask.taskId,
+                    body: val
+                }));
+            }
+        });
+    }
+
+    releaseTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(releaseHajjWithdrawalTaskAction({taskId: this.hajjWithdrawalTask.taskId}));
+            }
+        });
+    }
+
+    completeTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(completeHajjWithdrawalTaskAction({
+                    taskId: this.hajjWithdrawalTask.taskId
+                }));
+            }
+        });
+    }
+
+    rejectTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+            }
+        });
     }
 
     queryTask(val: TaskQuerier) {
@@ -128,31 +174,6 @@ export class HajjWithdrawalPage implements OnInit, OnDestroy, AfterViewInit {
 
     back() {
         this.router.navigate(['/withdrawal/hajj-withdrawals/inbox/assigned']);
-    }
-
-    removeTask(val: TaskRemover) {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(removeHajjWithdrawalTaskAction({
-                    taskId: this.hajjWithdrawalTask.taskId,
-                    body: val
-                }));
-            }
-        });
-    }
-
-    releaseTask() {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(releaseHajjWithdrawalTaskAction({taskId: this.hajjWithdrawalTask.taskId}));
-            }
-        });
     }
 
     ngAfterViewInit() {
