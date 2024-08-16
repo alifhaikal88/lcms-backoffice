@@ -1,16 +1,13 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
-import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {HajjWithdrawalPage} from "@app/withdrawal/hajj-withdrawals/pages/workflow/hajj-withdrawal.page";
 import {
-    completeHajjWithdrawalTaskAction,
     findWithdrawalDocumentChecklistsAction,
     findWithdrawalDocumentsAction,
     findWithdrawalTransactionsAction,
-    pickupWithdrawalDocumentAction, releaseHajjWithdrawalTaskAction,
-    removeHajjWithdrawalTaskAction,
+    pickupWithdrawalDocumentAction,
     uploadWithdrawalDocumentsAction
 } from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.action";
 import {selectHajjWithdrawal,} from "@app/withdrawal/hajj-withdrawals/store/hajj-withdrawal.selector";
@@ -94,30 +91,6 @@ export class HajjWithdrawalDraftPage extends HajjWithdrawalPage implements OnIni
         if (contextMenu?.model?.length !== 0) {
             contextMenu?.show(event);
         }
-    }
-
-    completeTask() {
-        console.log(this.hajjWithdrawalTask);
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(completeHajjWithdrawalTaskAction({
-                    taskId: this.hajjWithdrawalTask.taskId
-                }));
-            }
-        });
-    }
-
-    rejectTask() {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-            }
-        });
     }
 
     doPickup(): void {

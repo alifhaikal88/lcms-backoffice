@@ -93,42 +93,6 @@ export class HajjWithdrawalApprovePage extends HajjWithdrawalPage implements OnI
         }
     }
 
-    completeTask() {
-        console.log(this.hajjWithdrawalTask);
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(completeHajjWithdrawalTaskAction({taskId: this.hajjWithdrawalTask.taskId}));
-            }
-        });
-    }
-
-    rejectTask() {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-            }
-        });
-    }
-
-    // removeTask(val: TaskRemover) {
-    //     this.confirmationService.confirm({
-    //         message: 'Are sure you want to perform this action?',
-    //         header: 'Confirm',
-    //         icon: 'pi pi-exclamation-triangle',
-    //         accept: () => {
-    //             this.store.dispatch(removeHajjWithdrawalTaskAction({
-    //                 taskId: this.hajjWithdrawalTask.taskId,
-    //                 body: val
-    //             }));
-    //         }
-    //     });
-    // }
-
     doPickup(): void {
         this.store.dispatch(pickupWithdrawalDocumentAction(this.hajjWithdrawal));
     }
