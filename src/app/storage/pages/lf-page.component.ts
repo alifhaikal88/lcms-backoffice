@@ -3,17 +3,20 @@ import {LfService} from "@app/services/lf.service";
 import {Subscription} from "rxjs";
 import {LayoutService} from "@app/layout/service/app.layout.service";
 import {RemoteEntry} from "@app/shared/models/remote-entry.model";
+import {MenuItem, TreeNode} from "primeng/api";
+import {ContextMenu} from "primeng/contextmenu";
 
 @Component({
     selector: 'lcms-lf-page',
     templateUrl: './lf-page.component.html'
 })
 export class LfPage implements OnInit {
-    rootEntries: RemoteEntry[] = [];
+    rootEntries: TreeNode[] = [];
     chartPlugins: any;
     fileChart: any;
     fileChartOptions: any;
     subscription: Subscription;
+    contextMenuItems: MenuItem[];
 
     constructor(private lfService: LfService,
                 private layoutService: LayoutService) {
@@ -27,12 +30,148 @@ export class LfPage implements OnInit {
     load(): void {
         this.lfService.findRootEntries().subscribe(
             (files: RemoteEntry[]) => {
-                this.rootEntries = files;
+                this.rootEntries = this.buildFileTree(files);
             },
             (error) => {
                 console.error('Error loading root files:', error);
             }
         );
+    }
+
+    buildFileTree(entries: RemoteEntry[]): TreeNode[] {
+        const map = new Map<string, TreeNode>();
+        const roots: TreeNode[] = [];
+
+        entries.forEach(entry => {
+            const node: TreeNode = {
+                data: entry,
+                children: entry.folder ? [] : null,
+                leaf: !entry.folder
+            };
+            map.set(entry.id, node);
+
+            // if (entry.parentId) {
+            //     const parentNode = map.get(entry.parentId);
+            //     if (parentNode) {
+            //         parentNode.children.push(node);
+            //     }
+            // } else {
+            roots.push(node);
+            // }
+        });
+        return roots;
+    }
+
+    onNodeExpand(event: any): void {
+        console.log('onNodeExpand');
+        const node = event.node;
+
+        if (node.children && node.children.length === 0) {
+            // Load children dynamically
+            console.log('Selected Node:', node.data);
+
+            this.lfService.findFolderEntries(node.data).subscribe(
+                (children: RemoteEntry[]) => {
+                    if (children.length > 0) {
+                        // Convert the children to TreeNode format
+                        const childNodes = this.buildFileTree(children);
+
+                        // Assign the children to the expanded node
+                        node.children = childNodes;
+
+                        // Ensure change detection is aware of the update
+                        node.expanded = true;
+                    } else {
+                        // If no children are found, mark the node as a leaf node
+                        node.leaf = true;
+                    }
+                },
+                (error) => {
+                    console.error('Error loading child nodes:', error);
+                }
+            );
+        }
+    }
+
+
+    onNodeSelect(event: any): void {
+        const selectedNode = event.node;
+        console.log('Selected Node:', selectedNode.data);
+
+        // Perform any action you want with the selected node
+        if (selectedNode.data.isContainer) {
+            // Handle folder click
+            console.log('Folder clicked:', selectedNode.data.name);
+        } else {
+            // Handle file click
+            console.log('File clicked:', selectedNode.data.name);
+        }
+    }
+
+    onRowRightClick(event: MouseEvent, node: TreeNode): void {
+        event.preventDefault();
+        if (node.data.isContainer) {
+            this.contextMenuItems = [
+                {label: 'Open Folder', icon: 'pi pi-folder-open', command: () => this.openFolder(node)},
+                {label: 'Delete Folder', icon: 'pi pi-trash', command: () => this.deleteFolder(node)}
+            ];
+        } else {
+            this.contextMenuItems = [
+                {label: 'Open File', icon: 'pi pi-file', command: () => this.viewFile(node)},
+                {label: 'Download File', icon: 'pi pi-download', command: () => this.downloadFile(node)},
+                {label: 'Delete File', icon: 'pi pi-trash', command: () => this.deleteFile(node)}
+            ];
+        }
+        const contextMenu = document.querySelector('p-contextMenu') as any;
+        contextMenu.show(event);
+    }
+
+    onShowMenu(event: MouseEvent, contextMenu: ContextMenu, node: TreeNode): void {
+        event.stopPropagation();
+        event.preventDefault();
+        console.log(node);
+        if (node.data.folder) {
+            this.contextMenuItems = [
+                {label: 'Open Folder', icon: 'pi pi-folder-open', command: () => this.openFolder(node)},
+                {label: 'Delete Folder', icon: 'pi pi-trash', command: () => this.deleteFolder(node)}
+            ];
+        } else {
+            this.contextMenuItems = [
+                {label: 'View File', icon: 'pi pi-file', command: () => this.viewFile(node)},
+                {label: 'Download File', icon: 'pi pi-download', command: () => this.downloadFile(node)},
+                {label: 'Delete File', icon: 'pi pi-trash', command: () => this.deleteFile(node)}
+            ];
+        }
+
+        if (contextMenu?.model?.length !== 0) {
+            contextMenu?.show(event);
+        }
+    }
+
+    openFolder(node: TreeNode): void {
+        console.log('Opening folder:', node.data.name);
+    }
+
+    deleteFolder(node: TreeNode): void {
+        console.log('Deleting folder:', node.data.name);
+    }
+
+    viewFile(node: TreeNode): void {
+        console.log('Opening file:', node.data.name);
+        this.lfService.viewFile(node.data).subscribe((fileBlob) => {
+            const url = window.URL.createObjectURL(fileBlob);
+            window.open(url);
+        }, error => {
+            console.error('Error fetching file', error);
+        });
+    }
+
+    downloadFile(node: TreeNode): void {
+        console.log('Downloading file:', node.data.name);
+    }
+
+    deleteFile(node: TreeNode): void {
+        console.log('Deleting file:', node.data.name);
     }
 
     initChart() {

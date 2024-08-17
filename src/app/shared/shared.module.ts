@@ -223,6 +223,7 @@ const PRIMENG_MODULES: any[] = [
     StepsModule,
     StyleClassModule,
     TableModule,
+    TreeTableModule,
     TabMenuModule,
     TabViewModule,
     TagModule,

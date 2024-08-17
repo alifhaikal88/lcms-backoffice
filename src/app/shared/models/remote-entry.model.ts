@@ -16,6 +16,7 @@ export interface RemoteEntry {
     templateId: number;
     volumeName: string;
     rowNumber: number;
+    folder:boolean;
 }
 
 export interface RemoteEntryResult {
@@ -25,6 +26,7 @@ export interface RemoteEntryResult {
 }
 
 export const initRemoteEntry: RemoteEntry = {
+    folder: false,
     id: null,
     name: '',
     entryType: '',
@@ -39,7 +41,7 @@ export const initRemoteEntry: RemoteEntry = {
     templateName: '',
     templateId: 0,
     volumeName: '',
-    rowNumber: 0,
+    rowNumber: 0
 };
 
 export const initRemoteEntries: RemoteEntry[] = [];

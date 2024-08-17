@@ -33,7 +33,7 @@ import {LfService} from "@app/services/lf.service";
     ],
     providers: [
         LfService,
-        AttachmentService
+        AttachmentService,
     ]
 })
 export class StorageModule {
