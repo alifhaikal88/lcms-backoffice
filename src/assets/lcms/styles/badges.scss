@@ -94,12 +94,18 @@
 // ************************************************************************************************
 // CONTRIBUTOR SERVICE
 // ************************************************************************************************
-.contributor-service-badge {
-    border-radius: var(--border-radius);
-    padding: .25em .5rem;
-    text-transform: uppercase;
-    font-weight: 700;
-    font-size: 12px;
+.`contributor-service-badge {
+    @extend .border-round-3xl !optional;
+    @extend .py-1 !optional;
+    @extend .px-2 !optional;
+    @extend .uppercase !optional;
+    @extend .inter-medium !optional;
+    @extend .text-base !optional;
+    //border-radius: var(--border-radius);
+    //padding: .25em .5rem;
+    //text-transform: uppercase;
+    //font-weight: 700;
+    //font-size: 12px;
     letter-spacing: .3px;
 
     // status
@@ -206,11 +212,12 @@
 // ************************************************************************************************
 
 .contributor-account-badge {
-    border-radius: var(--border-radius);
-    padding: .25em .5rem;
-    text-transform: uppercase;
-    font-weight: 700;
-    font-size: 12px;
+    @extend .border-round-3xl !optional;
+    @extend .py-1 !optional;
+    @extend .px-2 !optional;
+    @extend .uppercase !optional;
+    @extend .inter-medium !optional;
+    @extend .text-base !optional;
     letter-spacing: .3px;
 
     // type
@@ -346,11 +353,12 @@
 // ************************************************************************************************
 
 .contribution-badge {
-    border-radius: var(--border-radius);
-    padding: .25em .5rem;
-    text-transform: uppercase;
-    font-weight: 700;
-    font-size: 12px;
+    @extend .border-round-3xl !optional;
+    @extend .py-1 !optional;
+    @extend .px-2 !optional;
+    @extend .uppercase !optional;
+    @extend .inter-medium !optional;
+    @extend .text-base !optional;
     letter-spacing: .3px;
 
     // status
@@ -405,25 +413,18 @@
     }
 }
 
-.contribution-badge-text {
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: .3px;
-
-    // todo
-}
-
 
 // **************************************8*********************************************************
 // VOUCHER
 // **************************************8*********************************************************
 
 .voucher-badge {
-    border-radius: var(--border-radius);
-    padding: .25em .5rem;
-    text-transform: uppercase;
-    font-weight: 700;
-    font-size: 12px;
+    @extend .border-round-3xl !optional;
+    @extend .py-1 !optional;
+    @extend .px-2 !optional;
+    @extend .uppercase !optional;
+    @extend .inter-medium !optional;
+    @extend .text-base !optional;
     letter-spacing: .3px;
 
     // type
