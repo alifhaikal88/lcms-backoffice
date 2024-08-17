@@ -1,7 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {LfService} from "@app/services/lf.service";
 import {Subscription} from "rxjs";
-import {LayoutService} from "@app/layout/service/app.layout.service";
 import {RemoteEntry} from "@app/shared/models/remote-entry.model";
 import {MenuItem, TreeNode} from "primeng/api";
 import {ContextMenu} from "primeng/contextmenu";
@@ -161,24 +160,28 @@ export class LfPage implements OnInit {
 
     viewFile(node: TreeNode): void {
         console.log('Opening file:', node.data.name);
+        this.hideViewer();
         const mimeType = node.data.name.endsWith('.pdf') ? 'application/pdf' :
             node.data.name.endsWith('.png') ? 'image/png' :
                 node.data.name.endsWith('.jpg') ? 'image/jpeg' :
                     'application/octet-stream';
 
-        this.lfService.viewFile(node.data).subscribe((fileBlob) => {
+        this.lfService.viewFile(node.data).subscribe(async (fileBlob) => {
             const fileType = this.getFileType(node.data.name);
-            const blobUrl = window.URL.createObjectURL(fileBlob);
+            const blob = new Blob([fileBlob], {type: mimeType});
+            const blobUrl = window.URL.createObjectURL(blob);
             this.fileSrc = this.sanitizer.bypassSecurityTrustResourceUrl(blobUrl);
             this.fileType = fileType;
-            this.displayViewer = true;
-            console.log(this.fileSrc)
-            console.log(this.fileType)
+            // Wait for 500 milliseconds before opening the viewer
+            this.showViewer();
         }, error => {
             console.error('Error fetching file', error);
         });
     }
 
+    delay(ms: number): Promise<void> {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
     getFileType(fileName: string): string {
         const extension = fileName.split('.').pop().toLowerCase();
         if (['jpg', 'jpeg', 'png', 'gif'].includes(extension)) {
