@@ -145,6 +145,7 @@ import {ContributionTypePipe} from "@app/shared/pipes/contribution-type.pipe";
 import {RankTypePipe} from "@app/shared/pipes/rank-type.pipe";
 import {ContributionInstructionTypePipe} from "@app/shared/pipes/contribution-instruction-type.pipe";
 import {ContributionInstructionActionPipe} from "@app/shared/pipes/contribution-instruction-action.pipe";
+import {PdfViewerModule} from "ng2-pdf-viewer";
 
 const PRIMENG_MODULES: any[] = [
     // BrowserModule,
@@ -237,6 +238,7 @@ const PRIMENG_MODULES: any[] = [
     TreeModule,
     TreeTableModule,
     VirtualScrollerModule,
+    PdfViewerModule,
 
 
 ];

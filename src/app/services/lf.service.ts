@@ -37,7 +37,7 @@ export class LfService {
     viewFile(entry: RemoteEntry) {
         const url = `${this.ENDPOINT_API}/entries/${entry.id}/view`;
         return this.http.get(url, {
-            responseType: 'blob' // Important: this ensures the response is handled as a binary file
+            responseType: 'arraybuffer' // Important: this ensures the response is handled as a binary file
         });
     }
 }

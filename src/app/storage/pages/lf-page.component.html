@@ -7,22 +7,6 @@
         </div>
     </div>
     <div class="col-12 md:col-5 xl:col-9">
-        <!--        <div class="card">-->
-        <!--            <div class="text-900 text-xl font-semibold mb-3">Folders</div>-->
-        <!--            <div class="grid">-->
-        <!--                <div *ngFor="let folder of remoteFolders" class="col-12 md:col-6 xl:col-4">-->
-        <!--                    <div-->
-        <!--                        class="p-3 border-1 surface-border flex align-items-center justify-content-between hover:surface-100 cursor-pointer border-round">-->
-        <!--                        <div class="flex align-items-center">-->
-        <!--                            <i class="pi pi-fw pi-inbox text-2xl mr-3"></i>-->
-        <!--                            <span class="text-900 text-lg font-medium">{{ folder.name }}</span>-->
-        <!--                        </div>-->
-        <!--                        <span class="text-600 text-slg font-semibold">{{ folder.totalFileCount }}</span>-->
-        <!--                    </div>-->
-        <!--                </div>-->
-        <!--            </div>-->
-        <!--        </div>-->
-
         <div class="card">
             <div class="text-900 text-xl font-semibold mb-3">Recent Files</div>
             <p-treeTable [value]="rootEntries" selectionMode="single" (onNodeExpand)="onNodeExpand($event)">
@@ -30,7 +14,7 @@
                     <tr>
                         <th class="">Name</th>
                         <th class="col-2">Date</th>
-                        <th class="col-2">Action</th>
+                        <th class="col-1">Action</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-node>
@@ -59,5 +43,12 @@
         </div>
     </div>
 </div>
+<lcms-entry-viewer
+    [fileType]="fileType"
+    [fileSrc]="fileSrc"
+    [visible]="displayViewer"
+    (close)="hideViewer()">
+</lcms-entry-viewer>
+
 
 
