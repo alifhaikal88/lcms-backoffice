@@ -11,6 +11,7 @@ import {AttachmentService} from "@app/services/attachment.service";
 import {attachmentReducers} from "@app/storage/store/storage.reducer";
 import {LfPage} from "@app/storage/pages/lf-page.component";
 import {LfService} from "@app/services/lf.service";
+import {EntryViewerDialog} from "@app/storage/components/entry-viewer.dialog";
 
 
 @NgModule({
@@ -25,6 +26,7 @@ import {LfService} from "@app/services/lf.service";
     ],
     declarations: [
         LfPage,
+        EntryViewerDialog,
         AttachmentListComponent
 
     ],

@@ -5,6 +5,7 @@ import {LayoutService} from "@app/layout/service/app.layout.service";
 import {RemoteEntry} from "@app/shared/models/remote-entry.model";
 import {MenuItem, TreeNode} from "primeng/api";
 import {ContextMenu} from "primeng/contextmenu";
+import {DomSanitizer, SafeResourceUrl} from "@angular/platform-browser";
 
 @Component({
     selector: 'lcms-lf-page',
@@ -17,9 +18,12 @@ export class LfPage implements OnInit {
     fileChartOptions: any;
     subscription: Subscription;
     contextMenuItems: MenuItem[];
+    fileType: string;
+    fileSrc: SafeResourceUrl;
+    displayViewer: boolean = false;
 
     constructor(private lfService: LfService,
-                private layoutService: LayoutService) {
+                private sanitizer: DomSanitizer) {
     }
 
     ngOnInit(): void {
@@ -93,7 +97,6 @@ export class LfPage implements OnInit {
         }
     }
 
-
     onNodeSelect(event: any): void {
         const selectedNode = event.node;
         console.log('Selected Node:', selectedNode.data);
@@ -108,23 +111,23 @@ export class LfPage implements OnInit {
         }
     }
 
-    onRowRightClick(event: MouseEvent, node: TreeNode): void {
-        event.preventDefault();
-        if (node.data.isContainer) {
-            this.contextMenuItems = [
-                {label: 'Open Folder', icon: 'pi pi-folder-open', command: () => this.openFolder(node)},
-                {label: 'Delete Folder', icon: 'pi pi-trash', command: () => this.deleteFolder(node)}
-            ];
-        } else {
-            this.contextMenuItems = [
-                {label: 'Open File', icon: 'pi pi-file', command: () => this.viewFile(node)},
-                {label: 'Download File', icon: 'pi pi-download', command: () => this.downloadFile(node)},
-                {label: 'Delete File', icon: 'pi pi-trash', command: () => this.deleteFile(node)}
-            ];
-        }
-        const contextMenu = document.querySelector('p-contextMenu') as any;
-        contextMenu.show(event);
-    }
+    // onRowRightClick(event: MouseEvent, node: TreeNode): void {
+    //     event.preventDefault();
+    //     if (node.data.isContainer) {
+    //         this.contextMenuItems = [
+    //             {label: 'Open Folder', icon: 'pi pi-folder-open', command: () => this.openFolder(node)},
+    //             {label: 'Delete Folder', icon: 'pi pi-trash', command: () => this.deleteFolder(node)}
+    //         ];
+    //     } else {
+    //         this.contextMenuItems = [
+    //             {label: 'Open File', icon: 'pi pi-file', command: () => this.viewFile(node)},
+    //             {label: 'Download File', icon: 'pi pi-download', command: () => this.downloadFile(node)},
+    //             {label: 'Delete File', icon: 'pi pi-trash', command: () => this.deleteFile(node)}
+    //         ];
+    //     }
+    //     const contextMenu = document.querySelector('p-contextMenu') as any;
+    //     contextMenu.show(event);
+    // }
 
     onShowMenu(event: MouseEvent, contextMenu: ContextMenu, node: TreeNode): void {
         event.stopPropagation();
@@ -158,12 +161,40 @@ export class LfPage implements OnInit {
 
     viewFile(node: TreeNode): void {
         console.log('Opening file:', node.data.name);
+        const mimeType = node.data.name.endsWith('.pdf') ? 'application/pdf' :
+            node.data.name.endsWith('.png') ? 'image/png' :
+                node.data.name.endsWith('.jpg') ? 'image/jpeg' :
+                    'application/octet-stream';
+
         this.lfService.viewFile(node.data).subscribe((fileBlob) => {
-            const url = window.URL.createObjectURL(fileBlob);
-            window.open(url);
+            const fileType = this.getFileType(node.data.name);
+            const blobUrl = window.URL.createObjectURL(fileBlob);
+            this.fileSrc = this.sanitizer.bypassSecurityTrustResourceUrl(blobUrl);
+            this.fileType = fileType;
+            this.displayViewer = true;
+            console.log(this.fileSrc)
+            console.log(this.fileType)
         }, error => {
             console.error('Error fetching file', error);
         });
+    }
+
+    getFileType(fileName: string): string {
+        const extension = fileName.split('.').pop().toLowerCase();
+        if (['jpg', 'jpeg', 'png', 'gif'].includes(extension)) {
+            return 'image';
+        } else if (extension === 'pdf') {
+            return 'pdf';
+        }
+        return 'unknown';
+    }
+
+    showViewer(){
+        this.displayViewer = true;
+    }
+
+   hideViewer(){
+        this.displayViewer = false;
     }
 
     downloadFile(node: TreeNode): void {
