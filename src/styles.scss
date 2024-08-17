@@ -34,8 +34,6 @@ body {
 }
 
 .layout-content {
-    @extend .pl-6 !optional;
-    @extend .pr-3  !optional;
     @extend .pt-8 !optional;
     @extend .flex-auto !optional;
 }
