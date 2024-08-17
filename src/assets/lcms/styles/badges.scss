@@ -1,130 +1,55 @@
 // **************************************8*********************************************************
 // FLOW STATE
 // **************************************8*********************************************************
-.flow-state-badge {
-    padding: .5em .5rem;
-    width: 7rem;
-    border-radius: 5rem;
-    text-transform: uppercase;
-    font-weight: 900;
-    font-size: 12px;
-    letter-spacing: .3px;
-    display: inline-block !important;
 
-    &.status-drafted {
-        background: var(--blue-400);
-        color: var(--gray-100);
-    }
 
-    &.status-prepared {
-        background: var(--blue-500);
-        color: var(--gray-100);
-    }
-
-    &.status-requested {
-        background: var(--blue-600);
-        color: var(--gray-100);
-    }
-
-    &.status-registered {
-        background: var(--blue-700);
-        color: var(--gray-100);
-    }
-
-    &.status-verified {
-        background: var(--blue-800);
-        color: var(--gray-100);
-    }
-
-    &.status-checked {
-        background: var(--blue-900);
-        color: var(--gray-100);
-    }
-
-    &.status-approved {
-        background: var(--blue-200);
-        color: var(--green-800);
-    }
-
-    &.status-cancelled {
-        background: var(--blue-200);
-        color: var(--green-800);
-    }
-
-    &.status-rejected {
-        background: var(--green-200);
-        color: var(--green-800);
-    }
-
-    &.status-removed {
-        background: var(--green-200);
-        color: var(--green-800);
-    }
-
-    &.status-completed {
-        background: var(--green-200);
-        color: var(--green-800);
-    }
-
-    &.status-queried {
-        background: var(--green-200);
-        color: var(--green-800);
-    }
+.app-badge-container {
+    @extend .flex !optional;
+    @extend .align-items-center !optional;
+    @extend .justify-content-center !optional;
+    @extend .border-none !optional;
+    @extend .border-round-3xl !optional;
 }
 
-.flow-state-badge-text {
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: .3px;
+.state-badge-off .p-badge {
+    @extend .flex !optional;
+    @extend .align-items-center !optional;
+    @extend .justify-content-center !optional;
+    @extend .border-round-3xl !optional;
+    @extend .inter !optional;
+    @extend .text-xs !optional;
+    @extend .uppercase !optional;
+    @extend .font-bold !optional;
+    @extend .bg-white !optional;
+    @extend .p-3 !optional;
+    @extend .w-6rem !optional;
+    @extend .border-100 !optional;
+    @extend .border-2 !optional;
+    @extend .text-black-alpha-20 !optional;
+}
 
-    &.status-drafted {
-        color: var(--green-500);
-    }
-
-    &.status-requested {
-        color: var(--green-500);
-    }
-
-    &.status-registered {
-        color: var(--green-500);
-    }
-
-    &.status-verified {
-        color: var(--green-500);
-    }
-
-    &.status-checked {
-        color: var(--green-500);
-    }
-
-    &.status-approved {
-        color: var(--green-500);
-    }
-
-    &.status-cancelled {
-        color: var(--green-500);
-    }
-
-    &.status-rejected {
-        color: var(--green-500);
-    }
-
-    &.status-removed {
-        color: var(--green-500);
-    }
-
-    &.status-completed {
-        color: var(--green-500);
-    }
-
-    &.status-queried {
-        color: var(--green-500);
-    }
+.state-badge-on .p-badge {
+    @extend .flex !optional;
+    @extend .align-items-center !optional;
+    @extend .justify-content-center !optional;
+    @extend .border-round-3xl !optional;
+    @extend .inter !optional;
+    @extend .text-xs !optional;
+    @extend .uppercase !optional;
+    @extend .font-bold !optional;
+    @extend .bg-white !optional;
+    @extend .p-3 !optional;
+    @extend .w-6rem !optional;
+    @extend .border-900 !optional;
+    @extend .border-3 !optional;
+    @extend .text-black-alpha-90 !optional;
 }
 
 // ************************************************************************************************
 // CONTRIBUTOR
 // ************************************************************************************************
+
+
 .contributor-badge {
     @extend .py-2 !optional;
     @extend .px-3 !optional;
@@ -730,52 +655,4 @@
         border-radius: 20px;
         padding: 0.5rem 1rem;
     }
-}
-
-
-// **************************************8*********************************************************
-// BADGES
-// **************************************8*********************************************************
-
-
-.app-badge-container {
-    @extend .flex !optional;
-    @extend .align-items-center !optional;
-    @extend .justify-content-center !optional;
-    @extend .border-none !optional;
-    @extend .border-round-3xl !optional;
-}
-
-.state-badge-off .p-badge {
-    @extend .flex !optional;
-    @extend .align-items-center !optional;
-    @extend .justify-content-center !optional;
-    @extend .border-round-3xl !optional;
-    @extend .inter !optional;
-    @extend .text-xs !optional;
-    @extend .uppercase !optional;
-    @extend .font-bold !optional;
-    @extend .bg-white !optional;
-    @extend .p-3 !optional;
-    @extend .w-6rem !optional;
-    @extend .border-100 !optional;
-    @extend .border-2 !optional;
-    @extend .text-black-alpha-20 !optional;
-}
-
-.state-badge-on .p-badge {
-    @extend .flex !optional;
-    @extend .align-items-center !optional;
-    @extend .justify-content-center !optional;
-    @extend .border-round-3xl !optional;
-    @extend .inter !optional;
-    @extend .text-xs !optional;
-    @extend .uppercase !optional;
-    @extend .font-bold !optional;
-    @extend .bg-white !optional;
-    @extend .p-3 !optional;
-    @extend .w-6rem !optional;
-    @extend .border-900 !optional;
-    @extend .border-3 !optional;
-    @extend .text-black-alpha-90 !optional;
 }
