@@ -45,18 +45,20 @@
     @extend .text-black-alpha-90 !optional;
 }
 
+
 // ************************************************************************************************
 // CONTRIBUTOR
 // ************************************************************************************************
 
 
 .contributor-badge {
-    @extend .py-2 !optional;
-    @extend .px-3 !optional;
-    @extend .uppercase !optional;
-    @extend .font-bold !optional;
-    @extend .text-sm !optional;
+    @extend .inline-block !optional;
+    @extend .w-7rem !optional;
     @extend .border-round-3xl !optional;
+    @extend .p-2 !optional;
+    @extend .uppercase !optional;
+    @extend .inter-bold !optional;
+    @extend .text-xs !optional;
     letter-spacing: .3px;
 
     // status
@@ -94,116 +96,57 @@
 // ************************************************************************************************
 // CONTRIBUTOR SERVICE
 // ************************************************************************************************
-.`contributor-service-badge {
+
+
+.contributor-service-badge {
+    @extend .inline-block !optional;
+    @extend .w-7rem !optional;
     @extend .border-round-3xl !optional;
-    @extend .py-1 !optional;
-    @extend .px-2 !optional;
+    @extend .p-2 !optional;
     @extend .uppercase !optional;
-    @extend .inter-medium !optional;
-    @extend .text-base !optional;
-    //border-radius: var(--border-radius);
-    //padding: .25em .5rem;
-    //text-transform: uppercase;
-    //font-weight: 700;
-    //font-size: 12px;
+    @extend .inter-bold !optional;
+    @extend .text-xs !optional;
     letter-spacing: .3px;
 
-    // status
     &.status-enlisted {
         background: var(--green-800);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
     &.status-commissioned {
         background: var(--green-800);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
     &.status-discharged {
         background: var(--red-500);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
 
     // military force
     &.military-force-regular_forces {
         background: var(--orange-200);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
 
     &.military-force-volunteer_forces {
         background: var(--green-500);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
 
     // military service
     &.military-service-tdm {
         background: var(--red-700);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
 
     &.military-service-tldm {
         background: var(--blue-900);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
 
     &.military-service-tudm {
         background: var(--blue-500);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
-}
-
-.contributor-service-badge-text {
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: .3px;
-
-    &.status-enlisted {
-        color: var(--gray-500);
-    }
-    &.status-commissioned {
-        color: var(--green-500);
-    }
-    &.status-discharged {
-        color: var(--pink-500);
-    }
-
-    // force
-    &.military-force-regular_forces {
-        color: var(--orange-500);
-    }
-
-    &.military-force-volunteer_forces {
-        color: var(--green-500);
-    }
-
-
-    // service
-    &.military-service-tdm {
-        color: var(--green-900);
-    }
-
-    &.military-service-tldm {
-        color: var(--blue-900);
-    }
-
-    &.military-service-tudm {
-        color: var(--blue-500);
-    }
-
 }
 
 
@@ -211,71 +154,59 @@
 // CONTRIBUTOR ACCOUNT
 // ************************************************************************************************
 
+
 .contributor-account-badge {
+    @extend .inline-block !optional;
+    @extend .w-7rem !optional;
     @extend .border-round-3xl !optional;
-    @extend .py-1 !optional;
-    @extend .px-2 !optional;
+    @extend .p-2 !optional;
     @extend .uppercase !optional;
-    @extend .inter-medium !optional;
-    @extend .text-base !optional;
+    @extend .inter-bold !optional;
+    @extend .text-xs !optional;
     letter-spacing: .3px;
 
     // type
     &.type-compulsory {
+        @extend .py-2 !optional;
+        @extend .px-0 !optional;
         background: var(--blue-900);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
 
     &.type-voluntary {
         background: var(--blue-500);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
 
     // status
     &.status-opened {
         background: var(--green-800);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
 
     &.status-suspended {
         background: var(--orange-500);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
 
     &.status-stopped {
         background: var(--red-500);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
 
     &.status-dormant {
         background: var(--red-700);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
 
     &.status-gazetted {
         background: var(--grey-500);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
 
     &.status-closed {
         background: var(--gray-900);
         color: var(--gray-100);
-        border-radius: 20px;
-        padding: 0.5rem 1rem;
     }
 
     // allocation
@@ -295,70 +226,20 @@
     }
 }
 
-.contributor-account-badge-text {
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: .3px;
-
-    // type
-    &.type-compulsory {
-        color: var(--yellow-500);
-    }
-
-    &.type-compulsory {
-        color: var(--yellow-500);
-    }
-
-    // status
-    &.status-opened {
-        color: var(--yellow-500);
-    }
-
-    &.status-suspended {
-        color: var(--yellow-500);
-    }
-
-    &.status-stopped {
-        color: var(--yellow-500);
-    }
-
-    &.status-dormant {
-        color: var(--yellow-500);
-    }
-
-    &.status-gazetted {
-        color: var(--yellow-500);
-    }
-
-    &.status-closed {
-        color: var(--yellow-500);
-    }
-
-    // allocation
-    &.allocation-fund_0 {
-        color: var(--yellow-500);
-    }
-
-    &.allocation-fund_1 {
-        color: var(--yellow-500);
-    }
-
-    &.allocation-fund_2 {
-        color: var(--yellow-500);
-    }
-}
 
 // ************************************************************************************************
 // CONTRIBUTION
 // ************************************************************************************************
 
+
 .contribution-badge {
+    @extend .inline-block !optional;
+    @extend .w-7rem !optional;
     @extend .border-round-3xl !optional;
-    @extend .py-1 !optional;
-    @extend .px-2 !optional;
+    @extend .p-2 !optional;
     @extend .uppercase !optional;
-    @extend .inter-medium !optional;
-    @extend .text-base !optional;
+    @extend .inter-bold !optional;
+    @extend .text-xs !optional;
     letter-spacing: .3px;
 
     // status
@@ -418,13 +299,15 @@
 // VOUCHER
 // **************************************8*********************************************************
 
+
 .voucher-badge {
+    @extend .inline-block !optional;
+    @extend .w-7rem !optional;
     @extend .border-round-3xl !optional;
-    @extend .py-1 !optional;
-    @extend .px-2 !optional;
+    @extend .p-2 !optional;
     @extend .uppercase !optional;
-    @extend .inter-medium !optional;
-    @extend .text-base !optional;
+    @extend .inter-bold !optional;
+    @extend .text-xs !optional;
     letter-spacing: .3px;
 
     // type
@@ -470,14 +353,16 @@
 // WITHDRAWAL
 // **************************************8*********************************************************
 
+
 .withdrawal-badge {
-    //border-radius: var(--border-radius);
-    border-radius: 15px;
-    padding: .5rem 1rem;
-    text-transform: uppercase;
-    font-weight: 900;
-    font-size: 10px;
-    letter-spacing: .5px;
+    @extend .inline-block !optional;
+    @extend .w-7rem !optional;
+    @extend .border-round-3xl !optional;
+    @extend .p-2 !optional;
+    @extend .uppercase !optional;
+    @extend .inter-bold !optional;
+    @extend .text-xs !optional;
+    letter-spacing: .3px;
 
     // type
     &.type-hajj {
@@ -531,16 +416,20 @@
     }
 }
 
+
 // **************************************8*********************************************************
 // WITHDRAWAL
 // **************************************8*********************************************************
 
+
 .withdrawal-tracker-badge {
-    border-radius: var(--border-radius);
-    padding: .25em .5rem;
-    text-transform: uppercase;
-    font-weight: 700;
-    font-size: 12px;
+    @extend .inline-block !optional;
+    @extend .w-7rem !optional;
+    @extend .border-round-3xl !optional;
+    @extend .p-2 !optional;
+    @extend .uppercase !optional;
+    @extend .inter-bold !optional;
+    @extend .text-xs !optional;
     letter-spacing: .3px;
 
     // type
@@ -579,12 +468,16 @@
 // ************************************************************************************************
 // PARTNER
 // ************************************************************************************************
+
+
 .partner-badge {
-    border-radius: var(--border-radius);
-    padding: .25em .5rem;
-    text-transform: uppercase;
-    font-weight: 700;
-    font-size: 12px;
+    @extend .inline-block !optional;
+    @extend .w-7rem !optional;
+    @extend .border-round-3xl !optional;
+    @extend .p-2 !optional;
+    @extend .uppercase !optional;
+    @extend .inter-bold !optional;
+    @extend .text-xs !optional;
     letter-spacing: .3px;
 
     // status
@@ -614,15 +507,19 @@
     }
 }
 
+
 // ************************************************************************************************
 // TRANSLATION
 // ************************************************************************************************
+
+
 .translate-badge {
-    border-radius: var(--border-radius);
-    padding: .25em .5rem;
-    text-transform: uppercase;
-    font-weight: 700;
-    font-size: 12px;
+    @extend .border-round-3xl !optional;
+    @extend .uppercase !optional;
+    @extend .inter-bold !optional;
+    @extend .py-2 !optional;
+    @extend .px-3 !optional;
+    @extend .text-sm !optional;
     letter-spacing: .3px;
 
     // status
@@ -640,14 +537,21 @@
     }
 }
 
+
 // ************************************************************************************************
 // WITHDRAWAL TRACKER
 // ************************************************************************************************
 
+
 .withdrawal-tracker {
-    text-transform: uppercase;
-    font-weight: 700;
-    font-size: 12px;
+    @extend .border-round-3xl !optional;
+    @extend .inline-block !optional;
+    @extend .w-7rem !optional;
+    @extend .border-round-3xl !optional;
+    @extend .p-2 !optional;
+    @extend .uppercase !optional;
+    @extend .inter-bold !optional;
+    @extend .text-xs !optional;
     letter-spacing: .3px;
 
     &.status-chip-approved {
