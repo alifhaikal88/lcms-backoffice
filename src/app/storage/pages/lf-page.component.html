@@ -1,14 +1,20 @@
+<p-toolbar styleClass="app-toolbar">
+    <ng-template pTemplate="left">
+        <div class="inter-bold uppercase text-white">LaserFiche Storage</div>
+    </ng-template>
+</p-toolbar>
+
 <div class="grid">
     <div class="col-12 md:col-5 xl:col-3">
-        <div class="card">
-            <div class="text-900 text-xl font-semibold mb-3">LaserFiche Storage</div>
+        <div class="app-card">
+            <div class="inter-bold uppercase">Storage</div>
             <p-chart type="doughnut" [plugins]="chartPlugins" id="country-chart" [data]="fileChart"
                      [options]="fileChartOptions" [style]="{'width': '75%'}"></p-chart>
         </div>
     </div>
     <div class="col-12 md:col-5 xl:col-9">
-        <div class="card">
-            <div class="text-900 text-xl font-semibold mb-3">Recent Files</div>
+        <div class="app-list-card">
+<!--            <div class="text-900 text-xl font-semibold mb-3">Recent Files</div>-->
             <p-treeTable [value]="rootEntries" selectionMode="single" (onNodeExpand)="onNodeExpand($event)">
                 <ng-template pTemplate="header">
                     <tr>
