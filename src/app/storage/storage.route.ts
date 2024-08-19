@@ -1,12 +1,12 @@
 import {NgModule} from '@angular/core';
 import {RouterModule} from '@angular/router';
-import {LfPage} from "@app/storage/pages/lf-page.component";
+import {LfPage} from "@app/storage/pages/storage-page.component";
 
 @NgModule({
     imports: [RouterModule.forChild([
         {
-            path: 'lf',
-            data: {breadcrumb: 'LaserFiche Storage'},
+            path: 'storage',
+            data: {breadcrumb: 'LaserFiche/Filesystem Storage'},
             component: LfPage,
         },
     ])],

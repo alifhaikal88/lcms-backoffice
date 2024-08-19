@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {LfService} from "@app/services/lf.service";
+import {StorageService} from "@app/services/storage.service";
 import {Subscription} from "rxjs";
 import {RemoteEntry} from "@app/shared/models/remote-entry.model";
 import {MenuItem, TreeNode} from "primeng/api";
@@ -8,7 +8,7 @@ import {DomSanitizer, SafeResourceUrl} from "@angular/platform-browser";
 
 @Component({
     selector: 'lcms-lf-page',
-    templateUrl: './lf-page.component.html'
+    templateUrl: './storage-page.component.html'
 })
 export class LfPage implements OnInit {
     rootEntries: TreeNode[] = [];
@@ -21,7 +21,7 @@ export class LfPage implements OnInit {
     fileSrc: SafeResourceUrl;
     displayViewer: boolean = false;
 
-    constructor(private lfService: LfService,
+    constructor(private lfService: StorageService,
                 private sanitizer: DomSanitizer) {
     }
 

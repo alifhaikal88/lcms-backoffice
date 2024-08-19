@@ -7,9 +7,9 @@ import {RemoteFolderCreator} from "@app/shared/models/remote-folder-creator.mode
 import {ApplicationSuccess} from "@app/shared/models/application-success.model";
 
 @Injectable()
-export class LfService {
+export class StorageService {
 
-    private ENDPOINT_API: string = environment.endpoint + '/api/lf';
+    private ENDPOINT_API: string = environment.endpoint + '/api/storage';
     private readonly httpOptions: any;
 
     constructor(public http: HttpClient) {

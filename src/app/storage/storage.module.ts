@@ -9,8 +9,8 @@ import {ATTACHMENT_FEATURE_NAME,} from "@app/storage/store";
 import {StoreModule} from "@ngrx/store";
 import {AttachmentService} from "@app/services/attachment.service";
 import {attachmentReducers} from "@app/storage/store/storage.reducer";
-import {LfPage} from "@app/storage/pages/lf-page.component";
-import {LfService} from "@app/services/lf.service";
+import {LfPage} from "@app/storage/pages/storage-page.component";
+import {StorageService} from "@app/services/storage.service";
 import {EntryViewerDialog} from "@app/storage/components/entry-viewer.dialog";
 
 
@@ -34,7 +34,7 @@ import {EntryViewerDialog} from "@app/storage/components/entry-viewer.dialog";
         AttachmentListComponent
     ],
     providers: [
-        LfService,
+        StorageService,
         AttachmentService,
     ]
 })
