@@ -75,18 +75,20 @@
                                 {{ rowData?.description }}
                             </td>
                             <td class="text-center">
-                                <p-button (click)="update(rowData)"
-                                          [icon]="'pi pi-pencil'"
-                                          [pTooltip]="'Edit'"
-                                          class="app-list-menu-icon"
-                                          pRipple>
-                                </p-button>
-                                <p-button (click)="onDelete(rowData)"
-                                          [icon]="'pi pi-trash'"
-                                          [pTooltip]="'Delete'"
-                                          class="app-list-menu-icon"
-                                          pRipple>
-                                </p-button>
+                                <div class="flex">
+                                    <p-button (click)="update(rowData)"
+                                              [icon]="'pi pi-pencil'"
+                                              [pTooltip]="'Edit'"
+                                              class="app-list-menu-icon"
+                                              pRipple>
+                                    </p-button>
+                                    <p-button (click)="onDelete(rowData)"
+                                              [icon]="'pi pi-trash'"
+                                              [pTooltip]="'Delete'"
+                                              class="app-list-menu-icon"
+                                              pRipple>
+                                    </p-button>
+                                </div>
                             </td>
                         </tr>
                     </ng-template>
