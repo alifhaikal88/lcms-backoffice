@@ -338,6 +338,18 @@ p-password input {
         @extend .font-bold !optional;
     }
 
+    .pi-pencil {
+        @extend .text-black-alpha-90 !optional;
+        @extend .text-xl !optional;
+        @extend .font-bold !optional;
+    }
+
+    .pi-trash {
+        @extend .text-black-alpha-90 !optional;
+        @extend .text-xl !optional;
+        @extend .font-bold !optional;
+    }
+
     .pi-ellipsis-v {
         @extend .text-black-alpha-90 !optional;
         @extend .text-xl !optional;
