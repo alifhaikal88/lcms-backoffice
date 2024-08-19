@@ -67,15 +67,11 @@
                         </td>
                     </tr>
                 </ng-template>
-                <ng-template pTemplate="footer">
-                    <tr>
-                        <td colspan="12" class="bg-white border-0">
-                            <div class="flex align-items-center justify-content-center">
+                <ng-template pTemplate="summary">
+                    <div class="flex align-items-center justify-content-center text-base">
                                 In total, there are {{ (instructionCodes$|async)?.totalSize }}
                                 instruction codes.
                             </div>
-                        </td>
-                    </tr>
                 </ng-template>
                 <ng-template pTemplate="emptymessage">
                     <div class="p-d-flex p-ai-center p-jc-between">

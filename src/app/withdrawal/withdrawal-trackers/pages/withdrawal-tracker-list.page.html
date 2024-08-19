@@ -21,14 +21,11 @@
                      dataKey="id"
                      [value]="(withdrawalTrackers$|async)?.data || []"
                      [totalRecords]="(withdrawalTrackers$|async)?.totalSize || 0"
-                     [paginator]="true"
-                     [rows]="10"
                      [lazy]="true"
                      (onLazyLoad)="loadWithdrawalTrackers($event)"
                      [globalFilterFields]="['code', 'description']"
                      [rowHover]="true"
-                     [showCurrentPageReport]="true"
-                     [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+                     [showCurrentPageReport]="true">
                 <ng-template pTemplate="header">
                     <tr>
                         <th class="col-1-5 text-left text-black-alpha-90">RefNo</th>
