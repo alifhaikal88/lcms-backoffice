@@ -398,7 +398,7 @@ p-password input {
     @extend .align-items-center !optional;
     @extend .justify-content-center !optional;
     background: linear-gradient(180deg, #000 0%, #212765 100%);
-    filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
+    //filter: drop-shadow(10px -5px 40px rgba(0, 0, 0, 0.15));
 }
 
 .layout-wrapper.layout-compact .layout-menu .layout-root-menuitem {
@@ -407,6 +407,11 @@ p-password input {
 
 .layout-wrapper.layout-compact .layout-menu .layout-root-menuitem > ul {
     @extend .max-h-max !optional;
+}
+
+.layout-wrapper.layout-compact .layout-sidebar .layout-menu .layout-root-menuitem > ul {
+    @extend .border-round-right-3xl !optional;
+    background: linear-gradient(180deg, #000 0%, #212765 100%);
 }
 
 
