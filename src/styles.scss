@@ -337,6 +337,12 @@ p-password input {
         @extend .text-xl !optional;
         @extend .font-bold !optional;
     }
+
+    .pi-ellipsis-v {
+        @extend .text-black-alpha-90 !optional;
+        @extend .text-xl !optional;
+        @extend .font-bold !optional;
+    }
 }
 
 
@@ -410,6 +416,22 @@ p-password input {
     @extend .border-round-3xl !optional;
     @extend .shadow-none !optional;
     @extend .bg-white !optional;
+}
+
+.p-treetable .p-treetable-thead > tr > th {
+    @extend .inter-bold;
+    @extend .text-sm !optional;
+    @extend .py-4 !optional;
+    @extend .px-5 !optional;
+    @extend .uppercase !optional;
+    @extend .bg-transparent !optional;
+}
+
+.p-treetable .p-treetable-tbody > tr > td{
+    @extend .inter;
+    @extend .h-3rem !optional;
+    @extend .text-base !optional;
+    @extend .px-5 !optional;
 }
 
 .p-card .p-datatable .p-datatable-thead > tr > th {

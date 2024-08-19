@@ -14,31 +14,30 @@
     </div>
     <div class="col-12 md:col-5 xl:col-9">
         <div class="app-list-card">
-<!--            <div class="text-900 text-xl font-semibold mb-3">Recent Files</div>-->
             <p-treeTable [value]="rootEntries" selectionMode="single" (onNodeExpand)="onNodeExpand($event)">
                 <ng-template pTemplate="header">
                     <tr>
-                        <th class="">Name</th>
-                        <th class="col-2">Date</th>
-                        <th class="col-1">Action</th>
+                        <th class="text-left">Name</th>
+                        <th class="text-center col-2">Date</th>
+                        <th class="text-center col-1">Action</th>
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-node>
                     <tr>
                         <!--                        [pContextMenuRow]="node" (contextmenu)="onRowRightClick($event, node)"-->
-                        <td>
+                        <td class="text-left">
                             <p-treeTableToggler [rowNode]="node"></p-treeTableToggler>
                             <i class="text-xl text-primary mr-2"
                                [ngClass]="node?.node?.data?.folder ? 'pi pi-fw pi-folder' : 'pi pi-fw pi-file'"></i>
                             <span>{{ node?.node?.data?.name }}</span>
                         </td>
-                        <td>
+                        <td class="text-center">
                             <span>{{ node?.node?.data?.creationTime }}</span>
                         </td>
-                        <td>
+                        <td class="text-center">
                             <p-button
                                 icon="pi pi-ellipsis-v"
-                                class="lcms-task-menu-icon"
+                                class="app-list-menu-icon"
                                 (click)="onShowMenu($event,contextMenu, node.node)">
                             </p-button>
                         </td>
