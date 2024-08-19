@@ -393,6 +393,10 @@ p-password input {
    @extend .mb-5 !optional;
 }
 
+.layout-wrapper.layout-compact .layout-menu .layout-root-menuitem > ul {
+    @extend .max-h-max !optional;
+}
+
 
 // **************************************8*********************************************************
 // CARD
