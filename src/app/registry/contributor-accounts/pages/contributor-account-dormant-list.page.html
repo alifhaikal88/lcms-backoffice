@@ -31,9 +31,9 @@
                         <th class="col-1-5 text-left text-black-alpha-90">Account No</th>
                         <th class="col-1-25 text-left text-black-alpha-90">NRIC</th>
                         <th class="text-left text-black-alpha-90">Name</th>
-                        <th class="col-1-5 text-center text-black-alpha-90">Type</th>
                         <th class="col-2 text-center text-black-alpha-90">Last Contrib Date</th>
                         <th class="col-1-5 text-center text-black-alpha-90">Dormant Date</th>
+                        <th class="col-1-5 text-center text-black-alpha-90">Type</th>
                         <th class="col-1-25 text-center text-black-alpha-90">Status</th>
                         <th class="col-1 text-center text-black-alpha-90">Action</th>
                     </tr>
@@ -50,15 +50,15 @@
                             {{ rowData?.contributor?.name }}
                         </td>
                         <td class="text-center">
-                            <span [class]="'contributor-account-badge type-' + rowData?.accountType.toLowerCase()">
-                                {{ rowData?.accountType | contributorAccountTypePipe }}
-                            </span>
-                        </td>
-                        <td class="text-center">
                             {{ rowData?.lastContributionDate }}
                         </td>
                         <td class="text-center">
                             {{ rowData?.dormantDate }}
+                        </td>
+                        <td class="text-center">
+                            <span [class]="'contributor-account-badge type-' + rowData?.accountType.toLowerCase()">
+                                {{ rowData?.accountType | contributorAccountTypePipe }}
+                            </span>
                         </td>
                         <td class="text-center">
                             <span [class]="'contributor-account-badge status-' + rowData?.accountStatus.toLowerCase()">
