@@ -1,92 +1,78 @@
-<div class="grid">
-    <div class="col-12">
-        <p-toolbar styleClass="app-toolbar">
-            <ng-template pTemplate="left">
-                <div class="inter-bold uppercase text-white">University Codes</div>
-            </ng-template>
-            <ng-template pTemplate="right">
-                <form [formGroup]="searchForm">
-                    <div class="my-0">
-                        <input pInputText type="text"
-                               formControlName="filter"
-                               placeholder="Search..."
-                              class="app-search-bar"/>
-                    </div>
-                </form>
-                <button pRipple pButton
-                        label="Reset"
-                        type="button"
-                        class="app-button mr-2"
-                        (click)="reset()">
-                </button>
-
-            </ng-template>
-        </p-toolbar>
-
-        <div class="lcms-list">
-            <div class="app-list-card">
-                <p-table
-                    dataKey="id"
-                    [value]="(universityCodes$|async)?.data || []"
-                    [lazy]="true"
-                    (onLazyLoad)="loadUniversityCodes($event)"
-                    [globalFilterFields]="['code', 'description']"
-                    [rowHover]="true"
-                    [showCurrentPageReport]="true">
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th class="col-1-5 text-left text-black-alpha-90">Code</th>
-                            <th class="text-left text-black-alpha-90">Name</th>
-                            <th class="col-1 text-center text-black-alpha-90">Action</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template let-rowData pTemplate="body">
-                        <tr>
-                            <td class="text-left">
-                                {{ rowData?.code }}
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.description }}
-                            </td>
-                            <td class="text-center">
-                                <div class="flex">
-                                    <p-button (click)="update(rowData)"
-                                              [icon]="'pi pi-pencil'"
-                                              [pTooltip]="'Edit'"
-                                              class="app-list-menu-icon"
-                                              pRipple>
-                                    </p-button>
-                                    <p-button (click)="onDelete(rowData)"
-                                              [icon]="'pi pi-trash'"
-                                              [pTooltip]="'Delete'"
-                                              class="app-list-menu-icon"
-                                              pRipple>
-                                    </p-button>
-                                </div>
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="summary">
-                        <div class="flex align-items-center justify-content-center text-base">
-                            In total, there are {{ (universityCodes$|async)?.totalSize }}
-                            university codes.
-                        </div>
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
-                <p-paginator
-                    [styleClass]="'border-round-3xl'"
-        (onPageChange)="loadUniversityCodes($event)"
-                    [rows]="LIMIT"
-                    [totalRecords]="(universityCodes$|async)?.totalSize || 0"
-                    [rowsPerPageOptions]="[10, 20, 30]"/>
+<p-toolbar styleClass="app-toolbar">
+    <ng-template pTemplate="left">
+        <div class="inter-bold uppercase text-white">University Codes</div>
+    </ng-template>
+    <ng-template pTemplate="right">
+        <form [formGroup]="searchForm">
+            <div class="my-0">
+                <input pInputText type="text"
+                       formControlName="filter"
+                       placeholder="Search..."
+                       class="app-search-bar"/>
             </div>
-        </div>
-    </div>
+        </form>
+    </ng-template>
+</p-toolbar>
+<div class="app-list-card">
+    <p-table
+        dataKey="id"
+        [value]="(universityCodes$|async)?.data || []"
+        [lazy]="true"
+        (onLazyLoad)="loadUniversityCodes($event)"
+        [globalFilterFields]="['code', 'description']"
+        [rowHover]="true"
+        [showCurrentPageReport]="true">
+        <ng-template pTemplate="header">
+            <tr>
+                <th class="col-1-5 text-left text-black-alpha-90">Code</th>
+                <th class="text-left text-black-alpha-90">Name</th>
+                <th class="col-1 text-center text-black-alpha-90">Action</th>
+            </tr>
+        </ng-template>
+        <ng-template let-rowData pTemplate="body">
+            <tr>
+                <td class="text-left">
+                    {{ rowData?.code }}
+                </td>
+                <td class="text-left">
+                    {{ rowData?.description }}
+                </td>
+                <td class="text-center">
+                    <div class="flex">
+                        <p-button (click)="update(rowData)"
+                                  [icon]="'pi pi-pencil'"
+                                  [pTooltip]="'Edit'"
+                                  class="app-list-menu-icon"
+                                  pRipple>
+                        </p-button>
+                        <p-button (click)="onDelete(rowData)"
+                                  [icon]="'pi pi-trash'"
+                                  [pTooltip]="'Delete'"
+                                  class="app-list-menu-icon"
+                                  pRipple>
+                        </p-button>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+            <div class="flex align-items-center justify-content-center text-base">
+                In total, there are {{ (universityCodes$|async)?.totalSize }}
+                university codes.
+            </div>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <div class="p-d-flex p-ai-center p-jc-between">
+                No data.
+            </div>
+        </ng-template>
+    </p-table>
+    <p-paginator
+        [styleClass]="'border-round-3xl'"
+        (onPageChange)="loadUniversityCodes($event)"
+        [rows]="LIMIT"
+        [totalRecords]="(universityCodes$|async)?.totalSize || 0"
+        [rowsPerPageOptions]="[10, 20, 30]"/>
 </div>
 
 <lcms-university-code-editor-dialog
