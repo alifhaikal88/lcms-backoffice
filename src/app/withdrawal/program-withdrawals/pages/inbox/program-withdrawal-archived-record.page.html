@@ -1,96 +1,90 @@
-<div class="mb-5">
-    <p-toolbar styleClass="app-toolbar">
-        <ng-template pTemplate="left">
-            <div class="inter-bold uppercase text-white">Archived</div>
-        </ng-template>
-        <ng-template pTemplate="right">
-            <form [formGroup]="searchForm" class="flex">
-                <input pInputText type="text"
-                       placeholder="Search..."
-                       formControlName="filter"
-                       class="app-search-bar"/>
-                <div class="mr-2">
-                    <p-calendar
-                        [iconDisplay]="'input'"
-                        inputId="icondisplay"
-                        [styleClass]="'app-dropdown'"
-                        [showIcon]="true"
-                        appendTo="body"
-                        formControlName="fromDate"
-                        placeholder="Select From Date">
-                    </p-calendar>
-                </div>
-                <div>
-                    <p-calendar
-                        [iconDisplay]="'input'"
-                        inputId="icondisplay"
-                        [styleClass]="'app-dropdown'"
-                        [showIcon]="true"
-                        appendTo="body"
-                        formControlName="toDate"
-                        placeholder="Select To Date">
-                    </p-calendar>
-                </div>
-            </form>
-        </ng-template>
-    </p-toolbar>
-</div>
-<div class="lcms-list">
-    <div class="inbox">
-        <p-table
-            (onLazyLoad)="loadArchivedRecords($event)"
-            [lazyLoadOnInit]="false"
-            [lazy]="true"
-            [totalRecords]="(programWithdrawalRecordResult$ | async)?.totalSize || 0"
-            [value]="(programWithdrawalRecordResult$ | async)?.data || []">
-            <ng-template let-columns pTemplate="header">
-                <tr>
-                    <th class="col-1-5 text-left text-black-alpha-90">Ref No</th>
-                    <th class="col-2 text-left text-black-alpha-90">Military No</th>
-                    <th class="col-1-5 text-center text-black-alpha-90">Period</th>
-                    <th class="text-left text-black-alpha-90">Description</th>
-                    <th class="col-1-5 text-center text-black-alpha-90">Status</th>
-                </tr>
-            </ng-template>
-            <ng-template let-rowData pTemplate="body">
-                <tr>
-                    <td class="text-left">
-                        <lcms-clipboard-copy [textToCopy]="rowData?.referenceNo"></lcms-clipboard-copy>
-                    </td>
-                    <td class="text-left">
-                        <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
-                    </td>
-                    <td class="text-left">
-                        {{rowData?.month | number:'2.0-0'}}/{{rowData?.year}}
-                    </td>
-                    <td class="text-left">
-                        {{rowData?.description}}
-                    </td>
-                    <td class="text-center">
-                        <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">
-                            {{rowData?.flowState | flowStatePipe}}
-                        </span>
-                    </td>
-                </tr>
-            </ng-template>
-            <ng-template pTemplate="emptymessage">
-                <div class="flex align-items-center justify-content-center">
-                    No data.
-                </div>
-            </ng-template>
-            <ng-template pTemplate="summary">
-                <div class="flex align-content-center justify-content-center">
-                    In total there are
-                    {{ (programWithdrawalRecordResult$|async)?.totalSize || 0}} assigned tasks
-                </div>
-            </ng-template>
-        </p-table>
-        <p-paginator
-            [styleClass]="'border-round-3xl'"
-        (onPageChange)="loadArchivedRecords($event)"
-            [rows]="LIMIT"
-            [totalRecords]="(programWithdrawalRecordResult$|async)?.totalSize || 0"
-            [rowsPerPageOptions]="[10, 20, 30]"/>
-    </div>
-</div>
+<p-toolbar styleClass="app-toolbar">
+    <ng-template pTemplate="left">
+        <div class="inter-bold uppercase text-white">Archived</div>
+    </ng-template>
+    <ng-template pTemplate="right">
+        <form [formGroup]="searchForm" class="flex">
+            <input pInputText type="text"
+                   placeholder="Search..."
+                   formControlName="filter"
+                   class="app-search-bar"/>
+            <div class="mr-2">
+                <p-calendar
+                    [iconDisplay]="'input'"
+                    inputId="icondisplay"
+                    [styleClass]="'app-dropdown'"
+                    [showIcon]="true"
+                    appendTo="body"
+                    formControlName="fromDate"
+                    placeholder="Select From Date">
+                </p-calendar>
+            </div>
+            <div>
+                <p-calendar
+                    [iconDisplay]="'input'"
+                    inputId="icondisplay"
+                    [styleClass]="'app-dropdown'"
+                    [showIcon]="true"
+                    appendTo="body"
+                    formControlName="toDate"
+                    placeholder="Select To Date">
+                </p-calendar>
+            </div>
+        </form>
+    </ng-template>
+</p-toolbar>
 
+<p-table
+    (onLazyLoad)="loadArchivedRecords($event)"
+    [lazyLoadOnInit]="false"
+    [lazy]="true"
+    [totalRecords]="(programWithdrawalRecordResult$ | async)?.totalSize || 0"
+    [value]="(programWithdrawalRecordResult$ | async)?.data || []">
+    <ng-template let-columns pTemplate="header">
+        <tr>
+            <th class="col-1-5 text-left text-black-alpha-90">Ref No</th>
+            <th class="col-2 text-left text-black-alpha-90">Military No</th>
+            <th class="col-1-5 text-center text-black-alpha-90">Period</th>
+            <th class="text-left text-black-alpha-90">Description</th>
+            <th class="col-1-5 text-center text-black-alpha-90">Status</th>
+        </tr>
+    </ng-template>
+    <ng-template let-rowData pTemplate="body">
+        <tr>
+            <td class="text-left">
+                <lcms-clipboard-copy [textToCopy]="rowData?.referenceNo"></lcms-clipboard-copy>
+            </td>
+            <td class="text-left">
+                <lcms-clipboard-copy [textToCopy]="rowData?.militaryNo"></lcms-clipboard-copy>
+            </td>
+            <td class="text-left">
+                {{ rowData?.month | number:'2.0-0' }}/{{ rowData?.year }}
+            </td>
+            <td class="text-left">
+                {{ rowData?.description }}
+            </td>
+            <td class="text-center">
+                        <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">
+                            {{ rowData?.flowState | flowStatePipe }}
+                        </span>
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+        <div class="flex align-items-center justify-content-center">
+            No data.
+        </div>
+    </ng-template>
+    <ng-template pTemplate="summary">
+        <div class="flex align-content-center justify-content-center">
+            In total there are
+            {{ (programWithdrawalRecordResult$|async)?.totalSize || 0 }} assigned tasks
+        </div>
+    </ng-template>
+</p-table>
+<p-paginator
+    [styleClass]="'border-round-3xl'"
+    (onPageChange)="loadArchivedRecords($event)"
+    [rows]="LIMIT"
+    [totalRecords]="(programWithdrawalRecordResult$|async)?.totalSize || 0"
+    [rowsPerPageOptions]="[10, 20, 30]"/>

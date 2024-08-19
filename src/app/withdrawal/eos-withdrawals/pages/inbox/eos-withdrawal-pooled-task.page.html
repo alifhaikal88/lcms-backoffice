@@ -1,5 +1,4 @@
-<div class="mb-5">
-    <p-toolbar styleClass="app-toolbar">
+<p-toolbar styleClass="app-toolbar">
         <ng-template pTemplate="left">
             <div class="inter-bold uppercase text-white">Open</div>
         </ng-template>
@@ -15,11 +14,9 @@
                     pRipple
                     label="Start New"
                     class="app-button" routerLink="/withdrawal/eos-withdrawals/workflow/new"></button>
-        </ng-template>
-    </p-toolbar>
-</div>
-<div class="lcms-list">
-    <div class="inbox">
+    </ng-template>
+</p-toolbar>
+
         <p-table
             (onLazyLoad)="loadPooledTasks($event)"
             [lazyLoadOnInit]="false"
@@ -75,6 +72,3 @@
             [rows]="LIMIT"
             [totalRecords]="(eosWithdrawalPooledTaskResult$|async)?.totalSize || 0"
             [rowsPerPageOptions]="[10, 20, 30]"/>
-    </div>
-</div>
-

@@ -1,5 +1,4 @@
-<div class="mb-5">
-    <p-toolbar styleClass="app-toolbar">
+<p-toolbar styleClass="app-toolbar">
         <ng-template pTemplate="left">
             <div class="inter-bold uppercase text-white">My Task</div>
         </ng-template>
@@ -15,9 +14,8 @@
                     pRipple
                     label="Start New"
                     class="app-button" routerLink="/accounting/monthly-closings/workflow/new"></button>
-        </ng-template>
-    </p-toolbar>
-</div>
+    </ng-template>
+</p-toolbar>
 <p-table
     (onLazyLoad)="loadAssignedTasks($event)"
     [lazyLoadOnInit]="false"

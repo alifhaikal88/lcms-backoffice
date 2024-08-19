@@ -1,5 +1,4 @@
-<div class="mb-5">
-    <p-toolbar styleClass="app-toolbar">
+<p-toolbar styleClass="app-toolbar">
         <ng-template pTemplate="left">
             <div class="inter-bold uppercase text-white">Archived</div>
         </ng-template>
@@ -33,10 +32,8 @@
                 </div>
             </form>
         </ng-template>
-    </p-toolbar>
-</div>
-<div class="lcms-list">
-    <div class="inbox">
+</p-toolbar>
+
         <p-table #tbl
                  (onLazyLoad)="loadArchivedRecords($event)"
                  [lazyLoadOnInit]="false"
@@ -81,9 +78,6 @@
                     In total there are
                     {{ (withdrawalAmendmentRecordResult$|async)?.totalSize || 0}} assigned tasks
                 </div>
-            </ng-template>
-        </p-table>
-    </div>
-</div>
-
+    </ng-template>
+</p-table>
 

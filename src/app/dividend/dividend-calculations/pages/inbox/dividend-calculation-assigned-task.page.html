@@ -1,5 +1,4 @@
-<div class="mb-5">
-    <p-toolbar styleClass="app-toolbar">
+<p-toolbar styleClass="app-toolbar">
         <div class="dashboard-view-header">My Task</div>
         <ng-template pTemplate="right">
             <!-- TODO: Dividend Router -->
@@ -8,9 +7,8 @@
                     pRipple
                     label="Start New"
                     class="app-button" routerLink="/withdrawal/hajj-withdrawals/workflow/new"></button>
-        </ng-template>
-    </p-toolbar>
-</div>
+    </ng-template>
+</p-toolbar>
 
 <p-table
     (onLazyLoad)="loadAssignedTasks($event)"

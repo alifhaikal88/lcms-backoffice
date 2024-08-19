@@ -1,5 +1,4 @@
-<div class="mb-5">
-    <p-toolbar styleClass="app-toolbar">
+<p-toolbar styleClass="app-toolbar">
         <ng-template pTemplate="left">
             <div class="inter-bold uppercase text-white">Archived</div>
         </ng-template>
@@ -34,10 +33,8 @@
             </div>
             <p-button label="Search" icon="pi pi-search"></p-button>
         </form>
-    </p-toolbar>
-</div>
-<div class="lcms-list">
-    <div class="inbox">
+</p-toolbar>
+
         <p-table #tbl
                  (onLazyLoad)="loadArchivedRecords($event)"
                  [lazyLoadOnInit]="false"
@@ -82,9 +79,6 @@
                     In total there are
                     {{ (gazetteDeclarationRecordResult$|async)?.totalSize || 0}} assigned tasks
                 </div>
-            </ng-template>
-        </p-table>
-    </div>
-</div>
-
+    </ng-template>
+</p-table>
 

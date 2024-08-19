@@ -1,82 +1,79 @@
-<div class="mb-5">
-    <p-toolbar styleClass="app-toolbar">
-        <ng-template pTemplate="left">
-            <div class="inter-bold uppercase text-white">My Task</div>
-        </ng-template>
-        <ng-template pTemplate="right">
-            <form [formGroup]="searchForm">
-                <input pInputText type="text"
-                       placeholder="Search..."
-                       formControlName="filter"
-                       class="app-search-bar"/>
-            </form>
-            <button
-                    pButton
-                    pRipple
-                    label="Start New"
-                    class="app-button" routerLink="/withdrawal/eos-withdrawals/workflow/new"></button>
-        </ng-template>
-    </p-toolbar>
-</div>
-<div class="lcms-list">
-    <div class="inbox">
-        <p-table
-            (onLazyLoad)="loadAssignedTasks($event)"
-            [lazyLoadOnInit]="false"
-            [lazy]="true"
-            [totalRecords]="(eosWithdrawalAssignedTaskResult$ | async)?.totalSize || 0"
-            [value]="(eosWithdrawalAssignedTaskResult$ | async)?.data || []">
-            <ng-template let-columns pTemplate="header">
-                <tr>
-                    <th class="col-1-5 text-left text-black-alpha-90">Ref No</th>
-                    <th class="text-left text-black-alpha-90">Eos</th>
-                    <th class="col-1-5 text-center text-black-alpha-90">Dates</th>
-                    <th class="col-1-5 text-center text-black-alpha-90">Status</th>
-                    <th class="col-1 text-center text-black-alpha-90">Action</th>
-                </tr>
-            </ng-template>
-            <ng-template let-rowData pTemplate="body">
-                <tr>
-                    <td class="text-left">
-                        {{ rowData?.referenceNo }}
-                    </td>
-                    <td class="text-left">
-                        {{ rowData?.eos?.code }}-{{ rowData?.eos?.description }}
-                    </td>
-                    <td class="text-center">
+<p-toolbar styleClass="app-toolbar">
+    <ng-template pTemplate="left">
+        <div class="inter-bold uppercase text-white">My Task</div>
+    </ng-template>
+    <ng-template pTemplate="right">
+        <form [formGroup]="searchForm">
+            <input pInputText type="text"
+                   placeholder="Search..."
+                   formControlName="filter"
+                   class="app-search-bar"/>
+        </form>
+        <button
+            pButton
+            pRipple
+            label="Start New"
+            class="app-button" routerLink="/withdrawal/eos-withdrawals/workflow/new"></button>
+    </ng-template>
+</p-toolbar>
+
+<p-table
+    (onLazyLoad)="loadAssignedTasks($event)"
+    [lazyLoadOnInit]="false"
+    [lazy]="true"
+    [totalRecords]="(eosWithdrawalAssignedTaskResult$ | async)?.totalSize || 0"
+    [value]="(eosWithdrawalAssignedTaskResult$ | async)?.data || []">
+    <ng-template let-columns pTemplate="header">
+        <tr>
+            <th class="col-1-5 text-left text-black-alpha-90">Ref No</th>
+            <th class="text-left text-black-alpha-90">Eos</th>
+            <th class="col-1-5 text-center text-black-alpha-90">Dates</th>
+            <th class="col-1-5 text-center text-black-alpha-90">Status</th>
+            <th class="col-1 text-center text-black-alpha-90">Action</th>
+        </tr>
+    </ng-template>
+    <ng-template let-rowData pTemplate="body">
+        <tr>
+            <td class="text-left">
+                {{ rowData?.referenceNo }}
+            </td>
+            <td class="text-left">
+                {{ rowData?.eos?.code }}-{{ rowData?.eos?.description }}
+            </td>
+            <td class="text-center">
                 <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">
                     {{ rowData?.flowState | flowStatePipe }}
                 </span>
-                    </td>
-                    <td class="text-center">
-                        <p-button pRipple
-                                  class="ml-1"
-                                  [pTooltip]="'View'"
-                                  [icon]="'pi pi-eye'"
-                                  (click)="viewTask(rowData?.taskId)">
-                        </p-button>
-                    </td>
-                </tr>
-            </ng-template>
-            <ng-template pTemplate="emptymessage">
-                <div class="p-d-flex p-ai-center p-jc-between">
-                    No data.
-                </div>
-            </ng-template>
-            <ng-template pTemplate="summary">
-                <div class="flex align-content-center justify-content-center">
-                    In total there are
-                    {{ (eosWithdrawalAssignedTaskResult$|async)?.totalSize || 0 }} assigned tasks
-                </div>
-            </ng-template>
-        </p-table>
-    </div>
-    <p-paginator
-        [styleClass]="'border-round-3xl'"
-        (onPageChange)="loadAssignedTasks($event)"
-        [rows]="LIMIT"
-        [totalRecords]="(eosWithdrawalAssignedTaskResult$|async)?.totalSize || 0"
-        [rowsPerPageOptions]="[10, 20, 30]"/>
-</div>
+            </td>
+            <td class="text-center">
+                <p-button pRipple
+                          class="ml-1"
+                          [pTooltip]="'View'"
+                          [icon]="'pi pi-eye'"
+                          (click)="viewTask(rowData?.taskId)">
+                </p-button>
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+        <div class="p-d-flex p-ai-center p-jc-between">
+            No data.
+        </div>
+    </ng-template>
+    <ng-template pTemplate="summary">
+        <div class="flex align-content-center justify-content-center">
+            In total there are
+            {{ (eosWithdrawalAssignedTaskResult$|async)?.totalSize || 0 }} assigned tasks
+        </div>
+    </ng-template>
+</p-table>
+
+<p-paginator
+    [styleClass]="'border-round-3xl'"
+    (onPageChange)="loadAssignedTasks($event)"
+    [rows]="LIMIT"
+    [totalRecords]="(eosWithdrawalAssignedTaskResult$|async)?.totalSize || 0"
+    [rowsPerPageOptions]="[10, 20, 30]"/>
+
 
 

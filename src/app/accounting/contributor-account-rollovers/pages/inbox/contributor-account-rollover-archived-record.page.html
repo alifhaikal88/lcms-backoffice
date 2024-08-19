@@ -1,5 +1,4 @@
-<div class="mb-5">
-    <p-toolbar styleClass="app-toolbar">
+<p-toolbar styleClass="app-toolbar">
         <ng-template pTemplate="left">
             <div class="inter-bold uppercase text-white">Archived</div>
         </ng-template>
@@ -34,8 +33,7 @@
             </div>
             <p-button label="Search" icon="pi pi-search"></p-button>
         </form>
-    </p-toolbar>
-</div>
+</p-toolbar>
 <p-table #tbl
          (onLazyLoad)="loadArchivedRecords($event)"
          [lazyLoadOnInit]="false"
