@@ -7,7 +7,6 @@ import {ConfirmationService, MenuItem} from 'primeng/api';
 import {ContributionChannel} from '@app/shared/models/contribution-channel.model';
 import {selectContributionChannel,} from '@app/deposit/contribution-channels/store/contribution-channel.selector';
 import {
-    findContributionChannelByUuidAction,
     updateContributionChannelAction
 } from '@app/deposit/contribution-channels/store/contribution-channel.action';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
@@ -17,7 +16,7 @@ import {ContextMenu} from 'primeng/contextmenu';
 @UntilDestroy()
 @Component({
     selector: 'lcms-contribution-channel-detail-page',
-    templateUrl: './contribution-channel-channel-detail.page.html',
+    templateUrl: './contribution-channel-detail.page.html',
 })
 export class ContributionChannelDetailPage implements OnInit, OnDestroy {
     contribution$: Observable<ContributionChannel>;
@@ -45,10 +44,10 @@ export class ContributionChannelDetailPage implements OnInit, OnDestroy {
 
         this.route.params.pipe(
             untilDestroyed(this))
-            .subscribe((params) => {
-                const uuid = params['uuid'];
-                this.store.dispatch(findContributionChannelByUuidAction({uuid: uuid}));
-            });
+            // .subscribe((params) => {
+            //     const uuid = params['uuid'];
+            //     this.store.dispatch(findContributionChannelByUuidAction({uuid: uuid}));
+            // });
 
         this.contribution$.pipe(
             untilDestroyed(this),
