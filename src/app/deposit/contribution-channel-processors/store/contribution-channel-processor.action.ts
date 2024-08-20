@@ -106,9 +106,12 @@ export const FIND_CONTRIBUTION_CHANNEL_PROCESSOR_LOGS_ERROR = '[ContributionChan
 export const DRAFT_CONTRIBUTION_CHANNEL_PROCESSOR = '[ContributionChannelProcessor] Draft Channel Contribution Upload';
 export const DRAFT_CONTRIBUTION_CHANNEL_PROCESSOR_SUCCESS = '[ContributionChannelProcessor] Draft Channel Contribution Upload Success';
 export const DRAFT_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR = '[ContributionChannelProcessor] Draft Channel Contribution Upload Error';
-export const GENERATE_CONTRIBUTION_CHANNEL_PROCESSOR = '[ContributionChannelProcessor] Generate Channel Contribution Upload';
-export const GENERATE_CONTRIBUTION_CHANNEL_PROCESSOR_SUCCESS = '[ContributionChannelProcessor] Generate Channel Contribution Upload Success';
-export const GENERATE_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR = '[ContributionChannelProcessor] Generate Channel Contribution Upload Error';
+export const PARSE_CONTRIBUTION_CHANNEL_PARSEOR = '[ContributionChannelParseor] Parse Channel Contribution Upload';
+export const PARSE_CONTRIBUTION_CHANNEL_PARSEOR_SUCCESS = '[ContributionChannelParseor] Parse Channel Contribution Upload Success';
+export const PARSE_CONTRIBUTION_CHANNEL_PARSEOR_ERROR = '[ContributionChannelParseor] Parse Channel Contribution Upload Error';
+export const PROCESS_CONTRIBUTION_CHANNEL_PROCESSOR = '[ContributionChannelProcessor] Process Channel Contribution Upload';
+export const PROCESS_CONTRIBUTION_CHANNEL_PROCESSOR_SUCCESS = '[ContributionChannelProcessor] Process Channel Contribution Upload Success';
+export const PROCESS_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR = '[ContributionChannelProcessor] Process Channel Contribution Upload Error';
 export const FLIP_CONTRIBUTION_CHANNEL_PROCESSOR = '[ContributionChannelProcessor] Flip Channel Contribution Upload';
 export const FLIP_CONTRIBUTION_CHANNEL_PROCESSOR_SUCCESS = '[ContributionChannelProcessor] Flip Channel Contribution Upload Success';
 export const FLIP_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR = '[ContributionChannelProcessor] Flip Channel Contribution Upload Error';
@@ -124,9 +127,6 @@ export const RESOLVE_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR = '[ContributionChanne
 export const SCRUB_CONTRIBUTION_CHANNEL_PROCESSOR = '[ContributionChannelProcessor] Scrub Channel Contribution Upload';
 export const SCRUB_CONTRIBUTION_CHANNEL_PROCESSOR_SUCCESS = '[ContributionChannelProcessor] Scrub Channel Contribution Upload Success';
 export const SCRUB_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR = '[ContributionChannelProcessor] Scrub Channel Contribution Upload Error';
-export const PROCESS_CONTRIBUTION_CHANNEL_PROCESSOR = '[ContributionChannelProcessor] Process Channel Contribution Upload';
-export const PROCESS_CONTRIBUTION_CHANNEL_PROCESSOR_SUCCESS = '[ContributionChannelProcessor] Process Channel Contribution Upload Success';
-export const PROCESS_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR = '[ContributionChannelProcessor] Process Channel Contribution Upload Error';
 
 
 export const findContributionChannelProcessorByUuidAction = createAction(
@@ -397,18 +397,6 @@ export const draftContributionChannelProcessorsErrorAction = createAction(
     DRAFT_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR,
     props<ApplicationError>());
 
-export const generateContributionChannelProcessorAction = createAction(
-    GENERATE_CONTRIBUTION_CHANNEL_PROCESSOR,
-    props<ContributionChannelProcessor>());
-
-export const generateContributionChannelProcessorSuccessAction = createAction(
-    GENERATE_CONTRIBUTION_CHANNEL_PROCESSOR_SUCCESS,
-    props<ApplicationSuccess>());
-
-export const generateContributionChannelProcessorsErrorAction = createAction(
-    GENERATE_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR,
-    props<ApplicationError>());
-
 export const resolveContributionChannelProcessorAction = createAction(
     RESOLVE_CONTRIBUTION_CHANNEL_PROCESSOR,
     props<ContributionChannelProcessor>());
@@ -479,4 +467,16 @@ export const processContributionChannelProcessorSuccessAction = createAction(
 
 export const processContributionChannelProcessorsErrorAction = createAction(
     PROCESS_CONTRIBUTION_CHANNEL_PROCESSOR_ERROR,
+    props<ApplicationError>());
+
+export const parseContributionChannelProcessorAction = createAction(
+    PARSE_CONTRIBUTION_CHANNEL_PARSEOR,
+    props<ContributionChannelProcessor>());
+
+export const parseContributionChannelProcessorSuccessAction = createAction(
+    PARSE_CONTRIBUTION_CHANNEL_PARSEOR_SUCCESS,
+    props<ApplicationSuccess>());
+
+export const parseContributionChannelProcessorErrorAction = createAction(
+    PARSE_CONTRIBUTION_CHANNEL_PARSEOR_ERROR,
     props<ApplicationError>());

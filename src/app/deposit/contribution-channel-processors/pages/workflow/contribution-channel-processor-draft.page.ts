@@ -51,6 +51,11 @@ export class ContributionChannelProcessorDraftPage extends ContributionChannelPr
             this.totalDebit = txs.reduce((sum, current) => sum + (current.debit || 0), 0);
             this.totalCredit = txs.reduce((sum, current) => sum + (current.credit || 0), 0);
         });
+
+        this.contributionSummaries$.pipe(untilDestroyed(this)).subscribe(txs => {
+            this.totalEmployeeAmount = txs.reduce((sum, current) => sum + (current.totalEmployeeAmount || 0), 0);
+            this.totalEmployerAmount = txs.reduce((sum, current) => sum + (current.totalEmployerAmount || 0), 0);
+        });
     }
 
     override ngAfterViewInit() {
@@ -79,14 +84,9 @@ export class ContributionChannelProcessorDraftPage extends ContributionChannelPr
                 command: (e) => this.showEditorDialog()
             },
             {
-                id: 'generate',
-                label: 'Generate Test',
-                command: (e) => this.generate()
-            },
-            {
-                id: 'recalculate',
-                label: 'Recalculate',
-                command: (e) => this.recalculate()
+                id: 'parse',
+                label: 'Parse',
+                command: (e) => this.parse()
             },
             {
                 id: 'process',

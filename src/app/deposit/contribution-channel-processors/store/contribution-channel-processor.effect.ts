@@ -55,8 +55,8 @@ import {
     findRejectedContributionsSuccessAction,
     flipContributionChannelProcessorAction,
     flipContributionChannelProcessorSuccessAction,
-    generateContributionChannelProcessorAction,
-    generateContributionChannelProcessorSuccessAction,
+    parseContributionChannelProcessorAction,
+    parseContributionChannelProcessorSuccessAction,
     processContributionChannelProcessorAction,
     processContributionChannelProcessorSuccessAction,
     recalculateContributionChannelProcessorAction,
@@ -499,21 +499,6 @@ export class ContributionChannelProcessorEffects {
             ]),
         ));
 
-    generateContributionChannelProcessor$ = createEffect(() =>
-        this.action$.pipe(
-            ofType(generateContributionChannelProcessorAction),
-            switchMap(processor => this.depositService.generateContributionChannelProcessor(processor)
-                .pipe(
-                    map((success) => generateContributionChannelProcessorSuccessAction(success)),
-                    catchError(error => of(lookupContributorsErrorAction(error)))
-                )
-            ),
-            withLatestFrom(this.store.pipe(select(selectContributionChannelProcessor))),
-            concatMap(([action, processor]: [TypedAction<any>, ContributionChannelProcessor]) => [
-                findContributionChannelProcessorByUuidAction({uuid: processor.uuid})
-            ]),
-        ));
-
     scrubContributionChannelProcessor$ = createEffect(() =>
         this.action$.pipe(
             ofType(scrubContributionChannelProcessorAction),
@@ -526,6 +511,22 @@ export class ContributionChannelProcessorEffects {
             withLatestFrom(this.store.pipe(select(selectContributionChannelProcessorTask))),
             concatMap(([action, task]: [TypedAction<any>, ContributionChannelProcessorTaskSummary]) => [
                 findContributionChannelProcessorTaskByTaskIdAction({taskId: task.taskId})
+            ]),
+        ));
+
+
+    parseContributionChannelParseor$ = createEffect(() =>
+        this.action$.pipe(
+            ofType(parseContributionChannelProcessorAction),
+            switchMap(processor => this.depositService.parseContributionChannelProcessor(processor)
+                .pipe(
+                    map((success) => parseContributionChannelProcessorSuccessAction(success)),
+                    catchError(error => of(lookupContributorsErrorAction(error)))
+                )
+            ),
+            withLatestFrom(this.store.pipe(select(selectContributionChannelProcessor))),
+            concatMap(([action, processor]: [TypedAction<any>, ContributionChannelProcessor]) => [
+                findContributionChannelProcessorByUuidAction({uuid: processor.uuid})
             ]),
         ));
 

@@ -37,6 +37,18 @@
                         </div>
                     </div>
                     <div class="field grid col-12">
+                        <label for="totalReceivedAmount" class="col-6 mb-2 md:col-2 md:mb-0">Received Amount</label>
+                        <div class="col-6 md:col-10">
+                            <p-inputNumber autofocus
+                                           id="totalReceivedAmount"
+                                           placeholder="Received Amount"
+                                           formControlName="totalReceivedAmount"
+                                           class="mr-2">
+                            </p-inputNumber>
+                        </div>
+                    </div>
+
+                    <div class="field grid col-12">
                         <label for="channel" class="col-6 mb-2 md:col-2 md:mb-0">Channel</label>
                         <div class="col-6 md:col-10">
                             <lcms-contribution-channel-autocomplete

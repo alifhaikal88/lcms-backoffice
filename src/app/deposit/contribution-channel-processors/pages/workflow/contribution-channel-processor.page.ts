@@ -17,9 +17,9 @@ import {
 } from "@app/shared/models/contribution-channel-processor-transaction.model";
 import {
     completeContributionChannelProcessorTaskAction,
-    generateContributionChannelProcessorAction,
+    parseContributionChannelProcessorAction,
     processContributionChannelProcessorAction,
-    recalculateContributionChannelProcessorAction, removeContributionChannelProcessorTaskAction,
+    removeContributionChannelProcessorTaskAction,
     scrubContributionChannelProcessorAction,
     updateContributionChannelProcessorAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
@@ -127,16 +127,12 @@ export class ContributionChannelProcessorPage implements OnInit, OnDestroy, Afte
         this.router.navigate(['deposit/contribution-channel-processors/inbox/assigned']);
     }
 
-    generate() {
-        this.store.dispatch(generateContributionChannelProcessorAction(this.contributionChannelProcessor));
-    }
-
-    recalculate() {
-        this.store.dispatch(recalculateContributionChannelProcessorAction(this.contributionChannelProcessor));
-    }
-
     process() {
         this.store.dispatch(processContributionChannelProcessorAction(this.contributionChannelProcessor));
+    }
+
+    parse() {
+        this.store.dispatch(parseContributionChannelProcessorAction(this.contributionChannelProcessor));
     }
 
     scrub() {

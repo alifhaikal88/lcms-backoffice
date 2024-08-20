@@ -248,6 +248,11 @@ export class DepositService {
         return this.http.post<ApplicationSuccess>(url, drafter);
     }
 
+    parseContributionChannelProcessor(processor: ContributionChannelProcessor): Observable<ApplicationSuccess> {
+        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/parse`;
+        return this.http.post<ApplicationSuccess>(url, null);
+    }
+
     resolveContributionChannelProcessor(processor: ContributionChannelProcessor): Observable<ApplicationSuccess> {
         let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/resolve`;
         return this.http.post<ApplicationSuccess>(url, null);
@@ -265,11 +270,6 @@ export class DepositService {
 
     recalculateContributionChannelProcessor(processor: ContributionChannelProcessor): Observable<ApplicationSuccess> {
         let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/recalculate`;
-        return this.http.post<ApplicationSuccess>(url, null);
-    }
-
-    generateContributionChannelProcessor(processor: ContributionChannelProcessor): Observable<ApplicationSuccess> {
-        let url = `${this.ENDPOINT_API}/contribution-channel-processors/${processor.uuid}/generate`;
         return this.http.post<ApplicationSuccess>(url, null);
     }
 

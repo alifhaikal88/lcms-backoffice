@@ -35,7 +35,7 @@
         </div>
         <div class="field col-4">
             <label class="app-card-label">Total Received</label>
-            <p>{{ contributionChannelProcessor?.receivedAmount | number:'1.0-2' }}</p>
+            <p>{{ contributionChannelProcessor?.totalReceivedAmount | number:'1.2-2' }}</p>
         </div>
         <div class="field col-4">
             <label class="app-card-label">Total Record</label>
@@ -82,7 +82,7 @@
                         <ng-template let-rowData let-rowIndex="rowIndex" pTemplate="body">
                             <tr>
                                 <td class="text-left">
-                                    {{ rowData?.position }} {{ rowData?.extension }}
+                                    {{ rowData?.scheme }} {{ rowData?.extension }}
                                 </td>
                                 <td class="text-right">
                                     {{ rowData?.totalEmployeeAmount | number:'1.2-2' }}
@@ -91,21 +91,13 @@
                                     {{ rowData?.totalEmployerAmount | number:'1.2-2' }}
                                 </td>
                             </tr>
-
-                            <!-- summary -->
-                            <ng-container *ngIf="rowData && rowIndex === rowData.length">
-                                <tr>
-                                    <td class="text-right" colspan="2"><strong>Total</strong></td>
-                                    <td class="text-right">
-                                        {{ totalEmployeeAmount | number:'1.2-2' }}
-                                    </td>
-                                    <td class="text-right">
-                                        {{ totalEmployerAmount | number:'1.2-2' }}
-                                    </td>
-                                </tr>
-                            </ng-container>
                         </ng-template>
-                        <ng-template pTemplate="summary">
+                        <ng-template pTemplate="footer">
+                            <tr>
+                                <td class="text-right"></td>
+                                <td class="text-right">{{ totalEmployeeAmount | number:'1.2-2' }}</td>
+                                <td class="text-right">{{ totalEmployerAmount | number:'1.2-2' }}</td>
+                            </tr>
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
                             <div class="p-d-flex p-ai-center p-jc-between">
