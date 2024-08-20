@@ -21,7 +21,7 @@ export class LfPage implements OnInit {
     fileSrc: SafeResourceUrl;
     displayViewer: boolean = false;
 
-    constructor(private lfService: StorageService,
+    constructor(private storageService: StorageService,
                 private sanitizer: DomSanitizer) {
     }
 
@@ -31,7 +31,7 @@ export class LfPage implements OnInit {
     }
 
     load(): void {
-        this.lfService.findRootEntries().subscribe(
+        this.storageService.findRootEntries().subscribe(
             (files: RemoteEntry[]) => {
                 this.rootEntries = this.buildFileTree(files);
             },
@@ -73,7 +73,7 @@ export class LfPage implements OnInit {
             // Load children dynamically
             console.log('Selected Node:', node.data);
 
-            this.lfService.findFolderEntries(node.data).subscribe(
+            this.storageService.findFolderEntries(node.data).subscribe(
                 (children: RemoteEntry[]) => {
                     if (children.length > 0) {
                         // Convert the children to TreeNode format
@@ -166,7 +166,7 @@ export class LfPage implements OnInit {
                 node.data.name.endsWith('.jpg') ? 'image/jpeg' :
                     'application/octet-stream';
 
-        this.lfService.viewFile(node.data).subscribe(async (fileBlob) => {
+        this.storageService.viewFile(node.data).subscribe(async (fileBlob) => {
             const fileType = this.getFileType(node.data.name);
             const blob = new Blob([fileBlob], {type: mimeType});
             const blobUrl = window.URL.createObjectURL(blob);
