@@ -1,210 +1,201 @@
-<p-dialog header="About"
-          [closeOnEscape]="true"
-          [(visible)]="display"
-          [focusOnShow]="false"
-          [modal]="true"
-          (onShow)="onShow()"
-          (onHide)="onHide()"
-          [style]="{width: '600px'}"
-          [contentStyle]="{'overflow':'visible'}">
+<p-dialog
+    [(visible)]="display"
+    [focusOnShow]="false"
+    [showHeader]="false"
+    (onShow)="onShow()"
+    (onHide)="onHide()"
+    [contentStyle]="{'width': '720px', 'height': '600px'}">
+    <p-toolbar styleClass="app-editor-toolbar">
+        <ng-template pTemplate="left">
+            <div class="inter-bold uppercase text-white">About</div>
+        </ng-template>
+    </p-toolbar>
     <ng-container>
         <p-tabView>
-            <p-tabPanel header="Drafter" leftIcon="fa fa-user" *ngIf="flowdata?.drafter && showDrafter">
-                <div class="ui-g ui-fluid">
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Nama</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.drafter}}
-                        </div>
-                    </div>
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Jawatan</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.drafterPosition}}
-                        </div>
-                    </div>
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Tarikh</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.draftedDate | date:'dd/MM/yy hh:mm a'}}
-                        </div>
-                    </div>
+            <p-tabPanel *ngIf="flowdata?.drafter && showDrafter">
+                <div
+                    class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Nama</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.drafter }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
+                </div>
+                <div class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Jawatan</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.drafterPosition }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
+                </div>
+                <div class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Tarikh</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.draftedDate | date:'dd/MM/yy hh:mm a' }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
                 </div>
             </p-tabPanel>
+
             <p-tabPanel header="Preparer" leftIcon="fa fa-user" *ngIf="flowdata?.preparer">
-                <div class="ui-g ui-fluid">
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Nama</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.preparer}}
-                        </div>
-                    </div>
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Jawatan</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.preparerPosition}}
-                        </div>
-                    </div>
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Tarikh</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.preparedDate | date:'dd/MM/yy hh:mm a'}}
-                        </div>
-                    </div>
+                <div
+                    class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Nama</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.preparer }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
+                </div>
+                <div class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Jawatan</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.preparerPosition }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
+                </div>
+                <div class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Tarikh</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.preparedDate | date:'dd/MM/yy hh:mm a' }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
                 </div>
             </p-tabPanel>
+
             <p-tabPanel header="Requester" leftIcon="fa fa-user" *ngIf="flowdata?.requester">
-                <div class="ui-g ui-fluid">
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Nama</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.requester}}
-                        </div>
-                    </div>
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Jawatan</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.requesterPosition}}
-                        </div>
-                    </div>
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Tarikh</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.requestedDate | date:'dd/MM/yy hh:mm a'}}
-                        </div>
-                    </div>
+                <div
+                    class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Nama</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.requester }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
+                </div>
+                <div class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Jawatan</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.requesterPosition }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
+                </div>
+                <div class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Tarikh</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.requestedDate | date:'dd/MM/yy hh:mm a' }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
                 </div>
             </p-tabPanel>
+
             <p-tabPanel header="Registerer" leftIcon="fa fa-user" *ngIf="flowdata?.registerer">
-                <div class="ui-g ui-fluid">
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Nama</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.registerer}}
-                        </div>
-                    </div>
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Jawatan</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.registererPosition}}
-                        </div>
-                    </div>
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Tarikh</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.registeredDate | date:'dd/MM/yy hh:mm a'}}
-                        </div>
-                    </div>
+                <div
+                    class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Nama</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.registerer }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
+                </div>
+                <div class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Jawatan</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.registererPosition }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
+                </div>
+                <div class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Tarikh</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.requestedDate | date:'dd/MM/yy hh:mm a' }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
                 </div>
             </p-tabPanel>
+
             <p-tabPanel header="Checker" leftIcon="fa fa-user" *ngIf="flowdata?.checker">
-                <div class="ui-g ui-fluid">
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Nama</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.checker}}
-                        </div>
-                    </div>
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Jawatan</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.checkerPosition}}
-                        </div>
-                    </div>
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Tarikh</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.checkedDate | date:'dd/MM/yy hh:mm a'}}
-                        </div>
-                    </div>
+                <div
+                    class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Nama</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.checker }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
+                </div>
+                <div class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Jawatan</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.checkerPosition }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
+                </div>
+                <div class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Tarikh</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.checkedDate | date:'dd/MM/yy hh:mm a' }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
                 </div>
             </p-tabPanel>
+
             <p-tabPanel header="Verifier" leftIcon="fa fa-user" *ngIf="flowdata?.verifier">
-                <div class="ui-g ui-fluid">
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Nama</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.verifier}}
-                        </div>
-                    </div>
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Jawatan</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.verifierPosition}}
-                        </div>
-                    </div>
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Tarikh</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.verifiedDate | date:'dd/MM/yy hh:mm a'}}
-                        </div>
-                    </div>
+                <div
+                    class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Nama</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.verifier }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
+                </div>
+                <div class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Jawatan</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.verifierPosition }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
+                </div>
+                <div class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Tarikh</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.verifiedDate | date:'dd/MM/yy hh:mm a' }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
                 </div>
             </p-tabPanel>
+
             <p-tabPanel header="Approver" leftIcon="fa fa-user" *ngIf="flowdata?.approver">
-                <div class="ui-g ui-fluid">
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Nama</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.approver}}
-                        </div>
-                    </div>
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Jawatan</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.approverPosition}}
-                        </div>
-                    </div>
-                    <div class="ui-g-12">
-                        <div class="ui-g-4">
-                            <label>Tarikh</label>
-                        </div>
-                        <div class="ui-g-8">
-                            {{flowdata?.approvedDate | date:'dd/MM/yy hh:mm a'}}
-                        </div>
-                    </div>
+                <div
+                    class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Nama</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.approver }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
+                </div>
+                <div class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Jawatan</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.approverPosition }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
+                </div>
+                <div class="flex flex-row justify-content-between align-content-center w-full">
+                    <label class="app-card-label">Tarikh</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.approvedDate | date:'dd/MM/yy hh:mm a' }}</label>
+                </div>
+                <div class="py-3">
+                    <p-divider></p-divider>
                 </div>
             </p-tabPanel>
         </p-tabView>
     </ng-container>
+    <ng-template pTemplate="footer">
+        <button (click)="onHide()"
+                label="Back"
+                icon="pi pi-angle-double-left"
+                class="app-button-workflow"
+                pButton
+                pRipple>
+        </button>
+    </ng-template>
 </p-dialog>
+
