@@ -172,7 +172,6 @@ export const findArchivedContributionChannelProcessorsAction = createAction(
         filter: string,
         fromDate: Date,
         toDate: Date,
-        flowState: FlowState
         limit: number,
         page: number,
     }>());

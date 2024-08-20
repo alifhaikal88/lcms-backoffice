@@ -1,38 +1,38 @@
 <p-toolbar styleClass="app-toolbar">
-        <ng-template pTemplate="left">
-            <div class="inter-bold uppercase text-white">Archived</div>
-        </ng-template>
-        <form [formGroup]="searchForm" class="flex">
-            <div class="mr-3">
-                         <input pInputText type="text"
-                       placeholder="Search..."
-                       formControlName="filter"
-                       class="app-search-bar"/>
-            </div>
-            <div class="mr-3">
-                <p-calendar
-                    [showIcon]="true"
-                    [styleClass]="'app-dropdown'"
-                    [iconDisplay]="'input'"
-                    inputId="icondisplay"
-                    appendTo="body"
-                    formControlName="fromDate"
-                    placeholder="Select From Date">
-                </p-calendar>
-            </div>
-            <div class="mr-3">
-                <p-calendar
-                    [showIcon]="true"
-                    [styleClass]="'app-dropdown'"
-                    [iconDisplay]="'input'"
-                    inputId="icondisplay"
-                    appendTo="body"
-                    formControlName="toDate"
-                    placeholder="Select To Date">
-                </p-calendar>
-            </div>
-            <p-button label="Search" icon="pi pi-search"></p-button>
-        </form>
+    <ng-template pTemplate="left">
+        <div class="inter-bold uppercase text-white">Archived</div>
+    </ng-template>
+    <form [formGroup]="searchForm" class="flex">
+        <div class="mr-3">
+            <input pInputText type="text"
+                   placeholder="Search..."
+                   formControlName="filter"
+                   class="app-search-bar"/>
+        </div>
+        <div class="mr-3">
+            <p-calendar
+                [showIcon]="true"
+                [styleClass]="'app-dropdown'"
+                [iconDisplay]="'input'"
+                inputId="icondisplay"
+                appendTo="body"
+                formControlName="fromDate"
+                placeholder="Select From Date">
+            </p-calendar>
+        </div>
+        <div class="mr-3">
+            <p-calendar
+                [showIcon]="true"
+                [styleClass]="'app-dropdown'"
+                [iconDisplay]="'input'"
+                inputId="icondisplay"
+                appendTo="body"
+                formControlName="toDate"
+                placeholder="Select To Date">
+            </p-calendar>
+        </div>
+        <p-button label="Search" icon="pi pi-search"></p-button>
+    </form>
 </p-toolbar>
 <p-table #tbl
          (onLazyLoad)="loadArchivedRecords($event)"
@@ -46,28 +46,30 @@
         <tr>
             <th class="col-1-5 text-left text-black-alpha-90">Ref No</th>
             <th class="col-1-5 text-center text-black-alpha-90">Period</th>
-            <th class="col-1-5 text-center text-black-alpha-90">Category</th>
-            <th class="text-left text-black-alpha-90">Description</th>
+            <th class="text-left text-black-alpha-90">Channel</th>
             <th class="col-1-5 text-center text-black-alpha-90">Status</th>
             <th class="col-1 text-center text-black-alpha-90">Action</th>
-         </tr>
+        </tr>
     </ng-template>
     <ng-template let-rowData pTemplate="body">
         <tr>
             <td class="text-left">
-                {{rowData?.month | number:'2.0-0'}}/{{rowData?.year}}
+                {{ rowData?.referenceNo }}
             </td>
             <td class="text-left">
-                {{rowData?.description}}
+                {{ rowData?.month | number:'2.0-0' }}/{{ rowData?.year }}
+            </td>
+            <td class="text-left">
+                {{ rowData?.channel?.code }}
             </td>
             <td class="text-center">
                 <span [class]="'flow-state-badge status-' + rowData?.flowState.toLowerCase()">
-                    {{rowData?.flowState | flowStatePipe}}
+                    {{ rowData?.flowState | flowStatePipe }}
                 </span>
             </td>
             <td class="text-center">
                 <p-button pRipple
-                                      class="app-list-menu-icon"
+                          class="app-list-menu-icon"
                           [pTooltip]="'View'"
                           [icon]="'pi pi-eye'"
                           (click)="viewRecord(rowData?.taskId)">
@@ -83,7 +85,7 @@
     <ng-template pTemplate="summary">
         <div class="flex align-content-center justify-content-center">
             In total there are
-            {{ (contributionChannelProcessorRecordResult$|async)?.totalSize || 0}} assigned tasks
+            {{ (contributionChannelProcessorRecordResult$|async)?.totalSize || 0 }} assigned tasks
         </div>
     </ng-template>
 </p-table>

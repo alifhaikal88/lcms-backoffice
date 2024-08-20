@@ -180,7 +180,6 @@ export class ContributionChannelProcessorEffects {
                     action.filter,
                     action.fromDate,
                     action.toDate,
-                    action.flowState,
                     action.limit,
                     action.page
                 ).pipe(

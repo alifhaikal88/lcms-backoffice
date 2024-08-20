@@ -50,6 +50,7 @@ export class ContributionChannelProcessorArchivedRecordPage implements OnInit, O
     ngOnInit() {
         this.contributionChannelProcessorRecordResult$ = this.store.pipe(select(selectContributionChannelProcessorRecordResult));
         this.contributionChannelProcessorRecordResult$.pipe(untilDestroyed(this)).subscribe(result => this.totalRecords = result.totalSize);
+        this.search();
     }
 
     ngAfterViewInit() {
@@ -63,7 +64,6 @@ export class ContributionChannelProcessorArchivedRecordPage implements OnInit, O
     search() {
         this.store.dispatch(findArchivedContributionChannelProcessorsAction({
             filter: this.searchForm.controls['filter'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             toDate: this.searchForm.controls['toDate'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             limit: 100,
@@ -101,7 +101,6 @@ export class ContributionChannelProcessorArchivedRecordPage implements OnInit, O
             filter: this.searchForm.controls['filter'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
-            flowState: this.searchForm.controls['flowState'].value,
             limit: limit,
             page: page,
         }));

@@ -152,6 +152,9 @@ import {
     ContributionChannelProcessorCheckPage
 } from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-check.page";
 import {ContributionChannelDetailPage} from "@app/deposit/contribution-channels/pages/contribution-channel-detail.page";
+import {
+    ContributionChannelProcessorReportPage
+} from "@app/deposit/contribution-channel-processors/pages/inbox/contribution-channel-processor-report.page";
 
 @NgModule({
     imports: [
@@ -185,6 +188,7 @@ import {ContributionChannelDetailPage} from "@app/deposit/contribution-channels/
         ContributionChannelProcessorAssignedTaskPage,
         ContributionChannelProcessorPooledTaskPage,
         ContributionChannelProcessorArchivedRecordPage,
+        ContributionChannelProcessorReportPage,
         ContributionChannelProcessorTaskStarterPage,
         ContributionChannelProcessorPage,
         ContributionChannelProcessorTaskPage,

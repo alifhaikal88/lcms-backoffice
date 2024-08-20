@@ -183,8 +183,8 @@
                         <ng-template pTemplate="header">
                             <tr>
                                 <th class="col-8 text-left">Contribution</th>
-                                <th class="col-2 text-left">Debit</th>
-                                <th class="col-2 text-left">Credit</th>
+                                <th class="col-2 text-right">Debit</th>
+                                <th class="col-2 text-right">Credit</th>
                             </tr>
                         </ng-template>
                         <ng-template let-rowData pTemplate="body">
@@ -192,17 +192,17 @@
                                 <td class="text-left">
                                     {{ rowData?.accountCode?.code }} - {{ rowData?.accountCode?.description }}
                                 </td>
-                                <td class="text-left">
+                                <td class="text-right">
                                     {{ rowData?.debit | number:'1.2-2' }}
                                 </td>
-                                <td class="text-left">
+                                <td class="text-right">
                                     {{ rowData?.credit | number:'1.2-2' }}
                                 </td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="footer">
                             <tr>
-                                <td class="text-left"></td>
+                                <td class="text-right"></td>
                                 <td class="text-right">{{ totalDebit | number:'1.2-2' }}</td>
                                 <td class="text-right">{{ totalCredit | number:'1.2-2' }}</td>
                             </tr>

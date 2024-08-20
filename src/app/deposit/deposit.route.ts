@@ -65,6 +65,9 @@ import {
 import {
     ContributionChannelProcessorTaskDetailPage
 } from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-task-detail.page";
+import {
+    ContributionChannelProcessorReportPage
+} from "@app/deposit/contribution-channel-processors/pages/inbox/contribution-channel-processor-report.page";
 
 @NgModule({
     imports: [RouterModule.forChild([
@@ -102,6 +105,11 @@ import {
                     path: 'archived',
                     data: {breadcrumb: 'Archived Tasks'},
                     component: ContributionChannelProcessorArchivedRecordPage,
+                },
+                {
+                    path: 'report',
+                    data: {breadcrumb: 'Reports'},
+                    component: ContributionChannelProcessorReportPage,
                 },
             ]
         },

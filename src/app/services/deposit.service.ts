@@ -106,15 +106,10 @@ export class DepositService {
         return this.http.get<ContributionChannelProcessorTaskSummaryResult>(url);
     }
 
-    findArchivedContributionChannelProcessors(filter: string, fromDate: Date, toDate: Date, flowState: FlowState, limit: number, page: number): Observable<ContributionChannelProcessorRecordSummaryResult> {
+    findArchivedContributionChannelProcessors(filter: string, fromDate: Date, toDate: Date, limit: number, page: number): Observable<ContributionChannelProcessorRecordSummaryResult> {
         let url = `${this.ENDPOINT_API}/contribution-channel-processors/archived-records?filter=${filter}`;
         url += limit ? `&limit=` + limit : `&limit=1`;
         url += page ? `&page=` + page : `&page=1`;
-        if (flowState) {
-            url += `&state=${flowState}`;
-        } else {
-            url += `&state=`;
-        }
         url += fromDate ? `&fromDate=` + formatDate(fromDate) : `&fromDate=` + formatDate(new Date());
         url += toDate ? `&toDate=` + formatDate(toDate) : `&toDate=` + formatDate(new Date());
         return this.http.get<ContributionChannelProcessorRecordSummaryResult>(url);
