@@ -47,6 +47,7 @@
 
 .flow-state-badge {
     @extend .inline-block !optional;
+    @extend .text-center !optional;
     @extend .w-7rem !optional;
     @extend .border-round-3xl !optional;
     @extend .p-2 !optional;
@@ -128,6 +129,7 @@
     @extend .border-round-3xl !optional;
     @extend .p-2 !optional;
     @extend .uppercase !optional;
+    @extend .text-center !optional;
     @extend .inter-bold !optional;
     @extend .text-xs !optional;
     letter-spacing: .3px;
@@ -171,6 +173,7 @@
 
 .contributor-service-badge {
     @extend .inline-block !optional;
+    @extend .text-center !optional;
     @extend .w-7rem !optional;
     @extend .border-round-3xl !optional;
     @extend .p-2 !optional;
@@ -228,6 +231,7 @@
 
 .contributor-account-badge {
     @extend .inline-block !optional;
+    @extend .text-center !optional;
     @extend .w-7rem !optional;
     @extend .border-round-3xl !optional;
     @extend .p-2 !optional;
@@ -305,6 +309,7 @@
 
 .contribution-badge {
     @extend .inline-block !optional;
+    @extend .text-center !optional;
     @extend .w-7rem !optional;
     @extend .border-round-3xl !optional;
     @extend .p-2 !optional;
@@ -373,6 +378,7 @@
 
 .voucher-badge {
     @extend .inline-block !optional;
+    @extend .text-center !optional;
     @extend .w-7rem !optional;
     @extend .border-round-3xl !optional;
     @extend .p-2 !optional;
@@ -427,6 +433,7 @@
 
 .withdrawal-badge {
     @extend .inline-block !optional;
+    @extend .text-center !optional;
     @extend .w-7rem !optional;
     @extend .border-round-3xl !optional;
     @extend .p-2 !optional;
@@ -495,6 +502,7 @@
 
 .withdrawal-tracker-badge {
     @extend .inline-block !optional;
+    @extend .text-center !optional;
     @extend .w-7rem !optional;
     @extend .border-round-3xl !optional;
     @extend .p-2 !optional;
@@ -543,6 +551,7 @@
 
 .partner-badge {
     @extend .inline-block !optional;
+    @extend .text-center !optional;
     @extend .w-7rem !optional;
     @extend .border-round-3xl !optional;
     @extend .p-2 !optional;
@@ -586,6 +595,7 @@
 
 .translate-badge {
     @extend .border-round-3xl !optional;
+    @extend .text-center !optional;
     @extend .uppercase !optional;
     @extend .inter-bold !optional;
     @extend .py-2 !optional;
@@ -616,6 +626,7 @@
 
 .withdrawal-tracker {
     @extend .border-round-3xl !optional;
+    @extend .text-center !optional;
     @extend .inline-block !optional;
     @extend .w-7rem !optional;
     @extend .border-round-3xl !optional;
