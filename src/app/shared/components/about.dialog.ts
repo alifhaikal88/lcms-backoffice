@@ -36,12 +36,11 @@ export class AboutDialog implements OnInit, OnDestroy, OnChanges, AfterViewInit 
     }
 
     ngAfterViewInit(): void {
-        console.log(this.flowdata);
     }
 
     ngOnChanges(changes: SimpleChanges) {
         if (changes['flowdata']) {
-            console.log('Data:', changes['flowdata'].currentValue);
+            // console.log('Data:', changes['flowdata'].currentValue);
         }
     }
 

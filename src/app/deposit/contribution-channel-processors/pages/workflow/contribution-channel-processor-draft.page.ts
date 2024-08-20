@@ -96,6 +96,11 @@ export class ContributionChannelProcessorDraftPage extends ContributionChannelPr
                 label: 'Scrub',
                 command: (e) => this.scrub()
             },
+            {
+                id: 'about',
+                label: 'About',
+                command: (e) => this.showAboutDialog()
+            },
         ];
     }
 

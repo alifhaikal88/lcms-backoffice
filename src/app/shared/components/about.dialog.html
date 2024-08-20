@@ -12,7 +12,7 @@
     </p-toolbar>
     <ng-container>
         <p-tabView>
-            <p-tabPanel *ngIf="flowdata?.drafter && showDrafter">
+            <p-tabPanel header="Drafter" *ngIf="flowdata?.drafter">
                 <div
                     class="flex flex-row justify-content-between align-content-center w-full">
                     <label class="app-card-label">Nama</label>
@@ -37,32 +37,7 @@
                 </div>
             </p-tabPanel>
 
-            <p-tabPanel header="Preparer" leftIcon="fa fa-user" *ngIf="flowdata?.preparer">
-                <div
-                    class="flex flex-row justify-content-between align-content-center w-full">
-                    <label class="app-card-label">Nama</label>
-                    <label class="app-card-label inter-bold">{{ flowdata?.preparer }}</label>
-                </div>
-                <div class="py-3">
-                    <p-divider></p-divider>
-                </div>
-                <div class="flex flex-row justify-content-between align-content-center w-full">
-                    <label class="app-card-label">Jawatan</label>
-                    <label class="app-card-label inter-bold">{{ flowdata?.preparerPosition }}</label>
-                </div>
-                <div class="py-3">
-                    <p-divider></p-divider>
-                </div>
-                <div class="flex flex-row justify-content-between align-content-center w-full">
-                    <label class="app-card-label">Tarikh</label>
-                    <label class="app-card-label inter-bold">{{ flowdata?.preparedDate | date:'dd/MM/yy hh:mm a' }}</label>
-                </div>
-                <div class="py-3">
-                    <p-divider></p-divider>
-                </div>
-            </p-tabPanel>
-
-            <p-tabPanel header="Requester" leftIcon="fa fa-user" *ngIf="flowdata?.requester">
+            <p-tabPanel header="Requester"  *ngIf="flowdata?.requester">
                 <div
                     class="flex flex-row justify-content-between align-content-center w-full">
                     <label class="app-card-label">Nama</label>
@@ -87,7 +62,7 @@
                 </div>
             </p-tabPanel>
 
-            <p-tabPanel header="Registerer" leftIcon="fa fa-user" *ngIf="flowdata?.registerer">
+            <p-tabPanel header="Registerer" *ngIf="flowdata?.registerer">
                 <div
                     class="flex flex-row justify-content-between align-content-center w-full">
                     <label class="app-card-label">Nama</label>
@@ -105,14 +80,14 @@
                 </div>
                 <div class="flex flex-row justify-content-between align-content-center w-full">
                     <label class="app-card-label">Tarikh</label>
-                    <label class="app-card-label inter-bold">{{ flowdata?.requestedDate | date:'dd/MM/yy hh:mm a' }}</label>
+                    <label class="app-card-label inter-bold">{{ flowdata?.registeredDate | date:'dd/MM/yy hh:mm a' }}</label>
                 </div>
                 <div class="py-3">
                     <p-divider></p-divider>
                 </div>
             </p-tabPanel>
 
-            <p-tabPanel header="Checker" leftIcon="fa fa-user" *ngIf="flowdata?.checker">
+            <p-tabPanel header="Checker" *ngIf="flowdata?.checker">
                 <div
                     class="flex flex-row justify-content-between align-content-center w-full">
                     <label class="app-card-label">Nama</label>
@@ -137,7 +112,7 @@
                 </div>
             </p-tabPanel>
 
-            <p-tabPanel header="Verifier" leftIcon="fa fa-user" *ngIf="flowdata?.verifier">
+            <p-tabPanel header="Verifier" *ngIf="flowdata?.verifier">
                 <div
                     class="flex flex-row justify-content-between align-content-center w-full">
                     <label class="app-card-label">Nama</label>
