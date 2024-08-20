@@ -23,7 +23,7 @@
             <label class="text-base" for="searchTerm">Kindly search for the item.</label>
         </div>
         <div class="field col-6">
-            <input #filterRef
+            <input
                    (keyup.enter)="search()"
                    (keyup.escape)="reset()"
                    [formControl]="filterCtl"

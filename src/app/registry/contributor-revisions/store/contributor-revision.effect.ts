@@ -293,7 +293,7 @@ export class ContributorRevisionEffects {
                 this.registryService.releaseContributorRevisionTask(action.taskId)
                     .pipe(
                         map(success => {
-                            this.router.navigate(['registry/contributor-revisions/inbox/assigned']);
+                            this.router.navigate(['registry/contributor-revisions/inbox/pooled']);
                             return releaseContributorRevisionTaskSuccessAction(success);
                         }),
                         catchError(err => of(toastErrorAction({
