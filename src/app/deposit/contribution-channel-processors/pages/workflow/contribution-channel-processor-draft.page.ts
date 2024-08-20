@@ -1,5 +1,4 @@
 import {AfterViewInit, Component, OnInit} from '@angular/core';
-import {TaskRemover} from '@app/shared/models/task-remover.model';
 import {ContextMenu} from 'primeng/contextmenu';
 import {select} from '@ngrx/store';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
@@ -7,12 +6,10 @@ import {
     ContributionChannelProcessorPage
 } from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor.page";
 import {
-    completeContributionChannelProcessorTaskAction,
     findContributionChannelProcessorLogsAction,
     findContributionChannelProcessorSummariesAction,
     findContributionChannelProcessorTransactionsAction,
     findRejectedContributionsAction,
-    removeContributionChannelProcessorTaskAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
 import {
     selectContributionChannelProcessor,
@@ -48,6 +45,11 @@ export class ContributionChannelProcessorDraftPage extends ContributionChannelPr
                 this.initializeActionMenu();
                 this.initializePrintMenu();
             }
+        });
+
+        this.contributionChannelProcessorTransactions$.pipe(untilDestroyed(this)).subscribe(txs => {
+            this.totalDebit = txs.reduce((sum, current) => sum + (current.debit || 0), 0);
+            this.totalCredit = txs.reduce((sum, current) => sum + (current.credit || 0), 0);
         });
     }
 
@@ -117,28 +119,6 @@ export class ContributionChannelProcessorDraftPage extends ContributionChannelPr
     }
 
     downloadOrder() {
-    }
-
-    completeTask() {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(completeContributionChannelProcessorTaskAction({taskId: this.contributionChannelProcessorTask.taskId}));
-            }
-        });
-    }
-
-    removeTask(val: TaskRemover) {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(removeContributionChannelProcessorTaskAction({taskId: this.contributionChannelProcessorTask.taskId, body: val}));
-            }
-        });
     }
 
 }

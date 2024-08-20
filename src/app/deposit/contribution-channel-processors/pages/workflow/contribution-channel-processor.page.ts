@@ -16,9 +16,10 @@ import {
     ContributionChannelProcessorTransaction
 } from "@app/shared/models/contribution-channel-processor-transaction.model";
 import {
+    completeContributionChannelProcessorTaskAction,
     generateContributionChannelProcessorAction,
     processContributionChannelProcessorAction,
-    recalculateContributionChannelProcessorAction,
+    recalculateContributionChannelProcessorAction, removeContributionChannelProcessorTaskAction,
     scrubContributionChannelProcessorAction,
     updateContributionChannelProcessorAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
@@ -29,6 +30,7 @@ import {Contribution} from "@app/shared/models/contribution.model";
 import {ContributionChannelProcessorSummary} from "@app/shared/models/contribution-channel-processor-summary.model";
 import {ContributionChannelProcessorLog} from "@app/shared/models/contribution-channel-processor-log.model";
 import {FlowState} from "@app/shared/models/flow-state.enum";
+import {TaskRemover} from "@app/shared/models/task-remover.model";
 
 @UntilDestroy()
 @Component({
@@ -39,13 +41,14 @@ export class ContributionChannelProcessorPage implements OnInit, OnDestroy, Afte
     @Input() contributionChannelProcessorTask!: ContributionChannelProcessorTaskSummary;
     mainForm: FormGroup;
     totalAmount = 0;
+    totalDebit = 0;
+    totalCredit = 0;
     totalEmployeeAmount: number = 0;
     totalEmployerAmount: number = 0;
     contributionChannelProcessor$!: Observable<ContributionChannelProcessor>;
     contributionChannelProcessor: ContributionChannelProcessor | null;
     contributionChannelProcessorTransactions$!: Observable<ContributionChannelProcessorTransaction[]>;
     rejectedContributions$: Observable<Contribution[]>;
-    contributionTransactions$: Observable<ContributionChannelProcessorTransaction[]>;
     contributionSummaries$: Observable<ContributionChannelProcessorSummary[]>;
     logs$: Observable<ContributionChannelProcessorLog[]>;
     displayEditorDialog = false;
@@ -55,7 +58,7 @@ export class ContributionChannelProcessorPage implements OnInit, OnDestroy, Afte
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
-    states = [FlowState.DRAFTED, FlowState.REGISTERED, FlowState.VERIFIED, FlowState.APPROVED];
+    states = [FlowState.DRAFTED, FlowState.REGISTERED, FlowState.CHECKED, FlowState.APPROVED];
 
     constructor(public confirmationService: ConfirmationService,
                 public depositService: DepositService,
@@ -138,6 +141,28 @@ export class ContributionChannelProcessorPage implements OnInit, OnDestroy, Afte
 
     scrub() {
         this.store.dispatch(scrubContributionChannelProcessorAction(this.contributionChannelProcessor));
+    }
+
+    completeTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(completeContributionChannelProcessorTaskAction({taskId: this.contributionChannelProcessorTask.taskId}));
+            }
+        });
+    }
+
+    removeTask(val: TaskRemover) {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(removeContributionChannelProcessorTaskAction({taskId: this.contributionChannelProcessorTask.taskId, body: val}));
+            }
+        });
     }
 
     ngAfterViewInit() {

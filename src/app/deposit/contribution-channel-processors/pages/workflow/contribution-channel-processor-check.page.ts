@@ -21,6 +21,7 @@ import {
     selectContributionChannelProcessorTransactions,
     selectRejectedContributions,
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.selector";
+import {noop} from "rxjs";
 
 @UntilDestroy()
 @Component({
@@ -49,6 +50,11 @@ export class ContributionChannelProcessorCheckPage extends ContributionChannelPr
                 this.initializePrintMenu();
             }
         });
+
+        this.contributionChannelProcessorTransactions$.pipe(untilDestroyed(this)).subscribe(txs => {
+            this.totalDebit = txs.reduce((sum, current) => sum + (current.debit || 0), 0);
+            this.totalCredit = txs.reduce((sum, current) => sum + (current.credit || 0), 0);
+        });
     }
 
     override ngAfterViewInit() {
@@ -59,7 +65,7 @@ export class ContributionChannelProcessorCheckPage extends ContributionChannelPr
             {
                 id: 'print',
                 label: 'Print',
-                command: (e) => this.downloadOrder()
+                command: (e) => noop
             },
         ];
     }
@@ -115,30 +121,4 @@ export class ContributionChannelProcessorCheckPage extends ContributionChannelPr
             contextMenu?.show(event);
         }
     }
-
-    downloadOrder() {
-    }
-
-    completeTask() {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(completeContributionChannelProcessorTaskAction({taskId: this.contributionChannelProcessorTask.taskId}));
-            }
-        });
-    }
-
-    removeTask(val: TaskRemover) {
-        this.confirmationService.confirm({
-            message: 'Are sure you want to perform this action?',
-            header: 'Confirm',
-            icon: 'pi pi-exclamation-triangle',
-            accept: () => {
-                this.store.dispatch(removeContributionChannelProcessorTaskAction({taskId: this.contributionChannelProcessorTask.taskId, body: val}));
-            }
-        });
-    }
-
 }

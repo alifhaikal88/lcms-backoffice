@@ -178,7 +178,7 @@
                 </p-tabPanel>
                 <p-tabPanel header="SPBL Journal">
                     <p-table
-                        [value]="(contributionTransactions$|async) || []"
+                        [value]="(contributionChannelProcessorTransactions$|async) || []"
                         dataKey="id">
                         <ng-template pTemplate="header">
                             <tr>
@@ -193,11 +193,18 @@
                                     {{ rowData?.accountCode?.code }} - {{ rowData?.accountCode?.description }}
                                 </td>
                                 <td class="text-left">
-                                    {{ rowData?.debit }}
+                                    {{ rowData?.debit | number:'1.2-2' }}
                                 </td>
                                 <td class="text-left">
-                                    {{ rowData?.credit }}
+                                    {{ rowData?.credit | number:'1.2-2' }}
                                 </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="footer">
+                            <tr>
+                                <td class="text-right"></td>
+                                <td class="text-right">{{ totalDebit | number:'1.2-2' }}</td>
+                                <td class="text-right">{{ totalCredit | number:'1.2-2' }}</td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
@@ -239,7 +246,7 @@
                 <button pButton pRipple
                         (click)="completeTask()"
                         icon="pi pi-chevron-right"
-                        label="Register"
+                        label="Approve"
                         class="app-button-workflow"></button>
             </div>
         </div>
