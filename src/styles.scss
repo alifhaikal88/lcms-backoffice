@@ -153,6 +153,28 @@ p-password input {
     height: 2.75rem !important;
 }
 
+.p-fluid .p-inputnumber .p-inputnumber-input {
+    @extend .border-round-3xl !optional;
+    @extend .h-3rem !optional;
+}
+
+.p-autocomplete-dd .p-autocomplete-input, .p-autocomplete-dd .p-autocomplete-multiple-container {
+    @extend .h-3rem !optional;
+    @extend .border-round-left-3xl !optional;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.p-autocomplete-dd .p-autocomplete-dropdown {
+    @extend .border-round-right-3xl !optional;
+    @extend .border-1 !optional;
+    color: black;
+    background-color: white;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+
 
 // **************************************8*********************************************************
 // BUTTON

@@ -1,11 +1,10 @@
-<span class="md-inputfield">
-    <p-dropdown (ngModelChange)="writeValue($event)"
-            [styleClass]="'app-dropdown'"
-                [ngModel]="option"
-                [options]="options"
-                [placeholder]="'Select year'"
-                [showClear]="false"
-                appendTo="body"
-                id="year">
-    </p-dropdown>
-</span>
+<p-dropdown
+    (ngModelChange)="writeValue($event)"
+    [styleClass]="'app-dropdown w-full'"
+    [ngModel]="option"
+    [options]="options"
+    [placeholder]="'Select year'"
+    [showClear]="false"
+    appendTo="body"
+    id="year">
+</p-dropdown>
