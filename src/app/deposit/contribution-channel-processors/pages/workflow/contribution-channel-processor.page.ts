@@ -44,6 +44,7 @@ export class ContributionChannelProcessorPage implements OnInit, OnDestroy, Afte
     totalCredit = 0;
     totalEmployeeAmount: number = 0;
     totalEmployerAmount: number = 0;
+    totalContributionAmount: number = 0;
     contributionChannelProcessor$!: Observable<ContributionChannelProcessor>;
     contributionChannelProcessor: ContributionChannelProcessor | null;
     contributionChannelProcessorTransactions$!: Observable<ContributionChannelProcessorTransaction[]>;

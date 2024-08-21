@@ -58,6 +58,7 @@ export class ContributionChannelProcessorCheckPage extends ContributionChannelPr
         this.contributionSummaries$.pipe(untilDestroyed(this)).subscribe(txs => {
             this.totalEmployeeAmount = txs.reduce((sum, current) => sum + (current.totalEmployeeAmount || 0), 0);
             this.totalEmployerAmount = txs.reduce((sum, current) => sum + (current.totalEmployerAmount || 0), 0);
+            this.totalContributionAmount = txs.reduce((sum, current) => sum + (current.totalAmount || 0), 0);
         });
     }
 

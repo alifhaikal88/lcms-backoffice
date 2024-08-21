@@ -76,6 +76,7 @@
                                 <th class="col-6 text-left ">Position</th>
                                 <th class="col-2 text-right">Employee</th>
                                 <th class="col-2 text-right">Employer</th>
+                                <th class="col-2 text-right">Total</th>
                             </tr>
                         </ng-template>
                         <ng-template let-rowData let-rowIndex="rowIndex" pTemplate="body">
@@ -89,6 +90,9 @@
                                 <td class="text-right">
                                     {{ rowData?.totalEmployerAmount | number:'1.2-2' }}
                                 </td>
+                                <td class="text-right">
+                                    {{ rowData?.totalAmount | number:'1.2-2' }}
+                                </td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="footer">
@@ -96,6 +100,7 @@
                                 <td class="text-right"></td>
                                 <td class="text-right">{{ totalEmployeeAmount | number:'1.2-2' }}</td>
                                 <td class="text-right">{{ totalEmployerAmount | number:'1.2-2' }}</td>
+                                <td class="text-right">{{ totalContributionAmount | number:'1.2-2' }}</td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="emptymessage">

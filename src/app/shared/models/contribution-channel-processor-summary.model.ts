@@ -5,6 +5,7 @@ export interface ContributionChannelProcessorSummary extends MetaObject {
     extension: string;
     totalEmployeeAmount: number;
     totalEmployerAmount: number;
+    totalAmount: number;
 }
 
 export interface ContributionChannelProcessorSummaryResult {
@@ -14,6 +15,7 @@ export interface ContributionChannelProcessorSummaryResult {
 }
 
 export const initContributionChannelProcessorSummary: ContributionChannelProcessorSummary = {
+    totalAmount: 0,
     extension: "", scheme: "", totalEmployeeAmount: 0, totalEmployerAmount: 0
 
 };
