@@ -58,7 +58,7 @@ export class ContributionChannelProcessorPage implements OnInit, OnDestroy, Afte
     displayQueryDialog = false;
     actionMenuItems: MenuItem[] = [];
     printMenuItems: MenuItem[] = [];
-    states = [FlowState.DRAFTED, FlowState.REGISTERED, FlowState.CHECKED, FlowState.APPROVED];
+    states = [FlowState.DRAFTED, FlowState.REGISTERED];
 
     constructor(public confirmationService: ConfirmationService,
                 public depositService: DepositService,

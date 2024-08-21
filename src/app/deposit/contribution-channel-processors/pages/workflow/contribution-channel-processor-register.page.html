@@ -73,11 +73,14 @@
                             <tr>
                                 <td class="col-6 text-right"></td>
                                 <td
-                                    class="col-2 text-right text-base pr-5 border-left-1 border-right-1">{{ totalEmployeeAmount | number:'1.2-2' }}</td>
+                                    class="col-2 text-right text-base pr-5 border-left-1 border-right-1">{{ totalEmployeeAmount | number:'1.2-2' }}
+                                </td>
                                 <td
-                                    class="col-2 text-right text-base pr-5 border-right-1">{{ totalEmployerAmount | number:'1.2-2' }}</td>
+                                    class="col-2 text-right text-base pr-5 border-right-1">{{ totalEmployerAmount | number:'1.2-2' }}
+                                </td>
                                 <td
-                                    class="col-2 text-right text-base pr-5 border-right-1">{{ totalContributionAmount | number:'1.2-2' }}</td>
+                                    class="col-2 text-right text-base pr-5 border-right-1">{{ totalContributionAmount | number:'1.2-2' }}
+                                </td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
@@ -211,7 +214,7 @@
                 </div>
                 <div class="field col-12">
                     <label class="app-card-label">Notional Amount</label>
-                    <p>{{contributionChannelProcessor.totalNotionalAmount | number:'1.2-2' }}</p>
+                    <p>{{ contributionChannelProcessor.totalNotionalAmount | number:'1.2-2' }}</p>
                 </div>
             </div>
         </div>
@@ -257,7 +260,7 @@
                 <button pButton pRipple
                         (click)="completeTask()"
                         icon="pi pi-check"
-                        label="Check"
+                        label="Approve"
                         class="app-button-workflow"></button>
             </div>
         </div>

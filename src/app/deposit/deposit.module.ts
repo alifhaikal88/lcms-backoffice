@@ -148,9 +148,6 @@ import {
 import {
     ContributionChannelProcessorRegisterPage
 } from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-register.page";
-import {
-    ContributionChannelProcessorCheckPage
-} from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-check.page";
 import {ContributionChannelDetailPage} from "@app/deposit/contribution-channels/pages/contribution-channel-detail.page";
 import {
     ContributionChannelProcessorReportPage
@@ -197,7 +194,6 @@ import {ContributionChannelDropdown} from "@app/deposit/contribution-channels/co
         ContributionChannelProcessorTaskDetailPage,
         ContributionChannelProcessorDraftPage,
         ContributionChannelProcessorRegisterPage,
-        ContributionChannelProcessorCheckPage,
         ContributionChannelProcessorRecordDetailPage,
         // contribution verification
         ContributionVerificationEditorDialog,

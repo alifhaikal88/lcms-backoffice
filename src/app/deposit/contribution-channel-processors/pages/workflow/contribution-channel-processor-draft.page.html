@@ -15,7 +15,7 @@
                 class="app-task-menu-icon"
                 (click)="onShowMenu($event,actionContextMenu)">
             </p-button>
-<!--            <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>-->
+            <!--            <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>-->
             <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
         </div>
     </div>
@@ -73,11 +73,14 @@
                             <tr>
                                 <td class="col-6 text-right"></td>
                                 <td
-                                    class="col-2 text-right text-base pr-5 border-left-1 border-right-1">{{ totalEmployeeAmount | number:'1.2-2' }}</td>
+                                    class="col-2 text-right text-base pr-5 border-left-1 border-right-1">{{ totalEmployeeAmount | number:'1.2-2' }}
+                                </td>
                                 <td
-                                    class="col-2 text-right text-base pr-5 border-right-1">{{ totalEmployerAmount | number:'1.2-2' }}</td>
+                                    class="col-2 text-right text-base pr-5 border-right-1">{{ totalEmployerAmount | number:'1.2-2' }}
+                                </td>
                                 <td
-                                    class="col-2 text-right text-base pr-5 border-right-1">{{ totalContributionAmount | number:'1.2-2' }}</td>
+                                    class="col-2 text-right text-base pr-5 border-right-1">{{ totalContributionAmount | number:'1.2-2' }}
+                                </td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
@@ -149,44 +152,6 @@
                         </ng-template>
                     </p-table>
                 </p-tabPanel>
-                <p-tabPanel header="SPBL Receipt">
-                    <p-table
-                        [value]="(contributionChannelProcessorTransactions$|async) || []"
-                        dataKey="id">
-                        <ng-template pTemplate="header">
-                            <tr>
-                                <th class="col-6 text-left">Contribution</th>
-                                <th class="col-2 text-right">Debit</th>
-                                <th class="col-2 text-right">Credit</th>
-                            </tr>
-                        </ng-template>
-                        <ng-template let-rowData pTemplate="body">
-                            <tr>
-                                <td class="text-left">
-                                    {{ rowData?.accountCode?.code }} - {{ rowData?.accountCode?.description }}
-                                </td>
-                                <td class="text-right border-left-1 border-right-1">
-                                    {{ rowData?.debit | number:'1.2-2' }}
-                                </td>
-                                <td class="text-right border-right-1">
-                                    {{ rowData?.credit | number:'1.2-2' }}
-                                </td>
-                            </tr>
-                        </ng-template>
-                        <ng-template pTemplate="footer">
-                            <tr>
-                                <td class="col-6 text-right"></td>
-                                <td class="col-2 text-right text-base pr-5 border-left-1 border-right-1">{{ totalDebit | number:'1.2-2' }}</td>
-                                <td class="col-2 text-right text-base pr-5 border-right-1">{{ totalCredit | number:'1.2-2' }}</td>
-                            </tr>
-                        </ng-template>
-                        <ng-template pTemplate="emptymessage">
-                            <div class="p-d-flex p-ai-center p-jc-between">
-                                No data.
-                            </div>
-                        </ng-template>
-                    </p-table>
-                </p-tabPanel>
             </p-tabView>
         </div>
     </div>
@@ -211,7 +176,7 @@
                 </div>
                 <div class="field col-12">
                     <label class="app-card-label">Notional Amount</label>
-                    <p>{{contributionChannelProcessor.totalNotionalAmount | number:'1.2-2' }}</p>
+                    <p>{{ contributionChannelProcessor.totalNotionalAmount | number:'1.2-2' }}</p>
                 </div>
             </div>
         </div>

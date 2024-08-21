@@ -18,9 +18,6 @@ import {
     ContributionChannelProcessorDraftPage
 } from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-draft.page";
 import {
-    ContributionChannelProcessorCheckPage
-} from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-check.page";
-import {
     ContributionChannelProcessorRegisterPage
 } from "@app/deposit/contribution-channel-processors/pages/workflow/contribution-channel-processor-register.page";
 import {
@@ -65,7 +62,6 @@ export class ContributionChannelProcessorTaskPage implements OnDestroy, OnChange
                 case FlowState.VERIFIED:
                     break;
                 case FlowState.CHECKED:
-                    this.componentRef = this.viewContainerRef.createComponent(ContributionChannelProcessorCheckPage);
                     break;
                 case FlowState.APPROVED:
                     break;
