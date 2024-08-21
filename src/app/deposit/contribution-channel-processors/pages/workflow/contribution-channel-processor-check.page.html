@@ -26,16 +26,15 @@
              document">
         <div class="field col-4">
             <label class="app-card-label">Period</label>
-            <p>{{ contributionChannelProcessor?.year }}
-                /{{ contributionChannelProcessor?.month | number:'2.0-0' }}</p>
+            <p>{{ contributionChannelProcessor?.year }}/{{ contributionChannelProcessor?.month | number:'2.0-0' }}</p>
         </div>
         <div class="field col-4">
             <label class="app-card-label">Channel</label>
             <p>{{ contributionChannelProcessor?.channel?.code }}</p>
         </div>
         <div class="field col-4">
-            <label class="app-card-label">Total Received</label>
-            <p>{{ contributionChannelProcessor?.totalReceivedAmount | number:'1.0-2' }}</p>
+            <label class="app-card-label">Total Amount Received</label>
+            <p>{{ contributionChannelProcessor?.totalReceivedAmount | number:'1.2-2' }}</p>
         </div>
         <div class="field col-4">
             <label class="app-card-label">Total Record</label>
@@ -50,7 +49,7 @@
             <p>{{ contributionChannelProcessor?.totalRejectedRecord | number:'1.0-2' }}</p>
         </div>
         <div class="field col-4">
-            <label class="app-card-label">Total Rejected</label>
+            <label class="app-card-label">Total Amount Rejected</label>
             <p>{{ contributionChannelProcessor?.totalRejectedAmount | number:'1.2-2' }}</p>
         </div>
         <div class="field col-4">
@@ -58,7 +57,7 @@
             <p>{{ contributionChannelProcessor?.totalAcceptedRecord | number:'1.0-2' }}</p>
         </div>
         <div class="field col-4">
-            <label class="app-card-label">Total Accepted</label>
+            <label class="app-card-label">Total Amount Accepted</label>
             <p>{{ contributionChannelProcessor?.totalAcceptedAmount | number:'1.2-2' }}</p>
         </div>
     </div>
@@ -82,7 +81,7 @@
                         <ng-template let-rowData let-rowIndex="rowIndex" pTemplate="body">
                             <tr>
                                 <td class="text-left">
-                                    {{ rowData?.position }} {{ rowData?.extension }}
+                                    {{ rowData?.scheme }} {{ rowData?.extension }}
                                 </td>
                                 <td class="text-right">
                                     {{ rowData?.totalEmployeeAmount | number:'1.2-2' }}
@@ -91,21 +90,13 @@
                                     {{ rowData?.totalEmployerAmount | number:'1.2-2' }}
                                 </td>
                             </tr>
-
-                            <!-- summary -->
-                            <ng-container *ngIf="rowData && rowIndex === rowData.length">
-                                <tr>
-                                    <td class="text-right" colspan="2"><strong>Total</strong></td>
-                                    <td class="text-right">
-                                        {{ totalEmployeeAmount | number:'1.2-2' }}
-                                    </td>
-                                    <td class="text-right">
-                                        {{ totalEmployerAmount | number:'1.2-2' }}
-                                    </td>
-                                </tr>
-                            </ng-container>
                         </ng-template>
-                        <ng-template pTemplate="summary">
+                        <ng-template pTemplate="footer">
+                            <tr>
+                                <td class="text-right"></td>
+                                <td class="text-right">{{ totalEmployeeAmount | number:'1.2-2' }}</td>
+                                <td class="text-right">{{ totalEmployerAmount | number:'1.2-2' }}</td>
+                            </tr>
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
                             <div class="p-d-flex p-ai-center p-jc-between">
@@ -176,7 +167,7 @@
                         </ng-template>
                     </p-table>
                 </p-tabPanel>
-                <p-tabPanel header="SPBL Journal">
+                <p-tabPanel header="SPBL Receipt">
                     <p-table
                         [value]="(contributionChannelProcessorTransactions$|async) || []"
                         dataKey="id">
@@ -222,11 +213,11 @@
             <div class="flex flex-column justify-content-between flex-grow-1">
                 <div class="field col-12">
                     <label class="app-card-label">Total Record</label>
-                    <p>{{ contributionChannelProcessorTask.document.totalRecord | number:'1.0-2' }}</p>
+                    <p>{{ contributionChannelProcessor.totalRecord | number:'1.0-2' }}</p>
                 </div>
                 <div class="field col-12">
                     <label class="app-card-label">Total Amount</label>
-                    <p>{{ contributionChannelProcessorTask.document.totalAmount | number:'1.2-2' }}</p>
+                    <p>{{ contributionChannelProcessor.totalAmount | number:'1.2-2' }}</p>
                 </div>
             </div>
         </div>
@@ -239,14 +230,20 @@
                 <button pButton pRipple
                         (click)="goBack()"
                         label="Back"
-                        icon="pi pi-chevron-left"
+                        icon="pi pi-angle-double-left"
+                        class="app-button-workflow mr-2">
+                </button>
+                <button pButton pRipple
+                        (click)="releaseTask()"
+                        label="Release"
+                        icon="pi pi-angle-double-left"
                         class="app-button-workflow"></button>
             </div>
             <div>
                 <button pButton pRipple
                         (click)="completeTask()"
-                        icon="pi pi-chevron-right"
-                        label="Approve"
+                        icon="pi pi-check"
+                        label="Register"
                         class="app-button-workflow"></button>
             </div>
         </div>

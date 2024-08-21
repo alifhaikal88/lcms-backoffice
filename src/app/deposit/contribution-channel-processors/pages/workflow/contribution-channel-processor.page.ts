@@ -17,7 +17,7 @@ import {
 } from "@app/shared/models/contribution-channel-processor-transaction.model";
 import {
     completeContributionChannelProcessorTaskAction,
-    processContributionChannelProcessorAction,
+    processContributionChannelProcessorAction, releaseContributionChannelProcessorTaskAction,
     removeContributionChannelProcessorTaskAction,
     scrubContributionChannelProcessorAction,
     updateContributionChannelProcessorAction
@@ -141,6 +141,17 @@ export class ContributionChannelProcessorPage implements OnInit, OnDestroy, Afte
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
                 this.store.dispatch(completeContributionChannelProcessorTaskAction({taskId: this.contributionChannelProcessorTask.taskId}));
+            }
+        });
+    }
+
+    releaseTask() {
+        this.confirmationService.confirm({
+            message: 'Are sure you want to perform this action?',
+            header: 'Confirm',
+            icon: 'pi pi-exclamation-triangle',
+            accept: () => {
+                this.store.dispatch(releaseContributionChannelProcessorTaskAction({taskId: this.contributionChannelProcessorTask.taskId}));
             }
         });
     }
