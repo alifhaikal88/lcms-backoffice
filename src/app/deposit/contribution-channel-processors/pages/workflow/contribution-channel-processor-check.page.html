@@ -1,8 +1,8 @@
 <div class="app-card">
     <div class="flex justify-content-between align-items-center">
-        <div class="flex-row justify-content-between">
-            <h3 class="mb-1 task-title-header">Channel Processor</h3>
-            <h6> {{ contributionChannelProcessorTask?.referenceNo }}</h6>
+        <div class="flex-column">
+            <div class="m-0 mb-2 inter-bold uppercase text-gray-800 text-3xl">Channel Processor</div>
+            <lcms-clipboard-copy [textToCopy]="contributionChannelProcessorTask?.referenceNo"></lcms-clipboard-copy>
         </div>
         <div class="flex align-items-center">
             <lcms-flow-state-badge
@@ -15,14 +15,16 @@
                 class="app-task-menu-icon"
                 (click)="onShowMenu($event,actionContextMenu)">
             </p-button>
-            <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>
+            <!--            <p-contextMenu #printContextMenu [model]="printMenuItems" appendTo="body"></p-contextMenu>-->
             <p-contextMenu #actionContextMenu [model]="actionMenuItems" appendTo="body"></p-contextMenu>
         </div>
     </div>
 
-    <p-divider class="lcms-task-card-divider"></p-divider>
+    <div class="py-3">
+        <p-divider></p-divider>
+    </div>
 
-    <div class="formgrid grid lcms-task-card-field" *ngIf="contributionChannelProcessorTask && contributionChannelProcessorTask.document as
+    <div class="formgrid grid" *ngIf="contributionChannelProcessorTask && contributionChannelProcessorTask.document as
              document">
         <div class="field col-4">
             <label class="app-card-label">Period</label>
@@ -31,34 +33,6 @@
         <div class="field col-4">
             <label class="app-card-label">Channel</label>
             <p>{{ contributionChannelProcessor?.channel?.code }}</p>
-        </div>
-        <div class="field col-4">
-            <label class="app-card-label">Total Amount Received</label>
-            <p>{{ contributionChannelProcessor?.totalReceivedAmount | number:'1.2-2' }}</p>
-        </div>
-        <div class="field col-4">
-            <label class="app-card-label">Total Record</label>
-            <p>{{ contributionChannelProcessor?.totalRecord | number:'1.0-2' }}</p>
-        </div>
-        <div class="field col-4">
-            <label class="app-card-label">Total Amount</label>
-            <p>{{ contributionChannelProcessor?.totalAmount | number:'1.2-2' }}</p>
-        </div>
-        <div class="field col-4">
-            <label class="app-card-label">Total Rejected</label>
-            <p>{{ contributionChannelProcessor?.totalRejectedRecord | number:'1.0-2' }}</p>
-        </div>
-        <div class="field col-4">
-            <label class="app-card-label">Total Amount Rejected</label>
-            <p>{{ contributionChannelProcessor?.totalRejectedAmount | number:'1.2-2' }}</p>
-        </div>
-        <div class="field col-4">
-            <label class="app-card-label">Total Accepted</label>
-            <p>{{ contributionChannelProcessor?.totalAcceptedRecord | number:'1.0-2' }}</p>
-        </div>
-        <div class="field col-4">
-            <label class="app-card-label">Total Amount Accepted</label>
-            <p>{{ contributionChannelProcessor?.totalAcceptedAmount | number:'1.2-2' }}</p>
         </div>
     </div>
 </div>
@@ -73,9 +47,10 @@
                         dataKey="id">
                         <ng-template pTemplate="header">
                             <tr>
-                                <th class="col-6 text-left ">Position</th>
+                                <th class="col-6 text-left ">Scheme</th>
                                 <th class="col-2 text-right">Employee</th>
                                 <th class="col-2 text-right">Employer</th>
+                                <th class="col-2 text-right">Total</th>
                             </tr>
                         </ng-template>
                         <ng-template let-rowData let-rowIndex="rowIndex" pTemplate="body">
@@ -83,19 +58,26 @@
                                 <td class="text-left">
                                     {{ rowData?.scheme }} {{ rowData?.extension }}
                                 </td>
-                                <td class="text-right">
+                                <td class="text-right border-left-1 border-right-1">
                                     {{ rowData?.totalEmployeeAmount | number:'1.2-2' }}
                                 </td>
-                                <td class="text-right">
+                                <td class="text-right border-right-1">
                                     {{ rowData?.totalEmployerAmount | number:'1.2-2' }}
+                                </td>
+                                <td class="text-right border-right-1">
+                                    {{ rowData?.totalAmount | number:'1.2-2' }}
                                 </td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="footer">
                             <tr>
-                                <td class="text-right"></td>
-                                <td class="text-right">{{ totalEmployeeAmount | number:'1.2-2' }}</td>
-                                <td class="text-right">{{ totalEmployerAmount | number:'1.2-2' }}</td>
+                                <td class="col-6 text-right"></td>
+                                <td
+                                    class="col-2 text-right text-base pr-5 border-left-1 border-right-1">{{ totalEmployeeAmount | number:'1.2-2' }}</td>
+                                <td
+                                    class="col-2 text-right text-base pr-5 border-right-1">{{ totalEmployerAmount | number:'1.2-2' }}</td>
+                                <td
+                                    class="col-2 text-right text-base pr-5 border-right-1">{{ totalContributionAmount | number:'1.2-2' }}</td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
@@ -173,7 +155,7 @@
                         dataKey="id">
                         <ng-template pTemplate="header">
                             <tr>
-                                <th class="col-8 text-left">Contribution</th>
+                                <th class="col-6 text-left">Contribution</th>
                                 <th class="col-2 text-right">Debit</th>
                                 <th class="col-2 text-right">Credit</th>
                             </tr>
@@ -183,19 +165,19 @@
                                 <td class="text-left">
                                     {{ rowData?.accountCode?.code }} - {{ rowData?.accountCode?.description }}
                                 </td>
-                                <td class="text-right">
+                                <td class="text-right border-left-1 border-right-1">
                                     {{ rowData?.debit | number:'1.2-2' }}
                                 </td>
-                                <td class="text-right">
+                                <td class="text-right border-right-1">
                                     {{ rowData?.credit | number:'1.2-2' }}
                                 </td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="footer">
                             <tr>
-                                <td class="text-right"></td>
-                                <td class="text-right">{{ totalDebit | number:'1.2-2' }}</td>
-                                <td class="text-right">{{ totalCredit | number:'1.2-2' }}</td>
+                                <td class="col-6 text-right"></td>
+                                <td class="col-2 text-right text-base pr-5 border-left-1 border-right-1">{{ totalDebit | number:'1.2-2' }}</td>
+                                <td class="col-2 text-right text-base pr-5 border-right-1">{{ totalCredit | number:'1.2-2' }}</td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
@@ -208,8 +190,8 @@
             </p-tabView>
         </div>
     </div>
-    <div class="col-3">
-        <div class="app-card flex-grow-1">
+    <div class="flex flex-column flex-grow-1">
+        <div class="app-card border-left-3 flex-grow-1">
             <div class="flex flex-column justify-content-between flex-grow-1">
                 <div class="field col-12">
                     <label class="app-card-label">Total Record</label>
@@ -218,6 +200,38 @@
                 <div class="field col-12">
                     <label class="app-card-label">Total Amount</label>
                     <p>{{ contributionChannelProcessor.totalAmount | number:'1.2-2' }}</p>
+                </div>
+                <div class="field col-12">
+                    <label class="app-card-label">Total Amount Received</label>
+                    <p>{{ contributionChannelProcessor?.totalReceivedAmount | number:'1.2-2' }}</p>
+                </div>
+                <div class="field col-12">
+                    <label class="app-card-label">Difference</label>
+                    <p>{{ (contributionChannelProcessor?.totalAmount - contributionChannelProcessor?.totalReceivedAmount) | number:'1.2-2' }}</p>
+                </div>
+                <div class="field col-12">
+                    <label class="app-card-label">Notional Amount</label>
+                    <p>{{contributionChannelProcessor.totalNotionalAmount | number:'1.2-2' }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="app-card border-left-3 flex-grow-1">
+            <div class="flex flex-column justify-content-between flex-grow-1">
+                <div class="field col-12">
+                    <label class="app-card-label">Total Accepted Records</label>
+                    <p>{{ contributionChannelProcessor?.totalAcceptedRecord | number:'1.0-2' }}</p>
+                </div>
+                <div class="field col-12">
+                    <label class="app-card-label">Total Amount Accepted</label>
+                    <p>{{ contributionChannelProcessor?.totalAcceptedAmount | number:'1.2-2' }}</p>
+                </div>
+                <div class="field col-12">
+                    <label class="app-card-label">Total Rejected</label>
+                    <p>{{ contributionChannelProcessor?.totalRejectedRecord | number:'1.0-2' }}</p>
+                </div>
+                <div class="field col-12">
+                    <label class="app-card-label">Total Amount Rejected</label>
+                    <p>{{ contributionChannelProcessor?.totalRejectedAmount | number:'1.2-2' }}</p>
                 </div>
             </div>
         </div>
@@ -243,7 +257,7 @@
                 <button pButton pRipple
                         (click)="completeTask()"
                         icon="pi pi-check"
-                        label="Register"
+                        label="Approve"
                         class="app-button-workflow"></button>
             </div>
         </div>

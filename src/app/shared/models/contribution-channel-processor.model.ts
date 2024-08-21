@@ -15,6 +15,8 @@ export interface ContributionChannelProcessor extends FlowObject {
     totalRejectedAmount: number;
     totalAcceptedRecord: number;
     totalAcceptedAmount: number;
+    totalNotionalRecord: number;
+    totalNotionalAmount: number;
     totalRecord: number;
     totalAmount: number;
     channel: ContributionChannel;
@@ -74,6 +76,7 @@ export const initContributionChannelProcessorRecordResult: ContributionChannelPr
 };
 
 export const initContributionChannelProcessor: ContributionChannelProcessor = {
+    totalNotionalAmount: 0, totalNotionalRecord: 0,
     batchNo: "",
     channel: undefined,
     processorStatus: undefined,
