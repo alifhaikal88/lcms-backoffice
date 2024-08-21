@@ -42,7 +42,9 @@
                             autofocus
                             id="totalReceivedAmount"
                             placeholder="Received Amount"
-                            formControlName="totalReceivedAmount">
+                            formControlName="totalReceivedAmount"
+                            [minFractionDigits]="2"
+                            [maxFractionDigits]="2">
                         </p-inputNumber>
 
                     </div>
@@ -53,10 +55,10 @@
                         <label for="channel">Channel</label>
                     </div>
                     <div class="col-8">
-                        <lcms-contribution-channel-autocomplete
+                        <lcms-contribution-channel-dropdown
                             id="channel"
                             formControlName="channel">
-                        </lcms-contribution-channel-autocomplete>
+                        </lcms-contribution-channel-dropdown>
                     </div>
                 </div>
             </form>

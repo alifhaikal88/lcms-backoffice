@@ -155,6 +155,7 @@ import {ContributionChannelDetailPage} from "@app/deposit/contribution-channels/
 import {
     ContributionChannelProcessorReportPage
 } from "@app/deposit/contribution-channel-processors/pages/inbox/contribution-channel-processor-report.page";
+import {ContributionChannelDropdown} from "@app/deposit/contribution-channels/components/contribution-channel.dropdown";
 
 @NgModule({
     imports: [
@@ -177,6 +178,7 @@ import {
         // contribution channel
         ContributionChannelCategorySelect,
         ContributionChannelAutocomplete,
+        ContributionChannelDropdown,
         ContributionChannelListPage,
         ContributionChannelEditorDialog,
         ContributionChannelDetailPage,
