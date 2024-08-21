@@ -11,8 +11,7 @@ import {
     findContributionChannelProcessorLogsAction,
     findContributionChannelProcessorSummariesAction,
     findContributionChannelProcessorTransactionsAction,
-    findRejectedContributionsAction,
-    removeContributionChannelProcessorTaskAction
+    findRejectedContributionsAction
 } from "@app/deposit/contribution-channel-processors/store/contribution-channel-processor.action";
 import {
     selectContributionChannelProcessor,

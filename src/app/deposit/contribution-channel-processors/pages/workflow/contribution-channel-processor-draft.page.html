@@ -26,15 +26,14 @@
              document">
         <div class="field col-4">
             <label class="app-card-label">Period</label>
-            <p>{{ contributionChannelProcessor?.year }}
-                /{{ contributionChannelProcessor?.month | number:'2.0-0' }}</p>
+            <p>{{ contributionChannelProcessor?.year }}/{{ contributionChannelProcessor?.month | number:'2.0-0' }}</p>
         </div>
         <div class="field col-4">
             <label class="app-card-label">Channel</label>
             <p>{{ contributionChannelProcessor?.channel?.code }}</p>
         </div>
         <div class="field col-4">
-            <label class="app-card-label">Total Received</label>
+            <label class="app-card-label">Total Amount Received</label>
             <p>{{ contributionChannelProcessor?.totalReceivedAmount | number:'1.2-2' }}</p>
         </div>
         <div class="field col-4">
@@ -50,7 +49,7 @@
             <p>{{ contributionChannelProcessor?.totalRejectedRecord | number:'1.0-2' }}</p>
         </div>
         <div class="field col-4">
-            <label class="app-card-label">Total Rejected</label>
+            <label class="app-card-label">Total Amount Rejected</label>
             <p>{{ contributionChannelProcessor?.totalRejectedAmount | number:'1.2-2' }}</p>
         </div>
         <div class="field col-4">
@@ -58,7 +57,7 @@
             <p>{{ contributionChannelProcessor?.totalAcceptedRecord | number:'1.0-2' }}</p>
         </div>
         <div class="field col-4">
-            <label class="app-card-label">Total Accepted</label>
+            <label class="app-card-label">Total Amount Accepted</label>
             <p>{{ contributionChannelProcessor?.totalAcceptedAmount | number:'1.2-2' }}</p>
         </div>
     </div>
@@ -214,11 +213,11 @@
             <div class="flex flex-column justify-content-between flex-grow-1">
                 <div class="field col-12">
                     <label class="app-card-label">Total Record</label>
-                    <p>{{ contributionChannelProcessorTask.document.totalRecord | number:'1.0-2' }}</p>
+                    <p>{{ contributionChannelProcessor.totalRecord | number:'1.0-2' }}</p>
                 </div>
                 <div class="field col-12">
                     <label class="app-card-label">Total Amount</label>
-                    <p>{{ contributionChannelProcessorTask.document.totalAmount | number:'1.2-2' }}</p>
+                    <p>{{ contributionChannelProcessor.totalAmount | number:'1.2-2' }}</p>
                 </div>
             </div>
         </div>

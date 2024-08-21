@@ -17,7 +17,6 @@ import {
 } from "@app/shared/models/contribution-channel-processor-transaction.model";
 import {
     completeContributionChannelProcessorTaskAction,
-    parseContributionChannelProcessorAction,
     processContributionChannelProcessorAction,
     removeContributionChannelProcessorTaskAction,
     scrubContributionChannelProcessorAction,
@@ -129,10 +128,6 @@ export class ContributionChannelProcessorPage implements OnInit, OnDestroy, Afte
 
     process() {
         this.store.dispatch(processContributionChannelProcessorAction(this.contributionChannelProcessor));
-    }
-
-    parse() {
-        this.store.dispatch(parseContributionChannelProcessorAction(this.contributionChannelProcessor));
     }
 
     scrub() {

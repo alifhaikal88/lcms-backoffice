@@ -84,11 +84,6 @@ export class ContributionChannelProcessorDraftPage extends ContributionChannelPr
                 command: (e) => this.showEditorDialog()
             },
             {
-                id: 'parse',
-                label: 'Parse',
-                command: (e) => this.parse()
-            },
-            {
                 id: 'process',
                 label: 'Process',
                 command: (e) => this.process()
