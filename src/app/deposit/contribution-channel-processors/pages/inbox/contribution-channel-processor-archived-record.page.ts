@@ -33,6 +33,8 @@ export class ContributionChannelProcessorArchivedRecordPage implements OnInit, O
     dateRange: Date[] = []; // Holds start and end date
     statusOptions: SelectItem[]; // Dropdown options for status
     selectedStatus: any; // Selected status
+    protected readonly LIMIT = LIMIT;
+    limit: number = this.LIMIT;
 
 
     constructor(public confirmationService: ConfirmationService,
@@ -66,7 +68,7 @@ export class ContributionChannelProcessorArchivedRecordPage implements OnInit, O
             filter: this.searchForm.controls['filter'].value,
             toDate: this.searchForm.controls['toDate'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
-            limit: 100,
+            limit: this.limit,
             page: 1,
         }));
     }
@@ -94,14 +96,14 @@ export class ContributionChannelProcessorArchivedRecordPage implements OnInit, O
 
     loadArchivedRecords($event: any) {
         // if (this.hasSearch) {
-        const limit = LIMIT;
-        const offset = +$event.first;
-        const page = (offset / limit) + 1;
+        this.limit = +$event.row || 10;
+        const offset = +$event.first || 0;
+        const page = (offset / this.limit) + 1;
         this.store.dispatch(findArchivedContributionChannelProcessorsAction({
             filter: this.searchForm.controls['filter'].value,
             fromDate: this.searchForm.controls['fromDate'].value,
             toDate: this.searchForm.controls['toDate'].value,
-            limit: limit,
+            limit: this.limit,
             page: page,
         }));
         // }

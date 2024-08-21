@@ -62,7 +62,7 @@ export class ContributorRevisionAssignedTaskPage implements OnInit, OnDestroy {
     search() {
         this.store.dispatch(findAssignedContributorRevisionsAction({
             filter: this.searchForm.controls['filter'].value,
-            limit: 100,
+            limit: this.limit,
             page: 1
         }));
     }

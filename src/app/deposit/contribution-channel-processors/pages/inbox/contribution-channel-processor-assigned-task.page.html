@@ -18,29 +18,11 @@
                 class="app-button"
                     routerLink="/deposit/contribution-channel-processors/workflow/new"></button>
         </ng-template>
-<!--        <ng-template pTemplate="right">-->
-<!--            <div class="mr-3">-->
-<!--                         <span class="block p-input-icon-left">-->
-<!--                             <i class="pi pi-search mr-3"></i>-->
-<!--                             <input pInputText type="text"-->
-<!--                                    placeholder="Search..."-->
-<!--                                    formControlName="filter"/>-->
-<!--                         </span>-->
-<!--            </div>-->
-<!--            <button
-                pButton
-                pRipple
-                label="Start New"
-                class="ltat-button"-->
-<!--                    routerLink="/deposit/contribution-channel-processors/workflow/new"></button>-->
-<!--        </ng-template>-->
     </p-toolbar>
 <p-table
     (onLazyLoad)="loadAssignedTasks($event)"
     [lazyLoadOnInit]="false"
     [lazy]="true"
-    [paginator]="true"
-    [rows]="30"
     [totalRecords]="(contributionChannelProcessorAssignedTaskResult$ | async)?.totalSize || 0"
     [value]="(contributionChannelProcessorAssignedTaskResult$ | async)?.data || []">
     <ng-template let-columns pTemplate="header">
@@ -70,7 +52,7 @@
             </td>
             <td class="text-center">
                 <p-button pRipple
-                                      class="app-list-menu-icon"
+                          class="app-list-menu-icon"
                           [pTooltip]="'View'"
                           [icon]="'pi pi-eye'"
                           (click)="viewTask(rowData?.taskId)">
@@ -90,5 +72,11 @@
         </div>
     </ng-template>
 </p-table>
+<p-paginator
+    [styleClass]="'border-round-3xl'"
+    (onPageChange)="loadAssignedTasks($event)"
+    [rows]="LIMIT"
+    [totalRecords]="(contributionChannelProcessorAssignedTaskResult$|async)?.totalSize || 0"
+    [rowsPerPageOptions]="[10, 20, 30]"/>
 
 

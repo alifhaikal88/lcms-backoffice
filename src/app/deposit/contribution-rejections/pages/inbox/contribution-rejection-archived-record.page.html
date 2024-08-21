@@ -2,44 +2,41 @@
         <ng-template pTemplate="left">
             <div class="inter-bold uppercase text-white">Archived</div>
         </ng-template>
+    <ng-template pTemplate="right">
         <form [formGroup]="searchForm" class="flex">
-            <div class="mr-3">
-                         <input pInputText type="text"
-                       placeholder="Search..."
-                       formControlName="filter"
-                       class="app-search-bar"/>
-            </div>
-            <div class="mr-3">
+            <input pInputText type="text"
+                   placeholder="Search..."
+                   formControlName="filter"
+                   class="app-search-bar"/>
+            <div class="mr-2">
                 <p-calendar
-                    [showIcon]="true"
-                    [styleClass]="'app-dropdown'"
                     [iconDisplay]="'input'"
                     inputId="icondisplay"
+                    [styleClass]="'app-dropdown'"
+                    [showIcon]="true"
                     appendTo="body"
                     formControlName="fromDate"
                     placeholder="Select From Date">
                 </p-calendar>
             </div>
-            <div class="mr-3">
+            <div>
                 <p-calendar
-                    [showIcon]="true"
-                    [styleClass]="'app-dropdown'"
                     [iconDisplay]="'input'"
                     inputId="icondisplay"
+                    [styleClass]="'app-dropdown'"
+                    [showIcon]="true"
                     appendTo="body"
                     formControlName="toDate"
                     placeholder="Select To Date">
                 </p-calendar>
             </div>
-            <p-button label="Search" icon="pi pi-search"></p-button>
         </form>
+    </ng-template>
 </p-toolbar>
 <p-table #tbl
          (onLazyLoad)="loadArchivedRecords($event)"
          [lazyLoadOnInit]="false"
          [lazy]="true"
-         [paginator]="true"
-         [rows]="30"
          [totalRecords]="(contributionRejectionRecordResult$ | async)?.totalSize || 0"
          [value]="(contributionRejectionRecordResult$ | async)?.data || []">
     <ng-template let-columns pTemplate="header">
@@ -83,9 +80,15 @@
     <ng-template pTemplate="summary">
         <div class="flex align-content-center justify-content-center">
             In total there are
-            {{ (contributionRejectionRecordResult$|async)?.totalSize || 0}} assigned tasks
+            {{ (contributionRejectionRecordResult$|async)?.totalSize || 0}} archived tasks
         </div>
     </ng-template>
 </p-table>
+<p-paginator
+    [styleClass]="'border-round-3xl'"
+    (onPageChange)="loadArchivedRecords($event)"
+    [rows]="LIMIT"
+    [totalRecords]="(contributionRejectionRecordResult$|async)?.totalSize || 0"
+    [rowsPerPageOptions]="[10, 20, 30]"/>
 
 

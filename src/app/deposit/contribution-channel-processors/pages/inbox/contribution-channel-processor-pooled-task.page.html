@@ -38,8 +38,6 @@
     [lazyLoadOnInit]="false"
     [autoLayout]="true"
     [lazy]="true"
-    [paginator]="true"
-    [rows]="30"
     [selectionMode]="'single'"
     [totalRecords]="(contributionChannelProcessorPooledTaskResult$ | async)?.totalSize || 0"
     [value]="(contributionChannelProcessorPooledTaskResult$ | async)?.data || []">
@@ -90,3 +88,9 @@
         </div>
     </ng-template>
 </p-table>
+<p-paginator
+    [styleClass]="'border-round-3xl'"
+    (onPageChange)="loadPooledTasks($event)"
+    [rows]="LIMIT"
+    [totalRecords]="(contributionChannelProcessorPooledTaskResult$|async)?.totalSize || 0"
+    [rowsPerPageOptions]="[10, 20, 30]"/>

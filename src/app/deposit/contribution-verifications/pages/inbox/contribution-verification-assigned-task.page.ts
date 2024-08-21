@@ -28,6 +28,8 @@ export class ContributionVerificationAssignedTaskPage implements OnInit, OnDestr
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
+    protected readonly LIMIT = LIMIT;
+    limit: number = this.LIMIT;
 
     constructor(public fb: FormBuilder,
                 public store: Store<DepositModuleState>,
@@ -43,7 +45,7 @@ export class ContributionVerificationAssignedTaskPage implements OnInit, OnDestr
 
     ngOnInit() {
         this.contributionVerificationAssignedTaskResult$ = this.store.pipe(select(selectContributionVerificationAssignedTaskResult));
-        this.store.dispatch(findAssignedContributionVerificationsAction({filter: '', limit: 100, page:1}));
+        this.store.dispatch(findAssignedContributionVerificationsAction({filter: '', limit: this.limit, page:1}));
     }
 
     createTask() {
@@ -63,17 +65,17 @@ export class ContributionVerificationAssignedTaskPage implements OnInit, OnDestr
     }
 
     loadTasks() {
-        this.store.dispatch(findAssignedContributionVerificationsAction({filter: '', limit: 100, page:1}));
+        this.store.dispatch(findAssignedContributionVerificationsAction({filter: '', limit: this.limit, page:1}));
     }
 
     resetForm() {
     }
 
     loadAssignedTasks($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
-        const page = (offset / limit) + 1;
-        this.store.dispatch(findAssignedContributionVerificationsAction({filter: '', limit: limit, page:page}));
+        this.limit = +$event.rows || 10;
+        const offset = +$event.first || 0;
+        const page = (offset / this.limit) + 1;
+        this.store.dispatch(findAssignedContributionVerificationsAction({filter: '', limit: this.limit, page:page}));
     }
 
     onGlobalFilter(event: Event) {
