@@ -48,9 +48,9 @@
                         <ng-template pTemplate="header">
                             <tr>
                                 <th class="col-6 text-left ">Scheme</th>
-                                <th class="col-2 text-right">CA</th>
-                                <th class="col-2 text-right">CK</th>
-                                <th class="col-2 text-right">Total</th>
+                                <th class="col-2 text-center">CA</th>
+                                <th class="col-2 text-center">CK</th>
+                                <th class="col-2 text-center">Total</th>
                             </tr>
                         </ng-template>
                         <ng-template let-rowData let-rowIndex="rowIndex" pTemplate="body">
@@ -73,7 +73,8 @@
                             <tr>
                                 <td class="col-6 text-right"></td>
                                 <td
-                                    class="col-2 text-right text-base pr-5 border-left-1 border-right-1">{{ totalEmployeeAmount | number:'1.2-2' }}
+                                    class="col-2 text-right text-base pr-5 border-left-1 border-right-1">{{
+                                        totalEmployeeAmount | number:'1.2-2' }}
                                 </td>
                                 <td
                                     class="col-2 text-right text-base pr-5 border-right-1">{{ totalEmployerAmount | number:'1.2-2' }}
