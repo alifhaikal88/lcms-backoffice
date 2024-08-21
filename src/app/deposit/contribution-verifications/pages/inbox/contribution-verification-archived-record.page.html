@@ -37,8 +37,6 @@
          (onLazyLoad)="loadArchivedRecords($event)"
          [lazyLoadOnInit]="false"
          [lazy]="true"
-         [paginator]="true"
-         [rows]="30"
          [totalRecords]="(contributionVerificationRecordResult$ | async)?.totalSize || 0"
          [value]="(contributionVerificationRecordResult$ | async)?.data || []">
     <ng-template let-columns pTemplate="header">
@@ -82,9 +80,15 @@
     <ng-template pTemplate="summary">
         <div class="p-d-flex p-ai-center p-jc-between">
             In total there are
-            {{ (contributionVerificationRecordResult$|async)?.totalSize || 0}} assigned tasks
+            {{ (contributionVerificationRecordResult$|async)?.totalSize || 0}} archived tasks
         </div>
     </ng-template>
 </p-table>
+<p-paginator
+    [styleClass]="'border-round-3xl'"
+    (onPageChange)="loadArchivedRecords($event)"
+    [rows]="LIMIT"
+    [totalRecords]="(contributionVerificationRecordResult$|async)?.totalSize || 0"
+    [rowsPerPageOptions]="[10, 20, 30]"/>
 
 

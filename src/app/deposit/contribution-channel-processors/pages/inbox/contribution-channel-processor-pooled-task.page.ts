@@ -29,6 +29,8 @@ export class ContributionChannelProcessorPooledTaskPage implements OnInit, OnDes
     totalRecords = 0;
     searchForm: FormGroup;
     keyword = '';
+    protected readonly LIMIT = LIMIT;
+    limit: number = this.LIMIT;
 
     constructor(public fb: FormBuilder,
                 public store: Store<DepositModuleState>,
@@ -44,7 +46,7 @@ export class ContributionChannelProcessorPooledTaskPage implements OnInit, OnDes
 
     ngOnInit() {
         this.contributionChannelProcessorPooledTaskResult$ = this.store.pipe(select(selectContributionChannelProcessorPooledTaskResult));
-        this.store.dispatch(findPooledContributionChannelProcessorsAction({filter: '', limit: 100, page: 1}));
+        this.store.dispatch(findPooledContributionChannelProcessorsAction({filter: '', limit: this.limit, page: 1}));
     }
 
     createTask() {
@@ -77,17 +79,17 @@ export class ContributionChannelProcessorPooledTaskPage implements OnInit, OnDes
     }
 
     loadPooledTasks($event: any) {
-        const limit = LIMIT;
-        const offset = +$event.first;
-        const page = (offset / limit) + 1;
-        this.store.dispatch(findPooledContributionChannelProcessorsAction({filter: '', limit: limit, page: page}));
+        this.limit = +$event.row || 10;
+        const offset = +$event.first || 0;
+        const page = (offset / this.limit) + 1;
+        this.store.dispatch(findPooledContributionChannelProcessorsAction({filter: '', limit: this.limit, page: page}));
     }
 
     filterPoolData(page: number = 1) {
         this.keyword = this.searchForm.controls['filter'].value;
         this.store.dispatch(findPooledContributionChannelProcessorsAction({
             filter: this.keyword,
-            limit: 100,
+            limit: this.limit,
             page: page
         }));
     }
