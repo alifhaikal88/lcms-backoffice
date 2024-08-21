@@ -1,75 +1,65 @@
-<div class="grid">
-    <div class="col-12">
-        <p-toolbar styleClass="app-toolbar">
-            <ng-template pTemplate="left">
-                <div class="inter-bold uppercase text-white">Receipt Transaction Queue</div>
-            </ng-template>
-            <ng-template pTemplate="right">
-                <div class="my-0">
-                </div>
-            </ng-template>
-        </p-toolbar>
-        <div class="lcms-list">
-            <div class="app-list-card">
-                <p-table
-                         dataKey="id"
-                         [value]="(receiptTransactionQueues$|async)?.data || []"
-                         [totalRecords]="(receiptTransactionQueues$|async)?.totalSize || 0"
-                         [paginator]="true"
-                         [rows]="10"
-                         [lazy]="true"
-                         (onLazyLoad)="loadReceiptTransactionQueues($event)"
-                         [globalFilterFields]="['code', 'description']"
-                         [rowHover]="true"
-                         [showCurrentPageReport]="true"
-                         [currentPageReportTemplate]="'Showing {first} to {last} of {totalRecords} entries'">
+<p-toolbar styleClass="app-toolbar">
+    <ng-template pTemplate="left">
+        <div class="inter-bold uppercase text-white">Receipt Transaction Queue</div>
+    </ng-template>
+</p-toolbar>
 
-                    <ng-template pTemplate="header">
-                        <tr>
-                            <th class="col-2 text-left">Source No</th>
-                            <th class="text-left">Account Code</th>
-                            <th class="col-1 text-right">Debit</th>
-                            <th class="col-1 text-right">Credit</th>
-                            <th class="col-1 text-center">Date</th>
-                            <th class="col-1 text-center">Action</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template let-rowData pTemplate="body">
-                        <tr>
-                            <td class="text-left">
-                                {{ rowData?.sourceNo }}
-                            </td>
-                            <td class="text-left">
-                                {{ rowData?.accountCode?.code }}
-                                {{ rowData?.accountCode?.description }}
-                            </td>
-                            <td class="text-right">
-                                {{ rowData?.debit | number:'1.2-2'}}
-                            </td>
-                            <td class="text-right">
-                                {{ rowData?.credit | number:'1.2-2'}}
-                            </td>
-                            <td class="text-center">
-                                {{ rowData?.transactionDate | date:'yyyy-MM-dd hh:mm:ss' }}
-                            </td>
-                        </tr>
-                    </ng-template>
-                    <ng-template pTemplate="summary">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            In total there are
-                            {{ (receiptTransactionQueues$|async)?.totalSize }}
-                            ReceiptTransactionQueues.
-                        </div>
-                    </ng-template>
-                    <ng-template pTemplate="emptymessage">
-                        <div class="p-d-flex p-ai-center p-jc-between">
-                            No data.
-                        </div>
-                    </ng-template>
-                </p-table>
+<div class="app-list-card">
+    <p-table
+        dataKey="id"
+        [value]="(receiptTransactionQueues$|async)?.data || []"
+        [lazy]="true"
+        (onLazyLoad)="loadReceiptTransactionQueues($event)"
+        [globalFilterFields]="['code', 'description']"
+        [rowHover]="true"
+        [showCurrentPageReport]="true">
+
+        <ng-template pTemplate="header">
+            <tr>
+                <th class="col-1 text-left">Source No</th>
+                <th class="text-left">Account Code</th>
+                <th class="col-2 text-center">Date</th>
+                <th class="col-1 text-center">Debit</th>
+                <th class="col-1 text-center">Credit</th>
+            </tr>
+        </ng-template>
+        <ng-template let-rowData pTemplate="body">
+            <tr>
+                <td class="text-left">
+                    {{ rowData?.sourceNo }}
+                </td>
+                <td class="text-left">
+                    {{ rowData?.accountCode?.code }}
+                    {{ rowData?.accountCode?.description }}
+                </td>
+                <td class="text-center">
+                    {{ rowData?.transactionDate | date:'yyyy-MM-dd hh:mm:ss' }}
+                </td>
+                <td class="text-right border-left-1 border-right-1">
+                    {{ rowData?.debit | number:'1.2-2'}}
+                </td>
+                <td class="text-right border-right-1">
+                    {{ rowData?.credit | number:'1.2-2'}}
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="summary">
+            <div class="flex align-items-center justify-content-center text-base">
+                In total there are
+                {{ (receiptTransactionQueues$|async)?.totalSize }}
+                ReceiptTransactionQueues.
             </div>
-        </div>
-    </div>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <div class="flex align-items-center justify-content-center text-base">No data.</div>
+        </ng-template>
+    </p-table>
+    <p-paginator
+        [styleClass]="'border-round-3xl'"
+        (onPageChange)="loadReceiptTransactionQueues($event)"
+        [rows]="LIMIT"
+        [totalRecords]="(receiptTransactionQueues$|async)?.totalSize || 0"
+        [rowsPerPageOptions]="[10, 20, 30]"/>
 </div>
 
 <lcms-receipt-transaction-queue-editor-dialog
