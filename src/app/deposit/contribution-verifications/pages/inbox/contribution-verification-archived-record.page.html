@@ -1,38 +1,37 @@
 <p-toolbar styleClass="app-toolbar">
-        <ng-template pTemplate="left">
-            <div class="inter-bold uppercase text-white">Archived</div>
-        </ng-template>
+    <ng-template pTemplate="left">
+        <div class="inter-bold uppercase text-white">Archived</div>
+    </ng-template>
+    <ng-template pTemplate="right">
         <form [formGroup]="searchForm" class="flex">
-            <div class="mr-3">
-                         <input pInputText type="text"
-                       placeholder="Search..."
-                       formControlName="filter"
-                       class="app-search-bar"/>
-            </div>
-            <div class="mr-3">
+            <input pInputText type="text"
+                   placeholder="Search..."
+                   formControlName="filter"
+                   class="app-search-bar"/>
+            <div class="mr-2">
                 <p-calendar
-                    [showIcon]="true"
-                    [styleClass]="'app-dropdown'"
                     [iconDisplay]="'input'"
                     inputId="icondisplay"
+                    [styleClass]="'app-dropdown'"
+                    [showIcon]="true"
                     appendTo="body"
                     formControlName="fromDate"
                     placeholder="Select From Date">
                 </p-calendar>
             </div>
-            <div class="mr-3">
+            <div>
                 <p-calendar
-                    [showIcon]="true"
-                    [styleClass]="'app-dropdown'"
                     [iconDisplay]="'input'"
                     inputId="icondisplay"
+                    [styleClass]="'app-dropdown'"
+                    [showIcon]="true"
                     appendTo="body"
                     formControlName="toDate"
                     placeholder="Select To Date">
                 </p-calendar>
             </div>
-            <p-button label="Search" icon="pi pi-search"></p-button>
         </form>
+    </ng-template>
 </p-toolbar>
 <p-table #tbl
          (onLazyLoad)="loadArchivedRecords($event)"

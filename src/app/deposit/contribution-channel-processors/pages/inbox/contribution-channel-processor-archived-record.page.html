@@ -2,37 +2,36 @@
     <ng-template pTemplate="left">
         <div class="inter-bold uppercase text-white">Archived</div>
     </ng-template>
-    <form [formGroup]="searchForm" class="flex">
-        <div class="mr-3">
+    <ng-template pTemplate="right">
+        <form [formGroup]="searchForm" class="flex">
             <input pInputText type="text"
                    placeholder="Search..."
                    formControlName="filter"
                    class="app-search-bar"/>
-        </div>
-        <div class="mr-3">
-            <p-calendar
-                [showIcon]="true"
-                [styleClass]="'app-dropdown'"
-                [iconDisplay]="'input'"
-                inputId="icondisplay"
-                appendTo="body"
-                formControlName="fromDate"
-                placeholder="Select From Date">
-            </p-calendar>
-        </div>
-        <div class="mr-3">
-            <p-calendar
-                [showIcon]="true"
-                [styleClass]="'app-dropdown'"
-                [iconDisplay]="'input'"
-                inputId="icondisplay"
-                appendTo="body"
-                formControlName="toDate"
-                placeholder="Select To Date">
-            </p-calendar>
-        </div>
-        <p-button label="Search" icon="pi pi-search"></p-button>
-    </form>
+            <div class="mr-2">
+                <p-calendar
+                    [iconDisplay]="'input'"
+                    inputId="icondisplay"
+                    [styleClass]="'app-dropdown'"
+                    [showIcon]="true"
+                    appendTo="body"
+                    formControlName="fromDate"
+                    placeholder="Select From Date">
+                </p-calendar>
+            </div>
+            <div>
+                <p-calendar
+                    [iconDisplay]="'input'"
+                    inputId="icondisplay"
+                    [styleClass]="'app-dropdown'"
+                    [showIcon]="true"
+                    appendTo="body"
+                    formControlName="toDate"
+                    placeholder="Select To Date">
+                </p-calendar>
+            </div>
+        </form>
+    </ng-template>
 </p-toolbar>
 <p-table #tbl
          (onLazyLoad)="loadArchivedRecords($event)"
